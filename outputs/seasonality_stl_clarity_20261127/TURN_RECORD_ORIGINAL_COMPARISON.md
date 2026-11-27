@@ -1,0 +1,3 @@
+# Original and revised Seasonality comparison — 27 November 2026
+
+Recorded in Asia/Manila. The user asked what changed from the original screen and said they could not explain it. BI presentation review reused the scoped role and standards and compared the original screenshots with `frontend/services/api/stl-panel.ts`. The original led with the trend chart and seasonal extremes, with the full seasonal timeline and residual under details. The revision surfaces the full seasonal chart, adds a selected-month walkthrough and uses plain language for the same components. The answer uses illustrative arithmetic and gives wording the user can reuse. No application change or new tests. The shared-memory pointer is absent, so this repository note records the turn.

@@ -1,0 +1,8 @@
+{
+  "base_head": "4c447e0",
+  "date_context": "2026-11-27 Asia/Manila",
+  "sha256": {
+    "frontend/services/api/stl-panel.ts": "579ade4bcd40cf9a8be6366bda72478bf531a22e9458027acd12e3ad5f2a71b5",
+    "frontend/e2e/seasonality-simple.spec.ts": "48665a0645c9c0d0dcc80aa6cb57928c95fa79245ec3ae4f665e7b88ba8120ab"
+  }
+}

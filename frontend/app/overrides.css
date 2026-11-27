@@ -3628,53 +3628,47 @@ body.nav-collapsed .nav-evidence-label {
 }
 #salesGrowthExports:empty { display: none; }
 
-/* Seasonality: full-width history, one calendar year of readable signed effects. */
+/* Seasonality: preserve STL history; explain its three parts beside each result. */
 #page-revenue[data-sales-view="seasonality"] #salesBreakdownDetails { display: none !important; }
 #descriptiveStlPanel { display: grid; gap: 16px; min-width: 0; color: #0f2a44; }
 .medshield-root #descriptiveStlPanel > h2 { margin: 4px 0 -8px; font-size: 20px; font-weight: 700; }
 .medshield-root #descriptiveStlPanel > p { margin: 0; line-height: 1.5; font-size: 13px; }
 #descriptiveStlPanel .stl-scope, #stlStatus { color: #435b73; }
 #descriptiveStlPanel .stl-evidence { justify-self: start; padding: 5px 10px; border-radius: 6px; background: #fff1d1; color: #785311; font-size: 12px; }
-.stl-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.stl-summary-card, #descriptiveStlPanel .stl-card { min-width: 0; padding: 20px; border: 1px solid #c8d6e5; border-radius: 10px; background: #fff; }
-.medshield-root #descriptiveStlPanel .stl-summary-card h3 { margin: 0 0 10px; font-size: 14px; }
-.stl-summary-card strong { display: block; font-size: clamp(25px, 2.5vw, 32px); font-weight: 750; letter-spacing: -.025em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.stl-summary-card p, .stl-summary-card small { margin: 8px 0 0; color: #435b73; font-size: 12px; line-height: 1.5; }
-.stl-summary-card small { display: block; }
-#stlHighValue { color: #0f766e; } #stlLowValue { color: #b4462f; }
+#descriptiveStlPanel .stl-card { min-width: 0; padding: 20px; border: 1px solid #c8d6e5; border-radius: 10px; background: #fff; }
 .medshield-root #descriptiveStlPanel .stl-card h3 { margin: 0; font-size: 18px !important; font-weight: 700; line-height: 1.4; }
 #descriptiveStlPanel .stl-card > p { margin: 8px 0 16px; font-size: 13px; line-height: 1.5; color: #435b73; }
-.medshield-root .content #descriptiveStlPanel .stl-trend-wrap { height: 340px !important; background: #fff !important; border: 0 !important; padding: 0 !important; }
-.stl-pattern-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.stl-pattern-head label { display: flex; gap: 8px; align-items: center; font-size: 13px; white-space: nowrap; }
-.stl-pattern-head select { padding: 8px 28px 8px 10px; min-height: 40px; color: #0f2a44; border: 1px solid #b7cbdc; border-radius: 6px; background: #fff; font: inherit; }
-#descriptiveStlPanel #stlPatternScope { margin-bottom: 6px; }
-#descriptiveStlPanel .stl-pattern-guide { margin-top: 0; }
-#stlMonthlyPattern { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-#stlMonthlyPattern li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 112px; align-items: center; gap: 14px; min-height: 34px; font-size: 13px; }
-#stlMonthlyPattern strong { text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stl-pattern-track { display: block; position: relative; height: 14px; background: #edf2f7; border-radius: 3px; }
-.stl-pattern-track::before { content: ''; position: absolute; left: clamp(0%, var(--zero), calc(100% - 1px)); top: -4px; bottom: -4px; width: 1px; background: #8193a6; }
-.stl-pattern-track i { position: absolute; display: block; height: 100%; background: #0f766e; border-radius: 2px; }
-#stlMonthlyPattern [data-state="negative"] i { background: #b4462f; }
-#stlMonthlyPattern [data-state="positive"] strong { color: #0f766e; }
-#stlMonthlyPattern [data-state="negative"] strong { color: #b4462f; }
-#stlMonthlyPattern [data-state="missing"] { color: #607184; }
-#stlMonthlyPattern [data-state="missing"] strong { font-size: 11px; font-weight: 400; }
-#stlMonthlyPattern [data-state="missing"] .stl-pattern-track { background: repeating-linear-gradient(135deg,#f3f6f9,#f3f6f9 4px,#e8eef4 4px,#e8eef4 5px); }
-#stlMonthlyPattern [data-state="zero"] .stl-pattern-track::after { content: ''; position: absolute; left: clamp(0%, var(--zero), calc(100% - 4px)); top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #435b73; }
+.medshield-root .content #descriptiveStlPanel :is(.stl-trend-wrap, .stl-component-wrap) { height: 320px !important; background: #fff !important; border: 0 !important; padding: 0 !important; }
+#stlReadingGuide { max-width: 95ch; }
+.stl-example-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.stl-example-head label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.stl-example-head select { max-width: 100%; padding: 8px 28px 8px 10px; min-height: 40px; color: #0f2a44; border: 1px solid #b7cbdc; border-radius: 6px; background: #fff; font: inherit; }
+.stl-equation { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; margin-block: 22px 18px; }
+.stl-equation > div { min-width: 0; }
+.stl-equation h4 { font-size: 12px; line-height: 1.5; font-weight: 500; margin: 0 0 6px; color: #435b73; }
+.stl-equation strong { font-size: clamp(18px, 2vw, 25px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stl-equation > span { font-size: 20px; color: #607184; }
+.stl-equation > div:last-child { border-left: 2px solid #b9cede; padding-left: 14px; }
+#descriptiveStlPanel .stl-example-help { font-size: 12px; margin: 0; }
+.stl-zero-guide { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; font-weight: 600; margin: 8px 0; }
+#descriptiveStlPanel .stl-component-warning { font-size: 12px; color: #435b73; }
+#descriptiveStlPanel #stlUnusualCard > .analytical-finding { font-size: 13px; font-weight: 500; }
+#stlResidualDetail > summary { padding: 10px 0; color: #1e5aa8; font-size: 13px; font-weight: 600; cursor: pointer; }
+#stlResidualDetail .btn { margin-block: 8px 12px; }
 #descriptiveStlPanel .stl-more { border: 1px solid #c8d6e5; border-radius: 9px; background: #fff; padding: 0 20px; min-width: 0; }
 #descriptiveStlPanel .stl-more > summary { padding: 18px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
 #descriptiveStlPanel .stl-more > :not(summary) { margin: 0 0 16px; }
 #descriptiveStlPanel :is(select, button, summary, [tabindex="0"]):focus-visible { outline: 3px solid #f4be47; outline-offset: 3px; }
 #salesSeasonalityNotes #salesSupportingEvidence { padding: 0 !important; border: 0; box-shadow: none; }
 @media (max-width: 760px) {
-  .stl-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .stl-summary-card, #descriptiveStlPanel .stl-card { padding: 16px; }
-  .medshield-root .content #descriptiveStlPanel .stl-trend-wrap { height: 290px !important; }
-  #stlMonthlyPattern li { grid-template-columns: 72px minmax(0, 1fr) 86px; gap: 8px; font-size: 12px; min-height: 38px; }
-  #stlMonthlyPattern strong { font-size: 12px; }
-  #stlMonthlyPattern [data-state="missing"] strong { font-size: 10px; }
+  #descriptiveStlPanel .stl-card { padding: 16px; }
+  .medshield-root .content #descriptiveStlPanel :is(.stl-trend-wrap, .stl-component-wrap) { height: 280px !important; }
+  .stl-equation { grid-template-columns: 14px minmax(0,1fr); gap: 14px 8px; margin-block: 18px; }
+  .stl-equation > div { grid-column: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .stl-equation h4 { margin: 0; max-width: 50%; }
+  .stl-equation > span { grid-column: 1; line-height: 1; align-self: center; }
+  .stl-equation > div:last-child { border-left: 0; border-top: 1px solid #b9cede; padding: 12px 0 0; }
+  .stl-equation strong { font-size: 22px; }
   #descriptiveStlPanel .stl-more { padding-inline: 16px; }
 }
 
@@ -4943,4 +4937,386 @@ body.nav-hidden .sidebar-backdrop {
   #confirmedAreaReview .area-review-head { align-items: stretch; }
   #confirmedAreaReview .area-review-head .area-review-controls { width: 100%; }
   #page-territory .area-summary-grid > section { padding: 12px; }
+}
+
+/* Overview tab: dark blue section headers matching #planningSummary .ps-outlook .ps-header */
+.medshield-root .content #page-overview :is(.ovm-chartcard, #overviewSectorComparison, #overviewMonthAverageCard, #overviewCoverageCard, #overviewCalendarCard, #mgmtSummary) {
+  overflow: hidden;
+}
+
+.medshield-root .content #page-overview :is(
+  .ovm-chartcard > .ovm-cardhead,
+  #overviewSectorComparison > .overview-comparison-head,
+  #overviewMonthAverageCard > .chart-header,
+  #overviewCoverageCard > .chart-header,
+  #overviewCalendarCard > .chart-header,
+  #mgmtSummary > .ms-banner
+) {
+  background: #0f2a44;
+  color: #fff;
+  width: calc(100% + 2 * var(--overview-inset));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--overview-inset)) calc(-1 * var(--overview-inset)) 16px;
+  padding: 16px var(--overview-inset);
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner {
+  margin-bottom: 20px;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: center;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head > .ovm-sector-title {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head > div:first-of-type {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head .overview-comparison-scope {
+  margin: 0 !important;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head > .ovm-sector-total {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  color: #6ee7b7;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head > .ovm-sector-total.neg {
+  color: #fca5a5;
+}
+
+.medshield-root .content #page-overview #overviewMonthly #overviewSectorComparison > .overview-comparison-head > .overview-mapping-badge {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: start;
+  width: fit-content;
+  margin: 6px 0 0 !important;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+  font-size: 11.5px;
+}
+
+.medshield-root .content #page-overview :is(
+  .ovm-chartcard > .ovm-cardhead h2,
+  #overviewSectorComparison > .overview-comparison-head :is(h2, .ovm-sector-title, .chart-title),
+  #overviewMonthAverageCard > .chart-header .chart-title,
+  #overviewCoverageCard > .chart-header .chart-title,
+  #overviewCalendarCard > .chart-header .chart-title,
+  #mgmtSummary > .ms-banner h2
+) {
+  color: #fff;
+}
+
+.medshield-root .content #page-overview :is(
+  .ovm-chartcard > .ovm-cardhead p,
+  #overviewSectorComparison > .overview-comparison-head :is(p, .overview-comparison-scope):not(.overview-mapping-badge),
+  #overviewMonthAverageCard > .chart-header .chart-subtitle,
+  #overviewCoverageCard > .chart-header .chart-subtitle,
+  #overviewCalendarCard > .chart-header .chart-subtitle:not(#overviewCalendarNote),
+  #mgmtSummary > .ms-banner :is(.ms-purpose, .ms-date)
+) {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-overview .ovm-chartcard > .ovm-cardhead .ovm-seg {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.medshield-root .content #page-overview .ovm-chartcard > .ovm-cardhead .ovm-seg button {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-overview .ovm-chartcard > .ovm-cardhead .ovm-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: #0f2a44;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner .ms-print {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner .ms-print:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Sales by Area (#page-territory): dark blue section headers + transparent-border tab hover */
+#page-territory .area-task-tabs button:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: rgba(15, 42, 68, 0.38);
+}
+
+.medshield-root .content #page-territory :is(#confirmedAreaReview, #acWhere, #ewWarning) {
+  overflow: hidden;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head,
+.medshield-root .content #page-territory :is(#acWhere, #ewWarning) > .chart-title {
+  background: #0f2a44;
+  color: #fff !important;
+  width: calc(100% + 40px);
+  box-sizing: border-box;
+  margin: -20px -20px 16px !important;
+  padding: 16px 20px;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .chart-title {
+  color: #fff !important;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head p {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls label {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls select {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls select option {
+  background: #0f2a44;
+  color: #fff;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls .btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Inventory Planning (#page-inventory): match Sales by Area tabs (dark active bg + transparent-border hover) */
+#page-inventory .planning-task-tabs {
+  gap: 6px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #a8bdcf;
+  border-radius: 10px;
+}
+
+#page-inventory .planning-task-tabs button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+#page-inventory .planning-task-tabs button[aria-selected="true"] {
+  background: #0f2a44;
+  border-color: #0f2a44;
+  color: #fff;
+  font-weight: 700;
+}
+
+#page-inventory .planning-task-tabs button:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: rgba(15, 42, 68, 0.38);
+}
+
+/* Inventory Planning (#page-inventory): dark blue section headers across all 4 tabs */
+#page-inventory :is(.planning-card, #growthScenario) {
+  --inv-inset: var(--space-5);
+  overflow: hidden;
+}
+
+@media (max-width: 870px) {
+  #page-inventory :is(.planning-card, #growthScenario) {
+    --inv-inset: var(--space-4);
+  }
+}
+
+#page-inventory :is(.planning-card, #growthScenario) > :is(.planning-heading, .growth-header, .sp-head, h2.chart-title) {
+  background: #0f2a44;
+  color: #fff;
+  width: calc(100% + 2 * var(--inv-inset));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--inv-inset)) calc(-1 * var(--inv-inset)) 16px !important;
+  padding: 16px var(--inv-inset);
+}
+
+#page-inventory :is(.planning-card, #growthScenario) > :is(.planning-heading, .growth-header, .sp-head) .chart-title,
+#page-inventory :is(.planning-card, #growthScenario) > h2.chart-title {
+  color: #fff !important;
+}
+
+#page-inventory .sp-head .planning-meta {
+  color: #d5e4ef;
+}
+
+#page-inventory :is(.planning-heading .planning-label, .growth-header .growth-badge) {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+#page-inventory .sp-head label {
+  color: #d5e4ef;
+}
+
+#page-inventory .sp-head select {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+#page-inventory .sp-head select option {
+  background: #0f2a44;
+  color: #fff;
+}
+
+/* Product Sales (#page-products): dark blue section headers + transparent-border tab hover */
+#page-products .pp-tabs button {
+  border: 1px solid transparent;
+}
+
+#page-products .pp-tabs button[aria-selected="true"] {
+  background: #0f2a44;
+  border-color: #0f2a44;
+  color: #fff;
+}
+
+#page-products .pp-tabs button:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: rgba(15, 42, 68, 0.38);
+}
+
+.medshield-root .content #page-products :is(.chart-card, .pp-card):not(#productLookupDetails):not(#caCatalogContext):not(#caAreaProductsContext):not(#productIngredientDetails):not(#productIngredientResearchDetails):not(#productPatternsDetails) {
+  overflow: hidden;
+}
+
+.medshield-root .content #page-products :is(.chart-card, .pp-card):not(#productLookupDetails):not(#caCatalogContext):not(#caAreaProductsContext):not(#productIngredientDetails):not(#productIngredientResearchDetails):not(#productPatternsDetails) > :is(.chart-header, h2, #ppReviewTitle) {
+  background: #0f2a44;
+  color: #fff !important;
+  width: calc(100% + 2 * var(--product-inset, 20px));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--product-inset, 20px)) calc(-1 * var(--product-inset, 20px)) 16px !important;
+  padding: 16px var(--product-inset, 20px);
+}
+
+.medshield-root .content #page-products .chart-header .chart-title {
+  color: #fff !important;
+}
+
+.medshield-root .content #page-products .chart-header .chart-subtitle {
+  color: #d5e4ef !important;
+}
+
+.medshield-root .content #page-products .chart-header :is(label, #productChartCountLabel) {
+  color: #d5e4ef !important;
+}
+
+.medshield-root .content #page-products .chart-header select {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+}
+
+.medshield-root .content #page-products .chart-header select option {
+  background: #0f2a44;
+  color: #fff;
+}
+
+.medshield-root .content #page-products .chart-header :is(.chart-badge, .status-pill, .candidate-badge, [class*="badge"]) {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.38) !important;
+  color: #fde68a !important;
+}
+
+/* Sales Analysis (#page-revenue): dark blue section headers + transparent-border tab hover */
+#page-revenue .sales-output-nav {
+  gap: 6px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #a8bdcf;
+  border-radius: 10px;
+}
+
+#page-revenue .sales-output-nav button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+#page-revenue .sales-output-nav button[aria-selected="true"] {
+  background: #0f2a44;
+  border-color: #0f2a44;
+  color: #fff;
+  font-weight: 700;
+}
+
+#page-revenue .sales-output-nav button:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: rgba(15, 42, 68, 0.38);
+}
+
+.medshield-root .content #page-revenue :is(section.chart-card, div.chart-card, #salesMonthlyPerformance) {
+  --rev-inset: 20px;
+  padding: var(--rev-inset) !important;
+  overflow: hidden;
+}
+
+.medshield-root .content #page-revenue :is(section.chart-card, div.chart-card, #salesMonthlyPerformance) > :is(.ovm-cardhead, .chart-header, .territory-heading, h2.chart-title) {
+  background: #0f2a44;
+  color: #fff !important;
+  width: calc(100% + 2 * var(--rev-inset));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--rev-inset)) calc(-1 * var(--rev-inset)) 16px !important;
+  padding: 16px var(--rev-inset);
+}
+
+.medshield-root .content #page-revenue :is(.ovm-cardhead h2, .chart-header .chart-title, .territory-heading h2) {
+  color: #fff !important;
+}
+
+.medshield-root .content #page-revenue :is(.ovm-cardhead p, .chart-header .chart-subtitle, .territory-heading p, #salesMonthlyPerformance .sales-trend-field > span) {
+  color: #d5e4ef !important;
+}
+
+.medshield-root .content #page-revenue #salesMonthlyPerformance .ovm-cardhead .ovm-seg {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.medshield-root .content #page-revenue #salesMonthlyPerformance .ovm-cardhead .ovm-seg button {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-revenue #salesMonthlyPerformance .ovm-cardhead .ovm-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: #0f2a44;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.medshield-root .content #page-revenue .chart-header .chart-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #fde68a;
 }

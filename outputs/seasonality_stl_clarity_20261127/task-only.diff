@@ -1,0 +1,509 @@
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\docs__CURRENT_STATE.md.before" "b/D:\\Medshield_Main\\docs\\CURRENT_STATE.md"
+index 43c17c8..bb9a0aa 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\docs__CURRENT_STATE.md.before"
++++ "b/D:\\Medshield_Main\\docs\\CURRENT_STATE.md"
+@@ -1,5 +1,13 @@
+ # MedShield Current State
+ 
++## Seasonality STL presentation preserved and explained — 27 November 2026
++
++The Seasonality tab now explains its existing STL analysis through three named sections: long-term sales direction, repeating seasonal pattern, and remaining differences. Recorded/trend and seasonal charts both show the full qualifying timeline by default. The prior single-year pattern list is removed; the rejected calendar-month-average proposal is not implemented. An “Explain a month” example displays the four provider values with explicit plus/minus/equal signs, showing how the three components reconstruct recorded sales. Choosing a source month, including by chart interaction, updates this example without changing history, date scope or export rows. Signed exact amounts remain in titles and the component table; display amounts identify rounding.
++
++Plain explanations beside each chart identify component pesos, the zero reference and the meaning of remaining differences. The unusual-month review retains its chart and source-bound investigation behind one disclosure. Exact values, STL settings, candidate/source metadata, gap/segment boundaries and original all-history CSV remain available. No model fitting, analytical formula, provider input, warehouse/API or publication contract changed.
++
++All 34 distinct scoped synthetic Chromium cases have passing results across the combined/contract run and focused correction; the final four responsive cases also pass after phone equation spacing was tightened. Checks include every plotted component against supplied source rows, independent additive examples with signed/zero values, full-history gaps/adjacent segments, unavailable/invalid inputs, exact export provenance, keyboard controls, chart selection and cross-tab restoration. Types, focused lint, generated-script binding, CSS/whitespace and production build pass. Desktop/phone previews are self-reviewed. Technical verification does not close the user's comprehension acceptance; signed-in/live Gold validation and deployment remain separate. [Evidence, attempts and previews](../outputs/seasonality_stl_clarity_20261127/README.md). This supersedes the 26 November pattern-year presentation below while preserving its dated record.
++
+ ## Seasonality plain-language redesign — 26 November 2026
+ 
+ **Usability remains open:** after reviewing the implemented design, the user reports that they still do not understand it. The technical fixture checks below establish behavior and data handling, not nontechnical comprehension. On 27 November the user rejected the subsequent average-month mockup because it changed the purpose of the Seasonality analysis. That mockup is withdrawn as the proposed replacement. Further presentation work must retain the existing STL decomposition, full qualifying history, source components and distinctions between observed sales, trend, seasonal effect and residual. Simplify labels and explain the additive relationship; do not replace the method with calendar-month averages or silently reduce its history to one year. No application behavior changed during these discussion/mockup turns. [Initial feedback](../outputs/seasonality_usability_feedback_20261126/TURN_RECORD.md) and [method-preservation correction](../outputs/seasonality_method_correction_20261127/TURN_RECORD.md).
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\docs__TESTING.md.before" "b/D:\\Medshield_Main\\docs\\TESTING.md"
+index 4b5587f..43dd5ad 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\docs__TESTING.md.before"
++++ "b/D:\\Medshield_Main\\docs\\TESTING.md"
+@@ -1,5 +1,11 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Seasonality STL clarity — 27 November 2026
++
++From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/seasonality-simple.spec.ts e2e/sales-analysis-readability.spec.ts e2e/growth-simple-workspace.spec.ts e2e/sales-trend-redesign.spec.ts --workers=2` and `node node_modules/@playwright/test/cli.js test e2e/descriptive-chart-integrity.spec.ts e2e/diagnostic-drilldown.spec.ts --grep STL --workers=1`. All 34 distinct cases have passing results across scoped runs: the combined run initially passed 31/32; the full 13-case Seasonality rerun passes after correcting chart-click coordinates/actionability in its fixture. The two STL contract/drilldown cases pass. Four responsive cases pass again after tightening the phone equation layout.
++
++The updated Seasonality suite checks full history in all three component plots, every plotted value against the provider fixture, a gap and an independently fitted adjacent-segment break, signed/zero values, exact source-month titles, global-date independence, source failure, native keyboard controls, CSV metadata/full population and Growth/Sales trend restoration. Hand-worked examples verify `100 + 20 − 5 = 115` and `80 − 10 + 0 = 70` in the UI. The chart interaction uses a canvas-relative click inside the middle month's plot column; earlier attempts used offscreen or boundary coordinates and remain in the evidence. Types, focused lint, script binding, CSS/whitespace and production compilation pass. These checks preserve STL's method; they do not establish user comprehension, live Gold acceptance or a whole-repository pass. [Source identities, commands and previews](../outputs/seasonality_stl_clarity_20261127/README.md).
++
+ ## Seasonality plain-language redesign — 26 November 2026
+ 
+ From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/seasonality-simple.spec.ts e2e/sales-analysis-readability.spec.ts e2e/growth-simple-workspace.spec.ts e2e/sales-trend-redesign.spec.ts --workers=2`, then `node node_modules/@playwright/test/cli.js test e2e/descriptive-chart-integrity.spec.ts e2e/diagnostic-drilldown.spec.ts --grep STL --workers=1`. The 32 distinct cases have passing results: 27 combined cases, two STL contract/drilldown cases, and three added sign/zero cases. The new suite checks four responsive widths, full-width cards, exact per-month effects, a partial year and internal gap, independent full history, keyboard details/exports and source failures. An independent fixture reconciles observed = trend + seasonal + residual; exports retain source components and all-history metadata rather than compact values or the selected pattern year.
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__app__overrides.css.before" "b/D:\\Medshield_Main\\frontend\\app\\overrides.css"
+index e97d5ac..2d3eda1 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__app__overrides.css.before"
++++ "b/D:\\Medshield_Main\\frontend\\app\\overrides.css"
+@@ -3527,53 +3527,47 @@ body.nav-collapsed .nav-evidence-label {
+ }
+ #salesGrowthExports:empty { display: none; }
+ 
+-/* Seasonality: full-width history, one calendar year of readable signed effects. */
++/* Seasonality: preserve STL history; explain its three parts beside each result. */
+ #page-revenue[data-sales-view="seasonality"] #salesBreakdownDetails { display: none !important; }
+ #descriptiveStlPanel { display: grid; gap: 16px; min-width: 0; color: #0f2a44; }
+ .medshield-root #descriptiveStlPanel > h2 { margin: 4px 0 -8px; font-size: 20px; font-weight: 700; }
+ .medshield-root #descriptiveStlPanel > p { margin: 0; line-height: 1.5; font-size: 13px; }
+ #descriptiveStlPanel .stl-scope, #stlStatus { color: #435b73; }
+ #descriptiveStlPanel .stl-evidence { justify-self: start; padding: 5px 10px; border-radius: 6px; background: #fff1d1; color: #785311; font-size: 12px; }
+-.stl-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+-.stl-summary-card, #descriptiveStlPanel .stl-card { min-width: 0; padding: 20px; border: 1px solid #c8d6e5; border-radius: 10px; background: #fff; }
+-.medshield-root #descriptiveStlPanel .stl-summary-card h3 { margin: 0 0 10px; font-size: 14px; }
+-.stl-summary-card strong { display: block; font-size: clamp(25px, 2.5vw, 32px); font-weight: 750; letter-spacing: -.025em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+-.stl-summary-card p, .stl-summary-card small { margin: 8px 0 0; color: #435b73; font-size: 12px; line-height: 1.5; }
+-.stl-summary-card small { display: block; }
+-#stlHighValue { color: #0f766e; } #stlLowValue { color: #b4462f; }
++#descriptiveStlPanel .stl-card { min-width: 0; padding: 20px; border: 1px solid #c8d6e5; border-radius: 10px; background: #fff; }
+ .medshield-root #descriptiveStlPanel .stl-card h3 { margin: 0; font-size: 18px !important; font-weight: 700; line-height: 1.4; }
+ #descriptiveStlPanel .stl-card > p { margin: 8px 0 16px; font-size: 13px; line-height: 1.5; color: #435b73; }
+-.medshield-root .content #descriptiveStlPanel .stl-trend-wrap { height: 340px !important; background: #fff !important; border: 0 !important; padding: 0 !important; }
+-.stl-pattern-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+-.stl-pattern-head label { display: flex; gap: 8px; align-items: center; font-size: 13px; white-space: nowrap; }
+-.stl-pattern-head select { padding: 8px 28px 8px 10px; min-height: 40px; color: #0f2a44; border: 1px solid #b7cbdc; border-radius: 6px; background: #fff; font: inherit; }
+-#descriptiveStlPanel #stlPatternScope { margin-bottom: 6px; }
+-#descriptiveStlPanel .stl-pattern-guide { margin-top: 0; }
+-#stlMonthlyPattern { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+-#stlMonthlyPattern li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 112px; align-items: center; gap: 14px; min-height: 34px; font-size: 13px; }
+-#stlMonthlyPattern strong { text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+-.stl-pattern-track { display: block; position: relative; height: 14px; background: #edf2f7; border-radius: 3px; }
+-.stl-pattern-track::before { content: ''; position: absolute; left: clamp(0%, var(--zero), calc(100% - 1px)); top: -4px; bottom: -4px; width: 1px; background: #8193a6; }
+-.stl-pattern-track i { position: absolute; display: block; height: 100%; background: #0f766e; border-radius: 2px; }
+-#stlMonthlyPattern [data-state="negative"] i { background: #b4462f; }
+-#stlMonthlyPattern [data-state="positive"] strong { color: #0f766e; }
+-#stlMonthlyPattern [data-state="negative"] strong { color: #b4462f; }
+-#stlMonthlyPattern [data-state="missing"] { color: #607184; }
+-#stlMonthlyPattern [data-state="missing"] strong { font-size: 11px; font-weight: 400; }
+-#stlMonthlyPattern [data-state="missing"] .stl-pattern-track { background: repeating-linear-gradient(135deg,#f3f6f9,#f3f6f9 4px,#e8eef4 4px,#e8eef4 5px); }
+-#stlMonthlyPattern [data-state="zero"] .stl-pattern-track::after { content: ''; position: absolute; left: clamp(0%, var(--zero), calc(100% - 4px)); top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #435b73; }
++.medshield-root .content #descriptiveStlPanel :is(.stl-trend-wrap, .stl-component-wrap) { height: 320px !important; background: #fff !important; border: 0 !important; padding: 0 !important; }
++#stlReadingGuide { max-width: 95ch; }
++.stl-example-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
++.stl-example-head label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
++.stl-example-head select { max-width: 100%; padding: 8px 28px 8px 10px; min-height: 40px; color: #0f2a44; border: 1px solid #b7cbdc; border-radius: 6px; background: #fff; font: inherit; }
++.stl-equation { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; margin-block: 22px 18px; }
++.stl-equation > div { min-width: 0; }
++.stl-equation h4 { font-size: 12px; line-height: 1.5; font-weight: 500; margin: 0 0 6px; color: #435b73; }
++.stl-equation strong { font-size: clamp(18px, 2vw, 25px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
++.stl-equation > span { font-size: 20px; color: #607184; }
++.stl-equation > div:last-child { border-left: 2px solid #b9cede; padding-left: 14px; }
++#descriptiveStlPanel .stl-example-help { font-size: 12px; margin: 0; }
++.stl-zero-guide { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; font-weight: 600; margin: 8px 0; }
++#descriptiveStlPanel .stl-component-warning { font-size: 12px; color: #435b73; }
++#descriptiveStlPanel #stlUnusualCard > .analytical-finding { font-size: 13px; font-weight: 500; }
++#stlResidualDetail > summary { padding: 10px 0; color: #1e5aa8; font-size: 13px; font-weight: 600; cursor: pointer; }
++#stlResidualDetail .btn { margin-block: 8px 12px; }
+ #descriptiveStlPanel .stl-more { border: 1px solid #c8d6e5; border-radius: 9px; background: #fff; padding: 0 20px; min-width: 0; }
+ #descriptiveStlPanel .stl-more > summary { padding: 18px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
+ #descriptiveStlPanel .stl-more > :not(summary) { margin: 0 0 16px; }
+ #descriptiveStlPanel :is(select, button, summary, [tabindex="0"]):focus-visible { outline: 3px solid #f4be47; outline-offset: 3px; }
+ #salesSeasonalityNotes #salesSupportingEvidence { padding: 0 !important; border: 0; box-shadow: none; }
+ @media (max-width: 760px) {
+-  .stl-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+-  .stl-summary-card, #descriptiveStlPanel .stl-card { padding: 16px; }
+-  .medshield-root .content #descriptiveStlPanel .stl-trend-wrap { height: 290px !important; }
+-  #stlMonthlyPattern li { grid-template-columns: 72px minmax(0, 1fr) 86px; gap: 8px; font-size: 12px; min-height: 38px; }
+-  #stlMonthlyPattern strong { font-size: 12px; }
+-  #stlMonthlyPattern [data-state="missing"] strong { font-size: 10px; }
++  #descriptiveStlPanel .stl-card { padding: 16px; }
++  .medshield-root .content #descriptiveStlPanel :is(.stl-trend-wrap, .stl-component-wrap) { height: 280px !important; }
++  .stl-equation { grid-template-columns: 14px minmax(0,1fr); gap: 14px 8px; margin-block: 18px; }
++  .stl-equation > div { grid-column: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
++  .stl-equation h4 { margin: 0; max-width: 50%; }
++  .stl-equation > span { grid-column: 1; line-height: 1; align-self: center; }
++  .stl-equation > div:last-child { border-left: 0; border-top: 1px solid #b9cede; padding: 12px 0 0; }
++  .stl-equation strong { font-size: 22px; }
+   #descriptiveStlPanel .stl-more { padding-inline: 16px; }
+ }
+ 
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__descriptive-chart-integrity.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\descriptive-chart-integrity.spec.ts"
+index acc0afc..ea79fa4 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__descriptive-chart-integrity.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\descriptive-chart-integrity.spec.ts"
+@@ -213,9 +213,9 @@ test('STL breaks gaps, explains full-history components, and keeps export free o
+   expect(plots[1].values).toEqual([2,null,3])
+   await expect(page.locator('#descriptiveStlPanel')).toContainText('Independent of the date filter')
+   await expect(page.locator('#descriptiveStlPanel')).toContainText('Largest unusual difference')
+-  await expect(page.locator('#stlMonthlyPattern li')).toHaveCount(12)
++  await expect(page.locator('#stlExampleMonth option')).toHaveCount(2)
+   await page.locator('#stlComponentDetails > summary').click()
+-  await expect(page.locator('#stlComponentDetails canvas')).toBeVisible()
++  await expect(page.locator('#stlSeasonalChart')).toBeVisible()
+   await page.locator('#stlResidualDetail summary').click()
+   await expect(page.locator('#stlResidualDetail canvas')).toBeVisible()
+   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export STL components'}).click()
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__sales-analysis-readability.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\sales-analysis-readability.spec.ts"
+index cb3c957..220c958 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__sales-analysis-readability.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\sales-analysis-readability.spec.ts"
+@@ -117,8 +117,8 @@ test('seasonal charts retain their components while method and source notes stay
+   await page.locator('[data-sales-output-tab="seasonality"]').click()
+   const panel = page.locator('#descriptiveStlPanel')
+   await expect(panel.locator('.stl-trend-wrap canvas')).toBeVisible()
+-  await expect(panel.locator('#stlMonthlyPattern li')).toHaveCount(12)
+-  await expect(panel.locator('#stlLatestTrend')).toHaveAttribute('title', '₱134')
++  await expect(panel.locator('#stlSeasonalChart')).toBeVisible()
++  await expect(panel.locator('[data-stl-part="trend"]')).toHaveAttribute('title', '₱134.00')
+   await expect(panel.locator('#stlComponentDetails')).not.toHaveAttribute('open')
+   await panel.locator('#stlComponentDetails > summary').click()
+   await expect(panel).toContainText('no change across a break is inferred')
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__seasonality-simple.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\seasonality-simple.spec.ts"
+index cb71cdd..59eab29 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__e2e__seasonality-simple.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\seasonality-simple.spec.ts"
+@@ -20,7 +20,7 @@ const fixture: StlResponse = {
+ }
+ async function open(page: Page, width = 1440, data: unknown = fixture, unavailable = false) {
+   await page.setViewportSize({ width, height: 1050 })
+-  await page.clock.setFixedTime(new Date('2026-11-26T04:00:00Z'))
++  await page.clock.setFixedTime(new Date('2026-11-27T04:00:00Z'))
+   await mountDashboardHarness(page, { '/api/seasonality/stl': unavailable ? undefined : data })
+   await page.evaluate(() => (window as any).showPage('revenue'))
+   await page.locator('[data-sales-output-tab="seasonality"]').click()
+@@ -31,35 +31,40 @@ for (const width of [1440, 824, 390, 320]) {
+     await open(page, width)
+     await expect(page.locator('#stlStatus')).toContainText('80 months analyzed · Jan 2020–Sep 2026')
+     await expect(page.locator('#descriptiveStlPanel .stl-evidence')).toHaveText('Historical estimate · Under review · Not a forecast')
+-    await expect(page.locator('#stlLatestTrend')).toHaveText('₱1.8M')
+-    await expect(page.locator('#stlHighValue')).toHaveAttribute('title', '₱500,000')
+-    await expect(page.locator('#stlHighMonth')).toHaveText('September 2026')
+-    await expect(page.locator('#stlLowValue')).toHaveAttribute('title', '-₱200,000')
+-    await expect(page.locator('#stlLowMonth')).toHaveText('May 2026')
+-    await expect(page.locator('#stlMonthlyPattern li')).toHaveCount(12)
+-    await expect(page.locator('#stlMonthlyPattern [data-state="missing"]')).toHaveCount(3)
+-    await expect(page.locator('#stlMonthlyPattern [data-period="2026-02"]')).toHaveAttribute('data-state', 'zero')
++    await expect(page.locator('#stlReadingGuide')).toContainText('Together, they add back to recorded sales')
++    await expect(page.locator('#stlMonthExample [data-stl-part="trend"]')).toHaveText('₱1.8M')
++    await expect(page.locator('#stlMonthExample [data-stl-part="observed"]')).toHaveAttribute('title', '₱2,320,000.00')
++    await expect(page.locator('#stlPatternYear')).toHaveCount(0)
++    await expect(page.locator('#stlMonthlyPattern')).toHaveCount(0)
++    await expect(page.locator('#stlTrendChart')).toBeVisible()
++    await expect(page.locator('#stlSeasonalChart')).toBeVisible()
++    await expect(page.locator('#stlPatternCard')).toContainText('not monthly sales totals or changes from last year')
++    await expect(page.locator('#stlUnusualCard')).toContainText('does not prove a cause or an error')
+     for (const id of ['#stlResidualDetail', '#stlComponentDetails', '#salesSeasonalityNotes']) await expect(page.locator(id)).not.toHaveAttribute('open')
+     await expect(page.locator('#salesBreakdownDetails')).toBeHidden()
+     await expect(page.locator('#salesSupportingEvidence')).toBeHidden()
+     await expect(page.locator('#salesGrowthFilters')).toBeHidden()
+-    const rects = await page.evaluate(() => ['#descriptiveStlPanel', '#stlTrendCard', '#stlPatternCard'].map(selector => {
++    const rects = await page.evaluate(() => ['#descriptiveStlPanel', '#stlMonthExample', '#stlTrendCard', '#stlPatternCard', '#stlUnusualCard'].map(selector => {
+       const r = document.querySelector(selector)!.getBoundingClientRect(); return { width: r.width, y: r.y, height: r.height }
+     }))
+-    expect(rects[1].width).toBe(rects[0].width); expect(rects[2].width).toBe(rects[0].width)
+-    expect(rects[2].y).toBeGreaterThanOrEqual(rects[1].y + rects[1].height)
+-    const rows = await page.locator('#stlMonthlyPattern li').evaluateAll(nodes => nodes.map(node => {
+-      const r = node.getBoundingClientRect(); return { left: r.left, right: r.right, height: r.height, scroll: node.scrollWidth - node.clientWidth }
+-    }))
+-    rows.forEach(row => { expect(row.right).toBeLessThanOrEqual(width); expect(row.left).toBeGreaterThanOrEqual(0); expect(row.height).toBeGreaterThanOrEqual(34); expect(row.scroll).toBeLessThanOrEqual(1) })
++    rects.slice(1).forEach((rect, index) => {
++      expect(rect.width).toBe(rects[0].width)
++      if (index) expect(rect.y).toBeGreaterThanOrEqual(rects[index].y + rects[index].height)
++    })
++    const plot = await page.locator('#stlSeasonalChart').evaluate(canvas => {
++      const chart = (window as any).Chart.getChart(canvas)
++      return { labels: chart.data.labels, data: chart.data.datasets[0].data }
++    })
++    expect(plot.labels).toHaveLength(81); expect(plot.labels[0]).toBe('2020-01'); expect(plot.labels.at(-1)).toBe('2026-09')
++    expect(plot.data[plot.labels.indexOf('2023-02')]).toBeNull()
+     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+     await page.screenshot({ path: info.outputPath(`seasonality-${width}.png`), fullPage: true })
+-    const year = page.locator('#stlPatternYear')
+-    await year.focus(); await year.press('End')
+-    await expect(year).toHaveValue('2020'); await expect(year).toBeFocused()
+-    await expect(page.locator('#stlPatternScope')).toContainText('2020 · 12 of 12 months fitted')
+-    await expect(page.locator('#stlHighMonth')).toHaveText('December 2020')
++    const month = page.locator('#stlExampleMonth')
++    await month.focus(); await month.press('Home')
++    await expect(month).toHaveValue('2020-01'); await expect(month).toBeFocused()
++    await expect(page.locator('[data-stl-part="trend"]')).toHaveAttribute('title', '₱1,000,000.00')
++    expect(await page.locator('#stlSeasonalChart').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual(plot.data)
+     await page.locator('#salesSeasonalityNotes > summary').press('Enter')
+     await expect(page.locator('#salesSupportingEvidence')).toBeVisible()
+     await page.locator('[data-sales-output-tab="growth"]').click()
+@@ -69,7 +74,7 @@ for (const width of [1440, 824, 390, 320]) {
+   })
+ }
+ 
+-test('year selection retains exact signed components and history keeps its gaps independently of date filters', async ({ page }) => {
++test('a source-month example preserves every supplied component and all-history charts/CSV stay independent of date filters', async ({ page }) => {
+   await open(page)
+   const before = await page.locator('#stlTrendCard canvas').evaluate(canvas => {
+     const chart = (window as any).Chart.getChart(canvas)
+@@ -77,16 +82,22 @@ test('year selection retains exact signed components and history keeps its gaps
+   })
+   const gap = before.labels.indexOf('2023-02')
+   expect(before.data.map((d: Array<number | null>) => d[gap])).toEqual([null, null]); expect(before.gaps).toEqual([false, false])
+-  await page.locator('#stlPatternYear').selectOption('2023')
+-  await expect(page.locator('#stlMonthlyPattern [data-period="2023-02"]')).toContainText('No fitted value')
+-  for (const row of fixture.rows.filter(row => row.period.startsWith('2023'))) await expect(page.locator(`[data-period="${row.period}"] strong`)).toHaveAttribute('title', row.seasonal.toLocaleString('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }))
++  // Independently look up the supplied row at every plotted date; no averaging, new fit or truncation.
++  const expected = (key: 'observed' | 'trend' | 'seasonal' | 'residual') => before.labels.map((period: string) => fixture.rows.find(row => row.period === period)?.[key] ?? null)
++  expect(before.data).toEqual([expected('observed'), expected('trend')])
++  for (const key of ['seasonal', 'residual'] as const) expect(await page.locator(key === 'seasonal' ? '#stlSeasonalChart' : '#stlResidualChart').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual(expected(key))
++  await expect(page.locator('#stlExampleMonth option[value="2023-02"]')).toHaveCount(0)
++  for (const row of fixture.rows.filter(row => row.period.startsWith('2026'))) {
++    await page.locator('#stlExampleMonth').selectOption(row.period)
++    for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const) await expect(page.locator(`[data-stl-part="${key}"]`)).toHaveAttribute('title', row[key].toLocaleString('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 2, maximumFractionDigits: 2 }))
++  }
+   await page.evaluate(async () => { const app = window as any; app.setCustomDateRange('2025-01-01', '2025-03-31'); app.setDescriptivePeriod('custom', false); app.setDescriptiveGranularity('monthly'); await new Promise(requestAnimationFrame) })
+-  await expect(page.locator('#stlPatternYear')).toHaveValue('2023')
++  await expect(page.locator('#stlExampleMonth')).toHaveValue('2026-09')
+   expect(await page.locator('#stlTrendCard canvas').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual(before.data[0])
+   await page.locator('#stlComponentDetails > summary').focus()
+   await expect(page.locator('#stlComponentDetails > summary')).toBeFocused()
+   await page.locator('#stlComponentDetails > summary').press('Enter')
+-  await expect(page.locator('#stlComponentDetails canvas')).toBeVisible()
++  await expect(page.locator('#stlComponentDetails')).toHaveJSProperty('open', true)
+   await page.locator('#stlResidualDetail > summary').press('Enter')
+   await expect(page.locator('#stlResidualDetail canvas')).toBeVisible()
+   const download = page.waitForEvent('download')
+@@ -104,16 +115,53 @@ for (const mode of ['unavailable', 'empty', 'invalid']) test(`Seasonality ${mode
+   await open(page, 390, mode === 'empty' ? { ...fixture, rows: [] } : { ...fixture, rows: [{ ...fixture.rows[0], seasonal: null }] }, mode === 'unavailable')
+   await expect(page.locator('#descriptiveStlPanel [role="status"]')).toContainText('Seasonal analysis is unavailable')
+   await expect(page.locator('#descriptiveStlPanel canvas')).toHaveCount(0)
+-  await expect(page.locator('#stlMonthlyPattern')).toHaveCount(0)
+-  await expect(page.locator('#stlLatestTrend')).toHaveCount(0)
++  await expect(page.locator('#stlMonthExample')).toHaveCount(0)
+ })
+ 
+-for (const values of [[0, 0], [10, 20], [-5, -10]]) test(`seasonal summaries respect the sign of ${values.join(', ')} without inventing a lift or dip`, async ({ page }) => {
++for (const values of [[0, 0], [10, 20], [-5, -10]]) test(`source-month explanation preserves the sign and zero in ${values.join(', ')}`, async ({ page }) => {
+   const rows = values.map((seasonal, index) => ({ period: `2025-0${index + 1}`, observed: 100 + seasonal, trend: 100, seasonal, residual: 0, segment_start: '2025-01', segment_end: '2025-02' }))
+   await open(page, 390, { ...fixture, rows })
+-  await expect(page.locator('#stlHighValue')).toHaveText(Math.max(...values) > 0 ? '+₱20' : 'None')
+-  await expect(page.locator('#stlLowValue')).toHaveText(Math.min(...values) < 0 ? '−₱10' : 'None')
+-  await expect(page.locator('#stlMonthlyPattern [data-state="missing"]')).toHaveCount(10)
+-  const fills = await page.locator('#stlMonthlyPattern .stl-pattern-track i').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).style.width))
+-  expect(fills.every(value => !value.includes('NaN') && Number.parseFloat(value) >= 0 && Number.parseFloat(value) <= 100)).toBe(true)
++  await expect(page.locator('[data-stl-part="seasonal"]')).toHaveText(values[1] === 0 ? '₱0' : values[1] < 0 ? '₱10' : '₱20')
++  await expect(page.locator('[data-stl-operator="seasonal"]')).toHaveText(values[1] < 0 ? '−' : '+')
++  expect(await page.locator('#stlSeasonalChart').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual(values)
++  await expect(page.locator('#stlExampleMonth option')).toHaveCount(2)
++})
++
++test('the displayed parts reconstruct a hand-worked recorded sale; seasonal plot selection only changes the example', async ({ page }) => {
++  // 100 + 20 - 5 = 115, and 80 - 10 + 0 = 70. Components are not averaged or re-estimated.
++  const rows = [
++    { period: '2025-01', observed: 115, trend: 100, seasonal: 20, residual: -5, segment_start: '2025-01', segment_end: '2025-03' },
++    { period: '2025-02', observed: 70, trend: 80, seasonal: -10, residual: 0, segment_start: '2025-01', segment_end: '2025-03' },
++    { period: '2025-03', observed: 127, trend: 120, seasonal: 5, residual: 2, segment_start: '2025-01', segment_end: '2025-03' },
++  ]
++  await open(page, 1440, { ...fixture, rows })
++  await page.locator('#stlExampleMonth').selectOption('2025-01')
++  await expect(page.locator('.stl-equation strong')).toHaveText(['₱100', '₱20', '₱5', '₱115'])
++  await expect(page.locator('.stl-equation > span')).toHaveText(['+', '−', '='])
++  await page.locator('#stlSeasonalChart').scrollIntoViewIfNeeded()
++  const point = await page.locator('#stlSeasonalChart').evaluate(canvas => {
++    const chart = (window as any).Chart.getChart(canvas)
++    return { x: chart.scales.x.getPixelForValue(1), y: (chart.chartArea.top + chart.chartArea.bottom) / 2 }
++  })
++  await page.locator('#stlSeasonalChart').click({ position: point })
++  await expect(page.locator('#stlExampleMonth')).toHaveValue('2025-02')
++  await expect(page.locator('.stl-equation strong')).toHaveText(['₱80', '₱10', '₱0', '₱70'])
++  await expect(page.locator('.stl-equation > span')).toHaveText(['−', '+', '='])
++  expect(await page.locator('#stlSeasonalChart').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual([20, -10, 5])
++})
++
++test('independently fitted adjacent segments keep a break in every component', async ({ page }) => {
++  const rows = [
++    { period: '2025-01', observed: 115, trend: 100, seasonal: 20, residual: -5, segment_start: '2025-01', segment_end: '2025-01' },
++    { period: '2025-02', observed: 70, trend: 80, seasonal: -10, residual: 0, segment_start: '2025-02', segment_end: '2025-02' },
++  ]
++  await open(page, 390, { ...fixture, rows })
++  const data = await page.locator('#descriptiveStlPanel canvas').evaluateAll(nodes => nodes.map(canvas => {
++    const chart = (window as any).Chart.getChart(canvas)
++    return { labels: chart.data.labels, values: chart.data.datasets[0].data, span: chart.data.datasets[0].spanGaps }
++  }))
++  expect(data.map(chart => chart.labels)).toEqual(Array(3).fill(['2025-01', 'Segment boundary', '2025-02']))
++  expect(data.map(chart => chart.values)).toEqual([[115, null, 70], [20, null, -10], [-5, null, 0]])
++  expect(data.map(chart => chart.span)).toEqual([false, false, false])
++  await expect(page.locator('#stlExampleMonth option')).toHaveCount(2)
+ })
+diff --git "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__services__api__stl-panel.ts.before" "b/D:\\Medshield_Main\\frontend\\services\\api\\stl-panel.ts"
+index 244cf6d..3064c8f 100644
+--- "a/D:\\Medshield_Main\\outputs\\seasonality_stl_clarity_20261127\\frontend__services__api__stl-panel.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\services\\api\\stl-panel.ts"
+@@ -24,7 +24,7 @@ export function installStlPanel(root: HTMLElement): () => void {
+   if (!host) return () => {}
+   const section = document.createElement('section')
+   section.className = 'seasonality-workspace'; section.id = 'descriptiveStlPanel'
+-  const title = document.createElement('h2'); title.textContent = 'Understand the seasonal pattern'
++  const title = document.createElement('h2'); title.textContent = 'Understand the ups and downs in sales'
+   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Loading historical sales patterns…'
+   section.append(title, status); host.append(section)
+   const controller = new AbortController()
+@@ -40,11 +40,11 @@ export function installStlPanel(root: HTMLElement): () => void {
+       const end = new Date(Date.UTC(Number(period.slice(0,4)), Number(period.slice(5,7)), 0)).toISOString().slice(0,10)
+       window.dispatchEvent(new CustomEvent('medshield:diagnostic-open', { detail: { start_date: period + '-01', end_date: end, label: 'STL residual period ' + period, expected_release: data.release } }))
+     }
+-    const money = (value: number) => value.toLocaleString('en-PH', {style:'currency',currency:'PHP',maximumFractionDigits:0})
++    const money = (value: number) => value.toLocaleString('en-PH', {style:'currency',currency:'PHP',minimumFractionDigits:2,maximumFractionDigits:2})
+     const month = (period: string, full = false) => /^\d{4}-\d{2}$/.test(period) ? new Intl.DateTimeFormat('en-PH', { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(period + '-01T00:00:00Z')) : period
+     const compact = (value: number) => (value < 0 ? '−' : '') + '₱' + Math.abs(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 2 })
+     const scope = document.createElement('p'); scope.className = 'stl-scope'; scope.id = 'stlScope'
+-    scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full fitted history · Independent of date and financial filters':'Full fitted history · Independent of the date filter'
++    scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full qualifying history · Independent of date and financial filters':'Full qualifying history · Independent of the date filter'
+     section.insertBefore(scope, status)
+     status.id = 'stlStatus'
+     status.textContent = `${view.rows.length} months analyzed · ${month(view.rows[0].period)}–${month(view.latest.period)}. Missing months are not filled.`+(data.coverage?.missing_source_months.length?` ${data.coverage.missing_source_months.length} gaps in the source history.`:'')
+@@ -56,22 +56,38 @@ export function installStlPanel(root: HTMLElement): () => void {
+     methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Itemized sales only; contracts excluded. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
+     methodology.append(methodologyHeading, methodologyText)
+     methodologyText.textContent += ' Breaks separate missing months or independently fitted segments; no change across a break is inferred.'
+-    const overview = document.createElement('div'); overview.className = 'stl-summary'
+-    overview.innerHTML = '<div class="stl-summary-card"><h3>Underlying monthly sales</h3><strong id="stlLatestTrend"></strong><p id="stlLatestMonth"></p><small>Smoothed sales direction, without seasonal ups and downs.</small></div><div class="stl-summary-card"><h3>Largest seasonal lift</h3><strong id="stlHighValue"></strong><p id="stlHighMonth"></p></div><div class="stl-summary-card"><h3>Largest seasonal dip</h3><strong id="stlLowValue"></strong><p id="stlLowMonth"></p></div>'
+-    overview.querySelector('#stlLatestTrend')!.textContent = compact(view.latest.trend)
+-    overview.querySelector<HTMLElement>('#stlLatestTrend')!.title = money(view.latest.trend)
+-    overview.querySelector('#stlLatestMonth')!.textContent = month(view.latest.period, true) + ' · Latest fitted month'
+-    section.append(overview)
++    const intro = document.createElement('p'); intro.id = 'stlReadingGuide'
++    intro.textContent = 'Recorded sales are split into three parts: the long-term direction, a repeating seasonal pattern, and the remaining difference. Together, they add back to recorded sales.'
++    section.append(intro)
++    const example = document.createElement('section'); example.id = 'stlMonthExample'; example.className = 'stl-card'
++    example.setAttribute('aria-label', 'See how the three parts add up for one recorded month')
++    example.innerHTML = '<div class="stl-example-head"><h3>See how the parts add up</h3><label for="stlExampleMonth">Explain a month <select id="stlExampleMonth"></select></label></div><div class="stl-equation" aria-live="polite"><div><h4>Long-term direction</h4><strong data-stl-part="trend"></strong></div><span data-stl-operator="seasonal">+</span><div><h4>Repeating pattern</h4><strong data-stl-part="seasonal"></strong></div><span data-stl-operator="residual">+</span><div><h4>Remaining difference</h4><strong data-stl-part="residual"></strong></div><span>=</span><div><h4>Recorded sales</h4><strong data-stl-part="observed"></strong></div></div><p class="stl-example-help">A minus sign means subtract that part. Figures are rounded for display; exact amounts are available below. This example does not change the full-history charts.</p>'
++    const monthSelect = example.querySelector<HTMLSelectElement>('#stlExampleMonth')!
++    view.rows.forEach(row => monthSelect.add(new Option(month(row.period, true), row.period)))
++    const explain = (period: string) => {
++      const row = view.rows.find(item => item.period === period)
++      if (!row) return
++      monthSelect.value = period
++      for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const) {
++        const node = example.querySelector<HTMLElement>('[data-stl-part="' + key + '"]')!
++        const contribution = key === 'seasonal' || key === 'residual'
++        node.textContent = compact(contribution ? Math.abs(row[key]) : row[key])
++        node.title = money(row[key])
++        if (contribution) example.querySelector('[data-stl-operator="' + key + '"]')!.textContent = row[key] < 0 ? '−' : '+'
++      }
++    }
++    monthSelect.addEventListener('change', () => explain(monthSelect.value))
++    explain(view.latest.period); section.append(example)
+     const trendMain = document.createElement('section'); trendMain.className = 'stl-card'; trendMain.id = 'stlTrendCard'
+-    const trendHeading = document.createElement('h3'); trendHeading.textContent = 'How have sales changed over time?'
++    const trendHeading = document.createElement('h3'); trendHeading.textContent = '1. Long-term sales direction'
+     const trendNote = document.createElement('p'); trendNote.className = 'chart-subtitle'
+-    trendNote.textContent = 'Recorded sales show the monthly ups and downs. The underlying direction smooths them out.'
++    trendNote.textContent = 'The gray line shows recorded monthly sales. The blue line smooths the ups and downs to show the longer-term direction.'
+     trendMain.append(trendHeading, trendNote); section.append(trendMain)
+-    const compactMoney = (value: string | number) => '₱' + Number(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 1 })
++    const compactMoney = (value: string | number) => compact(Number(value))
+     const chartOptions = {
+       responsive: true, maintainAspectRatio: false, animation: false as const,
+       interaction: { mode: 'index' as const, intersect: false },
+-      onClick: (_: unknown, elements: { index: number }[]) => { if (elements[0]) investigate(view.labels[elements[0].index]) },
++      onClick: (_: unknown, elements: { index: number }[]) => { if (elements[0]) explain(view.labels[elements[0].index]) },
+       plugins: { legend: { align: 'start' as const, labels: { boxWidth: 16, padding: 16, font: { size: 12 } } },
+         tooltip: { callbacks: { title: (items: { label: string }[]) => month(items[0]?.label ?? ''), label: (context: { dataset: { label?: string }; raw: unknown }) => (context.dataset.label || '') + ': ' + (context.raw == null ? 'No fitted value' : money(Number(context.raw))) } } },
+       scales: { x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, minRotation: 0,
+@@ -82,80 +98,44 @@ export function installStlPanel(root: HTMLElement): () => void {
+         y: { beginAtZero: true, ticks: { callback: compactMoney, maxTicksLimit: 5 }, title: { display: true, text: 'Net sales (₱)' } } },
+     }
+     const wrapper = document.createElement('div'); wrapper.className = 'chart-wrap stl-trend-wrap'
+-    const canvas = document.createElement('canvas'); canvas.setAttribute('aria-label', 'Recorded sales and underlying direction over the full fitted history; exact values in Exact values and calculation'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
++    const canvas = document.createElement('canvas'); canvas.id = 'stlTrendChart'; canvas.setAttribute('aria-label', 'Recorded sales and long-term direction over the full qualifying history; exact values in Exact values and calculation'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
+     charts.push(new Chart(canvas, { type: 'line', data: { labels: view.labels, datasets: [
+       { label: 'Recorded sales', data: view.observed, borderColor: '#8094AA', borderWidth: 1.3, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+-      { label: 'Underlying direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
++      { label: 'Long-term direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+     ] }, options: chartOptions }))
+     const pattern = document.createElement('section'); pattern.className = 'stl-card'; pattern.id = 'stlPatternCard'
+-    pattern.innerHTML = '<div class="stl-pattern-head"><h3>How does the monthly pattern affect sales?</h3><label for="stlPatternYear">Pattern year <select id="stlPatternYear"></select></label></div><p id="stlPatternScope" aria-live="polite"></p><p class="stl-pattern-guide">Plus (+) means a seasonal lift. Minus (−) means a seasonal dip. These are estimates of past patterns.</p><ul id="stlMonthlyPattern" aria-label="Estimated seasonal effect by calendar month"></ul>'
+-    const yearSelect = pattern.querySelector<HTMLSelectElement>('#stlPatternYear')!
+-    const years = [...new Set(view.rows.map(row => row.period.slice(0, 4)))].reverse()
+-    years.forEach(year => yearSelect.add(new Option(year, year)))
+-    const renderPattern = () => {
+-      const rows = view.rows.filter(row => row.period.startsWith(yearSelect.value + '-'))
+-      const high = rows.reduce((best, row) => row.seasonal > best.seasonal ? row : best)
+-      const low = rows.reduce((best, row) => row.seasonal < best.seasonal ? row : best)
+-      for (const [key, row, present] of [['High', high, high.seasonal > 0], ['Low', low, low.seasonal < 0]] as const) {
+-        const value = overview.querySelector<HTMLElement>('#stl' + key + 'Value')!
+-        value.textContent = present ? (row.seasonal > 0 ? '+' : '') + compact(row.seasonal) : 'None'
+-        value.title = present ? money(row.seasonal) : 'No seasonal ' + (key === 'High' ? 'lift' : 'dip') + ' in ' + yearSelect.value
+-        overview.querySelector('#stl' + key + 'Month')!.textContent = present ? month(row.period, true) : yearSelect.value + ' · Fitted months only'
+-      }
+-      pattern.querySelector('#stlPatternScope')!.textContent = yearSelect.value + ' · ' + rows.length + ' of 12 months fitted · Estimated effect on net sales (₱)'
+-      const list = pattern.querySelector('#stlMonthlyPattern')!; list.replaceChildren()
+-      const minimum = Math.min(0, ...rows.map(row => row.seasonal)), maximum = Math.max(0, ...rows.map(row => row.seasonal)), span = maximum - minimum || 1
+-      for (let index = 1; index <= 12; index++) {
+-        const period = yearSelect.value + '-' + String(index).padStart(2, '0'), row = rows.find(item => item.period === period)
+-        const item = document.createElement('li'); item.dataset.period = period
+-        const label = document.createElement('span'); label.textContent = month(period, true).replace(/ \d{4}$/, '')
+-        const amount = document.createElement('strong'); amount.textContent = row ? (row.seasonal > 0 ? '+' : '') + compact(row.seasonal) : 'No fitted value'
+-        if (row) amount.title = money(row.seasonal)
+-        const track = document.createElement('span'); track.className = 'stl-pattern-track'; track.setAttribute('aria-hidden', 'true')
+-        track.style.setProperty('--zero', `${100 * -minimum / span}%`)
+-        item.dataset.state = !row ? 'missing' : row.seasonal === 0 ? 'zero' : row.seasonal < 0 ? 'negative' : 'positive'
+-        if (row) {
+-          const fill = document.createElement('i'); fill.style.left = `${100 * (Math.min(0, row.seasonal) - minimum) / span}%`; fill.style.width = `${100 * Math.abs(row.seasonal) / span}%`; track.append(fill)
+-        }
+-        item.append(label, track, amount); list.append(item)
+-      }
+-    }
+-    yearSelect.addEventListener('change', renderPattern); renderPattern(); section.append(pattern)
++    pattern.innerHTML = '<h3>2. Repeating seasonal pattern</h3><p>The repeating part estimated from past sales, after allowing for the long-term direction.</p><div class="stl-zero-guide"><span>Above ₱0: adds to the long-term direction</span><span>Below ₱0: subtracts from it</span></div><p class="stl-component-warning">These amounts are one part of sales, not monthly sales totals or changes from last year.</p>'
++    section.append(pattern)
+     const exact = document.createElement('details'); exact.id = 'stlComponentDetails'; exact.className = 'stl-more'
+     const exactHeading = document.createElement('summary'); exactHeading.textContent = 'Exact values & calculation'
+     exact.append(exactHeading)
+     exact.addEventListener('toggle', () => { if (exact.open) charts.forEach(chart => chart.resize()) })
+-    section.append(exact)
+     for (const [key, label, color] of [['seasonal', 'Seasonal component (₱)', '#0F766E'], ['residual', 'Residual (₱)', '#64748B']] as const) {
+-      const heading = document.createElement('h3'); heading.textContent = key === 'seasonal'
+-        ? 'Repeating monthly pattern'
+-        : 'Unusual periods — residual component'
+       const note = document.createElement('p'); note.className = 'analytical-finding'
+       note.textContent = key === 'seasonal'
+-        ? `Monthly pattern ranges from ${money(view.low.seasonal)} (${view.low.period}) to ${money(view.high.seasonal)} (${view.high.period}). Above zero adds to the fitted trend. Below zero subtracts from it.`
+-        : `Largest unusual difference: ${money(view.unusual.residual)} in ${view.unusual.period}, selected by absolute residual size. Review source transactions and business context; a residual alone establishes neither a cause nor an error.`
+-      let target: HTMLElement = exact
+-      if (key === 'seasonal') {
+-        heading.textContent = 'Monthly pattern across the full fitted history'
+-        exact.append(heading, note)
+-      }
++        ? 'Full qualifying history · Select a month in the example above to see its exact parts.'
++        : `Largest unusual difference: ${compact(view.unusual.residual)} in ${month(view.unusual.period, true)}. Review that month’s records; this difference alone does not prove a cause or an error.`
++      let target: HTMLElement = pattern
+       if (key === 'residual') {
+-        const detail = document.createElement('details'); detail.id = 'stlResidualDetail'; detail.className = 'stl-more'
+-        const summary = document.createElement('summary'); summary.textContent = 'Review unusual months'
+-        detail.append(summary); section.append(detail); target = detail
++        const residual = document.createElement('section'); residual.id = 'stlUnusualCard'; residual.className = 'stl-card'
++        residual.innerHTML = '<h3>3. Remaining differences</h3><p>What is left after the long-term direction and repeating pattern are removed from recorded sales. This is also called the residual.</p><p class="stl-component-warning">Above ₱0: recorded sales were higher than those two parts combined. Below ₱0: they were lower.</p>'
++        residual.append(note)
++        const detail = document.createElement('details'); detail.id = 'stlResidualDetail'
++        const summary = document.createElement('summary'); summary.textContent = 'See unusual differences over time'
++        detail.append(summary); residual.append(detail); section.append(residual); target = detail
+         detail.addEventListener('toggle', () => { if (detail.open) charts.forEach(chart => chart.resize()) })
+         const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'btn btn-secondary'
+         inspect.textContent = 'Investigate ' + view.unusual.period; inspect.onclick = () => investigate(view.unusual.period); target.append(inspect)
+       }
+       const wrap = document.createElement('div'); wrap.className = 'chart-wrap stl-component-wrap'
+-      const componentCanvas = document.createElement('canvas'); componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + '; exact values in the component table')
++      const componentCanvas = document.createElement('canvas'); componentCanvas.id = key === 'seasonal' ? 'stlSeasonalChart' : 'stlResidualChart'; componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + ' over the full qualifying history; zero means no contribution; exact values in the component table')
+       wrap.append(componentCanvas)
+-      if (key === 'seasonal') target.append(wrap)
+-      else target.append(heading, note, wrap)
++      target.append(wrap)
++      if (key === 'seasonal') target.append(note)
+       charts.push(new Chart(componentCanvas, {type:'line', data:{labels:view.labels, datasets:[
+-        {label, data:view[key], borderColor:color, pointRadius:2, spanGaps:false},
+-        {label:'Zero deviation', data:view.labels.map(()=>0), borderColor:'#94A3B8',borderDash:[4,4],borderWidth:1,pointRadius:0},
+-      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{ticks:{callback:compactMoney},title:{display:true,text:'Deviation (₱)'}}}}}))
++        {label: key === 'seasonal' ? 'Repeating pattern' : 'Remaining difference', data:view[key], borderColor:color, borderWidth:2, pointRadius:0, pointHoverRadius:4, spanGaps:false, tension:0},
++        {label:'₱0 · No contribution', data:view.labels.map(()=>0), borderColor:'#64748B',borderDash:[4,4],borderWidth:1,pointRadius:0},
++      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{beginAtZero:true,ticks:{callback:compactMoney,maxTicksLimit:5},title:{display:true,text:key === 'seasonal'?'Seasonal contribution (₱)':'Remaining difference (₱)'}}}}}))
+     }
+     const exportButton = document.createElement('button'); exportButton.type = 'button'; exportButton.className = 'btn btn-secondary'; exportButton.textContent = 'Export STL components'
+     exportButton.onclick = () => {
+@@ -171,7 +151,8 @@ export function installStlPanel(root: HTMLElement): () => void {
+     const body = table.createTBody()
+     for (const row of data.rows) { const tr = body.insertRow(); for (const value of [row.period, row.observed, row.trend, row.seasonal, row.residual]) tr.insertCell().textContent = typeof value === 'number' ? value.toLocaleString('en-PH', { maximumFractionDigits: 2 }) : value }
+     scroll.className = 'table-responsive-wrap'; scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Exact historical component values')
+-    scroll.append(table); details.append(summary, scroll); exact.append(details)
++    table.id = 'stlExactValues'
++    scroll.append(table); details.append(summary, scroll); exact.append(details); section.append(exact)
+   }).catch(() => {
+     if (disposed) return
+     charts.forEach(chart => chart.destroy()); charts.length = 0

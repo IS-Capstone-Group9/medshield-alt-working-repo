@@ -1,0 +1,94 @@
+--- before/frontend/services/api/stl-panel.ts
++++ after/frontend/services/api/stl-panel.ts
+@@ -63,11 +63,15 @@
+     example.setAttribute('aria-label', 'See how the three parts add up for one recorded month')
+     example.innerHTML = '<div class="stl-example-head"><h3>See how the parts add up</h3><label for="stlExampleMonth">Explain a month <select id="stlExampleMonth"></select></label></div><div class="stl-equation" aria-live="polite"><div><h4>Long-term direction</h4><strong data-stl-part="trend"></strong></div><span data-stl-operator="seasonal">+</span><div><h4>Repeating pattern</h4><strong data-stl-part="seasonal"></strong></div><span data-stl-operator="residual">+</span><div><h4>Remaining difference</h4><strong data-stl-part="residual"></strong></div><span>=</span><div><h4>Recorded sales</h4><strong data-stl-part="observed"></strong></div></div><p class="stl-example-help">A minus sign means subtract that part. Figures are rounded for display; exact amounts are available below. This example does not change the full-history charts.</p>'
+     const monthSelect = example.querySelector<HTMLSelectElement>('#stlExampleMonth')!
++    let investigationMonth: HTMLSelectElement | undefined
++    let investigationButton: HTMLButtonElement | undefined
+     view.rows.forEach(row => monthSelect.add(new Option(month(row.period, true), row.period)))
+     const explain = (period: string) => {
+       const row = view.rows.find(item => item.period === period)
+       if (!row) return
+       monthSelect.value = period
++      if (investigationMonth) investigationMonth.value = period
++      if (investigationButton) investigationButton.textContent = 'Investigate ' + period
+       for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const) {
+         const node = example.querySelector<HTMLElement>('[data-stl-part="' + key + '"]')!
+         const contribution = key === 'seasonal' || key === 'residual'
+@@ -120,12 +124,23 @@
+         const residual = document.createElement('section'); residual.id = 'stlUnusualCard'; residual.className = 'stl-card'
+         residual.innerHTML = '<h3>3. Remaining differences</h3><p>What is left after the long-term direction and repeating pattern are removed from recorded sales. This is also called the residual.</p><p class="stl-component-warning">Above ₱0: recorded sales were higher than those two parts combined. Below ₱0: they were lower.</p>'
+         residual.append(note)
++        const controls = document.createElement('div'); controls.className = 'stl-example-head'
++        const monthLabel = document.createElement('label'); monthLabel.htmlFor = 'stlInvestigationMonth'; monthLabel.textContent = 'Month to investigate '
++        investigationMonth = document.createElement('select'); investigationMonth.id = 'stlInvestigationMonth'
++        view.rows.forEach(row => investigationMonth!.add(new Option(month(row.period, true), row.period)))
++        investigationMonth.addEventListener('change', () => explain(investigationMonth!.value))
++        monthLabel.append(investigationMonth)
++        investigationButton = document.createElement('button'); investigationButton.type = 'button'; investigationButton.className = 'btn btn-secondary'
++        investigationButton.onclick = () => investigate(monthSelect.value)
++        controls.append(monthLabel, investigationButton); residual.append(controls)
++        const available = document.createElement('p'); available.className = 'stl-component-warning'
++        available.textContent = 'Latest analyzed month: ' + month(view.latest.period, true) + '. Choose any analyzed month to review its sales records.'
++        residual.append(available)
++        explain(monthSelect.value)
+         const detail = document.createElement('details'); detail.id = 'stlResidualDetail'
+         const summary = document.createElement('summary'); summary.textContent = 'See unusual differences over time'
+         detail.append(summary); residual.append(detail); section.append(residual); target = detail
+         detail.addEventListener('toggle', () => { if (detail.open) charts.forEach(chart => chart.resize()) })
+-        const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'btn btn-secondary'
+-        inspect.textContent = 'Investigate ' + view.unusual.period; inspect.onclick = () => investigate(view.unusual.period); target.append(inspect)
+       }
+       const wrap = document.createElement('div'); wrap.className = 'chart-wrap stl-component-wrap'
+       const componentCanvas = document.createElement('canvas'); componentCanvas.id = key === 'seasonal' ? 'stlSeasonalChart' : 'stlResidualChart'; componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + ' over the full qualifying history; zero means no contribution; exact values in the component table')
+--- before/frontend/e2e/seasonality-simple.spec.ts
++++ after/frontend/e2e/seasonality-simple.spec.ts
+@@ -74,6 +74,38 @@
+   })
+ }
+ 
++for (const width of [1440, 320]) test(`STL investigation chooses any fitted month and defaults to the latest at ${width}px`, async ({ page }, info) => {
++  const data = { ...fixture, rows: fixture.rows.map(row => row.period === '2021-10' ? { ...row, residual: 12_000_000, observed: row.trend + row.seasonal + 12_000_000 } : row) }
++  await open(page, width, data)
++  await page.evaluate(() => {
++    (window as any).__stlInvestigations = []
++    window.addEventListener('medshield:diagnostic-open', event => (window as any).__stlInvestigations.push((event as CustomEvent).detail))
++  })
++  const select = page.getByRole('combobox', { name: 'Month to investigate', exact: true })
++  await expect(select).toHaveValue('2026-09')
++  await expect(page.locator('#stlUnusualCard > .analytical-finding')).toContainText('October 2021')
++  await expect(page.getByRole('button', { name: 'Investigate 2026-09', exact: true })).toBeVisible()
++  for (const missing of ['2023-02', '2026-10', '2026-11']) await expect(select.locator(`option[value="${missing}"]`)).toHaveCount(0)
++  await select.focus(); await select.press('Home')
++  await expect(select).toHaveValue('2020-01')
++  await expect(page.locator('#stlExampleMonth')).toHaveValue('2020-01')
++  await page.locator('#stlExampleMonth').selectOption('2026-08')
++  await expect(select).toHaveValue('2026-08')
++  for (const [period, end] of [['2026-09', '30'], ['2021-10', '31'], ['2024-02', '29']]) {
++    await select.selectOption(period)
++    await expect(page.locator('#stlExampleMonth')).toHaveValue(period)
++    await page.getByRole('button', { name: 'Investigate ' + period, exact: true }).click()
++    expect(await page.evaluate(() => (window as any).__stlInvestigations.at(-1))).toEqual({
++      start_date: period + '-01', end_date: period + '-' + end, label: 'STL residual period ' + period, expected_release: data.release,
++    })
++    await page.locator('[data-sales-output-tab="seasonality"]').click()
++  }
++  await expect(page.locator('#stlUnusualCard > .analytical-finding')).toContainText('October 2021')
++  await expect(page.locator('#stlResidualDetail')).not.toHaveAttribute('open')
++  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
++  await page.locator('#stlUnusualCard').screenshot({ path: info.outputPath(`investigation-${width}.png`) })
++})
++
+ test('a source-month example preserves every supplied component and all-history charts/CSV stay independent of date filters', async ({ page }) => {
+   await open(page)
+   const before = await page.locator('#stlTrendCard canvas').evaluate(canvas => {
+@@ -145,6 +177,8 @@
+   })
+   await page.locator('#stlSeasonalChart').click({ position: point })
+   await expect(page.locator('#stlExampleMonth')).toHaveValue('2025-02')
++  await expect(page.locator('#stlInvestigationMonth')).toHaveValue('2025-02')
++  await expect(page.getByRole('button', { name: 'Investigate 2025-02', exact: true })).toBeVisible()
+   await expect(page.locator('.stl-equation strong')).toHaveText(['₱80', '₱10', '₱0', '₱70'])
+   await expect(page.locator('.stl-equation > span')).toHaveText(['−', '+', '='])
+   expect(await page.locator('#stlSeasonalChart').evaluate(canvas => (window as any).Chart.getChart(canvas).data.datasets[0].data)).toEqual([20, -10, 5])

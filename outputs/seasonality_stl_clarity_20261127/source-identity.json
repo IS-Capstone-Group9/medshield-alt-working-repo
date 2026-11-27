@@ -1,0 +1,40 @@
+{
+  "base": "720f8fb90fb0606b498661cd4ed2bbfe1ca6916a",
+  "files": [
+    {
+      "source": "docs/CURRENT_STATE.md",
+      "before_sha256": "13a5fe8f7a7e3924b259ed3ff64f2a55eb49b8895ac927445026b55d7cb68e9e",
+      "after_sha256": "10ea86d0671e719cd285fb0a2c7c314f5b7b5d56fd2771d0839879f454ac026d"
+    },
+    {
+      "source": "docs/TESTING.md",
+      "before_sha256": "f1095ea18c117593c0d4264b620e09a064d30e4ae13533100bd968e358b2097e",
+      "after_sha256": "910688ea8b6bc1794c5b0d4ca0a47bd4f7d4fa54dbe9dcd7e950c7891fc2683a"
+    },
+    {
+      "source": "frontend/app/overrides.css",
+      "before_sha256": "267ba17ab928d229d242377ab90999e657a2d9852207efcaaee7b73f70a587f7",
+      "after_sha256": "00c9b9bb3af0296908f1a03b0cc229131d99209b20b144b363467ffd613e89b4"
+    },
+    {
+      "source": "frontend/e2e/descriptive-chart-integrity.spec.ts",
+      "before_sha256": "c12399b62012edd83f5f3a572b4b31f7dd768dbae63b35efbd65bac29a4243d9",
+      "after_sha256": "e3061e79802c18e06491d27e47a05b3d2384ab41df388c1e8b31cc2707b205d2"
+    },
+    {
+      "source": "frontend/e2e/sales-analysis-readability.spec.ts",
+      "before_sha256": "87f96ae67010e61647dd453685c3d4ad4d526f45760d6a35a9788d024a20c82f",
+      "after_sha256": "24a3fd924c8a869e9ff263444e120c0f8caf7e0cab2ec0835d40a3e18f9940d2"
+    },
+    {
+      "source": "frontend/e2e/seasonality-simple.spec.ts",
+      "before_sha256": "0bae53f9ba109a593a35e897a403cf70ceafeb2e5f2e77e8bf9ae2840e814ccb",
+      "after_sha256": "289c17cdf581bb8dfa76a3bd2083a57bc21f5e4bfff45dc89aa9dc05c7318bf4"
+    },
+    {
+      "source": "frontend/services/api/stl-panel.ts",
+      "before_sha256": "d1a1ea66a2d7a85242a0cd4708a4a9426db667294e2ec5547d5c62dfe2153e80",
+      "after_sha256": "ba1d908f5ccfd5b2b6d779feb650b10f2f2d2496abbe6429216385334eb7e61f"
+    }
+  ]
+}

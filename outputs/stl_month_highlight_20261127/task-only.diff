@@ -1,0 +1,156 @@
+--- before/frontend/services/api/stl-panel.ts
++++ after/frontend/services/api/stl-panel.ts
+@@ -1,4 +1,5 @@
+ import Chart from 'chart.js/auto'
++import type { Plugin } from 'chart.js'
+ import { getJson } from './api-client'
+ import { stlViewModel, type StlRow } from './stl-view-model'
+ import { analyticalScopeCsv } from './analytical-scope-csv'
+@@ -43,6 +44,37 @@
+     const money = (value: number) => value.toLocaleString('en-PH', {style:'currency',currency:'PHP',minimumFractionDigits:2,maximumFractionDigits:2})
+     const month = (period: string, full = false) => /^\d{4}-\d{2}$/.test(period) ? new Intl.DateTimeFormat('en-PH', { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(period + '-01T00:00:00Z')) : period
+     const compact = (value: number) => (value < 0 ? '−' : '') + '₱' + Math.abs(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 2 })
++    let selectedPeriod = view.latest.period
++    const selectedPoint = (context: { dataIndex: number }) => view.labels[context.dataIndex] === selectedPeriod ? 5 : 0
++    const selectedMonthHighlight: Plugin = {
++      id: 'stlSelectedMonth',
++      beforeDatasetsDraw(chart) {
++        const index = view.labels.indexOf(selectedPeriod)
++        const x = chart.scales.x.getPixelForValue(index)
++        const { ctx, chartArea: area } = chart
++        if (index < 0 || !area.width || !area.height) return
++        const halfWidth = Math.max(4, area.width / view.labels.length / 2)
++        ctx.save()
++        ctx.beginPath(); ctx.rect(area.left, area.top, area.width, area.height); ctx.clip()
++        ctx.fillStyle = 'rgba(183, 121, 31, 0.14)'
++        ctx.fillRect(x - halfWidth, area.top, halfWidth * 2, area.height)
++        ctx.strokeStyle = '#B7791F'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3])
++        ctx.beginPath(); ctx.moveTo(x, area.top); ctx.lineTo(x, area.bottom); ctx.stroke()
++        ctx.restore()
++      },
++      afterDatasetsDraw(chart) {
++        const index = view.labels.indexOf(selectedPeriod)
++        const { ctx, chartArea: area } = chart
++        if (index < 0 || !area.width || !area.height) return
++        const label = month(selectedPeriod)
++        ctx.save(); ctx.font = '600 12px Inter, sans-serif'
++        const width = ctx.measureText(label).width + 12
++        const x = Math.max(area.left, Math.min(chart.scales.x.getPixelForValue(index) - width / 2, area.right - width))
++        ctx.fillStyle = '#FFF1D1'; ctx.fillRect(x, area.top + 2, width, 22)
++        ctx.fillStyle = '#785311'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
++        ctx.fillText(label, x + width / 2, area.top + 13); ctx.restore()
++      },
++    }
+     const scope = document.createElement('p'); scope.className = 'stl-scope'; scope.id = 'stlScope'
+     scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full qualifying history · Independent of date and financial filters':'Full qualifying history · Independent of the date filter'
+     section.insertBefore(scope, status)
+@@ -61,7 +93,7 @@
+     section.append(intro)
+     const example = document.createElement('section'); example.id = 'stlMonthExample'; example.className = 'stl-card'
+     example.setAttribute('aria-label', 'See how the three parts add up for one recorded month')
+-    example.innerHTML = '<div class="stl-example-head"><h3>See how the parts add up</h3><label for="stlExampleMonth">Explain a month <select id="stlExampleMonth"></select></label></div><div class="stl-equation" aria-live="polite"><div><h4>Long-term direction</h4><strong data-stl-part="trend"></strong></div><span data-stl-operator="seasonal">+</span><div><h4>Repeating pattern</h4><strong data-stl-part="seasonal"></strong></div><span data-stl-operator="residual">+</span><div><h4>Remaining difference</h4><strong data-stl-part="residual"></strong></div><span>=</span><div><h4>Recorded sales</h4><strong data-stl-part="observed"></strong></div></div><p class="stl-example-help">A minus sign means subtract that part. Figures are rounded for display; exact amounts are available below. This example does not change the full-history charts.</p>'
++    example.innerHTML = '<div class="stl-example-head"><h3>See how the parts add up</h3><label for="stlExampleMonth">Explain a month <select id="stlExampleMonth"></select></label></div><div class="stl-equation" aria-live="polite"><div><h4>Long-term direction</h4><strong data-stl-part="trend"></strong></div><span data-stl-operator="seasonal">+</span><div><h4>Repeating pattern</h4><strong data-stl-part="seasonal"></strong></div><span data-stl-operator="residual">+</span><div><h4>Remaining difference</h4><strong data-stl-part="residual"></strong></div><span>=</span><div><h4>Recorded sales</h4><strong data-stl-part="observed"></strong></div></div><p class="stl-example-help">A minus sign means subtract that part. Figures are rounded for display; exact amounts are available below. The selected month is highlighted on each chart; the full-history values stay the same.</p>'
+     const monthSelect = example.querySelector<HTMLSelectElement>('#stlExampleMonth')!
+     let investigationMonth: HTMLSelectElement | undefined
+     let investigationButton: HTMLButtonElement | undefined
+@@ -70,6 +102,7 @@
+       const row = view.rows.find(item => item.period === period)
+       if (!row) return
+       monthSelect.value = period
++      selectedPeriod = period
+       if (investigationMonth) investigationMonth.value = period
+       if (investigationButton) investigationButton.textContent = 'Investigate ' + period
+       for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const) {
+@@ -79,6 +112,12 @@
+         node.title = money(row[key])
+         if (contribution) example.querySelector('[data-stl-operator="' + key + '"]')!.textContent = row[key] < 0 ? '−' : '+'
+       }
++      charts.forEach(chart => {
++        chart.canvas.dataset.selectedMonth = period
++        const description = chart.canvas.getAttribute('aria-label')!.split(' · Selected month:')[0]
++        chart.canvas.setAttribute('aria-label', description + ' · Selected month: ' + month(period, true))
++        chart.update('none')
++      })
+     }
+     monthSelect.addEventListener('change', () => explain(monthSelect.value))
+     explain(view.latest.period); section.append(example)
+@@ -104,9 +143,9 @@
+     const wrapper = document.createElement('div'); wrapper.className = 'chart-wrap stl-trend-wrap'
+     const canvas = document.createElement('canvas'); canvas.id = 'stlTrendChart'; canvas.setAttribute('aria-label', 'Recorded sales and long-term direction over the full qualifying history; exact values in Exact values and calculation'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
+     charts.push(new Chart(canvas, { type: 'line', data: { labels: view.labels, datasets: [
+-      { label: 'Recorded sales', data: view.observed, borderColor: '#8094AA', borderWidth: 1.3, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+-      { label: 'Long-term direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+-    ] }, options: chartOptions }))
++      { label: 'Recorded sales', data: view.observed, borderColor: '#8094AA', borderWidth: 1.3, pointRadius: selectedPoint, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 4, spanGaps: false, tension: 0 },
++      { label: 'Long-term direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: selectedPoint, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 4, spanGaps: false, tension: 0 },
++    ] }, options: chartOptions, plugins: [selectedMonthHighlight] }))
+     const pattern = document.createElement('section'); pattern.className = 'stl-card'; pattern.id = 'stlPatternCard'
+     pattern.innerHTML = '<h3>2. Repeating seasonal pattern</h3><p>The repeating part estimated from past sales, after allowing for the long-term direction.</p><div class="stl-zero-guide"><span>Above ₱0: adds to the long-term direction</span><span>Below ₱0: subtracts from it</span></div><p class="stl-component-warning">These amounts are one part of sales, not monthly sales totals or changes from last year.</p>'
+     section.append(pattern)
+@@ -148,10 +187,11 @@
+       target.append(wrap)
+       if (key === 'seasonal') target.append(note)
+       charts.push(new Chart(componentCanvas, {type:'line', data:{labels:view.labels, datasets:[
+-        {label: key === 'seasonal' ? 'Repeating pattern' : 'Remaining difference', data:view[key], borderColor:color, borderWidth:2, pointRadius:0, pointHoverRadius:4, spanGaps:false, tension:0},
++        {label: key === 'seasonal' ? 'Repeating pattern' : 'Remaining difference', data:view[key], borderColor:color, borderWidth:2, pointRadius:selectedPoint, pointBackgroundColor:'#fff', pointBorderWidth:2, pointHoverRadius:4, spanGaps:false, tension:0},
+         {label:'₱0 · No contribution', data:view.labels.map(()=>0), borderColor:'#64748B',borderDash:[4,4],borderWidth:1,pointRadius:0},
+-      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{beginAtZero:true,ticks:{callback:compactMoney,maxTicksLimit:5},title:{display:true,text:key === 'seasonal'?'Seasonal contribution (₱)':'Remaining difference (₱)'}}}}}))
+-    }
++      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{beginAtZero:true,ticks:{callback:compactMoney,maxTicksLimit:5},title:{display:true,text:key === 'seasonal'?'Seasonal contribution (₱)':'Remaining difference (₱)'}}}}, plugins:[selectedMonthHighlight]}))
++    }
++    explain(monthSelect.value)
+     const exportButton = document.createElement('button'); exportButton.type = 'button'; exportButton.className = 'btn btn-secondary'; exportButton.textContent = 'Export STL components'
+     exportButton.onclick = () => {
+       const csv = stlCsvRecords(data).map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n')
+--- before/frontend/e2e/seasonality-simple.spec.ts
++++ after/frontend/e2e/seasonality-simple.spec.ts
+@@ -106,6 +106,41 @@
+   await page.locator('#stlUnusualCard').screenshot({ path: info.outputPath(`investigation-${width}.png`) })
+ })
+ 
++for (const width of [1440, 320]) test(`selected July 2023 stays highlighted across STL charts at ${width}px`, async ({ page }, info) => {
++  await open(page, width)
++  const before = await page.locator('#descriptiveStlPanel canvas').evaluateAll(nodes => nodes.map(canvas => (window as any).Chart.getChart(canvas).data.datasets.map((dataset: any) => dataset.data)))
++  await page.locator('#stlInvestigationMonth').selectOption('2023-07')
++  await page.locator('#stlResidualDetail > summary').click()
++  for (const id of ['stlTrendChart', 'stlSeasonalChart', 'stlResidualChart']) {
++    const canvas = page.locator('#' + id)
++    await expect(canvas).toHaveAttribute('data-selected-month', '2023-07')
++    await expect(canvas).toHaveAttribute('aria-label', /Selected month: July 2023/)
++    const rendered = await canvas.evaluate(node => {
++      const chart = (window as any).Chart.getChart(node)
++      const index = chart.data.labels.indexOf('2023-07')
++      const x = chart.scales.x.getPixelForValue(index)
++      const ratio = chart.currentDevicePixelRatio
++      const pixel = [...chart.ctx.getImageData(Math.round((x + 2) * ratio), Math.round((chart.chartArea.top + 35) * ratio), 1, 1).data]
++      return { points: chart.getDatasetMeta(0).data.flatMap((point: any, i: number) => point.options.radius === 5 ? [chart.data.labels[i]] : []), pixel }
++    })
++    expect(rendered.points).toEqual(['2023-07'])
++    expect(rendered.pixel[0]).toBeGreaterThan(rendered.pixel[1])
++    expect(rendered.pixel[1]).toBeGreaterThan(rendered.pixel[2])
++    expect(rendered.pixel[3]).toBeGreaterThan(0)
++  }
++  expect(await page.locator('#descriptiveStlPanel canvas').evaluateAll(nodes => nodes.map(canvas => (window as any).Chart.getChart(canvas).data.datasets.map((dataset: any) => dataset.data)))).toEqual(before)
++  await page.locator('#stlUnusualCard').screenshot({ path: info.outputPath(`july-2023-${width}.png`) })
++  await page.locator('#stlExampleMonth').selectOption('2024-02')
++  for (const id of ['stlTrendChart', 'stlSeasonalChart', 'stlResidualChart']) {
++    await expect(page.locator('#' + id)).toHaveAttribute('data-selected-month', '2024-02')
++    expect(await page.locator('#' + id).evaluate(node => {
++      const chart = (window as any).Chart.getChart(node)
++      return chart.getDatasetMeta(0).data.flatMap((point: any, i: number) => point.options.radius === 5 ? [chart.data.labels[i]] : [])
++    })).toEqual(['2024-02'])
++  }
++  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
++})
++
+ test('a source-month example preserves every supplied component and all-history charts/CSV stay independent of date filters', async ({ page }) => {
+   await open(page)
+   const before = await page.locator('#stlTrendCard canvas').evaluate(canvas => {
+@@ -178,6 +213,7 @@
+   await page.locator('#stlSeasonalChart').click({ position: point })
+   await expect(page.locator('#stlExampleMonth')).toHaveValue('2025-02')
+   await expect(page.locator('#stlInvestigationMonth')).toHaveValue('2025-02')
++  await expect(page.locator('#stlSeasonalChart')).toHaveAttribute('data-selected-month', '2025-02')
+   await expect(page.getByRole('button', { name: 'Investigate 2025-02', exact: true })).toBeVisible()
+   await expect(page.locator('.stl-equation strong')).toHaveText(['₱80', '₱10', '₱0', '₱70'])
+   await expect(page.locator('.stl-equation > span')).toHaveText(['−', '+', '='])

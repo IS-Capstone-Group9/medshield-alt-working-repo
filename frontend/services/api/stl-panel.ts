@@ -1,4 +1,5 @@
 import Chart from 'chart.js/auto'
+import type { Plugin } from 'chart.js'
 import { getJson } from './api-client'
 import { stlViewModel, type StlRow } from './stl-view-model'
 import { analyticalScopeCsv } from './analytical-scope-csv'
@@ -24,7 +25,7 @@ export function installStlPanel(root: HTMLElement): () => void {
   if (!host) return () => {}
   const section = document.createElement('section')
   section.className = 'seasonality-workspace'; section.id = 'descriptiveStlPanel'
-  const title = document.createElement('h2'); title.textContent = 'Understand the seasonal pattern'
+  const title = document.createElement('h2'); title.textContent = 'Understand the ups and downs in sales'
   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Loading historical sales patterns…'
   section.append(title, status); host.append(section)
   const controller = new AbortController()
@@ -40,11 +41,42 @@ export function installStlPanel(root: HTMLElement): () => void {
       const end = new Date(Date.UTC(Number(period.slice(0,4)), Number(period.slice(5,7)), 0)).toISOString().slice(0,10)
       window.dispatchEvent(new CustomEvent('medshield:diagnostic-open', { detail: { start_date: period + '-01', end_date: end, label: 'STL residual period ' + period, expected_release: data.release } }))
     }
-    const money = (value: number) => value.toLocaleString('en-PH', {style:'currency',currency:'PHP',maximumFractionDigits:0})
+    const money = (value: number) => value.toLocaleString('en-PH', {style:'currency',currency:'PHP',minimumFractionDigits:2,maximumFractionDigits:2})
     const month = (period: string, full = false) => /^\d{4}-\d{2}$/.test(period) ? new Intl.DateTimeFormat('en-PH', { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(period + '-01T00:00:00Z')) : period
     const compact = (value: number) => (value < 0 ? '−' : '') + '₱' + Math.abs(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 2 })
+    let selectedPeriod = view.latest.period
+    const selectedPoint = (context: { dataIndex: number }) => view.labels[context.dataIndex] === selectedPeriod ? 5 : 0
+    const selectedMonthHighlight: Plugin = {
+      id: 'stlSelectedMonth',
+      beforeDatasetsDraw(chart) {
+        const index = view.labels.indexOf(selectedPeriod)
+        const x = chart.scales.x.getPixelForValue(index)
+        const { ctx, chartArea: area } = chart
+        if (index < 0 || !area.width || !area.height) return
+        const halfWidth = Math.max(4, area.width / view.labels.length / 2)
+        ctx.save()
+        ctx.beginPath(); ctx.rect(area.left, area.top, area.width, area.height); ctx.clip()
+        ctx.fillStyle = 'rgba(183, 121, 31, 0.14)'
+        ctx.fillRect(x - halfWidth, area.top, halfWidth * 2, area.height)
+        ctx.strokeStyle = '#B7791F'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3])
+        ctx.beginPath(); ctx.moveTo(x, area.top); ctx.lineTo(x, area.bottom); ctx.stroke()
+        ctx.restore()
+      },
+      afterDatasetsDraw(chart) {
+        const index = view.labels.indexOf(selectedPeriod)
+        const { ctx, chartArea: area } = chart
+        if (index < 0 || !area.width || !area.height) return
+        const label = month(selectedPeriod)
+        ctx.save(); ctx.font = '600 12px Inter, sans-serif'
+        const width = ctx.measureText(label).width + 12
+        const x = Math.max(area.left, Math.min(chart.scales.x.getPixelForValue(index) - width / 2, area.right - width))
+        ctx.fillStyle = '#FFF1D1'; ctx.fillRect(x, area.top + 2, width, 22)
+        ctx.fillStyle = '#785311'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+        ctx.fillText(label, x + width / 2, area.top + 13); ctx.restore()
+      },
+    }
     const scope = document.createElement('p'); scope.className = 'stl-scope'; scope.id = 'stlScope'
-    scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full fitted history · Independent of date and financial filters':'Full fitted history · Independent of the date filter'
+    scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full qualifying history · Independent of date and financial filters':'Full qualifying history · Independent of the date filter'
     section.insertBefore(scope, status)
     status.id = 'stlStatus'
     status.textContent = `${view.rows.length} months analyzed · ${month(view.rows[0].period)}–${month(view.latest.period)}. Missing months are not filled.`+(data.coverage?.missing_source_months.length?` ${data.coverage.missing_source_months.length} gaps in the source history.`:'')
@@ -56,22 +88,49 @@ export function installStlPanel(root: HTMLElement): () => void {
     methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Itemized sales only; contracts excluded. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
     methodology.append(methodologyHeading, methodologyText)
     methodologyText.textContent += ' Breaks separate missing months or independently fitted segments; no change across a break is inferred.'
-    const overview = document.createElement('div'); overview.className = 'stl-summary'
-    overview.innerHTML = '<div class="stl-summary-card"><h3>Underlying monthly sales</h3><strong id="stlLatestTrend"></strong><p id="stlLatestMonth"></p><small>Smoothed sales direction, without seasonal ups and downs.</small></div><div class="stl-summary-card"><h3>Largest seasonal lift</h3><strong id="stlHighValue"></strong><p id="stlHighMonth"></p></div><div class="stl-summary-card"><h3>Largest seasonal dip</h3><strong id="stlLowValue"></strong><p id="stlLowMonth"></p></div>'
-    overview.querySelector('#stlLatestTrend')!.textContent = compact(view.latest.trend)
-    overview.querySelector<HTMLElement>('#stlLatestTrend')!.title = money(view.latest.trend)
-    overview.querySelector('#stlLatestMonth')!.textContent = month(view.latest.period, true) + ' · Latest fitted month'
-    section.append(overview)
+    const intro = document.createElement('p'); intro.id = 'stlReadingGuide'
+    intro.textContent = 'Recorded sales are split into three parts: the long-term direction, a repeating seasonal pattern, and the remaining difference. Together, they add back to recorded sales.'
+    section.append(intro)
+    const example = document.createElement('section'); example.id = 'stlMonthExample'; example.className = 'stl-card'
+    example.setAttribute('aria-label', 'See how the three parts add up for one recorded month')
+    example.innerHTML = '<div class="stl-example-head"><h3>See how the parts add up</h3><label for="stlExampleMonth">Explain a month <select id="stlExampleMonth"></select></label></div><div class="stl-equation" aria-live="polite"><div><h4>Long-term direction</h4><strong data-stl-part="trend"></strong></div><span data-stl-operator="seasonal">+</span><div><h4>Repeating pattern</h4><strong data-stl-part="seasonal"></strong></div><span data-stl-operator="residual">+</span><div><h4>Remaining difference</h4><strong data-stl-part="residual"></strong></div><span>=</span><div><h4>Recorded sales</h4><strong data-stl-part="observed"></strong></div></div><p class="stl-example-help">A minus sign means subtract that part. Figures are rounded for display; exact amounts are available below. The selected month is highlighted on each chart; the full-history values stay the same.</p>'
+    const monthSelect = example.querySelector<HTMLSelectElement>('#stlExampleMonth')!
+    let investigationMonth: HTMLSelectElement | undefined
+    let investigationButton: HTMLButtonElement | undefined
+    view.rows.forEach(row => monthSelect.add(new Option(month(row.period, true), row.period)))
+    const explain = (period: string) => {
+      const row = view.rows.find(item => item.period === period)
+      if (!row) return
+      monthSelect.value = period
+      selectedPeriod = period
+      if (investigationMonth) investigationMonth.value = period
+      if (investigationButton) investigationButton.textContent = 'Investigate ' + period
+      for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const) {
+        const node = example.querySelector<HTMLElement>('[data-stl-part="' + key + '"]')!
+        const contribution = key === 'seasonal' || key === 'residual'
+        node.textContent = compact(contribution ? Math.abs(row[key]) : row[key])
+        node.title = money(row[key])
+        if (contribution) example.querySelector('[data-stl-operator="' + key + '"]')!.textContent = row[key] < 0 ? '−' : '+'
+      }
+      charts.forEach(chart => {
+        chart.canvas.dataset.selectedMonth = period
+        const description = chart.canvas.getAttribute('aria-label')!.split(' · Selected month:')[0]
+        chart.canvas.setAttribute('aria-label', description + ' · Selected month: ' + month(period, true))
+        chart.update('none')
+      })
+    }
+    monthSelect.addEventListener('change', () => explain(monthSelect.value))
+    explain(view.latest.period); section.append(example)
     const trendMain = document.createElement('section'); trendMain.className = 'stl-card'; trendMain.id = 'stlTrendCard'
-    const trendHeading = document.createElement('h3'); trendHeading.textContent = 'How have sales changed over time?'
+    const trendHeading = document.createElement('h3'); trendHeading.textContent = '1. Long-term sales direction'
     const trendNote = document.createElement('p'); trendNote.className = 'chart-subtitle'
-    trendNote.textContent = 'Recorded sales show the monthly ups and downs. The underlying direction smooths them out.'
+    trendNote.textContent = 'The gray line shows recorded monthly sales. The blue line smooths the ups and downs to show the longer-term direction.'
     trendMain.append(trendHeading, trendNote); section.append(trendMain)
-    const compactMoney = (value: string | number) => '₱' + Number(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 1 })
+    const compactMoney = (value: string | number) => compact(Number(value))
     const chartOptions = {
       responsive: true, maintainAspectRatio: false, animation: false as const,
       interaction: { mode: 'index' as const, intersect: false },
-      onClick: (_: unknown, elements: { index: number }[]) => { if (elements[0]) investigate(view.labels[elements[0].index]) },
+      onClick: (_: unknown, elements: { index: number }[]) => { if (elements[0]) explain(view.labels[elements[0].index]) },
       plugins: { legend: { align: 'start' as const, labels: { boxWidth: 16, padding: 16, font: { size: 12 } } },
         tooltip: { callbacks: { title: (items: { label: string }[]) => month(items[0]?.label ?? ''), label: (context: { dataset: { label?: string }; raw: unknown }) => (context.dataset.label || '') + ': ' + (context.raw == null ? 'No fitted value' : money(Number(context.raw))) } } },
       scales: { x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, minRotation: 0,
@@ -82,81 +141,57 @@ export function installStlPanel(root: HTMLElement): () => void {
         y: { beginAtZero: true, ticks: { callback: compactMoney, maxTicksLimit: 5 }, title: { display: true, text: 'Net sales (₱)' } } },
     }
     const wrapper = document.createElement('div'); wrapper.className = 'chart-wrap stl-trend-wrap'
-    const canvas = document.createElement('canvas'); canvas.setAttribute('aria-label', 'Recorded sales and underlying direction over the full fitted history; exact values in Exact values and calculation'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
+    const canvas = document.createElement('canvas'); canvas.id = 'stlTrendChart'; canvas.setAttribute('aria-label', 'Recorded sales and long-term direction over the full qualifying history; exact values in Exact values and calculation'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
     charts.push(new Chart(canvas, { type: 'line', data: { labels: view.labels, datasets: [
-      { label: 'Recorded sales', data: view.observed, borderColor: '#8094AA', borderWidth: 1.3, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
-      { label: 'Underlying direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, tension: 0 },
-    ] }, options: chartOptions }))
+      { label: 'Recorded sales', data: view.observed, borderColor: '#8094AA', borderWidth: 1.3, pointRadius: selectedPoint, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+      { label: 'Long-term direction', data: view.trend, borderColor: '#1E5AA8', borderWidth: 2.5, pointRadius: selectedPoint, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointHoverRadius: 4, spanGaps: false, tension: 0 },
+    ] }, options: chartOptions, plugins: [selectedMonthHighlight] }))
     const pattern = document.createElement('section'); pattern.className = 'stl-card'; pattern.id = 'stlPatternCard'
-    pattern.innerHTML = '<div class="stl-pattern-head"><h3>How does the monthly pattern affect sales?</h3><label for="stlPatternYear">Pattern year <select id="stlPatternYear"></select></label></div><p id="stlPatternScope" aria-live="polite"></p><p class="stl-pattern-guide">Plus (+) means a seasonal lift. Minus (−) means a seasonal dip. These are estimates of past patterns.</p><ul id="stlMonthlyPattern" aria-label="Estimated seasonal effect by calendar month"></ul>'
-    const yearSelect = pattern.querySelector<HTMLSelectElement>('#stlPatternYear')!
-    const years = [...new Set(view.rows.map(row => row.period.slice(0, 4)))].reverse()
-    years.forEach(year => yearSelect.add(new Option(year, year)))
-    const renderPattern = () => {
-      const rows = view.rows.filter(row => row.period.startsWith(yearSelect.value + '-'))
-      const high = rows.reduce((best, row) => row.seasonal > best.seasonal ? row : best)
-      const low = rows.reduce((best, row) => row.seasonal < best.seasonal ? row : best)
-      for (const [key, row, present] of [['High', high, high.seasonal > 0], ['Low', low, low.seasonal < 0]] as const) {
-        const value = overview.querySelector<HTMLElement>('#stl' + key + 'Value')!
-        value.textContent = present ? (row.seasonal > 0 ? '+' : '') + compact(row.seasonal) : 'None'
-        value.title = present ? money(row.seasonal) : 'No seasonal ' + (key === 'High' ? 'lift' : 'dip') + ' in ' + yearSelect.value
-        overview.querySelector('#stl' + key + 'Month')!.textContent = present ? month(row.period, true) : yearSelect.value + ' · Fitted months only'
-      }
-      pattern.querySelector('#stlPatternScope')!.textContent = yearSelect.value + ' · ' + rows.length + ' of 12 months fitted · Estimated effect on net sales (₱)'
-      const list = pattern.querySelector('#stlMonthlyPattern')!; list.replaceChildren()
-      const minimum = Math.min(0, ...rows.map(row => row.seasonal)), maximum = Math.max(0, ...rows.map(row => row.seasonal)), span = maximum - minimum || 1
-      for (let index = 1; index <= 12; index++) {
-        const period = yearSelect.value + '-' + String(index).padStart(2, '0'), row = rows.find(item => item.period === period)
-        const item = document.createElement('li'); item.dataset.period = period
-        const label = document.createElement('span'); label.textContent = month(period, true).replace(/ \d{4}$/, '')
-        const amount = document.createElement('strong'); amount.textContent = row ? (row.seasonal > 0 ? '+' : '') + compact(row.seasonal) : 'No fitted value'
-        if (row) amount.title = money(row.seasonal)
-        const track = document.createElement('span'); track.className = 'stl-pattern-track'; track.setAttribute('aria-hidden', 'true')
-        track.style.setProperty('--zero', `${100 * -minimum / span}%`)
-        item.dataset.state = !row ? 'missing' : row.seasonal === 0 ? 'zero' : row.seasonal < 0 ? 'negative' : 'positive'
-        if (row) {
-          const fill = document.createElement('i'); fill.style.left = `${100 * (Math.min(0, row.seasonal) - minimum) / span}%`; fill.style.width = `${100 * Math.abs(row.seasonal) / span}%`; track.append(fill)
-        }
-        item.append(label, track, amount); list.append(item)
-      }
-    }
-    yearSelect.addEventListener('change', renderPattern); renderPattern(); section.append(pattern)
+    pattern.innerHTML = '<h3>2. Repeating seasonal pattern</h3><p>The repeating part estimated from past sales, after allowing for the long-term direction.</p><div class="stl-zero-guide"><span>Above ₱0: adds to the long-term direction</span><span>Below ₱0: subtracts from it</span></div><p class="stl-component-warning">These amounts are one part of sales, not monthly sales totals or changes from last year.</p>'
+    section.append(pattern)
     const exact = document.createElement('details'); exact.id = 'stlComponentDetails'; exact.className = 'stl-more'
     const exactHeading = document.createElement('summary'); exactHeading.textContent = 'Exact values & calculation'
     exact.append(exactHeading)
     exact.addEventListener('toggle', () => { if (exact.open) charts.forEach(chart => chart.resize()) })
-    section.append(exact)
     for (const [key, label, color] of [['seasonal', 'Seasonal component (₱)', '#0F766E'], ['residual', 'Residual (₱)', '#64748B']] as const) {
-      const heading = document.createElement('h3'); heading.textContent = key === 'seasonal'
-        ? 'Repeating monthly pattern'
-        : 'Unusual periods — residual component'
       const note = document.createElement('p'); note.className = 'analytical-finding'
       note.textContent = key === 'seasonal'
-        ? `Monthly pattern ranges from ${money(view.low.seasonal)} (${view.low.period}) to ${money(view.high.seasonal)} (${view.high.period}). Above zero adds to the fitted trend. Below zero subtracts from it.`
-        : `Largest unusual difference: ${money(view.unusual.residual)} in ${view.unusual.period}, selected by absolute residual size. Review source transactions and business context; a residual alone establishes neither a cause nor an error.`
-      let target: HTMLElement = exact
-      if (key === 'seasonal') {
-        heading.textContent = 'Monthly pattern across the full fitted history'
-        exact.append(heading, note)
-      }
+        ? 'Full qualifying history · Select a month in the example above to see its exact parts.'
+        : `Largest unusual difference: ${compact(view.unusual.residual)} in ${month(view.unusual.period, true)}. Review that month’s records; this difference alone does not prove a cause or an error.`
+      let target: HTMLElement = pattern
       if (key === 'residual') {
-        const detail = document.createElement('details'); detail.id = 'stlResidualDetail'; detail.className = 'stl-more'
-        const summary = document.createElement('summary'); summary.textContent = 'Review unusual months'
-        detail.append(summary); section.append(detail); target = detail
+        const residual = document.createElement('section'); residual.id = 'stlUnusualCard'; residual.className = 'stl-card'
+        residual.innerHTML = '<h3>3. Remaining differences</h3><p>What is left after the long-term direction and repeating pattern are removed from recorded sales. This is also called the residual.</p><p class="stl-component-warning">Above ₱0: recorded sales were higher than those two parts combined. Below ₱0: they were lower.</p>'
+        residual.append(note)
+        const controls = document.createElement('div'); controls.className = 'stl-example-head'
+        const monthLabel = document.createElement('label'); monthLabel.htmlFor = 'stlInvestigationMonth'; monthLabel.textContent = 'Month to investigate '
+        investigationMonth = document.createElement('select'); investigationMonth.id = 'stlInvestigationMonth'
+        view.rows.forEach(row => investigationMonth!.add(new Option(month(row.period, true), row.period)))
+        investigationMonth.addEventListener('change', () => explain(investigationMonth!.value))
+        monthLabel.append(investigationMonth)
+        investigationButton = document.createElement('button'); investigationButton.type = 'button'; investigationButton.className = 'btn btn-secondary'
+        investigationButton.onclick = () => investigate(monthSelect.value)
+        controls.append(monthLabel, investigationButton); residual.append(controls)
+        const available = document.createElement('p'); available.className = 'stl-component-warning'
+        available.textContent = 'Latest analyzed month: ' + month(view.latest.period, true) + '. Choose any analyzed month to review its sales records.'
+        residual.append(available)
+        explain(monthSelect.value)
+        const detail = document.createElement('details'); detail.id = 'stlResidualDetail'
+        const summary = document.createElement('summary'); summary.textContent = 'See unusual differences over time'
+        detail.append(summary); residual.append(detail); section.append(residual); target = detail
         detail.addEventListener('toggle', () => { if (detail.open) charts.forEach(chart => chart.resize()) })
-        const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'btn btn-secondary'
-        inspect.textContent = 'Investigate ' + view.unusual.period; inspect.onclick = () => investigate(view.unusual.period); target.append(inspect)
       }
       const wrap = document.createElement('div'); wrap.className = 'chart-wrap stl-component-wrap'
-      const componentCanvas = document.createElement('canvas'); componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + '; exact values in the component table')
+      const componentCanvas = document.createElement('canvas'); componentCanvas.id = key === 'seasonal' ? 'stlSeasonalChart' : 'stlResidualChart'; componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + ' over the full qualifying history; zero means no contribution; exact values in the component table')
       wrap.append(componentCanvas)
-      if (key === 'seasonal') target.append(wrap)
-      else target.append(heading, note, wrap)
+      target.append(wrap)
+      if (key === 'seasonal') target.append(note)
       charts.push(new Chart(componentCanvas, {type:'line', data:{labels:view.labels, datasets:[
-        {label, data:view[key], borderColor:color, pointRadius:2, spanGaps:false},
-        {label:'Zero deviation', data:view.labels.map(()=>0), borderColor:'#94A3B8',borderDash:[4,4],borderWidth:1,pointRadius:0},
-      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{ticks:{callback:compactMoney},title:{display:true,text:'Deviation (₱)'}}}}}))
+        {label: key === 'seasonal' ? 'Repeating pattern' : 'Remaining difference', data:view[key], borderColor:color, borderWidth:2, pointRadius:selectedPoint, pointBackgroundColor:'#fff', pointBorderWidth:2, pointHoverRadius:4, spanGaps:false, tension:0},
+        {label:'₱0 · No contribution', data:view.labels.map(()=>0), borderColor:'#64748B',borderDash:[4,4],borderWidth:1,pointRadius:0},
+      ]}, options:{...chartOptions,scales:{...chartOptions.scales,y:{beginAtZero:true,ticks:{callback:compactMoney,maxTicksLimit:5},title:{display:true,text:key === 'seasonal'?'Seasonal contribution (₱)':'Remaining difference (₱)'}}}}, plugins:[selectedMonthHighlight]}))
     }
+    explain(monthSelect.value)
     const exportButton = document.createElement('button'); exportButton.type = 'button'; exportButton.className = 'btn btn-secondary'; exportButton.textContent = 'Export STL components'
     exportButton.onclick = () => {
       const csv = stlCsvRecords(data).map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n')
@@ -171,7 +206,8 @@ export function installStlPanel(root: HTMLElement): () => void {
     const body = table.createTBody()
     for (const row of data.rows) { const tr = body.insertRow(); for (const value of [row.period, row.observed, row.trend, row.seasonal, row.residual]) tr.insertCell().textContent = typeof value === 'number' ? value.toLocaleString('en-PH', { maximumFractionDigits: 2 }) : value }
     scroll.className = 'table-responsive-wrap'; scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Exact historical component values')
-    scroll.append(table); details.append(summary, scroll); exact.append(details)
+    table.id = 'stlExactValues'
+    scroll.append(table); details.append(summary, scroll); exact.append(details); section.append(exact)
   }).catch(() => {
     if (disposed) return
     charts.forEach(chart => chart.destroy()); charts.length = 0

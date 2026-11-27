@@ -1,0 +1,30 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\stl-panel.ts",
+    "Hash": "D1A1EA66A2D7A85242A0CD4708A4A9426DB667294E2EC5547D5C62DFE2153E80"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\app\\overrides.css",
+    "Hash": "267BA17AB928D229D242377AB90999E657A2D9852207EFCAAEE7B73F70A587F7"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\seasonality-simple.spec.ts",
+    "Hash": "0BAE53F9BA109A593A35E897A403CF70CEAFEB2E5F2E77E8BF9AE2840E814CCB"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-analysis-readability.spec.ts",
+    "Hash": "87F96AE67010E61647DD453685C3D4AD4D526F45760D6A35A9788D024A20C82F"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\descriptive-chart-integrity.spec.ts",
+    "Hash": "C12399B62012EDD83F5F3A572B4B31F7DD768DBAE63B35EFBD65BAC29A4243D9"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\CURRENT_STATE.md",
+    "Hash": "13A5FE8F7A7E3924B259ED3FF64F2A55EB49B8895AC927445026B55D7CB68E9E"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\TESTING.md",
+    "Hash": "F1095EA18C117593C0D4264B620E09A064D30E4AE13533100BD968E358B2097E"
+  }
+]
