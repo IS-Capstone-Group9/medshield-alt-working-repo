@@ -260,3 +260,45 @@ test('Past accuracy live: monthly forecast accuracy loads (decision 039 estimate
   await expect(page.locator('#forecastExport')).toBeEnabled({ timeout: 120_000 })
   test.info().annotations.push({ type: 'status', description: (await status.textContent())?.slice(0, 200) ?? '' })
 })
+
+const openStlExport = (page: Page) => page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Export STL components')
+  for (let d = b?.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])') ?? null) (d as HTMLDetailsElement).open = true })
+
+test('G02 STL export live: the downloaded CSV matches the gateway rows and the exact-values table', async ({ page }) => {
+  const stl = waitApi(page, '/api/seasonality/stl')
+  await openDashboardPage(page, 'revenue'); await salesTab(page, 'seasonality')
+  const data = await json(await stl)
+  await expect(page.locator('#stlMonthExample')).toBeVisible({ timeout: 60_000 }); await openStlExport(page)
+  const button = page.getByRole('button', { name: 'Export STL components' })
+  await expect(button).toBeEnabled({ timeout: 60_000 })
+  const download = page.waitForEvent('download'); await button.click()
+  const lines = fs.readFileSync((await (await download).path())!, 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean)
+  const parse = (l: string) => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) ?? []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'))
+  const head = parse(lines.find(l => l.includes('Month') && l.includes('Observed PHP'))!)
+  const idx = (n: string) => head.indexOf(n)
+  const rows = lines.map(parse).filter(c => /^\d{4}-\d{2}$/.test(c[idx('Month')] ?? ''))
+  expect(rows.length).toBe(data.rows.length)
+  for (const r of data.rows) {
+    const c = rows.find(x => x[idx('Month')] === r.period)!
+    for (const [k, n] of [['observed', 'Observed PHP'], ['trend', 'Trend PHP'], ['seasonal', 'Seasonal PHP'], ['residual', 'Residual PHP']] as const)
+      expect(Math.abs(Number(c[idx(n)]) - r[k]), `${r.period} ${k}`).toBeLessThan(0.005)
+  }
+  await openAncestors(page, '#stlExactValues')
+  await expect(page.locator('#stlExactValues tbody tr')).toHaveCount(data.rows.length)
+  test.info().annotations.push({ type: 'stl-export', description: `${rows.length} CSV rows = ${data.rows.length} gateway rows; all four components match to the centavo` })
+})
+
+test('G02 STL recovery live: a failed STL source clears charts and export, then recovers', async ({ page }) => {
+  await page.route('**/api/seasonality/stl', route => route.fulfill({ status: 503, json: { code: 'STL_UNAVAILABLE', error: 'Simulated outage' } }))
+  await openDashboardPage(page, 'revenue'); await salesTab(page, 'seasonality')
+  await expect(page.locator('#descriptiveStlPanel')).toContainText('Seasonal analysis is unavailable', { timeout: 60_000 })
+  await expect(page.getByRole('button', { name: 'Export STL components' })).toHaveCount(0)
+  await expect(page.locator('#stlMonthExample')).toHaveCount(0)
+  await page.unroute('**/api/seasonality/stl')
+  const ok = waitApi(page, '/api/seasonality/stl')
+  await page.reload(); await expect(page.locator('.medshield-root')).toHaveAttribute('data-source-state', 'ready', { timeout: 120_000 })
+  await openDashboardPage(page, 'revenue'); await salesTab(page, 'seasonality'); await ok
+  await expect(page.locator('#stlMonthExample')).toBeVisible({ timeout: 60_000 }); await openStlExport(page)
+  await expect(page.getByRole('button', { name: 'Export STL components' })).toBeEnabled({ timeout: 60_000 })
+  await expect(page.locator('#stlMonthExample [data-stl-part="observed"]')).not.toHaveText('')
+})

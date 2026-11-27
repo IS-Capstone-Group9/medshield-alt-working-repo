@@ -1,5 +1,15 @@
 # MedShield Current State
 
+## G02 technical checks complete; comprehension check ready — 27 November 2026
+
+Signed-in live checks on Gold now cover all of G02's technical scope:
+- STL chart, equation and gateway rows agree for four selected months.
+- The downloaded STL CSV matches all 81 gateway rows to the centavo, and the exact-values table has 81 rows.
+- A simulated STL source failure clears the charts, the month explanation and the export, with no substitute; after reload they recover.
+- Growth Scenario calculates, exports and invalidates when an input is edited.
+
+The remaining half is user comprehension, which needs an actual intended user. The script, record form and scoring rule are in [outputs/g02_comprehension_check_20261127/CHECK.md](../outputs/g02_comprehension_check_20261127/CHECK.md) (8 questions, about 5 minutes; met when at least 7 of 8 are correct unaided, including the residual and no-forecast questions). No responses have been recorded.
+
 ## Simplified page headlines implemented from the approved mockup — 27 November 2026
 
 `frontend/services/api/summary-headlines.ts` implements the approved design ("MedShield simplified dashboard mockup"): one headline per page with three confidence labels (Tested and kept · Planning estimate (assumed inputs) · Research only). It is additive: the existing detail panels stay below and are unchanged. Every figure is live from the gateway; a failed source shows "Summary unavailable" with no substitute.
