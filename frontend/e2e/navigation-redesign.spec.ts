@@ -52,7 +52,7 @@ test.describe('navigation redesign: desktop 1440px', () => {
     await expect(nav.locator('.nav-group-label')).toHaveText(['Sales', 'Planning', 'Data & checks'])
     await expect(nav.locator('.nav-item .nav-label')).toHaveText([
       'Overview', 'Sales Analysis', 'Product Sales', 'Sales by Area', 'Sales Forecasts',
-      'Inventory Planning', 'Data Sources', 'Sales Records', 'Itemized Sales Preview', 'Weather Data Checks',
+      'Inventory Planning', 'Data Sources', 'Sales Records', 'Weather Data Checks',
     ])
     const width = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width)
     expect(Math.round(width)).toBe(250)
@@ -82,7 +82,6 @@ test.describe('navigation redesign: desktop 1440px', () => {
       await expect(navItem(page, label)).toHaveAttribute('aria-current', 'page')
       await expect(page.locator('#topbar-title')).toBeFocused()
     }
-    await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveAttribute('href', '/itemized-preview')
   })
 
   test('keyboard activation moves focus to the page heading', async ({ page }) => {
@@ -94,11 +93,11 @@ test.describe('navigation redesign: desktop 1440px', () => {
     await expect(page.locator('#topbar-title')).toBeFocused()
   })
 
-  for (const [role, visible] of [['admin', true], ['analyst', true], ['planner', false], ['viewer', false]] as const) {
-    test(`Itemized Sales Preview is ${visible ? 'shown' : 'hidden'} for ${role}`, async ({ page }) => {
+  for (const role of ['admin', 'analyst', 'planner', 'viewer'] as const) {
+    test(`Itemized Sales Preview is removed for ${role}`, async ({ page }) => {
       await openShell(page, role)
-      await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveCount(visible ? 1 : 0)
-      await expect(page.locator('.sidebar .nav-item')).toHaveCount(visible ? 10 : 9)
+      await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveCount(0)
+      await expect(page.locator('.sidebar .nav-item')).toHaveCount(9)
     })
   }
 

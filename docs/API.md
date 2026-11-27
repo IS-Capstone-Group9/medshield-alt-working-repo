@@ -971,8 +971,8 @@ exact eligible net and independent approval flags. Measures come only from the
 typed itemized Gold table. Mismatch or warehouse failure returns503
 `ITEMIZED_PREVIEW_UNAVAILABLE`, never pinned fallback figures. Responses use
 `no-store`; CSVs carry scope/source/filter and eligibility information.
-The dedicated `/itemized-preview` page labels contracts excluded, incomplete
-company sales and pending financial release. Existing main dashboard/STL/model/
+The dedicated `/itemized-preview` page and its navigation link were removed on
+27 November 2026; the gateway endpoints above remain for analyst/admin use. Existing main dashboard/STL/model/
 planning bindings stay unchanged. [Actual checks and remaining review](../outputs/itemized_integration_20261026/README.md).
 
 ## Original-source integrity correction — 25 October 2026

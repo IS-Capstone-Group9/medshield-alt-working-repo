@@ -171,3 +171,14 @@ test('Item 4 live: Medicine Outlook rows carry MedShield demand pattern from ing
   await expect(page.locator('#medicineOutlookNeed thead th', { hasText: 'How MedShield should prepare' })).toHaveCount(1)
   test.info().annotations.push({ type: 'patterns', description: data.territory_need.map((t: any) => `${t.generic}: ${t.medshield_match}${t.medshield_pattern ? ` ${t.medshield_pattern.abc}/${t.medshield_pattern.demand_pattern}/${t.medshield_pattern.reading}` : ''}`).join('; ') })
 })
+
+test('Itemized Sales Preview is removed from navigation and its route', async ({ page }) => {
+  await expect(page.locator('.sidebar .nav-item').first()).toBeVisible()
+  await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveCount(0)
+  await expect(page.locator('.sidebar .nav-label', { hasText: 'Itemized Sales Preview' })).toHaveCount(0)
+  await expect(page.locator('.sidebar .nav-label', { hasText: 'Sales Records' })).toHaveCount(1)
+  const role = await page.locator('[data-testid="sidebar-account-card"]').textContent()
+  const res = await page.goto('/itemized-preview')
+  expect(res?.status()).toBe(404)
+  test.info().annotations.push({ type: 'account', description: (role ?? '').replace(/\S+@\S+/g, '<email>').replace(/\s+/g, ' ').trim() })
+})

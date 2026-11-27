@@ -21,7 +21,6 @@ const ICONS: Record<string, string> = {
   inventory: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
   data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
   'sales-data': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
-  itemized: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
   'weather-validation': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   signout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
@@ -52,7 +51,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { page: 'data', label: 'Data Sources' },
       { page: 'sales-data', label: 'Sales Records' },
-      { page: 'itemized', label: 'Itemized Sales Preview' },
       { page: 'weather-validation', label: 'Weather Data Checks' },
     ],
   },
@@ -66,15 +64,6 @@ function railActive() {
 
 function drawerOpen() {
   return document.body.classList.contains('nav-hidden') && document.body.classList.contains('nav-open')
-}
-
-function buildItemizedLink() {
-  const link = document.createElement('a')
-  link.href = '/itemized-preview'
-  link.className = 'nav-item'
-  link.dataset.itemizedPreviewLink = 'true'
-  link.dataset.navPage = 'itemized'
-  return link
 }
 
 function relabelItem(item: HTMLElement, page: string, label: string) {
@@ -123,8 +112,6 @@ export function installDashboardNavigation(root: HTMLElement, activeListeners: a
   nav.querySelectorAll<HTMLElement>('.nav-item[data-dashboard-page]').forEach((item) => {
     byPage.set(item.dataset.dashboardPage as string, item)
   })
-  const canSeeItemized = ['admin', 'analyst'].includes(user?.role?.toLowerCase() ?? '')
-  if (canSeeItemized) byPage.set('itemized', buildItemizedLink())
 
   const used = new Set<HTMLElement>()
   const groups = NAV_GROUPS.map((group, index) => {
