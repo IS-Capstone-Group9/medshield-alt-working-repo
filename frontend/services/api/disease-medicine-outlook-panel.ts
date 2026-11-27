@@ -3,7 +3,15 @@ import {getJson} from './api-client'
 type DiseaseRow = {disease: string; basis: string; cases_low: number; cases_mid: number; cases_high: number}
 type ProvinceRow = {province: string; disease: string; cases_low: number; cases_mid: number; cases_high: number; cases_per_100k_mid: number}
 type NeedRow = {disease: string; generic: string; product: string; unit: string; catalogue_status: string; protocol_verification: string
-  units_low: number; units_mid: number; units_high: number}
+  units_low: number; units_mid: number; units_high: number
+  medshield_match?: 'exact_generic' | 'not_classified' | 'unavailable'
+  medshield_pattern?: {abc: string; demand_pattern: string; large_order_led: boolean; reading: string; reading_label: string} | null}
+// Item 4: how MedShield's own sales of this generic behave, so the planner knows how to prepare (decision 024 candidate attribute).
+const PREPARE: Record<string, string> = {forecast: 'Prepare from the routine forecast', buffer: 'Prepare from the forecast with a larger buffer',
+  on_demand: 'Order on demand and review', readiness: 'Large orders lead: plan readiness for tenders', too_few: 'Too few MedShield sales to classify'}
+const prepareText = (n: NeedRow) => n.medshield_match === 'exact_generic' && n.medshield_pattern
+  ? `${PREPARE[n.medshield_pattern.reading] ?? n.medshield_pattern.reading_label} (class ${n.medshield_pattern.abc}, ${n.medshield_pattern.demand_pattern})`
+  : n.medshield_match === 'not_classified' ? 'Not classified: no exact MedShield ingredient match' : n.medshield_match === 'unavailable' ? 'MedShield pattern unavailable' : '–'
 export type OutlookData = {month: string; label: string; protocol_status: string; diseases: DiseaseRow[]; provinces: ProvinceRow[]
   territory_need: NeedRow[]; source: {payload_sha256: string}; sales_forecast: false; procurement_approved: false}
 
@@ -86,15 +94,15 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     el('Cards').innerHTML = v.diseases.map(d => `<div class="mo-card"><span>${esc(d.disease)}</span><strong>${num(d.cases_mid)} cases</strong>`
       + `<small>Range ${num(d.cases_low)}–${num(d.cases_high)}</small><small>${esc(basisText(d.basis))}</small></div>`).join('')
     el('Need').innerHTML = `<caption>Medicine need in the territory by purpose, ${esc(month)}</caption><thead><tr><th scope="col">Medicine group and product</th>`
-      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Range</th><th scope="col">Sold by MedShield before</th><th scope="col">Dose source</th></tr></thead>`
-      + groupNeed(v.territory_need).map(g => `<tbody class="mo-group" data-group="${g.id}"><tr class="mo-group-row"><th scope="rowgroup" colspan="5">${esc(g.name)}<small>${esc(g.for)}</small></th></tr>`
+      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Range</th><th scope="col">Sold by MedShield before</th><th scope="col">How MedShield should prepare</th><th scope="col">Dose source</th></tr></thead>`
+      + groupNeed(v.territory_need).map(g => `<tbody class="mo-group" data-group="${g.id}"><tr class="mo-group-row"><th scope="rowgroup" colspan="6">${esc(g.name)}<small>${esc(g.for)}</small></th></tr>`
         + g.items.map(n => `<tr><th scope="row" class="mo-product">${esc(n.product)}</th><td class="n">${num(n.units_mid)} ${esc(n.unit)}s</td>`
-          + `<td class="n">${num(n.units_low)}–${num(n.units_high)}</td><td>${n.catalogue_status === 'CARRIED' ? 'Yes' : 'No'}</td><td>${checkText(n.protocol_verification)}</td></tr>`).join('') + '</tbody>').join('')
+          + `<td class="n">${num(n.units_low)}–${num(n.units_high)}</td><td>${n.catalogue_status === 'CARRIED' ? 'Yes' : 'No'}</td><td>${esc(prepareText(n))}</td><td>${checkText(n.protocol_verification)}</td></tr>`).join('') + '</tbody>').join('')
     el('Provinces').innerHTML = `<caption>Expected cases by province, ${esc(month)}</caption><thead><tr><th scope="col">Province</th><th scope="col">Disease</th>`
       + `<th scope="col" class="n">Cases</th><th scope="col" class="n">Range</th><th scope="col" class="n">Per 100,000 people</th></tr></thead><tbody>`
       + v.provinces.map(p => `<tr><th scope="row">${esc(provinceName(p.province))}</th><td>${esc(p.disease)}</td><td class="n">${num(p.cases_mid)}</td>`
         + `<td class="n">${num(p.cases_low)}–${num(p.cases_high)}</td><td class="n">${p.cases_per_100k_mid.toFixed(1)}</td></tr>`).join('') + '</tbody>'
-    el('Source').textContent = `Source: candidate outlook ${v.source.payload_sha256.slice(0, 12)}… (decision 033). Planning aid for preparedness; authorizes no purchase.`
+    el('Source').textContent = `Source: candidate outlook ${v.source.payload_sha256.slice(0, 12)}… (decision 033). Preparation guidance comes from MedShield's own sales pattern for the same generic, matched by exact name (ingredient segments, decision 024, Oct 2024–Sep 2026). Planning aid for preparedness; authorizes no purchase.`
     el('Status').textContent = ''; el('Body').hidden = false
   }
   const load = async () => {

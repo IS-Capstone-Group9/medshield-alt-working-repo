@@ -24,6 +24,9 @@ function outlook() {
 async function openMedicineOutlook(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="inventory"]').click()
+  // Medicine Outlook sits in the Seasonal plan tab of Inventory Planning.
+  const tab = page.getByRole('tab', { name: 'Seasonal plan' })
+  if (await tab.count()) await tab.click()
   await expect(page.locator('#medicineOutlook')).toBeVisible()
 }
 
@@ -41,6 +44,7 @@ test('medicine outlook: cases, territory need, honest labels and narrow layout',
   await expect(panel.locator('#medicineOutlookNeed .mo-group-row')).toHaveText([/Fever relief/, /Rehydration for dengue/, /Antibiotics for typhoid/, /Antibiotics for leptospirosis/])
   await expect(panel.locator('#medicineOutlookNeed th.mo-product')).toHaveCount(10)
   await expect(panel.locator('[data-group="fever"] th.mo-product')).toHaveText(['paracetamol 500 mg tablet'])
+  await expect(panel.locator('#medicineOutlookNeed thead th')).toContainText(['How MedShield should prepare'])
   await expect(panel.locator('[data-group="fever"] td.n').first()).toHaveText('19,070 tablets')
   await expect(panel.locator('[data-group="lepto"]')).toContainText('ceftriaxone 1 g vial')
   await expect(panel.locator('#medicineOutlookLimits')).toContainText('not clinically reviewed')

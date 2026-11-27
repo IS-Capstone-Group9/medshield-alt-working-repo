@@ -158,3 +158,16 @@ test('Peso plan live: card matches routine range, receipts and large-order readi
   expect(r.routine.next.quarter).toBe(w.quarter.next.period)
   test.info().annotations.push({ type: 'peso-plan', description: `${r.routine.next.quarter} routine ${mm(r.routine.next.low_php)}–${mm(r.routine.next.high_php)} (point ${mm(r.routine.next.point_php)}); gov P10–P90 ${mm(g.government_range.p10_php)}–${mm(g.government_range.p90_php)} for ${g.government_range.for_period}, ${g.government_range.months_with_large_order}/${g.government_range.window_months} months; receipts ${w.quarter.next.low.toFixed(0)}–${w.quarter.next.high.toFixed(0)}` })
 })
+
+test('Item 4 live: Medicine Outlook rows carry MedShield demand pattern from ingredient segments', async ({ page }) => {
+  const res = page.waitForResponse(r => new URL(r.url()).pathname === '/api/planning/disease-medicine-outlook', { timeout: 120_000 })
+  await openDashboardPage(page, 'inventory')
+  await page.getByRole('tab', { name: 'Seasonal plan' }).click()
+  const data = await json(await res)
+  expect(data.medshield_pattern_source.status).toBe('candidate_planning_attribute_decision_024')
+  const matched = data.territory_need.filter((t: any) => t.medshield_match === 'exact_generic')
+  expect(matched.length).toBeGreaterThan(0)
+  await openAncestors(page, '#medicineOutlookNeed')
+  await expect(page.locator('#medicineOutlookNeed thead th', { hasText: 'How MedShield should prepare' })).toHaveCount(1)
+  test.info().annotations.push({ type: 'patterns', description: data.territory_need.map((t: any) => `${t.generic}: ${t.medshield_match}${t.medshield_pattern ? ` ${t.medshield_pattern.abc}/${t.medshield_pattern.demand_pattern}/${t.medshield_pattern.reading}` : ''}`).join('; ') })
+})

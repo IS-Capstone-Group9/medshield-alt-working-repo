@@ -1,5 +1,18 @@
 # MedShield Current State
 
+## Medicine Outlook shows how MedShield should prepare — 27 November 2026
+
+Item 4 of the disease-preparedness plan. `GET /api/planning/disease-medicine-outlook` now attaches MedShield's own demand pattern to each needed generic. The pattern comes from ingredient segments v1 (decision 024 candidate attribute, Oct 2024–Sep 2026), matched by **exact generic name only**: no fuzzy match, unmatched rows say `not_classified`, and if the segments table cannot be read every row says `unavailable` while the outlook still serves. The Seasonal plan → Medicine Outlook table adds "How MedShield should prepare".
+
+Signed-in live check passed. 11 of 12 rows matched:
+- paracetamol and ceftriaxone: erratic, so prepare with a larger buffer
+- doxycycline and cefixime: large-order-led, so plan tender readiness
+- azithromycin: lumpy, so order on demand
+- ORS and benzylpenicillin: too few MedShield sales to classify
+- sodium chloride: not classified
+
+The stale `disease-medicine-outlook.spec.ts` now opens the Seasonal plan tab (2/2 pass). Full backend suite 771/771. Territory need remains decision 033 need, not a sales forecast; protocol v0.1 is still not clinically reviewed.
+
 ## Peso plan card on Forecast — 27 November 2026
 
 `frontend/services/api/peso-plan-panel.ts` adds a **Peso plan** card at the top of Forecast → Quarterly outlook. It combines three tested outputs without adding a model:

@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto'
 import {executeDatabricksStatement} from './databricks'
+import {INGREDIENT_SEGMENTS, READINGS, planningReading, type Reading} from './ingredientSegments'
 
 /**
  * Disease & Weather Medicine Outlook (decision 033; outputs/disease_outlook_20261123). Expected reported cases next month
@@ -32,7 +33,22 @@ export function parseOutlookPayload(raw: string): OutlookPayload {
   return p
 }
 
-export function buildDiseaseMedicineOutlook(payload: OutlookPayload) {
+/**
+ * Item 4 (disease preparedness plan): each needed generic carries MedShield's own demand pattern from ingredient segments
+ * v1 (decision 024), matched by exact normalized generic name only. No fuzzy match: an unmatched generic is "not_classified".
+ * If the segments table cannot be read, the outlook still serves and every row says "unavailable"; no pattern is guessed.
+ */
+type SegmentRow = Record<string, string | null>
+const norm = (v: string) => v.trim().toLowerCase().replace(/\s+/g, ' ')
+export function medshieldPattern(generic: string, segments: SegmentRow[] | null) {
+  if (!segments) return {match: 'unavailable' as const, pattern: null}
+  const s = segments.find(r => norm(String(r.ingredient)) === norm(generic))
+  if (!s) return {match: 'not_classified' as const, pattern: null}
+  const large = s.large_order_led_w2 === 'true', reading: Reading = planningReading(String(s.pattern_w2), large)
+  return {match: 'exact_generic' as const, pattern: {abc: String(s.abc_w2), demand_pattern: String(s.pattern_w2), large_order_led: large, reading, reading_label: READINGS[reading].label}}
+}
+
+export function buildDiseaseMedicineOutlook(payload: OutlookPayload, segments: SegmentRow[] | null = null) {
   const sum = new Map<string, {disease: string; generic: string; product: string; unit: string; catalogue_status: string; protocol_verification: string
     units_low: number; units_mid: number; units_high: number}>()
   for (const n of payload.province_need) {
@@ -49,17 +65,21 @@ export function buildDiseaseMedicineOutlook(payload: OutlookPayload) {
   return {status: 'disease_medicine_outlook_candidate', evidence: payload.evidence, decision: payload.decision, month: payload.month, label: payload.label,
     source: {payload_sha256: OUTLOOK_BINDING.payloadSha256, stage1_sha256: payload.stage1_sha256, protocol_sha256: payload.protocol_sha256},
     protocol_status: payload.protocol_status, diseases, provinces: payload.cases,
-    territory_need: [...sum.values()].sort((a, b) => a.disease.localeCompare(b.disease) || b.units_mid - a.units_mid),
+    territory_need: [...sum.values()].sort((a, b) => a.disease.localeCompare(b.disease) || b.units_mid - a.units_mid)
+      .map(row => { const m = medshieldPattern(row.generic, segments); return {...row, medshield_match: m.match, medshield_pattern: m.pattern} }),
+    medshield_pattern_source: segments ? {table: INGREDIENT_SEGMENTS.table, rules_sha256: segments[0]?.rules_sha256 ?? null, window: segments[0]?.window_w2 ?? null, status: 'candidate_planning_attribute_decision_024'} : {status: 'unavailable'},
     province_need: payload.province_need, evidence_types: payload.evidence_types,
     interpretation: 'territory_medicine_need_not_medshield_sales', sales_forecast: false, procurement_approved: false}
 }
 
 export async function readDiseaseMedicineOutlook(execute = executeDatabricksStatement) {
-  const [table, history] = await Promise.all([
+  const [table, history, segments] = await Promise.all([
     execute(`SELECT payload_sha256, payload_json FROM ${OUTLOOK_BINDING.table}`, {rowLimit: 2}),
     execute(`DESCRIBE HISTORY ${OUTLOOK_BINDING.table} LIMIT 1`, {rowLimit: 1}),
+    execute(`SELECT ingredient, abc_w2, pattern_w2, CAST(large_order_led_w2 AS STRING) AS large_order_led_w2, window_w2, rules_sha256 FROM ${INGREDIENT_SEGMENTS.table}`, {rowLimit: 2000})
+      .then(r => r.rows.length && new Set(r.rows.map(x => x.rules_sha256)).size === 1 ? r.rows : null).catch(() => null),
   ])
   if (history.rows[0]?.version !== '0' || table.rows.length !== 1 || table.rows[0].payload_sha256 !== OUTLOOK_BINDING.payloadSha256)
     throw new Error('Outlook table changed or missing')
-  return buildDiseaseMedicineOutlook(parseOutlookPayload(String(table.rows[0].payload_json)))
+  return buildDiseaseMedicineOutlook(parseOutlookPayload(String(table.rows[0].payload_json)), segments)
 }

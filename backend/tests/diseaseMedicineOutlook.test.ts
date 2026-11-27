@@ -38,3 +38,22 @@ test('fails closed when the table changed or the hash differs', async () => {
   const ok = (async (sql: string) => sql.includes('DESCRIBE HISTORY') ? {rows: [{version: '0'}]} : {rows: [{payload_sha256: OUTLOOK_BINDING.payloadSha256, payload_json: raw}]}) as never
   assert.equal((await readDiseaseMedicineOutlook(ok)).month, '2026-10')
 })
+
+test('item 4: each needed generic carries MedShield demand pattern by exact generic only', async () => {
+  const csv = readFileSync(path.resolve(__dirname, '../../outputs/ingredient_segments_20261120/ingredient_segments.csv'), 'utf8').trim().split('\n')
+  const head = csv[0].split(','), segments = csv.slice(1).map(l => { const v = l.split(','), o = Object.fromEntries(head.map((h, i) => [h.toLowerCase(), v[i]]))
+    return {ingredient: o.ingredient, abc_w2: o.abc_w2, pattern_w2: o.pattern_w2, large_order_led_w2: String(o.large_order_led_w2).toLowerCase(), window_w2: '2024-10..2026-09', rules_sha256: 'r'} })
+  const out = buildDiseaseMedicineOutlook(parseOutlookPayload(raw), segments)
+  const by = (g: string) => out.territory_need.find(t => t.generic === g)!
+  assert.deepEqual(by('ceftriaxone').medshield_pattern, {abc: 'A', demand_pattern: 'erratic', large_order_led: false, reading: 'buffer', reading_label: 'Forecast rough: reorder with a larger buffer'})
+  assert.equal(by('doxycycline').medshield_pattern!.reading, 'readiness')
+  assert.equal(by('sodium chloride').medshield_match, 'not_classified'); assert.equal(by('sodium chloride').medshield_pattern, null)
+  // Without segments the outlook still serves, and no pattern is guessed.
+  const none = buildDiseaseMedicineOutlook(parseOutlookPayload(raw), null)
+  assert.ok(none.territory_need.every(t => t.medshield_match === 'unavailable' && t.medshield_pattern === null))
+  assert.equal(none.medshield_pattern_source.status, 'unavailable')
+  // A failing segment query does not fail the outlook.
+  const exec = (async (sql: string) => sql.includes('DESCRIBE HISTORY') ? {rows: [{version: '0'}]} : sql.includes('ingredient_segment') ? Promise.reject(new Error('down'))
+    : {rows: [{payload_sha256: OUTLOOK_BINDING.payloadSha256, payload_json: raw}]}) as never
+  assert.ok((await readDiseaseMedicineOutlook(exec)).territory_need.every(t => t.medshield_match === 'unavailable'))
+})
