@@ -48,7 +48,7 @@ test('actual route denies unauthenticated access, rejects filters and masks prov
   const route=source.statements.find(n=>ts.isExpressionStatement(n)&&ts.isCallExpression(n.expression)&&n.expression.expression.getText(source)==='app.get'&&(n.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/abc-research')!
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let count=0,offline=false
-  new Function('app','requireAuth','readAbcResearch',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{count++;if(offline)throw Error('private');return result()})
+  new Function('app','requireAuth','readAbcResearch','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{count++;if(offline)throw Error('private');return result()})
   const server=app.listen(0);await new Promise<void>(r=>server.once('listening',r));const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/abc-research'
   try{assert.equal((await fetch(url)).status,401);const headers={authorization:'fixture'}
     for(const query of ['?year=2026','?cohort=all','?model=prior_abc','?financial_scope=combined_unreconciled'])assert.equal((await fetch(url+query,{headers})).status,400)

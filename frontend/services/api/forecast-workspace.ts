@@ -21,16 +21,24 @@ export function installForecastWorkspace(root: HTMLElement) {
   workspace.innerHTML = `
     <div class="dashboard-task-tabs forecast-task-tabs" role="tablist" aria-label="Forecast task"></div>
     <section id="forecastOutlookPanel">
-      <div class="forecast-outlook-nav" role="group" aria-label="Outlook views">
-        <button type="button" data-forecast-outlook="quarterly" aria-controls="forecastQuarterlyView">Quarterly outlook</button>
-        <button type="button" data-forecast-outlook="monthly" aria-controls="forecastMonthlyView">Monthly estimates</button>
-        <button type="button" data-forecast-outlook="routine" aria-controls="forecastRoutineView">Routine &amp; large orders</button>
+      <div class="forecast-outlook-bar">
+        <div class="forecast-outlook-nav" role="group" aria-label="Outlook views">
+          <button type="button" data-forecast-outlook="quarterly" aria-controls="forecastQuarterlyView">Quarterly outlook</button>
+          <button type="button" data-forecast-outlook="monthly" aria-controls="forecastMonthlyView">Monthly estimates</button>
+          <button type="button" data-forecast-outlook="routine" aria-controls="forecastRoutineView">Routine &amp; large orders</button>
+        </div>
+        <p class="forecast-outlook-note">Revenue planning only · Past accuracy does not guarantee future results or set stock needs</p>
       </div>
       <div id="forecastQuarterlyView" data-forecast-slot="quarterly">
-        <div class="chart-card forecast-day-link">
-          <h2 class="chart-title">Month-end estimate on day 20</h2>
-          <p data-forecast-day-status>See the current estimate and historical results.</p>
-          <button type="button" class="forecast-link" data-forecast-open="accuracy">See past accuracy <span aria-hidden="true">›</span></button>
+        <div class="forecast-quarter-lower">
+          <div class="forecast-quarter-primary"></div>
+          <div class="forecast-quarter-side">
+            <div class="forecast-day-link">
+              <h2 class="chart-title">Month-end estimate on day 20</h2>
+              <p data-forecast-day-status>See the current estimate and historical results.</p>
+              <button type="button" class="forecast-link" data-forecast-open="accuracy">See past accuracy <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="forecastMonthlyView" data-forecast-slot="monthly"></div>
@@ -46,6 +54,8 @@ export function installForecastWorkspace(root: HTMLElement) {
   const accuracySummary = q('#forecastAccuracySummary')
   const researchPanel = q('#forecastResearchPanel')
   const quarterlySlot = q('#forecastQuarterlyView')
+  const quarterlyPrimary = q('.forecast-quarter-primary')
+  const quarterlySide = q('.forecast-quarter-side')
   const monthlySlot = q('#forecastMonthlyView')
   const routineSlot = q('#forecastRoutineView')
   const moves: Array<{ element: HTMLElement; marker: Comment }> = []
@@ -57,7 +67,7 @@ export function installForecastWorkspace(root: HTMLElement) {
     moves.push({ element, marker })
     parent.insertBefore(element, before)
   }
-  move('#rfReceipts', quarterlySlot, quarterlySlot.firstElementChild)
+  move('#rfReceipts', quarterlyPrimary)
   move('#qrRange', quarterlySlot, quarterlySlot.firstElementChild)
   move('#fgGlance', routineSlot)
   move('#monthEndEstimate', accuracyPanel)
@@ -82,11 +92,18 @@ export function installForecastWorkspace(root: HTMLElement) {
   }
   const quarterlyDayLink = q('.forecast-day-link')
   const monthlyDayLink = quarterlyDayLink.cloneNode(true) as HTMLElement
+  monthlyDayLink.classList.add('chart-card', 'forecast-day-strip')
   const monthlyReplay = monthlyDayLink.querySelector<HTMLButtonElement>('[data-forecast-open]')!
   monthlyReplay.dataset.forecastReplay = ''
   monthlyReplay.replaceChildren('View day-20 results ', monthlyReplay.querySelector('span')!)
   monthlySlot.append(card, monthlyDayLink)
-  quarterlySlot.querySelector('.forecast-quarter-followups')?.prepend(quarterlyDayLink)
+  const qrReference = quarterlySlot.querySelector<HTMLElement>('#qrReference')
+  if (qrReference) {
+    const refMarker = document.createComment('quarterly reference position')
+    qrReference.before(refMarker)
+    moves.push({ element: qrReference, marker: refMarker })
+    quarterlySide.prepend(qrReference)
+  }
 
   const tabs = q('.forecast-task-tabs')
   const tasks = [

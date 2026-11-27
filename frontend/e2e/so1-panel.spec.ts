@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   // test body is flex; model that region instead of giving it min-content width.
   await page.setContent('<style>' + MEDSHIELD_STYLE + css + DESCRIPTIVE_CHART_STYLE + '</style><main style="width:100%;min-width:0"><div class="medshield-root"><div id="page-revenue"></div></div></main>')
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
-  const views = JSON.parse(await readFile(path.resolve('../outputs/so1_dashboard_20261025/test-views.json'), 'utf8'))
+  const views = JSON.parse(await readFile(path.resolve('../outputs/so1_financial_scope_20261027/test-views.json'), 'utf8'))
   const scripts = Object.fromEntries(await Promise.all(['so1-panel', 'sales-output-sections'].map(async name => [name,
     ts.transpileModule(await readFile(path.resolve('services/api/' + name + '.ts'), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText])))
   await page.evaluate(({ scripts, views }) => {
@@ -44,9 +44,10 @@ for (const width of [1440, 390]) test(`territory/year controls, primary chart, u
   await expect(page.locator('#so1Context')).toContainText('down (peak 10)')
   await expect(page.locator('#so1Context')).toContainText('up (peak 6)')
   await expect(page.locator('#so1DailyStatus')).toContainText('does not refit')
-  const chart = await page.evaluate(() => { const c = (window as any).Chart.getChart(document.getElementById('so1MonthlyChart')); return { labels: c.data.labels, values: c.data.datasets[0].data, spanGaps: c.data.datasets[0].spanGaps } })
+  const chart = await page.evaluate(() => { const c = (window as any).Chart.getChart(document.getElementById('so1MonthlyChart')); return { type: c.config.type, labels: c.data.labels, values: c.data.datasets[0].data, beginAtZero: c.options.scales.y.beginAtZero } })
   expect(chart.labels).toEqual(Array.from({ length: 9 }, (_, i) => '2026-' + String(i + 1).padStart(2, '0')))
-  expect(chart.spanGaps).toBe(false)
+  expect(chart.type).toBe('bar')
+  expect(chart.beginAtZero).toBe(true)
   const fixture = await page.evaluate(() => (window as any).__so1Views['QUEZON|2026'])
   expect(chart.values).toEqual(fixture.months.map((r: any) => r.revenue))
   const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export monthly baseline' }).click()
@@ -58,6 +59,9 @@ for (const width of [1440, 390]) test(`territory/year controls, primary chart, u
   await expect(page.locator('#so1MonthlyChart')).toBeVisible()
   await expect(page.locator('#so1MonthlyTable')).toBeHidden()
   await page.locator('#so1SupportingDetails > summary').click()
+  await expect(page.locator('#so1TrendChart')).toBeHidden()
+  await page.locator('#so1TrendDetails > summary').click()
+  await expect(page.locator('#so1TrendChart')).toBeVisible()
   const dailyDownload = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export daily comparison values' }).click()
   const dailyCsv = await readFile((await (await dailyDownload).path())!, 'utf8')
   expect(dailyCsv).toContain('conditional_diagnostic_not_verified_actual_sales')
@@ -74,13 +78,26 @@ for (const width of [1440, 390]) test(`territory/year controls, primary chart, u
 test('whole missing months stay null and no-history territory has no replacement daily fit', async ({ page }) => {
   const first = await page.evaluate(() => { const c = (window as any).Chart.getChart(document.getElementById('so1MonthlyChart')); return { labels: c.data.labels, values: c.data.datasets[0].data } })
   expect(first.values[first.labels.indexOf('2017-05')]).toBeNull()
+  const unavailable = first.values.filter((value: unknown) => value === null).length
+  await expect(page.locator('#so1Coverage')).toHaveText(`${first.labels.length - unavailable} of ${first.labels.length} months have sales figures. Blank months are unavailable.`)
+  await expect(page.locator('#so1MissingSummary')).toHaveText(`${unavailable} months unavailable`)
+  await page.locator('#so1MissingSummary').press('Enter')
+  await expect(page.locator('#so1MissingList')).toContainText('May 2017')
+  await page.evaluate(() => { (window as any).__so1Views['COMPANY|all'].months[0].revenue = 0 })
+  await page.locator('#so1Reload').click()
+  await expect(page.locator('#so1MissingSummary')).toHaveText(`${unavailable} months unavailable`)
+  const zero = await page.locator('#so1MonthlyChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    return { value: chart.data.datasets[0].data[0], height: chart.getDatasetMeta(0).data[0].height }
+  })
+  expect(zero.value).toBe(0)
+  expect(zero.height).toBeGreaterThan(0)
   await page.selectOption('#so1Area', 'ALBAY')
   await expect(page.locator('#so1DailyStatus')).toContainText('No daily fit has enough')
   await expect(page.locator('#so1Segment')).toBeDisabled()
   expect(await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('so1DailyChart')))).toBeUndefined()
-  await expect(page.locator('#so1Mapping')).toContainText('Proposed mapping; not approved')
-  const trend = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('so1MonthlyChart')).data.datasets[1].data)
-  expect(trend.every((v: unknown) => v === null)).toBe(true)
+  await expect(page.locator('#so1Mapping')).toContainText('Geographic evidence unresolved')
+  await expect(page.locator('#so1TrendDetails')).toBeHidden()
 })
 
 test('source failure and invalid scope remove stale plots/table/export; recovery and disposal work', async ({ page }) => {

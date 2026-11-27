@@ -263,7 +263,7 @@ function positiveInteger(name: string, fallback: number): number {
 
 let sharedAdmission: StatementAdmission | undefined
 function statementAdmission(): StatementAdmission {
-  return sharedAdmission ??= new StatementAdmission(positiveInteger('DATABRICKS_QUERY_CONCURRENCY', 3),
+  return sharedAdmission ??= new StatementAdmission(positiveInteger('DATABRICKS_QUERY_CONCURRENCY', 6),
     positiveInteger('DATABRICKS_QUERY_MAX_QUEUED', 100), positiveInteger('DATABRICKS_QUERY_QUEUE_TIMEOUT_MS', 30_000))
 }
 

@@ -78,6 +78,9 @@ Avoid this wording:
 
 ## References
 
+Recent sources scoped to the territory (2020–2026, CALABARZON/MIMAROPA/Bicol) are logged in [RRL_REGIONAL_DISEASE_WEATHER_2020_2026.md](RRL_REGIONAL_DISEASE_WEATHER_2020_2026.md).
+
+
 - ASTHO. (2024). Defining Disease Forecasting and Modeling. https://www.astho.org/topic/brief/defining-disease-forecasting-modeling/
 - Carvajal, T. M., et al. (2018). Machine learning methods reveal the temporal pattern of dengue incidence using meteorological factors in metropolitan Manila, Philippines. BMC Infectious Diseases. https://link.springer.com/article/10.1186/s12879-018-3066-0
 - Dolan, E., et al. (2023). Assessing the value of integrating national longitudinal shopping data into respiratory disease forecasting models. Nature Communications. https://www.nature.com/articles/s41467-023-42776-4

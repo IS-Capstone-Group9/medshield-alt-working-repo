@@ -118,7 +118,7 @@ test('existing HTTP STL route preserves authentication and safe 503 on provider 
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express(),release=await activeRelease(),data=await readOriginalStl(release,fixture().execute)
   let reads=0,offline=false
-  new Function('app','requireAuth','getDatabricksStl',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{
+  new Function('app','requireAuth','getDatabricksStl','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{
     reads++;if(offline)throw new Error('private provider diagnostics');return data
   })
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))

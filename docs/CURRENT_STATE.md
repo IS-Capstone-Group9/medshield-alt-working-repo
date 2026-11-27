@@ -1,5 +1,14 @@
 # MedShield Current State
 
+## Codex batch verified and committed — 28 November 2026
+
+This commits Codex's pending batch: decision 039 (forecast windows start after the latest sales month), longer gateway read and query caches, a Supabase verified-session cache (SHA-256 token keys, 15 s TTL, no caching of failures, invalidated on logout and reset), shared `cachedRead` on slow pinned routes, and sales panel and spec updates. Fixes made before committing:
+- 13 actual-route test harnesses now pass a no-op `cachedRead` into the extracted route. The routes were wrapped in the shared cache, which the harnesses did not provide, so every route returned 503. The cache itself is covered by `readCache.test.ts`; failures are never cached.
+- `diagnostic-drilldown.spec.ts` adds `panel-kit` to its isolated modules (now imported by `stl-panel`).
+- `forecast-outlook-redesign.spec.ts` has a 120 s budget for its six axe scans.
+
+Verification: backend 782/782; frontend typecheck and full lint clean; the 8 changed and new frontend specs pass (53 passed, 1 skipped); production `next build` passed on an isolated copy. Excluded from the commit: dev-generated `next-env.d.ts`, stray `frontend/1/` screenshots, and untracked `outputs/` packets (some may hold confidential client material).
+
 ## Faster-reacting quarterly comparison shown; adoption and PhilGEPS proposals — 28 November 2026
 
 `/api/sales/quarterly-range` routine and total series now include `last_quarter_comparison` (next quarter = last full quarter's actual; research only, not adopted). It reproduces the tournament live on Gold: routine 28.8% (bias −20.4%), total 28.5% (−24.0%), against the official 32.0% and 35.8%. The Forecasts headline shows it as a "Research only" card (2026 Q4: routine ₱29.5M, total ₱67.1M), beside, never replacing, the official range. Proposals for decision: [quarterly peso method](proposals/QUARTERLY_PESO_FORECAST_PROPOSAL.md) (keep, adopt with a bias exception, or prospective test, recommended) and [PhilGEPS tender signal](proposals/PHILGEPS_TENDER_SIGNAL_SCOPE.md) (aggregate public awards only, no buyer matching).
@@ -17,6 +26,14 @@ Signed-in live checks on Gold now cover all of G02's technical scope:
 - Growth Scenario calculates, exports and invalidates when an input is edited.
 
 The remaining half is user comprehension, which needs an actual intended user. The script, record form and scoring rule are in [outputs/g02_comprehension_check_20261127/CHECK.md](../outputs/g02_comprehension_check_20261127/CHECK.md) (8 questions, about 5 minutes; met when at least 7 of 8 are correct unaided, including the residual and no-forecast questions). No responses have been recorded.
+
+## Overview Planning brief CSS collision fixed and minimalist v3 redesign implemented — 27 November 2026
+
+Fixed a layout-breaking CSS collision on **Overview → Planning brief** (`#mgmtSummary`) and redesigned the panel to match the minimalist v3 analytical standard:
+- **Root cause fixed:** `frontend/services/api/summary-headlines.ts` injected unscoped `.ms-grid`, `.ms-card`, `.ms-bars`, `.ms-bar`, `.ms-big`, and `.ms-mid` rules that collided with `#mgmtSummary`, forcing all five Planning brief sections into cramped horizontal columns and breaking the scenario bar chart. All headline rules are now scoped under `.ms-sum`, and `#mgmtSummary .ms-grid` explicitly enforces `grid-template-columns: minmax(0, 1fr)`. Also removed the stale dark-navy `.ms-banner` override for `#mgmtSummary` from `frontend/app/overrides.css`.
+- **Minimalist v3 redesign (`frontend/services/api/management-summary-panel.ts`):** Clean white hairline-separated header with `Planning review` pill and subtle `Print or save as PDF` button; balanced 2-zone `Season watch` hairline strip; side-by-side `Extra-stock scenario` (slim rounded horizontal bars + tabular amounts + mobile endpoint-only axis ticks) and `Government order range` (open-ended warm-stone range hairline + frequency bar); 3-zone hairline-divided `Candidate stock target` ledger strip with proportional base/buffer bar; collapsed `Details and simple example` disclosure and planning-review guardrail preserved intact.
+
+Validation: focused ESLint clean on `management-summary-panel.ts` and `summary-headlines.ts`; 9/9 Chromium cases in `frontend/e2e/capstone-panels.spec.ts` (`planning brief`) pass across `320px`, `390px`, `580px`, `1024px`, and `1440px` (including print media, partial/full degradation, and visual self-review of desktop/mobile captures in `outputs/planning_brief_redesign_20261127/`). `npm run build` skipped while `next dev` is running.
 
 ## Simplified page headlines implemented from the approved mockup — 27 November 2026
 
@@ -75,6 +92,20 @@ Signed-in live check passed. 11 of 12 rows matched:
 - sodium chloride: not classified
 
 The stale `disease-medicine-outlook.spec.ts` now opens the Seasonal plan tab (2/2 pass). Full backend suite 771/771. Territory need remains decision 033 need, not a sales forecast; protocol v0.1 is still not clinically reviewed.
+
+## Forecast window starts after the latest recorded sales — 27 November 2026
+
+Sales Forecasts → Monthly estimates previously began at the current Manila month (November 2026) and showed October 2026 as a "Missing / No data" gap. September 2026 is the final client sales month, so there will never be October data. The gateway (`backend/src/databricksDashboard.ts`, `getDatabricksForecastValidation`) now starts every 3/6/12-month window at the month after the latest recorded month (origin + 1): October 2026–December 2026 for the default view, with true leads 1–3. The display-window labels read "N months after latest sales". The frontend `Missing` timeline step, chart "No data" shading and `#forecastGapNote` caption were removed (`forecast-validation-runtime.ts`, `overrides.css`, two e2e specs updated). No method, `mean_6` reference or publication gate changed. See decision 039.
+
+## Sales Forecasts → Outlook minimalist v3 redesign implemented — 27 November 2026
+
+Implemented the user-approved minimalist v3 redesign across all three **Sales Forecasts → Outlook** sub-views (`Quarterly outlook`, `Monthly estimates`, and `Routine & large orders`) without changing any analytical calculation, `mean_6` reference, gateway API, or publication gate:
+- **Navigation & header:** Full-width 3-column navy segmented primary tabs (`Outlook | Past accuracy | Research`), white-framed Outlook sub-tabs with a soft-blue active pill (`Quarterly outlook | Monthly estimates | Routine & large orders`) paired with a rounded revenue-planning guardrail pill, and high-contrast `Exports and links` button in the compact `#page-forecast` output hub.
+- **Quarterly outlook:** Unified 3-zone hairline-divided ledger strip (`All sales`, `Routine sales`, `Past quarters in range`) with dynamically scaled shared horizontal range tracks and quarter coverage ticks; `Sales by quarter` upgraded with direct bar/range labels and a synced `[All sales | Routine sales]` pill toggle; `Order activity outlook` kept directly visible (`data-summary-keep`) beside a vertically split `Monthly routine sales reference` + Day-20 stack (preserving the new `Peso plan` card above it).
+- **Monthly estimates:** Compact pill buyer-scope filter strip, chronological hairline timeline ribbon (`Recorded` → 3 `Candidate` months; the `Missing` gap step was removed under decision 039), unified hairline-divided `Sales by month` + `Past forecast error` panel with proportional comparison bars, and a single-row Day-20 footer strip.
+- **Routine & large orders:** Removed double-nested card borders; 3-zone hairline strip with a dynamic 12-tick large-order frequency indicator; uniform-width stacked bars (`maxBarThickness: 78` on both series in slate-navy and muted warm stone) with synced `[Quarter | Month]` pill toggle; open-ended government large-order range hairline and frequency bar.
+
+Validation: `frontend` `tsc --noEmit` and focused ESLint clean; 30/30 scoped synthetic Chromium cases pass across `forecast-outlook-redesign.spec.ts` (new), `forecast-workspace.spec.ts`, `forecast-glance.spec.ts`, `analytics-output-hub.spec.ts`, and `ui-simplification-structure.spec.ts` (`Forecast`), including zero WCAG 2.1 AA `axe-core` violations and zero overflow at `1440px`, `824px`, and `390px`. Desktop/phone screenshots were self-reviewed. `npm run build` was skipped while `next dev` is running; signed-in live Gold verification, production packaging, and human usability acceptance remain open. [Implementation evidence and captures](../outputs/forecast_outlook_redesign_20261127/README.md).
 
 ## Peso plan card on Forecast — 27 November 2026
 
@@ -4296,7 +4327,7 @@ the repaired filters; existing analytical/publication gates remain separate.
 
 [Delivered behavior and verification](../outputs/q4_estimates_20261024/README.md)
 follow Adrian's request for October–December 2026 estimates because actuals now
-extend through September. Forecast Modeling defaults to three current-month-onward
+extend through September. Forecast Modeling defaults to three months after the latest sales month (decision 039; formerly current-month-onward)
 months and last observed value, with selectable seasonal and three/six-month means.
 The gateway calculates separate **unpublished baseline scenarios** from the active
 pinned Gold source. A visible table, chart and CSV retain method, origin/leads,

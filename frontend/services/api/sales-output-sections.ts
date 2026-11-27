@@ -9,12 +9,12 @@ export function installSalesOutputSections(root: Element) {
     container.innerHTML = '<div class="sales-output-nav" role="tablist" aria-label="Sales analytical outputs"></div><p id="salesOutputScope" class="chart-subtitle"></p>'
     const navigation = container.querySelector('.sales-output-nav')!
     const definitions = [
-      ['trend', 'Sales trend', 'Recorded sales and profit.'],
-      ['growth', 'Growth & margin', 'Compare matching periods and review margins on sales with usable costs.'],
-      ['seasonality', 'Seasonality', 'Historical sales patterns.'],
-      ['external', 'Disease & weather', 'Historical Quezon pilot · All buyer groups · 2017–2025. This tab has its own year selection; topbar filters do not change its fixed study scope.'],
-      ['diagnostics', 'Investigate changes', 'Compare dates and see which groups added to or offset the change.'],
-      ['so1', 'Territory baseline', 'Monthly recorded sales, matched-year territory comparisons and conditional daily sensitivity. All buyer groups; this tab has its own territory and year controls.'],
+      ['trend', 'Sales trend'],
+      ['growth', 'Growth & margin'],
+      ['seasonality', 'Seasonality'],
+      ['external', 'Disease & weather'],
+      ['diagnostics', 'Investigate changes'],
+      ['so1', 'Territory baseline'],
     ]
     const activate = (name: string, focus = false) => {
       page.dataset.salesOutput = name
@@ -38,7 +38,7 @@ export function installSalesOutputSections(root: Element) {
       }
       root.dispatchEvent(new CustomEvent('medshield:sales-output-change',{detail:{name}}))
     }
-    definitions.forEach(([name, label, note]) => {
+    definitions.forEach(([name, label]) => {
       const button = document.createElement('button')
       button.type = 'button'; button.id = 'salesOutputTab-' + name
       button.dataset.salesOutputTab = name; button.textContent = label
@@ -57,7 +57,6 @@ export function installSalesOutputSections(root: Element) {
       panel.id = 'salesOutputPanel-' + name; panel.dataset.salesOutputPanel = name
       panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', button.id)
       panel.tabIndex = 0
-      panel.innerHTML = name === 'external' ? '<p class="sales-output-description">' + note + '</p>' : ''
       container!.append(panel)
     })
     const first = page.querySelector('#revenueDetailChart')?.closest('.chart-card')

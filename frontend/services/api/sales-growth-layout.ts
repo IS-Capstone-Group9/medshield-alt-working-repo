@@ -141,10 +141,11 @@ export function installSalesGrowthLayout(root: HTMLElement) {
     const titleText = !name || name === 'Sales trend' ? 'Sales performance' : name
     if (title.textContent !== titleText) title.textContent = titleText
     const selected = page.querySelector<HTMLElement>('[data-sales-output-panel]:not([hidden])')?.dataset.salesOutputPanel
-    const pilotYear = page.querySelector<HTMLSelectElement>('#historicalContextYear')?.value
-    const scopeText = selected === 'external' ? 'Quezon · All buyers · ' + (pilotYear === 'all' || !pilotYear ? '2017–2025' : pilotYear) + ' · Separate study controls'
+    title.toggleAttribute('hidden', selected === 'external')
+    const scopeText = selected === 'external' ? 'Separate study controls'
       : selected === 'so1' ? 'Recorded deliveries · All buyers · Separate area and year controls'
       : selected === 'seasonality' ? 'Full qualifying history · Independent of date filters'
+      : selected === 'diagnostics' ? (page.dataset.diagnosticScopeLabel || period)
       : period
     if (scopeLine.textContent !== scopeText) scopeLine.textContent = scopeText
     const filters = header.querySelector<HTMLButtonElement>('#salesGrowthFilters')!
@@ -258,7 +259,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
   }
   // Sections are created lazily by other modules, so re-check after DOM and tab changes.
   const observer = new MutationObserver(sync)
-  observer.observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] })
+  observer.observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-diagnostic-scope-label'] })
   const filterSummary = content.querySelector('#dashboardFilterSummary')
   if (filterSummary) observer.observe(filterSummary, { childList: true, characterData: true, subtree: true })
   observer.observe(root, { attributes: true, attributeFilter: ['data-financial-publication', 'data-source-state'] })

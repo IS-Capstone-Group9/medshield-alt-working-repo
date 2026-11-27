@@ -9,7 +9,7 @@ import * as markup from '../services/api/dashboard-markup'
 
 const release = { dataset_id: 'diagnostic-fixture', fact_delta_version: 17, policy_version: 'fixture-policy' }
 const ledgerRelease = { ...release, publication_status: 'candidate', financial_scope: { id: 'itemized' } }
-const sources = ['dashboard-enhancements', 'diagnostics.service', 'diagnostic-panel', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'dashboard-navigation', 'stl-panel', 'stl-view-model', 'weather-provider-helpers', 'analytical-scope-csv', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
+const sources = ['dashboard-enhancements', 'diagnostics.service', 'diagnostic-panel', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'dashboard-navigation', 'stl-panel', 'stl-view-model', 'panel-kit', 'weather-provider-helpers', 'analytical-scope-csv', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
 const runtimeErrors = new WeakMap<Page, string[]>()
 
 async function scopeRequests(page: Page, endpoint = '/api/sales/diagnostics') {
@@ -184,9 +184,29 @@ test('last-N scope anchors to the latest recorded month and stays exact at yearl
   expect(scope.start_date).toBe('2025-02-01')
   expect(scope.end_date).toBe('2025-04-30')
   await page.locator('[data-sales-output-tab="diagnostics"]').click()
+  await page.getByRole('button', { name: 'Change dates' }).click()
   await page.locator('#diagnosticScope').click()
   await expect(page.locator('#diagnosticStatus')).toContainText('Sales comparison ready.')
   expect((await scopeRequests(page)).at(-1).query).toEqual({ start_date: '2025-02-01', end_date: '2025-04-30' })
+})
+
+test('the tab opens with a comparison and Change dates supports keyboard editing', async ({ page }) => {
+  await page.locator('[data-sales-output-tab="diagnostics"]').click()
+  await expect(page.locator('#diagnosticStatus')).toHaveText('Sales comparison ready.')
+  const dates = page.getByRole('button', { name: 'Change dates' })
+  await expect(dates).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#diagnosticDateForm')).toBeHidden()
+  await dates.press('Enter')
+  await expect(page.locator('#diagnosticStart')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dates).toBeFocused()
+  await dates.press('Enter')
+  await page.locator('#diagnosticStart').fill('2025-01-15')
+  await page.locator('#diagnosticEnd').fill('2025-02-15')
+  await page.getByRole('button', { name: 'Analyze dates' }).press('Enter')
+  await expect(page.locator('#diagnosticStatus')).toHaveText('Sales comparison ready.')
+  await expect(dates).toBeFocused()
+  expect((await scopeRequests(page)).at(-1).query).toEqual({ start_date: '2025-01-15', end_date: '2025-02-15' })
 })
 
 test('chart-to-investigation transition withholds data when the source release changes', async ({ page }) => {
@@ -201,34 +221,40 @@ test('chart-to-investigation transition withholds data when the source release c
 
 test('all dimensions retain signed offsets, nested filters and back navigation without losing draft notes on view changes', async ({ page }) => {
   await openScope(page, { start_date: '2025-01-10', end_date: '2025-04-20', category: 'Medical', region: 'CALABARZON', territory: 'Quezon' })
-  await expect(page.locator('#diagnosticFinding')).toContainText('rose by')
-  await expect(page.locator('#diagnosticFinding')).toContainText('50.00%')
-  await expect(page.locator('#diagnosticGroupFinding')).toContainText('Quezon had the biggest increase')
-  await expect(page.locator('#diagnosticGroupFinding')).toContainText('Batangas had the biggest decrease')
-  await expect(page.locator('#diagnosticFinding + #diagnosticGroupFinding + .diagnostic-metrics')).toBeVisible()
-  await expect(page.locator('#diagnosticContributionTable')).toBeHidden()
+  await expect(page.locator('#diagnosticFinding')).toHaveText('+₱100')
+  await expect(page.locator('.investigation-rate')).toHaveText('↗ +50.0%')
+  await expect(page.locator('[data-diagnostic-dimension="sector"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.diagnostic-metrics')).toContainText('₱300')
+  await expect(page.locator('.diagnostic-metrics')).toContainText('₱200')
+  await expect(page.locator('.investigation-match-pill')).toHaveText('2 of 4 months matched')
+  await expect(page.locator('#diagnosticContributionTable')).toBeVisible()
   const details = page.locator('#diagnosticDetails')
-  await details.locator('summary').first().click()
+  await expect(details).toHaveJSProperty('open', false)
+  await details.locator(':scope > summary').click()
   await expect(details).toHaveJSProperty('open', true)
-  for (const dimension of ['month', 'product', 'area', 'sector']) {
-    await page.selectOption('#diagnosticDimension', dimension)
-    const values = await page.evaluate(() => {
-      const chart = (window as any).Chart.getChart(document.querySelector('#diagnosticResults canvas'))
-      return chart.data.datasets[0].data
-    })
-    expect(values).toEqual([200, -100])
-    expect(values.reduce((sum: number, value: number) => sum + value, 0)).toBe(100)
+  for (const [dimension, labels] of [
+    ['month', ['2025-01', '2025-02']],
+    ['product', ['Canonical Product A', 'Return label B']],
+    ['area', ['Quezon', 'Batangas']],
+    ['sector', ['Private', 'Government']],
+  ] as const) {
+    await page.locator(`[data-diagnostic-dimension="${dimension}"]`).click()
+    await expect(page.locator(`[data-diagnostic-dimension="${dimension}"]`)).toHaveAttribute('aria-pressed', 'true')
+    const rows = page.locator('#diagnosticContributionTable tbody tr')
+    await expect(rows).toHaveCount(2)
+    await expect(rows.nth(0)).toContainText(labels[0])
+    await expect(rows.nth(0)).toContainText('+₱200')
+    await expect(rows.nth(1)).toContainText(labels[1])
+    await expect(rows.nth(1)).toContainText('−₱100')
+    await expect(rows.nth(1)).toContainText('−100.0%')
     await expect(details).toHaveJSProperty('open', true)
-    await expect(page.locator('#diagnosticContributionTable')).toBeVisible()
-    await expect(page.locator('#diagnosticContributionTable')).toContainText('-100.00%')
   }
   await page.locator('#diagnosticNotes').fill('Review owner: Finance. Contract evidence pending.')
-  await page.selectOption('#diagnosticDimension', 'product')
+  await page.locator('[data-diagnostic-dimension="product"]').click()
   await expect(page.locator('#diagnosticNotes')).toHaveValue('Review owner: Finance. Contract evidence pending.')
   await page.getByRole('button', { name: 'Inspect Canonical Product A', exact: true }).click()
   await expect(page.locator('#diagnosticStatus')).toContainText('Sales comparison ready.')
-  await page.selectOption('#diagnosticDimension', 'area')
-  await page.locator('#diagnosticDetails > summary').click()
+  await page.locator('[data-diagnostic-dimension="area"]').click()
   await page.getByRole('button', { name: 'Inspect Quezon', exact: true }).click()
   await expect(page.locator('#diagnosticStatus')).toContainText('Sales comparison ready.')
   expect((await scopeRequests(page)).at(-1).query).toEqual({ start_date: '2025-01-10', end_date: '2025-04-20', product_id: 'RAW:PRODUCT_A', area: 'Quezon', region: 'CALABARZON', territory: 'Quezon', category: 'Medical' })
@@ -238,7 +264,7 @@ test('all dimensions retain signed offsets, nested filters and back navigation w
   expect((await scopeRequests(page)).at(-1).query.product_id).toBe('RAW:PRODUCT_A')
   await page.getByRole('button', { name: 'Back one level' }).click()
   await expect.poll(async () => (await scopeRequests(page)).at(-1).query.product_id).toBeUndefined()
-  await expect(page.getByRole('button', { name: 'Back one level' })).toBeDisabled()
+  await expect(page.locator('#diagnosticBack')).toBeDisabled()
 })
 
 test('canonical product inspection uses reporting identity and retains category scope', async ({ page }) => {
@@ -272,6 +298,7 @@ test('unavailable evidence retries the same scope and inconsistent partitions re
   const requests = await scopeRequests(page)
   expect(requests[0].query).toEqual(requests[1].query)
   await page.evaluate(() => { (window as any).__invalidPartition = true })
+  await page.getByRole('button', { name: 'Change dates' }).click()
   await page.getByRole('button', { name: 'Analyze dates' }).click()
   await expect(page.locator('#diagnosticStatus')).toContainText('Contribution totals do not reconcile')
   await expect(page.locator('#diagnosticResults')).toBeHidden()
@@ -283,7 +310,7 @@ test('export keeps release identity, every signed partition and unverified causa
   await page.locator('#diagnosticDetails > summary').click()
   await page.locator('#diagnosticNotes').fill('Review owner: Finance. Invoice 42 requested; cause unverified.')
   const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Export investigation evidence' }).click()
+  await page.getByRole('button', { name: 'Export JSON evidence' }).click()
   const data = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
   expect(data.release).toEqual(release)
   expect(data.source.system_of_record).toBe('Databricks Gold')
@@ -292,21 +319,22 @@ test('export keeps release identity, every signed partition and unverified causa
   expect(data.investigation.notes).toContain('Invoice 42 requested')
   expect(data.investigation.required_evidence).toHaveLength(4)
   for (const dimension of ['month', 'product', 'area', 'sector']) expect(data.contributions[dimension].reduce((sum: number, row: any) => sum + row.delta, 0)).toBe(data.totals.delta)
-  await expect(page.locator('#diagnosticDetails')).toContainText('Original source rows: 1. Adjusted or estimated rows: 1. Rows with unresolved products: 1.')
+  await page.locator('#diagnosticLineage > summary').click()
+  await expect(page.locator('#diagnosticLineage')).toContainText('Original source rows: 1. Adjusted or estimated rows: 1. Rows with unresolved products: 1.')
 })
 
-test('sales with no matched months show an explanation without a sales change or chart', async ({ page }) => {
+test('sales with no matched months show an explanation without sales totals or a group ranking', async ({ page }) => {
   await page.evaluate(() => { (window as any).__noMatchedDiagnosticMonths = true })
   await openScope(page, { start_date: '2025-01-01', end_date: '2025-01-31' })
   await expect(page.locator('#diagnosticFinding')).toHaveText('There are no months with sales records in both periods to compare.')
   await expect(page.locator('#diagnosticResults .diagnostic-metrics')).toHaveCount(0)
-  await expect(page.locator('#diagnosticResults canvas')).toHaveCount(0)
+  await expect(page.locator('#diagnosticChangeTitle')).toHaveCount(0)
 })
 
 test('transaction ledger retains identical date and dimension filters in pagination and summary and blocks a changed release', async ({ page }) => {
   const scope = { start_date: '2025-01-10', end_date: '2025-04-20', product_id: 'RAW:PRODUCT_A', area: 'Quezon', sector: 'Private', region: 'CALABARZON', territory: 'Quezon', category: 'Medical' }
   await openScope(page, scope)
-  await page.getByRole('button', { name: 'Current transactions', exact: true }).click()
+  await page.getByRole('button', { name: 'View sales records', exact: true }).click()
   await expect(page.locator('#salesDataTable tbody tr')).toHaveCount(25)
   await expect(page.locator('#salesDataYear')).toBeDisabled()
   await expect(page.locator('#salesDrilldownScope')).toContainText('RAW:PRODUCT_A')
@@ -328,7 +356,8 @@ test('transaction ledger retains identical date and dimension filters in paginat
 
 test('prior ledger dates and STL unusual-period investigation keep their documented independent scope', async ({ page }) => {
   await openScope(page, { start_date: '2025-01-10', end_date: '2025-04-20', product_id: 'RAW:PRODUCT_A' })
-  await page.getByRole('button', { name: 'Prior transactions', exact: true }).click()
+  await page.locator('#diagnosticDetails > summary').click()
+  await page.getByRole('button', { name: 'Prior records', exact: true }).click()
   await expect(page.locator('#salesDataPage')).toHaveText('Page 1 of 2')
   expect((await scopeRequests(page, '/api/sales/transactions')).at(-1).query).toMatchObject({ start_date: '2024-01-10', end_date: '2024-04-20', product_id: 'RAW:PRODUCT_A' })
   await page.locator('#salesDrilldownBack').click()
@@ -346,17 +375,18 @@ test('prior ledger dates and STL unusual-period investigation keep their documen
 for (const width of [1440, 375]) test(`diagnostic evidence fits ${width}px and remains inspectable without page overflow`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height: 1000 })
   await openScope(page, { start_date: '2025-01-10', end_date: '2025-04-20', product_id: 'RAW:PRODUCT_A', category: 'Medical', region: 'CALABARZON', territory: 'Quezon' })
-  await page.selectOption('#diagnosticDimension', 'product')
-  await page.locator('#diagnosticDetails > summary').focus()
-  await page.keyboard.press('Space')
+  await page.locator('[data-diagnostic-dimension="product"]').click()
   await expect(page.locator('#diagnosticContributionTable')).toBeVisible()
+  await page.locator('#diagnosticDetails > summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#diagnosticNotes')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   const panel = await page.locator('#salesDiagnosticInvestigation').boundingBox()
   expect(panel!.x).toBeGreaterThanOrEqual(0)
   expect(panel!.x + panel!.width).toBeLessThanOrEqual(width)
-  const chart = await page.locator('#diagnosticResults canvas').boundingBox()
-  expect(chart!.width).toBeGreaterThan(0)
-  expect(chart!.height).toBeLessThanOrEqual(310)
+  await expect(page.locator('#diagnosticContributionTable tbody tr')).toHaveCount(1)
+  const result = await page.locator('#diagnosticContributionTable').boundingBox()
+  expect(result!.x + result!.width).toBeLessThanOrEqual(width)
   const screenshot = testInfo.outputPath(`diagnostic-panel-${width}.png`)
   await page.locator('#salesDiagnosticInvestigation').screenshot({ path: screenshot })
   await testInfo.attach(`diagnostic-panel-${width}`, { path: screenshot, contentType: 'image/png' })

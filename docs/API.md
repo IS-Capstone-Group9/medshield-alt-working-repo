@@ -1629,8 +1629,10 @@ and `activation_allowed: false`. Actuals and intervals stay null. Missing requir
 inputs or leads beyond twelve months produce null estimates with reasons; targets
 at/before the latest observation are excluded. Missing values never become zero.
 
-The default dashboard window is three months from the current Manila month:
-October–December 2026 with the current September 2026 origin. Last observed value
+The dashboard window (3, 6 or 12 months) always starts the month after the latest
+recorded sales month, not the current calendar month: October–December 2026 from
+the September 2026 origin. September 2026 is the final client month, so no blank
+"missing" month is shown between recorded sales and the estimates (27 November 2026). Last observed value
 is the initial baseline; all four methods remain selectable. The estimate table,
 chart and CSV agree. The CSV retains method, unpublished flags and Gold
 dataset/version/policy alongside the source checksum. Required-source failure

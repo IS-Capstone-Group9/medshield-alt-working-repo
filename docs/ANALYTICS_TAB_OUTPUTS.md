@@ -63,17 +63,28 @@ the recorded trend. **Growth & margin** shows comparable year-over-year changes
 and the largest recorded-cost margin drops. Its sales and order breakdowns show
 the main figures alongside their periods, with the receipt explanation and full
 tables available in Details. **Seasonality** pairs recorded sales
-with the historical fit and its monthly effects. **Investigate changes** places
-signed contributions beside the selected-period result and links to source
-transactions. **Territory baseline** supports year to date, a single month, a
+with the historical fit and its monthly effects. **Investigate changes** leads with three matched-period KPI cards (net sales change, selected period, and same period last year), followed by a single contribution card with inline **Buyer group / Area / Product / Month** tabs, zero-centered proportional bars, click-to-inspect drill-down, **View sales records**, and **Export evidence**. Exact centavos, margin basis, verification cues, notes, and technical lineage stay collapsed inside **Source details, audit notes & limitations**, and secondary studies sit under **Additional studies & breakdowns**. **Territory baseline** supports year to date, a single month, a
 month range, and full history. Single-month bars compare that month across the
-chosen years. Changes use only months with records across the selected areas
-in both years. Monthly tables and exports use the selected period. **Regional
-review** uses the latest comparable periods supplied by the gateway for each
-region, with recorded net sales, leading products where available, and source
-details. **Disease & weather** retains
-its study controls. Product quantities are outside this workspace. Exact values
-and exports preserve their own scopes.
+chosen years. Sales-change cards above the monthly chart use only months with
+records across the selected areas in both years. Monthly tables and exports
+use the selected period. **Regional sales** uses the latest comparable periods
+supplied by the gateway for each region, with recorded net sales, leading
+products where available, and source details. **Company sales over time**
+shows recorded monthly bars and identifies unavailable months beside the chart.
+The fitted historical trend and exact values remain in Details.
+**Disease & weather** opens with dengue and rainfall coverage for the
+fixed Quezon pilot. Its takeaway counts calendar months with reported dengue
+and the selected rainfall series. It explains the sales overlap or availability
+once. The highest reported dengue month is shown alongside its same-month
+rainfall when available. The two plots use separate units and leave missing
+months blank. The rainfall control switches between PAGASA Tayabas, PAGASA
+Alabat and the NASA POWER gridded estimate. Recorded sales have a separate
+trend when available. Exact monthly values includes the selected rainfall
+source's highest monthly value, when available. The exact table and CSV keep
+every source for the selected study period. Reload sources sits under Sources,
+coverage & limitations, and the page offers a retry on source failure. Use the
+history for seasonal planning under decision 017.
+Product quantities are outside this workspace.
 
 Products names the leading seller for the selected scope. **Search products and
 exact sales** opens the existing paged table. Ingredient sales and ingredient

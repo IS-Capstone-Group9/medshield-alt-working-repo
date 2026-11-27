@@ -563,3 +563,7 @@ a stricter level. Register the rule before judging held-out results.
 Completed studies and frozen protocols retain their original thresholds and verdicts.
 The [sales forecast reference](#017-disease-and-weather-inform-planning-forecasts-stay-on-mean_6)
 remains mean_6.
+
+## 039. Forecasts start the month after the latest recorded sales
+
+Date: 27 November 2026. September 2026 is the final client sales month, so October 2026 will never have data. Forecast and estimate windows start at the month after the latest recorded sales month (October 2026), not the current calendar month. A gap between recorded sales and the first estimate is not shown as "missing". This supersedes the earlier "current Asia/Manila month" display convention.

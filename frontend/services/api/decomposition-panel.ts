@@ -31,9 +31,12 @@ export function installDecompositionPanel(root: HTMLElement) {
   if (!page) return () => {}
   const context = document.createElement('details')
   context.id = 'dcWhyContext'
-  context.className = 'dashboard-supporting-evidence chart-card'
+  context.className = 'dashboard-supporting-evidence'
   const summary = document.createElement('summary')
-  summary.textContent = 'Price, volume and buyer breakdown · Fixed study'
+  summary.textContent = 'Price, volume and buyers'
+  const scope = document.createElement('small')
+  scope.textContent = 'Separate study with its own dates'
+  summary.append(scope)
   const panel = document.createElement('section'); panel.className = 'chart-card dc-panel'; panel.id = 'dcWhy'; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">What moved studied sales?</h2>
     <p id="dcStatus" role="status">Open Sales to load the breakdown.</p>

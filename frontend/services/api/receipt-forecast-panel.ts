@@ -14,33 +14,41 @@ type ReceiptForecast = {latest_period: string; month: Series; quarter: Series; n
 const QUARTER_MONTHS = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec']
 const quarterName = (q: string) => `${QUARTER_MONTHS[Number(q.slice(5)) - 1]} ${q.slice(0, 4)}`
 const n0 = (v: number) => Math.round(v).toLocaleString('en-PH')
-const STYLE = `.rf-panel .rf-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
-  .rf-panel dt{font-size:12px;color:var(--text-secondary)}.rf-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}.rf-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}
-  .rf-panel .rf-scroll{overflow:auto;max-width:100%}.rf-panel th,.rf-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
+const STYLE = `.rf-panel .rf-scroll{overflow:auto;max-width:100%}.rf-panel th,.rf-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
 
 /** Forecast page: routine delivery receipts next month and next quarter with 80% ranges (decision 031). */
 export function installReceiptForecastPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'rf-panel'; panel.id = 'rfReceipts'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><div class="chart-card">
-    <div class="forecast-heading"><h2 class="chart-title">Order activity outlook</h2><span id="rfCandidate" class="forecast-candidate" hidden>Planning figure</span></div>
-    <p class="chart-subtitle">Routine delivery receipts, for workload, staffing and delivery planning</p>
-    <p id="rfStatus" role="status">Open Forecast to load the receipt forecast.</p>
-    <dl id="rfMetrics" class="rf-metrics forecast-metrics" hidden>
+  panel.innerHTML = `<style>${STYLE}</style><div class="chart-card forecast-activity-card" data-summary-keep>
+    <div class="forecast-heading forecast-heading-between">
+      <div>
+        <div class="forecast-heading" style="margin-block-end:2px"><h2 class="chart-title">Order activity outlook</h2><span id="rfCandidate" class="forecast-tag" hidden>Planning figure</span></div>
+        <p class="chart-subtitle">Routine delivery receipts, for workload, staffing and delivery planning</p>
+      </div>
+      <p id="rfStatus" class="forecast-status-inline" role="status">Open Forecast to load the receipt forecast.</p>
+    </div>
+    <dl id="rfMetrics" class="rf-metrics forecast-metrics forecast-inline-strip" hidden>
       <div><dt id="rfMonthLabel">Next month</dt><dd id="rfMonth">–</dd></div>
       <div><dt id="rfQuarterLabel">Next quarter</dt><dd id="rfQuarter">–</dd></div>
       <div><dt>Past error</dt><dd id="rfError">–</dd></div></dl>
-    <details class="chart-method" id="rfDetails" hidden><summary>Monthly values &amp; method</summary>
-    <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly receipt forecast, range and actual receipts"><table id="rfTable" class="product-table"></table></div>
-    <p class="chart-subtitle" id="rfNote"></p></details>
+    <div class="forecast-seg-section">
+      <div class="forecast-heading forecast-heading-between" style="margin-block-end:4px">
+        <h3 class="forecast-sublabel" id="rfSegHeading">Next quarter by segment</h3>
+        <p id="rfSegStatus" class="forecast-status-inline" role="status">Open Forecast to load the segment forecast.</p>
+      </div>
+      <dl id="rfSegments" class="rf-metrics forecast-metrics forecast-inline-strip" aria-labelledby="rfSegHeading" hidden></dl>
+      <p class="chart-subtitle" id="rfSegNote" hidden></p>
+    </div>
+    <div class="forecast-card-footer forecast-activity-footer">
+      <details class="chart-method" id="rfDetails" hidden><summary>Monthly values &amp; method</summary>
+      <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly receipt forecast, range and actual receipts"><table id="rfTable" class="product-table"></table></div>
+      <p class="chart-subtitle" id="rfNote"></p></details>
       <details class="chart-method" id="rfReliability" hidden><summary>Past error by year</summary>
       <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Receipt forecast error, bias and range coverage by year"><table id="rfReliabilityTable" class="product-table"></table></div>
       <p class="chart-subtitle" id="rfReliabilityNote"></p></details>
-    <h3 class="chart-subtitle" id="rfSegHeading">Next quarter by segment</h3>
-    <p id="rfSegStatus" role="status">Open Forecast to load the segment forecast.</p>
-    <dl id="rfSegments" class="rf-metrics forecast-metrics" aria-labelledby="rfSegHeading" hidden></dl>
-    <p class="chart-subtitle" id="rfSegNote" hidden></p></div>`
+    </div></div>`
   const anchor = page.querySelector('#qrRange')
   if (anchor) anchor.after(panel); else page.prepend(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!

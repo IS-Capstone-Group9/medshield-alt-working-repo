@@ -133,8 +133,8 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     .regional-decision-board button:hover:not(:disabled){filter:brightness(.96)}
     .regional-decision-board button:disabled{opacity:.5;cursor:not-allowed}
     .regional-decision-board .board-bulletin{padding:10px;border-left:3px solid #b7791f;background:#fffaeb;color:#734a13}
-    @media(max-width:600px){.regional-decision-board{padding:14px}.regional-decision-board .board-controls button{width:100%}}
-  </style><div class="territory-heading"><div><h2 class="chart-title">Regional review</h2><p>Uses the latest comparable periods for each region.</p></div>
+    @media(max-width:600px){.regional-decision-board{padding:14px}}
+  </style><div class="territory-card-heading"><div><h2>Regional sales</h2><p>Latest comparable period for each region</p></div>
   <button type="button" class="btn btn-secondary" data-board-export disabled>Export regional review</button></div>
   <div class="board-controls" role="group" aria-label="Delivery region">
     <button type="button" class="btn btn-secondary" data-board-region="CALABARZON" aria-pressed="true" disabled>CALABARZON</button>
@@ -144,8 +144,8 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
   <p data-board-status role="status">Open Territory baseline to load regional findings.</p>
   <div class="territory-region-grid" data-board-summary hidden>
     <section><h3>Recorded net sales</h3><p class="territory-region-value" data-board-sales></p><p data-board-period></p></section>
-    <section><h3>Leading products by sales</h3><p data-board-product-status></p>
-      <details data-board-product-details hidden><summary>View products</summary><ol data-board-products></ol><p data-board-product-period></p></details>
+    <section><p data-board-product-status></p>
+      <details data-board-product-details hidden><summary>View top products</summary><p>Ranked by positive recorded net sales.</p><ol data-board-products></ol><p data-board-product-period></p></details>
     </section>
   </div>
   <p class="board-bulletin"><strong>Live bulletins unavailable.</strong> An official alert feed is needed.</p>
@@ -203,7 +203,7 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     field('period').textContent=periodLabel(sales?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
     const products=field('products'),productDetails=field('product-details') as HTMLDetailsElement
     products.replaceChildren();productDetails.open=false;productDetails.hidden=!product?.top_products.length
-    field('product-status').textContent=productDetails.hidden?'Product results unavailable for this region.':'Based on positive recorded net sales.'
+    field('product-status').textContent=productDetails.hidden?'Product results unavailable for this region.':''
     field('product-period').textContent=periodLabel(product?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
     for(const item of product?.top_products??[]){
       const row=document.createElement('li')

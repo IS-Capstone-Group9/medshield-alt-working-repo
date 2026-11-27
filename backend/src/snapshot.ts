@@ -36,7 +36,7 @@ function envNumber(name: string, fallback: number): number {
   return Number.isFinite(value) && value > 0 ? value : fallback
 }
 
-const SNAPSHOT_CACHE_TTL_MS = envNumber('DASHBOARD_SNAPSHOT_CACHE_TTL_MS', 30000)
+const SNAPSHOT_CACHE_TTL_MS = envNumber('DASHBOARD_SNAPSHOT_CACHE_TTL_MS', 300_000)
 
 const snapshots = new Map<string,{data:DashboardSnapshot;expiresAt:number}>()
 const loads = new Map<string,Promise<DashboardSnapshot>>()

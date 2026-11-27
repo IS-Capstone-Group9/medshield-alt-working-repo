@@ -50,37 +50,61 @@ const recordedQuarters = (months: StreamMonth[]) => {
       large_php: rows.reduce((sum, row) => sum + row.large_php, 0),
     }))
 }
-const STYLE = `.fg-panel .fg-metrics:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
-  .fg-panel dt{font-size:12px;color:var(--text-secondary)}.fg-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}
-  .fg-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}
-  .fg-panel .fg-scroll{overflow:auto;max-width:100%}.fg-panel th,.fg-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
+const STYLE = `.fg-panel .fg-scroll{overflow:auto;max-width:100%}.fg-panel th,.fg-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
 
 export function installForecastGlancePanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
-  const panel = document.createElement('section'); panel.className = 'chart-card fg-panel'; panel.id = 'fgGlance'; panel.setAttribute('data-runtime-panel', '')
+  const panel = document.createElement('section'); panel.className = 'fg-panel'; panel.id = 'fgGlance'; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style>
-    <div class="chart-card forecast-lead-card">
-    <div class="forecast-heading"><h2 class="chart-title">Routine sales &amp; large orders</h2><span id="fgCandidate" class="forecast-candidate" hidden>Unpublished candidate</span></div>
-    <p id="fgStatus" role="status">Open Forecast to load the outlook.</p>
+    <div class="forecast-lead-card forecast-ledger-wrap">
+    <div class="forecast-heading forecast-heading-between forecast-ledger-head">
+      <div class="forecast-heading"><h2 class="chart-title">Routine sales &amp; large orders</h2><span id="fgCandidate" class="forecast-candidate" hidden>Unpublished candidate</span></div>
+      <p id="fgStatus" role="status">Open Forecast to load the outlook.</p>
+    </div>
     <p id="fgFinding" class="analytical-finding"></p>
-    <dl class="fg-metrics forecast-metrics" id="fgMetrics" hidden>
-      <div><dt>Routine sales estimate</dt><dd><span id="fgRoutine">–</span><small>Excludes large orders</small></dd></div>
-      <div><dt>Past sales-weighted error</dt><dd><span id="fgError">–</span><small id="fgErrorScope"></small></dd></div>
-      <div><dt>Months with a large order</dt><dd><span id="fgChance">–</span><small id="fgChanceScope"></small></dd></div>
+    <dl class="fg-metrics forecast-metrics forecast-ledger-strip forecast-ledger-r" id="fgMetrics" hidden>
+      <div class="forecast-ledger-cell"><dt>Routine sales estimate <span class="forecast-tag">Itemized</span></dt><dd><span id="fgRoutine">–</span><small>Excludes ₱500k+ large orders</small></dd></div>
+      <div class="forecast-ledger-cell"><dt>Past sales-weighted error</dt><dd><span id="fgError">–</span><small id="fgErrorScope"></small></dd></div>
+      <div class="forecast-ledger-cell forecast-ledger-subtle"><dt>Months with a large order</dt><dd><span id="fgChance">–</span><small id="fgChanceScope"></small></dd><dd id="fgChanceTicks" class="forecast-scale-block" hidden></dd></div>
     </dl></div>
-    <div class="forecast-split" id="fgContents" hidden>
-      <div class="chart-card forecast-chart-card" id="fgPlot" hidden>
-        <div class="forecast-heading forecast-heading-between"><h3 class="chart-title" id="fgChartHeading">Recorded sales mix</h3><label>Group by <select id="fgGroup"><option value="quarter">Quarter</option><option value="month">Month</option></select></label></div>
+    <div class="forecast-split forecast-unified-split" id="fgContents" hidden>
+      <div class="forecast-pane forecast-chart-card" id="fgPlot" hidden>
+        <div class="forecast-heading forecast-heading-between">
+          <div><h3 class="chart-title" id="fgChartHeading">Recorded sales mix</h3><p class="forecast-card-sub">Routine sales vs. ₱500k+ large orders</p></div>
+          <div class="qr-controls">
+            <div class="forecast-seg" role="group" aria-label="Group by">
+              <button type="button" data-fg-group="quarter" aria-pressed="true">Quarter</button>
+              <button type="button" data-fg-group="month" aria-pressed="false">Month</button>
+            </div>
+            <label class="dashboard-visually-hidden" for="fgGroup">Group by</label>
+            <select id="fgGroup" class="dashboard-visually-hidden" tabindex="-1"><option value="quarter">Quarter</option><option value="month">Month</option></select>
+          </div>
+        </div>
+        <div class="forecast-chart-key"><span><i class="forecast-key-bar" aria-hidden="true"></i>Recorded routine sales</span><span><i class="forecast-key-stone" aria-hidden="true"></i>Recorded large orders (₱500k+)</span></div>
         <div class="forecast-plot"><canvas id="fgChart" role="img"></canvas></div>
-        <details class="chart-method" id="fgGlanceDetails"><summary>Monthly breakdown &amp; method</summary>
-        <div id="fgEvidence" class="fg-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Routine sales and large orders by month" hidden><table id="fgTable" class="product-table"></table></div>
-        <p class="chart-subtitle">Routine estimates average the latest six months, excluding delivery documents of ₱500,000 or more. Sales-weighted error divides total absolute error by total absolute recorded routine sales. The large-order rate is the share of recorded months with a large order.</p></details>
+        <div class="forecast-card-footer">
+          <details class="chart-method" id="fgGlanceDetails"><summary>Monthly breakdown &amp; method</summary>
+          <div id="fgEvidence" class="fg-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Routine sales and large orders by month" hidden><table id="fgTable" class="product-table"></table></div>
+          <p class="chart-subtitle">Routine estimates average the latest six months, excluding delivery documents of ₱500,000 or more. Sales-weighted error divides total absolute error by total absolute recorded routine sales. The large-order rate is the share of recorded months with a large order.</p></details>
+        </div>
       </div>
-      <div class="chart-card forecast-side-card forecast-tender" id="fgTender">
-        <h3 class="chart-title">Government large-order range</h3><strong id="fgRange">–</strong><p id="fgRangeScope"></p>
-        <p id="fgRangeFrequency" hidden></p><p id="fgRangeLimit" hidden>Orders can exceed this range.</p>
-        <button type="button" class="forecast-link" data-forecast-detail="readinessPanelContext">Recorded orders &amp; method <span aria-hidden="true">›</span></button>
+      <div class="forecast-pane forecast-side-card forecast-tender" id="fgTender">
+        <div>
+          <h3 class="chart-title">Government large-order range</h3>
+          <p id="fgRangeScope" class="forecast-card-sub"></p>
+          <strong id="fgRange">–</strong>
+          <div id="fgRangeTrack" class="forecast-open-track" hidden>
+            <div class="forecast-open-hairline" aria-hidden="true"><span class="is-solid"></span><span class="is-dashed"></span></div>
+            <div class="forecast-scale-caption"><span>₱0</span><span id="fgRangeCapNote">Orders can exceed this range</span></div>
+          </div>
+          <div id="fgFreqWrap" class="forecast-kv-block" hidden>
+            <p id="fgRangeFrequency"></p>
+            <div class="forecast-thin-track" aria-hidden="true"><div id="fgFreqFill" class="forecast-thin-fill is-stone"></div></div>
+          </div>
+          <p id="fgRangeLimit" hidden>Orders can exceed this range.</p>
+        </div>
+        <button type="button" class="forecast-link" data-forecast-detail="readinessPanelContext">Recorded orders &amp; method <span aria-hidden="true">→</span></button>
       </div>
     </div>`
   const lead = page.querySelector(':scope > .analytics-output-hub')
@@ -89,9 +113,16 @@ export function installForecastGlancePanel(root: HTMLElement) {
   const controller = new AbortController(); let disposed = false, chart: Chart | null = null, loading = false
 
   let recentMonths: StreamMonth[] = [], estimate: {period: string; value: number} | null = null
+  const syncGroupButtons = (value: string) => {
+    panel.querySelectorAll<HTMLButtonElement>('[data-fg-group]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fgGroup === value))
+    })
+  }
   const drawChart = () => {
     if (!recentMonths.length) return
-    const quarters = q<HTMLSelectElement>('fgGroup').value === 'quarter' ? recordedQuarters(recentMonths) : []
+    const selectedGroup = q<HTMLSelectElement>('fgGroup').value
+    syncGroupButtons(selectedGroup)
+    const quarters = selectedGroup === 'quarter' ? recordedQuarters(recentMonths) : []
     const grouped = quarters.length > 0
     const rows = grouped ? quarters : recentMonths
     const candidate = grouped ? null : estimate
@@ -99,20 +130,49 @@ export function installForecastGlancePanel(root: HTMLElement) {
     const canvas = q<HTMLCanvasElement>('fgChart')
     canvas.setAttribute('aria-label', grouped ? `Recorded routine sales and large orders by quarter, ${rows[0].period} to ${rows.at(-1)!.period}`
       : `Recorded routine sales and large orders in pesos, ${monthName(rows[0].period)}–${monthName(rows.at(-1)!.period)}${candidate ? `, with a candidate routine estimate for ${monthName(candidate.period)}` : ''}`)
+    const stackLabels = {
+      id: 'fgStackTotals',
+      afterDatasetsDraw(c: Chart) {
+        if (!grouped) return
+        const {ctx} = c
+        const topMeta = c.getDatasetMeta(1)
+        const botMeta = c.getDatasetMeta(0)
+        ctx.save()
+        ctx.textAlign = 'center'
+        rows.forEach((row, i) => {
+          const topBar = topMeta.data[i], botBar = botMeta.data[i]
+          if (!topBar || !botBar) return
+          const total = row.base_php + row.large_php
+          ctx.font = '700 11.5px Inter, system-ui, sans-serif'; ctx.fillStyle = '#112233'
+          ctx.fillText(pesoShort(total), topBar.x, topBar.y - 8)
+          ctx.font = '500 10.5px Inter, system-ui, sans-serif'; ctx.fillStyle = '#ffffff'
+          if (botBar.y - topBar.y > 22 && row.large_php > 0) ctx.fillText(pesoShort(row.large_php), topBar.x, (topBar.y + botBar.y) / 2 + 4)
+          const botBase = c.scales.y.getPixelForValue(0)
+          if (botBase - botBar.y > 22 && row.base_php > 0) ctx.fillText(pesoShort(row.base_php), botBar.x, (botBar.y + botBase) / 2 + 4)
+        })
+        ctx.restore()
+      },
+    }
     chart?.destroy()
-    chart = new Chart(canvas, {type: 'bar', data: {
+    chart = new Chart(canvas, {type: 'bar', plugins: [stackLabels], data: {
         labels: [...rows.map(row => grouped ? row.period : monthName(row.period)), ...(candidate ? [monthName(candidate.period)] : [])],
         datasets: [
-          {label: 'Recorded routine sales', data: rows.map(m => m.base_php), backgroundColor: '#183b5b', stack: 's', maxBarThickness: 120},
-          {label: 'Recorded large orders', data: rows.map(m => m.large_php), backgroundColor: '#b97317', stack: 's'},
-          ...(candidate ? [{label: 'Candidate routine estimate', data: [...rows.map(() => null), candidate.value], backgroundColor: 'rgba(30,58,95,0.35)', borderColor: '#183b5b', borderWidth: 1, stack: 's'}] : []),
+          {label: 'Recorded routine sales', data: rows.map(m => m.base_php), backgroundColor: '#1b3650', stack: 's', maxBarThickness: 78},
+          {label: 'Recorded large orders', data: rows.map(m => m.large_php), backgroundColor: '#9a7b4f', borderRadius: {topLeft: 5, topRight: 5}, stack: 's', maxBarThickness: 78},
+          ...(candidate ? [{label: 'Candidate routine estimate', data: [...rows.map(() => null), candidate.value], backgroundColor: 'rgba(47,93,138,0.22)', borderColor: '#2f5d8a', borderWidth: 1.5, borderRadius: {topLeft: 5, topRight: 5}, stack: 's', maxBarThickness: 78}] : []),
         ]},
-        options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {
+        options: {responsive: true, maintainAspectRatio: false, animation: false, layout: {padding: {top: grouped ? 22 : 8}}, plugins: {legend: {display: !grouped, position: 'bottom'}, tooltip: {callbacks: {
           label: c => c.parsed.y === null ? '' : `${c.dataset.label}: ${exactPeso.format(c.parsed.y)}`,
         }}},
-          scales: {x: {stacked: true, title: {display: true, text: grouped ? 'Quarter' : 'Month'}, ticks: {maxRotation: 0, maxTicksLimit: 8}}, y: {beginAtZero: true, stacked: true, ticks: {callback: v => pesoShort(Number(v))}}}}})
+          scales: {x: {stacked: true, title: {display: false, text: grouped ? 'Quarter' : 'Month'}, grid: {display: false}, border: {color: '#cbd5e1'}, ticks: {maxRotation: 0, maxTicksLimit: 8}}, y: {beginAtZero: true, stacked: true, border: {display: false}, grid: {color: '#eef2f6'}, ticks: {callback: v => pesoShort(Number(v))}}}}})
   }
   q('fgGroup').addEventListener('change', drawChart)
+  panel.addEventListener('click', event => {
+    const btn = (event.target as Element).closest<HTMLButtonElement>('[data-fg-group]')
+    if (!btn?.dataset.fgGroup) return
+    const select = q<HTMLSelectElement>('fgGroup')
+    if (select.value !== btn.dataset.fgGroup) { select.value = btn.dataset.fgGroup; drawChart() }
+  })
 
   const load = async () => {
     const st = q('fgStatus'); if (loading || st.dataset.loaded === 'true') return
@@ -163,15 +223,26 @@ export function installForecastGlancePanel(root: HTMLElement) {
     q('fgChance').textContent = rate === null ? '–' : `${percent.format(rate)}%`
     q('fgChanceScope').textContent = rate === null ? '' : frequency?.selected_rule === 'share_of_last_12_months'
       ? 'Last 12 recorded months' : 'Recorded months since 2020'
+    const ticksHost = q('fgChanceTicks')
+    if (rate !== null && rate >= 0 && rate <= 100) {
+      const filled = Math.round((rate / 100) * 12)
+      const row = document.createElement('div'); row.className = 'forecast-tick-row'; row.setAttribute('aria-hidden', 'true')
+      row.style.gridTemplateColumns = 'repeat(12, minmax(0, 1fr))'
+      for (let i = 0; i < 12; i++) row.append(Object.assign(document.createElement('i'), {className: i < filled ? 'is-stone' : 'is-off'}))
+      ticksHost.replaceChildren(row); ticksHost.hidden = false
+    } else { ticksHost.replaceChildren(); ticksHost.hidden = true }
     const lower = range ? displayPeso(range.p10_php) : '–'
     const upper = range ? displayPeso(range.p90_php) : '–'
     q('fgRange').textContent = range && range.p10_php !== range.p90_php ? `${lower}–${upper}` : upper
     q('fgRangeScope').textContent = range && r
       ? `${monthName(range.for_period)}${range.for_period < currentPeriod ? ' · Past target' : ''} · Sales through ${monthName(r.latest_period)}` : ''
+    q('fgRangeTrack').hidden = !range
+    if (range) q('fgRangeCapNote').textContent = `Orders can exceed ${upper}`
     q('fgRangeLimit').hidden = !range
     const hasFrequency = !!range && Number.isFinite(range.months_with_large_order) && range.window_months > 0
-    q('fgRangeFrequency').hidden = !hasFrequency
+    q('fgFreqWrap').hidden = !hasFrequency
     q('fgRangeFrequency').textContent = hasFrequency ? `${range.months_with_large_order} of ${range.window_months} months had a government large order` : ''
+    if (hasFrequency) q('fgFreqFill').style.width = `${Math.max(0, Math.min(100, (range.months_with_large_order / range.window_months) * 100)).toFixed(1)}%`
     q('fgFinding').textContent = target && cutoff
       ? `${elapsed ? 'Past target · ' : ''}${monthName(target)} ${routine === null ? 'estimate unavailable' : 'estimate'} · Sales recorded through ${monthName(cutoff)}${elapsed ? ' · Target-month sales unavailable' : ''}`
       : ''

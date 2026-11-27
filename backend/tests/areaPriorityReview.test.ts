@@ -28,7 +28,7 @@ test('actual confirmed-area route authenticates, rejects query overrides and fai
     &&statement.expression.expression.getText(ast)==='app.get'&&(statement.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/confirmed-area-priority')!
   const code=ts.transpileModule(route.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let calls=0,offline=false
-  new Function('app','requireAuth','readAreaPriorityReview',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return buildAreaPriorityReview(regional,rows)})
+  new Function('app','requireAuth','readAreaPriorityReview','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return buildAreaPriorityReview(regional,rows)})
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))
   const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/confirmed-area-priority',headers={authorization:'isolated-test'}
   try{

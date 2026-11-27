@@ -1,5 +1,13 @@
 # Database migration regressions — 16 October 2026
 
+## Disease & weather analytics redesign — 27 November 2026
+
+From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/historical-comparison.spec.ts e2e/sales-analysis-readability.spec.ts --workers=2`. The scoped run passed 13 Chromium cases. It checked 320/390/1440px layouts, keyboard source switching, matched-month counts, the peak-month reading, missing sales, real zero, independent scales, exact table and CSV parity, and source failure and recovery. The older warehouse capture replay was skipped because the capture is absent. Frontend TypeScript, focused lint and generated-script binding passed.
+
+A signed-in check reconciled the displayed study result against all 108 rows in the running dashboard. The selected Tayabas source had 84 months with both rain and dengue reports. NASA POWER had 96 paired months. The study result had zero months with a recorded sales value, so there was no three-way comparison. These checks establish descriptive display and arithmetic for the checked response. They do not establish forecast value or capstone acceptance.
+
+The 27 November simplification rerun also passed 13 scoped cases. It verifies one missing-sales statement, two main-view coverage cards, a hidden success status, the rainfall maximum inside Exact monthly values, and both the secondary reload and direct failure retry. The archived replay remains skipped.
+
 ## Selected STL month highlight — 27 November 2026
 
 The scoped Seasonality/STL chart/drilldown run passes 19/19. New desktop/320px cases choose July 2023, open the residual chart, verify rendered amber pixels, month descriptions and point markers on all three charts, then move the highlight to February 2024. Plotted arrays must remain unchanged. Existing keyboard/chart selection, investigation scope, invalid/gap/export and responsive cases also pass. Types, focused lint and generated-script binding pass. [Command, previews and limits](../outputs/stl_month_highlight_20261127/TURN_RECORD.md).

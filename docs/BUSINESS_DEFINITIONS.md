@@ -84,7 +84,7 @@ returns, returned units, return reasons, or inventory receipts. Descriptive net
 revenue keeps these adjustments; a physical-return claim requires source evidence.
 
 The approved 3/6/12-month forecast definition is retained for the existing
-company net-sales/PHP display, whose default starts in the current Manila month.
+company net-sales/PHP display, whose window starts the month after the latest recorded sales month (decision 039).
 It does not approve every future point or a SKU quantity model. The separate
 [SKU quantity target contract](AI_PRODUCT_CLASSIFICATION_IMPLEMENTATION_PLAN.md)
 proposes 1/3/6 successive displayed months starting with the month after the

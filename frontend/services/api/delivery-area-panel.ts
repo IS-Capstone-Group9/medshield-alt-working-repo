@@ -11,9 +11,9 @@ const pct=(v:number|null)=>v===null?'Unavailable':v.toFixed(2)+'%'
 export function installDeliveryAreaPanel(root:HTMLElement){
   const host=root.querySelector<HTMLElement>('[data-sales-output-panel="so1"]');if(!host)return()=>{}
   const panel=document.createElement('section');panel.className='chart-card delivery-area-review';panel.setAttribute('aria-label','Delivery area sales comparison')
-  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review .area-controls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:280px;position:relative}.delivery-area-review p{line-height:1.6}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}.delivery-area-review .area-controls label{width:100%}}</style>
-    <div class="territory-heading"><div><h2>Delivery area sales</h2><p>Compare recorded sales in pesos by delivery area. All buyers; independent area and period controls. PHP sales are not medicine-unit demand.</p></div><button id="deliveryAreaExport" class="btn btn-secondary" type="button" disabled>Export area monthly CSV</button></div>
-    <div class="area-controls territory-filter-grid" role="group" aria-label="Delivery area filters">
+  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:280px;position:relative}.delivery-area-review p{line-height:1.6}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}}</style>
+    <div class="territory-card-heading"><div><h2>Compare delivery areas</h2><p id="deliveryAreaSelection">Recorded net sales · All buyers</p></div><button id="deliveryAreaExport" class="btn btn-secondary" type="button" disabled>Export area monthly CSV</button></div>
+    <div class="territory-filter-grid" role="group" aria-label="Delivery area filters">
       <label>Delivery area <select id="deliveryArea" disabled></select></label>
       <label>Compare with <select id="deliveryAreaPeer" disabled></select></label>
       <label>Sales period <select id="deliveryAreaPeriod" disabled><option value="ytd">Year to date</option><option value="month">Single month</option><option value="range">Month range</option><option value="history">Full history</option></select></label>
@@ -23,15 +23,23 @@ export function installDeliveryAreaPanel(root:HTMLElement){
       <label id="deliveryAreaEndField"><span id="deliveryAreaEndLabel">Through month</span> <select id="deliveryAreaEnd" disabled></select></label>
     </div>
     <div class="territory-status"><p id="deliveryAreaStatus" role="status">Open Territory baseline to load delivery areas.</p><button id="deliveryAreaReload" class="btn btn-secondary" type="button">Reload areas</button></div>
-    <div class="sales-feature-pair" id="deliveryAreaChartWrap" hidden>
-      <section class="sales-feature-panel"><h3 id="deliveryAreaChartTitle">Monthly net sales</h3><p id="deliveryAreaChartPeriod"></p><div class="area-chart"><canvas id="deliveryAreaChart" role="img" aria-label="Recorded delivery area net sales in pesos. Gaps are unavailable."></canvas></div><p id="deliveryAreaChartNote"></p></section>
-      <aside class="sales-feature-panel sales-feature-insight"><h3>Change from comparison year</h3><p id="deliveryAreaTakeaway"></p><dl id="deliveryAreaChanges" class="territory-changes"></dl><h3>Delivery mapping</h3><p>Only confirmed delivery labels count toward an area.</p></aside>
+    <div id="deliveryAreaChartWrap" hidden>
+      <section class="territory-change-section">
+        <h3>How did sales change?</h3>
+        <p id="deliveryAreaTakeaway"></p>
+        <dl id="deliveryAreaChanges" class="territory-changes"></dl>
+      </section>
+      <section class="territory-area-chart">
+        <h3 id="deliveryAreaChartTitle">Monthly net sales</h3><p id="deliveryAreaChartPeriod"></p>
+        <div class="area-chart"><canvas id="deliveryAreaChart" role="img" aria-label="Recorded delivery area net sales in pesos. Gaps are unavailable."></canvas></div>
+        <p id="deliveryAreaChartNote"></p>
+      </section>
     </div>
     <details><summary>Sales, profit, margin and exact comparison months</summary><p id="deliveryAreaBasis"></p><p id="deliveryAreaBasisMonths"></p><div id="deliveryAreaKpis" class="area-kpis"></div><div class="area-scroll"><table id="deliveryAreaTable" aria-label="Common-period delivery area comparison"></table></div></details>
     <details id="deliveryAreaCoverageDetails"><summary>Coverage across all delivery areas</summary><p>Coverage shows available sales records. Cavite province combines Cavite and Lower Cavite.</p><p id="deliveryAreaOverviewStatus" role="status">Coverage unavailable until source validation completes.</p><button id="deliveryAreaCoverageExport" type="button" disabled>Export all-area coverage CSV</button><div class="area-scroll"><table id="deliveryAreaOverview" aria-label="All nine supported delivery areas and analysis availability"></table></div></details>
     <details><summary>Monthly observations and coverage</summary><div class="area-scroll"><table id="deliveryAreaMonths" aria-label="Delivery area monthly observations"></table></div></details>
     <details><summary>Historical patterns and methods</summary><p>This historical analysis needs 36 continuous months. It leaves gaps blank. Pattern measures use the full fitted window.</p><button id="deliveryAreaStlLoad" type="button" disabled>Load area STL</button><button id="deliveryAreaStlExport" type="button" disabled>Export selected area STL</button><p id="deliveryAreaStl" role="status">Load area sales first. Regional STL remains a separate experiment.</p><div class="area-scroll"><table id="deliveryAreaStlTable" aria-label="Full-window area STL strengths"></table></div><div class="area-scroll"><table id="deliveryAreaStlPoints" aria-label="Selected area STL components"></table></div></details>
-    <details><summary>Source and excluded labels</summary><p id="deliveryAreaSource"></p><p id="deliveryAreaExcluded"></p></details>`
+    <details><summary>Source and excluded labels</summary><p>Only confirmed delivery labels count toward an area. Sales are measured in pesos.</p><p id="deliveryAreaSource"></p><p id="deliveryAreaExcluded"></p></details>`
   host.prepend(panel)
   for(const wrapper of panel.querySelectorAll<HTMLElement>('.area-scroll')){
     wrapper.tabIndex=0;wrapper.setAttribute('role','region')
@@ -48,7 +56,7 @@ export function installDeliveryAreaPanel(root:HTMLElement){
   let data:DeliveryAreaData|null=null,chart:Chart|null=null,disposed=false,sequence=0,controller:AbortController|null=null,loaded=false,stl:AreaStl|null=null,stlController:AbortController|null=null,stlSequence=0
   const controls=[area,peer,period,year,base,start,end,download,el<HTMLButtonElement>('CoverageExport')]
   const table=(target:HTMLTableElement,headers:string[],rows:unknown[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th)}for(const row of rows){const tr=(target.tBodies[0]??target.createTBody()).insertRow();for(const value of row)tr.insertCell().textContent=String(value??'Unavailable')}}
-  const clear=()=>{data=null;chart?.destroy();chart=null;stl=null;stlController?.abort();++stlSequence;el<HTMLButtonElement>('StlLoad').disabled=true;el<HTMLButtonElement>('StlExport').disabled=true;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el('Stl').textContent='Area STL unavailable until current source is revalidated.';el('ChartWrap').hidden=true;for(const id of ['Basis','BasisMonths','Kpis','Table','Months','Source','Excluded','Overview'])el(id).replaceChildren();el('OverviewStatus').textContent='Coverage unavailable until source validation completes.';controls.forEach(c=>c.disabled=true)}
+  const clear=()=>{data=null;chart?.destroy();chart=null;stl=null;stlController?.abort();++stlSequence;el<HTMLButtonElement>('StlLoad').disabled=true;el<HTMLButtonElement>('StlExport').disabled=true;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el('Stl').textContent='Area STL unavailable until current source is revalidated.';el('ChartWrap').hidden=true;el('Selection').textContent='Recorded net sales · All buyers';for(const id of ['Basis','BasisMonths','Kpis','Table','Months','Source','Excluded','Overview'])el(id).replaceChildren();el('OverviewStatus').textContent='Coverage unavailable until source validation completes.';controls.forEach(c=>c.disabled=true)}
   const viewYear=()=>period.value==='history'?'history':year.value
   const fromMonth=()=>period.value==='month'?Number(end.value):period.value==='range'?Number(start.value):1
   const view=()=>deliveryAreaView(data!,[...new Set([area.value,peer.value])],viewYear(),base.value,Number(end.value),fromMonth())
@@ -79,6 +87,9 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     el('EndLabel').textContent=period.value==='month'?'Month':range?'To month':'Through month'
     const months=v.startMonth===v.endMonth?monthLabel(v.endMonth):monthLabel(v.startMonth)+'–'+monthLabel(v.endMonth)
     const scope=history?'Full recorded history':months+' '+v.year
+    const selection=area.value===peer.value?area.value:area.value+' vs '+peer.value
+    const comparison=history||!base.value?scope:`${scope} vs ${months} ${base.value}`
+    el('Selection').textContent=`${selection} · ${comparison} · All buyers`
     const overview=deliveryAreaOverview(data,v.year,v.baseYear,v.endMonth,v.startMonth)
     el('OverviewStatus').textContent=`${overview.length} confirmed delivery labels · ${new Set(overview.map(r=>r.province)).size} provinces · ${scope}. Matching months in this table are counted separately for each area.`
     table(el<HTMLTableElement>('Overview'),['Delivery area','Explore','Province','First eligible month','Latest eligible month','Observed history months','Longest continuous months','Selected observed / calendar','Own matched YoY months','STL history'],overview.map(r=>[r.area,'',r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,`${r.selected_observed_months}/${r.selected_calendar_months}`,r.own_matched_yoy_months,r.stl_history_eligible?'Eligible ≥36 months; load STL results':'Below 36 continuous months']))
@@ -87,16 +98,18 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     el('Takeaway').textContent=history?'Choose a sales period to compare years.':!base.value?'A comparison year is unavailable.':v.matched.length?`${v.matched.length} of ${v.calendar.length} selected ${single?'month':'months'} with records across the selected areas in both ${base.value} and ${v.year}.`:'No months with records across all selected areas in both years.'
     el('Changes').replaceChildren()
     if(v.matched.length)for(const a of v.areas){
-      const label=document.createElement('dt'),value=document.createElement('dd')
+      const card=document.createElement('div'),label=document.createElement('dt'),value=document.createElement('dd')
       label.textContent=a.area
       const change=Number(a.change)
-      value.dataset.direction=change>0?'up':change<0?'down':'flat'
+      card.dataset.direction=change>0?'up':change<0?'down':'flat'
+      label.append(change>0?' sales rose':change<0?' sales fell':' sales unchanged')
       const amount=document.createElement('strong')
       amount.textContent=a.change===null?'Unavailable':(change>0?'+':'')+compactPesos.format(change)
       if(a.change!==null)amount.title=money(a.change)
       value.append(amount)
       if(a.growth_pct!==null){const percent=document.createElement('span');percent.textContent=(a.growth_pct>0?'+':'')+pct(a.growth_pct);value.append(percent)}
-      el('Changes').append(label,value)
+      card.append(label,value)
+      el('Changes').append(card)
     }
     el('Basis').textContent=`Sales totals use ${v.common.length} months with sales records across all selected areas. ${history||!base.value?'':`Year-over-year changes use the ${v.matched.length} months also recorded in ${base.value} for all selected areas.`}`.trim()
     el('BasisMonths').textContent=`Common months: ${v.common.join(', ')||'Unavailable'}. Excluded months: ${v.excluded.join(', ')||'none'}. Matched YoY months: ${v.matched.join(', ')||'Unavailable'}; excluded YoY months: ${v.excludedYoy.join(', ')||'none'}.`
@@ -108,12 +121,12 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     el('ChartPeriod').textContent=single&&base.value?`${scope} vs ${monthLabel(v.endMonth)} ${base.value}`:scope
     const points=v.areas.flatMap(a=>a.months.flatMap(m=>m.row?.net_sales_php!=null?[{area:a.area,period:m.period,value:Number(m.row.net_sales_php)}]:[]))
     const peak=points.reduce<(typeof points)[number]|null>((max,point)=>!max||point.value>max.value?point:max,null)
-    el('ChartNote').textContent=!peak?'No eligible sales records for this selection.':single&&!base.value?'':single&&!v.matched.length?'The comparison month is unavailable for at least one selected area.':single?'Both years use the same month.':history?'Gaps mark months without eligible records.':`Highest recorded month · ${peak.area} · ${monthLabel(Number(peak.period.slice(5)))} · ${compactPesos.format(peak.value)}`
+    el('ChartNote').textContent=!peak?'No eligible sales records for this selection.':single&&!base.value?'':single&&!v.matched.length?'The comparison month is unavailable for at least one selected area.':single?'Both years use the same month.':history?'Blank months have no eligible sales figure.':`${peak.area} peaked in ${monthLabel(Number(peak.period.slice(5)))} at ${compactPesos.format(peak.value)}.`
     chart?.destroy();el('ChartWrap').hidden=false
     chart=new Chart(el<HTMLCanvasElement>('Chart'),{
       type:single?'bar':'line',
       data:{labels:single?[v.year,...(base.value?[v.baseYear]:[])]:history?v.calendar:v.calendar.map(p=>monthLabel(Number(p.slice(5)))),datasets:v.areas.map((a,i)=>{
-        const color=i?'#a16d33':'#335f78'
+        const color=i?'#9b641b':'#1b7180'
         const current=a.months.map(m=>m.row?.net_sales_php==null?null:Number(m.row.net_sales_php))
         return {label:a.area,data:single&&base.value?[current[0],a.previous===null?null:Number(a.previous)]:current,spanGaps:false,borderColor:color,backgroundColor:color,borderDash:i?[6,4]:[]}
       })},

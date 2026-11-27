@@ -25,78 +25,97 @@ function scale(max: number) {
 const axisLabel = (v: number) => v >= 1e6 ? `₱${+(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `₱${+(v / 1e3).toFixed(1)}K` : `₱${v}`
 
 const CSS = `
-  #mgmtSummary{--ms-ink:#0f2a44;--ms-line:#d5dee9;--ms-accent:#1f4e8c;--ms-bar:#2f6db5;--ms-bar2:#7c9cbe;--ms-muted:#526477;
+  #mgmtSummary{--ms-ink:#0f172a;--ms-line:#dbe4ee;--ms-hair:#e2e8f0;--ms-accent:#1e3a5f;--ms-bar:#1e3a5f;--ms-bar2:#7c9cbe;--ms-stone:#9a7b4f;--ms-muted:#526477;--ms-soft:#f8fafc;
     padding:20px!important;border:1px solid var(--ms-line);border-radius:12px;background:#fff;color:var(--ms-ink);min-width:0}
-  #mgmtSummary p{margin:0;line-height:1.45}
-  #mgmtSummary .ms-banner{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;background:#fff;color:var(--ms-ink)}
+  #mgmtSummary p{margin:0;line-height:1.5}
+  #mgmtSummary .ms-banner{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;padding:0 0 16px;border-bottom:1px solid var(--ms-hair);background:#fff;color:var(--ms-ink)}
   #mgmtSummary .ms-banner>div{flex:1;min-width:0}
-  #mgmtSummary .ms-banner h2{margin:0;font-size:17px;line-height:1.4;font-weight:700;color:var(--ms-ink)}
-  #mgmtSummary .ms-purpose{margin-top:6px;max-width:76ch;font-size:13px;color:var(--ms-muted)}
-  #mgmtSummary .ms-date{margin-top:8px;font-size:12px;color:var(--ms-muted)}
-  #mgmtSummary .ms-print{min-height:40px;padding:8px 14px;border:1px solid var(--ms-line);border-radius:8px;background:#fff;color:var(--ms-accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-  #mgmtSummary .ms-print:hover:not(:disabled){background:#f3f6fa;border-color:#9bafc5}
+  #mgmtSummary .ms-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  #mgmtSummary .ms-banner h2{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.015em;color:var(--ms-ink)}
+  #mgmtSummary .ms-tag{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--ms-line);border-radius:999px;background:var(--ms-soft);color:#475569;font-size:11px;font-weight:600;line-height:1.4;white-space:nowrap}
+  #mgmtSummary .ms-purpose{margin-top:6px;max-width:74ch;font-size:13px;color:var(--ms-muted)}
+  #mgmtSummary .ms-date{margin-top:6px;font-size:12px;color:#64748b}
+  #mgmtSummary .ms-print{min-height:38px;padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ms-ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+  #mgmtSummary .ms-print:hover:not(:disabled){background:var(--ms-soft);border-color:#94a3b8}
   #mgmtSummary :is(button,summary):focus-visible{outline:3px solid #2f6db5;outline-offset:3px}
-  #mgmtSummary .ms-print:disabled{opacity:.6;cursor:not-allowed}
-  #mgmtSummary .ms-body{display:grid;gap:20px;margin-top:20px;min-width:0}
+  #mgmtSummary .ms-print:disabled{opacity:.55;cursor:not-allowed}
+  #mgmtSummary .ms-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;min-width:0}
   #mgmtSummary [hidden]{display:none!important}
-  #mgmtSummary .ms-grid{display:grid;gap:16px;min-width:0}
-  #mgmtSummary .ms-strip,#mgmtSummary .ms-card{border:1px solid var(--ms-line);border-radius:10px;padding:16px;min-width:0;background:#fff}
-  #mgmtSummary h3{margin:0!important;font-size:13px!important;line-height:1.5;font-weight:600;color:var(--ms-muted)}
-  #mgmtSummary .ms-label{font-size:13px;font-weight:600;color:var(--ms-muted)}
-  #mgmtSummary .ms-sub{font-size:13px;color:var(--ms-muted)}
-  #mgmtSummary .ms-big{display:block;margin-top:8px;font-size:clamp(21px,1.8vw,28px);line-height:1.2;font-weight:700;letter-spacing:-.025em;color:var(--ms-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  #mgmtSummary .ms-mid{display:block;font-size:24px;line-height:1.2;font-weight:700;color:var(--ms-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  #mgmtSummary .ms-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  #mgmtSummary .ms-strip,#mgmtSummary .ms-card{display:block;border:1px solid var(--ms-line);border-radius:10px;padding:16px 18px;min-width:0;background:#fff}
+  #mgmtSummary .ms-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  #mgmtSummary h3{margin:0!important;font-size:12.5px!important;line-height:1.45;font-weight:600;color:#475569;letter-spacing:.005em}
+  #mgmtSummary .ms-label{font-size:12.5px;font-weight:600;color:#475569}
+  #mgmtSummary .ms-sub{font-size:12.5px;color:var(--ms-muted);line-height:1.45}
+  #mgmtSummary .ms-big{display:block;margin-top:6px;font-size:clamp(22px,1.9vw,28px);line-height:1.18;font-weight:700;letter-spacing:-.025em;color:var(--ms-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  #mgmtSummary .ms-mid{display:block;font-size:clamp(20px,1.6vw,24px);line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ms-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
   #mgmtSummary .ms-missing{font-size:13px;color:var(--ms-muted);margin-top:8px}
-  #mgmtSummary .ms-season{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:12px 24px}
-  #mgmtSummary .ms-season>div+div{border-left:1px solid var(--ms-line);padding-left:24px}
-  #mgmtSummary .ms-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+  #mgmtSummary .ms-season{display:grid;grid-template-columns:minmax(180px,.85fr) minmax(0,2.15fr);align-items:center;gap:12px 24px}
+  #mgmtSummary .ms-season>div{min-width:0}
+  #mgmtSummary .ms-season>div+div{border-left:1px solid var(--ms-hair);padding-left:24px}
+  #mgmtSummary .ms-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
   #mgmtSummary .ms-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-  #mgmtSummary .lv-high{background:#fbe7e7;color:#8f2525}#mgmtSummary .lv-medium{background:#fdf0d2;color:#7a4f08}#mgmtSummary .lv-low{background:#e1f2ea;color:#1f6146}
-  #mgmtSummary .ms-peaks{font-size:16px;font-weight:600;color:var(--ms-ink);margin-top:4px}
-  #mgmtSummary .ms-season .ms-sub{margin-top:6px}
-  #mgmtSummary .ms-cards{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.2fr);gap:20px;min-width:0}
-  #mgmtSummary .ms-headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px}
-  #mgmtSummary .ms-bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:10px 12px;margin:0}
-  #mgmtSummary .ms-bars dt{font-size:13px;font-weight:500;color:var(--ms-ink)}
-  #mgmtSummary .ms-bars dd{margin:0}
-  #mgmtSummary .ms-track{height:18px;border-left:1px solid var(--ms-line);background:var(--ms-grid)}
-  #mgmtSummary .ms-bar{display:block;height:100%;border-radius:0 3px 3px 0;background:var(--ms-bar2)}
+  #mgmtSummary .lv-high{background:#fef2f2;border-color:#fecaca;color:#991b1b}#mgmtSummary .lv-medium{background:#fffbeb;border-color:#fde68a;color:#92400e}#mgmtSummary .lv-low{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  #mgmtSummary .ms-peaks{font-size:15.5px;font-weight:700;color:var(--ms-ink);margin-top:3px;letter-spacing:-.01em}
+  #mgmtSummary .ms-season .ms-sub{margin-top:4px}
+  #mgmtSummary .ms-cards{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.15fr);gap:16px;min-width:0;align-items:stretch}
+  #mgmtSummary .ms-headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px}
+  #mgmtSummary .ms-bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:10px 12px;margin:0;height:auto;border-bottom:0}
+  #mgmtSummary .ms-bars dt{font-size:12.5px;font-weight:500;color:var(--ms-ink);white-space:nowrap}
+  #mgmtSummary .ms-bars dd{margin:0;min-width:0}
+  #mgmtSummary .ms-track{height:10px;border-left:1px solid #cbd5e1;border-radius:0 999px 999px 0;background:var(--ms-grid),#f1f5f9;overflow:hidden}
+  #mgmtSummary .ms-bar{display:block;height:100%;border-radius:0 999px 999px 0;background:var(--ms-bar2)}
   #mgmtSummary .ms-bar.ms-lead{background:var(--ms-bar)}
-  #mgmtSummary .ms-amt{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  #mgmtSummary .ms-axis{position:relative;height:18px;margin-top:-4px!important;font-size:11px;color:var(--ms-muted);font-variant-numeric:tabular-nums}
+  #mgmtSummary .ms-amt{font-size:12.5px;font-weight:600;color:var(--ms-ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #mgmtSummary .ms-axis{position:relative;height:16px;margin-top:-2px!important;font-size:11px;color:#64748b;font-variant-numeric:tabular-nums}
   #mgmtSummary .ms-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
   #mgmtSummary .ms-axis span:first-child{transform:none}
-  #mgmtSummary .ms-for{display:block;margin:8px 0 12px;font-size:13px;font-weight:500;color:var(--ms-muted)}
-  #mgmtSummary .ms-tender .ms-sub+.ms-sub{margin-top:8px}
-  #mgmtSummary .ms-stock{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:16px 0;align-items:start}
+  #mgmtSummary .ms-axis span:last-child{transform:translateX(-100%)}
+  #mgmtSummary .ms-for{display:block;margin:6px 0 12px;font-size:12.5px;font-weight:500;color:#475569}
+  #mgmtSummary .ms-range-viz{margin:10px 0 12px}
+  #mgmtSummary .ms-range-line{display:flex;align-items:center;gap:4px;height:8px}
+  #mgmtSummary .ms-range-bar{display:block;flex:0 1 78%;height:4px;border-radius:999px;background:var(--ms-stone)}
+  #mgmtSummary .ms-range-open{display:block;flex:1;height:0;border-top:2px dashed #b69a70;position:relative}
+  #mgmtSummary .ms-range-open::after{content:'→';position:absolute;right:-2px;top:-9px;font-size:11px;color:var(--ms-stone);line-height:1}
+  #mgmtSummary .ms-range-caps{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:11px;color:#64748b;font-variant-numeric:tabular-nums}
+  #mgmtSummary .ms-freq-bar{height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:10px 0 6px}
+  #mgmtSummary .ms-freq-fill{display:block;height:100%;border-radius:999px;background:var(--ms-stone)}
+  #mgmtSummary .ms-tender .ms-sub+.ms-sub{margin-top:6px}
+  #mgmtSummary .ms-stock{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:16px 0;align-items:start}
   #mgmtSummary .ms-stock>div{min-width:0;padding:0 20px}
   #mgmtSummary .ms-stock>div:first-child{padding-left:0}
-  #mgmtSummary .ms-stock>div+div{border-left:1px solid var(--ms-line)}
-  #mgmtSummary .ms-stock .ms-sub{margin-top:8px}
-  #mgmtSummary .ms-stock .ms-mid{margin-top:8px}
-  #mgmtSummary .ms-details{border-top:1px solid var(--ms-line);padding-top:12px;min-width:0}
-  #mgmtSummary .ms-details>summary{cursor:pointer;color:var(--ms-accent);font-size:13px;font-weight:600;min-height:40px;align-content:center}
+  #mgmtSummary .ms-stock>div+div{border-left:1px solid var(--ms-hair)}
+  #mgmtSummary .ms-stock .ms-sub{margin-top:6px}
+  #mgmtSummary .ms-stock .ms-mid{margin-top:6px}
+  #mgmtSummary .ms-stock-bar{display:flex;height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:10px;gap:2px}
+  #mgmtSummary .ms-stock-base{display:block;height:100%;background:var(--ms-bar);border-radius:999px 0 0 999px}
+  #mgmtSummary .ms-stock-buf{display:block;height:100%;background:var(--ms-bar2);border-radius:0 999px 999px 0}
+  #mgmtSummary .ms-details{border-top:1px solid var(--ms-hair);padding-top:10px;min-width:0}
+  #mgmtSummary .ms-details>summary{cursor:pointer;color:var(--ms-accent);font-size:13px;font-weight:600;min-height:36px;align-content:center}
   #mgmtSummary .ms-explanation{display:grid;gap:16px;padding-top:12px;min-width:0;font-size:13px;color:var(--ms-muted)}
   #mgmtSummary .ms-explanation h3{color:var(--ms-ink);margin-bottom:6px!important}
   #mgmtSummary .ms-explanation ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
-  #mgmtSummary .ms-example{border-left:3px solid #9bafc5;padding:4px 0 4px 14px}
+  #mgmtSummary .ms-example{border-left:3px solid #94a3b8;padding:4px 0 4px 14px;background:var(--ms-soft);border-radius:0 6px 6px 0}
   #mgmtSummary .ms-table-wrap{overflow-x:auto;max-width:100%}
-  #mgmtSummary table{width:100%;border-collapse:collapse;font-size:12px}
-  #mgmtSummary th,#mgmtSummary td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--ms-line);vertical-align:top}
+  #mgmtSummary table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+  #mgmtSummary th,#mgmtSummary td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--ms-hair);vertical-align:top}
   #mgmtSummary :is(th,td):first-child{text-align:left}
-  #mgmtSummary .ms-notes{font-size:12px;color:var(--ms-muted)}
+  #mgmtSummary .ms-notes{font-size:12px;color:#64748b;padding-top:4px}
   #mgmtSummary .ms-print-source{display:none}
-  @media(max-width:900px){
+  @media(max-width:960px){
     #mgmtSummary .ms-cards,#mgmtSummary .ms-stock,#mgmtSummary .ms-season{grid-template-columns:minmax(0,1fr)}
-    #mgmtSummary .ms-season>div+div,#mgmtSummary .ms-stock>div+div{border-left:0;padding-left:0;border-top:1px solid var(--ms-line);padding-top:12px}
+    #mgmtSummary .ms-season>div+div,#mgmtSummary .ms-stock>div+div{border-left:0;padding-left:0;border-top:1px solid var(--ms-hair);padding-top:12px}
     #mgmtSummary .ms-stock>div{padding:0}
   }
   @media(max-width:600px){
+    #mgmtSummary{padding:16px!important}
     #mgmtSummary .ms-print{width:100%}
     #mgmtSummary .ms-banner>div{flex-basis:100%}
+    #mgmtSummary .ms-big{white-space:normal;overflow-wrap:anywhere}
     #mgmtSummary .ms-bars{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px}
-    #mgmtSummary .ms-bars dt{grid-column:1/-1;margin-top:6px}
+    #mgmtSummary .ms-bars dt{grid-column:1/-1;margin-top:6px;white-space:normal}
     #mgmtSummary .ms-bars dt.ms-pad{display:none}
+    #mgmtSummary .ms-axis span:not(:first-child):not(:last-child){display:none}
   }
   @media print{
     body:has(#page-overview.active > #mgmtSummary) *{visibility:hidden!important}
@@ -114,7 +133,7 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
   const panel = document.createElement('section')
   panel.className = 'chart-card'; panel.id = 'mgmtSummary'; panel.setAttribute('aria-labelledby', 'mgmtSummaryTitle')
   panel.innerHTML = `<style>${CSS}</style>
-    <header class="ms-banner"><div><h2 class="chart-title" id="mgmtSummaryTitle">Planning brief</h2>
+    <header class="ms-banner"><div><div class="ms-title-row"><h2 class="chart-title" id="mgmtSummaryTitle">Planning brief</h2><span class="ms-tag">Planning review</span></div>
       <p class="ms-purpose" id="mgmtSummaryPurpose">A quick review of seasonal patterns, possible extra stock and cash readiness. Use it to decide what to check before ordering.</p>
       <p class="ms-date"><span id="mgmtSummaryDate"></span> · Independent of Overview filters</p></div>
       <button type="button" class="ms-print" id="mgmtSummaryPrint" disabled>Print or save as PDF</button></header>
@@ -173,7 +192,7 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
         const {top, ticks} = scale(Math.max(...rows.map(r => r.value ?? 0)))
         const at = (v: number) => `${(v / top) * 100}%`
         const grid = `linear-gradient(to right,${ticks.slice(1).map(t => `transparent calc(${at(t)} - 1px),var(--ms-line) calc(${at(t)} - 1px),var(--ms-line) ${at(t)},transparent ${at(t)}`).join(',')})`
-        el('Month').innerHTML = `<h3>Extra-stock scenario</h3>
+        el('Month').innerHTML = `<div class="ms-card-head"><h3>Extra-stock scenario</h3><span class="ms-tag">+${UPLIFT}% assumption</span></div>
           <div class="ms-headline"><strong class="ms-big">${total === null ? 'Unavailable' : pesoShort(total)}</strong><span class="ms-sub">+${UPLIFT}% scenario assumption</span></div>
           <dl class="ms-bars" style="--ms-grid:${grid}">${rows.map((r, i) => `<dt>${esc(r.label)}</dt><dd class="ms-track"><span class="ms-bar${i ? '' : ' ms-lead'}" style="width:${r.value ? at(r.value) : '0%'}"></span></dd><dd class="ms-amt">${r.value === null ? 'Unavailable' : '+' + peso(r.value)}</dd>`).join('')}
             <dt class="ms-pad" aria-hidden="true"></dt><dd class="ms-axis" aria-hidden="true">${ticks.map(t => `<span style="left:${at(t)}">${axisLabel(t)}</span>`).join('')}</dd><dd aria-hidden="true"></dd></dl>
@@ -187,8 +206,14 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
 
     if (ready.status === 'fulfilled') {
       const r = ready.value, last = r.day20.track.at(-1), g = r.government_range, pct = (v: number | null | undefined) => typeof v === 'number' ? v.toFixed(1) + '%' : '—'
-      el('Tender').innerHTML = `<h3>Government order range</h3><strong class="ms-big">${pesoShort(g.p10_php)}–${pesoShort(g.p90_php)}</strong><span class="ms-for">Range for ${period(g.for_period)}</span>
-        <p class="ms-sub">Historical large orders; actual orders can exceed this range.</p><p class="ms-sub">Large government orders in ${g.months_with_large_order} of ${g.window_months} months</p>`
+      const freqPct = g.window_months > 0 ? Math.max(0, Math.min(100, (g.months_with_large_order / g.window_months) * 100)) : 0
+      el('Tender').innerHTML = `<div class="ms-card-head"><h3>Government order range</h3><span class="ms-tag">P10–P90</span></div>
+        <strong class="ms-big">${pesoShort(g.p10_php)}–${pesoShort(g.p90_php)}</strong><span class="ms-for">Range for ${period(g.for_period)}</span>
+        <div class="ms-range-viz" aria-hidden="true"><div class="ms-range-line"><span class="ms-range-bar"></span><span class="ms-range-open"></span></div>
+          <div class="ms-range-caps"><span>${pesoShort(g.p10_php)}</span><span>Can exceed ${pesoShort(g.p90_php)}</span></div></div>
+        <p class="ms-sub">Historical large orders; actual orders can exceed this range.</p>
+        <div class="ms-freq-bar" aria-hidden="true"><span class="ms-freq-fill" style="width:${freqPct.toFixed(1)}%"></span></div>
+        <p class="ms-sub">Large government orders in ${g.months_with_large_order} of ${g.window_months} months</p>`
       el('ReadinessDetails').innerHTML = `<h3>Government range and sales checks</h3><p>10th–90th percentile of ${g.window_months} months' large government-order totals, using sales through ${period(r.latest_period)}.</p>
         <ul>${last ? `<li>${period(last.period)} · ${pesoShort(last.actual_php)} recorded</li><li>Day-20 estimate ${pesoShort(last.estimate_php)}</li>` : '<li>No recorded month in the readiness track</li>'}
         <li>12-month error · ${pct(r.day20.wape_pct)} vs ${pct(r.day20.reference_wape_pct)} for six-month average</li><li>Large government orders in ${g.months_with_large_order} of ${g.window_months} months</li></ul>`
@@ -196,7 +221,10 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
 
     if (policy.status === 'fulfilled') {
       const p = policy.value, top = [...p.families].sort((a, b) => b.order_up_to_php - a.order_up_to_php).slice(0, 3)
-      el('Stock').innerHTML = `<div><h3>Candidate stock target</h3><strong class="ms-big">${pesoShort(p.totals.order_up_to_php)}</strong><p class="ms-sub">${p.totals.families} product families · Assumed ${p.lead_days}-day lead time</p></div>
+      const totalTarget = p.totals.order_up_to_php > 0 ? p.totals.order_up_to_php : 0
+      const basePct = totalTarget > 0 ? Math.min(100, Math.max(0, (p.totals.monthly_demand_php / totalTarget) * 100)) : 0
+      const bufPct = totalTarget > 0 ? Math.min(100 - basePct, Math.max(0, (p.totals.safety_stock_php / totalTarget) * 100)) : 0
+      el('Stock').innerHTML = `<div><h3>Candidate stock target</h3><strong class="ms-big">${pesoShort(p.totals.order_up_to_php)}</strong><p class="ms-sub">${p.totals.families} product families · Assumed ${p.lead_days}-day lead time</p>${totalTarget > 0 ? `<div class="ms-stock-bar" aria-hidden="true"><span class="ms-stock-base" style="width:${basePct.toFixed(1)}%"></span><span class="ms-stock-buf" style="width:${bufPct.toFixed(1)}%"></span></div>` : ''}</div>
         <div><p class="ms-label">Monthly sales base</p><strong class="ms-mid">${pesoShort(p.totals.monthly_demand_php)}</strong><p class="ms-sub">At sales value · ${period(p.origin_period)}</p></div>
         <div><p class="ms-label">Safety buffer</p><strong class="ms-mid">${pesoShort(p.totals.safety_stock_php)}</strong><p class="ms-sub">Allowance for sales variability</p></div>`
       el('StockDetails').innerHTML = `<h3>Stock target details</h3><p>Candidate for planning review, not a purchase order. Target = (${p.lead_days} ÷ 30 + 1) × monthly sales base + safety buffer. Values use the source period ${period(p.origin_period)}.</p>
@@ -206,10 +234,18 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
     el('Grid').hidden = false; el('Status').hidden = true; (el('Print') as HTMLButtonElement).disabled = false
   }
   el('Print').addEventListener('click', () => window.print())
-  const off = onPageOpen(root, host, 'overview', () => void load())
+  const startWhenReady = () => {
+    if (root.dataset.sourceState === 'ready') void load()
+  }
+  const onSourceReady = () => {
+    if (host.classList.contains('active')) void load()
+  }
+  root.addEventListener('medshield:source-ready', onSourceReady)
+  const off = onPageOpen(root, host, 'overview', startWhenReady)
   return () => {
     disposed = true
     controller?.abort()
+    root.removeEventListener('medshield:source-ready', onSourceReady)
     off()
     panel.remove()
   }

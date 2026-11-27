@@ -48,7 +48,7 @@ test('actual HTTP route enforces auth and fixed scope, safe unavailability and n
     node.expression.expression.getText(source)==='app.get'&&(node.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/unit-baseline-research')!
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let reads=0,offline=false
-  new Function('app','requireAuth','readUnitResearch',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{
+  new Function('app','requireAuth','readUnitResearch','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{
     reads++;if(offline)throw Error('private diagnostic');return validateUnitResearch(raw,release,rows)
   })
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))

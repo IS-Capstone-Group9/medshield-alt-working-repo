@@ -13,20 +13,29 @@ export function installSo1Panel(root: HTMLElement): () => void {
   .so1-panel .so1-chart{height:290px;min-width:0;margin:16px 0}.so1-panel .so1-scroll{overflow:auto;max-height:350px;max-width:100%;margin:12px 0}
   .so1-panel table{width:100%;white-space:nowrap;font-size:12px}.so1-panel h3{font-size:15px;margin:22px 0 10px}.so1-panel p{line-height:1.6}
   .so1-panel .so1-warning{border-left:3px solid #B7791F;padding:10px 14px;background:#FFFAEB;color:#734A13}.so1-panel [hidden]{display:none!important}
+  .so1-panel .so1-history-summary{margin:4px 0;color:var(--text-primary);font-size:var(--text-xl,20px);font-weight:750}
+  .so1-panel .so1-history-coverage{margin:0;color:var(--text-secondary);font-weight:600}
+  .so1-panel .so1-missing-months{margin:12px 0}
   .so1-panel select:focus-visible,.so1-panel button:focus-visible{outline:2px solid #365D80;outline-offset:3px}.so1-panel button:disabled{opacity:.5;cursor:not-allowed}
   @media(max-width:600px){.so1-panel{padding:14px!important}.so1-panel .so1-controls>label{width:100%}.so1-panel .so1-chart{height:250px}}
   </style>
   <section id="so1AnalystDetails">
-  <h2 class="chart-title">Company and recorded-area history</h2>
-  <p>Recorded monthly sales are the main result. Geographic source labels retain their review limits; channel sales are not assigned to guessed locations.</p>
-  <div class="so1-controls"><label>Recorded area label / company<select id="so1Area"><option value="COMPANY">Company · all recorded areas</option></select></label>
+  <div class="territory-card-heading"><h2>Company sales over time</h2>
+  <div class="so1-controls"><label>Company or area<select id="so1Area"><option value="COMPANY">Company · all recorded areas</option></select></label>
   <label>Year<select id="so1Year"><option value="all">All available history</option></select></label>
   <button type="button" class="btn btn-secondary" id="so1Reload">Reload source</button>
-  <button type="button" class="btn btn-secondary" id="so1Export" disabled>Export monthly baseline</button></div>
+  <button type="button" class="btn btn-secondary" id="so1Export" disabled>Export monthly baseline</button></div></div>
   <p id="so1Status" role="status">Open this tab to load validated territorial diagnostics.</p>
-  <div id="so1Result" hidden><p id="so1Scope" class="chart-subtitle"></p><p id="so1Mapping" class="chart-subtitle"></p><p id="so1Summary" class="analytical-finding"></p>
-  <div class="so1-chart"><canvas id="so1MonthlyChart" role="img" aria-label="Recorded monthly sales and primary historical trend; exact values in the monthly table"></canvas></div>
+  <div id="so1Result" hidden><p id="so1Summary" class="so1-history-summary"></p><p id="so1HistoryPeriod" class="chart-subtitle"></p>
+  <p id="so1Coverage" class="so1-history-coverage"></p>
+  <details id="so1MissingMonths" class="so1-missing-months" hidden><summary id="so1MissingSummary"></summary><p>Monthly sales figures are unavailable for these months.</p><p id="so1MissingList"></p></details>
+  <h3>Monthly net sales</h3>
+  <div class="so1-chart"><canvas id="so1MonthlyChart" role="img" aria-label="Recorded monthly net sales in pesos. Blank months are unavailable. Exact values in Details."></canvas></div>
+  <p id="so1Mapping" class="chart-subtitle"></p>
   <details id="so1SupportingDetails" class="sales-card-details"><summary>Details</summary>
+  <p id="so1Scope" class="chart-subtitle"></p>
+  <details id="so1TrendDetails" hidden><summary>View fitted historical trend</summary>
+  <div class="so1-chart"><canvas id="so1TrendChart" role="img" aria-label="Fitted historical trend and recorded monthly net sales in pesos."></canvas></div></details>
   <p id="so1FinancialSummary"></p><p>Gross margin uses gross profit and net sales from the same margin-eligible records. Missing costs stay unsupported; gross profit is before operating expenses, not net profit.</p>
   <h3>Monthly values and source coverage</h3><div class="so1-scroll"><table id="so1MonthlyTable" aria-label="Monthly recorded sales and source evidence"></table></div>
   <h3>Year-over-year · matching recorded months</h3><p>Each pair uses only months recorded in both years. No-entry months stay unavailable; record presence does not independently establish completeness.</p>
@@ -42,12 +51,16 @@ export function installSo1Panel(root: HTMLElement): () => void {
   <details><summary>Exact monthly sums of daily components</summary><div class="so1-scroll"><table id="so1DailyTable" aria-label="Conditional daily trend comparison in PHP per month"></table></div></details></div>
   <details><summary>Source identity, scope and interpretation</summary><p id="so1Source"></p><p id="so1Limits"></p></details></details></div></section>`
   host.append(section)
-  section.querySelector('#so1SupportingDetails')?.addEventListener('toggle', () => { dailyChart?.resize() })
+  section.querySelector('#so1SupportingDetails')?.addEventListener('toggle', () => { trendChart?.resize(); dailyChart?.resize() })
+  section.querySelector('#so1TrendDetails')?.addEventListener('toggle', () => { trendChart?.resize() })
   const el = <T extends HTMLElement>(id: string) => section.querySelector<T>('#' + id)!
   const area = el<HTMLSelectElement>('so1Area'), year = el<HTMLSelectElement>('so1Year'), segment = el<HTMLSelectElement>('so1Segment')
   const exportButton = el<HTMLButtonElement>('so1Export')
-  let data: So1Response | null = null, disposed = false, sequence = 0, monthlyChart: Chart | null = null, dailyChart: Chart | null = null
+  let data: So1Response | null = null, disposed = false, sequence = 0, monthlyChart: Chart | null = null, trendChart: Chart | null = null, dailyChart: Chart | null = null
   const money = (value: number | null) => value === null ? 'Unavailable' : value.toLocaleString('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 })
+  const compactPesos = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', notation: 'compact', maximumFractionDigits: 2 })
+  const monthLabels = new Intl.DateTimeFormat('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+  const displayMonth = (period: string) => monthLabels.format(new Date(period + '-01T00:00:00Z'))
   const pct = (value: number | null) => value === null ? 'Unavailable' : value.toFixed(2) + '%'
   function table(id: string, headers: string[], rows: string[][]) {
     const target = el<HTMLTableElement>(id); target.replaceChildren()
@@ -64,7 +77,9 @@ export function installSo1Panel(root: HTMLElement): () => void {
         y: { title: { display: true, text: 'Recorded sales / fitted component (PHP per month)' }, ticks: { callback: n => '₱' + Number(n).toLocaleString('en-PH', { notation: 'compact' }) } } } } })
   }
   function clear() {
-    monthlyChart?.destroy(); dailyChart?.destroy(); monthlyChart = dailyChart = null
+    monthlyChart?.destroy(); trendChart?.destroy(); dailyChart?.destroy(); monthlyChart = trendChart = dailyChart = null
+    el<HTMLDetailsElement>('so1MissingMonths').open = false
+    el<HTMLDetailsElement>('so1TrendDetails').open = false
     for (const id of ['so1MonthlyTable', 'so1YoyTable', 'so1DailyTable','so1ContributionTable','so1FinancialYoyTable']) el(id).replaceChildren()
     el<HTMLButtonElement>('so1ContributionExport').disabled=true;el<HTMLButtonElement>('so1FinancialExport').disabled=true
     el('so1FinancialSummary').textContent='';el('so1Result').hidden = true; el('so1DailyContent').hidden = true; exportButton.disabled = true
@@ -109,14 +124,50 @@ export function installSo1Panel(root: HTMLElement): () => void {
     el('so1Scope').textContent = data.scope.area + ' · ' + data.scope.start + '–' + data.scope.end + ' · All buyer groups. These selectors are independent of the topbar buyer/date filters.'
     const mappingNote = data.mapping?.area_evidence_status === 'LEGACY_APPROVAL_NOT_REVALIDATED' ? 'Inherited mapping; source-owner revalidation pending' : data.mapping?.area_evidence_status === 'PROPOSED_NOT_OWNER_APPROVED' ? 'Proposed mapping; not approved' : 'Geographic evidence unresolved'
     el('so1Mapping').textContent = data.mapping ? 'Recorded source label · ' + (data.mapping.mapped_region || 'Region unavailable') + ' · ' + mappingNote + '. This is not complete verified regional attribution.' : 'Company includes channel and geographically unallocated sales; it is not a regional total.'
-    const observed = data.months.filter(m => m.revenue !== null)
-    el('so1Summary').textContent = money(observed.reduce((n, m) => n + m.revenue!, 0)) + ' recorded eligible sales · ' + observed.length + '/' + data.months.length + ' recorded months. Missing observations stay unavailable.'
+    const unavailable = data.months.filter(m => m.revenue === null)
+    const observedCount = data.months.length - unavailable.length
+    const total = data.months.reduce((sum, m) => sum + (m.revenue ?? 0), 0)
+    el('so1Summary').textContent = observedCount ? compactPesos.format(total) + ' recorded net sales' : 'Sales figures unavailable'
+    el('so1Summary').title = observedCount ? money(total) : ''
+    el('so1HistoryPeriod').textContent = (data.scope.start === data.scope.end ? displayMonth(data.scope.start) : displayMonth(data.scope.start) + '–' + displayMonth(data.scope.end)) + ' · All buyers'
+    el('so1Coverage').textContent = `${observedCount} of ${data.months.length} months have sales figures.` + (unavailable.length ? ' Blank months are unavailable.' : '')
+    el('so1MissingMonths').hidden = !unavailable.length
+    el('so1MissingSummary').textContent = `${unavailable.length} ${unavailable.length === 1 ? 'month' : 'months'} unavailable`
+    el('so1MissingList').textContent = unavailable.map(m => displayMonth(m.period)).join(', ')
     const fin=data.financial_summary
     el('so1FinancialSummary').textContent=fin?'Supported gross profit '+money(fin.gross_profit_php)+' · Matching margin revenue '+money(fin.margin_revenue_basis_php)+' · Gross margin '+pct(fin.margin_pct)+' · '+fin.margin_eligible_records+' margin-eligible records ('+pct(fin.margin_record_coverage_pct)+' of retained records).':'Supported profit and matching margin basis unavailable in this diagnostic source.'
     const primary = data.components.filter(p => p.scenario === 'monthly_primary')
-    monthlyChart = chart('so1MonthlyChart', data.months.map(m => m.period), [
-      { label: 'Recorded monthly sales', values: data.months.map(m => m.revenue), color: '#94A3B8' },
-      { label: 'Primary monthly STL trend', values: data.months.map(m => primary.find(p => p.period === m.period)?.trend ?? null), color: '#365D80' },
+    const periods = data.months.map(m => m.period)
+    const revenues = data.months.map(m => m.revenue)
+    const showYearTicks = periods.length > 24
+    const firstYear = Number(periods[0].slice(0, 4))
+    const yearCount = Number(periods.at(-1)!.slice(0, 4)) - firstYear + 1
+    monthlyChart = new Chart(el<HTMLCanvasElement>('so1MonthlyChart'), {
+      type: 'bar',
+      data: { labels: periods, datasets: [{ label: 'Recorded net sales', data: revenues, backgroundColor: '#1b7180', maxBarThickness: 36, minBarLength: 2 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { title: items => displayMonth(items[0].label), label: item => money(item.parsed.y) } },
+        },
+        scales: {
+          x: { grid: { display: false, drawTicks: false }, ticks: { maxRotation: 0, autoSkip: !showYearTicks, callback(value) {
+            const period = this.getLabelForValue(Number(value))
+            const year = period.slice(0, 4)
+            if (!showYearTicks) return displayMonth(period)
+            const labelStep = Math.ceil(yearCount / Math.max(1, Math.floor(this.width / 45)))
+            return Number(value) === 0 || period.endsWith('-01') && (Number(year) - firstYear) % labelStep === 0 ? year : ''
+          } } },
+          y: { beginAtZero: true, ticks: { callback: value => compactPesos.format(Number(value)) } },
+        },
+      },
+    })
+    const trend = periods.map(period => primary.find(p => p.period === period)?.trend ?? null)
+    el('so1TrendDetails').hidden = !trend.some(value => value !== null)
+    if (!el('so1TrendDetails').hidden) trendChart = chart('so1TrendChart', periods, [
+      { label: 'Recorded monthly sales', values: revenues, color: '#94A3B8' },
+      { label: 'Fitted historical trend', values: trend, color: '#365D80' },
     ])
     table('so1MonthlyTable', ['Month', 'Recorded sales', 'Eligible / retained records', 'Adjusted-source records', 'Primary monthly trend','Supported gross profit','Matching margin revenue','Gross margin','Margin-eligible records'], data.months.map(m => [m.period, money(m.revenue), m.eligible_records + ' / ' + m.records,
       String(m.adjusted_records), money(primary.find(p => p.period === m.period)?.trend ?? null),money(m.gross_profit_php??null),money(m.margin_revenue_basis_php??null),pct(m.margin_pct??null),String(m.margin_eligible_records??0)]))
@@ -169,7 +220,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
           (flags?.unknown_whole_month ?? 0) + (flags?.unknown_ineligible_revenue ?? 0), 'conditional_diagnostic_not_verified_actual_sales', ...identity()]
       }))
   }
-  const activate = (event: Event) => { if ((event as CustomEvent).detail?.name === 'so1') { if (!data) void load(); else { monthlyChart?.resize(); dailyChart?.resize() } } }
+  const activate = (event: Event) => { if ((event as CustomEvent).detail?.name === 'so1') { if (!data) void load(); else { monthlyChart?.resize(); trendChart?.resize(); dailyChart?.resize() } } }
   root.addEventListener('medshield:sales-output-change', activate)
   el('so1FinancialExport').addEventListener('click',()=>{if(!data?.financial_yoy?.length)return;csv('medshield-matched-profit-'+area.value+'-'+year.value+'.csv',['base_year','target_year','common_margin_months','base_supported_gross_profit_php','base_matching_margin_revenue_php','base_margin_pct','base_margin_eligible_records','target_supported_gross_profit_php','target_matching_margin_revenue_php','target_margin_pct','target_margin_eligible_records','supported_profit_change_php',...identityHeaders],data.financial_yoy.map(r=>[r.base_year,r.target_year,r.common_margin_months.join(';'),r.base.gross_profit_php,r.base.margin_revenue_basis_php,r.base.margin_pct,r.base.margin_eligible_records,r.target.gross_profit_php,r.target.margin_revenue_basis_php,r.target.margin_pct,r.target.margin_eligible_records,r.gross_profit_change_php,...identity()]))})
   el('so1ContributionExport').addEventListener('click',()=>{if(!data?.contributions?.length)return;csv('medshield-company-signed-contributions-'+year.value+'.csv',['comparison_base_year','comparison_target_year','recorded_label','company_common_months','base_recorded_php','target_recorded_php','signed_change_php','company_signed_change_php','missing_label_months','basis',...identityHeaders],data.contributions.map(r=>[r.base_year,r.target_year,r.area,r.common_months.join(';'),r.base_revenue,r.target_revenue,r.change,r.company_change,r.missing_label_months.join(';'),r.basis,...identity()]))});area.addEventListener('change', load); year.addEventListener('change', load); segment.addEventListener('change', renderDaily)

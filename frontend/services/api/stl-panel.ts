@@ -1,6 +1,7 @@
 import Chart from 'chart.js/auto'
 import type { Plugin } from 'chart.js'
 import { getJson } from './api-client'
+import { onPageOpen } from './panel-kit'
 import { stlViewModel, type StlRow } from './stl-view-model'
 import { analyticalScopeCsv } from './analytical-scope-csv'
 
@@ -23,15 +24,21 @@ export function stlCsvRecords(data:StlResponse):unknown[][] {
 export function installStlPanel(root: HTMLElement): () => void {
   const host = root.querySelector('[data-sales-output-panel="seasonality"]') || root.querySelector('#page-revenue')
   if (!host) return () => {}
+  const revenuePage = root.querySelector<HTMLElement>('#page-revenue')
   const section = document.createElement('section')
   section.className = 'seasonality-workspace'; section.id = 'descriptiveStlPanel'
   const title = document.createElement('h2'); title.textContent = 'Understand the ups and downs in sales'
-  const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Loading historical sales patterns…'
+  const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Open Sales Analysis to load historical sales patterns.'
   section.append(title, status); host.append(section)
   const controller = new AbortController()
   let disposed = false
+  let loaded = false
   const charts: Chart[] = []
-  void getJson<StlResponse>('/api/seasonality/stl',{signal:controller.signal}).then(data => {
+  const load = () => {
+    if (disposed || loaded) return
+    loaded = true
+    status.textContent = 'Loading historical sales patterns…'
+    void getJson<StlResponse>('/api/seasonality/stl',{signal:controller.signal}).then(data => {
     if (disposed) return
     const view = stlViewModel(data.rows)
     if (data.rows.some(row => [row.observed, row.trend, row.seasonal, row.residual].some(value => typeof value !== 'number' || !Number.isFinite(value)))) throw new Error('Invalid historical component')
@@ -210,9 +217,15 @@ export function installStlPanel(root: HTMLElement): () => void {
     scroll.append(table); details.append(summary, scroll); exact.append(details); section.append(exact)
   }).catch(() => {
     if (disposed) return
+    loaded = false
     charts.forEach(chart => chart.destroy()); charts.length = 0
     section.replaceChildren(title, status)
     status.textContent = 'Seasonal analysis is unavailable for this dataset. Sales reporting is still available; no substitute pattern is shown.'
   })
-  return () => { disposed = true; controller.abort(); charts.forEach(chart => chart.destroy()); section.remove() }
+  }
+  const off = revenuePage ? onPageOpen(root, revenuePage, 'revenue', load) : () => {}
+  const observer = revenuePage ? new MutationObserver(() => { if (revenuePage.classList.contains('active')) load() }) : null
+  if (revenuePage && observer) observer.observe(revenuePage, { attributes: true, attributeFilter: ['class'] })
+  if (!revenuePage) load()
+  return () => { disposed = true; controller.abort(); observer?.disconnect(); off(); charts.forEach(chart => chart.destroy()); section.remove() }
 }

@@ -19,29 +19,66 @@ const STYLE = `.me-panel .me-metrics{display:grid;grid-template-columns:repeat(a
   .me-panel dt{font-size:12px;color:var(--text-secondary)}.me-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}
   .me-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}
   .me-panel .me-scroll{overflow:auto;max-width:100%}.me-panel th,.me-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
-const ACTUAL = '#183b5b', ESTIMATE = '#087c94', REFERENCE = '#63758a'
+const ACTUAL = '#163a59', ESTIMATE = '#0b7a8c', REFERENCE = '#7c8fa3'
 
 /** Forecast page: day-20 month-end estimate (accuracy round 2, E1; passed retrospectively). Fails closed to an unavailable state. */
 export function installMonthEndEstimatePanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card me-panel'; panel.id = 'monthEndEstimate'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><div id="meSummary"><div class="forecast-heading"><h2 class="chart-title">Day-20 estimate vs. the six-month average</h2><span class="forecast-candidate">Historical candidate</span></div>
-    <p id="meStatus" role="status">Open Forecast to load the month-end estimate.</p>
+  panel.innerHTML = `<style>${STYLE}</style><div id="meSummary">
+    <div class="forecast-heading forecast-heading-between me-head-row">
+      <div class="me-head-title">
+        <div class="forecast-heading"><h2 class="chart-title">Mid-month check (Day 20)</h2><span class="forecast-candidate">Historical candidate</span></div>
+        <p id="meFinding" class="me-subtitle" hidden></p>
+      </div>
+      <button type="button" class="btn btn-secondary me-replay-trigger" id="meOpenReplay" aria-controls="meReplay" hidden>View monthly replay <span aria-hidden="true">›</span></button>
+    </div>
     <div id="meResult" hidden>
-    <p id="meFinding" class="analytical-finding"></p>
-    <dl class="me-metrics forecast-metrics"><div><dt id="meNowLabel">This month</dt><dd id="meNow">–</dd></div>
-      <div><dt id="meEvalLabel">Full historical test error</dt><dd id="meEval">–</dd></div>
-      <div><dt id="meRecentLabel">Recent historical test error</dt><dd id="meRecent">–</dd></div></dl>
-    <div class="forecast-split"><div>
-      <h3 class="chart-title">Sales-weighted error</h3><p>Lower is better</p>
-      <div class="forecast-plot forecast-error-plot"><canvas id="meComparison" role="img" aria-label="Day-20 and six-month average errors by test window"></canvas></div>
-    </div><div class="forecast-side-card" id="meLatestExample" hidden>
-      <h3 class="chart-title" id="meExampleMonth"></h3>
-      <p id="meExampleEstimate"></p><p id="meExampleRecorded"></p><strong id="meExampleError"></strong>
-    </div></div>
-    <div class="forecast-card-footer"><span>Historical estimates for planning review</span><button type="button" class="forecast-link" id="meOpenReplay" aria-controls="meReplay" hidden>View monthly replay <span aria-hidden="true">›</span></button></div>
-    </div></div>
+      <div class="me-compact-grid">
+        <div class="me-chart-panel">
+          <div class="me-panel-head">
+            <h3>Error vs. 6-month average <span class="me-hint">Lower bar = closer</span></h3>
+            <div class="me-legend" aria-hidden="true">
+              <span><i class="me-swatch me-swatch--est"></i>Day-20</span>
+              <span><i class="me-swatch me-swatch--ref"></i>6-mo avg</span>
+            </div>
+          </div>
+          <div class="forecast-plot forecast-error-plot me-error-plot"><canvas id="meComparison" role="img" aria-label="Day-20 and six-month average errors by test window"></canvas></div>
+          <dl class="me-inline-stats">
+            <div><dt id="meEvalLabel">Full historical test</dt><dd id="meEval">–</dd></div>
+            <div><dt id="meRecentLabel">Recent historical test</dt><dd id="meRecent">–</dd></div>
+          </dl>
+        </div>
+        <div class="me-right-col">
+          <dl class="me-now-card">
+            <div><dt id="meNowLabel">This month</dt><dd id="meNow">–</dd></div>
+          </dl>
+          <div class="me-replay-example" id="meLatestExample" hidden>
+            <div class="me-replay-top">
+              <h3 class="chart-title" id="meExampleMonth"></h3>
+              <strong id="meExampleError" class="me-error-pill"></strong>
+            </div>
+            <div class="me-bars">
+              <div class="me-bar-row">
+                <div class="me-bar-meta"><span>Day-20 estimate</span><p id="meExampleEstimate"></p></div>
+                <div class="me-bar-track"><div class="me-bar-fill me-bar-fill--est" id="meBarEstimate"></div></div>
+              </div>
+              <div class="me-bar-row">
+                <div class="me-bar-meta"><span>Actual recorded</span><p id="meExampleRecorded"></p></div>
+                <div class="me-bar-track"><div class="me-bar-fill me-bar-fill--act" id="meBarActual"></div></div>
+              </div>
+            </div>
+            <div class="me-replay-gap"><span>Difference</span><strong id="meExampleGap">–</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="me-source-details" id="meSourceDetails" open>
+      <summary>Method &amp; Gold verification</summary>
+      <p id="meStatus" role="status">Open Forecast to load the month-end estimate.</p>
+    </details>
+    </div>
     <div id="meReplay" hidden>
     <div class="forecast-heading forecast-heading-between"><button type="button" class="forecast-link" id="meBack">‹ Past accuracy</button><button type="button" class="btn btn-secondary" id="meExport" disabled>Export replay CSV</button></div>
     <div class="forecast-heading"><h2 class="chart-title" id="meReplayHeading" tabindex="-1">Day-20 monthly replay</h2><span class="forecast-candidate">Historical candidate</span></div>
@@ -103,27 +140,57 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
     q('meRecentLabel').textContent = rs ? `Recent historical test · ${rs.months} months` : 'Recent historical test'
     if (rs) metric('meRecent', pct(rs.estimate.wape_pct), `six-month average ${pct(rs.mean6.wape_pct)}`)
     else metric('meRecent', 'Unavailable', 'No scored recent months')
-    q('meFinding').textContent = `Historical replay · Sales recorded through ${monthName(d.source.latest_month, true)}. The day-20 estimate uses sales already recorded that month.`
+    q('meFinding').textContent = `Historical replay · Sales recorded through ${monthName(d.source.latest_month, true)}. Blends day-${day} deliveries with the six-month average.`
+    q('meFinding').hidden = false
     const comparisons = rs ? [rs, ev] : [ev]
+    const barLabelsPlugin = {
+      id: 'meComparisonLabels',
+      afterDatasetsDraw(c: Chart) {
+        const {ctx} = c
+        ctx.save()
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'bottom'
+        ctx.font = '700 11.5px Inter, system-ui, sans-serif'
+        c.data.datasets.forEach((ds, dsIdx) => {
+          c.getDatasetMeta(dsIdx).data.forEach((bar, i) => {
+            const val = Number(ds.data[i])
+            if (!Number.isFinite(val)) return
+            ctx.fillStyle = dsIdx === 0 ? '#095966' : '#53697e'
+            ctx.fillText(pct(val), bar.x, bar.y - 4)
+          })
+        })
+        ctx.restore()
+      },
+    }
+    const deltaText = (group: {estimate: WB; mean6: WB}) => {
+      const diff = group.mean6.wape_pct - group.estimate.wape_pct
+      return Math.abs(diff) < 0.05 ? 'Same error' : diff > 0 ? `${diff.toFixed(1)} pts closer` : `${(-diff).toFixed(1)} pts higher`
+    }
     comparison?.destroy()
-    comparison = new Chart(q<HTMLCanvasElement>('meComparison'), {type: 'bar', data: {
-      labels: comparisons.map((group, index) => rs && index === 0 ? `Last ${group.months} months` : `Full test (${group.months} months)`),
-      datasets: [{label: 'Day-20 estimate', data: comparisons.map(group => group.estimate.wape_pct), backgroundColor: ESTIMATE, borderRadius: 3},
-        {label: 'Six-month average', data: comparisons.map(group => group.mean6.wape_pct), backgroundColor: REFERENCE, borderRadius: 3}],
+    comparison = new Chart(q<HTMLCanvasElement>('meComparison'), {type: 'bar', plugins: [barLabelsPlugin], data: {
+      labels: comparisons.map((group, index) => [rs && index === 0 ? `Last ${group.months} months` : `Full test (${group.months} months)`, deltaText(group)]),
+      datasets: [{label: 'Day-20 estimate', data: comparisons.map(group => group.estimate.wape_pct), backgroundColor: ESTIMATE, borderRadius: 5, barPercentage: 0.72, categoryPercentage: 0.5},
+        {label: 'Six-month average', data: comparisons.map(group => group.mean6.wape_pct), backgroundColor: REFERENCE, borderRadius: 5, barPercentage: 0.72, categoryPercentage: 0.5}],
     }, options: {responsive: true, maintainAspectRatio: false, animation: false,
-      plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pct(Number(c.raw))}`}}},
-      scales: {x: {grid: {display: false}}, y: {beginAtZero: true, ticks: {callback: value => value + '%'}}}}})
+      layout: {padding: {top: 20, right: 4}},
+      plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pct(Number(c.raw))}`}}},
+      scales: {x: {grid: {display: false}, ticks: {maxRotation: 0, font: {size: 11}}}, y: {beginAtZero: true, suggestedMax: 50, ticks: {callback: value => value + '%'}}}}})
     const last = d.recent.at(-1)
     q('meLatestExample').hidden = !last
     q('meOpenReplay').hidden = !last
     if (last) {
       const amount = (v: number) => '₱' + (v / 1e6).toFixed(2) + 'M'
       const relative = last.estimate_error_pct
-      const direction = Number.isFinite(relative) ? relative === 0 ? 'Matched recorded sales' : `${pct(Math.abs(relative), 0)} ${relative < 0 ? 'low' : 'high'}` : 'Percentage error unavailable'
+      const direction = Number.isFinite(relative) ? relative === 0 ? 'Matched' : `${pct(Math.abs(relative), 0)} ${relative < 0 ? 'low' : 'high'}` : 'Error unavailable'
+      const gap = last.estimate_php - last.actual_php
+      const maxVal = Math.max(Math.abs(last.estimate_php), Math.abs(last.actual_php), 1)
       q('meExampleMonth').textContent = `${monthName(last.month, true)} replay`
-      q('meExampleEstimate').textContent = `${amount(last.estimate_php)} estimated`
-      q('meExampleRecorded').textContent = `${amount(last.actual_php)} recorded`
+      q('meExampleEstimate').textContent = amount(last.estimate_php)
+      q('meExampleRecorded').textContent = amount(last.actual_php)
       q('meExampleError').textContent = direction
+      q('meBarEstimate').style.width = `${Math.max(8, Math.min(100, Math.round(Math.abs(last.estimate_php) / maxVal * 94)))}%`
+      q('meBarActual').style.width = `${Math.max(8, Math.min(100, Math.round(Math.abs(last.actual_php) / maxVal * 94)))}%`
+      q('meExampleGap').textContent = gap === 0 ? 'Matched actual' : `${gap > 0 ? '+' : '−'}${amount(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} actual`
       q('meReplayScope').textContent = `${monthName(d.recent[0].month)}–${monthName(last.month)} · ${d.recent.length} recorded months`
       q('meReplayExample').textContent = `${monthName(last.month, true)} · ${amount(last.estimate_php)} estimated · ${amount(last.actual_php)} recorded · ${direction}`
     }
@@ -152,7 +219,8 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
   }
   const load = () => {
     const el = q('meStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
-    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
+    const details = q<HTMLDetailsElement>('meSourceDetails')
+    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'; details.open = true
     getJson<Estimate>('/api/forecast/month-end-estimate', {signal: controller.signal})
       .then(d => {
         if (disposed) return
@@ -160,9 +228,10 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
         replayData = d
         exportButton.disabled = !d.recent.length
         q('meResult').hidden = false
+        details.open = false
         el.dataset.loaded = 'true'
       })
-      .catch(() => { if (disposed || controller.signal.aborted) return; q('meResult').hidden = true; el.textContent = 'Month-end estimate unavailable. Reopen Forecast to retry.'; setCurrent('Month-end estimate unavailable') })
+      .catch(() => { if (disposed || controller.signal.aborted) return; q('meResult').hidden = true; q('meFinding').hidden = true; q('meOpenReplay').hidden = true; details.open = true; el.textContent = 'Month-end estimate unavailable. Reopen Forecast to retry.'; setCurrent('Month-end estimate unavailable') })
       .finally(() => { delete el.dataset.loading })
   }
   const activate = (event: Event) => {

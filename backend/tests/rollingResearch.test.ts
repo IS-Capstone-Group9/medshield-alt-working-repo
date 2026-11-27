@@ -63,7 +63,7 @@ test('actual route enforces auth, fixed scope, source-matched response and safe 
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express(),data=validateRollingResearch(raw,release,input.monthly)
   let reads=0,offline=false
-  new Function('app','requireAuth','readRollingResearch',code)(app,
+  new Function('app','requireAuth','readRollingResearch','const cachedRead=(_key,read)=>read();'+code)(app,
     (req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),
     async()=>{reads++;if(offline)throw Error('private warehouse diagnostics');return data})
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))

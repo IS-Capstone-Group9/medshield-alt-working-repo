@@ -95,7 +95,7 @@ test('actual SO1 route enforces auth, safe failure and fixed-scope validation',a
     node.expression.expression.getText(source)==='app.get'&&(node.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/so1')!
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let offline=false,reads=0
-  new Function('app','requireAuth','readSo1Diagnostics','So1InputError',code)(app,
+  new Function('app','requireAuth','readSo1Diagnostics','So1InputError','const cachedRead=(_key,read)=>read();'+code)(app,
     (req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async(input:any)=>{
       reads++;if(offline)throw Error('private warehouse diagnostics');return so1View(payload,hash,input)
     },So1InputError)

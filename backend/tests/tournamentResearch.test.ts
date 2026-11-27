@@ -54,7 +54,7 @@ test('actual authenticated route rejects all filters and returns safe source fai
     &&node.expression.expression.getText(source)==='app.get'&&(node.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/tournament-research')!
   const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let reads=0,offline=false
-  new Function('app','requireAuth','readTournamentResearch',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{reads++;if(offline)throw Error('private');return result()})
+  new Function('app','requireAuth','readTournamentResearch','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{reads++;if(offline)throw Error('private');return result()})
   const server=app.listen(0);await new Promise<void>(r=>server.once('listening',r));const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/tournament-research'
   try{
     assert.equal((await fetch(url)).status,401);assert.equal(reads,0)

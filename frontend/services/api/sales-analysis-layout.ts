@@ -71,13 +71,48 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
     const evidence = page.querySelector('#salesSupportingEvidence')
     if (evidence && page.dataset.salesOutput === 'seasonality') keepIn(evidence, disclose('salesSeasonalityNotes', 'Definitions & source notes', 'seasonality'))
     else if (evidence?.closest('#salesSeasonalityNotes')) returnHome(evidence)
+    const breakdowns = page.querySelector('#salesBreakdownDetails')
+    const decomposition = page.querySelector('#dcWhyContext')
+    const investigation = page.querySelector('#salesOutputPanel-diagnostics')
+    if (investigation && page.dataset.salesOutput === 'diagnostics') {
+      let studies = investigation.querySelector<HTMLDetailsElement>('#salesAdditionalStudies')
+      if (!studies) {
+        studies = document.createElement('details')
+        studies.id = 'salesAdditionalStudies'
+        studies.className = 'sales-trend-disclosure investigation-disclosure'
+        const summary = document.createElement('summary')
+        summary.innerHTML = '<span class="investigation-disclosure-title">Additional studies &amp; breakdowns</span><span class="investigation-disclosure-hint">Price, volume &amp; buyers · Sales &amp; order breakdowns</span>'
+        studies.append(summary)
+        investigation.append(studies)
+        studies.addEventListener('toggle', () => {
+          if (studies!.open) studies!.querySelectorAll('canvas').forEach(canvas => (window as any).Chart?.getChart(canvas)?.resize())
+        })
+      }
+      if (decomposition) keepIn(decomposition, studies)
+      if (breakdowns) keepIn(breakdowns, studies)
+      if (evidence) {
+        let notes = studies.querySelector<HTMLDetailsElement>('#salesInvestigationNotes')
+        if (!notes) {
+          notes = document.createElement('details')
+          notes.id = 'salesInvestigationNotes'
+          notes.className = 'sales-trend-disclosure'
+          const summary = document.createElement('summary')
+          summary.textContent = 'How we compare sales · Itemized sales only'
+          notes.append(summary)
+          studies.append(notes)
+        }
+        keepIn(evidence, notes)
+      }
+    } else {
+      if (decomposition?.closest('#salesAdditionalStudies')) returnHome(decomposition)
+      if (breakdowns?.closest('#salesAdditionalStudies') || (breakdowns && investigation?.contains(breakdowns))) returnHome(breakdowns)
+      if (evidence?.closest('#salesInvestigationNotes')) returnHome(evidence)
+      page.querySelector('#salesAdditionalStudies')?.remove()
+    }
     const snapshot = page.querySelector('#salesMarginSnapshot')
     const marginMethod = page.querySelector('#salesMarginMethod')
     if (snapshot && marginMethod && !marginMethod.contains(snapshot)) marginMethod.querySelector('summary')?.after(snapshot)
-    page.querySelectorAll<HTMLElement>('[data-sales-output-panel] .chart-card:not(#salesSupportingEvidence)').forEach(collectDetails)
-    // The historical pilot has a result wrapper rather than direct card children.
-    const historical = page.querySelector<HTMLElement>('#historicalContextResult')
-    if (historical) collectDetails(historical)
+    page.querySelectorAll<HTMLElement>('[data-sales-output-panel] .chart-card:not(#salesSupportingEvidence):not(.investigation-contrib-card):not(.investigation-empty):not(#diagnosticDateForm)').forEach(collectDetails)
   }
   let frame = 0
   const schedule = () => {
@@ -88,7 +123,7 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
   scan()
   return () => {
     observer.disconnect(); cancelAnimationFrame(frame)
-    for (const node of homes.keys()) if (node.closest('.sales-trend-disclosure')) returnHome(node)
+    for (const node of homes.keys()) if (node.closest('.sales-trend-disclosure, #salesOutputPanel-diagnostics')) returnHome(node)
     page.querySelectorAll('.sales-trend-disclosure').forEach(node => node.remove())
   }
 }

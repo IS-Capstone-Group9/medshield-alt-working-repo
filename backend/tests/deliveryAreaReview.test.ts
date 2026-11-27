@@ -65,7 +65,7 @@ for(const [routePath,readerName,response] of [
  const route=ast.statements.find(n=>ts.isExpressionStatement(n)&&ts.isCallExpression(n.expression)&&n.expression.expression.getText(ast)==='app.get'&&(n.expression.arguments[0] as import('typescript').StringLiteral).text===routePath)!
  const code=ts.transpileModule(route.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
  const app=express();let calls=0,offline=false
- new Function('app','requireAuth',readerName,code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return response})
+ new Function('app','requireAuth',readerName,'const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return response})
  const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))
  const url='http://127.0.0.1:'+(server.address() as import('node:net').AddressInfo).port+routePath,headers={authorization:'isolated-test'}
  try{assert.equal((await fetch(url)).status,401);assert.equal((await fetch(url+'?year=2026',{headers})).status,400);assert.equal(calls,0);const success=await fetch(url,{headers});assert.equal(success.status,200);assert.equal(success.headers.get('cache-control'),'no-store');offline=true;const failed=await fetch(url,{headers});assert.equal(failed.status,503);assert.ok(!JSON.stringify(await failed.json()).includes('private warehouse'))}finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()))}

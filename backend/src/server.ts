@@ -118,6 +118,7 @@ import {
   signInWithIdentifier,
   SupabaseServerSecretMissingError,
 } from './supabaseIdentity'
+import { createSupabaseAuthCache } from './supabaseAuthCache'
 import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
 import { requestContextMiddleware } from './requestContext'
 
@@ -312,19 +313,24 @@ const auditStore = createAuditStore({
 })
 const persistAuditLog = auditStore.persist
 
+const supabaseAuthCache = createSupabaseAuthCache<SessionUser>()
+
 async function getSupabaseAuthUser(token: string): Promise<SessionUser | null> {
-  const account = await getLinkedAccount(token)
-  if (!account) return null
-  return {
-    account_id: account.account_id,
-    username: account.username,
-    email: account.email,
-    role: account.role,
-    password_reset_required: account.password_reset_required,
-  }
+  return supabaseAuthCache.getOrVerify(token, async (rawToken) => {
+    const account = await getLinkedAccount(rawToken)
+    if (!account) return null
+    return {
+      account_id: account.account_id,
+      username: account.username,
+      email: account.email,
+      role: account.role,
+      password_reset_required: account.password_reset_required,
+    }
+  })
 }
 
 async function revokeSupabaseToken(token: string): Promise<void> {
+  supabaseAuthCache.invalidate(token)
   await supabaseAuthFetch('/logout', {
     method: 'POST',
     headers: {
@@ -643,7 +649,7 @@ app.get('/api/year_summary', requireAuth, async (_req: Request, res: Response) =
 })
 
 app.get('/api/seasonality/stl', requireAuth, async (_req: Request, res: Response) => {
-  try { return res.json(await getDatabricksStl()) }
+  try { return res.json(await cachedRead('seasonality-stl', () => getDatabricksStl())) }
   catch { return res.status(503).json({ code: 'STL_UNAVAILABLE', error: 'Validated STL is unavailable for the active dataset. Calendar-month averages remain a separate descriptive measure.' }) }
 })
 
@@ -758,19 +764,19 @@ app.get('/api/sales/predictive-research', requireAuth, async (req: Request, res:
 
 app.get('/api/sales/unit-baseline-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Unit research has fixed BUPIRIGHT, HOSPITAL channel and ampoule scope. Choose lead within the panel.'})
-  try { return res.json(await readUnitResearch()) }
+  try { return res.json(await cachedRead('unit-baseline-research', () => readUnitResearch())) }
   catch { return res.status(503).json({code:'UNIT_RESEARCH_UNAVAILABLE',error:'Source-matched unit research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/confirmed-area-priority', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_SCOPE',error:'Use the year and region controls inside the confirmed-area panel.'})
-  try { return res.json(await readAreaPriorityReview()) }
+  try { return res.json(await cachedRead('confirmed-area-priority', () => readAreaPriorityReview())) }
   catch { return res.status(503).json({code:'AREA_PRIORITY_UNAVAILABLE',error:'Confirmed area source is unavailable or inconsistent. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/territory-signals', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_TERRITORY_SIGNAL_SCOPE',error:'Territory signals have fixed approved scope. Use the year control inside the panel.'})
-  try { return res.json(await readTerritorySignals()) }
+  try { return res.json(await cachedRead('territory-signals', () => readTerritorySignals())) }
   catch { return res.status(503).json({code:'TERRITORY_SIGNALS_UNAVAILABLE',error:'Approved territory signals are unavailable. No substitute values were used.'}) }
 })
 
@@ -782,7 +788,7 @@ app.get('/api/sales/sales-streams', requireAuth, async (req: Request, res: Respo
 
 app.get('/api/sales/family-abc-xyz', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_FAMILY_ABC_SCOPE',error:'Family ABC-XYZ has fixed year, mapping and itemized scope.'})
-  try { return res.json(await readFamilyAbcXyz()) }
+  try { return res.json(await cachedRead('family-abc-xyz', () => readFamilyAbcXyz())) }
   catch { return res.status(503).json({code:'FAMILY_ABC_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
 })
 
@@ -794,43 +800,43 @@ app.get('/api/sales/diagnostic-breakdowns', requireAuth, async (req: Request, re
 
 app.get('/api/sales/descriptive-extensions', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DESCRIPTIVE_EXTENSION_SCOPE',error:'Yearly sales structure has fixed itemized scope and family mapping.'})
-  try { return res.json(await readDescriptiveExtensions()) }
+  try { return res.json(await cachedRead('descriptive-extensions', () => readDescriptiveExtensions())) }
   catch { return res.status(503).json({code:'DESCRIPTIVE_EXTENSIONS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/margin-drivers', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_MARGIN_DRIVERS_SCOPE',error:'Margin drivers have fixed itemized scope, segments and rules.'})
-  try { return res.json(await readMarginDrivers()) }
+  try { return res.json(await cachedRead('margin-drivers', () => readMarginDrivers())) }
   catch { return res.status(503).json({code:'MARGIN_DRIVERS_UNAVAILABLE',error:'Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/catalog-review', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CATALOG_REVIEW_SCOPE',error:'The catalog review has fixed itemized scope and years.'})
-  try { return res.json(await readCatalogReview()) }
+  try { return res.json(await cachedRead('catalog-review', () => readCatalogReview())) }
   catch { return res.status(503).json({code:'CATALOG_REVIEW_UNAVAILABLE',error:'Catalog view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/area-products', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_PRODUCTS_SCOPE',error:'Products by area have fixed itemized scope and ranking rules.'})
-  try { return res.json(await readAreaProducts()) }
+  try { return res.json(await cachedRead('area-products', () => readAreaProducts())) }
   catch { return res.status(503).json({code:'AREA_PRODUCTS_UNAVAILABLE',error:'Area-product view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/disease-sales', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_SALES_SCOPE',error:'Disease beside sales has fixed regions, mapping and window.'})
-  try { return res.json(await readDiseaseSales()) }
+  try { return res.json(await cachedRead('disease-sales', () => readDiseaseSales())) }
   catch { return res.status(503).json({code:'DISEASE_SALES_UNAVAILABLE',error:'Disease view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/external/early-warning', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_EARLY_WARNING_SCOPE',error:'The early warning has fixed territories, mapping and rule.'})
-  try { return res.json(await readEarlyWarning()) }
+  try { return res.json(await cachedRead('early-warning', () => readEarlyWarning())) }
   catch { return res.status(503).json({code:'EARLY_WARNING_UNAVAILABLE',error:'Rainfall, DOH cases or population unavailable. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/area-classification', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_CLASSIFICATION_SCOPE',error:'The area classification has fixed itemized scope (decision 021).'})
-  try { return res.json(await readAreaClassification()) }
+  try { return res.json(await cachedRead('area-classification', () => readAreaClassification())) }
   catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -866,7 +872,7 @@ app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Respo
 
 app.get('/api/sales/active-ingredients', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_ACTIVE_INGREDIENT_SCOPE',error:'Demand by active ingredient has a fixed itemized scope (decision 022).'})
-  try { return res.json(await readActiveIngredientDemand()) }
+  try { return res.json(await cachedRead('active-ingredients', () => readActiveIngredientDemand())) }
   catch { return res.status(503).json({code:'ACTIVE_INGREDIENT_UNAVAILABLE',error:'Catalog v2 or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -884,7 +890,7 @@ app.get('/api/forecast/month-end-estimate', requireAuth, async (req: Request, re
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
-  try { return res.json(await readDemandProfile()) }
+  try { return res.json(await cachedRead('demand-profile', () => readDemandProfile())) }
   catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
 })
 
@@ -913,14 +919,14 @@ app.get('/api/models/register', requireAuth, (_req: Request, res: Response) => r
 app.get('/api/sales/sarima-comparison', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SARIMA_SCOPE', error: 'SARIMA research uses a fixed routine-sales target and historical windows.'})
-  try { return res.json(await readSarimaComparison()) }
+  try { return res.json(await cachedRead('sarima-comparison', () => readSarimaComparison())) }
   catch { return res.status(503).json({code: 'SARIMA_COMPARISON_UNAVAILABLE', error: 'SARIMA evidence or Gold sales unavailable or inconsistent. No substitute predictions were used.'}) }
 })
 
 app.get('/api/sales/seasonal-naive-comparison', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SEASONAL_NAIVE_SCOPE', error: 'Seasonal-naive comparison uses fixed historical routine-sales windows.'})
-  try { return res.json(await readSeasonalNaiveComparison()) }
+  try { return res.json(await cachedRead('seasonal-naive-comparison', () => readSeasonalNaiveComparison())) }
   catch { return res.status(503).json({code: 'SEASONAL_NAIVE_COMPARISON_UNAVAILABLE', error: 'Gold sales unavailable or inconsistent. No substitute seasonal predictions were used.'}) }
 })
 
@@ -934,7 +940,7 @@ app.get('/api/sales/research-outcomes', requireAuth, async (req: Request, res: R
 app.get('/api/sales/historical-model-review', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_HISTORICAL_REVIEW_SCOPE', error: 'Historical review uses fixed routine-sales targets through September 2026.'})
-  try { return res.json(await readHistoricalModelReview()) }
+  try { return res.json(await cachedRead('historical-model-review', () => readHistoricalModelReview())) }
   catch { return res.status(503).json({code: 'HISTORICAL_REVIEW_UNAVAILABLE', error: 'Historical evidence or Gold controls unavailable or inconsistent. No substitute results were used.'}) }
 })
 
@@ -964,63 +970,63 @@ app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res:
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control','no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_STL_SCOPE',error:'Area STL has fixed source and historical fitting windows.'})
-  try { return res.json(await readAreaStl()) }
+  try { return res.json(await cachedRead('delivery-area-stl', () => readAreaStl())) }
   catch { return res.status(503).json({code:'DELIVERY_AREA_STL_UNAVAILABLE',error:'Verified area STL unavailable. No local or regional components substituted.'}) }
 })
 
 app.get('/api/sales/delivery-area-review', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control','no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_SCOPE',error:'Select delivery areas and periods inside the panel; fixed itemized all-buyers scope.'})
-  try { return res.json(await readDeliveryAreaReview()) }
+  try { return res.json(await cachedRead('delivery-area-review', () => readDeliveryAreaReview())) }
   catch { return res.status(503).json({code:'DELIVERY_AREA_UNAVAILABLE',error:'Validated delivery-area source unavailable or inconsistent. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/regional-source-review', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_REGIONAL_SCOPE',error:'Regional review has fixed original itemized scope. Select region and year inside its panel.'})
-  try { return res.json(await readRegionalReview()) }
+  try { return res.json(await cachedRead('regional-source-review', () => readRegionalReview())) }
   catch { return res.status(503).json({code:'REGIONAL_REVIEW_UNAVAILABLE',error:'Source-matched regional review is unavailable or inconsistent. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/regional-stl-review', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_REGIONAL_STL_SCOPE',error:'Regional STL has fixed confirmed-delivery scope; choose region/year inside its panel.'})
-  try { return res.json(await readRegionalStl()) }
+  try { return res.json(await cachedRead('regional-stl-review', () => readRegionalStl())) }
   catch { return res.status(503).json({code:'REGIONAL_STL_UNAVAILABLE',error:'Source-matched regional STL is unavailable or inconsistent. No substitute components were used.'}) }
 })
 
 app.get('/api/sales/regional-decision-board', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DECISION_BOARD_SCOPE',error:'The decision board has fixed confirmed-delivery scope. Analysis filters do not apply.'})
-  try { return res.json(await readRegionalDecisionBoard()) }
+  try { return res.json(await cachedRead('regional-decision-board', () => readRegionalDecisionBoard())) }
   catch { return res.status(503).json({code:'REGIONAL_DECISION_BOARD_UNAVAILABLE',error:'Source-matched regional review is unavailable or inconsistent. No substitute or previous values were used.'}) }
 })
 
 app.get('/api/sales/rolling-source-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Rolling research has fixed itemized, all-buyers PHP scope. Choose lead within the research panel.'})
-  try { return res.json(await readRollingResearch()) }
+  try { return res.json(await cachedRead('rolling-source-research', () => readRollingResearch())) }
   catch { return res.status(503).json({code:'ROLLING_RESEARCH_UNAVAILABLE',error:'Source-matched rolling research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/regional-php-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Regional PHP research has fixed confirmed-delivery, all-buyers scope. Choose region, window and lead within the panel.'})
-  try { return res.json(await readRegionalForecastResearch()) }
+  try { return res.json(await cachedRead('regional-php-research', () => readRegionalForecastResearch())) }
   catch { return res.status(503).json({code:'REGIONAL_PHP_RESEARCH_UNAVAILABLE',error:'Source-matched regional PHP research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/tournament-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Tournament research has fixed itemized, all-buyers PHP scope. Choose stage and lead within the panel.'})
-  try { return res.json(await readTournamentResearch()) }
+  try { return res.json(await cachedRead('tournament-research', () => readTournamentResearch())) }
   catch { return res.status(503).json({code:'TOURNAMENT_RESEARCH_UNAVAILABLE',error:'Source-matched tournament research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/abc-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'ABC research uses a fixed source-label financial population. Choose stage, model and cohort within the panel.'})
-  try { return res.json(await readAbcResearch()) }
+  try { return res.json(await cachedRead('abc-research', () => readAbcResearch())) }
   catch { return res.status(503).json({code:'ABC_RESEARCH_UNAVAILABLE',error:'Source-matched ABC research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/current-source-research', requireAuth, async (req: Request, res: Response) => {
   // Fixed all-buyers PHP research scope; independent of dashboard filters and model activation.
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Current-source research has fixed all-buyers and PHP scope; dashboard filters do not apply.'})
-  try { return res.json(await readCurrentSourceResearch()) }
+  try { return res.json(await cachedRead('current-source-research', () => readCurrentSourceResearch())) }
   catch { return res.status(503).json({code:'CURRENT_RESEARCH_UNAVAILABLE',error:'Source-matched research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
@@ -1040,7 +1046,7 @@ app.get('/api/sales/forecast-validation', requireAuth, async (req: Request, res:
 
 app.get('/api/sales/historical-context', requireAuth, async (req: Request, res: Response) => {
   if(Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CONTEXT_SCOPE',error:'This historical pilot has fixed Quezon, all-buyers and 2017–2025 scope.'})
-  try { return res.json(await getDatabricksHistoricalComparison()) }
+  try { return res.json(await cachedRead('historical-context', () => getDatabricksHistoricalComparison())) }
   catch(error) { return databricksDashboardFailure(res,error) }
 })
 
@@ -1400,6 +1406,7 @@ app.post(
     try {
       const updated = await completeRequiredPasswordReset(req.accessToken, currentPassword, newPassword)
       if (!updated) return res.status(401).json({ error: 'Current password is incorrect or reset is not required.' })
+      supabaseAuthCache.invalidate(req.accessToken)
       await persistAuditLog({
         username: req.user?.username ?? 'unknown',
         action: 'PASSWORD_RESET_COMPLETED',

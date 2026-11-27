@@ -53,9 +53,14 @@ test('live Sales Diagnostics exact-date investigation and STL exports retain the
   await writeFile(testInfo.outputPath('stl-components.csv'), stlCsv)
 
   await page.locator('[data-sales-output-tab="diagnostics"]').click()
+  await page.getByRole('button', { name: 'Change dates' }).click()
   await page.locator('#diagnosticStart').fill('2025-01-15')
   await page.locator('#diagnosticEnd').fill('2025-02-15')
-  const investigationResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/api/sales/diagnostics' && response.status() === 200)
+  const investigationResponse = page.waitForResponse(response => {
+    const url = new URL(response.url())
+    return url.pathname === '/api/sales/diagnostics' && url.searchParams.get('start_date') === '2025-01-15'
+      && url.searchParams.get('end_date') === '2025-02-15' && response.status() === 200
+  })
   await page.locator('#diagnosticRun').click()
   const investigation = await (await investigationResponse).json()
   await expect(page.locator('#diagnosticStatus')).toContainText('Sales comparison ready.', { timeout: 90000 })
@@ -65,15 +70,14 @@ test('live Sales Diagnostics exact-date investigation and STL exports retain the
   for (const dimension of ['month', 'product', 'area', 'sector']) {
     const delta = investigation.contributions[dimension].reduce((sum: number, row: any) => sum + (row.delta ?? 0), 0)
     expect(delta).toBeCloseTo(investigation.totals.delta, 2)
-    await page.selectOption('#diagnosticDimension', dimension)
-    await expect(page.locator('#diagnosticResults')).toContainText('More evidence is needed to confirm why.')
+    await page.locator(`[data-diagnostic-dimension="${dimension}"]`).click()
+    await expect(page.locator('#diagnosticResults')).toContainText('Review sales records to confirm why.')
   }
   const summary = await (await request.get(gateway + '/api/sales/summary?start_date=2025-01-15&end_date=2025-02-15', { headers })).json()
   expect(investigation.totals.current).toBeCloseTo(summary.sums.net_cost, 2)
   expect(investigation.totals.current_financial.income).toBeCloseTo(summary.sums.net_income, 2)
-  await page.locator('#diagnosticDetails > summary').click()
   const evidenceDownload = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Export investigation evidence' }).click()
+  await page.getByRole('button', { name: 'Export evidence' }).click()
   const evidenceText = await readFile((await (await evidenceDownload).path())!, 'utf8')
   const exported = JSON.parse(evidenceText)
   expect(exported.scope).toEqual(investigation.scope)

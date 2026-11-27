@@ -9,10 +9,23 @@ for (const width of [1440, 1024, 390]) {
     await page.setViewportSize({ width, height: 1000 })
     await mountDashboardHarness(page)
     await page.evaluate(() => (window as any).showPage('revenue'))
+    const tabs = page.getByRole('tablist', { name: 'Sales analytical outputs' })
+    const sharedStyles = () => tabs.evaluate(nav => {
+      const bar = getComputedStyle(nav)
+      const active = getComputedStyle(nav.querySelector('[aria-selected="true"]')!)
+      return {
+        bar: [bar.backgroundColor, bar.borderRadius, bar.borderTopWidth, bar.padding],
+        active: [active.backgroundColor, active.borderRadius, active.color],
+        title: getComputedStyle(document.querySelector('#salesGrowthTitle')!).fontSize,
+      }
+    })
+    await expect(page.locator('#salesGrowthTitle')).toBeVisible()
+    const trendStyles = await sharedStyles()
     for (const tab of ['trend', 'growth', 'seasonality', 'external', 'diagnostics', 'so1']) {
       await page.locator(`[data-sales-output-tab="${tab}"]`).click()
       const panel = page.locator(`[data-sales-output-panel="${tab}"]`)
       await expect(panel).toBeVisible()
+      await expect.poll(sharedStyles).toEqual(trendStyles)
       await expect(page.locator('#salesGrowthHeader')).toBeVisible()
       await expect(page.locator('#salesGrowthExports summary').first()).toHaveText('Exports')
       const bounds = await panel.boundingBox()
@@ -30,7 +43,10 @@ for (const width of [1440, 1024, 390]) {
         await expect(panel.locator('#so1Status')).toBeVisible()
         await expect(panel.locator('#so1Area')).toBeVisible()
       }
-      if (tab === 'external') await expect(page.locator('#salesGrowthScope')).toContainText('Separate study controls')
+      if (tab === 'external') {
+        await expect(page.locator('#salesGrowthScope')).toContainText('Separate study controls')
+        await expect(page.getByRole('heading', { name: 'Disease & weather', exact: true })).toHaveCount(1)
+      }
       if (tab === 'seasonality') await expect(page.locator('#salesGrowthScope')).toContainText('Independent of date filters')
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       await page.screenshot({ path: info.outputPath(`${tab}-${width}.png`), fullPage: true })

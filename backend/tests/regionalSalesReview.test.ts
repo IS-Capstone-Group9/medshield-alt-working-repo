@@ -44,7 +44,7 @@ test('actual regional route authenticates, refuses all filters and returns safe 
   const route=ast.statements.find(n=>ts.isExpressionStatement(n)&&ts.isCallExpression(n.expression)&&n.expression.expression.getText(ast)==='app.get'&&(n.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/regional-source-review')!
   const code=ts.transpileModule(route.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let calls=0,offline=false
-  new Function('app','requireAuth','readRegionalReview',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return validateRegionalReview(raw,release,rows)})
+  new Function('app','requireAuth','readRegionalReview','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return validateRegionalReview(raw,release,rows)})
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))
   const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/regional-source-review',headers={authorization:'isolated-test'}
   try{

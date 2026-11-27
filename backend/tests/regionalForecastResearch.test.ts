@@ -28,7 +28,7 @@ test('actual route enforces auth/fixed scope and sanitized source failure',async
  const route=source.statements.find(node=>ts.isExpressionStatement(node)&&ts.isCallExpression(node.expression)&&node.expression.expression.getText(source)==='app.get'&&(node.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/regional-php-research')!
  const code=ts.transpileModule(route.getText(source),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
  const app=express();let reads=0,offline=false
- new Function('app','requireAuth','readRegionalForecastResearch',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{reads++;if(offline)throw Error('private-provider-detail');return {status:'fixture-route-only'}})
+ new Function('app','requireAuth','readRegionalForecastResearch','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{reads++;if(offline)throw Error('private-provider-detail');return {status:'fixture-route-only'}})
  const server=app.listen(0);await new Promise<void>(r=>server.once('listening',r));const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/regional-php-research'
  try{assert.equal((await fetch(url)).status,401);assert.equal(reads,0);const headers={authorization:'fixture'}
  for(const q of ['?region=BICOL','?year=2026','?lead=6','?sector=All'])assert.equal((await fetch(url+q,{headers})).status,400)

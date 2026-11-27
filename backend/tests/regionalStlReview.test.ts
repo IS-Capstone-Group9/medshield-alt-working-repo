@@ -32,7 +32,7 @@ test('actual route requires authentication, refuses filters and returns safe 503
   const route=ast.statements.find(n=>ts.isExpressionStatement(n)&&ts.isCallExpression(n.expression)&&n.expression.expression.getText(ast)==='app.get'&&(n.expression.arguments[0] as ts.StringLiteral).text==='/api/sales/regional-stl-review')!
   const code=ts.transpileModule(route.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
   const app=express();let calls=0,offline=false
-  new Function('app','requireAuth','readRegionalStl',code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private detail');return validateRegionalStl(raw,source)})
+  new Function('app','requireAuth','readRegionalStl','const cachedRead=(_key,read)=>read();'+code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private detail');return validateRegionalStl(raw,source)})
   const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))
   const url='http://127.0.0.1:'+(server.address() as AddressInfo).port+'/api/sales/regional-stl-review',headers={authorization:'isolated-test'}
   try{

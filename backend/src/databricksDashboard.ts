@@ -88,7 +88,7 @@ function positiveIntegerEnvironment(name: string, fallback: number): number {
 let queryCache: BoundedQueryCache<Row[]> | undefined
 function descriptiveQueryCache(): BoundedQueryCache<Row[]> {
   return queryCache ??= new BoundedQueryCache<Row[]>({
-    ttlMs: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 60_000),
+    ttlMs: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 300_000),
     maxEntries: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_ENTRIES', 256),
     maxBytes: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_BYTES', 32 * 1024 * 1024),
     maxPending: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_PENDING', 128),
@@ -952,8 +952,10 @@ export async function getDatabricksForecastValidation(input: { sector?: string; 
   const scopeSupported = metric === 'revenue' && !product
   const seriesId = sector === 'All' ? 'company' : `buyer:${sector}`
   if (origin !== null && scopeSupported) {
+    // Estimates start the month after the latest recorded sales (Sep 2026 is the
+    // final client month), not the current calendar month, so no blank gap appears.
     for (const horizon of [3, 6, 12]) views[String(horizon)] = benchmarkView(series, origin, horizon,
-      seriesId, 'recorded_net_sales', closed + 1, true)
+      seriesId, 'recorded_net_sales', origin + 1, true)
   }
   const limitations = ['Monthly reporting completeness is unverified; benchmarks are exploratory retrospective evidence.',
     'No approved predictive release or validated future lead range is available. Separate unpublished baseline estimates use only Gold observations through the displayed origin; they are revenue review scenarios, not an activated model.',
