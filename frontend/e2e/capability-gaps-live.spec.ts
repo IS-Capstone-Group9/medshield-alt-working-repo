@@ -208,3 +208,13 @@ test('Items 7–8 live: watchlist season badges by exact generic; outlook month 
   const line = await page.locator('#medicineOutlookSeason').textContent()
   test.info().annotations.push({ type: 'watchlist', description: data.families.map((f: any) => `${f.family}[${f.generics.join('+')}]`).join('; ') + ` | badges: ${seasonCells.join(' / ')} | outlook: ${line}` })
 })
+
+test('Large-order products live: reconciles to the registered large-order total and renders in Stock review', async ({ page }) => {
+  const res = waitApi(page, '/api/sales/large-order-products')
+  await openDashboardPage(page, 'inventory')
+  const data = await json(await res)
+  // Registered 2020–Sep 2026 large-order value ₱229,124,850.74 (objective table SO1).
+  expect(Math.abs(data.totals.large_order_php - 229_124_850.74)).toBeLessThan(1)
+  await expect(page.locator('#loTable tbody tr')).toHaveCount(data.products.length, { timeout: 60_000 })
+  test.info().annotations.push({ type: 'large', description: `${data.totals.large_orders} orders, ₱${(data.totals.large_order_php / 1e6).toFixed(2)}M, top ${data.products.length} = ${data.totals.top_products_share_pct.toFixed(0)}% | ` + data.products.slice(0, 10).map((p: any) => `${p.product} ₱${(p.large_order_php / 1e6).toFixed(1)}M (${p.share_of_product_sales_pct?.toFixed(0)}% of own, ${p.large_orders} orders, ${p.main_buyer_label})`).join('; ') })
+})

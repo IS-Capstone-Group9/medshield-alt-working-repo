@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Products that come in large orders — 27 November 2026
+
+New `GET /api/sales/large-order-products` and an Inventory Planning → Stock review panel list the products that repeatedly arrived inside large orders. A large order is a delivery receipt (month + DR) of ₱500,000 or more, the same rule as the registered routine/large split. Products need at least 2 large orders; the top 25 are shown. The large-order total must reconcile or the route fails with no substitute. Live check: 231 large orders since January 2020, **₱229.12M, matching the registered SO1 figure exactly**. The top 25 products carry 33% of that value; leaders include SPEEDA, SEROALBUMIN, MONOWEL 1G IV, SHARJVAX and CEFOXITIN, several 88–100% sold through large orders. This is descriptive history for pre-positioning review, not a forecast or purchase quantity.
+
 ## Disease preparedness Phase 2 (items 5–8) — 27 November 2026
 
 - **Item 5, province rain seasons:** `/api/external/early-warning` territories carry `climate.observed_season` from each province's own NASA POWER rainfall. The rule: the 3 consecutive calendar months with the highest mean over complete years since 2018, and "prepare by" one quarter earlier (RA 12009 planning lead). The PAGASA type appears only where the RRL (B1) names the province. Live result: Batangas, Laguna, Quezon, Camarines Norte, Camarines Sur and Marinduque are wettest **Oct–Dec** (prepare by July); Cavite **Jul–Sep** (prepare by April). The earlier risk calendar's Jun–Oct Metro Manila proxy is too early for most of the territory. Shown under Sales by Area → Seasonal context.

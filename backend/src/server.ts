@@ -42,6 +42,7 @@ import { readSurgePreparedness } from './surgePreparedness'
 import { readDiseaseMedicineOutlook } from './diseaseMedicineOutlook'
 import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
+import { readLargeOrderProducts } from './largeOrderProducts'
 import { growthScenarioHandler, growthScenarioJsonError } from './growthScenario'
 import { modelRegister } from './modelRegister'
 import { readSarimaComparison } from './sarimaComparison'
@@ -884,6 +885,12 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
   try { return res.json(await readDemandProfile()) }
   catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
+})
+
+app.get('/api/sales/large-order-products', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_LARGE_ORDER_SCOPE',error:'The large-order product list has fixed rules.'})
+  try { return res.json(await cachedRead('large-order-products', () => readLargeOrderProducts())) }
+  catch { return res.status(503).json({code:'LARGE_ORDER_PRODUCTS_UNAVAILABLE',error:'Gold sales unavailable or inconsistent. No substitute list was used.'}) }
 })
 
 app.get('/api/sales/readiness', requireAuth, async (req: Request, res: Response) => {
