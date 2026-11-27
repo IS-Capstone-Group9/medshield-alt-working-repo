@@ -234,3 +234,20 @@ test('Recommendations live: province-based risk calendar, register dates, peso p
   await expect(page.locator('#surgePrep th', { hasText: 'Provinces in wettest window' })).toHaveCount(1, { timeout: 120_000 })
   test.info().annotations.push({ type: 'recs', description: `peso: ${peso} | margin: ${margin}` })
 })
+
+test('Simplified headlines live: overview, forecast, research and seasonal summaries render from the gateway', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  const shots: string[] = []
+  const check = async (id: string, text: RegExp) => {
+    const node = page.locator('#' + id)
+    await expect(node.locator('.ms-card').first()).toBeVisible({ timeout: 120_000 })
+    await expect(node).toContainText(text)
+    await expect(node).not.toContainText('Summary unavailable')
+    const p = info.outputPath(id + '.png'); await node.screenshot({ path: p }); shots.push(p)
+  }
+  await openDashboardPage(page, 'overview'); await check('msOverview', /Recorded sales, 20\d\d–2026/)
+  await openDashboardPage(page, 'forecast'); await check('msForecast', /Delivery workload next quarter/)
+  await page.getByRole('tab', { name: 'Research' }).click(); await check('msResearch', /register entries/)
+  await openDashboardPage(page, 'inventory'); await page.getByRole('tab', { name: 'Seasonal plan' }).click(); await check('msSeasonal', /inside the wettest window/)
+  test.info().annotations.push({ type: 'shots', description: shots.join(' | ') })
+})

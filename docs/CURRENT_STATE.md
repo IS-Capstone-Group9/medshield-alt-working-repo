@@ -1,5 +1,16 @@
 # MedShield Current State
 
+## Simplified page headlines implemented from the approved mockup — 27 November 2026
+
+`frontend/services/api/summary-headlines.ts` implements the approved design ("MedShield simplified dashboard mockup"): one headline per page with three confidence labels (Tested and kept · Planning estimate (assumed inputs) · Research only). It is additive: the existing detail panels stay below and are unchanged. Every figure is live from the gateway; a failed source shows "Summary unavailable" with no substitute.
+
+- **Overview:** recorded sales ₱638.0M (2017–2026), 2026 gross margin 50.1% on 90% costed sales, 231 large orders ₱229.1M, routine/large split (55.4% / 44.6%), yearly cost-coverage bars with flagged shifts, and why margin moved (2025 → 2026 +0.7 pts: mix +0.2, inside types +0.5).
+- **Forecasts (Quarterly outlook):** delivery workload Oct–Dec 2026 278–378 receipts with a drift warning, and past error by year (7.8% / 8.0% / 14.7%).
+- **Forecasts → Research:** 46 register entries split kept/failed/benchmark/waiting, monthly bias drift by year, and the latest pre-registered tests with the data lever.
+- **Inventory Planning → Seasonal plan:** the four-step flow, the rain-season headline (6 of 7 provinces in their wettest window), province groups with prepare-by months, and ENSO and temperature context.
+
+Verification: signed-in live check of all four sections passed with screenshots; frontend typecheck and full `npm run lint` clean; production `next build` passed on an isolated scratch copy (exit 0; the running `next dev` cache was not touched).
+
 ## System recommendations 1–4 and 10–12 — 27 November 2026
 
 1. **Risk calendar on province seasons:** Seasonal plan's calendar now calls a month rainy when at least 4 of 7 provinces are in their own wettest window (NASA POWER, early warning). It adds a "Provinces in wettest window" row and keeps Metro Manila rainfall only as a labelled proxy row. If province seasons cannot load, the existing proxy stays, labelled. Surge spec 3/3.
