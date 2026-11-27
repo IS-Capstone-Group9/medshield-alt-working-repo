@@ -197,11 +197,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     loadingOverlay.setAttribute('aria-live', 'polite')
     loadingOverlay.innerHTML = `
       <div class="dashboard-loading-card">
+        <img class="dashboard-loading-logo" src="/medshield_logo.png" alt="" width="112" height="112" />
         <strong class="dashboard-loading-title">Loading MedShield</strong>
-        <div class="dashboard-loading-figures" aria-hidden="true">
-          <div class="dashboard-loading-kpis">${'<span class="skeleton"></span>'.repeat(4)}</div>
-          <div class="skeleton dashboard-loading-chart"></div>
-        </div>
       </div>`
     root.appendChild(loadingOverlay)
 

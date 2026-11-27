@@ -60,7 +60,9 @@ sources when opened.
 
 Sales Analysis opens on **Sales trend** with the latest matched comparison beside
 the recorded trend. **Growth & margin** shows comparable year-over-year changes
-and the largest recorded-cost margin drops. **Seasonality** pairs recorded sales
+and the largest recorded-cost margin drops. Its sales and order breakdowns show
+the main figures alongside their periods, with the receipt explanation and full
+tables available in Details. **Seasonality** pairs recorded sales
 with the historical fit and its monthly effects. **Investigate changes** places
 signed contributions beside the selected-period result and links to source
 transactions. **Territory baseline** supports year to date, a single month, a
@@ -166,7 +168,14 @@ Each page uses one analysis header. Its Help disclosure combines the page guide,
 interpretation and key terms; evidence tags and the Limit line stay visible while
 Help is closed. The separate Exports and links menu retains native outputs.
 
-Inventory Planning opens **Stock review** with the draft sales-value estimate,
+Inventory Planning leads with **Next quarter at a glance**, showing delivery
+workload, routine sales value, and the historical seasonal risk window. Open
+the supporting disclosures for the monthly workload estimate and the separate
+government-order scenario. **What to stock** groups the watchlist shortcuts and
+new-product evidence. **What would make this better** explains what to record for
+large orders. The stock, watchlist, and seasonal shortcuts open their task tabs.
+
+**Stock review** opens by default with the draft sales-value estimate,
 supplier delivery-time assumption, and selectable past-coverage explanations.
 The largest product families appear below the estimate. **Medicine watchlist**
 shows the searchable September 2026 replay and the two rules’ results over the
