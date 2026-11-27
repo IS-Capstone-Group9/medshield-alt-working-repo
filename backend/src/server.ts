@@ -43,6 +43,7 @@ import { readDiseaseMedicineOutlook } from './diseaseMedicineOutlook'
 import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
 import { readLargeOrderProducts } from './largeOrderProducts'
+import { readBaselinePlan, baselinePlanEnabled } from './baselinePlan'
 import { growthScenarioHandler, growthScenarioJsonError } from './growthScenario'
 import { modelRegister } from './modelRegister'
 import { readSarimaComparison } from './sarimaComparison'
@@ -885,6 +886,14 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
   try { return res.json(await readDemandProfile()) }
   catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
+})
+
+// Automatic baseline plan: proposed only. Off unless MEDSHIELD_BASELINE_PLAN_ENABLED=1 after the proposal is approved.
+app.get('/api/planning/baseline-plan', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_BASELINE_PLAN_SCOPE',error:'The baseline plan has fixed rules.'})
+  if (!baselinePlanEnabled()) return res.status(409).json({code:'BASELINE_PLAN_NOT_APPROVED',error:'The automatic baseline plan is proposed and awaits approval (docs/proposals/AUTOMATIC_BASELINE_PLAN_PROPOSAL.md). No plan was calculated.'})
+  try { return res.json(await cachedRead('baseline-plan', () => readBaselinePlan())) }
+  catch { return res.status(503).json({code:'BASELINE_PLAN_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute plan was used.'}) }
 })
 
 app.get('/api/sales/large-order-products', requireAuth, async (req: Request, res: Response) => {
