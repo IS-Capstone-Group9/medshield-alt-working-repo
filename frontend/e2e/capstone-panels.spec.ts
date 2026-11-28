@@ -5,8 +5,8 @@ import { fixtureDashboard, mountDashboardHarness } from './helpers/dashboard-har
 
 // Synthetic amounts; presentation and interaction contracts only.
 const surgePayload = JSON.parse(readFileSync(path.resolve('../outputs/surge_preparedness_20261117/surge_payload.json'), 'utf8'))
-const surge = { ...surgePayload, preparedness_window_months: [6, 7, 8, 9, 10, 11], uplifts: [20, 40, 60], cover_months: 1, source: { payload_sha256: 'f'.repeat(64), dataset_id: 'synthetic' },
-  scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9, 10, 11], months_used: 20, mean_routine_php: 500000, extra_stock_php: { '20': 100000, '40': 200000, '60': 300000 } }] }
+const surge = { ...surgePayload, preparedness_window_months: [6, 7, 8, 9, 10, 11], readiness_actions: ['Confirm supplier stock and lead time.', 'Check expiry dates.', 'Plan for a large order.'], evidence_note: 'Sales do not rise in disease seasons.', coverage_note: '2024–2025 understated.', source: { payload_sha256: 'f'.repeat(64), dataset_id: 'synthetic' },
+  scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9, 10, 11], months_used: 20, mean_routine_php: 500000, other_months_used: 40, other_months_mean_routine_php: 500000, peak_vs_other_ratio: 1 }] }
 const track = Array.from({ length: 12 }, (_, i) => { const p = `2025-${String(i + 1).padStart(2, '0')}`; const a = i === 8 ? 16_000_000 : 5_000_000
   return { period: p, delivered_by_day20_php: a * .7, usual_share_by_day20: .7, mean6_php: 5_200_000, estimate_php: a * (i === 8 ? 1.1 : .95), actual_php: a } })
 const readiness = { latest_period: '2025-12', next_period: '2026-01', source: { dataset_id: 'synthetic-readiness' },
@@ -103,10 +103,10 @@ test('planning brief loads with the Overview, degrades per section and prints on
   await expect(m.locator('#mgmtSummarySeason .ms-badge')).toHaveText('High risk')
   await expect(m.locator('#mgmtSummarySeason')).toContainText('Typical seasonal peaks')
   const month = m.locator('#mgmtSummaryMonth')
-  await expect(month).toContainText('+40% scenario assumption')
+  await expect(month).toContainText('Season readiness')
+  await expect(month.locator('.ms-big')).toHaveText('0 of 1')
   await expect(month.locator('.ms-bars dt').first()).toHaveText('Antibacterials')
-  await expect(month.locator('.ms-amt').first()).toHaveText('+₱200,000')
-  await expect(month.locator('.ms-axis span').last()).toHaveText('₱200K')
+  await expect(month.locator('.ms-amt').first()).toHaveText('₱500,000')
   const tender = m.locator('#mgmtSummaryTender')
   await expect(tender).toContainText('₱0–₱6.00M')
   await expect(tender).toContainText('Range for January 2026')
@@ -153,10 +153,9 @@ test('planning brief loads with the Overview, degrades per section and prints on
   await expect(m.locator('#mgmtSummaryReadinessDetails')).toContainText('December 2025 · ₱5.00M recorded')
   await expect(m.locator('#mgmtSummaryReadinessDetails')).toContainText('12-month error · 9.1% vs 31.2% for six-month average')
   await expect(m.getByRole('heading', {name:'Example only',exact:true})).toBeVisible()
-  await expect(m.locator('.ms-example')).toContainText('₱100,000 historical monthly sales base')
-  await expect(m.locator('.ms-example')).toContainText('₱40,000 extra at sales value')
-  await expect(m.getByRole('region', {name:'Exact extra-stock scenario values'})).toBeVisible()
-  await expect(m.locator('#mgmtSummaryScenarioDetails tbody tr').first()).toHaveText('Antibacterials₱500,000.00₱200,000.00')
+  await expect(m.locator('.ms-example')).toContainText('the comparison is 1.00×')
+  await expect(m.getByRole('region', {name:'Usual routine sales in peak and other months'})).toBeVisible()
+  await expect(m.locator('#mgmtSummaryScenarioDetails tbody tr').first()).toHaveText('Antibacterials₱500,000.00₱500,000.001.00× other months')
   await details.locator('> summary').press('Space')
   expect(briefRequests).toHaveLength(3)
   await page.setViewportSize({ width: 390, height: 844 })
@@ -186,7 +185,7 @@ for (const width of [320, 390, 580, 1024, 1440]) test(`planning brief matches th
   await mountDashboardHarness(page, {'/api/sales/surge-preparedness':surge,'/api/sales/readiness':readiness,'/api/sales/prescriptive-policy':policy})
   const brief=page.locator('#mgmtSummary')
   await expect(brief.locator('#mgmtSummaryGrid')).toBeVisible()
-  await expect(brief.locator('#mgmtSummaryMonth .ms-big')).toHaveText('₱200K')
+  await expect(brief.locator('#mgmtSummaryMonth .ms-big')).toHaveText('0 of 1')
   await expect(brief.locator('#mgmtSummaryStock .ms-big')).toHaveText('₱5.00M')
   await expect(brief.locator('.ms-banner')).toHaveCSS('background-color','rgb(15, 42, 68)')
   await expect(brief.locator('#mgmtSummaryTitle')).toHaveCSS('font-size','17px')
@@ -202,18 +201,17 @@ for (const width of [320, 390, 580, 1024, 1440]) test(`planning brief matches th
 
 test('planning brief keeps a missing scenario value unavailable and real zero visible', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-09-10T12:00:00+08:00'))
-  const partial={...surge,scenarios:[{...surge.scenarios[0],extra_stock_php:{'40':null}},
-    {...surge.scenarios[0],category:'RESPIRATORY',mean_routine_php:100000,extra_stock_php:{'40':40000}}]}
+  const partial={...surge,scenarios:[{...surge.scenarios[0],mean_routine_php:null,other_months_mean_routine_php:null,peak_vs_other_ratio:null},
+    {...surge.scenarios[0],category:'RESPIRATORY',mean_routine_php:100000,other_months_mean_routine_php:50000,peak_vs_other_ratio:2}]}
   await mountDashboardHarness(page,{'/api/sales/surge-preparedness':partial})
-  await expect(page.locator('#mgmtSummaryMonth .ms-big')).toHaveText('Unavailable')
-  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText(['+₱40,000','Unavailable'])
-  await expect(page.locator('#mgmtSummaryMonth')).toContainText('Some category values are missing')
+  await expect(page.locator('#mgmtSummaryMonth .ms-big')).toHaveText('1 of 2')
+  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText(['₱100,000','Unavailable'])
   await page.locator('#mgmtSummaryDetails > summary').press('Enter')
   await expect(page.locator('#mgmtSummaryScenarioDetails tbody')).toContainText('Unavailable')
+  await expect(page.locator('#mgmtSummaryScenarioDetails tbody')).toContainText('2.00× other months')
 
-  await mountDashboardHarness(page,{'/api/sales/surge-preparedness':{...surge,scenarios:[{...surge.scenarios[0],extra_stock_php:{'40':0}}]}})
-  await expect(page.locator('#mgmtSummaryMonth .ms-big')).toHaveText('₱0')
-  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText('+₱0')
+  await mountDashboardHarness(page,{'/api/sales/surge-preparedness':{...surge,scenarios:[{...surge.scenarios[0],mean_routine_php:0,other_months_mean_routine_php:0,peak_vs_other_ratio:null}]}})
+  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText('₱0')
 })
 
 test('planning brief explains its purpose when all analytical sections are unavailable', async ({page}) => {

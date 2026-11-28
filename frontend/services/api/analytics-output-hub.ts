@@ -30,7 +30,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
   {
     page: 'revenue', name: 'Sales Analysis', evidence: 'Sales and profit',
     question: 'When did sales go up or down?',
-    scope: 'Use the six output tabs below. Seasonality, Disease & weather and Territory baseline state their own scope.',
+    scope: 'Use the four output tabs below. Territory baseline and Seasonal & disease context are grouped under Sales by Area.',
     readings: [
       { label: 'Showing', selectors: ['#salesOutputScope'] },
       { label: 'What we see', includeCollapsed: true, selectors: [
@@ -117,7 +117,6 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     ],
     outputs: [
       { label: 'Stock estimates CSV', selector: '#stockPolicyExport' },
-      { label: 'Seasonal plan CSV', selector: '#surgePrepExport' },
       { label: 'Calculated scenario CSV', selector: '#planExport' },
       { label: 'Save entered draft', selector: '[data-draft-save]' },
       { label: 'Dated review snapshot', selector: '[data-supply-export]' },
@@ -125,11 +124,30 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     sections: [
       { label: 'Review stock estimates', selector: '#stockPolicy' },
       { label: 'Open medicine watchlist', selector: '#medicineWatchlist' },
-      { label: 'Open seasonal plan', selector: '#surgePrep' },
       { label: 'Review entered assumptions', selector: '#planAssumptions' },
       { label: 'Inspect feasibility', selector: '#planFeasibilityTable' },
     ],
     interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
+  },
+  {
+    page: 'seasonal-outlook', name: 'Seasonal & Health Outlook', evidence: 'Planning context',
+    question: 'When do seasonal disease and weather windows peak across our territories?',
+    scope: 'Disease, rainfall, ENSO, and regional health market indicators inform preparedness under decisions 017, 033, and 040. They do not change sales forecasts.',
+    readings: [
+      { label: 'Season calendar', selectors: ['#surgePrepStatus', '#medicineOutlookStatus'] },
+      { label: 'Regional & climate context', selectors: ['#rmcStatus', '#ewStatus'] },
+    ],
+    outputs: [
+      { label: 'Seasonal readiness CSV', selector: '#surgePrepExport' },
+      { label: 'Regional health market CSV', selector: '#rmcExportCsv' },
+    ],
+    sections: [
+      { label: 'Review seasonal preparedness', selector: '#surgePrep' },
+      { label: 'Open medicine outlook', selector: '#medicineOutlook' },
+      { label: 'Open regional health market', selector: '#regionalMarketContext' },
+      { label: 'Open disease & weather signals', selector: '#ewWarning' },
+    ],
+    interpretation: 'DOH surveillance, NASA POWER rainfall, PhilGEPS awards, and PSA Medicines CPI are planning context and territory-need indicators, never MedShield sales forecasts or purchase quantities.',
   },
   {
     page: 'data', name: 'Data Sources', evidence: 'Data connection',

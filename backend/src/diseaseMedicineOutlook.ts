@@ -69,6 +69,8 @@ export function buildDiseaseMedicineOutlook(payload: OutlookPayload, segments: S
       .map(row => { const m = medshieldPattern(row.generic, segments); return {...row, medshield_match: m.match, medshield_pattern: m.pattern} }),
     medshield_pattern_source: segments ? {table: INGREDIENT_SEGMENTS.table, rules_sha256: segments[0]?.rules_sha256 ?? null, window: segments[0]?.window_w2 ?? null, status: 'candidate_planning_attribute_decision_024'} : {status: 'unavailable'},
     province_need: payload.province_need, evidence_types: payload.evidence_types,
+    need_range_basis: 'widest_bounds', need_range_note: 'Low multiplies the low cases, low share treated and low dose; high multiplies the three highs. It is the widest possible spread, not a likely range.',
+    coverage_note: 'Seven provinces with approved DOH mapping (decision 020). Albay, a delivery area, is not covered yet.',
     interpretation: 'territory_medicine_need_not_medshield_sales', sales_forecast: false, procurement_approved: false}
 }
 

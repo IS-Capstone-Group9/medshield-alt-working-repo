@@ -1,8 +1,10 @@
 import {
   SALES_DATA_NAV_ITEM,
   WEATHER_VALIDATION_NAV_ITEM,
+  SEASONAL_OUTLOOK_NAV_ITEM,
   SALES_DATA_PAGE,
   WEATHER_VALIDATION_PAGE,
+  SEASONAL_OUTLOOK_PAGE,
   DATABRICKS_SOURCE_PAGE,
 } from './dashboard-markup'
 import { DashboardDataStatus } from '@/types/api.types'
@@ -414,6 +416,9 @@ export function enhanceDashboardContent(root: HTMLElement) {
     if (!navigation.querySelector('#weatherValidationNavItem')) {
       navigation.insertAdjacentHTML('beforeend', WEATHER_VALIDATION_NAV_ITEM)
     }
+    if (!navigation.querySelector('#seasonalOutlookNavItem')) {
+      navigation.insertAdjacentHTML('beforeend', SEASONAL_OUTLOOK_NAV_ITEM)
+    }
 
     // Normalize the legacy inline routes into data attributes. A single
     // delegated listener owns navigation after the dashboard runtime starts.
@@ -450,6 +455,9 @@ export function enhanceDashboardContent(root: HTMLElement) {
     }
     if (!content.querySelector('#page-weather-validation')) {
       content.insertAdjacentHTML('beforeend', WEATHER_VALIDATION_PAGE)
+    }
+    if (!content.querySelector('#page-seasonal-outlook')) {
+      content.insertAdjacentHTML('beforeend', SEASONAL_OUTLOOK_PAGE)
     }
   }
   installAnalyticsReadingGuide(root)

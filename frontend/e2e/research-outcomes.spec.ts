@@ -139,7 +139,7 @@ test('study results and archived research keep their related views on mobile', a
     await page.locator(`[data-dashboard-page="${name}"]`).click()
   }
   await openPage('inventory')
-  await page.getByRole('tab', {name: 'Growth scenario'}).click()
+  await page.getByRole('tab', {name: 'Stock review'}).click()
   const rows = page.locator('#modelRegisterRows')
   const destinations = [
     ['split_total', '#salesStreams', 'forecast', 'SO1 · Recorded breakdown'],

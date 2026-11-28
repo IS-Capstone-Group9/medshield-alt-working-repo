@@ -26,7 +26,7 @@ export const MODEL_WORKAROUNDS: ReadonlyMap<string, Workaround> = new Map([
   }],
   ['surge_alerts', {
     label: 'Open preparedness calendar',
-    use: 'Use seasonal reminders to prepare and review the optional buffer scenario.',
+    use: 'Use seasonal reminders as a readiness checklist: confirm supplier stock, lead times and expiry.',
     target: '#surgePrep',
   }],
   ['weather_ranges', {

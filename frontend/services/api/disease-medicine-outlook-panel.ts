@@ -75,7 +75,7 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     #medicineOutlook caption{text-align:left;font-weight:650;padding-bottom:var(--space-2)}
   </style>
   <div class="planning-heading"><h2 class="chart-title" id="medicineOutlookTitle">Medicine outlook</h2><span class="planning-label planning-label--review">Territory need · not a sales forecast</span></div>
-  <p class="planning-meta" id="medicineOutlookMeta">Expected disease cases next month in the 7 provinces with DOH data, and the medicines treating them would need.</p>
+  <p class="planning-meta" id="medicineOutlookMeta">Expected disease cases next month in the 7 provinces with approved DOH data (Albay is not covered yet), and the medicines treating them would need. Need ranges are the widest possible spread: low multiplies the three lows (cases, share treated, dose) and high the three highs.</p>
   <p id="medicineOutlookStatus" role="status">Open Inventory Planning to load the medicine outlook.</p>
   <div id="medicineOutlookBody" hidden>
     <div class="mo-cards" id="medicineOutlookCards"></div>
@@ -95,7 +95,7 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     el('Cards').innerHTML = v.diseases.map(d => `<div class="mo-card"><span>${esc(d.disease)}</span><strong>${num(d.cases_mid)} cases</strong>`
       + `<small>Range ${num(d.cases_low)}–${num(d.cases_high)}</small><small>${esc(basisText(d.basis))}</small></div>`).join('')
     el('Need').innerHTML = `<caption>Medicine need in the territory by purpose, ${esc(month)}</caption><thead><tr><th scope="col">Medicine group and product</th>`
-      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Range</th><th scope="col">Sold by MedShield before</th><th scope="col">How MedShield should prepare</th><th scope="col">Dose source</th></tr></thead>`
+      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Widest range</th><th scope="col">Sold by MedShield before</th><th scope="col">How MedShield should prepare</th><th scope="col">Dose source</th></tr></thead>`
       + groupNeed(v.territory_need).map(g => `<tbody class="mo-group" data-group="${g.id}"><tr class="mo-group-row"><th scope="rowgroup" colspan="6">${esc(g.name)}<small>${esc(g.for)}</small></th></tr>`
         + g.items.map(n => `<tr><th scope="row" class="mo-product">${esc(n.product)}</th><td class="n">${num(n.units_mid)} ${esc(n.unit)}s</td>`
           + `<td class="n">${num(n.units_low)}–${num(n.units_high)}</td><td>${n.catalogue_status === 'CARRIED' ? 'Yes' : 'No'}</td><td>${esc(prepareText(n))}</td><td>${checkText(n.protocol_verification)}</td></tr>`).join('') + '</tbody>').join('')
@@ -123,7 +123,7 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
       const parts = [groups.in.length ? `inside the wettest window for ${groups.in.join(', ')}` : '', groups.soon.length ? `wettest window starts within 3 months for ${groups.soon.join(', ')}` : '',
         groups.past.length ? `past the wettest window for ${groups.past.join(', ')}` : ''].filter(Boolean)
       if (!parts.length) return
-      line.textContent = `${monthLabel(month)} on each province's own rain season (NASA POWER): ${parts.join('; ')}. Prepare-by months are on Sales by Area → Seasonal context.`
+      line.textContent = `${monthLabel(month)} on each province's own rain season (NASA POWER): ${parts.join('; ')}. Prepare-by months are on Seasonal & Health Outlook → Disease & weather signals.`
       line.hidden = false
     } catch { /* season context is optional; the outlook stands on its own */ }
   }
@@ -140,9 +140,10 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
   }
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page="inventory"]')) void load()
+    const navPage = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    if (navPage === 'seasonal-outlook' || navPage === 'inventory') void load()
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (page.classList.contains('active')) void load()
+  if (page.classList.contains('active') || root.querySelector('#page-seasonal-outlook')?.classList.contains('active')) void load()
   return () => { disposed = true; controller?.abort(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
 }

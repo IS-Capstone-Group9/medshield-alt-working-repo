@@ -2,8 +2,9 @@ import {getJson} from './api-client'
 
 type CalendarRow = {disease: string; geography: string; seasonal_index: (number | null)[]; surge_months: number[]; total_cases_2021_2025: number; pandemic_flag: boolean}
 type AlertRow = {alert: string; hit_rate_alert: number | null; hit_rate_no_alert: number | null; p_holm: number; useful: boolean; alert_months: number}
-type Scenario = {category: string; diseases: string[]; surge_months: number[]; months_used: number; mean_routine_php: number | null; extra_stock_php: Record<string, number | null>}
-export type SurgeData = {preparedness_window_months: number[]; surge_index_rule: number; calendar: CalendarRow[]; alerts: AlertRow[]; alert_note: string; scenarios: Scenario[]; uplifts: number[]
+type Scenario = {category: string; diseases: string[]; surge_months: number[]; months_used: number; mean_routine_php: number | null
+  other_months_used: number; other_months_mean_routine_php: number | null; peak_vs_other_ratio: number | null}
+export type SurgeData = {preparedness_window_months: number[]; surge_index_rule: number; calendar: CalendarRow[]; alerts: AlertRow[]; alert_note: string; scenarios: Scenario[]; readiness_actions: string[]; evidence_note: string; coverage_note: string
   weather: {cyclones_entering_par_by_month: number[]; cyclones_total: number; rainfall_mm_mean_by_month: (number | null)[]; wet_months: number[]; rainfall_stations: string
     // Set from /api/external/early-warning: provinces (of 7) in their own wettest 3-month window, per calendar month.
     province_peak_counts?: number[]; province_count?: number}
@@ -37,7 +38,7 @@ export function monthOutlook(data: SurgeData, geo: string, m: number) {
   return {peaks, typhoons, rain, wet, stormy, level, products}
 }
 
-/** Disease- and weather-informed preparedness: observed calendar, retrospective alert results, assumed uplift scenario. */
+/** Disease- and weather-informed readiness: observed calendar, retrospective alert results, observed routine sales in peak vs other months. No extra-stock amount (sales do not rise in disease seasons). */
 export function installSurgePreparednessPanel(root: HTMLElement, now = () => new Date()) {
   const host = root.querySelector<HTMLElement>('#page-inventory')
   if (!host) return () => {}
@@ -96,23 +97,24 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     <div id="surgePrepBody" class="planning-grid planning-grid--stack" hidden>
       <section class="chart-card planning-card planning-main">
         <div class="planning-heading"><h2 class="chart-title" id="surgePrepTitle">Seasonal plan</h2><span class="planning-label planning-label--review">Draft plan</span></div>
-        <p class="planning-meta">Choose extra stock as a share of usual sales during each category’s peak months.</p>
+        <p class="planning-meta">Disease-peak months are for readiness checks, not extra stock: past sales did not rise in disease seasons.</p>
         <div class="sp-controls">
-          <span id="surgePrepUpliftLabel">Extra-stock options</span>
-          <div class="seg" role="radiogroup" aria-labelledby="surgePrepUpliftLabel" id="surgePrepUplift"></div>
+          <span id="surgePrepActionsLabel">Readiness checklist</span>
+          <ul id="surgePrepActions" aria-labelledby="surgePrepActionsLabel"></ul>
         </div>
+        <p class="sp-lead" id="surgePrepEvidence"></p>
         <div class="sp-actions">
           <button type="button" class="btn btn-secondary" id="surgePrepExport" disabled>Export CSV</button>
-          <button type="button" class="btn btn-secondary" id="surgePrepApplyScenario" disabled>Use buffer in Scenario Builder</button>
         </div>
       </section>
       <section class="chart-card planning-card planning-result">
-        <h2 class="chart-title">Extra stock by category</h2>
-        <p class="planning-meta">Company-wide sales value in pesos</p>
+        <h2 class="chart-title">Usual sales: peak months vs other months</h2>
+        <p class="planning-meta">Routine monthly sales by category, company-wide pesos, 2021–2025</p>
         <div class="planning-hero" id="surgePrepTotal" role="status" aria-atomic="true"></div>
-        <div class="sp-bars" id="surgePrepBars" role="list" aria-label="Extra stock by product category"></div>
+        <div class="sp-bars" id="surgePrepBars" role="list" aria-label="Usual sales by product category"></div>
         <details><summary>How this estimate is worked out</summary>
-          <p>The selected percentage applies to one month of usual sales during each category’s outbreak months. Large institutional orders are excluded. The area filter controls the calendar. Stock values use company-wide sales.</p>
+          <p>For each category linked to a disease that peaks this month: the average routine monthly sales in its outbreak months, compared with its other months in the same years. Large orders (₱500,000 or more per delivery receipt) are excluded. The area filter controls the calendar only; sales are company-wide.</p>
+          <p class="sp-lead" id="surgePrepCoverage"></p>
           <p class="sp-lead" id="surgePrepSource"></p>
         </details>
       </section>
@@ -136,9 +138,9 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
   if (anchor) anchor.before(panel)
   else host.append(panel)
   const el = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#surgePrep' + id)!
-  const geo = el<HTMLSelectElement>('Geo'), exportButton = el<HTMLButtonElement>('Export'), applyScenarioButton = el<HTMLButtonElement>('ApplyScenario')
+  const geo = el<HTMLSelectElement>('Geo'), exportButton = el<HTMLButtonElement>('Export')
   const current = Number(new Intl.DateTimeFormat('en-PH', {month: 'numeric', timeZone: 'Asia/Manila'}).format(now()))
-  let data: SurgeData | null = null, loaded = false, disposed = false, controller: AbortController | null = null, month = current, uplift = ''
+  let data: SurgeData | null = null, loaded = false, disposed = false, controller: AbortController | null = null, month = current
 
   const renderNow = () => {
     if (!data) return
@@ -171,36 +173,26 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     el('Detail').innerHTML = card(`${MONTH[month - 1]} · outbreaks usually peaking`, '<span class="tag tag-obs">Observed</span>', peaks)
       + card('Weather', '<span class="tag tag-obs">Observed</span>', weather)
   }
-  const totalFor = (rows: Scenario[], option: string) => {
-    const amounts = rows.map(row => row.extra_stock_php[option])
-    return amounts.some(amount => amount == null) ? null : amounts.reduce<number>((sum, amount) => sum + (amount ?? 0), 0)
-  }
+  const ratioText = (r: number | null) => r === null ? 'no comparison' : `${r.toFixed(2)}× other months`
   const renderBars = () => {
     if (!data) return
-    const u = uplift, label = MONTH[month - 1]
-    const rows = data.scenarios.filter(s => s.surge_months.includes(month)).sort((a, b) => (b.extra_stock_php[u] ?? -1) - (a.extra_stock_php[u] ?? -1))
-    const total = totalFor(rows, u)
-    const reference = String(data.uplifts.includes(40) ? 40 : data.uplifts[1] ?? data.uplifts[0])
-    const baseline = totalFor(rows, reference)
-    el('Title').textContent = `How much extra stock for ${label}?`
-    for (const option of el('Uplift').querySelectorAll<HTMLButtonElement>('button')) {
-      const value = totalFor(rows, option.dataset.uplift!)
-      option.querySelector('small')!.textContent = rows.length ? value === null ? 'Unavailable' : peso(value) : 'No categories'
-    }
+    const label = MONTH[month - 1]
+    const rows = data.scenarios.filter(s => s.surge_months.includes(month)).sort((a, b) => (b.mean_routine_php ?? -1) - (a.mean_routine_php ?? -1))
+    el('Title').textContent = `Readiness for ${label}`
+    const top = Math.max(0, ...rows.map(s => s.mean_routine_php ?? 0))
     el('Bars').replaceChildren(...rows.map(s => {
-      const v = s.extra_stock_php[u] ?? null, row = document.createElement('div')
+      const v = s.mean_routine_php, row = document.createElement('div')
       row.className = 'sp-bar'; row.setAttribute('role', 'listitem')
       const name = CATEGORY[s.category] ?? s.category
-      const track = total !== null && total > 0 && v !== null ? `<span class="track" aria-hidden="true"><span class="fill" style="width:${(100 * v / total).toFixed(1)}%"></span></span>` : ''
-      row.innerHTML = `<span>${esc(name)}</span><span class="val">${v === null ? 'Unavailable' : peso(v)}</span>${track}`
-      row.setAttribute('aria-label', `${name} · ${v === null ? 'Value unavailable' : peso(v)} at +${u}%`)
+      const track = top > 0 && v !== null ? `<span class="track" aria-hidden="true"><span class="fill" style="width:${(100 * v / top).toFixed(1)}%"></span></span>` : ''
+      row.innerHTML = `<span>${esc(name)}<br><small>${esc(ratioText(s.peak_vs_other_ratio))} · other months ${peso(s.other_months_mean_routine_php)}</small></span><span class="val">${v === null ? 'Unavailable' : peso(v)}</span>${track}`
+      row.setAttribute('aria-label', `${name} · usual peak-month sales ${v === null ? 'unavailable' : peso(v)} · ${ratioText(s.peak_vs_other_ratio)}`)
       return row
     }))
+    const higher = rows.filter(s => (s.peak_vs_other_ratio ?? 0) >= 1.2).length
     const amount = document.createElement('strong'), note = document.createElement('p')
-    amount.textContent = rows.length ? total === null ? 'Total unavailable' : peso(total) : 'No linked categories'
-    note.textContent = `${label} · +${u}% extra stock at selling prices`
-    const difference = total === null || baseline === null ? 0 : Math.round(total - baseline)
-    if (difference !== 0) note.textContent += ` · ${peso(Math.abs(difference))} ${difference < 0 ? 'less' : 'more'} than +${reference}%`
+    amount.textContent = rows.length ? `${higher} of ${rows.length} categories sell 20%+ more in peak months` : 'No linked categories this month'
+    note.textContent = `${label} · check readiness; peak months alone are not a reason to add stock`
     el('Total').replaceChildren(amount, note)
   }
   const renderCalendar = () => {
@@ -221,19 +213,15 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     if (focus) el('Months').querySelector<HTMLButtonElement>(`[data-month="${m}"]`)?.focus()
   }
   const render = (v: SurgeData) => {
-    data = v; uplift = String(v.uplifts[1] ?? v.uplifts[0])
-    el('Uplift').replaceChildren(...v.uplifts.map(u => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.uplift = String(u)
-      const label = document.createElement('strong'); label.textContent = `+${u}%`
-      b.append(label, document.createElement('small')); return b
-    }))
-    const syncUplift = () => el('Uplift').querySelectorAll<HTMLButtonElement>('button').forEach(b => { const on = b.dataset.uplift === uplift; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1 })
-    syncUplift(); (el('Uplift') as HTMLElement & {sync?: () => void}).sync = syncUplift
+    data = v
+    el('Actions').replaceChildren(...v.readiness_actions.map(a => { const li = document.createElement('li'); li.textContent = a; return li }))
+    el('Evidence').textContent = v.evidence_note
+    el('Coverage').textContent = v.coverage_note
     el('WeatherNote').textContent = `${v.weather.cyclones_total} tropical cyclones entered PAR in 2021–2024 (PAGASA). Rainfall from ${v.weather.rainfall_stations}, an approximation for the regions.`
     el('Alerts').innerHTML = `<thead><tr><th scope="col">Alert</th><th scope="col">Alert months</th><th scope="col">Sales rose after alert</th><th scope="col">Sales rose otherwise</th><th scope="col">Reliable signal?</th></tr></thead><tbody>`
       + v.alerts.map(a => `<tr><th scope="row">${esc(a.alert)}</th><td>${a.alert_months}</td><td>${pct(a.hit_rate_alert)}</td><td>${pct(a.hit_rate_no_alert)}</td><td>${a.useful ? 'No: rule passed but trend-driven' : 'No'}</td></tr>`).join('') + '</tbody>'
     el('AlertNote').textContent = v.alert_note
-    renderAll(); el('Body').hidden = false; exportButton.disabled = false; applyScenarioButton.disabled = false
+    renderAll(); el('Body').hidden = false; exportButton.disabled = false
     el('Status').textContent = ''; el('Loading').hidden = true
     el('Source').textContent = `Source: candidate calendar ${v.source.payload_sha256.slice(0, 12)}… · sales dataset ${v.source.dataset_id}. Planning aid, not a purchase order.`
   }
@@ -257,17 +245,18 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     try { const v = await getJson<SurgeData>('/api/sales/surge-preparedness', {signal}); if (!disposed && !signal.aborted) { render(v); void provinceSeasons(signal) } }
     catch {
       if (disposed || signal.aborted) return
-      loaded = false; data = null; el('Body').hidden = true; exportButton.disabled = true; applyScenarioButton.disabled = true
+      loaded = false; data = null; el('Body').hidden = true; exportButton.disabled = true
       el('Status').textContent = 'Season calendar unavailable (the saved calendar, mappings or Gold sales could not be verified). No substitute values were used.'
     }
   }
   const exportCsv = () => {
     if (!data) return
-    const lines = [['category', 'outbreak_months', 'linked_diseases', 'months_used', 'base_routine_php_per_month', ...data.uplifts.map(u => `extra_stock_php_plus_${u}pct`), 'evidence_type'].join(','),
-      ...data.scenarios.map(s => [s.category, list(s.surge_months), s.diseases.join(' '), s.months_used, s.mean_routine_php === null ? '' : s.mean_routine_php.toFixed(2),
-        ...data!.uplifts.map(u => { const x = s.extra_stock_php[String(u)]; return x === null || x === undefined ? '' : x.toFixed(2) }), 'scenario_assumed_uplift_not_a_purchase_order'].map(csvCell).join(','))]
+    const fx = (x: number | null) => x === null ? '' : x.toFixed(2)
+    const lines = [['category', 'outbreak_months', 'linked_diseases', 'peak_months_used', 'peak_routine_php_per_month', 'other_months_used', 'other_routine_php_per_month', 'peak_vs_other_ratio', 'evidence_type'].join(','),
+      ...data.scenarios.map(s => [s.category, list(s.surge_months), s.diseases.join(' '), s.months_used, fx(s.mean_routine_php), s.other_months_used, fx(s.other_months_mean_routine_php),
+        s.peak_vs_other_ratio === null ? '' : s.peak_vs_other_ratio.toFixed(3), 'observed_routine_sales_readiness_not_a_purchase_order'].map(csvCell).join(','))]
     const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], {type: 'text/csv;charset=utf-8'}))
-    const a = document.createElement('a'); a.href = url; a.download = 'medshield_surge_preparedness_scenario.csv'; a.click()
+    const a = document.createElement('a'); a.href = url; a.download = 'medshield_seasonal_readiness.csv'; a.click()
     setTimeout(() => URL.revokeObjectURL(url), 0)
   }
   el('Months').addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-month]'); if (b) select(Number(b.dataset.month), true) })
@@ -276,34 +265,13 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     const step = {ArrowRight: 1, ArrowLeft: -1, Home: 0, End: 0}[e.key]; if (step === undefined) return
     e.preventDefault(); const m = e.key === 'Home' ? 1 : e.key === 'End' ? 12 : (Number(b.dataset.month) - 1 + step + 12) % 12 + 1; select(m, true)
   })
-  const pickUplift = (b: HTMLButtonElement | null, focus = false) => {
-    if (!b?.dataset.uplift) return
-    uplift = b.dataset.uplift; (el('Uplift') as HTMLElement & {sync?: () => void}).sync?.(); renderBars(); if (focus) b.focus()
-  }
-  el('Uplift').addEventListener('click', e => pickUplift((e.target as HTMLElement).closest('button')))
-  el('Uplift').addEventListener('keydown', e => {
-    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return
-    e.preventDefault(); const bs = [...el('Uplift').querySelectorAll<HTMLButtonElement>('button')], i = bs.findIndex(b => b.dataset.uplift === uplift)
-    pickUplift(bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length], true)
-  })
-  const applyToScenario = () => {
-    if (!data) return
-    const pctNum = Number(uplift) || 0
-    const win = window as unknown as {__medshieldScenarioSurgeMultiplier?: number; setPrescriptivePreset?: (preset: string) => void}
-    win.__medshieldScenarioSurgeMultiplier = 1 + pctNum / 100
-    const builder = host.querySelector<HTMLDetailsElement>('#planningScenarioBuilder')
-    if (builder) builder.open = true
-    const details = host.querySelector<HTMLDetailsElement>('#planningExampleInputs')
-    if (details) details.open = true
-    win.setPrescriptivePreset?.('source')
-    builder?.querySelector('summary')?.focus()
-  }
-  geo.addEventListener('change', renderAll); exportButton.addEventListener('click', exportCsv); applyScenarioButton.addEventListener('click', applyToScenario)
+  geo.addEventListener('change', renderAll); exportButton.addEventListener('click', exportCsv)
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page="inventory"]')) void load()
+    const navPage = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    if (navPage === 'seasonal-outlook' || navPage === 'inventory') void load()
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (host.classList.contains('active')) void load()
+  if (host.classList.contains('active') || root.querySelector('#page-seasonal-outlook')?.classList.contains('active')) void load()
   return () => { disposed = true; controller?.abort(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
 }

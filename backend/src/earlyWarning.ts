@@ -86,14 +86,16 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
   const temp = new Map<string, number>()
   for (const r of rain) { rsi.set(`${r.territory}|${r.month}`, num(r.rsi)); mm.set(`${r.territory}|${r.month}`, num(r.rain_mm))
     if (r.temp_c !== undefined && r.temp_c !== null && r.temp_c !== '') temp.set(`${r.territory}|${r.month}`, num(r.temp_c)) }
-  const caseMap = new Map<string, number>(); let lastCase = ''
-  for (const r of cases) { caseMap.set(`${r.territory}|${r.disease}|${r.month}`, num(r.cases)); if (String(r.month) > lastCase) lastCase = String(r.month) }
+  const caseMap = new Map<string, number>(), reported = new Set<string>(); let lastCase = ''
+  for (const r of cases) { caseMap.set(`${r.territory}|${r.disease}|${r.month}`, num(r.cases)); reported.add(`${r.territory}|${r.month}`); if (String(r.month) > lastCase) lastCase = String(r.month) }
   const territories = Object.keys(EW_TERRITORIES)
   for (const t of territories) if (![...rsi.keys()].some(k => k.startsWith(t + '|'))) throw new Error('Territory missing from rainfall: ' + t)
   if (!lastCase) throw new Error('No DOH cases')
   const lastRain = [...rsi.keys()].map(k => k.split('|')[1]).sort().at(-1)!
   const dii = (t: string, d: string, m: string) => { const p = pop.get(`${POPULATION_ID(t)}|${m.slice(0, 4)}`); if (p === undefined) return null
-    return m > lastCase ? null : 1e5 * (caseMap.get(`${t}|${d}|${m}`) ?? 0) / p }
+    // A province with no DOH row for any disease that month did not report: unknown, not zero cases.
+    if (m > lastCase || !reported.has(`${t}|${m}`)) return null
+    return 1e5 * (caseMap.get(`${t}|${d}|${m}`) ?? 0) / p }
   const out = territories.map(t => {
     const sameMonth = (m: string) => monthsBetween(`${EW_RULE.firstYear}-01`, lastRain).filter(x => x.slice(5) === m.slice(5) && x < m.slice(0, 4) + '-01')
     const history = sameMonth(lastRain).map(m => rsi.get(`${t}|${m}`)).filter((v): v is number => v !== undefined)
@@ -116,6 +118,7 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
   })
   return {status: 'early_warning_context', source: {warehouse_release: releaseId, rain: 'NASA POWER rainfall severity proxy (decision 012)', disease: 'DOH cases per 100,000, decision-020 mapping'},
     rule: EW_RULE, latest_rain_month: lastRain, latest_disease_month: lastCase, territories: out,
+    coverage: {territories: territories.length, not_covered: ['Albay'], note: 'Albay is a MedShield delivery area but its DOH mapping and weather series are not approved yet (decision 020), so it is not shown. A province-month with no DOH report is unavailable, not zero cases.'},
     enso: enso[0] ? {month: String(enso[0].month), season: String(enso[0].season), oni: num(enso[0].oni), phase: String(enso[0].phase), strength: String(enso[0].strength ?? ''),
       source: 'NOAA CPC Oceanic Nino Index', context: ensoContext(String(enso[0].phase))} : null,
     evidence: 'outputs/rain_disease_test_20261118 (pre-registered; leptospirosis rho +0.46, dengue +0.25 one month after rain)',

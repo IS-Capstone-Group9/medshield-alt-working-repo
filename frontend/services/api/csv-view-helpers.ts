@@ -195,8 +195,10 @@ export function installLocalCsvPreview(root: HTMLElement) {
       renderUploadedDataTable(panel, state)
     }
   }
-  panel.querySelector<HTMLButtonElement>('#localCsvLedger')!.onclick = () =>
+  panel.querySelector<HTMLButtonElement>('#localCsvLedger')!.onclick = () => {
+    root.querySelector<HTMLButtonElement>('#salesRecordsTab-transactions')?.click()
     root.querySelector<HTMLElement>('#salesDataTableWrap')?.focus()
+  }
   return () => {
     request?.abort()
     panel.remove()

@@ -23,9 +23,8 @@ function outlook() {
 
 async function openMedicineOutlook(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
-  await page.locator('[data-dashboard-page="inventory"]').click()
-  // Medicine Outlook sits in the Seasonal plan tab of Inventory Planning.
-  const tab = page.getByRole('tab', { name: 'Seasonal plan' })
+  await page.locator('[data-dashboard-page="seasonal-outlook"]').click()
+  const tab = page.getByRole('tab', { name: 'Seasonal preparedness' })
   if (await tab.count()) await tab.click()
   await expect(page.locator('#medicineOutlook')).toBeVisible()
 }

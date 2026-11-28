@@ -8,14 +8,16 @@ export function installSalesOutputSections(root: Element) {
     container.id = 'salesOutputSections'
     container.innerHTML = '<div class="sales-output-nav" role="tablist" aria-label="Sales analytical outputs"></div><p id="salesOutputScope" class="chart-subtitle"></p>'
     const navigation = container.querySelector('.sales-output-nav')!
-    const definitions = [
+    const visibleDefinitions = [
       ['trend', 'Sales trend'],
       ['growth', 'Growth & margin'],
       ['seasonality', 'Seasonality'],
-      ['external', 'Disease & weather'],
       ['diagnostics', 'Investigate changes'],
+    ] as const
+    const hiddenHosts = [
+      ['external', 'Disease & weather'],
       ['so1', 'Territory baseline'],
-    ]
+    ] as const
     const activate = (name: string, focus = false) => {
       page.dataset.salesOutput = name
       const scope = container!.querySelector<HTMLElement>('#salesOutputScope')!
@@ -38,25 +40,32 @@ export function installSalesOutputSections(root: Element) {
       }
       root.dispatchEvent(new CustomEvent('medshield:sales-output-change',{detail:{name}}))
     }
-    definitions.forEach(([name, label]) => {
+    visibleDefinitions.forEach(([name, label]) => {
       const button = document.createElement('button')
       button.type = 'button'; button.id = 'salesOutputTab-' + name
       button.dataset.salesOutputTab = name; button.textContent = label
       button.setAttribute('role', 'tab'); button.setAttribute('aria-controls', 'salesOutputPanel-' + name)
       button.addEventListener('click', () => activate(name))
       button.addEventListener('keydown', event => {
-        const current = definitions.findIndex(([key]) => key === name)
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? definitions.length - 1
-          : event.key === 'ArrowRight' ? (current + 1) % definitions.length
-          : event.key === 'ArrowLeft' ? (current + definitions.length - 1) % definitions.length : -1
+        const current = visibleDefinitions.findIndex(([key]) => key === name)
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? visibleDefinitions.length - 1
+          : event.key === 'ArrowRight' ? (current + 1) % visibleDefinitions.length
+          : event.key === 'ArrowLeft' ? (current + visibleDefinitions.length - 1) % visibleDefinitions.length : -1
         if (next < 0) return
-        event.preventDefault(); activate(definitions[next][0], true)
+        event.preventDefault(); activate(visibleDefinitions[next][0], true)
       })
       navigation.append(button)
       const panel = document.createElement('section')
       panel.id = 'salesOutputPanel-' + name; panel.dataset.salesOutputPanel = name
       panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', button.id)
       panel.tabIndex = 0
+      container!.append(panel)
+    })
+    // Host panels mounted at startup and relocated into Sales by Area by installAreaWorkspace.
+    hiddenHosts.forEach(([name]) => {
+      const panel = document.createElement('section')
+      panel.id = 'salesOutputPanel-' + name; panel.dataset.salesOutputPanel = name
+      panel.hidden = true
       container!.append(panel)
     })
     const first = page.querySelector('#revenueDetailChart')?.closest('.chart-card')

@@ -16,11 +16,26 @@ export function installAreaWorkspace(root: HTMLElement) {
     moves.push({ node, marker })
     parent.append(node)
   }
+  const hasSeasonalPage = Boolean(root.querySelector('#page-seasonal-outlook'))
+  const so1Host = root.querySelector<HTMLElement>('#salesOutputPanel-so1')
+  const externalHost = root.querySelector<HTMLElement>('#salesOutputPanel-external')
+  const regionalMarket = page.querySelector<HTMLElement>('#regionalMarketContext')
+
   const tabs = document.createElement('div')
   tabs.className = 'dashboard-task-tabs area-task-tabs'
   tabs.setAttribute('role', 'tablist')
   tabs.setAttribute('aria-label', 'Area Prioritization views')
-  const panels = ['summary', 'history', 'seasonal'].map(name => {
+
+  const tabSpecs: Array<{ name: string; label: string; salesOutputTrigger?: 'so1' | 'external' }> = [
+    { name: 'summary', label: 'Sales summary' },
+    { name: 'history', label: 'Sales history' },
+    ...(so1Host ? [{ name: 'baseline', label: 'Territory baseline', salesOutputTrigger: 'so1' as const }] : []),
+    ...(!hasSeasonalPage
+      ? [{ name: 'seasonal', label: 'Seasonal context', salesOutputTrigger: externalHost ? ('external' as const) : undefined }]
+      : []),
+  ]
+
+  const panels = tabSpecs.map(({ name }) => {
     const panel = document.createElement('section')
     panel.id = 'areaPanel-' + name
     panel.className = 'area-task-panel'
@@ -29,7 +44,7 @@ export function installAreaWorkspace(root: HTMLElement) {
     panel.tabIndex = 0
     return panel
   })
-  const buttons = ['Sales summary', 'Sales history', 'Seasonal context'].map((label, index) => {
+  const buttons = tabSpecs.map(({ label }, index) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.id = panels[index].getAttribute('aria-labelledby')!
@@ -43,11 +58,26 @@ export function installAreaWorkspace(root: HTMLElement) {
   if (hub) hub.after(tabs)
   else page.prepend(tabs)
   page.append(...panels)
-  move(sales, panels[0]); move(history, panels[1]); move(seasonal, panels[2])
+
+  const panelByName = (name: string) => panels[tabSpecs.findIndex(spec => spec.name === name)]
+  move(sales, panelByName('summary'))
+  if (regionalMarket && !hasSeasonalPage) move(regionalMarket, panelByName('summary'))
+  move(history, panelByName('history'))
+  if (so1Host) {
+    so1Host.hidden = false
+    move(so1Host, panelByName('baseline'))
+  }
+  if (!hasSeasonalPage) {
+    move(seasonal, panelByName('seasonal'))
+    if (externalHost) {
+      externalHost.hidden = false
+      move(externalHost, panelByName('seasonal'))
+    }
+  }
   const advanced = page.querySelector<HTMLElement>('#areaAdvancedSettings')
   if (advanced) {
     const wrapper = advanced.parentElement
-    move(wrapper?.parentElement === page && wrapper.classList.contains('dashboard-supporting-evidence') ? wrapper : advanced, panels[0])
+    move(wrapper?.parentElement === page && wrapper.classList.contains('dashboard-supporting-evidence') ? wrapper : advanced, panelByName('summary'))
   }
 
   let selected = 0, frame = 0, disposed = false
@@ -58,6 +88,10 @@ export function installAreaWorkspace(root: HTMLElement) {
       button.setAttribute('aria-selected', String(i === index))
       button.tabIndex = i === index ? 0 : -1
     })
+    const trigger = tabSpecs[index]?.salesOutputTrigger
+    if (trigger) {
+      root.dispatchEvent(new CustomEvent('medshield:sales-output-change', { detail: { name: trigger } }))
+    }
     if (focus) buttons[index].focus()
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
@@ -69,7 +103,8 @@ export function installAreaWorkspace(root: HTMLElement) {
   const keydown = (event: KeyboardEvent) => {
     if (!buttons.includes(event.target as HTMLButtonElement) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
-    select(event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (selected + (event.key === 'ArrowRight' ? 1 : 2)) % 3, true)
+    const count = buttons.length
+    select(event.key === 'Home' ? 0 : event.key === 'End' ? count - 1 : (selected + (event.key === 'ArrowRight' ? 1 : count - 1)) % count, true)
   }
   tabs.addEventListener('click', click)
   tabs.addEventListener('keydown', keydown)

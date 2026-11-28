@@ -199,7 +199,7 @@ full test period. **Seasonal plan** compares extra-stock options for the selecte
 calendar month. Its area selector controls outbreak and weather context. The
 extra-stock values use company-wide routine sales.
 
-**Growth scenario** takes a planner-entered growth percentage and buyer segments
+**Growth scenario** (removed 29 November 2026, [decision 041](DECISIONS.md#041-growth-scenario-removed-supersedes-037)) took a planner-entered growth percentage and buyer segments
 and compares the projected workload and sales value under that assumption with
 the existing baseline. It also shows the readiness reserve proxy, how the
 receipt ranges overlap and the cost of preparing too much or too little. Staged

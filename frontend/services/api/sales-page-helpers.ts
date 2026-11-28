@@ -10,14 +10,13 @@ export function renderSalesPage(root: HTMLElement, result: SalesPage) {
   if (!table || !status || !pageLabel || !previous || !next) return
 
   const compactColumns: Array<[string, keyof SalesPage['rows'][number], 'text' | 'number' | 'money' | 'percent']> = [
-    ['Record Type','record_kind','text'],
     ['Date', 'date_delivered', 'text'],
-    ['Area', 'area', 'text'],
+    ['DR #', 'dr_number', 'text'],
     ['Product', 'product', 'text'],
-    ['Units Sold (Source)', 'quantity', 'number'],
-    ['Net Sales Revenue', 'net_cost', 'money'],
-    ['Acquisition Cost', 'total_trade_price', 'money'],
-    ['Gross Profit', 'net_income', 'money'],
+    ['Area', 'area', 'text'],
+    ['Qty', 'quantity', 'number'],
+    ['Net Sales (₱)', 'net_cost', 'money'],
+    ['Gross Profit (₱)', 'net_income', 'money'],
   ]
   const fullColumns: Array<[string, keyof SalesPage['rows'][number], 'text' | 'number' | 'money' | 'percent']> = [
     ['Record Type','record_kind','text'],
@@ -73,7 +72,8 @@ export function renderSalesPage(root: HTMLElement, result: SalesPage) {
       const row = body.insertRow()
       for (const [, field, type] of columns) {
         const cell = row.insertCell()
-        cell.textContent = formatSalesValue(item[field], type)
+        const rawFormatted = formatSalesValue(item[field], type)
+        cell.textContent = type === 'money' && rawFormatted !== '-' ? `₱${rawFormatted}` : rawFormatted
         if (type !== 'text') cell.className = 'sales-cell-number'
         if (field === 'net_cost' && typeof item.net_cost === 'number' && item.net_cost < 0) {
           const adjustment = document.createElement('span')
@@ -101,18 +101,21 @@ export function renderSalesPage(root: HTMLElement, result: SalesPage) {
       const qualityCell = row.insertCell()
       const quality = document.createElement('span')
       quality.className = `sales-quality sales-quality-${item.quality_status}`
-      quality.textContent = item.quality_status
-      quality.title = item.quality_notes || 'No quality issue'
-      qualityCell.appendChild(quality)
-      const eligibility = document.createElement('span')
-      eligibility.className = 'sales-row-evidence'
+      quality.textContent = item.quality_status ? item.quality_status.charAt(0).toUpperCase() + item.quality_status.slice(1) : 'Unknown'
       const describe = (label: string, value?: boolean) =>
         label + (value === true ? ' eligible' : value === false ? ' excluded' : ' eligibility unavailable')
-      eligibility.textContent = [
+      const eligibilitySummary = [
         describe('Net sales', item.is_net_sales_eligible),
         describe('Gross margin', item.is_gross_margin_eligible),
       ].join(' · ')
-      qualityCell.appendChild(eligibility)
+      quality.title = [item.quality_notes || 'No quality issue', eligibilitySummary].join(' | ')
+      qualityCell.appendChild(quality)
+      if (detailLevel === 'full') {
+        const eligibility = document.createElement('span')
+        eligibility.className = 'sales-row-evidence'
+        eligibility.textContent = eligibilitySummary
+        qualityCell.appendChild(eligibility)
+      }
     }
   }
 

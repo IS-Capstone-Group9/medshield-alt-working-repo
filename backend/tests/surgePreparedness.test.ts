@@ -28,22 +28,25 @@ test('payload is hash-pinned and keeps approvals false', () => {
   assert.throws(() => parseSurgePayload(raw + ' '), /hash mismatch/)
 })
 
-test('scenario base uses routine sales in surge months only and scales by uplift', () => {
+test('peak-month base uses routine sales in surge months only and compares with other months', () => {
   const p = parseSurgePayload(raw), out = buildSurgePreparedness(release, families, categories, p, cells())
   const anti = out.scenarios.find(s => s.category === 'ANTIBACTERIAL')!
   assert.equal(anti.mean_routine_php, 1000)  // large documents excluded
-  assert.equal(anti.extra_stock_php['40'], 400)
+  assert.equal(anti.other_months_mean_routine_php, 1000)
+  assert.equal(anti.peak_vs_other_ratio, 1)
+  assert.ok(!('extra_stock_php' in anti))
   const fever = out.scenarios.find(s => s.category === 'ANALGESIC_ANTIPYRETIC')!
   const expected = fever.surge_months.reduce((n, m) => n + (m >= 7 && m <= 10 ? 300 : 100), 0) / fever.surge_months.length
   assert.ok(Math.abs(fever.mean_routine_php! - expected) < 1e-9)
-  assert.equal(out.evidence_types.scenarios, 'scenario_assumed_uplift')
+  assert.equal(out.evidence_types.scenarios, 'observed_routine_sales')
+  assert.equal(out.readiness_actions.length, 3)
   assert.equal(out.procurement_approved, false)
   assert.ok(out.preparedness_window_months.includes(8))
 })
 
 test('missing sales months give an unavailable base, not zero', () => {
   const p = parseSurgePayload(raw), out = buildSurgePreparedness(release, families, categories, p, cells().filter(c => c.period < '2021-01'))
-  assert.ok(out.scenarios.every(s => s.mean_routine_php === null && s.extra_stock_php['20'] === null))
+  assert.ok(out.scenarios.every(s => s.mean_routine_php === null && s.peak_vs_other_ratio === null))
 })
 
 test('fails closed when the surge table changed', async () => {

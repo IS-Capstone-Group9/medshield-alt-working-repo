@@ -55,10 +55,10 @@ export const PLANNING_MARKUP = String.raw`
       Base example
     </button>
     <button type="button" class="scenario-chip" id="chipScenarioSurge" onclick="setPrescriptivePreset('surge')">
-      Higher demand example (1.45&times;)
+      Stress test: +45% demand (made-up example)
     </button>
     <button type="button" class="scenario-chip" id="chipScenarioIsland" onclick="setPrescriptivePreset('island')">
-      Higher demand example (1.20&times;)
+      Stress test: +20% demand (made-up example)
     </button>
     <button type="button" class="scenario-chip" id="chipScenarioSource" onclick="setPrescriptivePreset('source')">
       Recorded Qty &amp; trade price (candidate)
@@ -266,7 +266,7 @@ function setPrescriptivePreset(preset) {
   const note = document.getElementById('planPresetNote');
   const surgeMult = preset === 'source' && Number(window.__medshieldScenarioSurgeMultiplier) > 1 ? Number(window.__medshieldScenarioSurgeMultiplier) : 1.0;
   window.__medshieldScenarioSurgeMultiplier = 1.0;
-  const label = preset === 'surge' ? '1.45× demand example' : preset === 'island' ? '1.20× demand example' : preset === 'source' ? ('Recorded Qty & trade-price candidate' + (surgeMult > 1 ? ' (+' + Math.round((surgeMult - 1) * 100) + '% seasonal buffer)' : '')) : 'Base example';
+  const label = preset === 'surge' ? '+45% demand stress test (made-up example)' : preset === 'island' ? '+20% demand stress test (made-up example)' : preset === 'source' ? ('Recorded Qty & trade-price candidate' + (surgeMult > 1 ? ' (+' + Math.round((surgeMult - 1) * 100) + '% seasonal buffer)' : '')) : 'Base example';
   if (note) note.textContent = label + ' fills blank fields only; existing entries stay unchanged. Example values are not audited demand, stock or supplier quotes. Review the assumptions below.';
 
   if (planningData && planningData.products) {

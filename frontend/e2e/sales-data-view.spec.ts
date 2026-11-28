@@ -120,6 +120,7 @@ test.afterEach(async ({ page }) => { expect(runtimeErrors.get(page)).toEqual([])
 
 test('CSV preview accepts the size boundary and keeps oversized files away from the ledger', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('#salesRecordsTab-quality').click()
   await page.getByText('Preview a downloaded CSV', { exact: true }).click()
   const file = page.getByLabel('CSV file', { exact: true })
   const size = 10 * 1024 * 1024
@@ -192,6 +193,7 @@ test('dataset evidence is discoverable while the transaction table stays the def
   await expect(page.locator('#salesDataEvidence')).not.toHaveAttribute('open', '')
   await expect(page.locator('#salesDatasetBadge')).toContainText(/Databricks Gold/i)
   await expect(page.locator('#salesDatasetBadge')).toContainText(/candidate/i)
+  await page.locator('#salesRecordsTab-quality').click()
   await expect(page.locator('#salesReconciliationStatus')).toContainText('2')
   await expect(page.locator('#salesDatasetSource')).toBeHidden()
   await page.locator('#salesDataEvidence > summary').click()
@@ -201,6 +203,7 @@ test('dataset evidence is discoverable while the transaction table stays the def
   await expect(page.locator('#salesFinancialReconciliation')).toContainText('2 of 60')
   await expect(page.locator('#salesDataEvidence')).toContainText('Mixed packs are not equivalent units')
   await page.locator('#salesDataEvidence > summary').click()
+  await page.locator('#salesRecordsTab-transactions').click()
   await expect(page.locator('#salesDataTableWrap')).toHaveAttribute('aria-label', 'Sales transactions')
   await page.locator('#salesDataTableWrap').focus()
   await expect(page.locator('#salesDataTableWrap')).toBeFocused()
@@ -229,8 +232,8 @@ test('missing summary measures remain unavailable while observed zero remains ze
   await page.locator('#salesDataSearch').fill('ZERO-ONLY-3')
   await expectLoaded(page, 1)
   await expect(page.locator('#salesComputationGrid .sales-status-value').nth(0)).toHaveText('0')
-  await expect(page.locator('#salesComputationGrid .sales-status-value').nth(1)).toHaveText('0.00')
-  await expect(page.locator('#salesComputationGrid .sales-status-value').nth(2)).toHaveText('0.00')
+  await expect(page.locator('#salesComputationGrid .sales-status-value').nth(1)).toHaveText('₱0.00')
+  await expect(page.locator('#salesComputationGrid .sales-status-value').nth(2)).toHaveText('₱0.00')
 })
 
 test('source failure clears stale values and refresh retries the same selected scope', async ({ page }) => {

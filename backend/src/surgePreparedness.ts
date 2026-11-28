@@ -10,13 +10,20 @@ import type {DescriptiveRelease} from './descriptiveSource'
  * Surge preparedness (outputs/surge_preparedness_20261117). The observed DOH/PAGASA risk calendar and the registered
  * alert results are saved once as a hash-pinned one-row table. The peso scenario base is recomputed from Gold routine
  * sales. Disease and weather INFORM planning; they are not demand signals (alerts failed except a trend-confounded
- * diarrhoeal pass) and the uplift is a planner-chosen hedge, never a forecast or purchase order.
+ * diarrhoeal pass; outputs/preseason_procurement_test_20261123: Jul–Oct 0.99x). So the plan is a readiness checklist,
+ * not extra stock: each category shows its usual routine sales in its disease-peak months beside the other months of the
+ * same years (so the 2024–2025 coverage gap affects both sides equally). Never a forecast or purchase order.
  */
 export const SURGE_BINDING = {
   table: 'workspace.medshield_warehouse.reference_surge_preparedness_d9874878ecca4f49_candidate',
   payloadSha256: 'd9874878ecca4f49144015840ad74d5fc080e5bc706cdf9497aa84f0beff0712',
 } as const
-export const SURGE_RULES = {uplifts: [20, 40, 60], years: [2021, 2022, 2023, 2024, 2025], coverMonths: 1} as const
+export const SURGE_RULES = {years: [2021, 2022, 2023, 2024, 2025]} as const
+export const READINESS_ACTIONS = [
+  'Confirm supplier stock and lead time for these categories before the peak months.',
+  'Check expiry dates so stock held for the season is not close to expiring.',
+  'Agree how to handle a large hospital or government order if one arrives (large orders do not follow the disease calendar).',
+] as const
 
 type CalendarRow = {disease: string; geography: string; seasonal_index: (number | null)[]; surge_months: number[]; total_cases_2021_2025: number; pandemic_flag: boolean}
 type AlertRow = {alert: string; exposed: string[]; hit_rate_alert: number | null; hit_rate_no_alert: number | null; p_holm: number; useful: boolean; alert_months: number}
@@ -47,9 +54,13 @@ export function buildSurgePreparedness(release: DescriptiveRelease, families: Re
     const diseases = Object.entries(payload.exposed_categories).filter(([, v]) => v.includes(cat)).map(([d]) => d)
     const months = [...new Set(diseases.flatMap(d => territory.get(d)?.surge_months ?? []))].sort((a, b) => a - b)
     const periods = SURGE_RULES.years.flatMap(y => months.map(m => `${y}-${String(m).padStart(2, '0')}`)).filter(p => recorded.has(p))
-    const base = periods.length ? periods.reduce((n, p) => n + (routine.get(cat)?.get(p) ?? 0), 0) / periods.length : null
+    const others = SURGE_RULES.years.flatMap(y => [...Array(12)].map((_, i) => i + 1).filter(m => !months.includes(m))
+      .map(m => `${y}-${String(m).padStart(2, '0')}`)).filter(p => recorded.has(p))
+    const mean = (ps: string[]) => ps.length ? ps.reduce((n, p) => n + (routine.get(cat)?.get(p) ?? 0), 0) / ps.length : null
+    const base = mean(periods), other = mean(others)
     return {category: cat, diseases, surge_months: months, months_used: periods.length, mean_routine_php: base,
-      extra_stock_php: Object.fromEntries(SURGE_RULES.uplifts.map(u => [String(u), base === null ? null : base * u / 100 * SURGE_RULES.coverMonths]))}
+      other_months_used: others.length, other_months_mean_routine_php: other,
+      peak_vs_other_ratio: base !== null && other !== null && other > 0 ? base / other : null}
   })
   const window = [...Array(12)].map((_, i) => i + 1).filter(m => payload.weather.wet_months.includes(m)
     || [...territory.values()].some(c => !c.pandemic_flag && c.surge_months.includes(m) && c.total_cases_2021_2025 >= 5000))
@@ -57,8 +68,10 @@ export function buildSurgePreparedness(release: DescriptiveRelease, families: Re
     source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version, payload_sha256: SURGE_BINDING.payloadSha256,
       category_mapping_sha256: CATEGORY_BINDING.mappingSha256, family_mapping_sha256: FAMILY_BINDING.mappingSha256},
     preparedness_window_months: window, surge_index_rule: payload.surge_index_rule, calendar: payload.calendar, weather: payload.weather,
-    alerts: payload.alerts, alert_note: payload.alert_note, scenarios, uplifts: SURGE_RULES.uplifts, cover_months: SURGE_RULES.coverMonths,
-    evidence_types: {calendar: 'observed', alerts: 'retrospective', scenarios: 'scenario_assumed_uplift'},
+    alerts: payload.alerts, alert_note: payload.alert_note, scenarios, readiness_actions: READINESS_ACTIONS,
+    evidence_types: {calendar: 'observed', alerts: 'retrospective', scenarios: 'observed_routine_sales'},
+    evidence_note: 'Pre-registered tests found MedShield sales do not rise in disease seasons (Jul–Oct 0.99x; outputs/preseason_procurement_test_20261123). Use the peak months to check readiness, not to add stock.',
+    coverage_note: '2024–2025 itemized sales are understated (decision 029); both averages use the same years, so the comparison is fair but the peso levels are low.',
     interpretation: 'disease_and_weather_inform_planning_not_demand_signals', forecast_approved: false, procurement_approved: false}
 }
 

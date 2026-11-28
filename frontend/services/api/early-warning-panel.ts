@@ -44,7 +44,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     <p id="ewFinding"></p>
     <div class="ew-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rain and disease by territory"><table id="ewTable" class="product-table"></table></div>
     <p id="ewEnsoNote" class="chart-subtitle" hidden><span id="ewEnso"></span><span id="ewEnsoPeriod"></span></p>
-    <p class="chart-subtitle">The NASA POWER rainfall indicator uses the 75th percentile for the same calendar month in earlier years since 2018. DOH cases are reported per 100,000 people and compared with the historical median for the same month. Counts above normal use territories with a usable comparison. Historical associations inform seasonal planning.</p></details>`
+    <p class="chart-subtitle">The NASA POWER rainfall indicator uses the 75th percentile for the same calendar month in earlier years since 2018. DOH cases are reported per 100,000 people and compared with the historical median for the same month. Counts above normal use territories with a usable comparison. Historical associations inform seasonal planning. A province-month with no DOH report shows as unavailable, not zero. Albay, a delivery area, is not covered yet: its DOH mapping and weather series are not approved (decision 020).</p></details>`
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null, rainChart: Chart | null = null
@@ -130,9 +130,10 @@ export function installEarlyWarningPanel(root: HTMLElement) {
   }
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'territory') load()
+    const navPage = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    if (navPage === 'seasonal-outlook' || navPage === 'territory') load()
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (page.classList.contains('active')) load()
+  if (page.classList.contains('active') || root.querySelector('#page-seasonal-outlook')?.classList.contains('active')) load()
   return () => { disposed = true; controller.abort(); chart?.destroy(); rainChart?.destroy(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
 }

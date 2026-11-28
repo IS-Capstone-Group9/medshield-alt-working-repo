@@ -50,7 +50,7 @@ test('Signed-in Inventory Planning binds stock, medicine watchlist and seasonal 
   const seasonal = await season.json()
   await expect(page.locator('#surgePrepSource')).toContainText(seasonal.source.payload_sha256.slice(0, 12))
   await expect(page.locator('#surgePrepExport')).toBeEnabled()
-  await expect(page.locator('#surgePrepApplyScenario')).toBeEnabled()
+  await expect(page.locator('#surgePrepActions li')).toHaveCount(seasonal.readiness_actions.length)
 })
 
 test('Planning shows an unavailable watchlist when its source fails', async ({page}) => {

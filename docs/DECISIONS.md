@@ -573,3 +573,35 @@ Date: 27 November 2026. September 2026 is the final client sales month, so Octob
 **Decision (28 November 2026, Adrian):** External public reference marts covering all 16 provinces of Region IV-A (CALABARZON), Region IV-B (MIMAROPA), and Region V (Bicol)—PhilGEPS 2022 Q1–2026 Q3 medical awards (supplier names dropped, procuring entities aggregated/coded; strict human-medical default + broad UNSPSC 42/51 option), PSA 2024 Census population, PSA monthly Medicines CPI (`06.1.1`, Jan 2021–Oct 2026), and HDX/DOH health facility counts—are loaded into `workspace.medshield_warehouse.reference_regional_*_v1_candidate` and served read-only via `GET /api/external/regional-market-context` under **Sales by Area**.
 
 **Consequence:** All outputs remain strictly labelled `external_public_proxy` / `candidate_planning_context`—never MedShield sales, forecast inputs, or purchase quantities. Decisions 017, 019, 026, 032, 036, and 038 are unchanged; the route fails closed (`503`) with no local-file fallback on Databricks outage or row-count/hash mismatch. Evidence: `outputs/regional_open_data_20261128/manifest.json`.
+
+## 041. Growth Scenario removed (supersedes 037)
+
+**Decision (29 November 2026, Adrian):** the Growth Scenario what-if tool is removed from the dashboard and the gateway.
+`POST /api/planning/growth-scenario`, `backend/src/growthScenario.ts`, the Inventory Planning "Growth scenario" tab and
+their tests are deleted.
+
+**Why:** it depended entirely on a planner-typed growth percentage, so it was not prescription driven by the predictive
+models, and it weakened the analytics funnel. Prescriptive effort moves to outputs that use the served forecasts
+(family stock policy, readiness range, and the proposed automatic baseline plan).
+
+**Consequence:** SO4 is reported through the stock-policy replay, the readiness range and the planning scenario
+builder. The verification packet `outputs/growth_scenario_20261124/` stays as history. Earlier figures that quote the
+Growth Scenario describe a removed feature.
+
+
+## 042. Seasonal plan becomes a readiness checklist; logic-audit fixes
+
+**Decision (29 November 2026, Adrian):** the Seasonal plan no longer offers +20/40/60% extra stock in disease-peak
+months, because pre-registered tests found sales do not rise in disease seasons (Jul–Oct 0.99×;
+`outputs/preseason_procurement_test_20261123`; 0 of 64 disease–category pairs). It shows a readiness checklist and,
+per linked category, usual routine sales in its peak months beside its other months of the same years
+(`peak_vs_other_ratio`), so the 2024–2025 coverage gap affects both sides equally. The "Use buffer in Scenario Builder"
+hand-off is removed.
+
+Other fixes from the same audit: the early warning treats a province-month with no DOH report as unavailable, not zero
+cases; the early warning and Medicine Outlook state that Albay is not covered (decision 020); Medicine Outlook need
+ranges are labelled the widest spread (three lows × three highs); the day-20 estimate shows a backtest demonstration
+after the final client month (decision 039); scenario-builder multipliers are labelled made-up stress tests.
+
+**Consequence:** no forecast, model or approved figure changes. Supersedes the uplift part of the surge-preparedness
+scenario.

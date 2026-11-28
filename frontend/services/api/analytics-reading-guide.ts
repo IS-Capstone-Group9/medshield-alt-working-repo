@@ -22,9 +22,13 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       label: 'Forecast use', limit: 'Check publication status and units. Past accuracy does not guarantee future accuracy or establish stock needs.',
       evidence: 'The selected-scope evidence table, model comparison and downloadable evidence identify the forecast periods and case counts.' },
     { id: 'inventory', title: 'Review stock and compare planning choices', kind: 'Scenario · Derived',
-      meaning: 'Review stock estimates, look up past medicine sales and compare extra-stock options for a selected month.',
+      meaning: 'Review stock estimates, look up past medicine sales and build or stress-test an inventory scenario.',
       label: 'Planning limits', limit: 'Stock estimates are in pesos, not packs. Check stock, delivery times, costs and expiry before buying.',
-      evidence: 'Use Scenario Builder to review entered assumptions, feasibility and allocation results.' },
+      evidence: 'Use Scenario planner to review entered assumptions, feasibility and allocation results.' },
+    { id: 'seasonal-outlook', title: 'Plan seasonal readiness with disease, weather, and regional health context', kind: 'Planning context · Proxy · Derived',
+      meaning: 'Check wet-season risk windows, territory medicine need, 16-province regional health market indicators, and rainfall/disease signals.',
+      label: 'Decision 017 & 033', limit: 'Disease and weather inform planning only; they never drive MedShield sales forecasts or authorize purchase quantities.',
+      evidence: 'Use the Seasonal preparedness, Regional health market, and Disease & weather signals tabs to inspect source vintages and coverage.' },
     { id: 'data', title: 'Check the source and its review status', kind: 'Observed · Provenance',
       meaning: 'Check which analytical source is in use and which source-review or publication gates remain open.',
       label: 'Review status', limit: 'Technical checks, completeness and publication approval have separate statuses.',
@@ -87,16 +91,22 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       const planning = document.createElement('button')
       planning.type = 'button'
       planning.className = 'btn btn-secondary'
-      planning.textContent = 'Open seasonal preparedness in Planning'
+      planning.textContent = 'Open Seasonal & Health Outlook'
       planning.addEventListener('click', () => {
-        root.querySelector<HTMLElement>('[data-dashboard-page="inventory"], .nav-item[onclick*="\'inventory\'"]')?.click()
-        const tab = root.querySelector<HTMLButtonElement>('[aria-controls="planningSeasonalPanel"]')
-        tab?.click()
+        const seasonalNav = root.querySelector<HTMLElement>('[data-dashboard-page="seasonal-outlook"]')
+        if (seasonalNav) {
+          seasonalNav.click()
+          const tab = root.querySelector<HTMLButtonElement>('#seasonalTab-preparedness')
+          tab?.click()
+        } else {
+          root.querySelector<HTMLElement>('[data-dashboard-page="inventory"], .nav-item[onclick*="\'inventory\'"]')?.click()
+          root.querySelector<HTMLButtonElement>('[aria-controls="planningSeasonalPanel"]')?.click()
+        }
         const heading = root.querySelector<HTMLElement>('#surgePrepTitle')
         if (heading?.getClientRects().length) {
           heading.tabIndex = -1
           heading.focus()
-        } else tab?.focus()
+        }
       })
       guide.append(planning)
     }

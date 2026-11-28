@@ -2,6 +2,8 @@
 
 ## Prescriptive tools — Growth Scenario (SO4), 24 November 2026
 
+*(Removed 29 November 2026, [decision 041](DECISIONS.md#041-growth-scenario-removed-supersedes-037).)*
+
 Decision 037 adds a what-if tool for planner-entered growth, buyer segments and preparation.
 It scales the registered receipt, routine sales and readiness baselines using recorded eligible
 net-sales mix. The tool compares unused carrying and simulated expiry exposure against unmet

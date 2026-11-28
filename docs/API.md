@@ -1392,42 +1392,9 @@ and one item for every current shortlisted product exactly once. Item order may
 vary; duplicate, missing, or additional products fail validation. Each item uses
 its exact returned `product` text. An empty shortlist cannot produce a scenario.
 
-### Growth Scenario (SO4)
+### Growth Scenario (SO4) — removed
 
-`POST /api/planning/growth-scenario` requires authentication. Submit a JSON object with:
-
-- `growth_pct` as a number above 0 and at most 200.
-- `segments` as a non-empty, distinct subset of `government`, `hospital` and `private_accounts`.
-- `prepare` as `cash_first`, `stock` or `staged`. Include numeric `stage_pct` only for
-  `staged`, with `0 < stage_pct < growth_pct`.
-- `acknowledged: true`, confirming that the inputs are scenario assumptions.
-
-The response returns `status: "growth_scenario"`, the accepted `input`, `quarter`,
-`baseline`, `scenario`, `multiplier`, `share`, `costs`, `context`, `assumptions`,
-`source_release`, `scenario_only: true` and `procurement_execution_approved: false`.
-`baseline` and `scenario` each contain `receipts` and `routine_php` point/low/high ranges
-for the next quarter, and `readiness_reserve_php`. The reserve is the next-month Government
-large-order P90 from `GET /api/sales/readiness`, a sales-value proxy for cash or credit
-exposure with its own `assumptions.reserve_period`.
-
-The multiplier is `1 + growth_pct / 100 × share`. The denominator for the share is all
-eligible net sales from `workspace.medshield_warehouse.sales_area_v1` over the four complete
-quarters ending before the scenario quarter. The numerator selects the requested buyer types.
-The context compares the latest three recorded months of Government plus hospital sales to
-the same months a year earlier and records whether the last completed quarter's actual
-receipts fell inside its normal 80% range.
-
-`costs.prepared_no_growth` reports extra stock at acquisition cost, three months of carrying,
-simulated expiry, their combined cost and additional reserve held. Cash-first has zero
-stock costs. `costs.not_prepared_growth` reports routine sales value and receipts above
-baseline plus the reserve gap. In staged mode, `costs.staged` includes the scaled stage,
-the same two cost cases at the stage percentage and the remaining gap from stage to full
-growth. The top-level cost comparison uses the full growth percentage. The source release
-identifies pinned Gold, the approved recorded-sales annotation, the views and reader rules.
-
-Invalid inputs return `400 INVALID_GROWTH_SCENARIO`. Missing or inconsistent source
-evidence returns `503 GROWTH_SCENARIO_UNAVAILABLE` with no analytical values. Responses use
-`Cache-Control: no-store`. [Decision 037](DECISIONS.md#037-growth-scenario-supports-so4-what-if-planning)
+`POST /api/planning/growth-scenario` was removed on 29 November 2026 ([decision 041](DECISIONS.md#041-growth-scenario-removed-supersedes-037)). The gateway no longer serves it.
 
 ### Planning decision log
 

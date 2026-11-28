@@ -19,6 +19,7 @@ const ICONS: Record<string, string> = {
   territory: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   forecast: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
   inventory: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  'seasonal-outlook': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/>',
   data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
   'sales-data': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
   'weather-validation': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
@@ -34,6 +35,7 @@ export const DASHBOARD_PAGE_LABELS = {
   territory: 'Sales by Area',
   forecast: 'Sales Forecasts',
   inventory: 'Inventory Planning',
+  'seasonal-outlook': 'Seasonal & Health',
   data: 'Data Sources',
   'sales-data': 'Sales Records',
   'weather-validation': 'Weather Data Checks',
@@ -45,7 +47,7 @@ type NavGroup = { heading: string | null; pages: DashboardPageName[] }
 const NAV_GROUPS: NavGroup[] = [
   { heading: null, pages: ['overview'] },
   { heading: 'Sales', pages: ['revenue', 'products', 'territory'] },
-  { heading: 'Planning', pages: ['forecast', 'inventory'] },
+  { heading: 'Planning', pages: ['forecast', 'inventory', 'seasonal-outlook'] },
   { heading: 'Data & checks', pages: ['data', 'sales-data', 'weather-validation'] },
 ]
 

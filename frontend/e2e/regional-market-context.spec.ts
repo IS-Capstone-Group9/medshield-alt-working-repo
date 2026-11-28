@@ -87,7 +87,8 @@ async function openSalesByArea(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') {
     await page.locator('.nav-toggle').click()
   }
-  await page.locator('[data-dashboard-page="territory"]').click()
+  await page.locator('[data-dashboard-page="seasonal-outlook"]').click()
+  await page.getByRole('tab', { name: 'Regional health market', exact: true }).click()
   await expect(page.locator('#regionalMarketContext')).toBeVisible()
 }
 

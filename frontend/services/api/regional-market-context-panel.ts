@@ -469,13 +469,14 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
 
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'territory') {
+    const navPage = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    if (navPage === 'seasonal-outlook' || navPage === 'territory') {
       if (q('rmcBody').hidden) load()
     }
   }
   root.addEventListener('click', activate)
   root.addEventListener('keydown', activate)
-  if (page.classList.contains('active')) load()
+  if (page.classList.contains('active') || root.querySelector('#page-seasonal-outlook')?.classList.contains('active')) load()
 
   return () => {
     disposed = true

@@ -16,61 +16,99 @@ export const WEATHER_VALIDATION_NAV_ITEM = `
   </div>
 `
 
+export const SEASONAL_OUTLOOK_NAV_ITEM = `
+  <div class="nav-item" id="seasonalOutlookNavItem" data-dashboard-page="seasonal-outlook" aria-label="Seasonal &amp; Health" role="button" tabindex="0">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/>
+    </svg>
+    <span class="nav-label">Seasonal &amp; Health</span>
+  </div>
+`
+
+export const SEASONAL_OUTLOOK_PAGE = `
+  <div class="page fade-in" id="page-seasonal-outlook"></div>
+`
+
 export const SALES_DATA_PAGE = `
   <div class="page fade-in" id="page-sales-data">
-    <section class="uploaded-data-panel" aria-labelledby="salesDataTitle">
-      <div class="uploaded-data-header">
-        <div>
-          <h2 class="uploaded-data-title" id="salesDataTitle">Sales transactions</h2>
-          <p class="uploaded-data-copy">Read-only records from Databricks Gold. Search and filter to inspect a smaller set.</p>
-        </div>
-        <div class="sales-header-actions">
-          <span class="mini-badge" id="salesDatasetBadge">Loading dataset…</span>
-          <button class="sales-secondary-button" id="salesDataRefresh" type="button">Refresh</button>
-        </div>
-      </div>
-      <div class="uploaded-data-toolbar sales-filter-toolbar">
-        <div class="uploaded-data-field uploaded-data-search"><label for="salesDataSearch">Search transactions</label><input id="salesDataSearch" type="search" placeholder="Product, area or DR number" /></div>
-        <div class="uploaded-data-field"><label for="salesDataYear">Year</label><select id="salesDataYear"><option value="all">All Years</option></select></div>
-        <div class="uploaded-data-field"><label for="salesDataQuality">Quality</label><select id="salesDataQuality"><option value="all">All Rows</option><option value="valid">Valid</option><option value="warning">Warning</option><option value="rejected">Rejected</option></select></div>
-        <button class="sales-secondary-button" id="salesDataReset" type="button">Reset filters</button>
-      </div>
-      <div id="salesDrilldownContext" class="sales-note" hidden>
-        <p id="salesDrilldownScope" aria-live="polite"></p>
-        <button type="button" class="sales-secondary-button" id="salesDrilldownBack">Return to investigation</button>
-        <button type="button" class="sales-secondary-button" id="salesDrilldownClear">Clear investigation filters</button>
-      </div>
-      <section class="sales-summary-section" aria-labelledby="salesSummaryTitle">
+    <div class="dashboard-task-tabs sales-records-tabs" role="tablist" aria-label="Sales Records views">
+      <button type="button" id="salesRecordsTab-transactions" data-sales-records-tab="transactions" role="tab" aria-selected="true" aria-controls="salesRecordsPanel-transactions" tabindex="0">Transactions</button>
+      <button type="button" id="salesRecordsTab-quality" data-sales-records-tab="quality" role="tab" aria-selected="false" aria-controls="salesRecordsPanel-quality" tabindex="-1">Quality &amp; Summary</button>
+    </div>
+
+    <section id="salesRecordsPanel-transactions" data-sales-records-panel="transactions" role="tabpanel" aria-labelledby="salesRecordsTab-transactions" tabindex="0">
+      <section class="sales-summary-section sales-totals-card" aria-labelledby="salesSummaryTitle">
         <div class="sales-section-heading">
-          <div><h3 id="salesSummaryTitle">Matching record totals</h3><p>Covers all pages of the filtered ledger.</p></div>
-          <div class="uploaded-data-field sales-inline-field"><label for="salesDataComputation">Show</label><select id="salesDataComputation"><option value="overview">Key figures</option><option value="sum">Totals</option><option value="average">Averages</option><option value="count">Record counts</option></select></div>
+          <h3 id="salesSummaryTitle">Matching Totals</h3>
+          <div class="sales-comp-controls">
+            <div class="sales-comp-pills" role="group" aria-label="Totals view">
+              <button type="button" class="sales-comp-pill" data-sales-comp-pill="overview" aria-pressed="true">Key figures</button>
+              <button type="button" class="sales-comp-pill" data-sales-comp-pill="sum" aria-pressed="false">Totals</button>
+              <button type="button" class="sales-comp-pill" data-sales-comp-pill="average" aria-pressed="false">Averages</button>
+              <button type="button" class="sales-comp-pill" data-sales-comp-pill="count" aria-pressed="false">Counts</button>
+            </div>
+            <div class="uploaded-data-field sales-inline-field sales-comp-select-wrap"><label for="salesDataComputation">Show</label><select id="salesDataComputation"><option value="overview">Key figures</option><option value="sum">Totals</option><option value="average">Averages</option><option value="count">Record counts</option></select></div>
+          </div>
         </div>
         <div class="sales-status-grid" id="salesComputationGrid"></div>
       </section>
-      <div class="sales-section-heading sales-ledger-heading">
-        <div><h3>Transactions</h3><div class="uploaded-data-status" id="salesDataStatus" role="status">Loading…</div><p>Amounts in PHP (₱). Quantities in source units.</p></div>
-        <div class="uploaded-data-field sales-inline-field"><label for="salesDataDetail">Columns</label><select id="salesDataDetail"><option value="compact">Compact</option><option value="full">Full Ledger</option></select></div>
-      </div>
-      <div class="uploaded-data-table-wrap" id="salesDataTableWrap" tabindex="0" role="region" aria-label="Sales transactions" aria-busy="true"><table class="uploaded-data-table" id="salesDataTable" aria-label="Filtered sales transactions"><tbody><tr><td class="uploaded-data-empty">Loading transactions…</td></tr></tbody></table></div>
-      <div class="uploaded-data-footer">
-        <div class="sales-footer-count">
-          <div class="uploaded-data-field sales-inline-field"><label for="salesDataPageSize">Rows per page</label><select id="salesDataPageSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div>
+
+      <section class="uploaded-data-panel" aria-labelledby="salesDataTitle">
+        <div class="uploaded-data-header">
+          <div>
+            <h2 class="uploaded-data-title" id="salesDataTitle">Sales Transactions</h2>
+            <p class="uploaded-data-copy">Read-only records from Databricks Gold</p>
+          </div>
+          <div class="sales-header-actions">
+            <span class="mini-badge" id="salesDatasetBadge">Loading dataset…</span>
+            <button class="sales-secondary-button" id="salesDataRefresh" type="button">Refresh</button>
+          </div>
         </div>
-        <div class="uploaded-data-pagination">
-          <button class="uploaded-data-page-button" id="salesDataPrevious" type="button" disabled>Previous</button>
-          <span class="uploaded-data-status" id="salesDataPage">Page 0 of 0</span>
-          <button class="uploaded-data-page-button" id="salesDataNext" type="button" disabled>Next</button>
+        <div class="uploaded-data-toolbar sales-filter-toolbar">
+          <div class="uploaded-data-field uploaded-data-search"><label for="salesDataSearch" class="sr-only">Search transactions</label><input id="salesDataSearch" type="search" placeholder="Search product, area, or DR #…" /></div>
+          <div class="uploaded-data-field"><label for="salesDataYear" class="sr-only">Year</label><select id="salesDataYear" aria-label="Filter by year"><option value="all">All Years</option></select></div>
+          <div class="uploaded-data-field"><label for="salesDataQuality" class="sr-only">Quality</label><select id="salesDataQuality" aria-label="Filter by quality"><option value="all">All Rows</option><option value="valid">Valid</option><option value="warning">Warning</option><option value="rejected">Rejected</option></select></div>
+          <div class="uploaded-data-field"><label for="salesDataDetail" class="sr-only">Columns</label><select id="salesDataDetail" aria-label="Column view"><option value="compact">Compact</option><option value="full">Full Ledger</option></select></div>
+          <button class="sales-reset-link" id="salesDataReset" type="button">Reset</button>
         </div>
-      </div>
-      <details class="sales-evidence-details" id="salesDataEvidence">
-        <summary><span>Source and validation</span><span id="salesReconciliationStatus" aria-live="polite">Checks pending</span></summary>
-        <div class="sales-evidence-body">
-          <p id="salesDatasetSource">Loading source identity…</p>
-          <p class="sales-note" id="salesPipelineNote">Ingestion and quality checks run in Databricks.</p>
-          <p class="sales-note" id="salesFinancialReconciliation" aria-live="polite"></p>
-          <p>Net sales are sales after discounts. Gross profit is the workbook margin amount before operating expenses. Gross margin uses gross profit and net sales from the same margin-eligible records. Mixed packs are not equivalent units or total market demand.</p>
+        <div id="salesDrilldownContext" class="sales-note" hidden>
+          <p id="salesDrilldownScope" aria-live="polite"></p>
+          <button type="button" class="sales-secondary-button" id="salesDrilldownBack">Return to investigation</button>
+          <button type="button" class="sales-secondary-button" id="salesDrilldownClear">Clear investigation filters</button>
         </div>
-      </details>
+        <div class="uploaded-data-table-wrap" id="salesDataTableWrap" tabindex="0" role="region" aria-label="Sales transactions" aria-busy="true"><table class="uploaded-data-table" id="salesDataTable" aria-label="Filtered sales transactions"><tbody><tr><td class="uploaded-data-empty">Loading transactions…</td></tr></tbody></table></div>
+        <div class="uploaded-data-footer">
+          <div class="sales-footer-count">
+            <div class="uploaded-data-field sales-inline-field"><label for="salesDataPageSize">Rows per page</label><select id="salesDataPageSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div>
+            <div class="uploaded-data-status" id="salesDataStatus" role="status">Loading…</div>
+          </div>
+          <div class="uploaded-data-pagination">
+            <button class="uploaded-data-page-button" id="salesDataPrevious" type="button" disabled>Previous</button>
+            <span class="uploaded-data-status" id="salesDataPage">Page 0 of 0</span>
+            <button class="uploaded-data-page-button" id="salesDataNext" type="button" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="salesRecordsPanel-quality" data-sales-records-panel="quality" role="tabpanel" aria-labelledby="salesRecordsTab-quality" tabindex="0" hidden>
+      <section class="sales-quality-panel" aria-labelledby="salesQualityTitle">
+        <div class="uploaded-data-header">
+          <div>
+            <h2 class="uploaded-data-title" id="salesQualityTitle">Source &amp; Data Quality</h2>
+            <p class="uploaded-data-copy">Dataset provenance, reconciliation checks, and local CSV preview</p>
+          </div>
+        </div>
+        <details class="sales-evidence-details" id="salesDataEvidence">
+          <summary><span>Source and validation</span><span id="salesReconciliationStatus" aria-live="polite">Checks pending</span></summary>
+          <div class="sales-evidence-body">
+            <p id="salesDatasetSource">Loading source identity…</p>
+            <p class="sales-note" id="salesPipelineNote">Ingestion and quality checks run in Databricks.</p>
+            <p class="sales-note" id="salesFinancialReconciliation" aria-live="polite"></p>
+            <p>Net sales are sales after discounts. Gross profit is the workbook margin amount before operating expenses. Gross margin uses gross profit and net sales from the same margin-eligible records. Mixed packs are not equivalent units or total market demand.</p>
+          </div>
+        </details>
+      </section>
     </section>
   </div>
 `

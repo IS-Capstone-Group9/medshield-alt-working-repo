@@ -10,31 +10,35 @@ export function installPlanningWorkspace(root: HTMLElement) {
   const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
   const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
   const scenario = page?.querySelector<HTMLElement>('[data-planning]')
-  const growth = page?.querySelector<HTMLElement>('#growthScenario')
   if (!page || !stock || !watchlist || !seasonal || !scenario) return () => {}
   let disposed = false
   const previousTask = page.dataset.planningTask
   const disposeGuidance = installPlanningGuidance(page, scenario, stock)
 
+  const hasSeasonalPage = Boolean(root.querySelector('#page-seasonal-outlook'))
   const seasonalTask = document.createElement('div')
-  seasonalTask.id = 'planningSeasonalPanel'
+  seasonalTask.id = hasSeasonalPage ? 'planningScenarioPanel' : 'planningSeasonalPanel'
   const builder = document.createElement('details')
   builder.id = 'planningScenarioBuilder'
   builder.className = 'planning-builder chart-card'
+  if (hasSeasonalPage) builder.open = true
   const builderTitle = document.createElement('summary')
   builderTitle.textContent = 'Build a scenario'
   const scenarioPosition = document.createComment('scenario position')
   scenario.before(scenarioPosition)
   builder.append(builderTitle, scenario)
-  seasonal.before(seasonalTask)
-  seasonalTask.append(seasonal, builder)
+  if (hasSeasonalPage) {
+    scenarioPosition.after(seasonalTask)
+    seasonalTask.append(builder)
+  } else {
+    seasonal.before(seasonalTask)
+    seasonalTask.append(seasonal, builder)
+  }
 
   const panels = [stock, watchlist, seasonalTask]
-  const labels = ['Stock review', 'Medicine watchlist', 'Seasonal plan']
-  if (growth) {
-    panels.push(growth)
-    labels.push('Growth scenario')
-  }
+  const labels = hasSeasonalPage
+    ? ['Stock review', 'Medicine watchlist', 'Scenario planner']
+    : ['Stock review', 'Medicine watchlist', 'Seasonal plan']
   const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabIndex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
   const tabs = document.createElement('div')
   tabs.className = 'planning-task-tabs'

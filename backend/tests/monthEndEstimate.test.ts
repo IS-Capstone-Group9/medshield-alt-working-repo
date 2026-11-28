@@ -37,9 +37,9 @@ test('Manila date is used for the current month', () => {
 
 const ZERO = {...MONTH_END.evaluation, estimate_wape_pct: 0, estimate_bias_pct: 0, mean6_wape_pct: 0, mean6_bias_pct: 0}
 
-test('waits when the warehouse has no sales for the current month', () => {
+test('after the final client month the estimate is a backtest demonstration, not live', () => {
   const d = buildMonthEndEstimate(flat(), '2026-11-21', ZERO)
-  assert.equal(d.forecast_approved, false); assert.equal(d.current.state, 'waiting'); assert.equal(d.current.estimate, null); assert.equal(d.source.latest_month, '2026-09')
+  assert.equal(d.forecast_approved, false); assert.equal(d.current.state, 'after_final_data'); assert.equal(d.current.estimate, null); assert.match(d.current.note!, /backtest demonstration/); assert.equal(d.source.latest_month, '2026-09')
   assert.equal(d.recent.length, 12); assert.equal(d.recent.at(-1)!.month, '2026-09'); assert.equal(d.recent.at(-1)!.estimate_php, 100)
   assert.equal(d.evaluation.reproduces_registered, true); assert.equal(d.evaluation.months, 33)
   assert.equal(d.recent_summary!.months, 12); assert.equal(d.recent_summary!.estimate.wape_pct, 0)

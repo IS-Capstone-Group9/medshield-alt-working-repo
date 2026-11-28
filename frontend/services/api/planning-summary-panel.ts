@@ -192,6 +192,10 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
     if (link) {
       event.preventDefault()
       const label = link.getAttribute('data-ps-tab')
+      if (label === 'Seasonal plan' && root.querySelector('#page-seasonal-outlook')) {
+        root.querySelector<HTMLElement>('[data-dashboard-page="seasonal-outlook"]')?.click()
+        return
+      }
       const tab = [...page.querySelectorAll<HTMLButtonElement>('.planning-task-tabs [role="tab"]')].find(b => b.textContent?.trim() === label)
       tab?.click(); tab?.focus()
     }

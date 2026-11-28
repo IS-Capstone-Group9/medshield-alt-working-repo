@@ -268,6 +268,8 @@ thresholds and verdicts. The sales forecast reference remains mean_6.
 
 ## Client-growth limitation and Growth Scenario (SO1 and SO4) — 24 November 2026
 
+*(Removed 29 November 2026, [decision 041](DECISIONS.md#041-growth-scenario-removed-supersedes-037).)*
+
 - **SO1, decision 036.** Eligible recorded net sales rose from ₱28,468,701.72 in 2024 to ₱88,570,398.25 in 2025 (3.1×).
   Government (+₱30.38M) and hospital (+₱29.86M) account for the increase. Private accounts were roughly flat.
   The MS-series document serial span rose from ~518 to ~758 (+46%). Government delivery blocks rose from 35

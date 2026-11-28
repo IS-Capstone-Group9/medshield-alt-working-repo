@@ -26,9 +26,13 @@ const DASHBOARD_PAGE_META = {
   overview: ['Overview', 'Sales, profit, and coverage summary'],
   revenue: ['Sales Analysis', 'Sales trends, growth, margin, seasonality, and change drivers'],
   products: ['Product Sales', 'Compare product sales, check records, and review planning studies'],
-  territory: ['Sales by Area', 'Regional and area sales performance, history, and seasonal context'],
+  territory: ['Sales by Area', 'Regional and area sales performance, history, and territory baseline'],
   forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
-  inventory: ['Inventory Planning', 'Stock review, medicine watchlist, seasonal plan, and growth scenarios'],
+  inventory: ['Inventory Planning', 'Stock review, medicine watchlist, and scenario planner'],
+  'seasonal-outlook': [
+    'Seasonal & Health Outlook',
+    'Disease- and weather-informed planning context (not sales forecasts)',
+  ],
   data: ['Data Sources', 'Live Gold provenance, release status, and intake policy'],
   'sales-data': ['Sales Records', 'Browse transactions and filtered sales totals'],
   'weather-validation': [
@@ -303,11 +307,64 @@ export function installDashboardEnhancements(
     void refreshSalesView()
   })
 
+  const activateSalesRecordsTab = (name: 'transactions' | 'quality', focus = false) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sales-records-tab]'))
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-sales-records-panel]'))
+    tabs.forEach((button) => {
+      const selected = button.dataset.salesRecordsTab === name
+      button.setAttribute('aria-selected', String(selected))
+      button.tabIndex = selected ? 0 : -1
+      if (selected && focus) button.focus()
+    })
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.salesRecordsPanel !== name
+    })
+  }
+  const salesRecordTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sales-records-tab]'))
+  salesRecordTabs.forEach((button) => {
+    const onClick = () => {
+      const target = button.dataset.salesRecordsTab === 'quality' ? 'quality' : 'transactions'
+      activateSalesRecordsTab(target)
+    }
+    const onKeydown = (event: KeyboardEvent) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+      event.preventDefault()
+      const idx = salesRecordTabs.indexOf(button)
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? salesRecordTabs.length - 1
+        : (idx + (event.key === 'ArrowRight' ? 1 : salesRecordTabs.length - 1)) % salesRecordTabs.length
+      const nextName = salesRecordTabs[next]?.dataset.salesRecordsTab === 'quality' ? 'quality' : 'transactions'
+      activateSalesRecordsTab(nextName, true)
+    }
+    button.addEventListener('click', onClick)
+    button.addEventListener('keydown', onKeydown as EventListener)
+    activeListeners.push({ target: button, type: 'click', listener: onClick })
+    activeListeners.push({ target: button, type: 'keydown', listener: onKeydown as EventListener })
+  })
+
+  const syncCompPills = (mode: string) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-sales-comp-pill]').forEach((pill) => {
+      pill.setAttribute('aria-pressed', String(pill.dataset.salesCompPill === mode))
+    })
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-sales-comp-pill]').forEach((pill) => {
+    const onClick = () => {
+      const mode = pill.dataset.salesCompPill || 'overview'
+      const select = root.querySelector<HTMLSelectElement>('#salesDataComputation')
+      if (select) select.value = mode
+      salesState.computation = ['overview', 'sum', 'average', 'count'].includes(mode) ? (mode as any) : 'overview'
+      syncCompPills(salesState.computation)
+      void refreshSalesView()
+    }
+    pill.addEventListener('click', onClick)
+    activeListeners.push({ target: pill, type: 'click', listener: onClick })
+  })
+
   root.querySelector('#salesDataComputation')?.addEventListener('change', (event) => {
     const value = (event.target as HTMLSelectElement).value
     salesState.computation = ['overview', 'sum', 'average', 'count'].includes(value)
       ? (value as any)
       : 'overview'
+    syncCompPills(salesState.computation)
     void refreshSalesView()
   })
 

@@ -52,7 +52,6 @@ import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
 import { readLargeOrderProducts } from './largeOrderProducts'
 import { readBaselinePlan, baselinePlanEnabled } from './baselinePlan'
-import { growthScenarioHandler, growthScenarioJsonError } from './growthScenario'
 import { modelRegister } from './modelRegister'
 import { readSarimaComparison } from './sarimaComparison'
 import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
@@ -191,7 +190,6 @@ app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
   next(error)
 })
 app.use(express.json())
-app.use('/api/planning/growth-scenario', growthScenarioJsonError)
 
 function validateScalarQuery(req: Request, res: Response, next: NextFunction) {
   const invalid = invalidScalarQueryKey(req.query)
@@ -995,8 +993,6 @@ app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: 
   try { return res.json(await cachedRead('surge-preparedness', () => readSurgePreparedness())) }
   catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
 })
-
-app.post('/api/planning/growth-scenario', requireAuth, growthScenarioHandler())
 
 app.get('/api/planning/disease-medicine-outlook', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_MEDICINE_OUTLOOK_SCOPE',error:'The outlook month, provinces and medicines are fixed.'})

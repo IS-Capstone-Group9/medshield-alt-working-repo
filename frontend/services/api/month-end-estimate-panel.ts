@@ -6,7 +6,7 @@ type Parts = {month_to_date_php: number; median_share_by_day_pct: number; pace_p
 type Recent = Parts & {month: string; actual_php: number; estimate_error_pct: number; mean6_error_pct: number}
 type Estimate = {method: {day: number; weight_month_to_date: number; share_window_months: number; registration_sha256_prefix: string}
   source: {gold: string; first_month: string; latest_month: string; latest_delivery: string | null; today: string}
-  current: {month: string; state: 'estimate' | 'before_day' | 'waiting'; day_of_month: number; estimate: Parts | null}
+  current: {month: string; state: 'estimate' | 'before_day' | 'waiting' | 'after_final_data'; day_of_month: number; estimate: Parts | null; note?: string | null}
   recent: Recent[]; recent_summary: {months: number; estimate: WB; mean6: WB} | null
   evaluation: {window: string; months: number; estimate: WB; mean6: WB; reproduces_registered: boolean}
   notes: {basis: string; status: string; limits: string}}
@@ -131,9 +131,11 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
     q('meNowLabel').textContent = `This month (${monthName(cur.month, true)})`
     if (cur.state === 'estimate' && cur.estimate) metric('meNow', mPeso(cur.estimate.estimate_php), `sold by the ${day}th ${mPeso(cur.estimate.month_to_date_php)} · six-month average ${mPeso(cur.estimate.mean6_php)}`)
     else if (cur.state === 'before_day') metric('meNow', `From ${day} ${monthName(cur.month).split(' ')[0]}`, `the estimate needs sales delivered through day ${day}`)
+    else if (cur.state === 'after_final_data') metric('meNow', 'Backtest demonstration', cur.note ?? `client sales end in ${monthName(d.source.latest_month, true)}; see the historical tests`)
     else metric('meNow', 'No sales data for this month', `sales are available through ${monthName(d.source.latest_month, true)}`)
     metric('meEval', pct(ev.estimate.wape_pct), `six-month average ${pct(ev.mean6.wape_pct)} · bias ${signed(ev.estimate.bias_pct)} vs ${signed(ev.mean6.bias_pct)}`)
-    setCurrent(cur.state === 'waiting' ? `${monthName(cur.month, true)} sales unavailable`
+    setCurrent(cur.state === 'after_final_data' ? `Client sales end in ${monthName(d.source.latest_month, true)} · backtest demonstration only`
+      : cur.state === 'waiting' ? `${monthName(cur.month, true)} sales unavailable`
       : cur.state === 'estimate' && cur.estimate ? `${monthName(cur.month, true)} candidate estimate · ${mPeso(cur.estimate.estimate_php)}`
       : `Estimate available from day ${day} when sales are recorded`)
     q('meEvalLabel').textContent = `Full historical test · ${ev.months} months`

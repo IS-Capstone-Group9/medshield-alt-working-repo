@@ -8,7 +8,6 @@ type Policy = {origin_period: string; lead_days: number; totals: {families: numb
 const CATEGORY: Record<string, string> = {ANTIBACTERIAL: 'Antibacterials', ANALGESIC_ANTIPYRETIC: 'Fever and pain', RESPIRATORY: 'Respiratory', CRITICAL_CARE: 'Critical care', ANTIPROTOZOAL: 'Antiprotozoals'}
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const LEVEL = {high: 'High risk', medium: 'Watch', low: 'Low risk'} as const
-const UPLIFT = '40'
 const SOURCE_NOTE = 'Sources: MedShield Gold sales, DOH and PAGASA. Disease and weather inform preparation; forecasts use sales history (six-month average, mean_6).'
 const pesoShort = (v: number | null | undefined) => kitShort(v).replace(/k$/, 'K')
 const exactPeso = new Intl.NumberFormat('en-PH', {style: 'currency', currency: 'PHP'})
@@ -142,19 +141,19 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
       <div class="ms-grid" id="mgmtSummaryGrid" hidden>
         <section class="ms-strip ms-season" id="mgmtSummarySeason" aria-label="Season watch"></section>
         <div class="ms-cards">
-          <section class="ms-card" id="mgmtSummaryMonth" aria-label="Extra-stock scenario"></section>
+          <section class="ms-card" id="mgmtSummaryMonth" aria-label="Season readiness"></section>
           <section class="ms-card ms-tender" id="mgmtSummaryTender" aria-label="Government order range"></section>
         </div>
         <section class="ms-strip ms-stock" id="mgmtSummaryStock" aria-label="Candidate stock target"></section>
         <details class="ms-details" id="mgmtSummaryDetails"><summary>Details and simple example</summary>
           <div class="ms-explanation">
-            <section><h3>What does this brief do?</h3><p>It brings together seasonal context, extra-stock scenarios and stock targets for a planning discussion. Each section keeps its own source period.</p>
+            <section><h3>What does this brief do?</h3><p>It brings together seasonal context, season readiness and stock targets for a planning discussion. Each section keeps its own source period.</p>
               <ul><li><strong>Season watch:</strong> historical disease and weather patterns help you decide when to prepare; they are not a live outbreak alert.</li>
-                <li><strong>Extra-stock scenario:</strong> a fixed +40% assumption applied to the linked categories' historical monthly sales base.</li>
+                <li><strong>Season readiness:</strong> usual routine sales of the linked categories in their disease-peak months compared with their other months. Past sales did not rise in disease seasons, so this is a readiness check, not extra stock.</li>
                 <li><strong>Government order range:</strong> historical large-order totals help you review cash readiness. They do not confirm a tender or guarantee an upper limit.</li>
                 <li><strong>Stock target:</strong> a candidate level covering one month plus an assumed lead time, with a safety buffer. Check stock on hand and expiry before deciding on purchases.</li></ul></section>
             <section class="ms-example" aria-labelledby="mgmtSummaryExampleTitle"><h3 id="mgmtSummaryExampleTitle">Example only</h3>
-              <p>If a category has a ₱100,000 historical monthly sales base, a +40% scenario shows ₱40,000 extra at sales value. Review existing stock, expiry and supplier lead time before deciding what to buy.</p>
+              <p>If a category usually sells ₱100,000 a month in its peak months and ₱100,000 in other months, the comparison is 1.00×: the season does not change how much it sells. Use the peak months to confirm supplier stock, lead time and expiry before deciding what to buy.</p>
               <p>These example amounts explain the rule; they are not your stock recommendation or purchase budget.</p></section>
             <section id="mgmtSummaryScenarioDetails"></section>
             <section id="mgmtSummaryReadinessDetails"></section>
@@ -184,25 +183,25 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
       const extras = [o.wet ? 'Rainy month' : '', o.stormy ? `Typhoon season (${o.typhoons} entered PAR in this month, 2021–2024)` : ''].filter(Boolean).join(' · ')
       el('Season').innerHTML = `<div><h3>${MONTH[m - 1]} season watch</h3><span class="ms-badge lv-${o.level}">${LEVEL[o.level]}</span></div>
         <div><p class="ms-label">Typical seasonal peaks</p><p class="ms-peaks">${o.peaks.length ? esc(andList(o.peaks.map(p => p.disease))) : 'No seasonal peak identified'}</p><p class="ms-sub">Historical patterns, not a live outbreak alert.${extras ? ' '+esc(extras) : ''}</p></div>`
-      const rows = o.products.map(s => ({label: CATEGORY[s.category] ?? s.category, base: s.mean_routine_php, value: s.extra_stock_php[UPLIFT] ?? null}))
+      const rows = o.products.map(s => ({label: CATEGORY[s.category] ?? s.category, value: s.mean_routine_php ?? null, other: s.other_months_mean_routine_php ?? null, ratio: s.peak_vs_other_ratio ?? null}))
         .sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
-      if (!rows.length) el('Month').innerHTML = `<h3>Extra-stock scenario</h3><p class="ms-missing">No linked product category in ${MONTH[m - 1]}; no scenario to show.</p>`
+      const ratioText = (r: number | null) => r === null ? 'no comparison' : `${r.toFixed(2)}× other months`
+      if (!rows.length) el('Month').innerHTML = `<h3>Season readiness</h3><p class="ms-missing">No linked product category in ${MONTH[m - 1]}.</p>`
       else {
-        const total = rows.every(r => r.value !== null) ? rows.reduce((n, r) => n + r.value!, 0) : null
         const {top, ticks} = scale(Math.max(...rows.map(r => r.value ?? 0)))
         const at = (v: number) => `${(v / top) * 100}%`
         const grid = `linear-gradient(to right,${ticks.slice(1).map(t => `transparent calc(${at(t)} - 1px),var(--ms-line) calc(${at(t)} - 1px),var(--ms-line) ${at(t)},transparent ${at(t)}`).join(',')})`
-        el('Month').innerHTML = `<div class="ms-card-head"><h3>Extra-stock scenario</h3><span class="ms-tag">+${UPLIFT}% assumption</span></div>
-          <div class="ms-headline"><strong class="ms-big">${total === null ? 'Unavailable' : pesoShort(total)}</strong><span class="ms-sub">+${UPLIFT}% scenario assumption</span></div>
-          <dl class="ms-bars" style="--ms-grid:${grid}">${rows.map((r, i) => `<dt>${esc(r.label)}</dt><dd class="ms-track"><span class="ms-bar${i ? '' : ' ms-lead'}" style="width:${r.value ? at(r.value) : '0%'}"></span></dd><dd class="ms-amt">${r.value === null ? 'Unavailable' : '+' + peso(r.value)}</dd>`).join('')}
-            <dt class="ms-pad" aria-hidden="true"></dt><dd class="ms-axis" aria-hidden="true">${ticks.map(t => `<span style="left:${at(t)}">${axisLabel(t)}</span>`).join('')}</dd><dd aria-hidden="true"></dd></dl>
-          ${total === null ? '<p class="ms-missing">Some category values are missing; a complete extra-stock total is unavailable.</p>' : ''}`
+        const higher = rows.filter(r => (r.ratio ?? 0) >= 1.2).length
+        el('Month').innerHTML = `<div class="ms-card-head"><h3>Season readiness</h3><span class="ms-tag">Observed sales</span></div>
+          <div class="ms-headline"><strong class="ms-big">${higher} of ${rows.length}</strong><span class="ms-sub">linked categories sell 20%+ more in their peak months. Check supplier stock and lead times; past sales did not rise in disease seasons.</span></div>
+          <dl class="ms-bars" style="--ms-grid:${grid}">${rows.map((r, i) => `<dt>${esc(r.label)}</dt><dd class="ms-track"><span class="ms-bar${i ? '' : ' ms-lead'}" style="width:${r.value ? at(r.value) : '0%'}"></span></dd><dd class="ms-amt">${r.value === null ? 'Unavailable' : peso(r.value)}</dd>`).join('')}
+            <dt class="ms-pad" aria-hidden="true"></dt><dd class="ms-axis" aria-hidden="true">${ticks.map(t => `<span style="left:${at(t)}">${axisLabel(t)}</span>`).join('')}</dd><dd aria-hidden="true"></dd></dl>`
       }
-      el('ScenarioDetails').innerHTML = `<h3>Extra-stock values</h3><div class="ms-table-wrap" role="region" tabindex="0" aria-label="Exact extra-stock scenario values"><table>
-        <thead><tr><th scope="col">Category</th><th scope="col">Historical monthly base</th><th scope="col">Extra at +${UPLIFT}%</th></tr></thead>
-        <tbody>${rows.map(r => `<tr><th scope="row">${esc(r.label)}</th><td>${r.base === null ? 'Unavailable' : exactPeso.format(r.base)}</td><td>${r.value === null ? 'Unavailable' : exactPeso.format(r.value)}</td></tr>`).join('')}</tbody></table></div>
-        <p>The buffer is an assumption for review, not a disease-driven sales forecast. The chart uses the same category values.</p>`
-    } else { el('Season').innerHTML = missing('Season watch'); el('Month').innerHTML = missing('Extra-stock scenario'); el('ScenarioDetails').innerHTML = missing('Extra-stock values') }
+      el('ScenarioDetails').innerHTML = `<h3>Usual sales in peak vs other months</h3><div class="ms-table-wrap" role="region" tabindex="0" aria-label="Usual routine sales in peak and other months"><table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Peak months, per month</th><th scope="col">Other months, per month</th><th scope="col">Comparison</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><th scope="row">${esc(r.label)}</th><td>${r.value === null ? 'Unavailable' : exactPeso.format(r.value)}</td><td>${r.other === null ? 'Unavailable' : exactPeso.format(r.other)}</td><td>${ratioText(r.ratio)}</td></tr>`).join('')}</tbody></table></div>
+        <p>Routine sales (large orders excluded), 2021–2025. Observed history for readiness review, not a forecast or a purchase quantity.</p>`
+    } else { el('Season').innerHTML = missing('Season watch'); el('Month').innerHTML = missing('Season readiness'); el('ScenarioDetails').innerHTML = missing('Usual sales in peak vs other months') }
 
     if (ready.status === 'fulfilled') {
       const r = ready.value, last = r.day20.track.at(-1), g = r.government_range, pct = (v: number | null | undefined) => typeof v === 'number' ? v.toFixed(1) + '%' : '—'

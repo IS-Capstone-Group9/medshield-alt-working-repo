@@ -57,8 +57,9 @@ export function buildMonthEndEstimate(rows: Row[], today: string, registered: Re
     throw new Error('Registered day-20 evaluation does not reproduce')
 
   const latest = months.at(-1)!, current = today.slice(0, 7), day = Number(today.slice(8, 10)), ci = ix.get(current)
-  let state: 'estimate' | 'before_day' | 'waiting', estimate = null as ReturnType<typeof parts>
-  if (ci === undefined) state = 'waiting'
+  let state: 'estimate' | 'before_day' | 'waiting' | 'after_final_data', estimate = null as ReturnType<typeof parts>
+  // Decision 039: September 2026 is the final client month, so later calendar months never get sales.
+  if (ci === undefined) state = current > latest ? 'after_final_data' : 'waiting'
   else if (day < MONTH_END.day) state = 'before_day'
   else { estimate = parts(ci); state = estimate ? 'estimate' : 'waiting' }
   const closed = months.map((m, i) => i).filter(i => months[i] < current && parts(i)).slice(-12)
@@ -67,7 +68,8 @@ export function buildMonthEndEstimate(rows: Row[], today: string, registered: Re
   return {status: 'month_end_estimate', forecast_approved: false as const,
     method: {day: MONTH_END.day, weight_month_to_date: MONTH_END.weight, share_window_months: MONTH_END.shareMonths, reference: 'mean_6', registration_sha256_prefix: MONTH_END.registration},
     source: {gold: 'pinned Gold v0 (original itemized candidates)', first_month: months[0], latest_month: latest, latest_delivery: rows.at(-1)!.last_delivery, today},
-    current: {month: current, state, day_of_month: day, estimate},
+    current: {month: current, state, day_of_month: day, estimate,
+      note: state === 'after_final_data' ? `Client sales end in ${latest}, so no live estimate is possible. The historical tests below show how the method performed (backtest demonstration, decision 039).` : null},
     recent,
     recent_summary: recent.length ? {months: recent.length, estimate: wapeBias(recent.map(r => r.actual_php), recent.map(r => r.estimate_php)),
       mean6: wapeBias(recent.map(r => r.actual_php), recent.map(r => r.mean6_php))} : null,

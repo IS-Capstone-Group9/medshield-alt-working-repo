@@ -89,33 +89,6 @@ test('G05 live: stock review lists every retained study and carries no earlier b
   await expect(page.locator('#stockPolicyCrosswalkList li')).toHaveCount(data.validation_crosswalk.studies.length)
 })
 
-test('G02 Growth Scenario: live calculation, editing invalidation and export', async ({ page }) => {
-  await openDashboardPage(page, 'inventory')
-  await page.getByRole('tab', { name: 'Growth scenario' }).click()
-  const panel = page.locator('#growthScenario')
-  await panel.getByRole('radio', { name: '+20%', exact: true }).check()
-  await panel.getByRole('checkbox', { name: 'Government', exact: true }).check()
-  await panel.getByRole('radio', { name: 'Cash or credit first', exact: true }).check()
-  await panel.getByRole('checkbox', { name: /I acknowledge/ }).check()
-  const res = page.waitForResponse(r => new URL(r.url()).pathname === '/api/planning/growth-scenario', { timeout: 120_000 })
-  await panel.getByRole('button', { name: 'Calculate' }).click()
-  const r = await res
-  expect(r.status()).toBe(200)
-  const data = await r.json()
-  expect(data.status).toBe('growth_scenario'); expect(data.procurement_execution_approved).toBe(false)
-  await expect(panel.getByText(`Planning quarter · ${data.quarter}`)).toBeVisible()
-  await expect(panel.getByRole('heading', { name: 'What it would take' })).toBeVisible()
-  const exportButton = panel.getByRole('button', { name: /CSV/ })
-  await expect(exportButton).toBeEnabled()
-  const download = page.waitForEvent('download'); await exportButton.click()
-  const csv = fs.readFileSync((await (await download).path())!, 'utf8')
-  expect(csv).toContain(data.quarter)
-  await panel.getByRole('radio', { name: '+50%', exact: true }).check()
-  await expect(panel.getByRole('heading', { name: 'What it would take' })).toBeHidden()
-  await expect(exportButton).toBeDisabled()
-  test.info().annotations.push({ type: 'growth', description: `${data.quarter} +20% government: receipts ${data.scenario.receipts.point} (base ${data.baseline.receipts.point}); release ${data.source_release?.dataset_id?.slice(0, 12)}` })
-})
-
 test('G11 live: displayed summary lists native outputs without inventing identity', async ({ page }) => {
   await openDashboardPage(page, 'forecast')
   await expect(page.locator('#rfStatus')).toHaveText(/Recorded sales through/, { timeout: 120_000 })

@@ -14,7 +14,7 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
   const grid = root.querySelector<HTMLElement>('#salesComputationGrid')
   if (!grid) return
 
-  const money = (val: number | null | undefined) => val == null ? 'Unavailable' : formatSalesValue(val, 'money')
+  const money = (val: number | null | undefined) => val == null ? 'Unavailable' : '₱' + formatSalesValue(val, 'money')
   const number = (val: number | null | undefined) => val == null ? 'Unavailable' : formatSalesValue(val, 'number')
   const percent = (val: number | null | undefined) => val == null ? 'Unavailable' : formatSalesValue(val, 'percent')
   const revenue = summary.sums.net_cost
@@ -24,47 +24,51 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
     : revenue != null && profit != null && Number.isFinite(revenue) && Number.isFinite(profit) && revenue > 0
       ? profit / revenue
       : null
-  
-  const cards =
+  const rowCountLabel = summary.counts.rows != null ? `${Number(summary.counts.rows).toLocaleString()} records` : 'Filtered ledger'
+
+  const cards: Array<{ label: string; value: string; note: string; accent?: boolean }> =
     mode === 'sum'
       ? [
-          ['Recorded Qty (source units)', number(summary.sums.quantity)],
-          ['Net sales (₱)', money(summary.sums.net_cost)],
-          ['Gross Profit (₱)', money(summary.sums.net_income)],
-          ['Acquisition Cost (₱)', money(summary.sums.total_trade_price)],
+          { label: 'Recorded Qty', value: number(summary.sums.quantity), note: 'Mixed source units' },
+          { label: 'Net Sales', value: money(summary.sums.net_cost), note: rowCountLabel },
+          { label: 'Gross Profit', value: money(summary.sums.net_income), note: 'Before operating costs' },
+          { label: 'Acquisition Cost', value: money(summary.sums.total_trade_price), note: 'Total recorded trade price' },
         ]
       : mode === 'average'
         ? [
-            ['Average recorded Qty per row', number(summary.averages.quantity)],
-            ['Avg Selling Price (₱)', money(summary.averages.unit_cost)],
-            ['Avg Gross Profit per Row (₱)', money(summary.averages.net_income)],
-            ['Gross Margin % (Weighted)', percent(margin)],
+            { label: 'Avg Selling Price', value: money(summary.averages.unit_cost), note: 'Per recorded line' },
+            { label: 'Avg Gross Profit', value: money(summary.averages.net_income), note: 'Per recorded line' },
+            { label: 'Gross Margin', value: percent(margin), note: 'Weighted on costed rows', accent: true },
+            { label: 'Avg Recorded Qty', value: number(summary.averages.quantity), note: 'Per recorded line' },
           ]
         : mode === 'count'
           ? [
-              ['Filtered Rows', number(summary.counts.rows)],
-              ['Accepted Rows', number(summary.counts.accepted_rows)],
-              ['Source product labels', number(summary.counts.sku_count)],
-              ['DR Numbers', number(summary.counts.unique_dr_numbers)],
+              { label: 'Filtered Rows', value: number(summary.counts.rows), note: 'Matching current filters' },
+              { label: 'Accepted Rows', value: number(summary.counts.accepted_rows), note: 'Passed Gold checks', accent: true },
+              { label: 'Product Labels', value: number(summary.counts.sku_count), note: 'Distinct source names' },
+              { label: 'DR Numbers', value: number(summary.counts.unique_dr_numbers), note: 'Delivery receipts' },
             ]
           : [
-              ['Net sales (₱)', money(summary.sums.net_cost)],
-              ['Gross Profit (₱)', money(summary.sums.net_income)],
-              ['Gross Margin % (Weighted)', percent(margin)],
-              ['Top area or channel label', summary.top.area || 'Unavailable'],
+              { label: 'Net Sales', value: money(summary.sums.net_cost), note: rowCountLabel },
+              { label: 'Gross Profit', value: money(summary.sums.net_income), note: 'Before operating costs' },
+              { label: 'Gross Margin', value: percent(margin), note: 'Weighted on costed rows', accent: true },
+              { label: 'Top Area', value: summary.top.area || 'Unavailable', note: 'Highest filtered sales' },
             ]
 
   grid.replaceChildren()
-  for (const [label, value] of cards) {
+  for (const item of cards) {
     const card = document.createElement('div')
     card.className = 'sales-status-card'
     const title = document.createElement('div')
     title.className = 'sales-status-label'
-    title.textContent = label
+    title.textContent = item.label
     const amount = document.createElement('div')
-    amount.className = 'sales-status-value'
-    amount.textContent = value
-    card.append(title, amount)
+    amount.className = item.accent ? 'sales-status-value is-accent' : 'sales-status-value'
+    amount.textContent = item.value
+    const note = document.createElement('div')
+    note.className = 'sales-status-note'
+    note.textContent = item.note
+    card.append(title, amount, note)
     grid.appendChild(card)
   }
 
@@ -72,7 +76,7 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
   if (reconciliation) {
     const check = summary.financial_reconciliation
     reconciliation.textContent = check
-      ? `Net sales minus acquisition cost minus recorded gross profit: ${check.delta == null ? 'Unavailable' : '₱' + money(check.delta)}. ${check.mismatched_rows} of ${check.checked_rows} accepted rows differ by more than ₱0.01. Source values are retained for review.`
+      ? `Net sales minus acquisition cost minus recorded gross profit: ${check.delta == null ? 'Unavailable' : money(check.delta)}. ${check.mismatched_rows} of ${check.checked_rows} accepted rows differ by more than ₱0.01. Source values are retained for review.`
       : 'Financial reconciliation is unavailable from this data service.'
   }
   const reconciliationStatus = root.querySelector<HTMLElement>('#salesReconciliationStatus')
@@ -93,10 +97,10 @@ export function renderSalesDatasetStatus(root: HTMLElement, status: SalesDataset
   const yearSelect = root.querySelector<HTMLSelectElement>('#salesDataYear')
   const truth = status.release?.analytical_integrity
   const scopeCopy = root.querySelector<HTMLElement>('#page-sales-data .uploaded-data-copy')
-  if (badge) badge.textContent = truth ? 'Databricks Gold · Original itemized records' : `Databricks Gold · ${status.cleaning_status === 'databricks_gold_candidate' ? 'Candidate' : status.cleaning_status}`
+  if (badge) badge.textContent = truth ? 'Databricks Gold · Itemized' : `Databricks Gold · ${status.cleaning_status === 'databricks_gold_candidate' ? 'Candidate' : status.cleaning_status}`
   if (scopeCopy) scopeCopy.textContent = truth
-    ? 'Itemized product sales only; these are not complete company totals. Contracts without product details and unmatched replacement rows are excluded. Search and filter to inspect a smaller set.'
-    : 'Read-only records from Databricks Gold. Search and filter to inspect a smaller set.'
+    ? 'Read-only itemized sales from Databricks Gold (excludes NDA contracts)'
+    : 'Read-only records from Databricks Gold'
   if (source) source.textContent = truth
     ? `Correction: ${truth.id}. ${truth.kept_rows?.toLocaleString() ?? summary.rows_accepted.toLocaleString()} retained itemized records. Source: ${status.source_file}. Quality status: ${status.cleaning_status}.`
     : `Source: ${status.source_file}. Quality status: ${status.cleaning_status}.`

@@ -30,7 +30,7 @@ async function setup(page: Page, available = true) {
 }
 
 async function openScenario(page: Page) {
-  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  await page.getByRole('tab', { name: 'Scenario planner', exact: true }).click()
   const builder = page.locator('#planningScenarioBuilder')
   if (await builder.getAttribute('open') === null) await builder.locator(':scope > summary').click()
 }
@@ -106,9 +106,12 @@ test('inventory outlook leads with source values and opens the relevant tasks', 
   await expect(outlook).toBeHidden()
   await page.getByRole('tab', { name: 'Stock review', exact: true }).click()
   await outlook.getByRole('button', { name: 'Open seasonal plan' }).click()
-  await expect(page.getByRole('tab', { name: 'Seasonal plan' })).toBeFocused()
-  await expect(page.locator('#planningSeasonalPanel')).toBeVisible()
-  await expect(outlook).toBeHidden()
+  await expect(page.locator('#page-seasonal-outlook')).toBeVisible()
+  await expect(page.locator('#seasonalPanel-preparedness')).toBeVisible()
+  if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') {
+    await page.locator('.nav-toggle').click()
+  }
+  await page.locator('[data-dashboard-page="inventory"]').click()
   await page.getByRole('tab', { name: 'Stock review', exact: true }).click()
   await outlook.getByRole('button', { name: 'Review stock estimates' }).click()
   await expect(page.locator('#stockPolicy')).toBeVisible()
@@ -130,7 +133,7 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
   await page.setViewportSize({ width, height: 900 })
   await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning')
   const estimates = page.getByRole('tab', { name: 'Stock review', exact: true })
-  const scenario = page.getByRole('tab', { name: 'Seasonal plan', exact: true })
+  const scenario = page.getByRole('tab', { name: 'Scenario planner', exact: true })
   await expect(estimates).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#stockPolicy')).toBeVisible()
   await expect(page.locator('[data-planning]')).toBeHidden()
@@ -151,8 +154,6 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
   await watchlist.press('ArrowRight')
   await expect(scenario).toBeFocused()
   await expect(scenario).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('[data-planning]')).toBeHidden()
-  await page.locator('#planningScenarioBuilder > summary').click()
   await expect(page.locator('[data-planning]')).toBeVisible()
   await expect(page.locator('#stockPolicy')).toBeHidden()
   await expect(page.locator('#planTakeaway')).toBeVisible()
@@ -223,7 +224,7 @@ test('source failure stays explicit and page shortcuts open the right task', asy
   const menu = page.locator('#page-inventory .analytics-output-hub__menu')
   await menu.locator('> summary').click()
   await menu.getByRole('button', { name: 'Review entered assumptions', exact: true }).click()
-  await expect(page.getByRole('tab', { name: 'Seasonal plan', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: 'Scenario planner', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#planAssumptions')).toBeVisible()
   await expect(page.locator('#planAssumptions')).toBeFocused()
   await menu.locator('> summary').click()
@@ -328,11 +329,11 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
     },
   }
   const surgeFixture = {
-    preparedness_window_months: [6, 7, 8, 9, 10, 11], surge_index_rule: 1.2, uplifts: [20, 40, 60], cover_months: 1,
+    preparedness_window_months: [6, 7, 8, 9, 10, 11], surge_index_rule: 1.2, readiness_actions: ['Confirm supplier stock and lead time.', 'Check expiry dates.', 'Plan for a large order.'], evidence_note: 'Sales do not rise in disease seasons.', coverage_note: '2024–2025 understated.',
     calendar: [{ disease: 'Leptospirosis', geography: 'Territory', seasonal_index: Array(12).fill(1.3), surge_months: [8, 9], total_cases_2021_2025: 6000, pandemic_flag: false }],
     weather: { cyclones_entering_par_by_month: Array(12).fill(2), cyclones_total: 24, rainfall_mm_mean_by_month: Array(12).fill(200), wet_months: [7, 8, 9], rainfall_stations: 'Tayabas' },
     alerts: [], alert_note: 'Retrospective note.',
-    scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9], months_used: 10, mean_routine_php: 100000, extra_stock_php: { '20': 20000, '40': 40000, '60': 60000 } }],
+    scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9], months_used: 10, mean_routine_php: 100000, other_months_used: 50, other_months_mean_routine_php: 100000, peak_vs_other_ratio: 1 }],
     source: { payload_sha256: 'c'.repeat(64), dataset_id: 'synthetic-dataset' },
   }
   await mountDashboardHarness(page, {
@@ -355,15 +356,17 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
   expect(csvText).toContain('order_up_to_cost_php')
   expect(csvText).toContain('429.24,71.54,0.3577,recorded_family_tp,confirmed_scope')
 
-  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
-  await expect(page.locator('#surgePrepApplyScenario')).toBeEnabled()
-  await page.locator('#surgePrepApplyScenario').click()
-  await expect(page.getByRole('tab', { name: 'Seasonal plan', exact: true })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('#planningScenarioBuilder')).toHaveAttribute('open', '')
-  await expect(page.locator('[data-plan-field="demand"]')).toHaveValue('84')
+  await page.locator('[data-dashboard-page="seasonal-outlook"]').click()
+  await expect(page.locator('#surgePrepActions li')).toHaveCount(3)
+  await expect(page.locator('#surgePrepApplyScenario')).toHaveCount(0)
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await openScenario(page)
+  await page.locator('#planningExampleInputs > summary').click()
+  await page.locator('#chipScenarioSource').click()
+  await expect(page.locator('[data-plan-field="demand"]')).toHaveValue('60')
   await expect(page.locator('[data-plan-field="pack"]')).toHaveValue('10')
   await expect(page.locator('[data-plan-field="pack_cost"]')).toHaveValue('855.00')
-  await expect(page.locator('#planPresetNote')).toContainText('+40% seasonal buffer')
+  await expect(page.locator('#planPresetNote')).not.toContainText('seasonal buffer')
   await expect(page.locator('#planPresetNote')).toContainText('not audited demand, stock or supplier quotes')
   await expect(page.locator('#planAcknowledged')).not.toBeChecked()
 })

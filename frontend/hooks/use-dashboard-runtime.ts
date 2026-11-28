@@ -12,6 +12,7 @@ import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installAreaWorkspace } from '@/services/api/area-workspace'
+import { installSeasonalOutlookWorkspace } from '@/services/api/seasonal-outlook-workspace'
 import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
@@ -55,7 +56,6 @@ import { installManagementSummaryPanel } from '@/services/api/management-summary
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installPlanningWorkspace } from '@/services/api/planning-workspace'
 import { installPlanningSummaryPanel } from '@/services/api/planning-summary-panel'
-import { installGrowthScenarioPanel } from '@/services/api/growth-scenario-panel'
 import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -132,10 +132,10 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
     let disposeAreaWorkspace = () => {}
+    let disposeSeasonalOutlook = () => {}
     let disposePageLayout: () => void = () => {}
     let disposePlanningWorkspace = () => {}
     let disposePlanningSummary = () => {}
-    let disposeGrowthScenario = () => {}
     let disposeForecastWorkspace = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
@@ -291,12 +291,12 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeSalesIntake = installIntake(root)
         disposeCsvPreview = installLocalCsvPreview(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
-        disposeGrowthScenario = installGrowthScenarioPanel(root)
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
         { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
+        disposeSeasonalOutlook = installSeasonalOutlookWorkspace(root)
 
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.
@@ -326,6 +326,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     return () => {
       disposed = true
+      disposeSeasonalOutlook()
       disposeAreaWorkspace()
       resetDashboardDeferredLoads()
       disposeStl()
@@ -338,7 +339,6 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeBreakdowns()
       disposeDescriptiveProfile()
       disposePlanningWorkspace()
-      disposeGrowthScenario()
       disposePlanningSummary()
       disposeForecastWorkspace()
       disposeStockPolicy()

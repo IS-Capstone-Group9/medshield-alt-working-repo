@@ -18,22 +18,53 @@ const STYLE = `.ms-sum{display:flex;flex-direction:column;gap:16px;margin:0 0 va
 .ms-sum .ms-mid{margin:0;font-size:26px;font-weight:700}
 .ms-sum .ms-text{margin:0;font-size:14px;color:var(--text-primary,#33434f)}
 .ms-sum .ms-note{margin:0;font-size:12px;color:var(--text-secondary,#4a5c6a)}
-.ms-sum .ms-bars{display:grid;gap:12px;align-items:end;height:150px;border-bottom:1px solid #b9c7d1}
-.ms-sum .ms-bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;font-size:12px;text-align:center}
+.ms-sum .ms-bars{display:grid;gap:8px;align-items:end;height:156px;border-bottom:1px solid #b9c7d1}
+.ms-sum .ms-bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;font-size:11.5px;text-align:center;min-width:0}
 .ms-sum .ms-bar>div{border-radius:4px 4px 0 0;background:#0e6b6f}.ms-sum .ms-bar>div[data-flag]{background:#e7a33e}
+.ms-sum .ms-charts-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:16px;align-items:stretch}
+.ms-sum .ms-charts-row>.ms-card{padding:20px;gap:14px;justify-content:space-between}
+.ms-sum .ms-fc-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.ms-sum .ms-fc-card{background:#fff;border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);overflow:hidden;box-shadow:0 1px 3px rgb(15 42 68 / 5%);display:flex;flex-direction:column;min-width:0}
+.ms-sum .ms-fc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ms-navy,#0f2a44);color:#fff;padding:15px 22px}
+.ms-sum .ms-fc-head h2{margin:0;font-size:16.5px;line-height:1.3;font-weight:700;color:#fff}
+.ms-sum .ms-fc-sub{font-size:12.5px;color:#d5e4ef;white-space:nowrap}
+.ms-sum .ms-fc-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#e2edf7;white-space:nowrap}
+.ms-sum .ms-fc-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between;min-width:0}
+.ms-sum .ms-err-chart{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:end;padding-top:6px}
+.ms-sum .ms-err-yaxis{display:flex;flex-direction:column;justify-content:space-between;height:152px;font-size:11.5px;color:#64748b;text-align:right;font-variant-numeric:tabular-nums;padding-bottom:22px}
+.ms-sum .ms-err-plot{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:18px;align-items:end;height:152px;padding:0 12px 22px;border-bottom:1px solid #cbd5e1;background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.33% - 1px),#eef2f6 calc(33.33% - 1px),#eef2f6 33.33%)}
+.ms-sum .ms-err-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;position:relative}
+.ms-sum .ms-err-val{font-size:13px;font-weight:700;color:#0f2a44;font-variant-numeric:tabular-nums}
+.ms-sum .ms-err-bar{width:100%;max-width:74px;border-radius:6px 6px 0 0;background:#0e6b6f;min-height:6px}
+.ms-sum .ms-err-bar[data-flag]{background:#e7a33e}
+.ms-sum .ms-err-lbl{position:absolute;bottom:-22px;font-size:13px;font-weight:600;color:#334155;font-variant-numeric:tabular-nums}
+.ms-sum .ms-err-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:#526477;justify-content:center;padding-top:4px}
+.ms-sum .ms-err-legend span{display:inline-flex;align-items:center;gap:6px}
+.ms-sum .ms-err-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ms-sum .ms-ref-rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.ms-sum .ms-ref-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+.ms-sum .ms-ref-row:last-child{padding-bottom:0;border-bottom:0}
+.ms-sum .ms-ref-row dt{font-size:15px;font-weight:500;color:#334155;margin:0}
+.ms-sum .ms-ref-row dd{margin:0;font-size:clamp(24px,2.2vw,30px);font-weight:800;letter-spacing:-.02em;color:#0f2a44;font-variant-numeric:tabular-nums}
+.ms-sum .ms-ref-note{margin:0;font-size:13px;color:#526477}
+.ms-sum .ms-ref-foot{padding:13px 22px;background:#f8fafc;border-top:1px solid #e2e8f0}
+.ms-sum .ms-ref-link{border:0;background:transparent;padding:0;font:inherit;font-size:13.5px;font-weight:600;color:#0f2a44;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ms-sum .ms-ref-link:hover{text-decoration:underline}
+@media (max-width:960px){.ms-sum .ms-fc-row{grid-template-columns:minmax(0,1fr)}}
 .ms-sum .ms-split{display:flex;height:36px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
 .ms-sum .ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
-.ms-sum .ms-pie-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:4px}
-.ms-sum .ms-pie-svg{width:156px;height:156px;flex:0 0 auto;display:block}
-.ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 220px;min-width:0}
-.ms-sum .ms-pie-legend{margin:0;display:grid;gap:12px}
+.ms-sum .ms-pie-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;flex:1;align-content:center}
+.ms-sum .ms-pie-svg{width:148px;height:148px;flex:0 0 auto;display:block}
+.ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 170px;min-width:0}
+.ms-sum .ms-pie-legend{margin:0;display:grid;gap:10px}
 .ms-sum .ms-pie-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .ms-sum .ms-pie-swatch{width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:4px}
 .ms-sum .ms-pie-item dt{font-size:13px;font-weight:600;color:var(--text-secondary,#4a5c6a);margin:0}
-.ms-sum .ms-pie-item dd{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--text-primary,#0f2a44);font-variant-numeric:tabular-nums}
+.ms-sum .ms-pie-item dd{margin:2px 0 0;font-size:15.5px;font-weight:700;color:var(--text-primary,#0f2a44);font-variant-numeric:tabular-nums}
 .ms-sum .ms-pie-item dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary,#4a5c6a);margin-top:2px}
-.ms-sum .ms-pie-total{margin:0;padding-top:10px;border-top:1px solid var(--border,#d5e0e7);font-size:12.5px;color:var(--text-secondary,#4a5c6a);font-variant-numeric:tabular-nums}
-@media (max-width:520px){.ms-sum .ms-pie-wrap{gap:16px;justify-content:center}.ms-sum .ms-pie-svg{width:140px;height:140px}}
+.ms-sum .ms-pie-total{margin:0;padding-top:10px;border-top:1px solid var(--border,#d5e0e7);font-size:12px;color:var(--text-secondary,#4a5c6a);font-variant-numeric:tabular-nums}
+@media (max-width:960px){.ms-sum .ms-charts-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.ms-sum .ms-pie-wrap{gap:16px;justify-content:center}.ms-sum .ms-pie-svg{width:136px;height:136px}.ms-sum .ms-bars{gap:4px}.ms-sum .ms-bar{font-size:10.5px}}
 .ms-sum .ms-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .ms-sum .ms-steps li{border:1px solid var(--border,#d5e0e7);border-radius:10px;padding:12px 14px;font-size:14px;background:var(--surface,#fff)}
 .ms-sum .ms-steps strong{display:block;font-size:12px;color:#0e6b6f}
@@ -52,7 +83,7 @@ function bars(items: {label: string; value: number; text: string; flag?: boolean
   const box = el('div', 'ms-bars'); box.style.gridTemplateColumns = `repeat(${items.length}, minmax(0, 1fr))`; box.setAttribute('role', 'img'); box.setAttribute('aria-label', aria)
   for (const i of items) { const b = el('div', 'ms-bar'), fill = el('div', ''); fill.style.height = `${Math.max(4, 100 * i.value / max) * 0.8}%`; if (i.flag) fill.dataset.flag = ''
     b.append(el('strong', '', i.text), fill); box.append(b) }
-  const legend = el('div', 'ms-note'); legend.style.display = 'grid'; legend.style.gridTemplateColumns = box.style.gridTemplateColumns; legend.style.textAlign = 'center'; legend.style.gap = '12px'
+  const legend = el('div', 'ms-note'); legend.style.display = 'grid'; legend.style.gridTemplateColumns = box.style.gridTemplateColumns; legend.style.textAlign = 'center'; legend.style.gap = '8px'
   for (const i of items) legend.append(el('span', '', i.label))
   const wrap = el('div', ''); wrap.append(box, legend); return wrap
 }
@@ -70,7 +101,7 @@ function mount(root: HTMLElement, pageId: string, id: string, place: (page: HTML
     if (loaded || loading || disposed || root.dataset.sourceState === 'loading' || root.dataset.sourceState === 'unavailable') return
     loading = true; status.textContent = 'Loading the summary…'
     load(node, controller.signal).then(() => { if (!disposed) { loaded = true; status.remove() } })
-      .catch(() => { if (disposed || controller.signal.aborted) return; node.querySelectorAll('.ms-card,.ms-grid,.ms-steps').forEach(n => n.remove()); status.textContent = 'Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.' })
+      .catch(() => { if (disposed || controller.signal.aborted) return; node.querySelectorAll('.ms-card,.ms-grid,.ms-charts-row,.ms-fc-row,.ms-steps').forEach(n => n.remove()); status.textContent = 'Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.' })
       .finally(() => { loading = false })
   }
   const activate = (event: Event) => {
@@ -177,7 +208,9 @@ export function installOverviewSummary(root: HTMLElement) {
     const cov = el('section', 'ms-card'); cov.append(el('h2', 'ms-kicker', 'Share of each year\'s sales with a usable cost'),
       bars(ys.map(y => ({label: String(y.year), value: y.margin_coverage_pct ?? 0, text: pct(y.margin_coverage_pct, 0), flag: !!y.coverage?.cohort_shift_flag})), 'Share of sales value with usable cost by year'),
       el('p', 'ms-note', 'Orange: coverage moved more than 5 points from the year before, so that year\'s margin change may partly reflect which sales have costs.'))
-    node.append(grid, mix, cov)
+    const chartsRow = el('div', 'ms-charts-row')
+    chartsRow.append(mix, cov)
+    node.append(grid, chartsRow)
     if (recent?.change?.by_category) {
       const c = recent.change
       node.append(card('kept', `Why margin moved, ${c.from_year} → ${recent.year}`, `${c.change_pts >= 0 ? '+' : '−'}${Math.abs(c.change_pts).toFixed(1)} pts`,
@@ -194,38 +227,75 @@ type Receipts = {latest_period: string; quarter: {next: {period: string; forecas
 export function installForecastSummary(root: HTMLElement) {
   return mount(root, 'forecast', 'msForecast', (page, node) => {
     const host = page.querySelector<HTMLElement>('#forecastQuarterlyView') ?? page
-    if (node.parentElement !== host || host.firstElementChild !== node) host.prepend(node)
+    const hero = host.querySelector<HTMLElement>('#pesoPlan')
+    if (hero) { if (hero.nextElementSibling !== node) hero.after(node) }
+    else if (node.parentElement !== host || host.firstElementChild !== node) host.prepend(node)
   }, async (node, signal) => {
-    // Two headlines: workload (most accurate) and routine pesos (what budgets ask). Pesos failing removes only that card.
     const [d, pr] = await Promise.all([getJson<Receipts>('/api/sales/receipt-forecast', {signal}),
       getJson<{routine: QSeries; total: QSeries}>('/api/sales/quarterly-range', {signal}).catch(() => null)])
     const q = d.quarter, w = q.reliability?.windows ?? []
-    const qn = q.next.period, quarter = `${['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'][Number(qn.slice(-1)) - 1]} ${qn.slice(0, 4)}`
-    const lastW = w.at(-1), low = lastW && lastW.bias_pct <= -5
-    const heads = el('div', 'ms-grid')
-    heads.append(card('kept', `Delivery workload · ${quarter}`, `${Math.round(q.next.low)}–${Math.round(q.next.high)} receipts`,
-      `For staffing and delivery runs. Most likely ${q.next.forecast.toFixed(1)}; past error ${q.backtest.wape_pct.toFixed(1)}% over ${q.backtest.scored} quarters.${low ? ` Recent quarters ran low (${lastW!.window} bias ${lastW!.bias_pct.toFixed(1)}%), so plan toward the upper end while growth continues.` : ''}`))
-    const rn = pr?.routine.next
-    heads.append(rn && rn.quarter === qn
-      ? card('estimate', `Routine sales · ${quarter}`, `${m1(rn.low_php)}–${m1(rn.high_php)}`,
-        `For budgets. Most likely ${m1(rn.point_php)}; past error ${pr!.routine.wape_pct.toFixed(1)}%, range held ${pr!.routine.covered} of ${pr!.routine.test_quarters.length} quarters. Excludes large orders, which are planned as readiness.`)
-      : card(null, `Routine sales · ${quarter}`, 'Unavailable', 'The routine sales range did not load or describes another quarter. No substitute figure is shown.'))
-    node.append(heads)
-    // Research comparison from the quarterly peso tournament: shown beside, never replacing, the official range.
+    const qn = q.next.period
     const lr = pr?.routine.last_quarter_comparison, lt = pr?.total.last_quarter_comparison
-    if (lr && lt && pr && lr.next.quarter === qn) {
-      const c = el('section', 'ms-card'), ch = chip('research'); ch.dataset.label = 'research'
-      c.append(ch, el('h2', 'ms-kicker', `Faster-reacting comparison · ${quarter}`),
-        el('p', 'ms-mid', `Routine ${m1(lr.next.point_php)} · Total ${m1(lt.next.point_php)}`),
-        el('p', 'ms-text', `Using last quarter's level instead of the two-quarter average. Past error ${pct(lr.wape_pct)} routine and ${pct(lt.wape_pct)} total (official: ${pct(pr.routine.wape_pct)} and ${pct(pr.total.wape_pct)}), but it still ran ${Math.abs(lr.bias_pct).toFixed(0)}–${Math.abs(lt.bias_pct).toFixed(0)}% low, beyond the 15% bias limit, so it is not adopted. It shows how far the upper end of the official range may be needed while growth continues.`))
-      node.append(c)
-    }
+    const row = el('div', 'ms-fc-row')
+
+    // Left card: Past Order Forecast Error (clean proportional bar chart with Y-axis)
     if (w.length) {
-      const c = el('section', 'ms-card'); c.append(el('h2', 'ms-kicker', 'Past error by year · quarterly receipts'),
-        bars(w.map(x => ({label: `${x.window} · bias ${x.bias_pct >= 0 ? '+' : '−'}${Math.abs(x.bias_pct).toFixed(1)}% · held ${x.covered} of ${x.scored}${x.low_count ? ' (few)' : ''}`, value: x.wape_pct, text: pct(x.wape_pct), flag: x.bias_pct <= -5})), 'Quarterly receipt forecast error by year'),
-        el('p', 'ms-note', 'The yearly windows add up exactly to the overall error. Orange: the forecast ran low by 5% or more that year.'))
-      node.append(c)
+      const cardEl = el('section', 'ms-fc-card')
+      const head = el('div', 'ms-fc-head')
+      head.append(el('h2', '', 'Past Order Forecast Error'), el('span', 'ms-fc-sub', 'Lower is better'))
+      const body = el('div', 'ms-fc-body')
+      const maxVal = Math.max(...w.map(x => x.wape_pct), 10)
+      const axisMax = Math.ceil(maxVal / 5) * 5
+      const chart = el('div', 'ms-err-chart')
+      chart.setAttribute('role', 'img')
+      chart.setAttribute('aria-label', `Past quarterly order forecast error by year: ${w.map(x => `${x.window} ${pct(x.wape_pct)}`).join(', ')}`)
+      const yAxis = el('div', 'ms-err-yaxis')
+      yAxis.setAttribute('aria-hidden', 'true')
+      for (const tick of [axisMax, Math.round(axisMax * 2 / 3), Math.round(axisMax / 3), 0]) {
+        yAxis.append(el('span', '', `${tick}%`))
+      }
+      const plot = el('div', 'ms-err-plot')
+      for (const x of w) {
+        const col = el('div', 'ms-err-col')
+        const bar = el('div', 'ms-err-bar')
+        bar.style.height = `${Math.max(8, (x.wape_pct / axisMax) * 100).toFixed(1)}%`
+        if (x.bias_pct <= -5) bar.dataset.flag = ''
+        col.append(el('span', 'ms-err-val', pct(x.wape_pct)), bar, el('span', 'ms-err-lbl', x.window))
+        plot.append(col)
+      }
+      chart.append(yAxis, plot)
+      const legend = el('div', 'ms-err-legend')
+      const onTrack = el('span', ''); const d1 = el('i', 'ms-err-dot'); d1.style.background = '#0e6b6f'; onTrack.append(d1, document.createTextNode('On track'))
+      const ranLow = el('span', ''); const d2 = el('i', 'ms-err-dot'); d2.style.background = '#e7a33e'; ranLow.append(d2, document.createTextNode('Ran low — plan higher'))
+      legend.append(onTrack, ranLow)
+      body.append(chart, legend)
+      cardEl.append(head, body)
+      row.append(cardEl)
     }
+
+    // Right card: If Recent Growth Keeps Up (concise reference-only comparison)
+    if (lr && lt && pr && lr.next.quarter === qn) {
+      const refCard = el('section', 'ms-fc-card')
+      const head = el('div', 'ms-fc-head')
+      head.append(el('h2', '', 'If Recent Growth Keeps Up'), el('span', 'ms-fc-pill', 'Reference'))
+      const body = el('div', 'ms-fc-body')
+      const list = el('dl', 'ms-ref-rows')
+      for (const [label, val] of [['Regular sales', m1(lr.next.point_php)], ['With big orders', m1(lt.next.point_php)]]) {
+        const r = el('div', 'ms-ref-row')
+        r.append(el('dt', '', label), el('dd', '', val))
+        list.append(r)
+      }
+      body.append(list, el('p', 'ms-ref-note', 'Reference only — not used as main forecast.'))
+      const foot = el('div', 'ms-ref-foot')
+      const btn = el('button', 'ms-ref-link', '▸ Compare models →')
+      btn.type = 'button'
+      btn.addEventListener('click', () => root.querySelector<HTMLButtonElement>('#forecastTask-2')?.click())
+      foot.append(btn)
+      refCard.append(head, body, foot)
+      row.append(refCard)
+    }
+
+    if (row.children.length) node.append(row)
   })
 }
 
@@ -260,7 +330,10 @@ export function installResearchSummary(root: HTMLElement) {
 // ---- Seasonal plan: season → classes → need → prepare -----------------------------------------------------------
 type EW = {latest_rain_month: string; territories: {territory: string; climate?: {observed_season: {peak_months: string[]; peak_label: string; prepare_by: string} | null}; temperature?: {watch_dengue_from: string | null} | null}[]; enso?: {phase: string; context?: string} | null}
 export function installSeasonalSummary(root: HTMLElement) {
-  return mount(root, 'inventory', 'msSeasonal', prependTo('#planningSeasonalPanel'), async (node, signal) => {
+  const hasSeasonalPage = Boolean(root.querySelector('#page-seasonal-outlook'))
+  const targetPage = hasSeasonalPage ? 'seasonal-outlook' : 'inventory'
+  const targetHost = hasSeasonalPage ? '#seasonalPanel-preparedness' : '#planningSeasonalPanel'
+  return mount(root, targetPage, 'msSeasonal', prependTo(targetHost), async (node, signal) => {
     const ew = await getJson<EW>('/api/external/early-warning', {signal})
     const steps = el('ol', 'ms-steps'); steps.setAttribute('aria-label', 'Preparation steps')
     for (const [n, t, d] of [['1 · Season', 'Where it is wettest now', ''], ['2 · Classes', 'Which disease groups rise', ''], ['3 · Need', 'Territory medicine need', ''], ['4 · Prepare', 'How MedShield should prepare', '']]) {
