@@ -1,8 +1,9 @@
 import {getJson} from './api-client'
+import {STOCK_POLICY_STATE_EVENT, type StockPolicyState} from './prescriptive-policy-panel'
 
 /**
  * Prescriptive Planning: "Next quarter at a glance" in plain language. Every figure comes live from an existing
- * gateway route (receipt forecast, quarterly range, diagnostic breakdowns, surge calendar). A failed route shows its
+ * gateway route or the current Stock Review response. A failed route shows its
  * own unavailable line; no substitute values are used. Nothing here is a purchase approval (decisions 017, 031, 032).
  */
 type Next = {period: string; forecast: number; low: number; high: number}
@@ -13,6 +14,16 @@ type Breakdowns = {
   survival: {by_early_months?: {months: number; families: number; survival_y2_pct: number | null}[]}
 }
 type Surge = {preparedness_window_months: number[]}
+type Watchlist = {
+  origin_month: string
+  target_month: string
+  families: {family: string; months_with_sales: number; recorded_sale: boolean}[]
+}
+type LargeOrders = {
+  window: {from: string; to: string}
+  totals: {large_orders: number; large_order_php: number}
+  products: {product: string; large_order_php: number; large_orders: number}[]
+}
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const QUARTERS = ['January–March', 'April–June', 'July–September', 'October–December']
@@ -55,30 +66,33 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
     </section>
     <section class="ps-section" aria-labelledby="psStockTitle">
       <header class="ps-header"><h2 id="psStockTitle">What to stock</h2></header>
-      <div class="ps-grid ps-stock-grid">
-        <article class="ps-card">
-          <p>Review stock estimates and medicines to check against current inventory.</p>
-          <div class="ps-actions">
-            ${goTab('Stock review', 'Review stock estimates')}
-            ${goTab('Medicine watchlist', 'Open medicine watchlist')}
-          </div>
+      <div class="ps-grid">
+        <article class="ps-card" id="psStock" aria-labelledby="psStockEstimateTitle">
+          <h3 id="psStockEstimateTitle">Estimated stock value</h3>
+          <div data-body aria-live="polite"><p class="ps-note">Loading stock estimates…</p></div>
+          ${goTab('Stock review', 'Review stock estimates')}
         </article>
-        <details class="ps-card" id="psNew">
-          <summary>New-product sales patterns</summary>
+        <article class="ps-card" id="psWatchlist" aria-labelledby="psWatchlistTitle">
+          <h3 id="psWatchlistTitle">Medicine watchlist</h3>
+          <div data-body><p class="ps-note">Loading the historical watchlist…</p></div>
+          ${goTab('Medicine watchlist', 'Open medicine watchlist')}
+        </article>
+        <article class="ps-card" id="psNew" aria-labelledby="psNewTitle">
+          <h3 id="psNewTitle">New-product sales patterns</h3>
           <div data-body><p class="ps-note">Loading historical evidence…</p></div>
-        </details>
+        </article>
       </div>
     </section>
-    <section class="ps-section" aria-labelledby="psImproveTitle">
-      <header class="ps-header"><h2 id="psImproveTitle">What would make this better</h2></header>
+    <section class="ps-section" aria-labelledby="psLargeTitle">
+      <header class="ps-header"><h2 id="psLargeTitle">Large-order history</h2></header>
       <div class="ps-grid">
-        <details class="ps-card" id="psData">
-          <summary>What to record for large orders</summary>
-          <div data-body>
+        <article class="ps-card" id="psLargeOrders">
+          <div data-body><p class="ps-note">Loading recorded large orders…</p></div>
+          <details>
+            <summary>What to record for large orders</summary>
             <p>Record the <strong>expected amount</strong> and <strong>delivery month</strong> for each tender or purchase order.</p>
-            <p class="ps-note">In the November 2026 study, using both fields reduced historical forecast error from about 50% to 21% in the best case. Using only the month left about 46% error.</p>
-          </div>
-        </details>
+          </details>
+        </article>
       </div>
     </section>`
   const anchor = page.querySelector('#stockPolicy') ?? page.querySelector('.planning-task-tabs')
@@ -86,6 +100,24 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
 
   const body = (id: string) => panel.querySelector<HTMLElement>(`#${id} [data-body]`)!
   const set = (id: string, html: string) => { body(id).innerHTML = html }
+  const onStockPolicy = (event: Event) => {
+    const state = (event as CustomEvent<StockPolicyState>).detail
+    if (state.status === 'loading') {
+      set('psStock', '<p class="ps-note">Loading stock estimates…</p>')
+      return
+    }
+    if (state.status !== 'ready' || !Number.isFinite(state.data.totals.order_up_to_php)) {
+      set('psStock', UNAVAILABLE)
+      return
+    }
+    const {totals, lead_days, origin_period} = state.data
+    set('psStock', totals.families > 0
+      ? `<p class="ps-value">${php(totals.order_up_to_php)}</p>
+        <p>${n0(totals.families)} ${totals.families === 1 ? 'family' : 'families'} · ${n0(lead_days)}-day lead time</p>
+        <p class="ps-note">${monthName(origin_period)} · Draft target at sales value</p>`
+      : '<p class="ps-note">No families qualified for a stock estimate.</p>')
+  }
+  page.addEventListener(STOCK_POLICY_STATE_EVENT, onStockPolicy)
   let routine = '<p class="ps-note">Loading the sales range…</p>'
   let government = ''
   const showMoney = () => set('psMoney', routine + government)
@@ -117,12 +149,12 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
         : '<p class="ps-note">Government-order scenario unavailable.</p>'
       showMoney()
 
-      const rows = (d.survival.by_early_months ?? []).filter(r => r.families > 0 && r.survival_y2_pct !== null)
+      const rows = (d.survival?.by_early_months ?? []).filter(r => r.families > 0 && r.survival_y2_pct !== null)
       const low = rows.find(r => r.months === 1), high = rows.filter(r => r.months >= 4)
       const highN = high.reduce((n, r) => n + r.families, 0), highSurv = highN ? high.reduce((n, r) => n + r.families * r.survival_y2_pct!, 0) / highN : null
-      set('psNew', low && highSurv !== null ? `<p><strong>Sold in 4 or more of its first 6 months:</strong> about ${Math.round(highSurv / 10)} in 10 still sold a year later.</p>
-        <p><strong>Sold in only 1 month:</strong> about ${Math.max(1, Math.round(low.survival_y2_pct! / 10))} in 10 still sold.</p>
-        <p class="ps-note">Historical pattern for products first sold since 2020. Use it to review new items alongside current inventory.</p>` : UNAVAILABLE)
+      set('psNew', low && highSurv !== null ? `<p><strong>${highSurv.toFixed(1)}%</strong> of ${n0(highN)} families sold in year two after selling in 4–6 of their first 6 months.</p>
+        <p><strong>${low.survival_y2_pct!.toFixed(1)}%</strong> of ${n0(low.families)} families sold in year two after selling in only 1 of their first 6 months.</p>
+        <p class="ps-note">Recorded sales · Families with a full second year of history</p>` : UNAVAILABLE)
     }).catch(() => {
       if (disposed) return
       government = '<p class="ps-note">Government-order scenario unavailable.</p>'
@@ -136,6 +168,23 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
         <p>Historical DOH and PAGASA records inform seasonal stock review.</p>
         <details><summary>How to use this window</summary><p class="ps-note">Use it to review seasonal medicines. Disease and weather signals are separate from the sales forecast.</p></details>` : UNAVAILABLE)
     }).catch(() => { if (!disposed) set('psWhen', UNAVAILABLE) })
+
+    getJson<Watchlist>('/api/sales/medicine-watchlist', {signal}).then(w => { if (disposed) return
+      set('psWatchlist', w.families.length ? `<p><strong>${monthName(w.target_month)} replay</strong> · Ranked through ${monthName(w.origin_month)}</p>
+        <ol class="ps-data-list">${w.families.slice(0, 3).map(f => `<li><strong>${esc(f.family)}</strong>
+          <span>${n0(f.months_with_sales)}/6 prior months · ${f.recorded_sale ? 'Sold again' : 'No sale recorded'}</span></li>`).join('')}</ol>`
+        : '<p class="ps-note">No families in the historical watchlist.</p>')
+    }).catch(() => { if (!disposed) set('psWatchlist', UNAVAILABLE) })
+
+    getJson<LargeOrders>('/api/sales/large-order-products', {signal}).then(d => { if (disposed) return
+      const t = d.totals
+      set('psLargeOrders', `<p class="ps-value">${php(t.large_order_php)} <span>in recorded large orders</span></p>
+        <p><strong>${n0(t.large_orders)} orders</strong> · ${monthName(d.window.from)}–${monthName(d.window.to)}</p>
+        ${d.products.length ? `<h3>Top products by large-order value</h3>
+          <ol class="ps-data-list">${d.products.slice(0, 3).map(p => `<li><strong>${esc(p.product)}</strong>
+            <span>${php(p.large_order_php)} · ${n0(p.large_orders)} ${p.large_orders === 1 ? 'order' : 'orders'}</span></li>`).join('')}</ol>`
+          : '<p class="ps-note">No products qualified for the large-order ranking.</p>'}`)
+    }).catch(() => { if (!disposed) set('psLargeOrders', UNAVAILABLE) })
   }
 
   const onClick = (event: Event) => {
@@ -154,5 +203,5 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
   panel.addEventListener('click', onClick)
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
   if (page.classList.contains('active')) load()
-  return () => { disposed = true; controller.abort(); panel.removeEventListener('click', onClick); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
+  return () => { disposed = true; controller.abort(); page.removeEventListener(STOCK_POLICY_STATE_EVENT, onStockPolicy); panel.removeEventListener('click', onClick); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
 }

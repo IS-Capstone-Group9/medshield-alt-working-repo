@@ -10,7 +10,7 @@ test.describe('Mapped Client Reference Directory E2E Suite', () => {
   test('Client Reference Registry renders in Area Prioritization with search, filtering, and pagination', async ({ page }) => {
     // 1. Navigate to Area Prioritization
     await page.locator('.nav-item', { hasText: 'Sales by Area' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Area Prioritization');
+    await expect(page.locator('#topbar-title')).toHaveText('Sales by Area');
 
     // 2. Verify Client Reference Section exists below Area Prioritization
     await expect(page.locator('#areaMappingDetails')).not.toHaveAttribute('open', '');

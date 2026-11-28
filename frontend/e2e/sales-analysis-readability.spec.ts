@@ -16,10 +16,14 @@ for (const width of [1440, 1024, 390]) {
       return {
         bar: [bar.backgroundColor, bar.borderRadius, bar.borderTopWidth, bar.padding],
         active: [active.backgroundColor, active.borderRadius, active.color],
-        title: getComputedStyle(document.querySelector('#salesGrowthTitle')!).fontSize,
+        scope: getComputedStyle(document.querySelector('#salesGrowthScope')!).fontSize,
       }
     })
-    await expect(page.locator('#salesGrowthTitle')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Sales Analysis', exact: true, level: 1 })).toHaveCount(1)
+    await expect(page.locator('#topbar-title')).toHaveCSS('font-family', /League Spartan|leagueSpartan/i)
+    await expect(page.locator('#salesGrowthHeader')).toHaveCSS('border-left-width', '4px')
+    await expect(page.locator('.dashboard-scope-label:visible')).toHaveText('Sales period')
+    await expect(page.locator('#salesGrowthTitle')).toHaveCount(0)
     const trendStyles = await sharedStyles()
     for (const tab of ['trend', 'growth', 'seasonality', 'external', 'diagnostics', 'so1']) {
       await page.locator(`[data-sales-output-tab="${tab}"]`).click()
@@ -44,10 +48,12 @@ for (const width of [1440, 1024, 390]) {
         await expect(panel.locator('#so1Area')).toBeVisible()
       }
       if (tab === 'external') {
+        await expect(page.locator('.dashboard-scope-label:visible')).toHaveText('Study scope')
         await expect(page.locator('#salesGrowthScope')).toContainText('Separate study controls')
         await expect(page.getByRole('heading', { name: 'Disease & weather', exact: true })).toHaveCount(1)
       }
       if (tab === 'seasonality') await expect(page.locator('#salesGrowthScope')).toContainText('Independent of date filters')
+      if (tab === 'diagnostics') await expect(page.locator('.dashboard-scope-label:visible')).toHaveText('Comparison scope')
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       await page.screenshot({ path: info.outputPath(`${tab}-${width}.png`), fullPage: true })
     }

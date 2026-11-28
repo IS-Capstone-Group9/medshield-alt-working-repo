@@ -100,7 +100,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   }
 
   /* ---------- header: title, status line and filters ---------- */
-  let titleBackup = '', topbarBackup = '', filtersHome: Array<() => void> = []
+  let topbarBackup = '', filtersHome: Array<() => void> = []
   // Keep the existing selects as state adapters, with visible button choices instead of dropdowns.
   const syncFilterButtons = () => {
     for (const select of root.querySelectorAll<HTMLSelectElement>('#filterBar select')) {
@@ -165,7 +165,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
         select.value = b.dataset.g!; select.dispatchEvent(new Event('change', { bubbles: true }))
       })
       actions.prepend(group); group.append(seg)
-      actions.prepend(h('p', { id: 'ovmFilterSummary', class: 'ovm-summary', hidden: '' }))
+      heading?.append(h('p', { id: 'ovmFilterSummary', class: 'ovm-summary', hidden: '' }))
       // Picking Custom needs the date inputs, which live in the Filters panel
       document.getElementById('descriptivePeriodSelect')?.addEventListener('change', event => {
         if ((event.target as HTMLSelectElement).value === 'custom' && data.active) { const open = document.getElementById('overviewFiltersButton') as HTMLButtonElement | null; if (open?.getAttribute('aria-expanded') !== 'true') open?.click() }
@@ -186,7 +186,6 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     page.dataset.overviewInterval = interval
     const topbar = root.querySelector<HTMLElement>('#topbar-title')
     if (topbar && topbar.textContent !== 'Overview') { topbarBackup ||= topbar.textContent || ''; topbar.textContent = 'Overview' }
-    const title = document.getElementById('overviewWelcomeHeading'); if (title && title.textContent !== 'Sales overview') { titleBackup ||= title.textContent || ''; title.textContent = 'Sales overview' }
     if (ensureHeader()) placeFilters()
     // existing sector section and history charts live inside the Monthly layout while it is active
     const sector = document.getElementById('overviewSectorComparison')
@@ -218,7 +217,6 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     box?.remove()
     while (moved.length) moved.pop()!()
     filtersHome.forEach(undo => undo()); filtersHome = []
-    const title = document.getElementById('overviewWelcomeHeading'); if (title && titleBackup) { title.textContent = titleBackup }
     const topbar = root.querySelector<HTMLElement>('#topbar-title')
     if (topbar?.textContent === 'Overview' && topbarBackup) topbar.textContent = topbarBackup
     const group = $('#ovmFilterGroup'), seg = $('#ovmInterval'), actions = $('#overviewPageHeader .overview-page-actions')

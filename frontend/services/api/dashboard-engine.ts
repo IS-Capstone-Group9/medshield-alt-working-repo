@@ -7,6 +7,7 @@ import { FORECAST_VALIDATION_SCRIPT } from './forecast-validation-runtime'
 import { PREDICTIVE_RESEARCH_SCRIPT } from './predictive-research-runtime'
 import { SALES_SECTORS_SCRIPT } from './sales-sectors-runtime'
 import { MEDSHIELD_SCRIPT } from '@/lib/medshieldReference'
+import { DASHBOARD_PAGE_LABELS } from './dashboard-navigation'
 import { SALES_DIAGNOSTICS_SCRIPT } from './sales-diagnostics-runtime'
 import { SALES_HEATMAP_SCRIPT } from './sales-heatmap-runtime'
 import { patchOverviewMonthlyChart } from './overview-monthly-runtime'
@@ -139,8 +140,8 @@ const PAGE_META`,
       /const MOCK_TOP_PRODUCTS = \[[\s\S]*?\n\];\nconst MOCK_MONTHLY/,
       'const MOCK_TOP_PRODUCTS = [];\nconst MOCK_MONTHLY',
     )
-    .replace("data: ['Data Upload', 'CSV and JSON sources for dashboard updates']", "data: ['Databricks Source', 'Live Gold provenance and ingestion policy']")
-    .replace("overview: ['Executive Overview', 'Demand baseline, forecast, and actions']", "overview: ['Recorded sales overview', 'Sales, profit and coverage']")
+    .replace(/const PAGE_META = \{[\s\S]*?\n\};/,
+      () => `const PAGE_META = ${JSON.stringify(Object.fromEntries(Object.entries(DASHBOARD_PAGE_LABELS).map(([page, label]) => [page, [label, '']])))};`)
     .replace(/window\.([a-zA-Z0-9_]+)\s*=\s*\1;?/g, "if (typeof $1 !== 'undefined') window.$1 = $1;")
     .replace("window.addEventListener('DOMContentLoaded', async () => {", `(async () => {\n${globalHandlerBridge}\n`)
     .replaceAll("'#335F78'", "dashboardThemeColor('--chart-label', '#335F78')")

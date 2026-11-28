@@ -482,13 +482,10 @@ function renderOverviewHeader(summary, selectedMonths) {
   if (!header) {
     header = document.createElement('header');
     header.id = 'overviewPageHeader';
-    header.className = 'overview-page-header';
-    let title = document.getElementById('overviewWelcomeHeading');
-    if (!title) { title = document.createElement('h1'); title.id = 'overviewWelcomeHeading'; title.textContent = 'Recorded sales overview'; }
-    title.classList.remove('overview-welcome'); title.classList.add('overview-page-title');
+    header.className = 'overview-page-header dashboard-scope-toolbar';
     const scope = document.createElement('p'); scope.id = 'overviewScopeSummary'; scope.className = 'overview-scope-summary';
     scope.setAttribute('aria-live', 'polite'); scope.setAttribute('aria-label', 'Active filters');
-    const heading = document.createElement('div'); heading.className = 'overview-page-heading'; heading.append(title, scope);
+    const heading = document.createElement('div'); heading.className = 'overview-page-heading'; heading.append(scope);
     const actions = document.createElement('div'); actions.className = 'overview-page-actions';
     const button = document.createElement('button'); button.type = 'button'; button.id = 'overviewFiltersButton'; button.className = 'overview-filters-button';
     button.setAttribute('aria-controls', 'filterBar'); button.setAttribute('aria-expanded', 'false');

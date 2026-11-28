@@ -41,6 +41,24 @@ test('Yearly has a full-width line, annual sums, missing-year gap and a YTD labe
   await page.screenshot({path:test.info().outputPath('yearly-desktop.png'), fullPage:true})
 })
 
+test('Overview scope and chart fit a desktop screen with one page title', async ({page}) => {
+  await open(page, 1882)
+  await page.setViewportSize({ width: 1882, height: 901 })
+  await expect(page.getByRole('heading', { name: 'Overview', exact: true, level: 1 })).toHaveCount(1)
+  await expect(page.getByRole('heading', { name: 'Sales overview', exact: true })).toHaveCount(0)
+  const scope = page.locator('.overview-page-heading #ovmFilterSummary')
+  await expect(scope).toBeVisible()
+  await expect(page.locator('#ovmStatus')).toBeVisible()
+
+  const scopeBounds = (await scope.boundingBox())!
+  const chartBounds = (await page.locator('#ovmChartWrap').boundingBox())!
+  const kpiBounds = (await page.locator('#ovmKpis').boundingBox())!
+  expect(scopeBounds.y + scopeBounds.height).toBeLessThan(kpiBounds.y)
+  expect(kpiBounds.height).toBeLessThan(135)
+  expect(chartBounds.y + chartBounds.height).toBeLessThanOrEqual(901)
+  await page.screenshot({ path: test.info().outputPath('sales-overview-desktop.png') })
+})
+
 test('one selected measure uses existing annual profit and weighted margin', async ({page}) => {
   await open(page)
   await page.locator('#ovmMeasure [data-m="profit"]').click()

@@ -22,7 +22,7 @@ const chartInfo = (page: Page, id: string) => page.evaluate(chartId => {
 test('Growth shows comparable KPIs and two full-width charts before optional breakdowns', async ({ page }) => {
   await openGrowth(page, 1440)
   await expect(page.locator('#salesGrowthScope')).not.toContainText('ontracts')
-  await expect(page.locator('#salesGrowthApproval')).toHaveText('Approval pending')
+  await expect(page.locator('.data-freshness-bar')).toContainText('Approval pending')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#page-revenue > .kpi-grid')).toBeHidden()
   await expect(page.locator('#salesGrowthOverview')).toBeVisible()
@@ -110,12 +110,13 @@ test('phone layout stacks breakdowns, keeps axis labels apart and has no page ov
   await page.screenshot({ path: test.info().outputPath('growth-390.png'), fullPage: true })
 })
 
-test('every Sales Diagnostics tab has the compact header; Growth sections stay Growth-only', async ({ page }) => {
+test('Sales Analysis shares the scope toolbar across tabs; Growth sections stay Growth-only', async ({ page }) => {
   await openGrowth(page, 1440)
-  await expect(page.locator('#salesGrowthTitle')).toHaveText('Growth & margin')
+  await expect(page.getByRole('heading', {name: 'Sales Analysis', level: 1, exact: true})).toHaveCount(1)
+  await expect(page.locator('#salesGrowthTitle')).toHaveCount(0)
   await page.locator('[data-sales-output-tab="trend"]').first().click()
   await expect(page.locator('#salesGrowthHeader')).toBeVisible()
-  await expect(page.locator('#salesGrowthTitle')).toHaveText('Sales performance')
+  await expect(page.locator('#salesGrowthScope')).not.toBeEmpty()
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#salesGrowthBreakdowns')).toHaveCount(0)
   await expect(page.locator('#salesGrowthExports .analytics-output-hub__menu')).toHaveCount(1)

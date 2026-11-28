@@ -44,12 +44,30 @@ test('inventory outlook leads with source values and opens the relevant tasks', 
     '/api/sales/quarterly-range': { routine: { next: { quarter: '2026Q4', low_php: 15600000, high_php: 36800000 } } },
     '/api/sales/surge-preparedness': { preparedness_window_months: Array.from({ length: 11 }, (_, i) => i + 2) },
     '/api/sales/prescriptive-policy': stock,
+    '/api/sales/medicine-watchlist': {
+      origin_month: '2026-08', target_month: '2026-09',
+      families: [{ family: 'SYNTHETIC WATCH FAMILY', months_with_sales: 5, recorded_sale: false }],
+      evaluation: { first_target: '2026-09', last_target: '2026-09', hits: 0, baseline_hits: 0, slots: 1, eligible_sellers: 1 },
+    },
+    '/api/sales/diagnostic-breakdowns': { survival: { by_early_months: [
+      { months: 1, families: 8, survival_y2_pct: 0 },
+      { months: 4, families: 10, survival_y2_pct: 50 },
+      { months: 5, families: 20, survival_y2_pct: 80 },
+    ] } },
+    '/api/sales/large-order-products': {
+      window: { from: '2020-01', to: '2026-09' },
+      totals: { large_orders: 3, large_order_php: 2500000, months_with_large_order: 2, months: 81, top_products_share_pct: 60 },
+      products: [{ product: 'SYNTHETIC LARGE ORDER ITEM', large_order_php: 1500000, large_orders: 2, share_of_product_sales_pct: null,
+        months_with_large_order: 2, main_buyer_label: 'Government', main_buyer_share_pct: 100, last_large_order_month: '2026-09' }],
+      notes: { use: 'Fixture', limits: 'Fixture' },
+    },
   })
+  await page.route(url => url.pathname.endsWith('/prescriptive-policy') && url.searchParams.get('lead_days') === '30', route => route.fulfill({ status: 503 }))
   await page.locator('[data-dashboard-page="inventory"]').click()
   await page.setViewportSize({ width: 955, height: 830 })
   const outlook = page.locator('#planningSummary')
   await expect(outlook.getByRole('heading', { level: 2 })).toHaveText([
-    'Next quarter at a glance', 'What to stock', 'What would make this better',
+    'Next quarter at a glance', 'What to stock', 'Large-order history',
   ])
   const headers = outlook.locator('.ps-header')
   await expect(headers.nth(0)).toHaveCSS('background-color', 'rgb(15, 42, 68)')
@@ -69,6 +87,16 @@ test('inventory outlook leads with source values and opens the relevant tasks', 
   await expect(outlook.locator('#psMoney .ps-value')).toHaveText('₱15.6M–₱36.8M')
   await expect(outlook.locator('#psWhen .ps-value')).toHaveText('February–December')
   await expect(outlook.getByText('Government-order scenario unavailable.')).toBeVisible()
+  await expect(outlook.locator('#psStock .ps-value')).toHaveText('₱1,200')
+  await expect(outlook.locator('#psStock')).toContainText('1 family · 14-day lead time')
+  await expect(outlook.locator('#psWatchlist')).toContainText('September 2026 replay · Ranked through August 2026')
+  await expect(outlook.locator('#psWatchlist')).toContainText('SYNTHETIC WATCH FAMILY')
+  await expect(outlook.locator('#psWatchlist')).toContainText('5/6 prior months · No sale recorded')
+  await expect(outlook.locator('#psNew')).toContainText('70.0% of 30 families')
+  await expect(outlook.locator('#psNew')).toContainText('0.0% of 8 families')
+  await expect(outlook.locator('#psLargeOrders')).toContainText('₱2.5M in recorded large orders')
+  await expect(outlook.locator('#psLargeOrders')).toContainText('3 orders · January 2020–September 2026')
+  await expect(outlook.locator('#psLargeOrders')).toContainText('SYNTHETIC LARGE ORDER ITEM')
   await page.screenshot({ path: info.outputPath('inventory-outlook-desktop.png'), animations: 'disabled' })
   await outlook.getByText('Monthly estimate and past error').click()
   await expect(outlook.getByText('October 2026: about 110 deliveries (83–140).')).toBeVisible()
@@ -84,6 +112,12 @@ test('inventory outlook leads with source values and opens the relevant tasks', 
   await page.getByRole('tab', { name: 'Stock review', exact: true }).click()
   await outlook.getByRole('button', { name: 'Review stock estimates' }).click()
   await expect(page.locator('#stockPolicy')).toBeVisible()
+  await page.locator('#stockPolicyLead').selectOption('30')
+  await expect(outlook.locator('#psStock')).toContainText('Data unavailable right now.')
+  await expect(outlook.locator('#psStock .ps-value')).toHaveCount(0)
+  await expect(outlook.locator('#psLargeOrders')).toContainText('₱2.5M')
+  await page.locator('#stockPolicyLead').selectOption('14')
+  await expect(outlook.locator('#psStock .ps-value')).toHaveText('₱1,200')
   await page.setViewportSize({ width: 390, height: 844 })
   await checkHeadingAlignment()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)

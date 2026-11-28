@@ -13,45 +13,76 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  width: min(100%, 320px);
   text-align: center;
 }
 
 .dashboard-loading-logo {
   display: block;
-  width: 112px;
-  height: 112px;
-  animation: dashboard-logo-pulse 1.8s ease-in-out infinite alternate;
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  animation: dashboard-logo-pulse 2.8s ease-in-out infinite;
+}
+
+.dashboard-loading-brand {
+  margin-top: 4px;
+  color: #52697c;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.dashboard-loading-progress {
+  width: 160px;
+  height: 3px;
+  margin: 28px 0 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4ebf1;
+}
+
+.dashboard-loading-progress::after {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: #126da1;
+  animation: dashboard-loading-sweep 1.8s ease-in-out infinite;
 }
 
 @keyframes dashboard-logo-pulse {
-  from {
-    transform: scale(.96);
-    filter: drop-shadow(0 2px 3px rgb(18 59 93 / 12%));
-  }
-  to {
-    transform: translateY(-4px) scale(1.06);
-    filter: drop-shadow(0 6px 7px rgb(18 59 93 / 25%));
-  }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(.96); opacity: .8; }
+}
+
+@keyframes dashboard-loading-sweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(330%); }
 }
 
 .dashboard-loading-title {
   color: #123b5d;
-  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-league-spartan), var(--font-inter), sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .dashboard-loading-sub {
   color: #52697c;
-  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-family: var(--font-inter), sans-serif;
   font-size: 13px;
   line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-loading-logo { animation: none; }
+  .dashboard-loading-logo,
+  .dashboard-loading-progress::after { animation: none; }
+  .dashboard-loading-progress::after { margin-inline: auto; }
 }
 /* One spacing and text scale for shared layout. Panel-specific rules migrate as they are touched. */
 :root {
@@ -2849,16 +2880,7 @@ body.nav-collapsed .nav-evidence-label {
   margin-block: var(--space-3);
 }
 
-#page-inventory > .analytics-output-hub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: var(--space-2) var(--space-4);
-}
 
-#page-inventory > .analytics-output-hub > .analytics-output-hub__heading { grid-area: 1 / 2; }
-#page-inventory > .analytics-output-hub > .analytics-output-hub__help { grid-area: 1 / 1; margin: 0; }
-#page-inventory > .analytics-output-hub .analytics-output-hub__menu-panel { left: auto; right: 0; }
 
 #planningSummary {
   display: grid;
@@ -2900,11 +2922,6 @@ body.nav-collapsed .nav-evidence-label {
   padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
-#planningSummary .ps-stock-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  align-items: start;
-}
-
 #planningSummary .ps-card {
   min-width: 0;
   padding: var(--space-4);
@@ -2914,7 +2931,7 @@ body.nav-collapsed .nav-evidence-label {
 }
 
 #planningSummary .ps-card h3 { margin: 0; color: var(--text-primary); font-size: var(--text-lg); }
-#planningSummary .ps-stock-grid > .ps-card > p:first-child { margin-top: 0; }
+#planningSummary #psLargeOrders h3 { margin-block-start: var(--space-3); }
 
 #planningSummary p {
   margin: var(--space-2) 0 0;
@@ -2939,7 +2956,19 @@ body.nav-collapsed .nav-evidence-label {
 #planningSummary .ps-card details { margin-top: var(--space-3); }
 #planningSummary summary { color: var(--text-primary); cursor: pointer; font-weight: 650; }
 
-#planningSummary .ps-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+#planningSummary .ps-data-list {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 1.5em;
+  font-size: var(--text-md);
+}
+
+#planningSummary .ps-data-list li {
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+#planningSummary .ps-data-list li + li { border-top: 1px solid var(--border); }
+#planningSummary .ps-data-list span { display: block; color: var(--text-secondary); }
 
 #planningSummary .ps-action {
   min-height: 40px;
@@ -3043,43 +3072,11 @@ body.nav-collapsed .nav-evidence-label {
   #page-inventory .planning-card { padding: var(--space-4); }
 }
 
-@media (max-width: 450px) {
-  #page-inventory > .analytics-output-hub { padding: var(--space-3); column-gap: var(--space-2); }
-  #page-inventory > .analytics-output-hub .analytics-output-hub__menu > summary { padding-inline: var(--space-2); }
-}
-
 @media (max-width: 640px) {
   #page-inventory .planning-task-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 #page-forecast [hidden] { display: none !important; }
-
-/* Minimalist v3 header integration: eliminate empty top space above the reading guide */
-#page-forecast > .analytics-output-hub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  margin: 0 0 var(--space-3);
-  padding: 12px 18px;
-  border: 1px solid #d8e0ea;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: none;
-}
-#page-forecast > .analytics-output-hub > .analytics-output-hub__heading { grid-area: 1 / 2; }
-#page-forecast > .analytics-output-hub > .analytics-output-hub__help { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; }
-#page-forecast > .analytics-output-hub .analytics-output-hub__menu > summary {
-  min-height: 36px;
-  padding: 6px 13px;
-  border: 1px solid #112233;
-  border-radius: 8px;
-  background: #112233 !important;
-  color: #ffffff !important;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-#page-forecast > .analytics-output-hub .analytics-output-hub__menu-panel { left: auto; right: 0; }
 
 #page-forecast .forecast-workspace {
   --forecast-ink: #112233;
@@ -3928,16 +3925,6 @@ body.nav-collapsed .nav-evidence-label {
   }
 }
 
-@media (max-width: 700px) {
-  #page-forecast > .analytics-output-hub {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 12px 14px;
-  }
-  #page-forecast > .analytics-output-hub > .analytics-output-hub__heading { grid-area: auto; justify-content: flex-start; }
-  #page-forecast > .analytics-output-hub > .analytics-output-hub__help { grid-area: auto; }
-  #page-forecast > .analytics-output-hub .analytics-output-hub__menu-panel { left: 0; right: auto; }
-}
-
 @media (max-width: 600px) {
   #page-forecast .forecast-workspace .forecast-hero-grid,
   #page-forecast .forecast-inline-strip { grid-template-columns: minmax(0, 1fr); }
@@ -4058,10 +4045,6 @@ body.nav-collapsed .nav-evidence-label {
   gap: var(--space-3) var(--space-5); margin: 0 0 var(--space-4);
 }
 #overviewPageHeader .overview-page-heading { min-width: 0; flex: 1 1 320px; }
-#overviewPageHeader .overview-page-title {
-  margin: 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; font-weight: 800;
-  letter-spacing: -0.015em; color: var(--text-primary);
-}
 #overviewPageHeader .overview-scope-summary { margin: var(--space-2) 0 0; font-size: 15px; line-height: 1.45; color: var(--text-primary); }
 #overviewPageHeader .overview-page-actions { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-3); }
 .medshield-root .content #overviewFiltersButton {
@@ -4152,13 +4135,11 @@ body.nav-collapsed .nav-evidence-label {
 #overviewSectorComparison .overview-comparison-footer details[open] { flex-basis: 100%; }
 #overviewSectorComparison .overview-comparison-footer .diagnostic-controls { margin: 0 0 0 auto !important; }
 
-.medshield-root .content #overviewPageHeader .overview-page-title { font-size: clamp(26px, 3.2vw, 38px) !important; line-height: 1.12 !important; font-weight: 800 !important; }
 .medshield-root .content #overviewSectorComparison button.contribution-row { height: auto !important; min-height: 56px !important; padding-block: var(--space-3) !important; }
 #overviewSectorComparison .overview-comparison-footer details { margin: 0 !important; }
 
 /* Phone: keep the first screen leading with results (compact header, takeaway and KPI strip). */
 @media (max-width: 540px) {
-  .medshield-root .content #overviewPageHeader .overview-page-title { font-size: 22px !important; }
   #overviewPageHeader { gap: var(--space-2); margin-bottom: var(--space-3); }
   #overviewPageHeader .overview-scope-summary { margin-top: var(--space-1); font-size: 13px; }
   .medshield-root .content #overviewFiltersButton { height: 38px !important; min-height: 38px !important; padding: 0 var(--space-4) !important; font-size: 14px; }
@@ -4171,7 +4152,6 @@ body.nav-collapsed .nav-evidence-label {
 }
 @media (max-width: 540px) {
   /* The topbar already names the page on phones; keep the heading for assistive technology only. */
-  .medshield-root .content #overviewPageHeader .overview-page-title { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #overviewPageHeader .overview-scope-summary { margin-top: 0; }
   #page-overview .overview-kpi-matched { display: none; }
 }
@@ -4225,15 +4205,10 @@ body.nav-collapsed .nav-evidence-label {
 
 #salesGrowthHeader {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4);
-  margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4);
-  background: var(--bg-surface, #fff); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-xs);
+  margin: 0 0 var(--space-4); box-shadow: var(--shadow-xs);
 }
 #salesGrowthHeader .sales-growth-header__text { min-width: 0; flex: 1 1 260px; }
-.medshield-root .content #salesGrowthTitle { margin: 0; font-size: 18px !important; line-height: 1.25; font-weight: 800; color: #0F2A44; }
-#salesGrowthScope { margin: 2px 0 0; font-size: 13px; color: var(--text-secondary); }
 #salesGrowthHeader .sales-growth-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-#salesGrowthHeader .sales-growth-approval { margin: 0; padding: 4px 9px; border-radius: 5px; background: #fff0cc; color: #694400; font-size: 12px; font-weight: 650; }
-#salesGrowthHeader .sales-growth-approval[data-state="approved"] { background: #d7f0e1; color: #205641; }
 .medshield-root .content #salesGrowthFilters {
   display: inline-flex; align-items: center; gap: 6px; height: 38px !important; min-height: 38px !important; padding: 0 var(--space-4) !important;
   border: 1.5px solid #1E4E8C; border-radius: 8px; background: var(--bg-surface, #fff); color: #1E4E8C; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
@@ -4322,7 +4297,6 @@ body.nav-collapsed .nav-evidence-label {
 .content[data-sales-growth="active"] #salesSupportingEvidence > details[open] { flex-basis: 100%; }
 
 @media (max-width: 600px) {
-  #salesGrowthHeader { padding: var(--space-3); }
   .sales-growth-breakdown-grid { grid-template-columns: minmax(0, 1fr); }
   .content[data-sales-growth="active"] [data-sales-growth-chart],
   .content[data-sales-growth="active"] #salesMarginDetails,
@@ -5336,14 +5310,66 @@ body.nav-collapsed .nav-evidence-label {
   #page-revenue .sales-feature-pair { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Sales Analysis: one spacing and reading hierarchy across all analytical tabs. */
+/* Shared dashboard title, source strip, and page controls. */
+.medshield-root .topbar #topbar-title {
+  font-family: var(--font-league-spartan, 'League Spartan'), var(--font-inter, system-ui), sans-serif !important;
+  font-size: clamp(24px, 2vw, 30px) !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.025em;
+}
+.medshield-root .data-freshness-bar {
+  gap: 8px 16px;
+  padding: 8px 24px !important;
+  background: var(--bg-elevated) !important;
+  font-size: 12px !important;
+}
+.medshield-root .data-freshness-bar > div:first-child {
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e4eef8;
+  color: #214e76;
+  font-weight: 650;
+}
+.medshield-root[data-financial-publication="approved"] .data-freshness-bar > div:first-child {
+  background: #dcefe6;
+  color: #176047;
+}
+.medshield-root .data-freshness-bar > details > summary {
+  display: list-item;
+  padding: 4px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.medshield-root .content .dashboard-scope-toolbar {
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid #2f6db5;
+  border-radius: var(--radius-md);
+}
+.dashboard-scope-toolbar .dashboard-scope-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+.medshield-root .content .dashboard-scope-toolbar .dashboard-scope-value {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 700;
+  line-height: 1.35 !important;
+  font-variant-numeric: tabular-nums;
+}
 .medshield-root .content:has(#page-revenue.active) { padding: 24px !important; }
 #page-revenue { --sales-gap: 20px; --sales-inset: 20px; min-width: 0; }
 .medshield-root .content #page-revenue :is(.chart-card, .kpi-card) {
   padding: var(--sales-inset) !important; background: #fff; border: 1px solid #d5dee9;
   border-radius: 10px; box-shadow: none !important; min-width: 0;
 }
-#salesGrowthHeader { padding: 16px 20px; background: #fff; border-color: #d5dee9; margin-bottom: var(--space-4); }
 #page-revenue > .kpi-grid { gap: 16px !important; margin: 0 0 20px !important; align-items: stretch; }
 #page-revenue > .kpi-grid > .kpi-card { display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 0; }
 .medshield-root .content #page-revenue > .kpi-grid .kpi-value { font-size: clamp(22px, 2vw, 28px) !important; line-height: 1.2; margin: 0 !important; font-variant-numeric: tabular-nums; }
@@ -5385,9 +5411,10 @@ body.nav-collapsed .nav-evidence-label {
   #page-revenue :is([data-sales-growth-chart], #salesMarginDetails) > .sales-card-details { margin-top: auto; padding-top: 8px; }
 }
 @media (max-width: 600px) {
+  .medshield-root .data-freshness-bar { padding-inline: 16px !important; }
+  .medshield-root .content .dashboard-scope-toolbar { padding: 12px 14px; }
   .medshield-root .content:has(#page-revenue.active) { padding: 16px !important; }
   #page-revenue { --sales-gap: 16px; --sales-inset: 16px; }
-  #salesGrowthHeader { padding: 16px; }
   #salesGrowthHeader .sales-growth-header__actions { width: 100%; gap: 8px; }
   .medshield-root .content #page-revenue > .kpi-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
   .medshield-root .content #page-revenue > .kpi-grid > .kpi-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; }
@@ -5517,7 +5544,6 @@ body.nav-collapsed .nav-evidence-label {
 #page-overview .overview-decision-kpis #overviewObservationCoverageNote .overview-kpi-detail { display: none; }
 @media (min-width: 1101px) {
   .medshield-root .content #overviewPageHeader { margin-bottom: var(--space-2); gap: var(--space-2) var(--space-4); }
-  .medshield-root .content #overviewPageHeader .overview-page-title { font-size: clamp(24px, 2.1vw, 32px) !important; }
   #overviewPageHeader .overview-scope-summary { margin-top: 2px; font-size: 14px; }
   .medshield-root .content #overviewPageHeader :is(.overview-export-button, #overviewFiltersButton) { height: 38px !important; min-height: 38px !important; font-size: 14px; }
   #page-overview .overview-decision-kpis .kpi-card { padding: var(--space-2) var(--space-4) !important; gap: 2px; }
@@ -5895,14 +5921,12 @@ body.nav-hidden .sidebar-backdrop {
 
 /* ===== Monthly Overview (21 Nov 2026). Active only while #page-overview carries data-overview-interval="monthly". ===== */
 #page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"]) > :is(.overview-decision-kpis, #overviewTrendComparison, #overviewAnalyticsDetails, #overviewSectorDetails, #overviewCompactCards) { display: none !important; }
-#page-overview.active > #overviewMonthly { grid-column: 1 / -1; order: 0; display: grid; gap: 20px; min-width: 0; }
+#page-overview.active > #overviewMonthly { grid-column: 1 / -1; order: 0; display: grid; gap: var(--overview-gap); min-width: 0; }
 
 /* Header: title with filters on one row; short status line under the title */
 .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader { align-items: flex-end; gap: 16px 32px; margin-bottom: 20px; }
 .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewScopeSummary,
 .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewApprovalStatus { display: none; }
-.medshield-root .content #overviewPageHeader .overview-page-title { }
-.content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader .overview-page-title { font-size: clamp(30px, 2.9vw, 40px) !important; line-height: 1.1 !important; }
 .ovm-status-line { display: none; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; font-size: 16px; color: #51647A; }
 .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) .ovm-status-line { display: flex; }
 .ovm-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #FCEFC7; color: #7A4B00; font-size: 14px; font-weight: 700; }
@@ -6050,8 +6074,6 @@ body.nav-hidden .sidebar-backdrop {
   .ovm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  #page-overview.active > #overviewMonthly { gap: 16px; }
-  .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader .overview-page-title { font-size: 30px !important; }
   .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) .overview-page-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
   .ovm-summary { text-align: left; flex-basis: 100%; }
   .ovm-kpis { gap: 12px; } .ovm-kpi { padding: 14px 16px; }
@@ -6084,7 +6106,6 @@ body.nav-hidden .sidebar-backdrop {
 @media (max-width: 1100px) { .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader { flex-wrap: wrap; } .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader .overview-page-actions { flex: 1 1 100%; justify-content: flex-start; } .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #ovmFilterGroup { justify-content: flex-start; } }
 @media (min-width: 1101px) { .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader .overview-page-actions { flex: 0 0 660px; width: 660px; } .ovm-filters .dashboard-filter-field select { min-width: 164px !important; } }
 @media (max-width: 700px) {
-  .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader .overview-page-title { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip-path: none !important; white-space: normal !important; }
   .content:has(#page-overview:is([data-overview-interval="monthly"], [data-overview-interval="yearly"])) #overviewPageHeader { gap: 8px; }
 }
 @media (max-width: 700px) {
@@ -6125,12 +6146,6 @@ body.nav-hidden .sidebar-backdrop {
   margin-bottom: var(--overview-gap);
   gap: 16px 24px;
   align-items: center;
-}
-.medshield-root .content #overviewPageHeader .overview-page-title {
-  font-size: clamp(24px, 2.1vw, 32px) !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.025em;
 }
 .medshield-root .content #overviewPageHeader .overview-scope-summary {
   margin-top: 8px;
@@ -6229,16 +6244,6 @@ body.nav-hidden .sidebar-backdrop {
     --overview-inset: 16px;
     padding: 16px !important;
   }
-  .medshield-root .content #overviewPageHeader .overview-page-title {
-    position: static !important;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-    font-size: 24px !important;
-  }
   .medshield-root .content #page-overview #mgmtSummary :is(.ms-strip, .ms-card) { padding: 16px; }
   .medshield-root .content #page-overview .overview-decision-kpis .kpi-value { font-size: 21px !important; }
 }
@@ -6270,11 +6275,40 @@ body.nav-hidden .sidebar-backdrop {
 .medshield-root .content .overview-filter-choices button:focus-visible { outline: 3px solid #f4be47; outline-offset: 2px; }
 .medshield-root .content .overview-filter-choices button:disabled { opacity: .5; cursor: not-allowed; }
 .content:has(#page-overview[data-overview-interval]) #filterBar .dashboard-filter-field { flex: 1 1 280px; min-width: 0; }
-.content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-actions { flex: 0 1 440px !important; width: auto !important; align-items: flex-end; gap: 12px; }
+.medshield-root .content:has(#page-overview.active[data-overview-interval]) {
+  --overview-gap: 14px;
+  max-width: 1480px;
+  padding-block-start: 16px !important;
+}
+.medshield-root .content:has(#page-overview.active[data-overview-interval]) #overviewPageHeader {
+  align-items: flex-start;
+  gap: 12px 20px;
+}
+.content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-actions { flex: 0 1 auto !important; width: auto !important; align-items: flex-end; gap: 8px; }
 .content:has(#page-overview[data-overview-interval]) #ovmFilterGroup { flex: 0 0 auto; justify-content: flex-end; }
-.content:has(#page-overview[data-overview-interval]) #ovmFilterSummary { font-size: 13px; font-weight: 500; line-height: 1.5; }
-.medshield-root .content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-title { font-size: clamp(24px, 2.1vw, 32px) !important; }
-#page-overview .ovm-kpi { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: 8px; }
+.content:has(#page-overview[data-overview-interval]) #ovmFilterSummary {
+  flex: 1 0 100%;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+#overviewPageHeader .ovm-status-line { margin: 0; }
+#overviewPageHeader .ovm-chip { padding: 3px 8px; font-size: 12px; }
+.medshield-root .content #page-overview #ovmKpis .ovm-kpi {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 16px !important;
+}
+#ovmKpis .ovm-meter { height: 5px; margin-top: 4px; }
 #page-overview .ovm-kpilabel { font-size: 13px; font-weight: 600; line-height: 1.4; }
 #page-overview .ovm-kpivalue { margin: 0; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; overflow-wrap: normal; }
 #page-overview .ovm-kpictx { font-size: 13px; line-height: 1.5; }
@@ -6285,10 +6319,8 @@ body.nav-hidden .sidebar-backdrop {
 @media (max-width: 700px) {
   .content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-actions { flex: 1 1 100% !important; align-items: flex-start; }
   .content:has(#page-overview[data-overview-interval]) #ovmFilterGroup { justify-content: flex-start; }
-  .content:has(#page-overview[data-overview-interval]) #ovmFilterSummary { text-align: left; }
   #page-overview .ovm-kpivalue { font-size: 20px; }
   .content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100% !important; }
-  .content:has(#page-overview[data-overview-interval]) #ovmFilterSummary { grid-column: 1 / -1; order: 0; }
   .content:has(#page-overview[data-overview-interval]) #ovmFilterGroup { grid-column: 1 / -1; order: 1; justify-content: stretch; }
   #ovmFilterGroup .ovm-field { width: 100%; }
   #ovmFilterGroup .ovm-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6308,7 +6340,7 @@ body.nav-hidden .sidebar-backdrop {
 #page-overview #ovmRowOutlook { align-self: start; }
 #page-overview #ovmRowOutlook small { font-size: 20px; font-weight: 700; line-height: 1.3; }
 #page-overview #ovmOutlookContext { text-transform: none; font-style: normal; font-weight: 400; font-size: 12px; }
-.medshield-root:has(#page-overview.active) #topbar-sub,
+.medshield-root #topbar-sub,
 .medshield-root:has(#page-overview.active) .data-freshness-bar > div:first-child { display: none; }
 .medshield-root .content #page-overview #ovmHistory { padding: 0; border: 0; background: transparent; border-radius: 0; }
 #page-overview #ovmHistory > h2 { margin: 0 0 16px; }
@@ -6350,9 +6382,6 @@ body.nav-hidden .sidebar-backdrop {
 #page-territory .area-rank-track i.negative { background: #bd514b; }
 #page-territory #areaReviewRankNote { color: #526477; margin-top: 16px; }
 #page-territory .area-review-controls { gap: 12px 20px; }
-.medshield-root .content #page-territory > .analytics-output-hub { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 0 !important; background: transparent; border: 0; box-shadow: none !important; }
-#page-territory .analytics-output-hub__heading { order: 1; }
-#page-territory .analytics-output-hub > .analytics-output-hub__help { margin: 0; flex: 1 1 280px; }
 #areaAdvancedSettings > summary { cursor: pointer; font-weight: 600; }
 #areaAdvancedSettings > .chart-card { border: 0 !important; padding: 16px 0 0 !important; box-shadow: none !important; }
 #areaAdvancedSettings :is(#mcdaSalesHelp,#mcdaCoverageHelp,#mcdaWeightRule) { font-size: 13px !important; line-height: 1.5; }
@@ -6540,6 +6569,13 @@ body.nav-hidden .sidebar-backdrop {
   color: #0f2a44;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
+
+.medshield-root .content #page-overview #ovmPerformance > .ovm-cardhead {
+  margin-bottom: 8px;
+  padding-block: 10px;
+}
+#ovmPerformance #ovmLegend { margin-bottom: 4px; }
+#ovmPerformance #ovmChartWrap { height: clamp(300px, 40vh, 360px); }
 
 /* Sales by Area (#page-territory): dark blue section headers + transparent-border tab hover */
 #page-territory .area-task-tabs button:hover:not([aria-selected="true"]) {
@@ -6854,41 +6890,6 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 /* ===== Sales Forecasts → Past accuracy compact redesign (27 Nov 2026) ===== */
-#page-forecast > .analytics-output-hub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 12px 18px !important;
-  border-radius: 12px;
-  background: var(--bg-surface);
-}
-#page-forecast > .analytics-output-hub > .analytics-output-hub__heading {
-  grid-column: 2;
-  grid-row: 1;
-  align-items: center;
-}
-#page-forecast > .analytics-output-hub > .analytics-output-hub__help {
-  grid-column: 1;
-  grid-row: 1;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-#page-forecast > .analytics-output-hub > .analytics-output-hub__help[open] {
-  grid-column: 1 / -1;
-}
-#page-forecast > .analytics-output-hub .analytics-reading-guide > summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-}
-#page-forecast > .analytics-output-hub .analytics-reading-guide__limit {
-  flex-basis: auto !important;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
 #page-forecast .forecast-task-tabs {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6964,9 +6965,6 @@ body.nav-hidden .sidebar-backdrop {
   background: #fef3d6;
   color: #7a4105;
   border: 1px solid #e6c473;
-}
-#page-forecast > .analytics-output-hub .analytics-output-hub__menu > summary {
-  color: #ffffff !important;
 }
 #page-forecast [data-forecast-validation] .forecast-controls {
   display: grid;
@@ -7379,13 +7377,6 @@ body.nav-hidden .sidebar-backdrop {
   #page-forecast .me-compact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  #page-forecast > .analytics-output-hub {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #page-forecast > .analytics-output-hub > .analytics-output-hub__heading {
-    grid-column: 1;
-    grid-row: 2;
-  }
   #page-forecast .me-inline-stats {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -7404,5 +7395,103 @@ body.nav-hidden .sidebar-backdrop {
   #page-forecast .forecast-task-tabs button {
     padding: 7px 6px;
     font-size: 12px;
+  }
+}
+
+/* Sales and planning workspaces use the same scope and actions row. */
+.medshield-root .content:has(> :is(#page-products, #page-territory, #page-forecast, #page-inventory).active) {
+  padding: 24px !important;
+}
+.medshield-root .content .dashboard-page-toolbar {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0 0 12px;
+  padding: 14px 16px !important;
+  border-radius: var(--radius-md);
+  box-shadow: none !important;
+}
+.medshield-root .content .analytics-output-hub.dashboard-page-toolbar { display: flex; }
+.dashboard-toolbar-context {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard-toolbar-context :is(.dashboard-scope-value, .dashboard-scope-note, .analytics-reading-guide__limit) { display: block; }
+.dashboard-toolbar-context #productScopeText { margin: 0; }
+.dashboard-toolbar-context :is(.dashboard-scope-note, .analytics-reading-guide__limit) {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.dashboard-toolbar-context .analytics-reading-guide__limit > strong { display: none; }
+.dashboard-toolbar-actions { display: flex; gap: 12px; align-items: center; position: relative; }
+.dashboard-toolbar-actions :is(.pph-filters, .analytics-output-hub__menu > summary, .analytics-output-hub__help > summary) {
+  inline-size: 100px;
+}
+.dashboard-toolbar-actions .analytics-output-hub__help {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.medshield-root .content .dashboard-toolbar-actions :is(.analytics-output-hub__menu, .analytics-output-hub__help) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #b9cbd9;
+  border-radius: 8px;
+  list-style: none;
+  background: #fff;
+  color: #0f2a44 !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dashboard-toolbar-actions .analytics-output-hub__help > summary::-webkit-details-marker { display: none; }
+.medshield-root .content .dashboard-toolbar-actions .analytics-output-hub__help > summary {
+  background: #0f2a44;
+  border-color: #0f2a44;
+  color: #fff !important;
+}
+.dashboard-toolbar-actions .analytics-reading-guide__more { color: inherit; }
+.dashboard-toolbar-help-panel {
+  position: absolute;
+  z-index: 20;
+  inset-inline-end: 0;
+  width: min(420px, calc(100vw - 68px));
+  max-height: 55vh;
+  overflow: auto;
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+}
+.dashboard-toolbar-help-panel .analytics-reading-guide__types { margin-bottom: 4px; }
+.dashboard-toolbar-help-panel h2 { margin: 0 0 8px; }
+.dashboard-toolbar-help-panel p + p { margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .medshield-root .content:has(> :is(#page-products, #page-territory, #page-forecast, #page-inventory).active) {
+    padding: 16px !important;
+  }
+  .medshield-root .content .dashboard-page-toolbar { padding: 12px 14px !important; }
+  .dashboard-toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .dashboard-toolbar-actions .analytics-output-hub__heading { display: block; }
+  .dashboard-toolbar-actions :is(.analytics-output-hub__more, .analytics-output-hub__menu) { width: 100%; }
+  .dashboard-toolbar-actions :is(.pph-filters, .analytics-output-hub__menu > summary, .analytics-output-hub__help > summary) { inline-size: 100%; }
+  .dashboard-toolbar-actions .analytics-output-hub__menu-panel {
+    inset-inline: 0 auto;
+    max-width: calc(100vw - 68px);
   }
 }
