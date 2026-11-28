@@ -1,11 +1,30 @@
 name: CI Pipeline
 
+# Free-tier friendly: runs on main pushes and PRs only, skips docs/evidence-only
+# changes. Set repo variable CI_RUNNER=self-hosted to run on your own PC (no minutes used).
 on:
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'outputs/**'
+      - 'output/**'
+      - '**/*.md'
+      - 'data/**'
   push:
-    branches: ['**']
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'outputs/**'
+      - 'output/**'
+      - '**/*.md'
+      - 'data/**'
   merge_group:
   workflow_dispatch:
+    inputs:
+      docker:
+        description: Also run the Docker build validation
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +36,7 @@ permissions:
 jobs:
   backend:
     name: Backend build and tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     defaults:
       run:
@@ -33,14 +52,14 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - name: Restore and verify retained regression fixtures
-        run: python3 ../scripts/restore_test_fixtures.py
+        run: python ../scripts/restore_test_fixtures.py
       - run: npm run build
       - name: Run gateway regression tests
         run: node --import tsx --test tests/*.test.ts
 
   frontend:
     name: Frontend lint and build
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     defaults:
       run:
@@ -66,7 +85,7 @@ jobs:
 
   python:
     name: Python offline regression tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       USE_SUPABASE: 'false'
@@ -107,9 +126,11 @@ jobs:
 
   docker:
     name: Docker build validation
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     needs: [backend, frontend, python]
+    # Heaviest job: manual only (Actions > CI Pipeline > Run workflow > docker).
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.docker }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -123,7 +144,7 @@ jobs:
 
   required:
     name: CI required
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     if: ${{ always() }}
     needs: [backend, frontend, python, docker]
@@ -137,7 +158,7 @@ jobs:
         shell: bash
         run: |
           for result in "$BACKEND_RESULT" "$FRONTEND_RESULT" "$PYTHON_RESULT" "$DOCKER_RESULT"; do
-            if [ "$result" != "success" ]; then
+            if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
               echo "A required job failed, was cancelled, or was skipped."
               exit 1
             fi
