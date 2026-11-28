@@ -86,9 +86,9 @@ test('filters belong above dashboard content and retain period and navigation be
   })
   await expect(page.locator('.topbar select')).toHaveCount(0)
   await expect(page.locator('.content > #filterBar')).toBeVisible()
-  // The Overview header (title, active scope, Filters button) precedes the filters in reading order.
+  // The Overview scope and Filters button precede the filter panel in reading order.
   await expect(page.locator('.content > #overviewPageHeader + #filterBar')).toHaveCount(1)
-  await expect(page.locator('#overviewPageHeader #overviewWelcomeHeading')).toHaveCount(1)
+  await expect(page.locator('#overviewPageHeader h1')).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Analysis filters' })).toBeVisible()
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await expect(page.locator('#customDateStart')).toBeVisible()

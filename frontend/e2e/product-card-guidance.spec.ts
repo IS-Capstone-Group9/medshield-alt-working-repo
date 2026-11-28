@@ -48,7 +48,7 @@ test('cost coverage describes record counts even when their sales amounts differ
   await expect(page.locator('#ppReviewList li').first().locator('p')).toBeVisible()
 })
 
-for (const width of [390, 1440]) test(`study cards explain their exact headline and open matching evidence at ${width}px`, async ({page}, info) => {
+for (const width of [390, 1440]) test(`study cards align and open matching evidence at ${width}px`, async ({page}, info) => {
   await open(page, width, true)
   await page.getByRole('tab', {name: 'Planning studies', exact: true}).click()
   const cards = page.locator('#ppPlanningList li')
@@ -60,7 +60,24 @@ for (const width of [390, 1440]) test(`study cards explain their exact headline 
   await expect(cards.nth(3)).toContainText('not reliable stock rules')
   await expect(page.locator('#ppStudyEvidence')).not.toHaveAttribute('open', '')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  const first = (await cards.nth(0).boundingBox())!
+  const second = (await cards.nth(1).boundingBox())!
+  if (width === 1440) {
+    expect(second.y).toBe(first.y)
+    expect(second.height).toBe(first.height)
+    const firstButton = (await cards.nth(0).getByRole('button').boundingBox())!
+    const secondButton = (await cards.nth(1).getByRole('button').boundingBox())!
+    expect(secondButton.y).toBe(firstButton.y)
+  } else {
+    expect(second.x).toBe(first.x)
+    expect(second.y).toBeGreaterThanOrEqual(first.y + first.height)
+  }
   await page.locator('#page-products').screenshot({path: info.outputPath(`product-studies-${width}.png`)})
+  const categoryAction = cards.nth(3).getByRole('button', {name: 'Read this study: How do product groups sell?'})
+  await categoryAction.focus()
+  await page.locator('#segReadiness').evaluate(el => { el.textContent = '61%' })
+  await expect(cards.nth(0).locator('.pp-value')).toHaveText('61%')
+  await expect(categoryAction).toBeFocused()
   for (const [index, target] of ['#ingredientSegments', '#familyAbc', '#dxSurvival', '#dpProfile'].entries()) {
     await cards.nth(index).getByRole('button', {name: /Read this study/}).press('Enter')
     await expect(page.locator(target)).toBeVisible()

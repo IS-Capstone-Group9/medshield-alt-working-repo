@@ -13,20 +13,20 @@ const KPIS = [
   { source: 'Margin record coverage', label: 'Records with costs', note: 'Share of sales records with matching sales and cost figures' },
   { source: '', label: 'Recorded product names', note: 'Different recorded names may refer to the same item' },
 ]
+const STUDIES = [
+  {title: 'Do big orders dominate sales?', panel: '#ingredientSegments', value: '#segReadiness', metric: 'Share of medicine sales', note: 'Ingredients led by large orders can make monthly sales uneven. Review the full study before choosing a stock buffer.'},
+  {title: 'Which products belong together?', panel: '#familyAbc', value: '#familyAbcFinding', readyText: 'Suggested product groups', metric: '', note: 'Uses proposed links between product names. Check the links before treating them as one product family.', tag: 'Product links need review'},
+  {title: 'Do new groups keep selling?', panel: '#dxSurvival', value: '#dxSurvY2', metric: 'Sold in year two', note: 'Share of newly recorded product families still selling in year two. First recorded does not mean a product launch.'},
+  {title: 'How do product groups sell?', panel: '#dpProfile', value: '#dpClassLarge', metric: 'Sales from big-order groups', note: 'Describes groups whose sales were led by large orders. These past patterns are not reliable stock rules.'},
+]
 
 export const PRODUCT_PAGE_STYLE = `
 .medshield-root .content:has(> ${P}.active){--product-card-border:#d5dee9;--product-gap:20px;--product-inset:20px;max-width:none;padding:24px!important}
 .medshield-root .content :is(#productPageHeader,${P},#productFilterGroup){font-family:var(--font-inter,'Inter',system-ui,sans-serif);font-size:13px;line-height:1.5}
 .medshield-root .content :is(#productPageHeader,${P},#productFilterGroup) :is(h1,h2,h3,h4,.chart-title,p,dt,dd,strong,label,button,summary,select,input,th,td){font-family:inherit!important}
 .content:has(> ${P}.active)>#productPageHeader{display:flex}
-#productPageHeader{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:0 0 var(--product-gap);color:#0f2a44}
+#productPageHeader{display:none}
 #productPageHeader>div{min-width:0}
-#productPageHeader h1{margin:0!important;font-size:clamp(24px,2.1vw,32px)!important;line-height:1.1!important;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}
-#productPageHeader .pph-scope{margin:8px 0 0;font-size:14px;line-height:1.5;color:#526477;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#productPageHeader .pph-purpose{margin:8px 0 0;font-size:13px;line-height:1.5;color:#526477;max-width:75ch}
-#productPageHeader .pph-status{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:#fdf0d2;border:1px solid #e7c26b;color:#7a4f08;font-size:12px;font-weight:600}
-#productPageHeader .pph-status[data-state="approved"]{background:#e1f2ea;border-color:#8cc7a8;color:#1f6146}
-#productPageHeader .pph-actions{display:flex;align-items:center;gap:12px}
 #productPageHeader .pph-filters{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 16px;border:1px solid #0f2a44;border-radius:8px;background:#0f2a44;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 #productPageHeader .pph-filters:hover{background:#1e3a5f;border-color:#1e3a5f}
 #productPageHeader .pph-filters[aria-expanded="true"]{background:#fff;color:#0f2a44}
@@ -131,18 +131,23 @@ ${P} #productTable .product-evidence-technical p{font-size:12px;color:#526477}
 @media(max-width:900px){${P} #productTable .product-evidence-panel>.product-evidence-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 ${P} :is(#productConcentrationDetails,#productResearchDetails,#ppStudyEvidence)>summary{min-height:44px;padding:10px 14px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;color:#1e3a5f;font-size:14px;font-weight:600;cursor:pointer}
 ${P} :is(#productConcentrationDetails,#productResearchDetails,#ppStudyEvidence)[open]>summary{margin-bottom:16px}
-${P} #ppPlanningList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:20px 0 0;padding:0}
-${P} #ppPlanningList li{min-width:0;padding:16px;background:#edf5ff;border-radius:6px;display:flex;flex-direction:column;gap:7px;overflow-wrap:anywhere}
-${P} .pp-label{font-size:13px;font-weight:600;color:#526477}
-${P} .pp-metric,${P} .pp-note-text{font-size:13px;line-height:1.5;color:#526477}
-${P} .pp-value{font-size:22px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
-${P} .pp-tag{align-self:start;font-size:12px;padding:3px 8px;background:#edf5ff;border:1px solid #cbd2d9;border-radius:6px}
+${P} #ppView-studies{gap:12px}
+${P} #ppPlanning>.pp-note{margin:4px 0 0}
+${P} #ppPlanningList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:14px 0 0;padding:0}
+${P} #ppPlanningList>li{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;min-width:0;padding:14px 16px;border:1px solid var(--product-card-border);border-radius:9px;background:#f5f8fc;overflow-wrap:anywhere}
+${P} #ppPlanningList .pp-label{font-size:14px;font-weight:700;line-height:1.4;color:#0f2a44}
+${P} .pp-study-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;min-width:0}
+${P} #ppPlanningList .pp-metric,${P} #ppPlanningList .pp-note-text{display:block;font-size:13px;line-height:1.45;color:#486278}
+${P} #ppPlanningList .pp-value{font-size:24px;font-weight:700;line-height:1.2;color:#0f2a44;font-variant-numeric:tabular-nums}
+${P} #ppPlanningList .pp-study-result[data-kind="text"] .pp-value{font-size:18px}
+${P} #ppPlanningList .pp-tag{display:inline-block;margin-block-start:6px;padding:2px 8px;border:1px solid #dfc78f;border-radius:5px;background:#fff5dc;color:#624819;font-size:12px}
+${P} #ppPlanningList .pp-link{justify-self:start;margin:2px 0 0;min-height:44px!important}
+${P} #ppPlanning>.pp-note:last-child{margin-top:12px}
 ${P} #ppStudyEvidence{display:grid;gap:20px;min-width:0}
 @media(max-width:1050px){${P} .pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){${P} #productAnalyticalLayout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .medshield-root .content:has(> ${P}.active){--product-gap:16px;--product-inset:16px;padding:16px!important}
- #productPageHeader h1{font-size:24px!important}
  #productPageHeader .pph-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
  #productPageHeader .pph-actions>*{width:100%;min-width:0}
  #productPageHeader .analytics-output-hub{display:block!important}
@@ -153,6 +158,7 @@ ${P} #ppStudyEvidence{display:grid;gap:20px;min-width:0}
  #productFilterGroup .pfg-controls>label{flex:1 1 160px;min-width:0}
  ${P} .pp-tabs button{padding:9px 4px}
  ${P} .pp-view,${P} #ppReviewList,${P} #ppPlanningList{grid-template-columns:minmax(0,1fr)}
+ ${P} #ppPlanningList>li{padding:12px 14px}
  ${P} #caCatalogContext,${P} #productIngredientDetails{grid-column:1/-1}
  ${P} #productSpreadFinding strong{font-size:25px}
  ${P} #productChartCountLabel{flex-wrap:wrap}
@@ -183,8 +189,11 @@ export function installProductPageLayout(root: HTMLElement) {
   const cleanups: (() => void)[] = [() => style.remove()]
   const filters = root.querySelector<HTMLElement>('#filterBar')
   const header = document.createElement('header'); header.id = 'productPageHeader'
-  header.innerHTML = '<div><h1>Product Sales</h1><p class="pph-purpose">See which products bring in sales, check their records, and review planning studies.</p><p class="pph-scope" id="productScopeText" aria-live="polite"></p><span class="pph-status" id="productPublicationStatus"></span></div><div class="pph-actions"></div>'
-  const actions = header.querySelector<HTMLElement>('.pph-actions')!
+  header.className = 'dashboard-scope-toolbar dashboard-page-toolbar'
+  header.innerHTML = '<div class="dashboard-toolbar-context"><span class="dashboard-scope-label">Sales scope</span><p id="productScopeText" aria-live="polite"><span class="dashboard-scope-value"></span> <span class="dashboard-scope-note"></span></p></div><div class="pph-actions dashboard-toolbar-actions"></div>'
+  const actions = header.querySelector<HTMLElement>('.dashboard-toolbar-actions')!
+  const scopeValue = header.querySelector('.dashboard-scope-value')!
+  const scopeNote = header.querySelector('.dashboard-scope-note')!
   const filterButton = document.createElement('button'); filterButton.type = 'button'; filterButton.className = 'pph-filters'; filterButton.id = 'productFiltersButton'
   filterButton.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13l-5 6v4.5l-3 1.5v-6z" fill="currentColor"/></svg><span>Filters</span>'
   filterButton.setAttribute('aria-controls', 'filterBar'); filterButton.setAttribute('aria-expanded', 'false'); actions.append(filterButton)
@@ -276,8 +285,26 @@ export function installProductPageLayout(root: HTMLElement) {
     const target = page.querySelector<HTMLElement>(selector); if (!target) return
     for (let parent = target.parentElement; parent && parent !== page; parent = parent.parentElement) if (parent instanceof HTMLDetailsElement) parent.open = true
     if (!studyFocus.has(target)) studyFocus.set(target, target.getAttribute('tabindex'))
-    target.tabIndex = -1; target.focus(); target.scrollIntoView({block: 'start', behavior: 'smooth'})
+    target.tabIndex = -1; target.focus({preventScroll: true}); target.scrollIntoView({block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})
   }
+  const planningList = planning.querySelector('#ppPlanningList')!
+  const studyRows = STUDIES.map(study => {
+    const row = document.createElement('li')
+    row.innerHTML = '<strong class="pp-label"></strong><div class="pp-study-result"><strong class="pp-value"></strong><span class="pp-metric"></span></div><div><span class="pp-note-text"></span><span class="pp-tag" hidden></span></div><button type="button" class="pp-link" hidden>Read this study</button>'
+    row.querySelector('.pp-label')!.textContent = study.title
+    const note = row.querySelector<HTMLElement>('.pp-note-text')!
+    const tag = row.querySelector<HTMLElement>('.pp-tag')!
+    if (study.tag) { tag.textContent = study.tag; tag.hidden = false }
+    const result = row.querySelector<HTMLElement>('.pp-study-result')!
+    const value = row.querySelector<HTMLElement>('.pp-value')!
+    const metric = row.querySelector<HTMLElement>('.pp-metric')!
+    const button = row.querySelector('button')!
+    button.setAttribute('aria-controls', study.panel.slice(1))
+    button.setAttribute('aria-label', `Read this study: ${study.title}`)
+    button.addEventListener('click', () => openStudy(study.panel))
+    planningList.append(row)
+    return {study, result, value, metric, note, button}
+  })
   cleanups.push(() => studyFocus.forEach((previous, target) => { if (previous === null) target.removeAttribute('tabindex'); else target.setAttribute('tabindex', previous) }))
   const opened = new Map<HTMLDetailsElement, boolean>()
   const keepOpen = (details: HTMLDetailsElement) => { if (!opened.has(details)) opened.set(details, details.open); details.removeAttribute('name'); details.open = true }
@@ -287,14 +314,11 @@ export function installProductPageLayout(root: HTMLElement) {
     const scopeSelect = root.querySelector<HTMLSelectElement>('#financialScopeSelect')
     const summary = text(root, '#dashboardFilterSummary'), range = summary.split(' · ')[0] || 'Selected dates'
     const latest = /Latest recorded month: (\d{4})-(\d{2})/.exec(summary), endYear = /(\d{4})\s*$/.exec(range)?.[1]
-    const cutoff = latest && endYear === latest[1] && latest[2] !== '12' ? ` · ${latest[1]} data through ${new Date(Date.UTC(+latest[1], +latest[2] - 1, 1)).toLocaleString('en-PH', {month: 'short', timeZone: 'UTC'})} ${latest[1]}` : ''
+    const cutoff = latest && endYear === latest[1] && latest[2] !== '12' ? `${latest[1]} data through ${new Date(Date.UTC(+latest[1], +latest[2] - 1, 1)).toLocaleString('en-PH', {month: 'short', timeZone: 'UTC'})} ${latest[1]}` : ''
     const category = root.querySelector<HTMLSelectElement>('#productCategorySelect'), cohort = root.querySelector<HTMLSelectElement>('#productCohortSelect')
-    const scopeText = [scopeSelect?.selectedOptions[0]?.text, range + cutoff, category && category.value !== 'All' ? category.value : 'All categories', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
-    const scopeEl = header.querySelector('#productScopeText')!; if (scopeEl.textContent !== scopeText) scopeEl.textContent = scopeText
-    const approved = root.dataset.financialPublication === 'approved', candidate = text(root, '.data-freshness-bar > div').split(' · ')[0] || 'Candidate data'
-    const status = header.querySelector<HTMLElement>('#productPublicationStatus')!, statusText = approved ? 'Sales approved' : `${candidate} · Approval pending`
-    if (status.textContent !== statusText) status.textContent = statusText
-    status.dataset.state = approved ? 'approved' : 'pending'
+    const scopeDetails = [scopeSelect?.selectedOptions[0]?.text, cutoff, category && category.value !== 'All' ? category.value : 'All categories', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
+    if (scopeValue.textContent !== range) scopeValue.textContent = range
+    if (scopeNote.textContent !== scopeDetails) scopeNote.textContent = scopeDetails
     for (const selector of LOADED) { const details = page.querySelector<HTMLDetailsElement>(selector); if (details && (!details.open || details.hasAttribute('name'))) keepOpen(details) }
     const lookup = page.querySelector<HTMLDetailsElement>('#productLookupDetails'); if (lookup && !lookup.open) keepOpen(lookup)
     move('#productAnalyticalLayout', overview)
@@ -340,36 +364,21 @@ export function installProductPageLayout(root: HTMLElement) {
         title.textContent = item.name; reason.className = 'pp-note'; reason.textContent = item.reason || 'Review the sales evidence'; li.append(title, reason); return li
       }) : [Object.assign(document.createElement('li'), { textContent: reviewStatus ? 'Review queue unavailable.' : 'Loading review queue…' })]))
     }
-    const study = (label: string, panel: string, valueSel: string, metric: string, help: string, tag = '') => {
-      const el = page.querySelector(panel), valueNode = el?.querySelector(valueSel)
+    for (const row of studyRows) {
+      const {study} = row
+      const el = page.querySelector(study.panel), valueNode = el?.querySelector(study.value)
       // Supporting <small> text is context, not part of the headline percentage.
       const value = valueNode ? [...valueNode.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join(' ').trim() : ''
       const status = el ? text(el, '[role="status"], [id$="Status"]') : ''
-      const missing = unavailable(value) ? (/loading/i.test(status) || !el ? 'Loading…' : 'Unavailable') : ''
-      return { label, panel, tag, isFamily: panel === '#familyAbc', metric, value: missing || value, note: help }
-    }
-    const results = [
-      study('Do big orders dominate sales?', '#ingredientSegments', '#segReadiness', 'Share of medicine sales', 'Ingredients led by large orders can make monthly sales uneven. Review the full study before choosing a stock buffer.'),
-      study('Which products belong together?', '#familyAbc', '#familyAbcFinding', '', 'Uses proposed links between product names. Check the links before treating them as one product family.', 'Product links need review'),
-      study('Do new groups keep selling?', '#dxSurvival', '#dxSurvY2', 'Sold in year two', 'Share of newly recorded product families still selling in year two. First recorded does not mean a product launch.'),
-      study('How do product groups sell?', '#dpProfile', '#dpClassLarge', 'Sales from big-order groups', 'Describes groups whose sales were led by large orders. These past patterns are not reliable stock rules.'),
-    ]
-    const pl = planning.querySelector('#ppPlanningList')!, plKey = JSON.stringify(results)
-    if (pl.getAttribute('data-key') !== plKey) {
-      pl.setAttribute('data-key', plKey)
-      pl.replaceChildren(...results.map(r => {
-        const li = document.createElement('li'); li.innerHTML = '<span class="pp-label"></span><span class="pp-metric"></span><strong class="pp-value"></strong><span class="pp-note-text"></span>'
-        li.querySelector('.pp-label')!.textContent = r.label
-        li.querySelector('.pp-metric')!.textContent = /^(Unavailable|Loading…)$/.test(r.value) || r.isFamily ? '' : r.metric
-        li.querySelector('.pp-value')!.textContent = r.isFamily && !/^(Unavailable|Loading…)$/.test(r.value) ? 'Suggested product groups' : r.value
-        li.querySelector('.pp-note-text')!.textContent = r.value === 'Unavailable' ? 'We could not load this study. Refresh the page to try again.' : r.value === 'Loading…' ? 'Loading study results…' : r.note
-        if (r.tag) { const tag = document.createElement('span'); tag.className = 'pp-tag'; tag.textContent = r.tag; li.append(tag) }
-        if (!/^(Unavailable|Loading…)$/.test(r.value)) {
-          const button = document.createElement('button'); button.type = 'button'; button.className = 'pp-link'; button.textContent = 'Read this study'; button.setAttribute('aria-controls', r.panel.slice(1)); button.setAttribute('aria-label', 'Read this study: ' + r.label)
-          button.addEventListener('click', () => openStudy(r.panel)); li.append(button)
-        }
-        return li
-      }))
+      const ready = !unavailable(value)
+      const headline = ready ? study.readyText ?? value : !el || /loading/i.test(status) ? 'Loading…' : 'Unavailable'
+      if (row.value.textContent === headline) continue
+      row.value.textContent = headline
+      row.result.dataset.kind = ready && !study.readyText ? 'number' : 'text'
+      row.metric.textContent = ready ? study.metric : ''
+      row.metric.hidden = !ready || !study.metric
+      row.note.textContent = ready ? study.note : headline === 'Unavailable' ? 'We could not load this study. Refresh the page to try again.' : 'Loading study results…'
+      row.button.hidden = !ready
     }
   }
   const timer = window.setInterval(tick, 400); tick()

@@ -78,19 +78,9 @@ export function installDashboardFilterPanel(root: HTMLElement) {
     field.append(label, input)
   }
   content.prepend(filters)
-  let welcome = content.querySelector<HTMLElement>('#overviewWelcomeHeading')
-  if (!welcome) {
-    welcome = document.createElement('h1')
-    welcome.id = 'overviewWelcomeHeading'
-    welcome.className = 'overview-welcome'
-    welcome.textContent = 'Recorded sales overview'
-  }
-  if (!welcome.closest('#overviewPageHeader')) content.prepend(welcome)
 }
 
 export const DASHBOARD_FILTER_PANEL_STYLE = `
-.overview-welcome { display: none; }
-.content:has(#page-overview.active) > .overview-welcome { display: block; position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #filterBar.dashboard-filter-panel {
   width: 100%; min-width: 0; flex-direction: column; align-items: stretch;
   gap: var(--space-2, 8px); padding: var(--space-3, 12px) var(--space-4, 16px); margin-bottom: var(--space-3, 12px);

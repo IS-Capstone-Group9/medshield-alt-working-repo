@@ -4,10 +4,80 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 const bounds = (page: Page, selector: string) => page.locator(selector).boundingBox()
 const fits = (page: Page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 
+test('all nine pages use the same top bar and source-strip styling', async ({ page }) => {
+  await page.setViewportSize({width: 1440, height: 900})
+  await mountDashboardHarness(page)
+  const heading = page.locator('#topbar-title')
+  const subtitle = page.locator('#topbar-sub')
+  const sourceStrip = page.locator('.data-freshness-bar')
+  const items = page.locator('.nav-item[data-dashboard-page]')
+  await expect(items).toHaveCount(9)
+  for (const item of await items.all()) {
+    const name = await item.getAttribute('aria-label')
+    await item.click()
+    await expect(heading).toHaveText(name!)
+    await expect(heading).toHaveCSS('font-family', /League Spartan|leagueSpartan/i)
+    await expect(heading).toHaveCSS('font-weight', '750')
+    await expect(sourceStrip).toHaveCSS('font-size', '12px')
+    await expect(sourceStrip).toHaveCSS('padding-inline-start', '24px')
+    await expect(subtitle).toBeHidden()
+    await expect(page.locator('.page.active')).toHaveCount(1)
+    await expect(page.locator('.dashboard-scope-toolbar:visible')).toHaveCSS('border-left-width', '4px')
+  }
+  await page.evaluate(() => (window as any).showPage('revenue'))
+  await expect(heading).toHaveText('Sales Analysis')
+  await expect(page.locator('#salesGrowthScope')).not.toBeEmpty()
+  await page.evaluate(() => (window as any).showPage('products'))
+  await expect(page.locator('#productScopeText')).not.toBeEmpty()
+})
+
+for (const width of [390, 1440]) {
+  test(`sales and planning workspaces share the same toolbar at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 })
+    await mountDashboardHarness(page)
+    const toolbars: unknown[] = []
+    for (const destination of ['products', 'territory', 'forecast', 'inventory']) {
+      await page.evaluate(id => (window as any).showPage(id), destination)
+      const toolbar = page.locator('.dashboard-page-toolbar:visible')
+      const scope = toolbar.locator('.dashboard-toolbar-context')
+      const actions = toolbar.locator('.dashboard-toolbar-actions')
+      await expect(scope.locator('.dashboard-scope-value')).toBeVisible()
+      await expect(scope.locator('.dashboard-scope-value')).not.toBeEmpty()
+      await expect(actions.locator('.analytics-output-hub__menu > summary')).toHaveText('Exports')
+      toolbars.push(await toolbar.evaluate(el => {
+        const css = getComputedStyle(el)
+        const box = el.getBoundingClientRect()
+        const strip = document.querySelector('.data-freshness-bar')!.getBoundingClientRect()
+        const controls = Array.from(el.querySelectorAll('.analytics-output-hub__menu > summary, .analytics-output-hub__help > summary, #productFiltersButton'))
+          .filter(control => control.getClientRects().length > 0)
+        return {
+          skin: [css.backgroundColor, css.borderInlineStart, css.borderRadius, css.padding],
+          topInset: Math.round(box.top - strip.bottom),
+          sideInset: Math.round(box.left - strip.left),
+          actionWidths: controls.map(control => Math.round(control.getBoundingClientRect().width)),
+        }
+      }))
+      const help = actions.getByText('Help', { exact: true })
+      if (destination !== 'products') {
+        await help.click()
+        await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeVisible()
+        await expect(toolbar.locator('.analytics-reading-guide__types')).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeHidden()
+        await expect(help.locator('..')).toBeFocused()
+      }
+      await fits(page)
+      await page.screenshot({ path: info.outputPath(`toolbar-${destination}-${width}.png`) })
+    }
+    for (const toolbar of toolbars) expect(toolbar).toEqual(toolbars[0])
+  })
+}
+
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`shell color and header alignment at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 })
     await mountDashboardHarness(page)
+    await expect(page.locator('.data-freshness-bar')).toHaveCSS('padding-inline-start', width <= 600 ? '16px' : '24px')
     await page.locator('#topbar-title').evaluate(el => { el.textContent = 'Recorded sales overview' })
     const bar = page.locator('.topbar')
     const sidebar = page.locator('.sidebar')

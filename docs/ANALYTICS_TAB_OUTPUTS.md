@@ -175,16 +175,21 @@ filters and approval contracts retain their existing implementation.
 
 ## Presentation and downloads
 
-Each page uses one analysis header. Its Help disclosure combines the page guide,
+The top bar uses the same page name as the sidebar. Product Sales and Sales
+Analysis show active scope and controls in their content toolbars. The shared
+source strip shows sales approval. Each page's Help disclosure combines the page guide,
 interpretation and key terms; evidence tags and the Limit line stay visible while
 Help is closed. The separate Exports and links menu retains native outputs.
 
 Inventory Planning leads with **Next quarter at a glance**, showing delivery
 workload, routine sales value, and the historical seasonal risk window. Open
 the supporting disclosures for the monthly workload estimate and the separate
-government-order scenario. **What to stock** groups the watchlist shortcuts and
-new-product evidence. **What would make this better** explains what to record for
-large orders. The stock, watchlist, and seasonal shortcuts open their task tabs.
+government-order scenario. **What to stock** shows the current draft stock target
+at sales value and its selected lead time, the top three families from the
+historical watchlist, and second-year sales rates by early sales activity.
+**Large-order history** shows recorded order count, value, dates, and the three
+leading product labels by large-order value. The stock, watchlist, and seasonal
+shortcuts open their task tabs.
 
 **Stock review** opens by default with the draft sales-value estimate,
 supplier delivery-time assumption, and selectable past-coverage explanations.

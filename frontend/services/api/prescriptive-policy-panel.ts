@@ -21,6 +21,10 @@ type PolicyData = {origin_period: string; class_year: number; lead_days: number;
   mapping: {sha256: string}
   mapping_coverage?: {status: string; unmapped_net_php: number; unmapped_products: {product: string; net_php: number; observed_months: number}[]; limited_history_families: {family: string}[]}
   unit_cost_reference?: {sha256: string; product_references: Record<string, ProductScenarioReference>}}
+export type StockPolicyState =
+  | {status: 'loading' | 'unavailable'}
+  | {status: 'ready'; data: Pick<PolicyData, 'origin_period' | 'lead_days' | 'totals'>}
+export const STOCK_POLICY_STATE_EVENT = 'medshield:stock-policy-state'
 
 const peso = (value: number) => '₱' + Math.round(value).toLocaleString('en-PH')
 const pct = (value: number | null) => value === null ? '—' : (100 * value).toFixed(1) + '%'
@@ -96,6 +100,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
   const anchor = host.querySelector(':scope > [data-planning]')
   if (anchor) anchor.before(panel); else host.prepend(panel)
   const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>('#stockPolicy' + id)!
+  const publish = (detail: StockPolicyState) => host.dispatchEvent(new CustomEvent(STOCK_POLICY_STATE_EVENT, {detail}))
   const lead = el<HTMLSelectElement>('Lead'), exportButton = el<HTMLButtonElement>('Export')
   let data: PolicyData | null = null, loadedLead = '', disposed = false, controller: AbortController | null = null
   const pageSize = 10
@@ -246,10 +251,17 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     if (disposed || loadedLead === lead.value) return
     controller?.abort(); controller = new AbortController(); const signal = controller.signal, wanted = lead.value
     loadedLead = wanted; clear(); el('Status').textContent = 'Loading recommended stock levels…'
-    try { const value = await getJson<PolicyData>(`/api/sales/prescriptive-policy?lead_days=${wanted}`, {signal}); if (!disposed && !signal.aborted) render(value) }
+    publish({status: 'loading'})
+    try {
+      const value = await getJson<PolicyData>(`/api/sales/prescriptive-policy?lead_days=${wanted}`, {signal})
+      if (disposed || signal.aborted) return
+      render(value)
+      publish({status: 'ready', data: value})
+    }
     catch {
       if (disposed || signal.aborted) return
       loadedLead = ''; clear()
+      publish({status: 'unavailable'})
       el('Status').textContent = 'Recommended stock levels unavailable (the family mapping or Gold sales could not be verified). No substitute values were used.'
     }
   }

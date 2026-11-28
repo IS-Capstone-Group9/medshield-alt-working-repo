@@ -27,33 +27,26 @@ const ICONS: Record<string, string> = {
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
 }
 
-type NavGroup = { heading: string | null; items: { page: string; label: string }[] }
+export const DASHBOARD_PAGE_LABELS = {
+  overview: 'Overview',
+  revenue: 'Sales Analysis',
+  products: 'Product Sales',
+  territory: 'Sales by Area',
+  forecast: 'Sales Forecasts',
+  inventory: 'Inventory Planning',
+  data: 'Data Sources',
+  'sales-data': 'Sales Records',
+  'weather-validation': 'Weather Data Checks',
+} as const
+export type DashboardPageName = keyof typeof DASHBOARD_PAGE_LABELS
+
+type NavGroup = { heading: string | null; pages: DashboardPageName[] }
 
 const NAV_GROUPS: NavGroup[] = [
-  { heading: null, items: [{ page: 'overview', label: 'Overview' }] },
-  {
-    heading: 'Sales',
-    items: [
-      { page: 'revenue', label: 'Sales Analysis' },
-      { page: 'products', label: 'Product Sales' },
-      { page: 'territory', label: 'Sales by Area' },
-    ],
-  },
-  {
-    heading: 'Planning',
-    items: [
-      { page: 'forecast', label: 'Sales Forecasts' },
-      { page: 'inventory', label: 'Inventory Planning' },
-    ],
-  },
-  {
-    heading: 'Data & checks',
-    items: [
-      { page: 'data', label: 'Data Sources' },
-      { page: 'sales-data', label: 'Sales Records' },
-      { page: 'weather-validation', label: 'Weather Data Checks' },
-    ],
-  },
+  { heading: null, pages: ['overview'] },
+  { heading: 'Sales', pages: ['revenue', 'products', 'territory'] },
+  { heading: 'Planning', pages: ['forecast', 'inventory'] },
+  { heading: 'Data & checks', pages: ['data', 'sales-data', 'weather-validation'] },
 ]
 
 const FOCUSABLE = 'a[href],button:not(:disabled),[tabindex]:not([tabindex="-1"])'
@@ -128,7 +121,8 @@ export function installDashboardNavigation(root: HTMLElement, activeListeners: a
     } else {
       section.setAttribute('aria-label', 'Overview')
     }
-    for (const { page, label } of group.items) {
+    for (const page of group.pages) {
+      const label = DASHBOARD_PAGE_LABELS[page]
       const item = byPage.get(page)
       if (!item) continue
       relabelItem(item, page, label)

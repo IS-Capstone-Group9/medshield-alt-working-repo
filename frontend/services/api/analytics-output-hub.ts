@@ -245,6 +245,12 @@ const ANALYTICS_GLOSSARY = [
 ] as const
 
 /** Explain existing outputs; never calculate replacement measures or activate models. */
+const PAGE_TOOLBAR_SCOPE: Partial<Record<string, { label: string; value: string }>> = {
+  territory: { label: 'Area coverage', value: 'Sales rankings by delivery area' },
+  forecast: { label: 'Forecast scope', value: 'Company and regional sales outlook' },
+  inventory: { label: 'Planning scope', value: 'Stock review and purchase scenarios' },
+}
+
 export function installAnalyticsOutputHub(root: HTMLElement) {
   installations.get(root)?.()
   const style = document.createElement('style')
@@ -273,8 +279,10 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     const page = root.querySelector<HTMLElement>('#page-' + definition.page)
     if (!page) continue
     const compact = definition.page !== 'overview'
+    const toolbarScope = PAGE_TOOLBAR_SCOPE[definition.page]
     const hub = document.createElement('section')
     hub.className = 'analytics-output-hub'
+    hub.classList.toggle('dashboard-scope-toolbar', compact && definition.page !== 'revenue' && definition.page !== 'products')
     hub.classList.toggle('analytics-output-hub--compact', compact)
     hub.classList.toggle('analytics-output-hub--overview', definition.page === 'overview')
     hub.dataset.analyticsTab = definition.page
@@ -312,7 +320,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     const menu = document.createElement('details')
     menu.className = 'analytics-output-hub__menu'
     const menuTitle = document.createElement('summary')
-    menuTitle.textContent = 'Exports and links'
+    menuTitle.textContent = toolbarScope ? 'Exports' : 'Exports and links'
     const actions = document.createElement('div')
     actions.className = 'analytics-output-hub__menu-panel'
     actions.setAttribute('role', 'group')
@@ -384,6 +392,14 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       glossary.append(line)
     }
     detailsPanel.append(glossary)
+    const guideTypes = toolbarScope ? detailsTitle.querySelector('.analytics-reading-guide__types') : null
+    const guideLimit = toolbarScope ? detailsTitle.querySelector('.analytics-reading-guide__limit') : null
+    const helpPanel = toolbarScope ? document.createElement('div') : null
+    if (helpPanel) {
+      helpPanel.className = 'dashboard-toolbar-help-panel'
+      helpPanel.append(...Array.from(details.childNodes).filter(node => node !== detailsTitle))
+      details.append(helpPanel)
+    }
     const heading = document.createElement('div')
     heading.className = 'analytics-output-hub__heading'
     const headingText = document.createElement('div')
@@ -403,7 +419,24 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       footnote.textContent = definition.footnote
       hub.append(footnote)
     }
-    hub.append(details)
+    if (toolbarScope) {
+      const context = document.createElement('div')
+      context.className = 'dashboard-toolbar-context'
+      const label = document.createElement('span')
+      label.className = 'dashboard-scope-label'
+      label.textContent = toolbarScope.label
+      const value = document.createElement('span')
+      value.className = 'dashboard-scope-value'
+      value.textContent = toolbarScope.value
+      context.append(label, value)
+      if (guideLimit) context.append(guideLimit)
+      if (guideTypes) detailsPanel.prepend(guideTypes)
+      const toolbarActions = document.createElement('div')
+      toolbarActions.className = 'dashboard-toolbar-actions'
+      toolbarActions.append(heading, details)
+      hub.classList.add('dashboard-page-toolbar')
+      hub.prepend(context, toolbarActions)
+    } else hub.append(details)
     if (definition.page === 'overview') page.append(hub)
     else page.prepend(hub)
     // The diagnostic shortcut is a page action, so it belongs with the other page actions.
@@ -542,7 +575,10 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       document.removeEventListener('keydown', closeOverlays)
       if (shortcut?.isConnected) page.prepend(shortcut)
       if (readingGuide) {
+        if (guideTypes) detailsTitle.prepend(guideTypes)
+        if (guideLimit) detailsTitle.insertBefore(guideLimit, guideMore)
         detailsPanel.remove()
+        if (helpPanel) helpPanel.replaceWith(...Array.from(helpPanel.childNodes))
         readingGuide.classList.remove('analytics-output-hub__help')
         readingGuide.open = guideWasOpen
         if (guideMore) guideMore.textContent = previousMoreText

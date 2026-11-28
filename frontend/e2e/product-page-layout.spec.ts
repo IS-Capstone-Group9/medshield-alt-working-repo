@@ -16,7 +16,7 @@ async function preview(page: Page, path: string) {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     document.querySelector('.content')?.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   })
-  await expect(page.locator('#productPageHeader h1')).toBeInViewport()
+  await expect(page.locator('#productPageHeader')).toBeInViewport()
   await page.screenshot({ path })
 }
 const chartData = (page: Page, id: string) => page.evaluate(canvasId => {
@@ -27,11 +27,12 @@ const chartData = (page: Page, id: string) => page.evaluate(canvasId => {
 test('header shows scope, cutoff and status; Filters starts closed and returns focus', async ({ page }) => {
   await openProducts(page, 1440)
   const header = page.locator('#productPageHeader')
-  await expect(header.getByRole('heading', { level: 1 })).toHaveText('Product Sales')
-  await expect(header.locator('.pph-purpose')).toContainText('See which products bring in sales')
+  await expect(page.getByRole('heading', { name: 'Product Sales', exact: true, level: 1 })).toHaveCount(1)
+  await expect(header.getByRole('heading', {name: 'Product Sales', exact: true})).toHaveCount(0)
+  await expect(page.locator('#topbar-sub')).toBeHidden()
   await expect(header.locator('#productScopeText')).toContainText('2026 data through Sep 2026')
   await expect(header.locator('#productScopeText')).toContainText('All categories')
-  await expect(header.locator('#productPublicationStatus')).toHaveText(/Approval pending|Sales approved/)
+  await expect(page.locator('.data-freshness-bar')).toContainText(/Approval pending|Sales approved/)
   const filters = header.getByRole('button', { name: 'Filters' })
   await expect(filters).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('#filterBar')).toBeHidden()
@@ -206,28 +207,29 @@ for (const width of [320, 580, 1024]) {
 }
 
 for (const width of [320, 390, 580, 1024, 1440]) {
-  test(`Product Sales matches Overview typography and spacing at ${width}px`, async ({ page }, info) => {
+  test(`Product Sales uses shared typography and page gutters at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 })
     await mountDashboardHarness(page)
-    const overview = await page.locator('#overviewPageHeader h1').evaluate(title => {
-      const heading = getComputedStyle(title)
-      const content = getComputedStyle(title.closest('.content')!)
-      return { family: heading.fontFamily, size: heading.fontSize, line: heading.lineHeight, padding: content.paddingLeft }
+    const title = page.locator('#topbar-title')
+    const topbarStyles = () => title.evaluate(heading => {
+      const {fontFamily, fontSize, lineHeight} = getComputedStyle(heading)
+      return {fontFamily, fontSize, lineHeight}
     })
+    const overviewTopbar = await topbarStyles()
+    const content = page.locator('.medshield-root .content')
+    const overviewGutter = await content.evaluate(el => getComputedStyle(el).paddingLeft)
+    const overviewFont = await page.locator('#ovmChartTitle').evaluate(el => getComputedStyle(el).fontFamily)
     if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
     await page.locator('[data-dashboard-page="products"]').click()
     await expect(page.locator('#page-products .pp-kpi dd:not(.pp-note)').first()).toHaveText(/^₱[\d,]+/)
-    const actual = await page.locator('#productPageHeader h1').evaluate(title => {
-      const heading = getComputedStyle(title)
-      const content = getComputedStyle(title.closest('.content')!)
-      return { family: heading.fontFamily, size: heading.fontSize, line: heading.lineHeight, padding: content.paddingLeft }
-    })
-    expect(actual).toEqual(overview)
+    await expect(title).toHaveText('Product Sales')
+    expect(await topbarStyles()).toEqual(overviewTopbar)
+    await expect(content).toHaveCSS('padding-left', overviewGutter)
     const p = page.locator('#page-products')
     await expect(p.locator('.pp-kpi dt').first()).toHaveCSS('font-size', '13px')
     for (const heading of [p.locator('.chart-title').first(), p.locator('#ppReviewTitle')]) {
       await expect(heading).toHaveCSS('font-size', '17px')
-      await expect(heading).toHaveCSS('font-family', overview.family)
+      await expect(heading).toHaveCSS('font-family', overviewFont)
     }
     const inset = width <= 600 ? '16px' : '20px'
     for (const card of [p.locator('.pp-kpi').first(), p.locator('#productAnalyticalLayout > .chart-card').first(), p.locator('#ppReview')]) {
@@ -240,7 +242,14 @@ for (const width of [320, 390, 580, 1024, 1440]) {
       const [exportBox, filterBox] = [await exports.boundingBox(), await page.locator('#productFiltersButton').boundingBox()]
       expect(Math.abs(exportBox!.width - filterBox!.width)).toBeLessThanOrEqual(1)
       expect(Math.abs(exportBox!.height - filterBox!.height)).toBeLessThanOrEqual(1)
-      expect(exportBox!.x).toBe(16)
+      const toolbar = page.locator('#productPageHeader')
+      const toolbarBox = (await toolbar.boundingBox())!
+      const toolbarInset = await toolbar.evaluate(el => {
+        const style = getComputedStyle(el)
+        return Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.borderLeftWidth)
+      })
+      expect(toolbarBox.x).toBe(16)
+      expect(exportBox!.x).toBeCloseTo(toolbarBox.x + toolbarInset, 0)
       await exports.press('Enter')
       await expect(page.locator('#productPageHeader .analytics-output-hub__menu-panel')).toBeVisible()
       await fits(page)

@@ -8,6 +8,7 @@ import {
 import { DashboardDataStatus } from '@/types/api.types'
 import { installDashboardFilterPanel } from './dashboard-filter-panel'
 import { installAnalyticsReadingGuide } from './analytics-reading-guide'
+import { DASHBOARD_PAGE_LABELS } from './dashboard-navigation'
 
 const UNSUPPORTED_DASHBOARD_LABELS = new Map([
   ['Execute Purchase Order', 'Save Draft Plan'],
@@ -398,11 +399,7 @@ export function enhanceDashboardContent(root: HTMLElement) {
   installDashboardFilterPanel(root)
   correctOverviewEvidence(root)
   const initialTitle = root.querySelector('#topbar-title')
-  const initialSubtitle = root.querySelector('#topbar-sub')
-  if (root.querySelector('#page-overview.active')) {
-    if (initialTitle) initialTitle.textContent = 'Recorded sales overview'
-    if (initialSubtitle) initialSubtitle.textContent = 'Sales, profit and coverage'
-  }
+  if (initialTitle && root.querySelector('#page-overview.active')) initialTitle.textContent = DASHBOARD_PAGE_LABELS.overview
 
   const navigation = root.querySelector('.nav')
   if (navigation) {

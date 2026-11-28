@@ -35,7 +35,7 @@ test('area CSV matches the selected region, observed year and source identity',a
 
 test('names are unchanged and the ranking is visible before details',async({page})=>{
   await open(page)
-  await expect(page.locator('#topbar-title')).toHaveText('Area Prioritization')
+  await expect(page.locator('#topbar-title')).toHaveText('Sales by Area')
   await expect(page.locator('[data-dashboard-page="territory"]')).toContainText('Sales by Area')
   await expect(page.locator('#areaReviewRanking')).toBeVisible()
   await expect(page.locator('#areaReviewTable')).toBeHidden()

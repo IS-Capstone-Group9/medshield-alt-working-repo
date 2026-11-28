@@ -27,9 +27,10 @@ const chartData = (page: Page) => page.evaluate(() => {
     yTitle: chart.options.scales.y.title.text, xTitle: chart.options.scales.x.title.text, ticks: chart.scales.x.ticks.map((t: any) => t.label) }
 })
 
-test('Monthly layout: title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
+test('Monthly layout: one page title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
   await open(page, 1440)
-  await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Sales overview')
+  await expect(page.locator('#topbar-title')).toHaveText('Overview')
+  await expect(page.locator('#overviewPageHeader h1')).toHaveCount(0)
   await expect(page.locator('#ovmStatus')).not.toContainText('ontracts')
   await expect(page.locator('#ovmStatus .ovm-chip')).toHaveText('Candidate data · Approval pending')
   await expect(page.locator('#ovmKpis .ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])
@@ -44,19 +45,18 @@ test('Monthly layout: title, one status line, headline strip and distinct KPI ar
   expect(new Set(tops).size).toBe(1)
 })
 
-test('filters sit beside the title with Monthly selected; Yearly returns the existing Overview', async ({ page }) => {
+test('interval controls sit beside the scope and switch between Monthly and Yearly', async ({ page }) => {
   await open(page, 1440)
-  const title = (await page.locator('#overviewPageHeader h1').boundingBox())!
-  for (const id of ['#ovmInterval']) {
-    const box = (await page.locator(id).boundingBox())!
-    expect(box.y).toBeLessThan(title.y + title.height + 40) // same header block as the title
-  }
+  const scope = (await page.locator('#ovmFilterSummary').boundingBox())!
+  const interval = (await page.locator('#ovmInterval').boundingBox())!
+  expect(interval.x).toBeGreaterThan(scope.x)
+  expect(interval.y).toBeLessThan(scope.y + scope.height)
   await expect(page.locator('#ovmInterval button[data-g="monthly"]')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('#ovmInterval button[data-g="yearly"]')).toHaveAttribute('aria-pressed', 'false')
   await page.locator('#ovmInterval button[data-g="yearly"]').click()
   await expect(page.locator('#ovmChartTitle')).toHaveText('Yearly performance')
   await expect(page.locator('#page-overview')).toHaveAttribute('data-overview-interval', 'yearly')
-  await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Sales overview')
+  await expect(page.locator('#topbar-title')).toHaveText('Overview')
   await expect(page.locator('.overview-decision-kpis')).toBeHidden()
   await expect(page.locator('#overviewTrendComparison')).toBeHidden()
   await expect(page.locator('#ovmInterval button[data-g="yearly"]')).toHaveAttribute('aria-pressed', 'true')
@@ -154,7 +154,7 @@ test('long history keeps every month with year-only labels and no prior-year lin
 
 test('phone: Filters control with the active scope visible, title, KPIs and a tall chart with sparse labels', async ({ page }) => {
   await open(page, 390)
-  await expect(page.locator('#overviewWelcomeHeading')).toBeVisible()
+  await expect(page.locator('#topbar-title')).toBeVisible()
   await expect(page.locator('#overviewFiltersButton')).toBeVisible()
   await expect(page.locator('#ovmFilterSummary')).toBeVisible()
   await expect(page.locator('#ovmFilterSummary')).toHaveText('Oct 2025–Sep 2026 · Monthly · All sectors')

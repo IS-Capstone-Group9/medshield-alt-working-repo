@@ -27,7 +27,6 @@ export function installSalesGrowthLayout(root: HTMLElement) {
   const growthPanel = () => page.querySelector<HTMLElement>('[data-sales-output-panel="growth"]')
   const isActive = () => page.classList.contains('active') && growthPanel()?.hidden === false
   const headerActive = () => page.classList.contains('active')
-  const tabName = () => page.querySelector<HTMLElement>('[data-sales-output-tab][aria-selected="true"]')?.textContent?.trim() || ''
 
   const move = (node: Element | null, place: (node: Element) => void, undo = restore) => {
     if (!node?.parentElement) return
@@ -107,9 +106,9 @@ export function installSalesGrowthLayout(root: HTMLElement) {
   const buildHeader = () => {
     const filters = content.querySelector<HTMLElement>('#filterBar')
     if (!filters) return null
-    const el = document.createElement('header'); el.id = 'salesGrowthHeader'; el.className = 'sales-growth-header'
-    el.innerHTML = '<div class="sales-growth-header__text"><h2 id="salesGrowthTitle">Sales diagnostics</h2><p id="salesGrowthScope" aria-live="polite"></p></div>'
-      + '<div class="sales-growth-header__actions"><p id="salesGrowthApproval" class="sales-growth-approval"></p>'
+    const el = document.createElement('header'); el.id = 'salesGrowthHeader'; el.className = 'sales-growth-header dashboard-scope-toolbar'
+    el.innerHTML = '<div class="sales-growth-header__text"><span class="dashboard-scope-label">Sales period</span><p id="salesGrowthScope" class="dashboard-scope-value" aria-live="polite"></p></div>'
+      + '<div class="sales-growth-header__actions">'
       + '<button type="button" id="salesGrowthFilters" class="sales-growth-filters" aria-controls="filterBar" aria-expanded="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M1.5 2.5h13l-5 6v4.5l-3 1.5v-6z" fill="currentColor"/></svg><span>Filters</span></button>'
       + '<div id="salesGrowthExports" class="sales-growth-exports"></div></div>'
     filters.before(el)
@@ -134,14 +133,11 @@ export function installSalesGrowthLayout(root: HTMLElement) {
     const view = page.dataset.salesView
     const fixed = view === 'seasonality' || view === 'external' || view === 'so1'
     const period = (content.querySelector('#dashboardFilterSummary')?.textContent || '').split(' · ')[0].trim()
-    const approved = root.querySelector<HTMLElement>('.medshield-root')?.dataset.financialPublication === 'approved'
-      || root.dataset.financialPublication === 'approved'
     const scopeLine = header.querySelector('#salesGrowthScope')!
-    const title = header.querySelector('#salesGrowthTitle')!, name = tabName()
-    const titleText = !name || name === 'Sales trend' ? 'Sales performance' : name
-    if (title.textContent !== titleText) title.textContent = titleText
     const selected = page.querySelector<HTMLElement>('[data-sales-output-panel]:not([hidden])')?.dataset.salesOutputPanel
-    title.toggleAttribute('hidden', selected === 'external')
+    const scopeLabel = header.querySelector('.dashboard-scope-label')!
+    const label = fixed ? 'Study scope' : selected === 'diagnostics' ? 'Comparison scope' : 'Sales period'
+    if (scopeLabel.textContent !== label) scopeLabel.textContent = label
     const scopeText = selected === 'external' ? 'Separate study controls'
       : selected === 'so1' ? 'Recorded deliveries · All buyers · Separate area and year controls'
       : selected === 'seasonality' ? 'Full qualifying history · Independent of date filters'
@@ -155,10 +151,6 @@ export function installSalesGrowthLayout(root: HTMLElement) {
       if (filterBar) filterBar.dataset.growthCollapsed = 'true'
     }
     if (filters.hidden !== fixed) filters.hidden = fixed
-    const approval = header.querySelector<HTMLElement>('#salesGrowthApproval')!
-    approval.dataset.state = approved ? 'approved' : 'pending'
-    const status = approved ? 'Sales approved' : 'Approval pending'
-    if (approval.textContent !== status) approval.textContent = status
   }
 
   // Keep Filters and Exports in the same place on every Sales tab.

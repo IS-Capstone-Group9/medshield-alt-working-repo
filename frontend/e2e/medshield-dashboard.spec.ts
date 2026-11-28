@@ -40,7 +40,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
   test('1. System Bootstrap: Loads Executive Overview with KPIs & Baseline Charts', async ({ page }) => {
     // Verify Brand & Topbar
     await expect(page.locator('.brand-name')).toHaveText('MedShield');
-    await expect(page.locator('#topbar-title')).toHaveText('Executive Overview');
+    await expect(page.locator('#topbar-title')).toHaveText('Overview');
 
     // Verify Overview KPI Cards exist and display values
     const kpiTotalRevenue = page.locator('#kpiOverviewTotalRevenue');
@@ -62,7 +62,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
 
     // 2.1 Sales Diagnostics
     await page.locator('.nav-item', { hasText: 'Sales Analysis' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Sales Diagnostics');
+    await expect(page.locator('#topbar-title')).toHaveText('Sales Analysis');
     await expectOnlyPageActive(page, 'page-revenue');
     await expect(salesDeepDive).toBeVisible();
     await expect(page.locator('#revenueDetailChart')).toBeVisible();
@@ -75,7 +75,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
 
     // 2.2 Product Prioritization
     await page.locator('.nav-item', { hasText: 'Product Sales' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Product Prioritization');
+    await expect(page.locator('#topbar-title')).toHaveText('Product Sales');
     await expectOnlyPageActive(page, 'page-products');
     await expect(salesDeepDive).not.toBeVisible();
     await expect(page.locator('#productBarChart')).toBeVisible();
@@ -91,7 +91,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
 
     // 2.3 Area Prioritization
     await page.locator('.nav-item', { hasText: 'Sales by Area' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Area Prioritization');
+    await expect(page.locator('#topbar-title')).toHaveText('Sales by Area');
     await expectOnlyPageActive(page, 'page-territory');
     await expect(salesDeepDive).not.toBeVisible();
     await expect(page.locator('#sectorProfileTable')).toBeVisible();
@@ -123,14 +123,14 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
 
     // 2.6 Data Upload
     await page.locator('.nav-item', { hasText: 'Data Sources' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText(/Data Upload|Databricks Source/);
+    await expect(page.locator('#topbar-title')).toHaveText('Data Sources');
     await expectOnlyPageActive(page, 'page-data');
     await expect(salesDeepDive).not.toBeVisible();
     await expect(page.locator('#page-data')).toBeVisible();
 
     // 2.7 Return to Overview
     await page.locator('.nav-item', { hasText: 'Overview' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Executive Overview');
+    await expect(page.locator('#topbar-title')).toHaveText('Overview');
     await expectOnlyPageActive(page, 'page-overview');
     await expect(salesDeepDive).not.toBeVisible();
   });
@@ -253,14 +253,14 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     const salesDeepDive = page.locator('[data-sales-diagnostics-deep-dive]');
 
     await page.locator('.nav-item', { hasText: 'Sales Records' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('View Sales Data');
+    await expect(page.locator('#topbar-title')).toHaveText('Sales Records');
     await expectOnlyPageActive(page, 'page-sales-data');
     await expect(page.locator('#salesDataTable')).toBeVisible();
     await expect(salesDeepDive).not.toBeVisible();
 
     await page.locator('.nav-item', { hasText: 'Weather Data Checks' }).click();
     await expectOnlyPageActive(page, 'page-weather-validation');
-    await expect(page.locator('#topbar-title')).toHaveText('Weather API Validation');
+    await expect(page.locator('#topbar-title')).toHaveText('Weather Data Checks');
     await expect(page.locator('#weatherEffectTable')).toBeVisible();
     await expect(page.locator('#weatherProvider')).toHaveValue('PAGASA');
     await expect(page.locator('#weatherRefresh')).toBeDisabled();
