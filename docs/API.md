@@ -16,11 +16,13 @@ substitute values when their stored evidence does not match pinned Gold. Lineage
 | `GET /api/sales/active-ingredients` | Top 15 active ingredients by sales, ATC group, the share with a known ingredient and the excluded share (unresolved and non-drug). | `vw_itemized_generic_v2`, Gold | `400 INVALID_ACTIVE_INGREDIENT_SCOPE`; `503 ACTIVE_INGREDIENT_UNAVAILABLE` |
 | `GET /api/sales/decomposition` | Margin mix vs rate (2019→2025, 2025→2026) with the products that lowered margin most, and sales change by buyer split into volume, price, new, lost, unit-unclear and no-unit (2024→2025, 2025→2026 January–September). | `reference_decomposition_v1` (SHA bound in code), Gold, area v2 | `400 INVALID_DECOMPOSITION_SCOPE`; `503 DECOMPOSITION_UNAVAILABLE` (hash or total mismatch) |
 | `GET /api/external/early-warning` | Rain and DOH disease alerts per territory with El Niño status (planning context, decision 017). | Silver DOH and NASA POWER monthly candidates, `ext_enso_oni_monthly` | `400 INVALID_EARLY_WARNING_SCOPE`; `503 EARLY_WARNING_UNAVAILABLE` |
+| `GET /api/external/regional-market-context` | 16-province regional medical market scorecard (PhilGEPS 2022–2026 Q3), fiscal procurement calendar (2022–2025), PSA 2024 Census, PSA Medicines CPI (`06.1.1`), and HDX/DOH hospitals (`?region=ALL|IV-A|IV-B|V`, `?medical_scope=strict|broad`, `?format=json|csv`; decision 040). | `reference_regional_market_scorecard_v1_candidate`, `reference_regional_procurement_calendar_v1_candidate`, `reference_regional_medicines_cpi_v1_candidate` | `400 INVALID_REGIONAL_MARKET_SCOPE`; `503 REGIONAL_MARKET_CONTEXT_UNAVAILABLE` |
 
 **Read cache.** Slow pinned reads (sales streams, diagnostic breakdowns, readiness, research outcomes / full model review,
 surge preparedness, prescriptive policy, decomposition, quarterly range, ingredient segments) share one result per key for
-`GATEWAY_READ_CACHE_TTL_MS` (default 300000 ms). Concurrent requests share one Databricks read; a failed read is never
-cached, so an outage still returns 503. The immutable full-model-review payload is fetched once per process; its history
+`GATEWAY_READ_CACHE_TTL_MS` (default 300000 ms) after a read succeeds. Concurrent requests share a pending Databricks
+read, which keeps its own statement deadlines if an HTTP caller disconnects. Failed reads return the route's unavailable
+response and leave the next request free to retry. The immutable full-model-review payload is fetched once per process. Its history
 and Gold controls are checked on every request.
 
 ## Historical model synthesis — 19 November 2026

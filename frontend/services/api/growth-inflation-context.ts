@@ -1,0 +1,143 @@
+import { getJson } from './api-client'
+
+/**
+ * Sales Analysis → Growth & Margin: compact Medicine Price Inflation Context (PSA 06.1.1).
+ * External diagnostic benchmark (decision 040); helps separate real sales/basket growth from
+ * general Philippine medicine inflation without modifying any Gold KPI or forecast.
+ */
+
+interface AnnualCpi {
+  region: string
+  region_code: string
+  year: number
+  months_covered: number
+  avg_medicines_cpi: number
+  avg_all_items_cpi: number
+  yoy_medicines_pct: number | null
+  deflator_vs_2021: number | null
+}
+
+interface CpiSummary {
+  region_code: string
+  latest_month: string
+  medicines_cum_change_vs_2021_01_pct: number | null
+}
+
+interface Payload {
+  medicines_cpi_summary: CpiSummary[]
+  medicines_cpi_annual: AnnualCpi[]
+  source: { psa_cpi_period: string; cpi_sha256: string }
+}
+
+const STYLE = `
+#growthInflationContext { margin-top: 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; padding: 12px 16px; }
+#growthInflationContext > summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: #0f2a44; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#growthInflationContext > summary::-webkit-details-marker { display: none; }
+#growthInflationContext .gic-pill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eff6ff; color: #1e3a5f; border: 1px solid #dbeafe; }
+#growthInflationContext .gic-lead { margin: 10px 0; font-size: 12.5px; color: #334155; line-height: 1.5; }
+#growthInflationContext .gic-scroll { overflow-x: auto; max-width: 100%; }
+#growthInflationContext table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+#growthInflationContext th, #growthInflationContext td { padding: 7px 9px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+#growthInflationContext th { border-bottom: 1px solid #cbd5e1; color: #64748b; font-weight: 600; }
+#growthInflationContext th.num, #growthInflationContext td.num { text-align: right; }
+#growthInflationContext .gic-note { margin: 8px 0 0; font-size: 11.5px; color: #64748b; }
+`
+
+export function installGrowthInflationContext(root: HTMLElement) {
+  const growth = root.querySelector<HTMLElement>('#salesOutputPanel-growth')
+  if (!growth) return () => {}
+
+  const details = document.createElement('details')
+  details.id = 'growthInflationContext'
+  details.className = 'growth-more'
+  details.setAttribute('data-runtime-panel', '')
+  details.dataset.summaryLayout = 'done'
+  details.innerHTML = `<style>${STYLE}</style>
+    <summary>
+      <span>Medicine price inflation benchmark (PSA 2021–2026)</span>
+      <span class="gic-pill">Diagnostic context · Not Gold sales</span>
+    </summary>
+    <p id="gicStatus" class="gic-lead" role="status">Open to compare nominal sales growth against official Philippine medicine inflation.</p>
+    <div id="gicBody" hidden>
+      <p id="gicLead" class="gic-lead"></p>
+      <div class="gic-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="CALABARZON annual medicines CPI and real-value deflator">
+        <table id="gicTable" class="product-table"></table>
+      </div>
+      <p id="gicNote" class="gic-note"></p>
+    </div>`
+
+  growth.append(details)
+
+  const q = <T extends HTMLElement = HTMLElement>(id: string) => details.querySelector<T>('#' + id)!
+  let loaded = false
+  let loading = false
+  let disposed = false
+  const controller = new AbortController()
+
+  const load = () => {
+    if (loaded || loading) return
+    loading = true
+    q('gicStatus').textContent = 'Loading PSA Medicines CPI from Databricks…'
+    q('gicStatus').hidden = false
+    getJson<Payload>('/api/external/regional-market-context?region=ALL&medical_scope=strict', { signal: controller.signal })
+      .then((d) => {
+        if (disposed) return
+        const iva = d.medicines_cpi_summary.find((c) => c.region_code === 'IV-A')
+        const ivb = d.medicines_cpi_summary.find((c) => c.region_code === 'IV-B')
+        const v = d.medicines_cpi_summary.find((c) => c.region_code === 'V')
+        const fmt = (x?: CpiSummary) =>
+          x && x.medicines_cum_change_vs_2021_01_pct !== null ? `+${x.medicines_cum_change_vs_2021_01_pct.toFixed(1)}%` : '–'
+        q('gicLead').textContent = `Official medicine prices rose ${fmt(iva)} in CALABARZON (MedShield's primary territory), ${fmt(ivb)} in MIMAROPA, and ${fmt(v)} in Bicol from Jan 2021 to ${iva?.latest_month ?? '2026-10'}. Divide nominal peso sales or value-per-receipt growth by the deflator below to estimate real volume growth.`
+
+        const rows = d.medicines_cpi_annual.filter((r) => r.region_code === 'IV-A')
+        const tb = q<HTMLTableElement>('gicTable')
+        tb.replaceChildren()
+        const head = tb.createTHead().insertRow()
+        const cols: Array<[string, boolean]> = [
+          ['Year', false], ['Months', true], ['CALABARZON Medicines CPI', true], ['YoY Inflation', true], ['Deflator (2021 = 1.00×)', true], ['₱1.00M (2021) equals', true],
+        ]
+        for (const [label, isNum] of cols) {
+          const th = document.createElement('th')
+          th.scope = 'col'
+          th.textContent = label
+          th.classList.toggle('num', isNum)
+          head.append(th)
+        }
+        const body = tb.createTBody()
+        for (const r of rows) {
+          const tr = body.insertRow()
+          const yoy = r.yoy_medicines_pct !== null ? `${r.yoy_medicines_pct >= 0 ? '+' : '−'}${Math.abs(r.yoy_medicines_pct).toFixed(1)}%` : '–'
+          const defl = r.deflator_vs_2021 !== null ? `${r.deflator_vs_2021.toFixed(2)}×` : '–'
+          const eq = r.deflator_vs_2021 !== null ? `₱${r.deflator_vs_2021.toFixed(2)}M` : '–'
+          const vals = [String(r.year), String(r.months_covered), r.avg_medicines_cpi.toFixed(1), yoy, defl, eq]
+          vals.forEach((val, idx) => {
+            const td = tr.insertCell()
+            td.textContent = val
+            td.classList.toggle('num', idx > 0)
+          })
+        }
+        q('gicNote').textContent = `Source: PSA OpenSTAT Medicines CPI (06.1.1, 2018=100 · ${d.source.psa_cpi_period} · SHA-256 ${d.source.cpi_sha256.slice(0, 12)}…). External diagnostic benchmark only; Gold sales and forecasts are unchanged.`
+        q('gicStatus').hidden = true
+        q('gicBody').hidden = false
+        loaded = true
+      })
+      .catch(() => {
+        if (!disposed && !controller.signal.aborted) {
+          q('gicStatus').textContent = 'Official medicine inflation benchmark is unavailable. No substitute values are used.'
+          q('gicStatus').hidden = false
+          q('gicBody').hidden = true
+        }
+      })
+      .finally(() => { loading = false })
+  }
+
+  details.addEventListener('toggle', () => {
+    if (details.open) load()
+  })
+
+  return () => {
+    disposed = true
+    controller.abort()
+    details.remove()
+  }
+}

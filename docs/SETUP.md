@@ -1,5 +1,27 @@
 # MedShield Project Setup
 
+## Troubleshoot slow warehouse and dashboard loading
+
+1. Open `http://localhost:5000/api/health` to check that the gateway responds.
+   Use the signed-in dashboard to check that it can read Gold.
+2. In the browser's Network panel, check `/api/financial/dashboard` for the first
+   Overview load or the slow panel's API request. Compare the first request with a
+   repeat. Capture the HTTP status, `X-Request-ID`, and `Server-Timing`. The
+   `queue` measurement tracks gateway admission, `warehouse` adds elapsed time
+   across the request's SQL statements, and `app` tracks the HTTP request.
+   Parallel statements can make the warehouse total exceed the request time.
+3. If the first request is slow after idle, run
+   `node --import tsx scripts/inspect-forecast-warehouse.ts` from `backend/` to
+   check warehouse state and recent query timings. In Databricks Query History,
+   compare wait for compute startup, wait at capacity, and execution time.
+   Before a demo, open Overview once and confirm the Gold data loads.
+   For recurring slowness with a running warehouse, investigate the longest
+   query before changing admission limits or warehouse sizing.
+
+Overview loads its core Gold response first. The headline summary and buyer-sector
+contribution begin once that response has been validated and applied. A failed
+core read displays the dashboard retry screen.
+
 ## Local load and image verification — 5 November 2026
 
 Compose now forwards the source adapter, query concurrency, CORS and seven optional analytical selectors. Resolve the explicitly selected profile with `docker compose --env-file backend/.env config --quiet`; the bare root profile still requires a validated fact pin. Optional selectors do not grant publication approval. Both build contexts now exclude local environment files and generated artifacts. Browser-public settings are build-time inputs; the tested QA image uses the loopback API address. Use the actual approved origin/API settings for a hosted image.

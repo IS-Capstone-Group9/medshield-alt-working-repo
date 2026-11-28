@@ -56,7 +56,7 @@ function mount(root: HTMLElement, pageId: string, id: string, place: (page: HTML
   place(page, node)
   const controller = new AbortController(); let loaded = false, loading = false, disposed = false
   const run = () => {
-    if (loaded || loading || disposed) return
+    if (loaded || loading || disposed || root.dataset.sourceState === 'loading' || root.dataset.sourceState === 'unavailable') return
     loading = true; status.textContent = 'Loading the summary…'
     load(node, controller.signal).then(() => { if (!disposed) { loaded = true; status.remove() } })
       .catch(() => { if (disposed || controller.signal.aborted) return; node.querySelectorAll('.ms-card,.ms-grid,.ms-steps').forEach(n => n.remove()); status.textContent = 'Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.' })
@@ -66,9 +66,18 @@ function mount(root: HTMLElement, pageId: string, id: string, place: (page: HTML
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
     if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === pageId) { place(page, node); run() }
   }
+  const onSourceReady = () => { if (page.classList.contains('active')) run() }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (page.classList.contains('active')) run()
-  return () => { disposed = true; controller.abort(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); node.remove() }
+  root.addEventListener('medshield:source-ready', onSourceReady)
+  onSourceReady()
+  return () => {
+    disposed = true
+    controller.abort()
+    root.removeEventListener('click', activate)
+    root.removeEventListener('keydown', activate)
+    root.removeEventListener('medshield:source-ready', onSourceReady)
+    node.remove()
+  }
 }
 const prependTo = (selector: string) => (page: HTMLElement, node: HTMLElement) => {
   const host = page.querySelector<HTMLElement>(selector) ?? page

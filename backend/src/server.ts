@@ -27,6 +27,14 @@ import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
+import {
+  readRegionalMarketContext,
+  regionalMarketContextToCsv,
+  VALID_REGIONS,
+  VALID_MEDICAL_SCOPES,
+  type RegionScope,
+  type MedicalScope,
+} from './regionalMarketContext'
 import { readAreaClassification } from './areaClassification'
 import { readDecomposition } from './decompositionInsights'
 import { readQuarterlyRange } from './quarterlyRange'
@@ -832,6 +840,44 @@ app.get('/api/external/early-warning', requireAuth, async (req: Request, res: Re
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_EARLY_WARNING_SCOPE',error:'The early warning has fixed territories, mapping and rule.'})
   try { return res.json(await cachedRead('early-warning', () => readEarlyWarning())) }
   catch { return res.status(503).json({code:'EARLY_WARNING_UNAVAILABLE',error:'Rainfall, DOH cases or population unavailable. No substitute values were used.'}) }
+})
+
+app.get('/api/external/regional-market-context', requireAuth, async (req: Request, res: Response) => {
+  const allowed = new Set(['region', 'medical_scope', 'format'])
+  for (const k of Object.keys(req.query)) {
+    if (!allowed.has(k)) {
+      return res.status(400).json({ code: 'INVALID_REGIONAL_MARKET_SCOPE', error: `Unsupported query parameter: ${k}` })
+    }
+  }
+  const rawRegion = String(req.query.region ?? 'ALL').trim().toUpperCase()
+  const region = (rawRegion === 'ALL' ? 'ALL' : rawRegion) as RegionScope
+  if (!VALID_REGIONS.has(region)) {
+    return res.status(400).json({ code: 'INVALID_REGIONAL_MARKET_SCOPE', error: 'region must be ALL, IV-A, IV-B, or V.' })
+  }
+  const medicalScope = String(req.query.medical_scope ?? 'strict').trim().toLowerCase() as MedicalScope
+  if (!VALID_MEDICAL_SCOPES.has(medicalScope)) {
+    return res.status(400).json({ code: 'INVALID_REGIONAL_MARKET_SCOPE', error: 'medical_scope must be strict or broad.' })
+  }
+  const format = String(req.query.format ?? 'json').trim().toLowerCase()
+  if (format !== 'json' && format !== 'csv') {
+    return res.status(400).json({ code: 'INVALID_REGIONAL_MARKET_SCOPE', error: 'format must be json or csv.' })
+  }
+  try {
+    const payload = await cachedRead(`regional-market-context:${region}:${medicalScope}`, () =>
+      readRegionalMarketContext({ region, medicalScope }),
+    )
+    if (format === 'csv') {
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+      res.setHeader('Content-Disposition', `attachment; filename="medshield-regional-market-${region.toLowerCase()}-${medicalScope}.csv"`)
+      return res.send(regionalMarketContextToCsv(payload))
+    }
+    return res.json(payload)
+  } catch {
+    return res.status(503).json({
+      code: 'REGIONAL_MARKET_CONTEXT_UNAVAILABLE',
+      error: 'Regional market context tables are unavailable or failed reconciliation. No substitute values were used.',
+    })
+  }
 })
 
 app.get('/api/sales/area-classification', requireAuth, async (req: Request, res: Response) => {

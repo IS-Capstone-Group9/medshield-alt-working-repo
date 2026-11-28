@@ -14,3 +14,20 @@ test('a failed read is not cached', async () => {
   await assert.rejects(cachedRead('f', async () => { calls++; throw new Error('down') }))
   assert.equal(await cachedRead('f', async () => ++calls), 2)
 })
+
+test('a slow read remains shared and receives its full TTL after completion', async () => {
+  clearReadCache()
+  let now = 0
+  let complete!: (value: number) => void
+  const pending = new Promise<number>(resolve => { complete = resolve })
+  const first = cachedRead('slow', () => pending, () => now)
+  now = 300_001
+  const other = cachedRead('slow', async () => 2, () => now)
+  assert.equal(other, first)
+  complete(1)
+  assert.equal(await other, 1)
+  now += 299_999
+  assert.equal(await cachedRead('slow', async () => 2, () => now), 1)
+  now++
+  assert.equal(await cachedRead('slow', async () => 2, () => now), 2)
+})

@@ -567,3 +567,9 @@ remains mean_6.
 ## 039. Forecasts start the month after the latest recorded sales
 
 Date: 27 November 2026. September 2026 is the final client sales month, so October 2026 will never have data. Forecast and estimate windows start at the month after the latest recorded sales month (October 2026), not the current calendar month. A gap between recorded sales and the first estimate is not shown as "missing". This supersedes the earlier "current Asia/Manila month" display convention.
+
+## 040. Regional open-data market and inflation context approved as read-only planning context
+
+**Decision (28 November 2026, Adrian):** External public reference marts covering all 16 provinces of Region IV-A (CALABARZON), Region IV-B (MIMAROPA), and Region V (Bicol)—PhilGEPS 2022 Q1–2026 Q3 medical awards (supplier names dropped, procuring entities aggregated/coded; strict human-medical default + broad UNSPSC 42/51 option), PSA 2024 Census population, PSA monthly Medicines CPI (`06.1.1`, Jan 2021–Oct 2026), and HDX/DOH health facility counts—are loaded into `workspace.medshield_warehouse.reference_regional_*_v1_candidate` and served read-only via `GET /api/external/regional-market-context` under **Sales by Area**.
+
+**Consequence:** All outputs remain strictly labelled `external_public_proxy` / `candidate_planning_context`—never MedShield sales, forecast inputs, or purchase quantities. Decisions 017, 019, 026, 032, 036, and 038 are unchanged; the route fails closed (`503`) with no local-file fallback on Databricks outage or row-count/hash mismatch. Evidence: `outputs/regional_open_data_20261128/manifest.json`.

@@ -170,7 +170,21 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
       exportButton.disabled=!exportRows.length
     }catch(error){if(disposed||request!==revision)return;status.textContent=error instanceof Error?error.message:'Comparable evidence unavailable';table.replaceChildren();find('overviewContributionVisual').replaceChildren();find('overviewContributionVisual').hidden=true;finding.textContent='';exportRows=[];exportButton.disabled=true;retry.hidden=false}
   }
-  const onScope=(event:Event)=>{const scope=(event as CustomEvent<DiagnosticScope>).detail;if(JSON.stringify(scope)!==JSON.stringify(current))void render(scope)}
+  let pendingSourceScope: DiagnosticScope | null = null
+  const applyScope = (scope: DiagnosticScope) => {
+    if (JSON.stringify(scope) !== JSON.stringify(current)) void render(scope)
+  }
+  const onScope = (event: Event) => {
+    const scope = (event as CustomEvent<DiagnosticScope>).detail
+    if (root.dataset.sourceState === 'loading') pendingSourceScope = scope
+    else if (root.dataset.sourceState !== 'unavailable') applyScope(scope)
+  }
+  const onSourceReady = () => {
+    const scope = pendingSourceScope
+    pendingSourceScope = null
+    if (scope) applyScope(scope)
+  }
+  root.addEventListener('medshield:source-ready', onSourceReady)
   window.addEventListener('medshield:overview-scope',onScope)
   retry.onclick=()=>{if(current)void render(current,true)}
   exportButton.onclick=()=>{
@@ -180,5 +194,15 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
     const csv=[keys,...scopedRows.map(row=>keys.map(k=>row[k]))].map(row=>row.map(cell).join(',')).join('\r\n')
     const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-sector-contribution-All.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
-  return()=>{disposed=true;revision++;for(const controller of controllers.values())controller.abort();controllers.clear();pending.clear();cache.clear();window.removeEventListener('medshield:overview-scope',onScope);evidence.remove()}
+  return()=>{
+    disposed=true
+    revision++
+    for(const controller of controllers.values())controller.abort()
+    controllers.clear()
+    pending.clear()
+    cache.clear()
+    root.removeEventListener('medshield:source-ready', onSourceReady)
+    window.removeEventListener('medshield:overview-scope',onScope)
+    evidence.remove()
+  }
 }

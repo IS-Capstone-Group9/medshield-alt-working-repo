@@ -27,6 +27,8 @@ import { installLargeOrderProductsPanel } from '@/services/api/large-order-produ
 import { installSummaryHeadlines } from '@/services/api/summary-headlines'
 import { installMedicineWatchlistPanel } from '@/services/api/medicine-watchlist-panel'
 import { installEarlyWarningPanel } from '@/services/api/early-warning-panel'
+import { installRegionalMarketContextPanel } from '@/services/api/regional-market-context-panel'
+import { installGrowthInflationContext } from '@/services/api/growth-inflation-context'
 import { installAreaClassificationPanel } from '@/services/api/area-classification-panel'
 import { installActiveIngredientPanel } from '@/services/api/active-ingredient-panel'
 import { installDecompositionPanel } from '@/services/api/decomposition-panel'
@@ -221,6 +223,20 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           return
         }
         
+        let sourceReady = false
+        const markSourceReady = () => {
+          if (disposed || sourceReady) return
+          sourceReady = true
+          root.dataset.sourceState = 'ready'
+          root.removeAttribute('aria-busy')
+          root.style.visibility = 'visible'
+          loadingOverlay.remove()
+          disposeStl = installStlPanel(root)
+        }
+        // Panel listeners read the ready state when the validated data is published.
+        root.addEventListener('medshield:source-ready', markSourceReady)
+        activeListeners.push({ target: root, type: 'medshield:source-ready', listener: markSourceReady })
+
         installRuntimeEnhancements(root, activeListeners)
         disposeDiagnostics = installDiagnosticPanel(root)
         disposeOverviewComparison = installOverviewSectorComparison(root)
@@ -241,7 +257,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installGrowthInflationContext(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installRegionalMarketContextPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposers.push(installSalesMonthlyLayout(root))
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
@@ -279,23 +295,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
 
-        let sourceReady = false
-        const markSourceReady = () => {
-          if (disposed || sourceReady) return
-          sourceReady = true
-          root.dataset.sourceState = 'ready'
-          root.removeAttribute('aria-busy')
-          root.style.visibility = 'visible'
-          loadingOverlay.remove()
-          disposeStl = installStlPanel(root)
-        }
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.
         const sourceError = (event: Event) => showDatabricksUnavailable((event as CustomEvent<unknown>).detail)
         root.addEventListener('medshield:source-error', sourceError)
         activeListeners.push({ target: root, type: 'medshield:source-error', listener: sourceError })
-        root.addEventListener('medshield:source-ready', markSourceReady)
-        activeListeners.push({ target: root, type: 'medshield:source-ready', listener: markSourceReady })
         void refreshDashboardFromGateway()
           .then((applied) => { if (applied !== false) markSourceReady() })
           .catch((error) => {

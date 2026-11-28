@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events'
 import { test } from 'node:test'
 import type { Request, Response, NextFunction } from 'express'
 import { currentRequestSignal, recordRequestMetric, requestContextMiddleware, withRequestSignal, withoutRequestCancellation } from '../src/requestContext'
+import { cachedRead } from '../src/readCache'
 
 function enter(work: (request: EventEmitter, response: EventEmitter & { writableEnded: boolean }, headers: Map<string, unknown>, sent: unknown[]) => Promise<void>) {
   const request = Object.assign(new EventEmitter(), { method: 'GET', route: { path: '/api/scoped/:id' } })
@@ -55,6 +56,37 @@ test('abandoned response aborts exclusive work but not a shared-source context',
     })
     assert.equal(currentRequestSignal(), caller)
   })
+})
+
+test('a disconnected cache owner does not interrupt another pinned-read caller', async () => {
+  let complete!: () => void
+  const wait = new Promise<void>(resolve => { complete = resolve })
+  const key = 'shared-pinned-read-fixture'
+  let calls = 0
+
+  await Promise.all([
+    enter(async (_req, res) => {
+      const caller = currentRequestSignal()!
+      const first = cachedRead(key, async () => {
+        calls++
+        const sourceSignal = currentRequestSignal()
+        await wait
+        assert.equal(sourceSignal?.aborted ?? false, false)
+        return 'warehouse result'
+      })
+      res.emit('close')
+      assert.equal(caller.aborted, true)
+      assert.equal(await first, 'warehouse result')
+    }),
+    enter(async (_req, res, headers) => {
+      const shared = cachedRead(key, async () => { calls++; return 'unexpected duplicate' })
+      complete()
+      ;(res as unknown as Response).json(await shared)
+      assert.equal(await shared, 'warehouse result')
+      assert.match(String(headers.get('Server-Timing')), /shared;desc="1"/)
+    }),
+  ])
+  assert.equal(calls, 1)
 })
 
 test('normal completion does not abort; invalid metrics cannot enter timing headers', async () => {

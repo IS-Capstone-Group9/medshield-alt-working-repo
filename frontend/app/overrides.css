@@ -393,8 +393,8 @@ body .topbar {
   border-color: rgba(255, 255, 255, 0.3);
 }
 .topbar .topbar-select option {
-  color: #f7fbfd;
-  background: #162f40;
+  color: #0f172a;
+  background: #ffffff;
 }
 .filterbar {
   background: var(--bg-elevated);
@@ -6547,11 +6547,12 @@ body.nav-hidden .sidebar-backdrop {
   border-color: rgba(15, 42, 68, 0.38);
 }
 
-.medshield-root .content #page-territory :is(#confirmedAreaReview, #acWhere, #ewWarning) {
+.medshield-root .content #page-territory :is(#confirmedAreaReview, #acWhere, #ewWarning, #regionalMarketContext) {
   overflow: hidden;
 }
 
 .medshield-root .content #page-territory #confirmedAreaReview > .area-review-head,
+.medshield-root .content #page-territory #regionalMarketContext > .ms-rmc-head,
 .medshield-root .content #page-territory :is(#acWhere, #ewWarning) > .chart-title {
   background: #0f2a44;
   color: #fff !important;
@@ -6580,8 +6581,8 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 .medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls select option {
-  background: #0f2a44;
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
 }
 
 .medshield-root .content #page-territory #confirmedAreaReview > .area-review-head .area-review-controls .btn-secondary {
@@ -6670,8 +6671,8 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 #page-inventory .sp-head select option {
-  background: #0f2a44;
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* Product Sales (#page-products): dark blue section headers + transparent-border tab hover */
@@ -6722,8 +6723,8 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 .medshield-root .content #page-products .chart-header select option {
-  background: #0f2a44;
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
 }
 
 .medshield-root .content #page-products .chart-header :is(.chart-badge, .status-pill, .candidate-badge, [class*="badge"]) {
