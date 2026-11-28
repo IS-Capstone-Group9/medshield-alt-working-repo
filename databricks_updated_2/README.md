@@ -1,5 +1,25 @@
 # Current Databricks workspace — databricks_updated_2
 
+## Folder map — what runs, in what order (added 28 November 2026)
+
+This is a reading guide only. No file was renamed or moved. File names stay as they are because the Databricks Jobs
+in `jobs/` and the remote `/Workspace/medshield/` paths point at them by exact name.
+
+| Step | What it does | Files (in `medshield_project/` unless noted) | Status |
+| --- | --- | --- | --- |
+| 1. Raw sales | The ten yearly sales CSVs, 2017–2026 | `../medshield_project_csv/medshield_data_20XX.csv` | Source data |
+| 2. Bronze → Silver → Gold (official) | Load raw rows, clean them, build business tables; contracts dropped (decision 026) | `original_source_20261122/01_…bronze`, `02_…silver`, `03_…gold`, helper `original_layers.py` | **Current chain** |
+| 3. Seasonality (STL) | Trend, seasonal pattern and unusual months | `original_stl_candidate.py`, `06_sales_stl_2026.py` | Candidate / regression check |
+| 4. New monthly uploads | Stage an uploaded CSV one layer at a time, then promote a checked release | `intake_stage_bronze` → `intake_stage_silver` → `intake_stage_gold` → `intake_promote`; Job `../jobs/medshield_upload_pipeline.job.json` | Prepared |
+| 5. Analytical warehouse | Copy pinned Gold, then build summaries: lookups (`dim_date`, `dim_product`, `dim_area`) and marts (monthly, yearly, Y/Y, seasonal, area, area-monthly, territory-monthly) | `warehouse_seed` → `warehouse_marts` (rules in `warehouse_pipeline.py`, `warehouse_runners.py`); Jobs `../jobs/medshield_seed_warehouse.job.json`, `../jobs/medshield_warehouse_marts.job.json` | Serves analysis |
+| 6. Reference and lookups | Product catalog, area labels, PSA population, territory mapping | `product_catalog.py`, `area_classification_v2_20261119.sql`, `references/`, `../medshield_reference_csv/` | Approved references |
+| 7. Descriptive studies | Isolated descriptive schema | `descriptive_20261117.sql` | Applied 17 Nov 2026 |
+| Checks | Local tests and generators | `tests/`, `render_*.py`, `verify_local_sources.py` | Run locally |
+| History (do not run) | Earlier chains kept for evidence and regression | `01_sales_bronze.py`, `02_sales_silver.py`, `03_sales_gold.py`, `06_sales_stl.py`, `original_source_20261026/`, `maintenance/` | Frozen |
+
+Planned warehouse additions (not built yet): a coded-customer lookup (repeat / new / lapsed customers, concentration),
+a price–volume–mix summary, a delivery-receipt summary (routine vs large orders), and a labelled anomaly table.
+
 ## Contracts excluded — 21 November 2026 (decision 026)
 
 `original_layers.py` drops the 352 contract lines before Gold. The decision-026 notebooks are generated into `medshield_project/original_source_20261122/`; the `original_source_20261026/` notebooks stay byte-identical because frozen studies pin their SHA-256.
