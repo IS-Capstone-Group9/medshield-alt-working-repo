@@ -56,6 +56,12 @@ export function regionalMarketContextSql() {
       source_sha256
       FROM workspace.medshield_warehouse.reference_regional_medicines_cpi_v1_candidate
       ORDER BY region_code, year_month`,
+    weather: `SELECT region_code, province, wettest_3mo_window,
+      CAST(wet_peak_share_pct AS STRING) AS wet_peak_share_pct, rain_prepare_by,
+      latest_month, CAST(temp_anomaly_c AS STRING) AS temp_anomaly_c, temp_dengue_watch,
+      dengue_peak_window, leptospirosis_peak_window, ili_peak_window, source_sha256
+      FROM workspace.medshield_warehouse.reference_regional_weather_disease_v1_candidate
+      ORDER BY region_code, province`,
   }
 }
 
@@ -121,6 +127,17 @@ export interface RegionalMarketContextResponse {
     supplies_pct: number
     php_per_capita_yr: number
     php_m_per_hospital: number
+    weather_season: {
+      wettest_3mo_window: string
+      wet_peak_share_pct: number
+      rain_prepare_by: string
+      latest_month: string
+      temp_anomaly_c: number | null
+      dengue_watch: boolean
+      dengue_peak_window: string
+      leptospirosis_peak_window: string
+      ili_peak_window: string
+    } | null
   }>
   fiscal_calendar: Array<{
     region: string
@@ -164,6 +181,7 @@ export function buildRegionalMarketContext(
   calendarRows: Row[],
   cpiRows: Row[],
   options: { region?: RegionScope; medicalScope?: MedicalScope } = {},
+  weatherRows: Row[] = [],
 ): RegionalMarketContextResponse {
   const region: RegionScope = options.region ?? 'ALL'
   const medicalScope: MedicalScope = options.medicalScope ?? 'strict'
@@ -186,6 +204,11 @@ export function buildRegionalMarketContext(
     throw new Error('Missing source_sha256 provenance on regional reference tables')
   }
 
+  const weatherByProv = new Map<string, Row>()
+  for (const wr of weatherRows) {
+    weatherByProv.set(String(wr.province ?? ''), wr)
+  }
+
   const filteredScorecard = region === 'ALL'
     ? scorecardRows
     : scorecardRows.filter((r) => String(r.region_code ?? '') === region)
@@ -194,10 +217,23 @@ export function buildRegionalMarketContext(
     const isStrict = medicalScope === 'strict'
     const budget = num(isStrict ? r.strict_item_budget_php : r.broad_item_budget_php, 'item_budget_php')
     const hospitals = num(r.hospitals_2026, 'hospitals_2026')
+    const provName = String(r.province ?? '')
+    const wr = weatherByProv.get(provName)
+    const weather_season = wr ? {
+      wettest_3mo_window: String(wr.wettest_3mo_window ?? ''),
+      wet_peak_share_pct: num(wr.wet_peak_share_pct, 'wet_peak_share_pct'),
+      rain_prepare_by: String(wr.rain_prepare_by ?? ''),
+      latest_month: String(wr.latest_month ?? ''),
+      temp_anomaly_c: optNum(wr.temp_anomaly_c),
+      dengue_watch: String(wr.temp_dengue_watch ?? '').startsWith('Watch'),
+      dengue_peak_window: String(wr.dengue_peak_window ?? ''),
+      leptospirosis_peak_window: String(wr.leptospirosis_peak_window ?? ''),
+      ili_peak_window: String(wr.ili_peak_window ?? ''),
+    } : null
     return {
       region: String(r.region ?? ''),
       region_code: String(r.region_code ?? ''),
-      province: String(r.province ?? ''),
+      province: provName,
       medshield_mapped: bool(r.medshield_mapped),
       expansion_tier: String(r.expansion_tier ?? ''),
       pop_2020: num(r.pop_2020, 'pop_2020'),
@@ -216,6 +252,7 @@ export function buildRegionalMarketContext(
       supplies_pct: num(isStrict ? r.strict_supplies_pct : r.broad_supplies_pct, 'supplies_pct'),
       php_per_capita_yr: num(isStrict ? r.strict_php_per_capita_yr : r.broad_php_per_capita_yr, 'php_per_capita_yr'),
       php_m_per_hospital: hospitals > 0 ? Math.round((budget / 1e6 / hospitals) * 100) / 100 : 0,
+      weather_season,
     }
   }).sort((a, b) => b.item_budget_php - a.item_budget_php)
 
@@ -352,6 +389,7 @@ export function regionalMarketContextToCsv(payload: RegionalMarketContextRespons
       'pop_2024', 'pop_growth_2020_2024_pct', 'hospitals_2026', 'primary_hc_2026',
       'line_items', 'unique_awards', 'item_budget_php', 'drugs_pct', 'supplies_pct',
       'php_per_capita_yr', 'php_m_per_hospital',
+      'wettest_3mo_window', 'rain_prepare_by', 'dengue_watch', 'dengue_peak_window', 'leptospirosis_peak_window',
     ].join(','),
   ]
   for (const p of payload.provinces) {
@@ -360,6 +398,9 @@ export function regionalMarketContextToCsv(payload: RegionalMarketContextRespons
       p.pop_2024, p.pop_growth_2020_2024_pct, p.hospitals_2026, p.primary_hc_2026,
       p.line_items, p.unique_awards, p.item_budget_php, p.drugs_pct, p.supplies_pct,
       p.php_per_capita_yr, p.php_m_per_hospital,
+      p.weather_season?.wettest_3mo_window ?? '', p.weather_season?.rain_prepare_by ?? '',
+      p.weather_season ? (p.weather_season.dengue_watch ? 'Watch' : 'Normal') : '',
+      p.weather_season?.dengue_peak_window ?? '', p.weather_season?.leptospirosis_peak_window ?? '',
     ].map(csvEsc).join(','))
   }
   return lines.join('\r\n') + '\r\n'
@@ -370,10 +411,14 @@ export async function readRegionalMarketContext(
   exec = executeDatabricksStatement,
 ): Promise<RegionalMarketContextResponse> {
   const sql = regionalMarketContextSql()
-  const [sc, cal, cpi] = await Promise.all([
+  const [sc, cal, cpi, weather] = await Promise.all([
     exec(sql.scorecard),
     exec(sql.calendar),
     exec(sql.cpi, { rowLimit: 300 }),
+    exec(sql.weather),
   ])
-  return buildRegionalMarketContext(sc.rows, cal.rows, cpi.rows, options)
+  if (weather.rows.length !== EXPECTED_PROVINCES) {
+    throw new Error(`Expected ${EXPECTED_PROVINCES} regional weather rows, received ${weather.rows.length}`)
+  }
+  return buildRegionalMarketContext(sc.rows, cal.rows, cpi.rows, options, weather.rows)
 }

@@ -655,7 +655,6 @@ function renderProductPrioritizationTimeline() {
   }
   const insight = page.querySelector('.dss-insight-card');
   if (insight) insight.remove();
-  const sub = document.getElementById('topbar-sub'); if (sub) sub.textContent = 'Descriptive product sales · Databricks candidate data';
   const tableCard = table?.closest('.chart-card');
   let lookup = document.getElementById('productLookupDetails');
   if (tableCard && !lookup) {

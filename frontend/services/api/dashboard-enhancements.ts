@@ -399,7 +399,11 @@ export function enhanceDashboardContent(root: HTMLElement) {
   installDashboardFilterPanel(root)
   correctOverviewEvidence(root)
   const initialTitle = root.querySelector('#topbar-title')
-  if (initialTitle && root.querySelector('#page-overview.active')) initialTitle.textContent = DASHBOARD_PAGE_LABELS.overview
+  const initialSubtitle = root.querySelector('#topbar-sub')
+  if (root.querySelector('#page-overview.active')) {
+    if (initialTitle) initialTitle.textContent = 'Overview'
+    if (initialSubtitle) initialSubtitle.textContent = 'Sales, profit, and coverage summary'
+  }
 
   const navigation = root.querySelector('.nav')
   if (navigation) {

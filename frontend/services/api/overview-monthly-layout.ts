@@ -99,8 +99,8 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const positive = !total.startsWith('−') && !total.startsWith('-'); slot?.classList.toggle('neg', !positive)
   }
 
-  /* ---------- header: title, status line and filters ---------- */
-  let topbarBackup = '', filtersHome: Array<() => void> = []
+  /* ---------- header: status line and filters ---------- */
+  let filtersHome: Array<() => void> = []
   // Keep the existing selects as state adapters, with visible button choices instead of dropdowns.
   const syncFilterButtons = () => {
     for (const select of root.querySelectorAll<HTMLSelectElement>('#filterBar select')) {
@@ -184,8 +184,6 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     if (!performance.element.isConnected) $('#ovmKpis', box)!.after(performance.element)
     const interval = yearly() ? 'yearly' : 'monthly'
     page.dataset.overviewInterval = interval
-    const topbar = root.querySelector<HTMLElement>('#topbar-title')
-    if (topbar && topbar.textContent !== 'Overview') { topbarBackup ||= topbar.textContent || ''; topbar.textContent = 'Overview' }
     if (ensureHeader()) placeFilters()
     // existing sector section and history charts live inside the Monthly layout while it is active
     const sector = document.getElementById('overviewSectorComparison')
@@ -217,8 +215,6 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     box?.remove()
     while (moved.length) moved.pop()!()
     filtersHome.forEach(undo => undo()); filtersHome = []
-    const topbar = root.querySelector<HTMLElement>('#topbar-title')
-    if (topbar?.textContent === 'Overview' && topbarBackup) topbar.textContent = topbarBackup
     const group = $('#ovmFilterGroup'), seg = $('#ovmInterval'), actions = $('#overviewPageHeader .overview-page-actions')
     if (group && seg) { actions?.prepend(group); group.append(seg); group.hidden = false }
     const summary = $('#ovmFilterSummary'); if (summary) summary.hidden = true

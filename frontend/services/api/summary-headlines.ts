@@ -23,6 +23,17 @@ const STYLE = `.ms-sum{display:flex;flex-direction:column;gap:16px;margin:0 0 va
 .ms-sum .ms-bar>div{border-radius:4px 4px 0 0;background:#0e6b6f}.ms-sum .ms-bar>div[data-flag]{background:#e7a33e}
 .ms-sum .ms-split{display:flex;height:36px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
 .ms-sum .ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
+.ms-sum .ms-pie-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:4px}
+.ms-sum .ms-pie-svg{width:156px;height:156px;flex:0 0 auto;display:block}
+.ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 220px;min-width:0}
+.ms-sum .ms-pie-legend{margin:0;display:grid;gap:12px}
+.ms-sum .ms-pie-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.ms-sum .ms-pie-swatch{width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:4px}
+.ms-sum .ms-pie-item dt{font-size:13px;font-weight:600;color:var(--text-secondary,#4a5c6a);margin:0}
+.ms-sum .ms-pie-item dd{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--text-primary,#0f2a44);font-variant-numeric:tabular-nums}
+.ms-sum .ms-pie-item dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary,#4a5c6a);margin-top:2px}
+.ms-sum .ms-pie-total{margin:0;padding-top:10px;border-top:1px solid var(--border,#d5e0e7);font-size:12.5px;color:var(--text-secondary,#4a5c6a);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.ms-sum .ms-pie-wrap{gap:16px;justify-content:center}.ms-sum .ms-pie-svg{width:140px;height:140px}}
 .ms-sum .ms-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .ms-sum .ms-steps li{border:1px solid var(--border,#d5e0e7);border-radius:10px;padding:12px 14px;font-size:14px;background:var(--surface,#fff)}
 .ms-sum .ms-steps strong{display:block;font-size:12px;color:#0e6b6f}
@@ -103,10 +114,66 @@ export function installOverviewSummary(root: HTMLElement) {
       card('kept', `Gross margin, ${last.year}`, pct(last.margin_pct), `On sales with a usable cost (${pct(last.margin_coverage_pct, 0)} of ${last.year} sales). Before operating expenses.`, 'mid'),
       card('kept', `Large orders since ${monthLabel(lo.window.from)}`, `${lo.totals.large_orders} · ${m1(lo.totals.large_order_php)}`, 'Receipts of ₱500,000 or more. Their timing follows no calendar, so they are planned as readiness, not routine sales.', 'mid'))
     const mix = el('section', 'ms-card'); mix.append(el('h2', 'ms-kicker', `Where sales come from, ${lo.window.from.slice(0, 4)} – ${monthLabel(lo.window.to)}`))
-    const split = el('div', 'ms-split'); split.setAttribute('role', 'img'); split.setAttribute('aria-label', `Routine ${pct(100 * routine / since)}, large orders ${pct(100 * lo.totals.large_order_php / since)}`)
-    const r = el('div', '', `Routine ${m1(routine)} · ${pct(100 * routine / since)}`), l = el('div', '', `Large orders ${m1(lo.totals.large_order_php)} · ${pct(100 * lo.totals.large_order_php / since)}`)
-    r.style.cssText = `width:${100 * routine / since}%;background:#0e6b6f;color:#fff`; l.style.cssText = `width:${100 * lo.totals.large_order_php / since}%;background:#e7a33e;color:#13202b`
-    split.append(r, l); mix.append(split)
+    if (since > 0 && routine >= 0 && lo.totals.large_order_php >= 0) {
+      const routineShare = routine / since
+      const largeShare = lo.totals.large_order_php / since
+      const wrap = el('div', 'ms-pie-wrap')
+      const NS = 'http://www.w3.org/2000/svg'
+      const svg = document.createElementNS(NS, 'svg')
+      svg.setAttribute('viewBox', '0 0 180 180')
+      svg.setAttribute('class', 'ms-pie-svg')
+      svg.setAttribute('role', 'img')
+      svg.setAttribute('aria-label', `Sales mix pie chart, ${lo.window.from.slice(0, 4)} to ${monthLabel(lo.window.to)}: Routine sales ${m1(routine)} (${pct(100 * routineShare)}), Large orders ${m1(lo.totals.large_order_php)} (${pct(100 * largeShare)}), out of ${m1(since)} recorded sales`)
+      const cx = 90, cy = 90, rad = 82
+      const addSlice = (startFrac: number, endFrac: number, fill: string) => {
+        const span = endFrac - startFrac
+        if (span <= 0) return
+        if (span >= 0.9999) {
+          const c = document.createElementNS(NS, 'circle')
+          c.setAttribute('cx', String(cx)); c.setAttribute('cy', String(cy)); c.setAttribute('r', String(rad)); c.setAttribute('fill', fill)
+          svg.append(c)
+          return
+        }
+        const a0 = -Math.PI / 2 + startFrac * 2 * Math.PI
+        const a1 = -Math.PI / 2 + endFrac * 2 * Math.PI
+        const x0 = cx + rad * Math.cos(a0), y0 = cy + rad * Math.sin(a0)
+        const x1 = cx + rad * Math.cos(a1), y1 = cy + rad * Math.sin(a1)
+        const largeArc = span > 0.5 ? 1 : 0
+        const path = document.createElementNS(NS, 'path')
+        path.setAttribute('d', `M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${rad} ${rad} 0 ${largeArc} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`)
+        path.setAttribute('fill', fill)
+        path.setAttribute('stroke', '#ffffff')
+        path.setAttribute('stroke-width', '2')
+        path.setAttribute('stroke-linejoin', 'round')
+        svg.append(path)
+      }
+      addSlice(0, routineShare, '#0e6b6f')
+      addSlice(routineShare, 1, '#e7a33e')
+
+      const legend = el('dl', 'ms-pie-legend')
+      const rows: [string, string, string, string][] = [
+        ['#0e6b6f', 'Routine sales', `${m1(routine)} · ${pct(100 * routineShare)}`, 'Receipts under ₱500,000'],
+        ['#e7a33e', 'Large orders', `${m1(lo.totals.large_order_php)} · ${pct(100 * largeShare)}`, 'Receipts of ₱500,000 or more'],
+      ]
+      for (const [color, title, value, note] of rows) {
+        const item = el('div', 'ms-pie-item')
+        const swatch = el('span', 'ms-pie-swatch')
+        swatch.style.background = color
+        swatch.setAttribute('aria-hidden', 'true')
+        const body = el('div', '')
+        const dd = el('dd', '', value)
+        dd.append(el('small', '', note))
+        body.append(el('dt', '', title), dd)
+        item.append(swatch, body)
+        legend.append(item)
+      }
+      const details = el('div', 'ms-pie-details')
+      details.append(legend, el('p', 'ms-pie-total', `Basis: ${m1(since)} recorded sales (${lo.window.from.slice(0, 4)} – ${monthLabel(lo.window.to)})`))
+      wrap.append(svg, details)
+      mix.append(wrap)
+    } else {
+      mix.append(el('p', 'ms-note', 'Sales mix chart unavailable for this period.'))
+    }
     const cov = el('section', 'ms-card'); cov.append(el('h2', 'ms-kicker', 'Share of each year\'s sales with a usable cost'),
       bars(ys.map(y => ({label: String(y.year), value: y.margin_coverage_pct ?? 0, text: pct(y.margin_coverage_pct, 0), flag: !!y.coverage?.cohort_shift_flag})), 'Share of sales value with usable cost by year'),
       el('p', 'ms-note', 'Orange: coverage moved more than 5 points from the year before, so that year\'s margin change may partly reflect which sales have costs.'))

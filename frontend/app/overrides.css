@@ -22,7 +22,6 @@
   width: 168px;
   height: 168px;
   object-fit: contain;
-  animation: dashboard-logo-pulse 2.8s ease-in-out infinite;
 }
 
 .dashboard-loading-brand {
@@ -53,10 +52,6 @@
   animation: dashboard-loading-sweep 1.8s ease-in-out infinite;
 }
 
-@keyframes dashboard-logo-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(.96); opacity: .8; }
-}
 
 @keyframes dashboard-loading-sweep {
   from { transform: translateX(-110%); }
@@ -6340,7 +6335,6 @@ body.nav-hidden .sidebar-backdrop {
 #page-overview #ovmRowOutlook { align-self: start; }
 #page-overview #ovmRowOutlook small { font-size: 20px; font-weight: 700; line-height: 1.3; }
 #page-overview #ovmOutlookContext { text-transform: none; font-style: normal; font-weight: 400; font-size: 12px; }
-.medshield-root #topbar-sub,
 .medshield-root:has(#page-overview.active) .data-freshness-bar > div:first-child { display: none; }
 .medshield-root .content #page-overview #ovmHistory { padding: 0; border: 0; background: transparent; border-radius: 0; }
 #page-overview #ovmHistory > h2 { margin: 0 0 16px; }
@@ -7399,100 +7393,425 @@ body.nav-hidden .sidebar-backdrop {
   }
 }
 
-/* Sales and planning workspaces use the same scope and actions row. */
-.medshield-root .content:has(> :is(#page-products, #page-territory, #page-forecast, #page-inventory).active) {
-  padding: 24px !important;
+/* ==========================================================================
+   MedShield Design Standardization (Phases 1–3)
+   1. Shared tokens (--ms-navy, --ms-card-*, --ms-page-*)
+   2. Topbar-only page titles & slim single-row context/action strips
+   3. Unified segmented primary task tabs across all 5 tabbed pages
+   4. Unified full-bleed #0f2a44 card header bars across all 9 pages
+   ========================================================================== */
+
+:root,
+.medshield-root .content {
+  --ms-navy: #0f2a44;
+  --ms-card-bg: #ffffff;
+  --ms-card-border: #d5dee9;
+  --ms-card-radius: 12px;
+  --ms-card-inset: 20px;
+  --ms-page-gap: 20px;
+  --ms-page-pad: 24px;
 }
-.medshield-root .content .dashboard-page-toolbar {
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  margin: 0 0 12px;
-  padding: 14px 16px !important;
-  border-radius: var(--radius-md);
-  box-shadow: none !important;
-}
-.medshield-root .content .analytics-output-hub.dashboard-page-toolbar { display: flex; }
-.dashboard-toolbar-context {
-  flex: 1 1 260px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.dashboard-toolbar-context :is(.dashboard-scope-value, .dashboard-scope-note, .analytics-reading-guide__limit) { display: block; }
-.dashboard-toolbar-context #productScopeText { margin: 0; }
-.dashboard-toolbar-context :is(.dashboard-scope-note, .analytics-reading-guide__limit) {
-  margin-top: 2px;
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-.dashboard-toolbar-context .analytics-reading-guide__limit > strong { display: none; }
-.dashboard-toolbar-actions { display: flex; gap: 12px; align-items: center; position: relative; }
-.dashboard-toolbar-actions :is(.pph-filters, .analytics-output-hub__menu > summary, .analytics-output-hub__help > summary) {
-  inline-size: 100px;
-}
-.dashboard-toolbar-actions .analytics-output-hub__help {
-  position: static;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.medshield-root .content .dashboard-toolbar-actions :is(.analytics-output-hub__menu, .analytics-output-hub__help) > summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid #b9cbd9;
-  border-radius: 8px;
-  list-style: none;
-  background: #fff;
-  color: #0f2a44 !important;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.dashboard-toolbar-actions .analytics-output-hub__help > summary::-webkit-details-marker { display: none; }
-.medshield-root .content .dashboard-toolbar-actions .analytics-output-hub__help > summary {
-  background: #0f2a44;
-  border-color: #0f2a44;
-  color: #fff !important;
-}
-.dashboard-toolbar-actions .analytics-reading-guide__more { color: inherit; }
-.dashboard-toolbar-help-panel {
-  position: absolute;
-  z-index: 20;
-  inset-inline-end: 0;
-  width: min(420px, calc(100vw - 68px));
-  max-height: 55vh;
-  overflow: auto;
-  margin-top: 4px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-md);
-}
-.dashboard-toolbar-help-panel .analytics-reading-guide__types { margin-bottom: 4px; }
-.dashboard-toolbar-help-panel h2 { margin: 0 0 8px; }
-.dashboard-toolbar-help-panel p + p { margin-top: 8px; }
 
 @media (max-width: 600px) {
-  .medshield-root .content:has(> :is(#page-products, #page-territory, #page-forecast, #page-inventory).active) {
-    padding: 16px !important;
+  :root,
+  .medshield-root .content {
+    --ms-card-inset: 16px;
+    --ms-page-gap: 16px;
+    --ms-page-pad: 16px;
   }
-  .medshield-root .content .dashboard-page-toolbar { padding: 12px 14px !important; }
-  .dashboard-toolbar-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
+}
+
+/* --- Topbar-only titles: keep single-line subtitle clamp so .topbar aligns with .sidebar-brand at 320px --- */
+.medshield-root .topbar #topbar-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .medshield-root .topbar #topbar-sub {
+    display: none;
   }
-  .dashboard-toolbar-actions .analytics-output-hub__heading { display: block; }
-  .dashboard-toolbar-actions :is(.analytics-output-hub__more, .analytics-output-hub__menu) { width: 100%; }
-  .dashboard-toolbar-actions :is(.pph-filters, .analytics-output-hub__menu > summary, .analytics-output-hub__help > summary) { inline-size: 100%; }
-  .dashboard-toolbar-actions .analytics-output-hub__menu-panel {
-    inset-inline: 0 auto;
-    max-width: calc(100vw - 68px);
+}
+
+/* --- Topbar-only titles: keep #overviewWelcomeHeading visually hidden at all viewports --- */
+.medshield-root .content #overviewPageHeader #overviewWelcomeHeading,
+.medshield-root .content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-title {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.medshield-root .content #overviewPageHeader {
+  margin-bottom: var(--ms-page-gap);
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.medshield-root .content #overviewPageHeader .overview-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.medshield-root .content #overviewPageHeader .overview-scope-summary {
+  margin: 0 !important;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #526477;
+}
+
+.medshield-root .content #overviewPageHeader .ovm-status-line {
+  margin: 0 !important;
+}
+
+/* --- Standard C: Unified Segmented Primary Task Tabs (all 5 tabbed pages) --- */
+#page-revenue .sales-output-nav,
+#page-products .pp-tabs,
+#page-territory .area-task-tabs,
+#page-forecast .forecast-task-tabs,
+#page-inventory .planning-task-tabs {
+  background: #ffffff;
+  border: 1px solid #cbd2d9;
+  border-radius: 10px;
+  padding: 5px;
+  gap: 6px;
+  box-shadow: none;
+}
+
+#page-revenue .sales-output-nav button,
+#page-products .pp-tabs button,
+#page-territory .area-task-tabs button,
+#page-forecast .forecast-task-tabs button,
+#page-inventory .planning-task-tabs button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #1e3a5f;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+#page-revenue .sales-output-nav button[aria-selected="true"],
+#page-products .pp-tabs button[aria-selected="true"],
+#page-territory .area-task-tabs button[aria-selected="true"],
+#page-forecast .forecast-task-tabs button[aria-selected="true"],
+#page-inventory .planning-task-tabs button[aria-selected="true"] {
+  background: var(--ms-navy);
+  border-color: var(--ms-navy);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+#page-revenue .sales-output-nav button:hover:not([aria-selected="true"]),
+#page-products .pp-tabs button:hover:not([aria-selected="true"]),
+#page-territory .area-task-tabs button:hover:not([aria-selected="true"]),
+#page-forecast .forecast-task-tabs button:hover:not([aria-selected="true"]),
+#page-inventory .planning-task-tabs button:hover:not([aria-selected="true"]) {
+  background: transparent;
+  border-color: rgba(15, 42, 68, 0.38);
+  color: var(--ms-navy);
+}
+
+#page-revenue .sales-output-nav button:focus-visible,
+#page-products .pp-tabs button:focus-visible,
+#page-territory .area-task-tabs button:focus-visible,
+#page-forecast .forecast-task-tabs button:focus-visible,
+#page-inventory .planning-task-tabs button:focus-visible {
+  outline: 2px solid #2f6db5;
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  #page-forecast .forecast-task-tabs button {
+    padding: 8px 6px;
+    font-size: 12px;
   }
+}
+
+/* --- Standardized Exports button on Sales Forecasts (white bordered header style) --- */
+#page-forecast > .analytics-output-hub .analytics-output-hub__menu > summary {
+  background: #ffffff !important;
+  color: var(--ms-navy) !important;
+  border: 1px solid #b9cbd9 !important;
+  border-radius: 8px;
+}
+
+#page-forecast > .analytics-output-hub .analytics-output-hub__menu > summary:hover {
+  background: #f4f7fb !important;
+  border-color: #8ba6be !important;
+}
+
+/* --- Standard B: Overview Planning Brief (#mgmtSummary) dark-navy header bar --- */
+.medshield-root .content #page-overview #mgmtSummary {
+  overflow: hidden;
+  border-radius: var(--ms-card-radius);
+  border: 1px solid var(--ms-card-border);
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner {
+  background: var(--ms-navy);
+  color: #ffffff;
+  border-bottom: 0;
+  width: calc(100% + 2 * var(--overview-inset, var(--ms-card-inset)));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--overview-inset, var(--ms-card-inset))) calc(-1 * var(--overview-inset, var(--ms-card-inset))) 16px;
+  padding: 16px var(--overview-inset, var(--ms-card-inset));
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner h2 {
+  color: #ffffff;
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner :is(.ms-purpose, .ms-date) {
+  color: #d5e4ef;
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner .ms-tag {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner .ms-print {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.medshield-root .content #page-overview #mgmtSummary > .ms-banner .ms-print:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* --- Standard B: Sales Forecasts (#page-forecast) dark-navy card header bars --- */
+#page-forecast .forecast-lead-card.forecast-ledger-wrap {
+  background: var(--ms-card-bg);
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--ms-card-radius);
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+}
+
+#page-forecast .forecast-lead-card.forecast-ledger-wrap > .forecast-ledger-head {
+  background: var(--ms-navy);
+  color: #ffffff;
+  margin: 0;
+  padding: 16px var(--ms-card-inset);
+}
+
+#page-forecast .forecast-lead-card.forecast-ledger-wrap > .forecast-ledger-strip {
+  border: 0;
+  border-radius: 0;
+}
+
+#page-forecast #fgGlance .forecast-lead-card.forecast-ledger-wrap > #fgFinding {
+  margin: 0;
+  padding: 12px var(--ms-card-inset);
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+#page-forecast .forecast-workspace :is(
+  #qrResult > .chart-card.forecast-chart-card,
+  #rfReceipts > .chart-card.forecast-activity-card,
+  [data-forecast-validation],
+  #monthEndEstimate,
+  #modelRegister,
+  #forecastResearchPanel > .chart-card
+) {
+  --ms-fc-inset: var(--ms-card-inset);
+  padding: var(--ms-fc-inset) !important;
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--ms-card-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+}
+
+#page-forecast .forecast-workspace #qrResult > .chart-card.forecast-chart-card > .forecast-heading,
+#page-forecast .forecast-workspace #rfReceipts > .chart-card.forecast-activity-card > .forecast-heading,
+#page-forecast .forecast-workspace [data-forecast-validation] > .chart-header,
+#page-forecast .forecast-workspace #monthEndEstimate #meSummary > .me-head-row,
+#page-forecast .forecast-workspace #modelRegister > .forecast-heading,
+#page-forecast .forecast-workspace #forecastResearchPanel > .chart-card > :is(.chart-header, .forecast-heading) {
+  background: var(--ms-navy);
+  color: #ffffff;
+  width: calc(100% + 2 * var(--ms-fc-inset, var(--ms-card-inset)));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--ms-fc-inset, var(--ms-card-inset))) calc(-1 * var(--ms-fc-inset, var(--ms-card-inset))) 16px !important;
+  padding: 16px var(--ms-fc-inset, var(--ms-card-inset));
+}
+
+#page-forecast .forecast-workspace :is(
+  .forecast-ledger-head,
+  #qrResult > .chart-card.forecast-chart-card > .forecast-heading,
+  #rfReceipts > .chart-card.forecast-activity-card > .forecast-heading,
+  [data-forecast-validation] > .chart-header,
+  #monthEndEstimate #meSummary > .me-head-row,
+  #modelRegister > .forecast-heading,
+  #forecastResearchPanel > .chart-card > :is(.chart-header, .forecast-heading)
+) :is(.chart-title, h2, h3) {
+  color: #ffffff !important;
+  margin: 0;
+}
+
+#page-forecast .forecast-workspace :is(
+  .forecast-ledger-head,
+  #qrResult > .chart-card.forecast-chart-card > .forecast-heading,
+  #rfReceipts > .chart-card.forecast-activity-card > .forecast-heading,
+  [data-forecast-validation] > .chart-header,
+  #monthEndEstimate #meSummary > .me-head-row,
+  #modelRegister > .forecast-heading,
+  #forecastResearchPanel > .chart-card > :is(.chart-header, .forecast-heading)
+) :is(p, .chart-subtitle, .forecast-card-sub, .forecast-accuracy-sub, .me-subtitle, .forecast-status-inline) {
+  color: #d5e4ef !important;
+}
+
+#page-forecast .forecast-workspace :is(
+  .forecast-ledger-head,
+  #rfReceipts > .chart-card.forecast-activity-card > .forecast-heading,
+  [data-forecast-validation] > .chart-header,
+  #monthEndEstimate #meSummary > .me-head-row,
+  #modelRegister > .forecast-heading
+) :is(.forecast-candidate, .forecast-pill--amber, .forecast-tag) {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.38) !important;
+  color: #fde68a !important;
+}
+
+#page-forecast .forecast-workspace :is(
+  .forecast-ledger-head,
+  [data-forecast-validation] > .chart-header
+) :is(.forecast-period-tag, .forecast-pill--blue) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+#page-forecast .forecast-workspace :is(
+  [data-forecast-validation] > .chart-header,
+  #monthEndEstimate #meSummary > .me-head-row,
+  #forecastResearchPanel > .chart-card > :is(.chart-header, .forecast-heading)
+) .btn-secondary {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+#page-forecast .forecast-workspace :is(
+  [data-forecast-validation] > .chart-header,
+  #monthEndEstimate #meSummary > .me-head-row,
+  #forecastResearchPanel > .chart-card > :is(.chart-header, .forecast-heading)
+) .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+#page-forecast .forecast-workspace #qrResult > .chart-card.forecast-chart-card > .forecast-heading .forecast-seg {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#page-forecast .forecast-workspace #qrResult > .chart-card.forecast-chart-card > .forecast-heading .forecast-seg button {
+  color: #d5e4ef;
+}
+
+#page-forecast .forecast-workspace #qrResult > .chart-card.forecast-chart-card > .forecast-heading .forecast-seg button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--ms-navy);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Standard B: Data Sources (#page-data) dark-navy card header bar --- */
+.medshield-root .content #page-data > section.chart-card {
+  padding: var(--ms-card-inset) !important;
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--ms-card-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+}
+
+.medshield-root .content #page-data > section.chart-card > :is(#sourcePageTitle, h2.chart-title, .chart-header) {
+  background: var(--ms-navy);
+  color: #ffffff !important;
+  width: calc(100% + 2 * var(--ms-card-inset));
+  box-sizing: border-box;
+  margin: calc(-1 * var(--ms-card-inset)) calc(-1 * var(--ms-card-inset)) 16px !important;
+  padding: 16px var(--ms-card-inset);
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 700;
+}
+
+.medshield-root .content #page-data > section.chart-card > .chart-header .chart-title {
+  color: #ffffff !important;
+}
+
+.medshield-root .content #page-data > section.chart-card > .chart-header .chart-subtitle {
+  color: #d5e4ef !important;
+}
+
+/* --- Standard B: Sales Records (#page-sales-data) & Weather Data Checks (#page-weather-validation) --- */
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-panel {
+  border: 1px solid var(--ms-card-border);
+  border-radius: var(--ms-card-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header {
+  background: var(--ms-navy);
+  color: #ffffff;
+  border-bottom: 0;
+  padding: 16px var(--ms-card-inset);
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header .uploaded-data-title {
+  color: #ffffff !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 700;
+  margin: 0;
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header .uploaded-data-copy {
+  color: #d5e4ef !important;
+  font-size: 12.5px;
+  margin: 4px 0 0;
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header .mini-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header :is(.sales-secondary-button, .sales-primary-button) {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header :is(.sales-secondary-button, .sales-primary-button):hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.medshield-root .content :is(#page-sales-data, #page-weather-validation) .uploaded-data-header :is(.sales-secondary-button, .sales-primary-button):disabled {
+  opacity: 0.55;
+  color: #d5e4ef;
 }

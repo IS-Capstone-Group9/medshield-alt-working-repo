@@ -26,6 +26,17 @@ interface ProvinceRow {
   supplies_pct: number
   php_per_capita_yr: number
   php_m_per_hospital: number
+  weather_season?: {
+    wettest_3mo_window: string
+    wet_peak_share_pct: number
+    rain_prepare_by: string
+    latest_month: string
+    temp_anomaly_c: number | null
+    dengue_watch: boolean
+    dengue_peak_window: string
+    leptospirosis_peak_window: string
+    ili_peak_window: string
+  } | null
 }
 
 interface FiscalMonth {
@@ -133,6 +144,8 @@ const STYLE = `
 .ms-rmc .ms-rmc-tier { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; }
 .ms-rmc .ms-rmc-tier.core { background: #dbeafe; color: #1e40af; }
 .ms-rmc .ms-rmc-tier.t1 { background: #fef3c7; color: #92400e; }
+.ms-rmc .ms-rmc-watch { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+.ms-rmc .ms-rmc-climate-note { margin: 0 0 10px; font-size: 12px; color: #475569; }
 .ms-rmc .ms-rmc-bud-cell { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; min-width: 155px; }
 .ms-rmc .ms-rmc-bud-bar { width: 78px; height: 6px; border-radius: 999px; background: #f1f5f9; overflow: hidden; flex-shrink: 0; }
 .ms-rmc .ms-rmc-bud-fill { height: 100%; border-radius: 999px; background: #1e3a5f; }
@@ -227,6 +240,7 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
         <h3 id="rmcTableTitle" class="ms-rmc-sec-title">Top Provinces by Public Medical Market</h3>
         <button type="button" id="rmcToggleAll" class="ms-rmc-toggle-all" hidden>Show all 16 provinces ›</button>
       </div>
+      <p id="rmcClimateNote" class="ms-rmc-climate-note" hidden></p>
       <div class="ms-rmc-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Regional medical market scorecard by province">
         <table id="rmcTable" class="product-table"></table>
       </div>
@@ -279,12 +293,22 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
       ? `All ${allProvs.length} Provinces by Public Medical Market`
       : 'Top Provinces by Public Medical Market'
 
+    const withWeather = allProvs.filter((p) => p.weather_season)
+    const watchCount = withWeather.filter((p) => p.weather_season?.dengue_watch).length
+    const climateNote = q('rmcClimateNote')
+    if (withWeather.length) {
+      climateNote.textContent = `NASA POWER wet seasons: ${watchCount} of ${withWeather.length} provinces warmer than usual (+0.5 °C+ dengue watch) · Planning context only.`
+      climateNote.hidden = false
+    } else {
+      climateNote.hidden = true
+    }
+
     const maxBudget = Math.max(...allProvs.map((p) => p.item_budget_php), 1)
     const tb = q<HTMLTableElement>('rmcTable')
     tb.replaceChildren()
     const head = tb.createTHead().insertRow()
     const cols: Array<[string, boolean]> = [
-      ['Province', false], ['Focus', false], ['Hospitals', true], ['Public Budget', true], ['Drugs Share', true], ['Per Person/Yr', true],
+      ['Province', false], ['Focus', false], ['Wet Season', false], ['Hospitals', true], ['Public Budget', true], ['Drugs Share', true], ['Per Person/Yr', true],
     ]
     for (const [label, isNum] of cols) {
       const th = document.createElement('th')
@@ -304,6 +328,15 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
 
       const cTier = row.insertCell()
       cTier.innerHTML = `<span class="ms-rmc-tier ${tierCls}">${tierLabel}</span>`
+
+      const cWet = row.insertCell()
+      const ws = p.weather_season
+      if (ws) {
+        cWet.title = `Prepare by ${ws.rain_prepare_by} · Dengue peak: ${ws.dengue_peak_window} · Leptospirosis peak: ${ws.leptospirosis_peak_window}`
+        cWet.innerHTML = `${ws.wettest_3mo_window} <span style="color:#64748b;font-size:11px;">(prep ${ws.rain_prepare_by})</span>${ws.dengue_watch ? '<span class="ms-rmc-watch">Watch</span>' : ''}`
+      } else {
+        cWet.textContent = '–'
+      }
 
       const cHosp = row.insertCell()
       cHosp.className = 'num'

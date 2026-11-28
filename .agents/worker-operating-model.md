@@ -9,6 +9,7 @@ Select one accountable role for the outcome. The [execution contract](execution-
 | Clarify an unclear business goal, scope, or acceptance | [Business Analyst](business-analyst.md) | QA, Architect |
 | Integrate changes across more than two layers, dependent owners, or release gates | [Orchestrator](orchestrator.md) | Owners of each affected layer |
 | Dashboard UI, interaction, layout, or accessibility | [Frontend Engineer](frontend-engineer.md) | BI, QA, Security |
+| Cross-page UI standardization, topbar/card/tab consistency, or design tokens | [UI Design Standardizer](ui-design-standardizer.md) | Frontend Engineer, QA |
 | API, service contracts, validation, or business logic | [Backend Engineer](backend-engineer.md) | Database, Security, QA |
 | Schema, warehouse model, migrations, or query behavior | [Database Engineer](database-engineer.md) | Backend, Data Analysis, Security |
 | Metric presentation, KPIs, charts, or insight wording | [BI Specialist](bi-specialist.md) | Data Analysis, Frontend |

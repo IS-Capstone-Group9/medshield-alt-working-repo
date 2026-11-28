@@ -23,6 +23,17 @@ const SAMPLE_PROVINCES = Array.from({ length: 10 }, (_, i) => ({
   supplies_pct: 55.3,
   php_per_capita_yr: 762.64 - i * 50,
   php_m_per_hospital: 266.94,
+  weather_season: {
+    wettest_3mo_window: i === 0 ? 'Oct–Dec' : 'Jul–Sep',
+    wet_peak_share_pct: 42.5,
+    rain_prepare_by: i === 0 ? 'Jul' : 'Apr',
+    latest_month: '2026-10',
+    temp_anomaly_c: i === 0 ? 0.61 : 0.42,
+    dengue_watch: i === 0,
+    dengue_peak_window: 'Jul–Sep',
+    leptospirosis_peak_window: 'Nov–Jan',
+    ili_peak_window: 'Aug–Oct',
+  },
 }))
 
 const SAMPLE_PAYLOAD = {

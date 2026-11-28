@@ -1,5 +1,12 @@
 # MedShield Current State
 
+## 16-province NASA POWER weather & disease seasonal calendar wired into Regional Health Market — 29 November 2026
+
+Extended the **Regional Health Market** card (decision 040) with full 16-province **disease- and weather-informed planning** context (decisions 012, 017, 033 — never sales forecast inputs):
+- **Databricks (`databricks_updated_2/medshield_project/load_regional_weather_disease_20261129.ts`):** Loaded and verified `workspace.medshield_warehouse.reference_regional_weather_disease_v1_candidate` (`16` rows, `12` provinces on Oct 2026 `+0.5 °C+` dengue watch, SHA-256 `c28f7d659b9f…`), combining NASA POWER `2018–2026-10` wettest 3-month seasons (Habagat `Jun–Sep` 3 provinces, Central `Oct–Dec` 9 provinces, Bicol East `Nov–Jan` 4 provinces) with region-matched DOH Dengue/Leptospirosis/ILI peak windows.
+- **Gateway & UI (`backend/src/regionalMarketContext.ts`, `frontend/services/api/regional-market-context-panel.ts`):** Joined `weather_season` per province (fail-closed `16`-row guard), added the **Wet Season** column (`Oct–Dec (prep Jul)` + amber `Watch` pill + disease-peak tooltip), summary line above the table, and CSV export columns.
+- **Verification:** Backend `tsc --noEmit` clean; `regionalMarketContext.test.ts` 3/3 passed; live Databricks join verified (`16 provinces | watch: 12`); focused ESLint clean; Playwright Chromium `regional-market-context.spec.ts` 3/3 passed (desktop + `390px` zero overflow + fail-closed `503`). `npm run build` skipped while `next dev` is running.
+
 ## Growth & Margin CPI deflator, Regional Health Market v3 polish, and isolated production build — 28 November 2026
 
 Completed the Analytics + System optimization pass on top of decision 040:

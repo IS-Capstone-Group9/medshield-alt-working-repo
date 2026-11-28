@@ -28,7 +28,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Observation coverage describes recorded months. Forecast evidence is a separate evaluation; planning readiness does not calculate a purchase order.',
   },
   {
-    page: 'revenue', name: 'Sales Diagnostic', evidence: 'Sales and profit',
+    page: 'revenue', name: 'Sales Analysis', evidence: 'Sales and profit',
     question: 'When did sales go up or down?',
     scope: 'Use the six output tabs below. Seasonality, Disease & weather and Territory baseline state their own scope.',
     readings: [
@@ -49,7 +49,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Compare equal observed periods. Gross profit uses supported transaction costs; missing months are not zero sales. Contributions localize change without proving its business cause.',
   },
   {
-    page: 'products', name: 'Product Prioritization', evidence: 'Product sales',
+    page: 'products', name: 'Product Sales', evidence: 'Product sales',
     question: 'Which products bring in the most sales?',
     scope: 'Recorded-sales ranking and ABC classifier evaluation answer separate questions and keep their stated cohorts.',
     readings: [
@@ -70,7 +70,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Pareto and descriptive ABC use the declared positive-sales population before display filtering. A source label is not automatically a verified SKU; classifier performance does not authorize procurement.',
   },
   {
-    page: 'territory', name: 'Area Prioritization', evidence: 'Sales by delivery area',
+    page: 'territory', name: 'Sales by Area', evidence: 'Sales by delivery area',
     question: 'Which areas sell the most?',
     scope: 'The area review uses its selected year, region and matched observed months. Unallocated and channel labels stay separate.',
     readings: [
@@ -108,7 +108,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'PHP sales and ampoules are different targets. Lower error must be judged on comparable cases; unavailable models are not zero-error models. Historical evaluation is not an approved operating forecast.',
   },
   {
-    page: 'inventory', name: 'Prescriptive Planning', evidence: 'Planning',
+    page: 'inventory', name: 'Inventory Planning', evidence: 'Planning',
     question: 'Review stock estimates or build a scenario',
     scope: 'Enter stock, demand, costs, lead time and expiry explicitly. Compare the no-purchase baseline with the calculated scenario.',
     readings: [
@@ -132,7 +132,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
   },
   {
-    page: 'data', name: 'Data Source', evidence: 'Data connection',
+    page: 'data', name: 'Data Sources', evidence: 'Data connection',
     question: 'Where does the data come from?',
     scope: 'The serving analytical source is separate from an intake candidate or correction preview.',
     readings: [
@@ -148,7 +148,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Validation and source rechecking are technical evidence. Candidate reports, a correction preview and a template do not approve publication or replace the serving release.',
   },
   {
-    page: 'sales-data', name: 'View Sales Data', evidence: 'Sales records',
+    page: 'sales-data', name: 'Sales Records', evidence: 'Sales records',
     question: 'Which sales records match my filters?',
     scope: 'Search, year and quality filters define the matching ledger. Financial totals and the ledger export cover all matching pages.',
     readings: [
@@ -163,7 +163,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Source Qty keeps its recorded presentation. Financial and margin eligibility can differ. A paginated table does not limit the matching-record export to the visible page.',
   },
   {
-    page: 'weather-validation', name: 'Weather API Validation', evidence: 'Weather data',
+    page: 'weather-validation', name: 'Weather Data Checks', evidence: 'Weather data',
     question: 'What weather data do we have?',
     scope: 'Use this page’s provider, location, year and weather-variable controls. These observations are not an official warning feed.',
     readings: [
@@ -191,7 +191,8 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub dt { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1, 4px); }',
   '.analytics-output-hub dd { font-size: 14px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }',
   '.analytics-output-hub__menu { position: relative; flex: none; }',
-  '.analytics-output-hub__menu > summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-2, 8px); min-height: 38px; padding: var(--space-2, 8px) var(--space-3, 12px); border: 1px solid var(--border-strong, var(--border)); border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }',
+  '.analytics-output-hub__menu > summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-2, 8px); min-height: 38px; padding: var(--space-2, 8px) 14px; border: 1px solid #b9cbd9; border-radius: 8px; background: #ffffff; color: #0f2a44; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }',
+  '.analytics-output-hub__menu > summary:hover { background: #f4f7fb; border-color: #8ba6be; }',
   '.analytics-output-hub__menu > summary::-webkit-details-marker { display: none; }',
   ".analytics-output-hub__menu > summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }",
   '.analytics-output-hub__menu[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }',

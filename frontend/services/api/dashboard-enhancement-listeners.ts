@@ -20,7 +20,24 @@ import { installMcdaSensitivity, renderMcdaSensitivity } from './dashboard-mcda'
 import type { User } from '@/lib/auth-tokens'
 import { installSalesScopeControl, updateSalesScopeStatus } from './sales-scope-control'
 import { installSourceRecheck } from './source-recheck'
-import { DASHBOARD_PAGE_LABELS, installDashboardNavigation, type DashboardPageName } from './dashboard-navigation'
+import { installDashboardNavigation } from './dashboard-navigation'
+
+const DASHBOARD_PAGE_META = {
+  overview: ['Overview', 'Sales, profit, and coverage summary'],
+  revenue: ['Sales Analysis', 'Sales trends, growth, margin, seasonality, and change drivers'],
+  products: ['Product Sales', 'Compare product sales, check records, and review planning studies'],
+  territory: ['Sales by Area', 'Regional and area sales performance, history, and seasonal context'],
+  forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
+  inventory: ['Inventory Planning', 'Stock review, medicine watchlist, seasonal plan, and growth scenarios'],
+  data: ['Data Sources', 'Live Gold provenance, release status, and intake policy'],
+  'sales-data': ['Sales Records', 'Browse transactions and filtered sales totals'],
+  'weather-validation': [
+    'Weather Data Checks',
+    'Historical PAGASA observations and weather proxy coverage',
+  ],
+} as const
+
+type DashboardPageName = keyof typeof DASHBOARD_PAGE_META
 
 function activateDashboardPage(root: HTMLElement, name: DashboardPageName, navItem: HTMLElement) {
   const targetPage = root.querySelector<HTMLElement>(`#page-${name}`)
@@ -39,8 +56,11 @@ function activateDashboardPage(root: HTMLElement, name: DashboardPageName, navIt
   navItem.classList.add('active')
   navItem.setAttribute('aria-current', 'page')
 
+  const [title, subtitle] = DASHBOARD_PAGE_META[name]
   const titleEl = root.querySelector('#topbar-title')
-  if (titleEl) titleEl.textContent = DASHBOARD_PAGE_LABELS[name]
+  const subtitleEl = root.querySelector('#topbar-sub')
+  if (titleEl) titleEl.textContent = title
+  if (subtitleEl) subtitleEl.textContent = subtitle
 
   const filterBar = root.querySelector<HTMLElement>('#filterBar')
   if (filterBar) {
@@ -338,7 +358,7 @@ export function installDashboardEnhancements(
     if (!navItem || !navigation?.contains(navItem)) return
 
     const pageName = navItem.dataset.dashboardPage as DashboardPageName | undefined
-    if (!pageName || !Object.hasOwn(DASHBOARD_PAGE_LABELS, pageName)) return
+    if (!pageName || !(pageName in DASHBOARD_PAGE_META)) return
     activateDashboardPage(root, pageName, navItem)
     if (pageName === 'sales-data') void refreshSalesView()
     if (pageName === 'weather-validation') refreshWeatherView()

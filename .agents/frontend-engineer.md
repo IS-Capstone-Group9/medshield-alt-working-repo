@@ -36,6 +36,9 @@ Builds the MedShield user interface in a way that is usable, maintainable, and a
 - **Responsive Topbar Filters**: Use `<select id="topbarYearSelect">` for Single Year and side-by-side dropdowns for Y/Y comparisons to accommodate 2017–2025 and future years.
 - **Table Fitting**: For text-heavy analytical tables (like K-Means segmentation), use `.cluster-table` with left-aligned headers and text cells, wrapped in `.table-responsive-wrap`.
 - **Navigation Toggle**: Topbar hamburger button toggles `body.nav-collapsed` on desktop and `body.nav-open` with `#sidebarBackdrop` on mobile.
+- **Topbar-Only Page Titles**: Retain the page title (`#topbar-title`, `role="heading" aria-level="1"`) and subtitle (`#topbar-sub`) exclusively in `.topbar`, aligned 1:1 with Sidebar labels (`Overview`, `Sales Analysis`, `Product Sales`, `Sales by Area`, `Sales Forecasts`, `Inventory Planning`, `Data Sources`, `Sales Records`, `Weather Data Checks`). Never repeat an in-page `<h1>` page title below `.topbar`; keep only a slim single-row context/action strip (`scope`, status pill, `Exports ▾`, `Filters`).
+- **Dark-Navy Card Header Bars (`#0f2a44`)**: Top-level primary cards across all 9 pages use full-bleed `#0f2a44` header bars (`--ms-navy`) with `#ffffff` titles, `#d5e4ef` subtitles, amber candidate badges, and frosted dark-bar controls (`rgba(255, 255, 255, 0.12)`). Exclude KPI stat tiles, collapsed `<details>` disclosures, and nested inner sub-cards (never double-bar).
+- **Unified Segmented Task Tabs**: All 5 primary task tab bars (`.sales-output-nav`, `.pp-tabs`, `.area-task-tabs`, `.forecast-task-tabs`, `.planning-task-tabs`) use the shared white tray (`#ffffff`, `1px solid #cbd2d9`, `10px` radius, `5px` padding), `44px` buttons, `#0f2a44` active pill, and transparent-border hover (`rgba(15, 42, 68, 0.38)`).
 
 ## Outputs
 - Components

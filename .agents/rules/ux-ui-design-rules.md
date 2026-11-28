@@ -32,7 +32,9 @@ This document outlines constraints and design guidelines for creating highly fun
 
 Apply across all MedShield dashboard pages and their task views.
 
-- **Keep the MedShield design.** Reuse the existing typography, color and spacing tokens, card styles, navigation, filters and responsive layout. Keep chart controls next to the result they change.
+- **Keep the MedShield design.** Reuse the existing typography, color and spacing tokens (`--ms-navy: #0f2a44`, `--ms-card-border: #d5dee9`, `--ms-card-radius: 12px`, `--ms-card-inset: 20px`), card styles, navigation, filters and responsive layout. Keep chart controls next to the result they change.
+- **Topbar-only page titles.** Display each page's title and subtitle once in `.topbar` (`#topbar-title` / `#topbar-sub`), matching the Sidebar navigation label exactly. Do not duplicate the page `<h1>` inside the page body; place only slim scope/status/action toolbars (`Exports ▾`, `Filters`) above the tabs or primary card.
+- **Consistent card header bars & segmented tabs.** Use full-bleed `#0f2a44` dark-navy header bars on top-level primary cards across all 9 pages (keeping KPI tiles, disclosures, and nested sub-cards light) and one unified white-tray + `#0f2a44` active pill segmented tab style across all tabbed pages.
 - **Lead with the result.** Give each task one primary chart, ranking, table or status panel. Use up to four headline metrics where they answer distinct questions. A short ranking can sit beside a trend when it adds information and stacks cleanly on a phone.
 - **Keep essential context visible.** Use a short title and labels. Put the unit, active dates or population, and any interpretation-critical coverage or evidence status next to the result. Add one short finding only when it helps the reader interpret the data.
 - **Use Details for depth.** Give each result one place on the page. Put repeated summaries, methods, secondary charts, source identities and exact chart values behind a named disclosure. Keep a table visible when inspecting records is the task. Reuse the existing control IDs, disclosures and export paths.
