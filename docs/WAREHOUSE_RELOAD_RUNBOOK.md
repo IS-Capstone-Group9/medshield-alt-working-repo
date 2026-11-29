@@ -36,7 +36,7 @@ Run these SQL files in this order (`databricks_updated_2/medshield_project/`):
 | 3 | `area_region_names_20261129.sql` | MIMAROPA written as Region IV-B (MIMAROPA) |
 | 4 | `area_pharma_quezon_20261129.sql` | PHARMA is Quezon Province (decision 047) |
 | 5 | `area_names_20261129.sql` | Proper-case `area_name` column (decision 049) |
-| 6 | `area_region_confirmed_20261129.sql` | MINDORO = MIMAROPA, BICOL = Region V (decision 051) |
+| 6 | `area_region_confirmed_20261129.sql` | MINDORO = MIMAROPA, BICOL = Region V (decision 056) |
 
 Steps 3–6 have runners in `outputs/area_quality_20261129/` (`apply_region_names.ts`, `apply_pharma_quezon.ts`,
 `apply_area_names.ts`, `apply_region_confirmed.ts`).

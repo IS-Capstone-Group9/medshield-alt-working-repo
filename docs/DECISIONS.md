@@ -755,7 +755,7 @@ the pre-review catalog. The disease outlook keeps its hash-bound payload.
 
 **Consequence:** no SQL, calculation, or historical figure changes. The tabbed Overview `Sales change by buyer sector` badge (`frontend/services/api/overview-workspace.ts`) now reads `Area-derived buyer sectors · Confirmed` (preserving derived-mapping provenance while removing the stale `Draft grouping · Buyer categories under review` wording). Client walkthrough sign-off and billed-customer ID coverage remain separate documented limits.
 
-## 051. MINDORO and BICOL are confirmed region-level areas
+## 056. MINDORO and BICOL are confirmed region-level areas
 
 **Decision (29 November 2026, Adrian):** MINDORO is MIMAROPA (Region IV-B) and BICOL is Region V. They become confirmed
 region-level areas (`geography_status = region_confirmed`, names Mindoro (MIMAROPA) and Bicol (Region V)); province stays

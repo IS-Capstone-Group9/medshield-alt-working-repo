@@ -486,7 +486,7 @@ Databricks run `352264592325790` applied the reviewed catalog in Silver and mate
 
 ## Defense warehouse frozen — 29 November 2026
 
-[Decision 051](DECISIONS.md#051-mindoro-and-bicol-are-confirmed-region-level-areas): MINDORO = MIMAROPA and BICOL = Region V as confirmed region-level areas; region known for 93.99% of sales, province 93.77%. The warehouse is frozen as git tag `defense-warehouse-20261129`; [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) gives the reload order (Gold and release pin → area SQL ×6 → catalog → ingredient segments → product planning → watchlist pins → verify). Classifications remain researcher-assigned (812 labels, ₱16.5M await client confirmation).
+[Decision 056](DECISIONS.md#056-mindoro-and-bicol-are-confirmed-region-level-areas): MINDORO = MIMAROPA and BICOL = Region V as confirmed region-level areas; region known for 93.99% of sales, province 93.77%. The warehouse is frozen as git tag `defense-warehouse-20261129`; [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) gives the reload order (Gold and release pin → area SQL ×6 → catalog → ingredient segments → product planning → watchlist pins → verify). Classifications remain researcher-assigned (812 labels, ₱16.5M await client confirmation).
 
 ## Remaining fixes and build — 29 November 2026
 
