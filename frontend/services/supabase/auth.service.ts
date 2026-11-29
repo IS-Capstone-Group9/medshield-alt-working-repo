@@ -12,8 +12,15 @@ export async function authLogin(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, remember }),
     })
-    const data = await res.json()
-    if (!res.ok) return { ok: false, error: data.error || 'Login failed' }
+    const raw = await res.text()
+    let data: { error?: string; access_token?: string; refresh_token?: string; user?: Parameters<typeof toUser>[0] } = {}
+    try {
+      data = raw ? JSON.parse(raw) : {}
+    } catch {
+      return { ok: false, error: `Server error (${res.status} ${res.statusText || 'non-JSON response'})` }
+    }
+    if (!res.ok) return { ok: false, error: data.error || `Login failed (${res.status})` }
+    if (!data.access_token || !data.user) return { ok: false, error: 'Incomplete login response from server' }
     if (isSupabaseBrowserConfigured()) {
       if (!data.refresh_token) return { ok: false, error: 'The server did not return a refreshable Supabase session.' }
       const supabase = createClient()
