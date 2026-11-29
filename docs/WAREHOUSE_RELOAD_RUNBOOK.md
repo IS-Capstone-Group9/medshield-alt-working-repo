@@ -30,7 +30,8 @@ Definition: [databricks_updated_2/jobs/medshield_warehouse_refresh.job.json](../
 | 3 `reference_area` | `warehouse_refresh/08_reference_area` | Runs the six area SQL files in order (decisions 021, 022, 047, 049, 056); the area view reads Gold v1 | A Gold label is unclassified, a name is all capitals, or the view differs from Gold v1 |
 | 4 `reference_catalog` | `warehouse_refresh/07_reference_catalog` | Loads the reviewed catalog CSV into `reference_generic_v2`; rebuilds the generic view | Duplicate or missing labels, or the view differs from Gold v1 or the catalog |
 | 5 `product_marts` | `warehouse_refresh/10_product_marts` | Builds `dim_product_v1` and `mart_business_category_monthly_v1` | Totals differ from Gold v1 in any month |
-| 6 `data_quality` | `warehouse_refresh/09_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
+| 6 `dq_followups` | `warehouse_refresh/11_dq_followups` | Builds the unpriced-receipt, unit-of-measure and brand-lookup tables (decision 059) | Unpriced lines differ from Gold v1 |
+| 7 `data_quality` | `warehouse_refresh/09_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
 
 Each notebook ends with a JSON receipt (Workflows → the run → task output).
 

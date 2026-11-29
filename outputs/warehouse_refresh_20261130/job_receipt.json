@@ -1,10 +1,16 @@
 {
   "job_id": 1086024686425733,
-  "run_id": 232839798915835,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/232839798915835",
+  "run_id": 945885360563462,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/945885360563462",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T15:51:56.546Z",
+  "finished_at": "2026-11-29T15:56:54.064Z",
   "tasks": [
+    {
+      "task": "dq_followups",
+      "result_state": "SUCCESS",
+      "error": null,
+      "output": "{\"notebook\": \"11_dq_followups\", \"unpriced\": {\"lines\": 884, \"receipts\": 122, \"unpriced_receipts\": 112, \"unpriced_lines\": 220, \"unpriced_cost\": \"926719.260000\", \"lines_2023\": 716, \"receipts_2023\": 21}, \"uom_inconsistent\": {\"products\": 215, \"outlier_lines\": 370, \"outlier_net_sales\": \"6112547.420000\"}, \"brand_lookup\": {\"labels\": 805, \"net_sales\": \"23633603.160000\", \"labels_for_half_of_value\": 45, \"labels_for_80pct_of_value\": 181}, \"checks\": {\"unpriced_lines_equal_gold_missing\": true, \"uom_table_not_empty_or_explained\": true, \"brand_lookup_ranked\": true}, \"pass\": true}"
+    },
     {
       "task": "classify_silver_v1",
       "result_state": "SUCCESS",

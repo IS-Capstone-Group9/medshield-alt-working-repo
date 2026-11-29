@@ -835,3 +835,16 @@ adds the group to `dim_product_v1`.
 top-50 group rank a median of 256 places lower on their own, so label rankings understate brand-split products. Job run
 232839798915835 passed. Limits: 2,215 medicines lack a dosage form; salbutamol 1MG/ML is recorded as "injection" (should
 be nebule). Categories are unchanged, so Gold v1 is unaffected.
+
+## 059. Data-quality follow-up tables in the warehouse
+
+**Decision (30 November 2026, Adrian):** the warehouse job (task `dq_followups`, notebook `11_dq_followups`) rebuilds three
+follow-up tables on Gold v1, with nothing imputed: `dq_unpriced_receipts_v1` (lines without net sales by receipt, read as
+relabel/transfer when a receipt has negative-quantity lines, otherwise possible unpriced delivery),
+`dq_uom_inconsistent_products_v1` (unit prices over 10× from the product median: pack-size mixes to exclude from quantity
+work) and `dq_brand_lookup_v1` (medicine and unclassified labels without a generic, ranked by sales).
+
+**Result (run 945885360563462):** 884 unpriced lines on 122 receipts; 112 receipts (220 lines, ₱0.93M at cost) are possible
+unpriced deliveries for the client to confirm. 215 products show unit-of-measure mixes (370 lines, ₱6.11M). 805 labels
+lack a generic (₱23.63M); 45 cover half the value and 181 cover 80%. These Gold-based figures supersede the raw-file
+lookup sheet (812 labels, ₱16.5M).

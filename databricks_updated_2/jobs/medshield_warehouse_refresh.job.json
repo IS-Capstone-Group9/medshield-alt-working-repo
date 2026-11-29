@@ -11,37 +11,85 @@
       "notebook_task": {
         "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
         "source": "WORKSPACE",
-        "base_parameters": {"layer": "silver"}
+        "base_parameters": {
+          "layer": "silver"
+        }
       }
     },
     {
       "task_key": "classify_gold_v1",
-      "depends_on": [{"task_key": "classify_silver_v1"}],
+      "depends_on": [
+        {
+          "task_key": "classify_silver_v1"
+        }
+      ],
       "notebook_task": {
         "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
         "source": "WORKSPACE",
-        "base_parameters": {"layer": "gold"}
+        "base_parameters": {
+          "layer": "gold"
+        }
       }
     },
     {
       "task_key": "reference_area",
-      "depends_on": [{"task_key": "classify_gold_v1"}],
-      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/08_reference_area", "source": "WORKSPACE"}
+      "depends_on": [
+        {
+          "task_key": "classify_gold_v1"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/08_reference_area",
+        "source": "WORKSPACE"
+      }
     },
     {
       "task_key": "reference_catalog",
-      "depends_on": [{"task_key": "reference_area"}],
-      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/07_reference_catalog", "source": "WORKSPACE"}
+      "depends_on": [
+        {
+          "task_key": "reference_area"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/07_reference_catalog",
+        "source": "WORKSPACE"
+      }
     },
     {
       "task_key": "product_marts",
-      "depends_on": [{"task_key": "reference_catalog"}],
-      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/10_product_marts", "source": "WORKSPACE"}
+      "depends_on": [
+        {
+          "task_key": "reference_catalog"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/10_product_marts",
+        "source": "WORKSPACE"
+      }
+    },
+    {
+      "task_key": "dq_followups",
+      "depends_on": [
+        {
+          "task_key": "product_marts"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/11_dq_followups",
+        "source": "WORKSPACE"
+      }
     },
     {
       "task_key": "data_quality",
-      "depends_on": [{"task_key": "product_marts"}],
-      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/09_data_quality", "source": "WORKSPACE"}
+      "depends_on": [
+        {
+          "task_key": "dq_followups"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/09_data_quality",
+        "source": "WORKSPACE"
+      }
     }
   ]
 }

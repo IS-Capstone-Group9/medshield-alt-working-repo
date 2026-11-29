@@ -11,7 +11,7 @@ import path from 'node:path'
 
 const ROOT = path.resolve(__dirname, '../..'), PROJECT = path.join(ROOT, 'databricks_updated_2/medshield_project')
 const BASE = '/Workspace/medshield/medshield_project/warehouse_refresh'
-const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '10_product_marts', '09_data_quality']
+const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '10_product_marts', '11_dq_followups', '09_data_quality']
 const SQL = ['area_classification_20261118.sql', 'area_classification_v2_20261119.sql', 'area_region_names_20261129.sql',
   'area_pharma_quezon_20261129.sql', 'area_names_20261129.sql', 'area_region_confirmed_20261129.sql', 'data_quality_checks_20261129.sql']
 const DATA = [path.join(ROOT, 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv')]
