@@ -23,9 +23,26 @@
       }
     ],
     "baseUrl": ".",
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "express": [
+        "./node_modules/@types/express",
+        "./node_modules/express"
+      ],
+      "cors": [
+        "./node_modules/@types/cors",
+        "./node_modules/cors"
+      ],
+      "express-rate-limit": [
+        "./node_modules/express-rate-limit"
+      ],
+      "dotenv": [
+        "./node_modules/dotenv"
       ]
     }
   },
