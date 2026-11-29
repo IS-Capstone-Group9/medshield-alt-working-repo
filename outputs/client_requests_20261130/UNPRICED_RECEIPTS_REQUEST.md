@@ -49,10 +49,18 @@ These are our estimates, not recorded values, and we will not use them until you
 
 Please fill in `client_confirmed_price` (or write *free* or *transfer* in the note column) and return the file.
 
-## Second request: product names we could not identify
+## Second request: ordering and holding costs
 
-`brand_lookup_prefilled.csv` lists 31 high-value product names whose generic medicine (active ingredient) we could not
-confirm, with our best guess where we have one. Please fill in the generic name, strength and form for each, or correct
-our guess.
+Our stock recommendations depend on two costs we currently estimate from published ranges. A rough figure for each is
+enough, and either a peso amount or a percentage is fine:
+
+1. **Cost of placing one purchase order** (staff time, delivery or freight, paperwork): about how many pesos per order?
+   We currently assume ₱500 to ₱5,000.
+2. **Cost of holding stock for a year**, as a share of its purchase cost (storage, financing, insurance, damage and
+   expiry): about what percentage? We currently assume 15% to 35%.
+3. **Supplier lead time**: from placing an order to receiving it, about how many days for most suppliers? We currently
+   assume 7 to 30 days.
+
+With these, we can give one order frequency per product instead of a range.
 
 Thank you.

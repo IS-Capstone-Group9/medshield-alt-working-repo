@@ -31,4 +31,8 @@ orders, not more safety stock.
 
 Conclusion: the 13 November findings carry over to the corrected categories with almost no change.
 
+Next: T2R is pre-registered for a forward hold-out (October 2026 onward) in
+[prereg_t2r/PREREGISTRATION.md](prereg_t2r/PREREGISTRATION.md). Client ordering cost, holding rate and lead time were
+requested (second section of the [client letter](../client_requests_20261130/UNPRICED_RECEIPTS_REQUEST.md)).
+
 Reproduce: `python -B -X utf8 outputs/prescriptive_v2_20261130/run.py`
