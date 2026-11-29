@@ -52,6 +52,9 @@ frame = spark.createDataFrame(records, schema)
 (frame.write.mode('overwrite').option('overwriteSchema', 'true')
       .option('comment', 'Catalog v2: reviewed categories, generics, ATC and business categories (decisions 043-046, 052).')
       .saveAsTable(T))
+# classify_itemized_20261129 pins catalog Delta version 272 of this table: keep its history readable (decision 055).
+spark.sql(f"""ALTER TABLE {T} SET TBLPROPERTIES ('delta.logRetentionDuration' = 'interval 3650 days',
+                                             'delta.deletedFileRetentionDuration' = 'interval 3650 days')""")
 
 # COMMAND ----------
 
@@ -83,6 +86,7 @@ checks = {
     'view_rows_equal_gold_v1': view['n'] == gold['n'] == view['u'],
     'view_net_equals_gold_v1': view['net'] == gold['net'],
     'view_category_equals_catalog': view['category_mismatch'] == 0,
+    'pinned_catalog_version_readable': one(f'SELECT COUNT(*) AS n FROM {T} VERSION AS OF 272')['n'] == len(catalog),
 }
 receipt = {'notebook': '07_reference_catalog', 'catalog_sha256': hashlib.sha256(raw).hexdigest(), 'catalog_rows': table['n'],
            'gold_v1_rows': gold['n'], 'gold_v1_labels': gold['labels'], 'gold_v1_eligible_net': str(gold['net']),
