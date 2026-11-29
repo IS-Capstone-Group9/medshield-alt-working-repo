@@ -689,3 +689,14 @@ name stems. 23 labels with high or medium confidence get a generic, ATC and `gen
 **Consequence:** identifications are researcher-proposed, not client-confirmed. Medicine scope is 73.7% of 2020–2026
 sales; October routine medicine candidate ₱5.40M. Ingredient segments rerun (same rules, outcomes unchanged) and
 reloaded; watchlist replay is 300/320 vs 228/320.
+
+## 047. PHARMA area label is Quezon Province
+
+**Decision (29 November 2026, Adrian):** the PHARMA label (hospital pharmacy channel) delivered in Quezon Province, like
+GOVERNMENT and HOSPITAL (decision 021). `reference_area_classification_v2` sets PHARMA to province Quezon, Region IV-A
+(CALABARZON), `geography_status = user_confirmed`
+(`databricks_updated_2/medshield_project/area_pharma_quezon_20261129.sql`). Buyer type stays `hospital_pharmacy`.
+
+**Consequence:** a province is known for 93.77% of eligible itemized net sales (was about 93.6%); Quezon holds 80.55%.
+On-screen names now read Government accounts (Quezon), Hospital accounts (Quezon) and Hospital pharmacy channel (Quezon).
+ADMIN, EQUIPMENT, SUPPLIES, MINDORO and BICOL remain without a province.

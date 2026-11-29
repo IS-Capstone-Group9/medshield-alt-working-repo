@@ -36,7 +36,7 @@ export function buildAreaClassification(cells: Row[], unmapped: Row[], gold: Row
   return {status: 'area_classification', source: {view: AREA_CLASSIFICATION.view, decision: AREA_CLASSIFICATION.decision, total_php: total},
     years, provinces_all_years: Object.entries(all).map(([province, net_php]) => ({province, net_php, share_pct: 100 * net_php / total})).sort((a, b) => b.net_php - a.net_php),
     province_known_pct: 100 * (total - (all.Unresolved ?? 0)) / total,
-    notes: {basis: 'GOVERNMENT and HOSPITAL are Quezon Province for all years (client confirmation, decision 021). Other province labels name their province. Admin, Equipment, Supplies, Pharma and a few minor labels have no stated place and stay unresolved.',
+    notes: {basis: 'GOVERNMENT and HOSPITAL are Quezon Province for all years (client confirmation, decision 021). Other province labels name their province. PHARMA (hospital pharmacy channel) is also Quezon (decision 047). Admin, Equipment, Supplies and a few minor labels have no stated place and stay unresolved.',
       scope: 'Itemized sales only; contract summaries (no area) are excluded.'},
     interpretation: 'recorded_delivery_geography', forecast_approved: false}
 }
