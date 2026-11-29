@@ -745,3 +745,22 @@ families, was 49). accuracy_round3 keeps its original pre-registered results; a 
 `results_catalog_v2_rerun_20261129.json` (ensemble test WAPE 36.2% vs 35.7%; pass/fail unchanged). decision_grain and
 bias_correction_round4 refuse a second execution by design and keep their original results; their ingredient figures use
 the pre-review catalog. The disease outlook keeps its hash-bound payload.
+
+## 051. Three-bucket buyer-sector grouping confirmed (Government, Private, Internal)
+
+**Decision (29 November 2026, Adrian):** the existing area-derived 3-bucket buyer-sector grouping (`DIAGNOSTIC_SECTOR` in `backend/src/databricksDashboard.ts`) is confirmed accurate for dashboard reporting:
+- **Government:** `GOVERNMENT` (Quezon government accounts, per decision 021) and `PAGBILAO`.
+- **Private:** all provincial/route accounts plus `HOSPITAL` and `PHARMA`.
+- **Internal:** internal personal assets, expenses, and direct store/internal buying (`ADMIN`, `SUPPLIES`, `SUPPLLIES`, `EQUIPMENT`, `SUPPLIES AND EQUIPMENT`, `PERSONAL`, `LOSSES`).
+
+**Consequence:** no SQL, calculation, or historical figure changes. The tabbed Overview `Sales change by buyer sector` badge (`frontend/services/api/overview-workspace.ts`) now reads `Area-derived buyer sectors · Confirmed` (preserving derived-mapping provenance while removing the stale `Draft grouping · Buyer categories under review` wording). Client walkthrough sign-off and billed-customer ID coverage remain separate documented limits.
+
+## 051. MINDORO and BICOL are confirmed region-level areas
+
+**Decision (29 November 2026, Adrian):** MINDORO is MIMAROPA (Region IV-B) and BICOL is Region V. They become confirmed
+region-level areas (`geography_status = region_confirmed`, names Mindoro (MIMAROPA) and Bicol (Region V)); province stays
+empty because Mindoro spans Oriental and Occidental Mindoro and BICOL names the whole region
+(`databricks_updated_2/medshield_project/area_region_confirmed_20261129.sql`).
+
+**Consequence:** region is known for 93.99% of eligible net sales and province for 93.77%. Only the business lines
+(ADMIN, EQUIPMENT, SUPPLIES) and internal adjustments (LOSSES, PERSONAL) have no place.
