@@ -450,7 +450,7 @@ Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c
 
 ## Warehouse dependants refreshed — 29 November 2026
 
-After decisions 043–045: `vw_itemized_generic_v2` now carries `catalog_reporting_category`, `therapeutic_group`, `product_subcategory`, `business_category` and `business_subcategory`; `reference_area_classification_v2` writes MIMAROPA as `Region IV-B (MIMAROPA)`. [Ingredient segments](../outputs/ingredient_segments_20261120/README.md) rerun under the same rules SHA (255 ingredients, 76.0% of value, was 227 / 71.7%; C1 fail, C2 pass, C3 fail unchanged) and reloaded (table = live ₱182,746,608.40). Medicine watchlist pins updated: category SHA `311fa8d0…`, replay 301/320 vs 227/320 (was 229), 1,143 eligible sellers (was 1,030). All six dependent gateway readers load live; gateway 779/779.
+After decisions 043–045: `vw_itemized_generic_v2` now carries `catalog_reporting_category`, `therapeutic_group`, `product_subcategory`, `business_category` and `business_subcategory`; `reference_area_classification_v2` writes MIMAROPA as `Region IV-B (MIMAROPA)`. [Ingredient segments](../outputs/ingredient_segments_20261120/README.md) rerun under the same rules SHA (255 ingredients, 76.0% of value, was 227 / 71.7%; C1 fail, C2 pass, C3 fail unchanged) and reloaded (table = live ₱182,746,608.40). Medicine watchlist pins updated: category SHA `311fa8d0…`, replay 300/320 vs 228/320 after decision 046 (was 301 vs 229), 1,145 eligible sellers (was 1,030). All six dependent gateway readers load live; gateway 779/779.
 
 ## Business categories — 29 November 2026
 

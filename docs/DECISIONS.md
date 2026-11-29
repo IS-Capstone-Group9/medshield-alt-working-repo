@@ -674,3 +674,18 @@ hospitals. `catalog_standardized_v2.csv` and `reference_generic_v2` gain `busine
 
 Shares are from the raw yearly exports and are approximate. `reporting_category` is unchanged, so the medicine scope,
 forecasts and the dashboard Medical / Non-Medical filter do not move.
+
+## 046. Researcher identification of top unresolved brands
+
+**Decision (29 November 2026, Adrian):** instead of waiting for the client, the top 40 unresolved labels by value were
+identified from internal evidence: catalog siblings with the same brand stem (e.g. HIVENT EM = salbutamol, SHARJVAX =
+tetanus antitoxin, XYNETIN = calcium + vitamin D, OFPLEMED = lagundi), strength and form signatures (dopamine 40MG/ML
+(200MG/5ML), dexamethasone 8MG/2ML, carvedilol 6.25MG, dobutamine 250MG vial, ampicillin + sulbactam 500MG/250MG) and
+name stems. 23 labels with high or medium confidence get a generic, ATC and `generic_evidence_tier = inferred_label`
+(₱8.7M, 34.5% of the unresolved value); 17 low-confidence labels stay unresolved. Evidence per label is in
+`outputs/catalog_standardization_20261119/brand_identification_20261129.csv`; `brand_lookup_sheet.csv` now lists the
+812 remaining labels (₱16.5M).
+
+**Consequence:** identifications are researcher-proposed, not client-confirmed. Medicine scope is 73.7% of 2020–2026
+sales; October routine medicine candidate ₱5.40M. Ingredient segments rerun (same rules, outcomes unchanged) and
+reloaded; watchlist replay is 300/320 vs 228/320.

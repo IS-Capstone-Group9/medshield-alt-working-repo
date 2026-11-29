@@ -1,16 +1,16 @@
 atc_group,share_last_12_months_pct,routine_forecast_php
-J Antiinfectives For Systemic Use,48.68,2617272.61
-B Blood And Blood Forming Organs,8.23,442301.14
-C Cardiovascular System,10.56,567816.56
-A Alimentary Tract And Metabolism,8.6,462304.24
-N Nervous System,5.45,293210.05
-G Genito Urinary System And Sex Hormones,1.44,77596.81
-R Respiratory System,5.27,283573.83
-"H Systemic Hormonal Preparations, Excl. Sex Hormones And Insulins",4.12,221549.39
-M Musculo-Skeletal System,2.87,154512.32
-"P Antiparasitic Products, Insecticides And Repellents",1.25,67046.06
-D Dermatologicals,0.29,15445.15
-V Various,1.65,88733.35
-"Medicine, no ATC group",0.98,52606.51
-S Sensory Organs,0.61,32885.2
-Medicine routine total (mean_6),100.0,5376853.22
+J Antiinfectives For Systemic Use,48.44,2614797.8
+B Blood And Blood Forming Organs,8.19,441882.92
+C Cardiovascular System,10.51,567279.65
+A Alimentary Tract And Metabolism,9.03,487496.98
+N Nervous System,5.43,292932.8
+R Respiratory System,5.27,284390.91
+G Genito Urinary System And Sex Hormones,1.44,77523.44
+"H Systemic Hormonal Preparations, Excl. Sex Hormones And Insulins",4.1,221339.9
+M Musculo-Skeletal System,2.86,154366.22
+"P Antiparasitic Products, Insecticides And Repellents",1.24,66982.66
+D Dermatologicals,0.29,15430.54
+V Various,1.64,88649.45
+"Medicine, no ATC group",0.97,52556.77
+S Sensory Organs,0.61,32854.1
+Medicine routine total (mean_6),100.0,5398484.14
