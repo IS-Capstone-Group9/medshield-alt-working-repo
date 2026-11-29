@@ -1560,11 +1560,17 @@ app.get('/api/acceptance/survey/summary', requireAuth, async (req: Authenticated
   } catch { return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey responses are unavailable.'}) }
 })
 
-createGatewayHttpServer(app).listen(port, () => {
-  console.log(`MedShield TypeScript API listening on port ${port}`)
-  if(process.env.DATABRICKS_DESCRIPTIVE_ADAPTER==='original_itemized_v1') {
-    void descriptiveRelease().then(release=>console.log(JSON.stringify({event:'original_itemized_source_validated',
-      dataset_id:release.dataset_id,source_table:release.source_table,delta_version:release.fact_delta_version,candidate_only:true})))
-      .catch(()=>console.warn('Original Gold source validation unavailable; analytical requests fail closed.'))
-  }
-})
+// Local / Docker: bind a real HTTP server
+if (process.env.VERCEL !== '1') {
+  createGatewayHttpServer(app).listen(port, () => {
+    console.log(`MedShield TypeScript API listening on port ${port}`)
+    if(process.env.DATABRICKS_DESCRIPTIVE_ADAPTER==='original_itemized_v1') {
+      void descriptiveRelease().then(release=>console.log(JSON.stringify({event:'original_itemized_source_validated',
+        dataset_id:release.dataset_id,source_table:release.source_table,delta_version:release.fact_delta_version,candidate_only:true})))
+        .catch(()=>console.warn('Original Gold source validation unavailable; analytical requests fail closed.'))
+    }
+  })
+}
+
+// Vercel serverless export
+export default app
