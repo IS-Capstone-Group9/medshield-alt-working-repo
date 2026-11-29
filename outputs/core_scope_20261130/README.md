@@ -8,11 +8,11 @@ company revenue totals; only product, medicine and planning analysis skip them. 
 
 | Subcategory | Items | Net sales | Examples |
 |---|---|---|---|
-| Other non-medical | 434 | ₱21.39M | modular tents, Samsung 50" TV, JBL speakers, shoes, split-type air conditioners |
+| Other non-medical | 434 | ₱21.39M | modular tents, Samsung 50" TV, JBL speakers, shoes, jackets (₱0.55M), split-type air conditioners |
 | Office & printing | 193 | ₱5.23M | printed raincoats and T-shirts, paper towels, printer ink |
 | Food & groceries | 51 | ₱4.48M | rice (₱1.52M), bread and biscuits, meals, coffee |
 | Furniture, appliances & machinery | 54 | ₱3.71M | wall fans, air coolers, filing cabinets, plastic chairs, computer sets |
-| Clothing & linen | 14 | ₱1.22M | T-shirts, polo shirts, jackets, pillow cases |
+| Clothing & linen | 14 | ₱1.22M | T-shirts, polo shirts, pillow cases and bedding |
 | Cleaning & household | 69 | ₱1.21M | garbage bags, bleach, mops, hand soap |
 | Signage & fixtures | 78 | ₱0.81M | tarpaulins, alarm lights, directional signs, LED bulbs |
 | Personal care | 19 | ₱0.62M | toothbrushes, toothpaste |
