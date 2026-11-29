@@ -1,7 +1,7 @@
-// In production (Vercel) set NEXT_PUBLIC_API_BASE_URL='' so all /api/* calls
-// go through the Next.js proxy route (app/api/[...path]/route.ts).
-// In local dev leave it as http://localhost:5000 to hit the Express server directly.
-export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:5000').replace(/\/$/, '')
+// Always use relative /api path so Next.js rewrites proxy it to the backend.
+// NEXT_PUBLIC_API_BASE_URL should be left UNSET (or empty) in Vercel.
+// For local dev pointing directly at Express, set it to http://localhost:5000.
+export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/$/, '')
 export const TOKEN_KEY = 'medshield.accessToken'
 export const TOKEN_STORAGE_KEY = 'medshield.tokenStorage'
 
