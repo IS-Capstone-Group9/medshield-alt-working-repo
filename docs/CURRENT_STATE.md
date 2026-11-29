@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Ingredient segment reconciliation restored — 30 November 2026
+
+The Decision 060 catalog refresh changed the resolved-medicine scope for October 2024–September 2026. Regenerating the study under its registered rules and reloading its two derived Databricks tables restored the gateway reader. The live reader returned 256 candidate ingredients and reconciled ₱185,282,839.82 exactly. The dashboard retains its unavailable state when reconciliation fails. The shared GET client now cleans up handled request failures without creating an uncaught rejection. [Study refresh and evidence](../outputs/ingredient_segments_20261120/README.md#rerun-after-brand-identifications--30-november-2026)
+
 ## Signed-in accessibility audit passes on all ten pages — 29 November 2026
 
 The live audit (`frontend/e2e/step3-accessibility-live.spec.ts`) now covers the current **ten** pages (Seasonal & Health added) and the renamed Planning and Product tabs. It passes **7/7**: every page at 1440/824/390px with all sections expanded, plus expanded Planning fields and the Products/Forecast research regions. axe (WCAG 2.1 AA) found 7 real issues, all fixed:
@@ -467,6 +471,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 ## SO4 third test: occurrence × size stock target — 22 November 2026
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
+
+## Approved estimates and excluded-items list — 30 November 2026
+
+[Decision 062](DECISIONS.md#062-approved-estimates-for-unpriced-delivery-lines-separate-from-recorded-sales): 191 unpriced lines get approved estimates (₱2,928,434) in `adj_unpriced_estimates_v1`, visible only in `vw_itemized_generic_adjusted_v1`; recorded sales unchanged. [Excluded items](../outputs/core_scope_20261130/README.md): 914 non-medical names (₱38.69M) listed by subcategory; 18 of them (₱4.84M) are medical and await the next classification release.
 
 ## Core medical view and brand round 2 — 30 November 2026
 

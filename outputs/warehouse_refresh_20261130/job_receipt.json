@@ -1,9 +1,9 @@
 {
   "job_id": 1086024686425733,
-  "run_id": 383807994389830,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/383807994389830",
+  "run_id": 523400785129434,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/523400785129434",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T16:11:48.655Z",
+  "finished_at": "2026-11-29T16:37:59.423Z",
   "tasks": [
     {
       "task": "dq_followups",

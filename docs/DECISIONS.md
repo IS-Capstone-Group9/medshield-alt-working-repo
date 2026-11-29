@@ -872,3 +872,18 @@ may be medicines.
 **Result (job run 383807994389830):** core view 4,779 labels, ₱599.33M (93.94% of eligible net sales); excluded 914
 labels, ₱38.69M. Core plus excluded equals Gold v1. The dashboard gateway does not read the core view yet (no backend
 change in this step).
+
+## 062. Approved estimates for unpriced delivery lines (separate from recorded sales)
+
+**Decision (30 November 2026, Adrian):** the cost-based suggestions for lines without a selling price are approved: 158
+lines priced at cost × the product's median price/cost ratio and 33 at cost × the company-wide ratio (2.86), ₱2,928,434 in
+total. They are stored in the create-only table `adj_unpriced_estimates_v1` with their basis and approver, and shown in
+`vw_itemized_generic_adjusted_v1`, where `net_sales_basis` separates `recorded`, `approved_estimate` and `missing`
+(`databricks_updated_2/medshield_project/approved_unpriced_estimates_20261130.sql`). Recorded sales stay ₱638,015,351.53;
+recorded plus approved estimates is ₱640,943,785.74. Gold v1 and the default views are unchanged, so estimates never mix
+into recorded figures unless an analysis chooses the adjusted view. The 27 lines without cost and 13 without a basis
+remain missing until the client answers.
+
+**Also recorded (decision 061 follow-up):** 18 excluded items (₱4.84M) are medical-related but carry a non-medical
+category (vitamins, ECG paper, disinfectants, BP devices; `outputs/core_scope_20261130/proposed_category_corrections.csv`).
+They need the next classification release, with the three deferred changes from decision 060.

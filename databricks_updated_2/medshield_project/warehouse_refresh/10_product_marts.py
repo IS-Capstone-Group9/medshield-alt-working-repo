@@ -52,6 +52,13 @@ spark.sql(f"""CREATE OR REPLACE VIEW {W}.vw_itemized_core_medical_v1
   COMMENT 'Itemized Gold v1 without non-medical items (decision 061): the default view for product, medicine and planning analysis. Company revenue totals use vw_itemized_generic_v2.' AS
   SELECT * FROM {W}.vw_itemized_generic_v2 WHERE product_category <> 'non_medical'""")
 
+# Approved estimates for unpriced lines (decision 062): the table is create-only; the adjusted view is re-created here
+# because it sits on vw_itemized_generic_v2, which 07_reference_catalog rebuilds.
+with open('/Workspace/medshield/medshield_project/warehouse_refresh/sql/approved_unpriced_estimates_20261130.sql', encoding='utf-8') as f:
+    body = '\n'.join(line for line in f.read().splitlines() if not line.lstrip().startswith('--'))
+for stmt in [p.strip() for p in body.split('\n;;') if p.strip()]:
+    spark.sql(stmt)
+
 # Equivalent-product groups (decision 058): same generic, strength and form; brands stay separate labels.
 spark.sql(f"""CREATE OR REPLACE TABLE {W}.dim_equivalent_product_v1
   COMMENT 'Equivalent-product groups on Gold v1 (decision 058): same generic, strength and dosage form; every label kept.' AS
