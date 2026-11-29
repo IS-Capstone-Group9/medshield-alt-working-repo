@@ -3,5 +3,5 @@ step,rule,cells,net_php,share_of_previous_pct
 1 Forecast window,Months 2020-01..2026-09 (contiguous),16067,513642188.42,80.5062428651998
 2 Routine sales,"Delivery documents under ₱500,000",14113,284517337.68,55.39212784588346
 2b Large orders (planned separately),"Delivery documents of ₱500,000 or more",1954,229124850.74,44.60787215411654
-3 Medicines with a generic name,"Catalog v2: reporting category medicine, generic resolved",8484,196086942.17,68.91915402025211
-4 …and a WHO ATC group,Catalog v2 ATC level 1 resolved,7501,168957353.22,86.16451016586323
+3 Medicines with a generic name,"Catalog v2: reporting category medicine, generic resolved",9315,208108115.58,73.14426504793941
+4 …and a WHO ATC group,Catalog v2 ATC level 1 resolved,9273,207393843.45,99.65677833946584

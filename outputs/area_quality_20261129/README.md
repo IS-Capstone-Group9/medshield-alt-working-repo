@@ -30,8 +30,8 @@ house accounts) in the delivery-area and catalog-area panels. Data keys, queries
 ## Open
 
 - `MINDORO` (36 rows, ₱0.20M) and `BICOL` (332 rows, ₱1.18M) have no province; only the client can say which.
-- Region names are written two ways in the warehouse: `Region IV-A (CALABARZON)` and `Region V (Bicol)`, but plain
-  `MIMAROPA` (should be `Region IV-B (MIMAROPA)`). Backend code compares against these strings, so it is left as is.
+- Resolved since this report: MIMAROPA is written `Region IV-B (MIMAROPA)`; PHARMA is Quezon (decision 047); every label
+  has a proper-case `area_name` (decision 049).
 
 Reproduce: from `backend/`, `npx tsx ../outputs/area_quality_20261129/dq_query.ts` (mapping and unmapped rows) and
 `dq_query2.ts` (Gold area values).

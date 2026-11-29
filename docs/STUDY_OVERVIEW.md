@@ -180,6 +180,12 @@ dispositions cover **4,561 labels**, including medicine, medical supply, medical
 equipment, non-medical and explicit Unclassified. The smaller export population
 has different financial eligibility; neither count is a verified SKU count.
 
+**Update, 29 November 2026 (decisions 043–050).** The shares above use the accepted October catalog. After the catalog
+review the same Gold sales (January 2017 – September 2026, ₱638,015,351.53) split **93.08% Medical / 6.06% Non-Medical /
+0.85% Unclassified**, and the dashboard category filter now uses the reviewed catalog. By business category: Medicines
+59.4%, Hospital & surgical supplies 10.9%, Vaccines & biologics 10.8%, Non-medical goods 6.0%, Vitamins & supplements
+5.3%, other medical lines 6.7%, Unclassified 0.9%. The reviewed categories are researcher-assigned, not client-confirmed.
+
 Candidate ABC assigns **442 A labels, 932 B labels, 3,097 C labels and 20 labels
 without positive contribution**. Their positive-sales shares are 80.02%, 14.99%
 and 4.99% for A/B/C. Negative financial adjustments of **₱1,622,699.58** are kept

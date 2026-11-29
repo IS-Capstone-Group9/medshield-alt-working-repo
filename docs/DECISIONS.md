@@ -672,7 +672,7 @@ hospitals. `catalog_standardized_v2.csv` and `reference_generic_v2` gain `busine
 | Unclassified | 0.5% | needs registry or client lookup |
 | Equipment repairs & services, Other services | <0.1% | |
 
-Shares are from the raw yearly exports and are approximate. `reporting_category` is unchanged, so the medicine scope,
+Shares are from the raw yearly exports and are approximate; the Gold-reconciled shares (Medicines 59.4%, Hospital & surgical supplies 10.9%, Vaccines & biologics 10.8%, Non-medical goods 6.0%, Vitamins & supplements 5.3%) supersede them (product category panel, 29 November 2026). `reporting_category` is unchanged, so the medicine scope,
 forecasts and the dashboard Medical / Non-Medical filter do not move.
 
 ## 046. Researcher identification of top unresolved brands
@@ -730,3 +730,18 @@ INITCAP. `vw_itemized_area_classified_v2` exposes `area_name` as its last column
 
 **Consequence:** the delivery-area, area-ranking and catalog-area panels show proper names; CSV exports keep recorded
 labels for traceability. No analytical value changes.
+
+## 050. Dashboard product categories follow the reviewed catalog
+
+**Decision (29 November 2026, Adrian):** the Medical / Non-Medical / Unclassified filter and the category breakdowns
+read the reviewed catalog v2 (decisions 043–046) instead of the October category stored in pinned Gold. The shared fact
+adapter (`backend/src/originalItemizedSource.ts`) sets `product_category = COALESCE(catalog v2 reporting_category, Gold
+product_category)` and keeps Gold's value as `gold_product_category`. Totals are unchanged (40,171 rows,
+₱638,015,351.53); Medical moves from 87.28% to 93.08% of sales, Non-Medical is 6.06% and Unclassified falls from 6.59% to
+0.85%.
+
+Studies that read the catalog: crisp_semma_analysis and the forecast_pipeline watchlist were refreshed (63 eligible
+families, was 49). accuracy_round3 keeps its original pre-registered results; a same-rules rerun is saved as
+`results_catalog_v2_rerun_20261129.json` (ensemble test WAPE 36.2% vs 35.7%; pass/fail unchanged). decision_grain and
+bias_correction_round4 refuse a second execution by design and keep their original results; their ingredient figures use
+the pre-review catalog. The disease outlook keeps its hash-bound payload.

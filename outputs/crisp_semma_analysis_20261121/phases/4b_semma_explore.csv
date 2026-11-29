@@ -4,9 +4,9 @@ measure,value,reading
 "Trend strength, routine 2020–2026 (0–1)",0.34,Share of variation explained by the moving level
 "Month-of-year pattern, year-to-year correlation","2020→2021 -0.22, 2021→2022 -0.57, 2022→2023 +0.56, 2023→2024 -0.18, 2024→2025 -0.18",Near zero or negative means the seasonal shape does not repeat
 "Top 20% of products, share of routine net (Oct 2025–Sep 2026)",83.3%,1606 products with positive net
-Ingredient demand pattern: lumpy,"69 ingredients, 47.3% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
-Ingredient demand pattern: intermittent,"53 ingredients, 21.2% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
-Ingredient demand pattern: erratic,"21 ingredients, 19.6% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
-Ingredient demand pattern: none,"44 ingredients, 5.7% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
-Ingredient demand pattern: smooth,"13 ingredients, 5.4% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
-Ingredient demand pattern: rare,"27 ingredients, 0.8% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: lumpy,"74 ingredients, 47.1% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: intermittent,"60 ingredients, 20.5% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: erratic,"20 ingredients, 19.2% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: smooth,"15 ingredients, 6.4% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: none,"52 ingredients, 5.5% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
+Ingredient demand pattern: rare,"34 ingredients, 1.4% of value","Syntetos–Boylan class, Oct 2024–Sep 2026"
