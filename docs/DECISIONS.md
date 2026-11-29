@@ -642,7 +642,8 @@ dashboard medicine figures and forecasts move only after that load.
 Each changed row's `research_note` records the change; full lists are in
 `outputs/catalog_standardization_20261119/decision_044_atc_changes.csv` and `decision_044_category_changes.csv`.
 
-**Still open:** 600 medicines have no therapeutic class (brand-only names with no generic), and 252 labels stay
+**Second pass:** 13 more labels with a known generic got ATC codes (albumin, clindamycin, cholecalciferol, ORS, TB
+combinations, water for injection). **Still open:** 587 medicines have no therapeutic class (brand-only names with no generic), and 252 labels stay
 unclassified; both need an FDA registry lookup. The "Other" subcategories are a residual bucket.
 
 **Consequence:** catalog counts are medicine 2,868, medical supply 1,464, non-medical 929, equipment 204,

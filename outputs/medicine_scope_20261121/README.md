@@ -23,9 +23,9 @@ Routine sales are 54.9% of medicine sales. Full table: [scope.csv](scope.csv); c
 ## Forecast for October 2026 (routine medicines)
 
 mean_6 of the medicine routine total: **₱5.38M**, split by each category's share of the last 12 months
-([forecast_2026_10.csv](forecast_2026_10.csv)): antiinfectives (J) 48.4%, cardiovascular (C) 10.6%, alimentary (A) 8.6%,
+([forecast_2026_10.csv](forecast_2026_10.csv)): antiinfectives (J) 48.7%, cardiovascular (C) 10.6%, alimentary (A) 8.6%,
 blood (B) 8.2%, nervous system (N) 5.5%, respiratory (R) 5.3%, hormones (H) 4.1%, musculoskeletal (M) 2.9%, others under 2%
-each (no ATC group 1.3%, sensory organs 0.6%).
+each (no ATC group 1.0%, sensory organs 0.6%).
 A candidate figure only: September 2026 is the last month of data, so it cannot be checked against an actual.
 
 ## How well this works on past months (2024-01–2026-09, already inspected)
