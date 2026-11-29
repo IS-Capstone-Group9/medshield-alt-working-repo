@@ -1,8 +1,8 @@
 {
-  "run_id": 894737636615308,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/343801967161795/run/894737636615308",
+  "run_id": 680916149137949,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/862697641737420/run/680916149137949",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T15:37:53.752Z",
+  "finished_at": "2026-11-29T18:15:38.673Z",
   "tasks": [
     {
       "task": "08_reference_area",
@@ -15,9 +15,9 @@
         "area_labels": 22,
         "gold_area_labels": 22,
         "checks": {
-          "view_reads_gold_v1": true,
-          "view_rows_equal_gold_v1": true,
-          "view_net_equals_gold_v1": true,
+          "view_reads_gold_v2": true,
+          "view_rows_equal_gold": true,
+          "view_net_equals_gold": true,
           "no_unmapped_rows": true,
           "every_gold_label_classified": true,
           "names_proper_case": true
@@ -31,19 +31,20 @@
       "error": null,
       "receipt": {
         "notebook": "07_reference_catalog",
-        "catalog_sha256": "df9f8c9d487cb0e7df1ab496ceec7691902393c99683fb1163b22f7496189464",
+        "catalog_sha256": "ba155928a1b281dc1135d8d5cdda78363694259e91493002a9117a45431a807d",
         "catalog_rows": 5717,
         "gold_v1_rows": 40171,
         "gold_v1_labels": 5693,
         "gold_v1_eligible_net": "638015351.530000",
-        "net_share_with_generic_pct": 75.9,
-        "net_share_with_atc_pct": 75.8,
+        "net_share_with_generic_pct": 76.4,
+        "net_share_with_atc_pct": 76.2,
         "checks": {
           "table_rows_equal_csv": true,
           "every_gold_label_in_catalog": true,
-          "view_rows_equal_gold_v1": true,
-          "view_net_equals_gold_v1": true,
-          "view_category_equals_catalog": true
+          "view_rows_equal_gold": true,
+          "view_net_equals_gold": true,
+          "view_category_equals_catalog": true,
+          "catalog_matches_gold_v2_mapping": true
         },
         "pass": true
       }
@@ -55,30 +56,97 @@
       "receipt": {
         "notebook": "10_product_marts",
         "gold_v1_labels": 5693,
-        "gold_v1_product_keys": 5693,
         "gold_v1_eligible_net": "638015351.530000",
-        "business_categories": 13,
+        "by_scope": {
+          "medical": {
+            "labels": 4673,
+            "eligible_net": "603455719.330000"
+          },
+          "unclassified": {
+            "labels": 63,
+            "eligible_net": "2566697.520000"
+          },
+          "non_medical": {
+            "labels": 948,
+            "eligible_net": "31932342.360000"
+          },
+          "not_a_product": {
+            "labels": 9,
+            "eligible_net": "60592.320000"
+          }
+        },
+        "core_view_eligible_net": "606022416.850000",
+        "business_categories": 26,
         "business_category_shares_pct": {
-          "Medicines (Rx & OTC)": 59.4,
-          "Hospital & surgical supplies": 10.87,
-          "Vaccines & biologics": 10.79,
-          "Non-medical goods": 5.96,
-          "Vitamins & supplements": 5.27,
-          "Medical equipment & devices": 2.28,
-          "IV fluids & electrolytes": 2.25,
-          "Antiseptics & infection control": 1.46,
-          "Unclassified": 0.85,
-          "Laboratory & diagnostics supplies": 0.43,
-          "Patient care & hygiene": 0.4,
-          "Equipment repairs & services": 0.03,
-          "Other services": 0
+          "medical: Medicines (Rx & OTC)": 59.27,
+          "medical: Vaccines & biologics": 10.91,
+          "medical: Medical & surgical supplies": 10.9,
+          "medical: Vitamins & minerals": 5.81,
+          "medical: Medical equipment & devices": 2.32,
+          "medical: IV fluids & electrolytes": 2.25,
+          "medical: Antiseptics & disinfectants": 1.78,
+          "non_medical: Furniture, appliances & IT": 1.51,
+          "non_medical: Food & beverages": 0.97,
+          "medical: Laboratory & diagnostic supplies": 0.75,
+          "non_medical: Office & printing supplies": 0.71,
+          "non_medical: Clothing & merchandise": 0.47,
+          "unclassified: Unclassified": 0.4,
+          "medical: Patient care & hygiene": 0.3,
+          "non_medical: Construction & hardware": 0.29,
+          "medical: Supplements & nutrition": 0.26,
+          "non_medical: Household & cleaning": 0.25,
+          "non_medical: Other non-medical goods": 0.22,
+          "non_medical: Signage & fixtures": 0.21,
+          "non_medical: Pest & vector control": 0.14,
+          "non_medical: Personal care & toiletries": 0.13,
+          "non_medical: Events, gifts & awards": 0.08,
+          "medical: Equipment repairs & services": 0.03,
+          "non_medical: Services & fees": 0.02,
+          "not_a_product: Not a product (record label)": 0.01,
+          "non_medical: Vehicle parts": 0
         },
         "checks": {
-          "one_dim_row_per_label": true,
-          "dim_net_equals_gold_v1": true,
-          "mart_net_equals_gold_v1": true,
+          "one_dim_row_per_gold_label": true,
+          "dim_net_equals_gold": true,
+          "mart_net_equals_gold": true,
+          "every_month_reconciles": true,
           "routine_plus_large_equals_net": true,
-          "every_month_reconciles": true
+          "core_view_equals_medical_plus_unclassified": true,
+          "equivalent_groups_equal_grouped_labels": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "11_dq_followups",
+      "result_state": "SUCCESS",
+      "error": null,
+      "receipt": {
+        "notebook": "11_dq_followups",
+        "unpriced": {
+          "lines": 884,
+          "receipts": 122,
+          "unpriced_receipts": 112,
+          "unpriced_lines": 220,
+          "unpriced_cost": "926719.260000",
+          "lines_2023": 716,
+          "receipts_2023": 21
+        },
+        "uom_inconsistent": {
+          "products": 215,
+          "outlier_lines": 370,
+          "outlier_net_sales": "6112547.420000"
+        },
+        "brand_lookup": {
+          "labels": 706,
+          "net_sales": "23114912.510000",
+          "labels_for_half_of_value": 32,
+          "labels_for_80pct_of_value": 154
+        },
+        "checks": {
+          "unpriced_lines_equal_gold_missing": true,
+          "uom_table_not_empty_or_explained": true,
+          "brand_lookup_ranked": true
         },
         "pass": true
       }
@@ -115,9 +183,9 @@
           {
             "check_id": "C11",
             "status": "warn",
-            "records": 2305,
-            "share_of_abs_net_pct": "2.916",
-            "share_of_rows_pct": "5.738",
+            "records": 2915,
+            "share_of_abs_net_pct": "3.245",
+            "share_of_rows_pct": "7.256",
             "description": "Medicine lines without an identified generic"
           }
         ],
