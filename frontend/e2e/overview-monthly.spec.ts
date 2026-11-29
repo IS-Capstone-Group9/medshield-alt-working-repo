@@ -1,6 +1,11 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
+// These specs cover the classic single-page Overview; the 3-tab workspace is covered by overview-workspace.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
+})
+
 // Synthetic harness data with known answers: checks layout, wiring, keyboard access and arithmetic only.
 // Current months Oct 2025–Sep 2026 (Apr 2026 has no record, Mar 2026 is a real zero); prior months Oct 2024–Sep 2025.
 const M = 1_000_000
@@ -30,7 +35,8 @@ const chartData = (page: Page) => page.evaluate(() => {
 test('Monthly layout: one page title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
   await open(page, 1440)
   await expect(page.locator('#topbar-title')).toHaveText('Overview')
-  await expect(page.locator('#overviewWelcomeHeading')).toHaveClass(/sr-only/)
+  // The topbar title is the single page heading (5c0c09d removed the hidden duplicate).
+  await expect(page.getByRole('heading', { name: 'Overview', exact: true, level: 1 })).toHaveCount(1)
   await expect(page.locator('#ovmStatus')).not.toContainText('ontracts')
   await expect(page.locator('#ovmStatus .ovm-chip')).toHaveText('Candidate data · Approval pending')
   await expect(page.locator('#ovmKpis .ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])

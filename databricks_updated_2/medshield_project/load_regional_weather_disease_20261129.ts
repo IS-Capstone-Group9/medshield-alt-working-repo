@@ -43,7 +43,12 @@ function splitCsvLine(line: string): string[] {
 }
 
 const sqlStr = (v: string) => `'${v.replace(/'/g, "''")}'`
-const sqlNum = (v: string) => (v === '' || v === undefined ? 'CAST(NULL AS DOUBLE)' : `CAST(${Number(v)} AS DOUBLE)`)
+const sqlNum = (v: string) => {
+  if (v === '' || v === undefined) return 'CAST(NULL AS DOUBLE)'
+  const n = Number(v)
+  if (!Number.isFinite(n)) throw new Error(`Invalid numeric CSV value: ${JSON.stringify(v)}`)
+  return `CAST(${n} AS DOUBLE)`
+}
 const sqlBool = (v: string) => (v.toLowerCase() === 'true' ? 'TRUE' : 'FALSE')
 
 async function main() {

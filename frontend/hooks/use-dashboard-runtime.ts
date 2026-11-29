@@ -13,12 +13,16 @@ import { installRegionalDecisionBoard } from '@/services/api/regional-decision-b
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installAreaWorkspace } from '@/services/api/area-workspace'
 import { installSeasonalOutlookWorkspace } from '@/services/api/seasonal-outlook-workspace'
+import { installSettingsPanel } from '@/services/api/settings-panel'
+import { installAuditLogsPanel } from '@/services/api/audit-logs-panel'
 import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
 import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
 import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
 import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
+import { installProductCategoryPanel } from '@/services/api/product-category-panel'
+import { installProductPlanningPanel } from '@/services/api/product-planning-panel'
 import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
@@ -30,6 +34,7 @@ import { installMedicineWatchlistPanel } from '@/services/api/medicine-watchlist
 import { installEarlyWarningPanel } from '@/services/api/early-warning-panel'
 import { installRegionalMarketContextPanel } from '@/services/api/regional-market-context-panel'
 import { installGrowthInflationContext } from '@/services/api/growth-inflation-context'
+import { installExploratoryAnomalyPanel } from '@/services/api/exploratory-anomaly-panel'
 import { installAreaClassificationPanel } from '@/services/api/area-classification-panel'
 import { installActiveIngredientPanel } from '@/services/api/active-ingredient-panel'
 import { installDecompositionPanel } from '@/services/api/decomposition-panel'
@@ -43,6 +48,7 @@ import { installOverviewWorkspace } from '@/services/api/overview-workspace'
 import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
+import { installAutomaticBaselinePlan } from '@/services/api/automatic-baseline-plan-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
 import { installDiseaseMedicineOutlookPanel } from '@/services/api/disease-medicine-outlook-panel'
 import { installLocalCsvPreview } from '@/services/api/csv-view-helpers'
@@ -95,6 +101,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     installDashboardEnhancements(root, activeListeners, user)
   })
   const installIntake = useEffectEvent((root: HTMLElement) => installSalesIntake(root, user?.role ?? ''))
+  const installSettings = useEffectEvent((root: HTMLElement) => installSettingsPanel(root, user))
 
   useEffect(() => {
     const root = rootRef.current
@@ -261,13 +268,14 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installGrowthInflationContext(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installRegionalMarketContextPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installGrowthInflationContext(root), installExploratoryAnomalyPanel(root), installCatalogAreaPanels(root), installProductCategoryPanel(root), installProductPlanningPanel(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installRegionalMarketContextPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposers.push(installSalesMonthlyLayout(root))
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         const disposePolicy = installPrescriptivePolicyPanel(root)
+        const disposeBaselinePlan = installAutomaticBaselinePlan(root)
         const disposeWatchlist = installMedicineWatchlistPanel(root)
-        disposeStockPolicy = () => { disposeWatchlist(); disposePolicy() }
+        disposeStockPolicy = () => { disposeWatchlist(); disposeBaselinePlan(); disposePolicy() }
         {
           const disposeSurge = installSurgePreparednessPanel(root), disposeOutlook = installDiseaseMedicineOutlookPanel(root)
           disposeSurgePrep = () => { disposeOutlook(); disposeSurge() }
@@ -298,9 +306,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
         disposeSeasonalOutlook = installSeasonalOutlookWorkspace(root)
+        const disposeSettings = installSettings(root)
+        const disposeAuditLogs = installAuditLogsPanel(root)
         const disposeOverviewWorkspace = installOverviewWorkspace(root)
         const prevDisposeAnalyticsOutputs = disposeAnalyticsOutputs
-        disposeAnalyticsOutputs = () => { disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
+        disposeAnalyticsOutputs = () => { disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
 
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.

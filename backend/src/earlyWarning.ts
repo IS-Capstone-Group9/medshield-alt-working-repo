@@ -44,8 +44,9 @@ export function rainSeason(byMonth: Map<string, number>, firstYear: number) {
   let start = 0, best = -1
   for (let i = 0; i < 12; i++) { const v = mean[i] + mean[(i + 1) % 12] + mean[(i + 2) % 12]; if (v > best) { best = v; start = i } }
   const peak = [start, (start + 1) % 12, (start + 2) % 12]
+  const totalMean = mean.reduce((a, b) => a + b, 0)
   return {years: complete.size, monthly_mean_mm: mean.map(v => Math.round(v * 10) / 10), peak_months: peak.map(i => MONTH[i]),
-    peak_label: `${MONTH[peak[0]]}–${MONTH[peak[2]]}`, prepare_by: MONTH[(start + 9) % 12], peak_share_pct: 100 * best / mean.reduce((a, b) => a + b, 0)}
+    peak_label: `${MONTH[peak[0]]}–${MONTH[peak[2]]}`, prepare_by: MONTH[(start + 9) % 12], peak_share_pct: totalMean > 0 ? 100 * best / totalMean : 0}
 }
 /** Item 6: ENSO phase as planning context only (B5). No forecast skill is claimed. */
 export function ensoContext(phase: string) {
@@ -92,7 +93,7 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
   for (const t of territories) if (![...rsi.keys()].some(k => k.startsWith(t + '|'))) throw new Error('Territory missing from rainfall: ' + t)
   if (!lastCase) throw new Error('No DOH cases')
   const lastRain = [...rsi.keys()].map(k => k.split('|')[1]).sort().at(-1)!
-  const dii = (t: string, d: string, m: string) => { const p = pop.get(`${POPULATION_ID(t)}|${m.slice(0, 4)}`); if (p === undefined) return null
+  const dii = (t: string, d: string, m: string) => { const p = pop.get(`${POPULATION_ID(t)}|${m.slice(0, 4)}`); if (p === undefined || p <= 0) return null
     // A province with no DOH row for any disease that month did not report: unknown, not zero cases.
     if (m > lastCase || !reported.has(`${t}|${m}`)) return null
     return 1e5 * (caseMap.get(`${t}|${d}|${m}`) ?? 0) / p }

@@ -1,5 +1,6 @@
 import Chart from 'chart.js/auto'
 import { getJson } from './api-client'
+import { areaDisplayName } from './area-names'
 import type { So1Response } from './so1-types'
 
 /** Source-bound diagnostics with explicit independent all-buyers filters. */
@@ -121,7 +122,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
     clear(); if (!data) return
     el('so1Result').hidden = false; exportButton.disabled = false
     el('so1Status').textContent = 'Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.'
-    el('so1Scope').textContent = data.scope.area + ' · ' + data.scope.start + '–' + data.scope.end + ' · All buyer groups. These selectors are independent of the topbar buyer/date filters.'
+    el('so1Scope').textContent = (data.scope.area === 'COMPANY' ? 'Company · all recorded areas' : areaDisplayName(data.scope.area)) + ' · ' + data.scope.start + '–' + data.scope.end + ' · All buyer groups. These selectors are independent of the topbar buyer/date filters.'
     const mappingNote = data.mapping?.area_evidence_status === 'LEGACY_APPROVAL_NOT_REVALIDATED' ? 'Inherited mapping; source-owner revalidation pending' : data.mapping?.area_evidence_status === 'PROPOSED_NOT_OWNER_APPROVED' ? 'Proposed mapping; not approved' : 'Geographic evidence unresolved'
     el('so1Mapping').textContent = data.mapping ? 'Recorded source label · ' + (data.mapping.mapped_region || 'Region unavailable') + ' · ' + mappingNote + '. This is not complete verified regional attribution.' : 'Company includes channel and geographically unallocated sales; it is not a regional total.'
     const unavailable = data.months.filter(m => m.revenue === null)
@@ -175,7 +176,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
       money(r.base_revenue), money(r.target_revenue), money(r.change), pct(r.growth_pct)]))
     el<HTMLButtonElement>('so1FinancialExport').disabled=!data.financial_yoy?.length
     table('so1FinancialYoyTable',['Comparison','Margin-supported common months','Base gross profit','Target gross profit','Profit change','Base margin','Target margin'],(data.financial_yoy??[]).map(r=>[r.base_year+' → '+r.target_year,r.common_margin_months.join(', ')||'None',money(r.base.gross_profit_php),money(r.target.gross_profit_php),money(r.gross_profit_change_php),pct(r.base.margin_pct),pct(r.target.margin_pct)]))
-    table('so1ContributionTable',['Comparison','Recorded label','Common months','Base recorded amount','Target recorded amount','Signed change','Missing label months'],(data.contributions??[]).map(r=>[r.base_year+' → '+r.target_year,r.area,r.common_months.join(', '),money(r.base_revenue),money(r.target_revenue),money(r.change),r.missing_label_months.join(', ')||'None']))
+    table('so1ContributionTable',['Comparison','Recorded label','Common months','Base recorded amount','Target recorded amount','Signed change','Missing label months'],(data.contributions??[]).map(r=>[r.base_year+' → '+r.target_year,areaDisplayName(r.area),r.common_months.join(', '),money(r.base_revenue),money(r.target_revenue),money(r.change),r.missing_label_months.join(', ')||'None']))
     el<HTMLButtonElement>('so1ContributionExport').disabled=!data.contributions?.length
     const counts = data.daily_months
     const sum = (key: 'days' | 'recorded_eligible_revenue' | 'assumed_zero_no_recorded_transaction' | 'unknown_whole_month' | 'unknown_ineligible_revenue') => counts.reduce((n, r) => n + (r[key] ?? 0), 0)
@@ -199,7 +200,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
       if (response.schema_version !== 'medshield.so1.view.v1' || response.scope.area !== expectedArea || response.scope.year !== expectedYear || response.scope.buyer_scope !== 'All' ||
         response.source.system_of_record !== 'databricks' || response.source.source_reconciled !== true || !response.months.length) throw Error('Wrong SO1 source/scope')
       data = response
-      area.replaceChildren(); for (const row of data.options.areas) { const option = document.createElement('option'); option.value = row.area; option.textContent = row.area === 'COMPANY' ? 'Company · all recorded areas' : row.area; area.append(option) }; area.value = expectedArea
+      area.replaceChildren(); for (const row of data.options.areas) { const option = document.createElement('option'); option.value = row.area; option.textContent = row.area === 'COMPANY' ? 'Company · all recorded areas' : areaDisplayName(row.area); area.append(option) }; area.value = expectedArea
       year.replaceChildren(); const all = document.createElement('option'); all.value = 'all'; all.textContent = 'All available history'; year.append(all)
       data.options.years.forEach(y => { const option = document.createElement('option'); option.value = y; option.textContent = y; year.append(option) }); year.value = expectedYear
       render()

@@ -18,7 +18,7 @@ async function setup(page: Page, width = 1440) {
   await expect(page.locator('#planInputs tbody tr')).toHaveCount(1)
 }
 async function openScenario(page: Page) {
-  await page.getByRole('tab', {name: 'Seasonal plan', exact: true}).click()
+  await page.getByRole('tab', {name: 'Scenario planner', exact: true}).click()
   const builder = page.locator('#planningScenarioBuilder')
   if (await builder.getAttribute('open') === null) await builder.locator(':scope > summary').click()
 }
@@ -166,7 +166,7 @@ test('moving to another module retains the selected Planning task and calculated
   await expect(page.locator('#planExport')).toBeEnabled()
   await page.locator('[data-dashboard-page="products"]').click()
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await expect(page.getByRole('tab', {name: 'Seasonal plan', exact: true})).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', {name: 'Scenario planner', exact: true})).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('[data-plan-field="demand"]')).toHaveValue('4')
   await expect(page.locator('#planExport')).toBeEnabled()
   expect(calls).toHaveLength(1)

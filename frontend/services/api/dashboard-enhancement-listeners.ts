@@ -39,6 +39,8 @@ const DASHBOARD_PAGE_META = {
     'Weather Data Checks',
     'Historical PAGASA observations and weather proxy coverage',
   ],
+  settings: ['Settings', 'Workspace preferences and account access'],
+  'audit-logs': ['Audit Logs', 'Signed-in activity trail recorded in Supabase'],
 } as const
 
 type DashboardPageName = keyof typeof DASHBOARD_PAGE_META

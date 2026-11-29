@@ -35,6 +35,7 @@ export function installOverviewFlatLayout(root: HTMLElement) {
   // Sections are built after this runs, so open them when the source becomes ready and when Overview is shown;
   // no DOM observer, because Overview scripts re-render these sections and an observer would loop with them.
   const settle = () => {
+    if (!page.classList.contains('active')) return
     openSections()
     for (const summary of page.querySelectorAll<HTMLElement>(`:is(${SECTIONS}) > summary`)) summary.tabIndex = -1
   }

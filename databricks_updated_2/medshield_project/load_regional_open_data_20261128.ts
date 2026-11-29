@@ -56,8 +56,18 @@ function parseCsv(filePath: string): Record<string, string>[] {
 }
 
 const sqlStr = (v: string) => `'${v.replace(/'/g, "''")}'`
-const sqlNum = (v: string) => (v === '' || v === undefined ? 'CAST(NULL AS DOUBLE)' : `CAST(${Number(v)} AS DOUBLE)`)
-const sqlInt = (v: string) => (v === '' || v === undefined ? 'CAST(NULL AS BIGINT)' : `CAST(${Math.round(Number(v))} AS BIGINT)`)
+const sqlNum = (v: string) => {
+  if (v === '' || v === undefined) return 'CAST(NULL AS DOUBLE)'
+  const n = Number(v)
+  if (!Number.isFinite(n)) throw new Error(`Invalid numeric CSV value: ${JSON.stringify(v)}`)
+  return `CAST(${n} AS DOUBLE)`
+}
+const sqlInt = (v: string) => {
+  if (v === '' || v === undefined) return 'CAST(NULL AS BIGINT)'
+  const n = Number(v)
+  if (!Number.isFinite(n)) throw new Error(`Invalid integer CSV value: ${JSON.stringify(v)}`)
+  return `CAST(${Math.round(n)} AS BIGINT)`
+}
 const sqlBool = (v: string) => (v.toLowerCase() === 'true' ? 'TRUE' : 'FALSE')
 
 async function main() {

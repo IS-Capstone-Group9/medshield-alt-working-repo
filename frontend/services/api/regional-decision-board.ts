@@ -132,7 +132,6 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     .regional-decision-board button:focus-visible{outline:2px solid var(--accent,#365d80);outline-offset:3px}
     .regional-decision-board button:hover:not(:disabled){filter:brightness(.96)}
     .regional-decision-board button:disabled{opacity:.5;cursor:not-allowed}
-    .regional-decision-board .board-bulletin{padding:10px;border-left:3px solid #b7791f;background:#fffaeb;color:#734a13}
     @media(max-width:600px){.regional-decision-board{padding:14px}}
   </style><div class="territory-card-heading"><div><h2>Regional sales</h2><p>Latest comparable period for each region</p></div>
   <button type="button" class="btn btn-secondary" data-board-export disabled>Export regional review</button></div>
@@ -148,7 +147,6 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
       <details data-board-product-details hidden><summary>View top products</summary><p>Ranked by positive recorded net sales.</p><ol data-board-products></ol><p data-board-product-period></p></details>
     </section>
   </div>
-  <p class="board-bulletin"><strong>Live bulletins unavailable.</strong> An official alert feed is needed.</p>
   <details class="territory-board-evidence"><summary>Data coverage and sources</summary>
     <p>Confirmed delivery labels only. Regional figures use their own matching months.</p>
     <p>Product rankings use recorded sales in pesos. For stock decisions, use verified inventory and supplier data.</p>
@@ -198,7 +196,7 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
       const change=document.createElement('span'),rate=sales.matched_yoy_pct
       change.dataset.direction=rate>0?'up':rate<0?'down':'flat'
       change.textContent=(rate>0?'+':'')+rate.toFixed(2)+'%'
-      amountEl.append(change)
+      amountEl.append(' ',change)
     }
     field('period').textContent=periodLabel(sales?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
     const products=field('products'),productDetails=field('product-details') as HTMLDetailsElement

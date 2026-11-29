@@ -30,7 +30,7 @@ test('header shows scope, cutoff and status; Filters starts closed and returns f
   await expect(page.locator('#topbar-title')).toHaveText('Product Sales')
   await expect(page.locator('#topbar-sub')).toContainText('Compare product sales')
   await expect(header.locator('h1')).toHaveCount(0)
-  await expect(header.locator('#productScopeText')).toContainText('2026 data through Sep 2026')
+  await expect(header.locator('#productScopeText')).toContainText(' – 30 Sep 2026')
   await expect(header.locator('#productScopeText')).toContainText('All categories')
   await expect(header.locator('#productPublicationStatus')).toHaveText(/Approval pending|Sales approved/)
   const filters = header.getByRole('button', { name: 'Filters' })
@@ -241,7 +241,9 @@ for (const width of [320, 390, 580, 1024, 1440]) {
       const [exportBox, filterBox] = [await exports.boundingBox(), await page.locator('#productFiltersButton').boundingBox()]
       expect(Math.abs(exportBox!.width - filterBox!.width)).toBeLessThanOrEqual(1)
       expect(Math.abs(exportBox!.height - filterBox!.height)).toBeLessThanOrEqual(1)
-      expect(exportBox!.x).toBe(16)
+      // The header is a framed scope card (6ff72d1): actions start at its inner content edge.
+      const headerInner = await page.locator('#productPageHeader').evaluate(el => { const s = getComputedStyle(el); return el.getBoundingClientRect().x + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft) })
+      expect(Math.abs(exportBox!.x - headerInner)).toBeLessThanOrEqual(1)
       await exports.press('Enter')
       await expect(page.locator('#productPageHeader .analytics-output-hub__menu-panel')).toBeVisible()
       await fits(page)

@@ -29,6 +29,20 @@ interface Payload {
   source: { psa_cpi_period: string; cpi_sha256: string }
 }
 
+interface MarginDriverYear {
+  year: number
+  months: number
+  net_php: number
+}
+
+interface MarginDriversPayload {
+  years: MarginDriverYear[]
+}
+
+const fmtPesoM = (v: number) => `₱${(v / 1e6).toFixed(1)}M`
+const fmtSignedPct = (v: number | null) =>
+  v === null || !Number.isFinite(v) ? '–' : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`
+
 const STYLE = `
 #growthInflationContext { margin-top: 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; padding: 12px 16px; }
 #growthInflationContext > summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: #0f2a44; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -82,23 +96,59 @@ export function installGrowthInflationContext(root: HTMLElement) {
     loading = true
     q('gicStatus').textContent = 'Loading PSA Medicines CPI from Databricks…'
     q('gicStatus').hidden = false
-    getJson<Payload>('/api/external/regional-market-context?region=ALL&medical_scope=strict', { signal: controller.signal })
-      .then((d) => {
+    Promise.all([
+      getJson<Payload>('/api/external/regional-market-context?region=ALL&medical_scope=strict', { signal: controller.signal }),
+      getJson<MarginDriversPayload>('/api/sales/margin-drivers', { signal: controller.signal }).catch(() => null),
+    ])
+      .then(([d, md]) => {
         if (disposed) return
         const iva = d.medicines_cpi_summary.find((c) => c.region_code === 'IV-A')
         const ivb = d.medicines_cpi_summary.find((c) => c.region_code === 'IV-B')
         const v = d.medicines_cpi_summary.find((c) => c.region_code === 'V')
         const fmt = (x?: CpiSummary) =>
           x && x.medicines_cum_change_vs_2021_01_pct !== null ? `+${x.medicines_cum_change_vs_2021_01_pct.toFixed(1)}%` : '–'
-        q('gicLead').textContent = `Official medicine prices rose ${fmt(iva)} in CALABARZON (MedShield's primary territory), ${fmt(ivb)} in MIMAROPA, and ${fmt(v)} in Bicol from Jan 2021 to ${iva?.latest_month ?? '2026-10'}. Divide nominal peso sales or value-per-receipt growth by the deflator below to estimate real volume growth.`
 
-        const rows = d.medicines_cpi_annual.filter((r) => r.region_code === 'IV-A')
+        const salesByYear = new Map<number, MarginDriverYear>((md?.years ?? []).map((y) => [y.year, y]))
+        const rows = d.medicines_cpi_annual.filter((r) => r.region_code === 'IV-A').sort((a, b) => a.year - b.year)
+        const hasSales = rows.some((r) => salesByYear.has(r.year))
+
+        let realNote = ''
+        if (hasSales) {
+          const y21 = salesByYear.get(2021)
+          const y25 = salesByYear.get(2025)
+          const c25 = rows.find((r) => r.year === 2025)
+          if (y21 && y25 && y21.net_php > 0 && c25?.deflator_vs_2021) {
+            const nomChg = ((y25.net_php / y21.net_php) - 1) * 100
+            const real25 = y25.net_php / c25.deflator_vs_2021
+            const realChg = ((real25 / y21.net_php) - 1) * 100
+            realNote = ` From 2021 to 2025 (full years), recorded net sales changed ${fmtSignedPct(nomChg)} nominal vs ${fmtSignedPct(realChg)} in constant 2021 pesos (CALABARZON Medicines CPI deflator ${c25.deflator_vs_2021.toFixed(2)}×).`
+          }
+        }
+
+        q('gicLead').textContent = `Official medicine prices rose ${fmt(iva)} in CALABARZON (MedShield's primary territory), ${fmt(ivb)} in MIMAROPA, and ${fmt(v)} in Bicol from Jan 2021 to ${iva?.latest_month ?? '2026-10'}.${realNote || ' Divide nominal peso sales or value-per-receipt growth by the deflator below to estimate real volume growth.'}`
+
         const tb = q<HTMLTableElement>('gicTable')
         tb.replaceChildren()
         const head = tb.createTHead().insertRow()
-        const cols: Array<[string, boolean]> = [
-          ['Year', false], ['Months', true], ['Medicine price index', true], ['Yearly inflation', true], ['Price level vs 2021', true], ['₱1.00M (2021) equals', true],
-        ]
+        const cols: Array<[string, boolean]> = hasSales
+          ? [
+              ['Year', false],
+              ['CPI mo', true],
+              ['Medicine CPI', true],
+              ['CPI YoY', true],
+              ['Deflator vs 2021', true],
+              ['Nominal net sales', true],
+              ['Real sales (2021 ₱)', true],
+              ['Nominal vs Real YoY', true],
+            ]
+          : [
+              ['Year', false],
+              ['Months', true],
+              ['Medicine price index', true],
+              ['Yearly inflation', true],
+              ['Price level vs 2021', true],
+              ['₱1.00M (2021) equals', true],
+            ]
         for (const [label, isNum] of cols) {
           const th = document.createElement('th')
           th.scope = 'col'
@@ -107,19 +157,53 @@ export function installGrowthInflationContext(root: HTMLElement) {
           head.append(th)
         }
         const body = tb.createTBody()
+        let prevFull: { year: number; nom: number; real: number } | null = null
         for (const r of rows) {
           const tr = body.insertRow()
-          const yoy = r.yoy_medicines_pct !== null ? `${r.yoy_medicines_pct >= 0 ? '+' : '−'}${Math.abs(r.yoy_medicines_pct).toFixed(1)}%` : '–'
+          const yoy = fmtSignedPct(r.yoy_medicines_pct)
           const defl = r.deflator_vs_2021 !== null ? `${r.deflator_vs_2021.toFixed(2)}×` : '–'
-          const eq = r.deflator_vs_2021 !== null ? `₱${r.deflator_vs_2021.toFixed(2)}M` : '–'
-          const vals = [String(r.year), String(r.months_covered), r.avg_medicines_cpi.toFixed(1), yoy, defl, eq]
-          vals.forEach((val, idx) => {
-            const td = tr.insertCell()
-            td.textContent = val
-            td.classList.toggle('num', idx > 0)
-          })
+          if (hasSales) {
+            const s = salesByYear.get(r.year)
+            const nom = s ? s.net_php : null
+            const real = nom !== null && r.deflator_vs_2021 && r.deflator_vs_2021 > 0 ? nom / r.deflator_vs_2021 : null
+            const isFull = s ? s.months === 12 : false
+            let yoyPair = '–'
+            if (isFull && nom !== null && real !== null && prevFull && prevFull.year === r.year - 1 && prevFull.nom > 0 && prevFull.real > 0) {
+              const nomYoy = ((nom / prevFull.nom) - 1) * 100
+              const realYoy = ((real / prevFull.real) - 1) * 100
+              yoyPair = `${fmtSignedPct(nomYoy)} / ${fmtSignedPct(realYoy)}`
+            } else if (s && s.months < 12) {
+              yoyPair = `YTD (${s.months} mo)`
+            }
+            if (isFull && nom !== null && real !== null) {
+              prevFull = { year: r.year, nom, real }
+            }
+            const vals = [
+              String(r.year),
+              String(r.months_covered),
+              r.avg_medicines_cpi.toFixed(1),
+              yoy,
+              defl,
+              nom !== null ? fmtPesoM(nom) : '–',
+              real !== null ? fmtPesoM(real) : '–',
+              yoyPair,
+            ]
+            vals.forEach((val, idx) => {
+              const td = tr.insertCell()
+              td.textContent = val
+              td.classList.toggle('num', idx > 0)
+            })
+          } else {
+            const eq = r.deflator_vs_2021 !== null ? `₱${r.deflator_vs_2021.toFixed(2)}M` : '–'
+            const vals = [String(r.year), String(r.months_covered), r.avg_medicines_cpi.toFixed(1), yoy, defl, eq]
+            vals.forEach((val, idx) => {
+              const td = tr.insertCell()
+              td.textContent = val
+              td.classList.toggle('num', idx > 0)
+            })
+          }
         }
-        q('gicNote').textContent = `Source: PSA OpenSTAT Medicines CPI (06.1.1, 2018=100 · ${d.source.psa_cpi_period} · SHA-256 ${d.source.cpi_sha256.slice(0, 12)}…). External diagnostic benchmark only; Gold sales and forecasts are unchanged.`
+        q('gicNote').textContent = `Source: PSA OpenSTAT Medicines CPI (06.1.1, 2018=100 · ${d.source.psa_cpi_period} · SHA-256 ${d.source.cpi_sha256.slice(0, 12)}…). Real (2021 ₱) figures are an external diagnostic benchmark (nominal net sales ÷ CALABARZON Medicines CPI deflator); partial-year YTD rows are never compared directly against full years. Gold sales and forecasts are unchanged.`
         q('gicStatus').hidden = true
         q('gicBody').hidden = false
         loaded = true

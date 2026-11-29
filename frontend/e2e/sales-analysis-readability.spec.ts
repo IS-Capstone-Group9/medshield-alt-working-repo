@@ -111,8 +111,9 @@ test('territory baseline shows its chart immediately and keeps exact values and 
     protocol: { daily_period: 7, monthly_period: 12, hypothetical_blank_day_sales_fraction: '0.10' },
   }
   await mountDashboardHarness(page, { '/api/sales/so1': baseline })
-  await page.evaluate(() => (window as any).showPage('revenue'))
-  await page.locator('[data-sales-output-tab="so1"]').click()
+  // Territory baseline (SO1) lives on Sales by Area since the area workspace (88670b7).
+  await page.evaluate(() => (window as any).showPage('territory'))
+  await page.getByRole('tab', { name: 'Territory baseline', exact: true }).click()
   await expect(page.locator('#so1MonthlyChart')).toBeVisible()
   expect(await page.evaluate(() => (window as any).Chart.getChart('so1MonthlyChart').data.datasets[0].data)).toEqual([100, null, -20])
   await expect(page.locator('#so1MonthlyTable')).toBeHidden()

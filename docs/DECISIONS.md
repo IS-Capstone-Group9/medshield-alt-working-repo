@@ -605,3 +605,220 @@ after the final client month (decision 039); scenario-builder multipliers are la
 
 **Consequence:** no forecast, model or approved figure changes. Supersedes the uplift part of the surge-preparedness
 scenario.
+
+## 043. Unclassified medicines and vitamins/supplements promoted to medicine
+
+**Decision (29 November 2026, Adrian):** 517 `unclassified` labels in `catalog_standardized_v2.csv` become
+`medicine`: 287 with a generic already identified, 110 with a strength or dosage form on the label, and 120
+vitamins/supplements (vitamin C, zinc, iron, folic acid, calcium, B-complex, multivitamins). Vitamins and supplements
+count as medicine for this study even where FDA registers them as food supplements. Antiseptics follow the existing
+povidone-iodine convention (medicine); hand rubs, disinfectants and alcohol stay out. The list and reason per label are in
+`outputs/catalog_standardization_20261119/decision_043_promotions.csv`, and each row's `research_note` records it.
+
+Non-product rows (contract lump sums such as `PAGBILAO # …`, `QMC # …`, `#REF!`, blank labels) are ignored, as in
+decision 029; they are not reclassified. 372 labels stay `unclassified`, mostly brand-only names that need a registry
+lookup.
+
+**Consequence:** only `reporting_category` and `research_note` changed (517 rows). Generic, SKU and unit approvals
+are unchanged. The warehouse reference table and Gold category scope are unchanged until `load_warehouse.ts` runs;
+dashboard medicine figures and forecasts move only after that load.
+
+## 044. Whole-catalog classification: ATC corrections, therapeutic groups and subcategories
+
+**Decision (29 November 2026, Adrian):** every label in `catalog_standardized_v2.csv` gets a proper category.
+
+- **ATC corrections (368 labels):** systemic products had been given eye/ear (S) ATC codes because the lookup matched
+  the generic to its ophthalmic entry, e.g. amikacin injection `S01AA21` → `J01GB06`, cefuroxime `S01AA27` → `J01DC02`,
+  cetirizine tablets `S01GX12` → `R06AE07`. 29 generics were remapped to their systemic codes; chlorhexidine goes to
+  `A01AB03` (gargle) or `D08AC02` (wash). Genuine eye products (e.g. OPTRYL ointment, tobramycin 0.3% drops) keep S.
+- **ATC added (363 labels):** generics that had none (combinations, vitamins, iron, vaccines, sera) get a WHO ATC code.
+- **Category moves (122 labels):** unclassified alcohol, disinfectants, diapers and wipes → medical supply (79);
+  soaps, toothbrushes, water, milk, tarpaulins, acrylic signs and services → non-medical (40); repairs and a push cart →
+  medical equipment (4, one later to non-medical); two vitamin products moved out of non-medical into medicine.
+- **New column `therapeutic_group`** for medicines (plain-language grouping of ATC, e.g. Anti-infectives,
+  Cardiovascular & antithrombotic, Vitamins & minerals); **new column `product_subcategory`** for supplies, equipment
+  and non-medical items (e.g. Gloves, Syringes & needles, Office & printing, Food & groceries).
+
+Each changed row's `research_note` records the change; full lists are in
+`outputs/catalog_standardization_20261119/decision_044_atc_changes.csv` and `decision_044_category_changes.csv`.
+
+**Second pass:** 13 more labels with a known generic got ATC codes (albumin, clindamycin, cholecalciferol, ORS, TB
+combinations, water for injection). **Still open:** 587 medicines have no therapeutic class (brand-only names with no generic), and 252 labels stay
+unclassified; both need an FDA registry lookup. The "Other" subcategories are a residual bucket.
+
+**Consequence:** catalog counts are medicine 2,868, medical supply 1,464, non-medical 929, equipment 204,
+unclassified 252. Any therapeutic split computed before this is wrong for the S group, notably
+`outputs/medicine_scope_20261121` (sensory organs 14.9% of the October medicine forecast), which must be rerun.
+The warehouse reference table changes only when `load_warehouse.ts` runs.
+
+## 045. Business category hierarchy for a pharmaceutical distributor
+
+**Decision (29 November 2026, Adrian):** Medical / Non-medical is too coarse for a company that supplies pharmacies and
+hospitals. `catalog_standardized_v2.csv` and `reference_generic_v2` gain `business_category` and
+`business_subcategory`, derived from `reporting_category`, `therapeutic_group` and `product_subcategory` (decision 044):
+
+| Business category | Share of 2017–2025 net sales | Subcategories |
+|---|---|---|
+| Medicines (Rx & OTC) | 65.1% | therapeutic group (Anti-infectives, Cardiovascular, Pain, GI, …) |
+| Hospital & surgical supplies | 12.1% | Gloves, Syringes & needles, IV/catheters/tubes, Sutures, Wound care, Respiratory, Instruments |
+| Vitamins & supplements | 6.2% | Vitamins & minerals, Iron & anti-anemia |
+| Vaccines & biologics | 6.0% | Vaccines & immune sera |
+| Non-medical goods | 3.8% | Office, Food, Cleaning, Signage, Furniture, Clothing |
+| Medical equipment & devices | 2.6% | Diagnostic & monitoring, Beds & mobility, Resuscitation, Sterilization |
+| Antiseptics & infection control | 1.8% | antiseptic medicines plus disinfectant supplies |
+| IV fluids & electrolytes | 1.0% | |
+| Laboratory & diagnostics supplies | 0.5% | Lab & specimen |
+| Patient care & hygiene | 0.4% | Diapers, underpads, personal care |
+| Unclassified | 0.5% | needs registry or client lookup |
+| Equipment repairs & services, Other services | <0.1% | |
+
+Shares are from the raw yearly exports and are approximate; the Gold-reconciled shares (Medicines 59.4%, Hospital & surgical supplies 10.9%, Vaccines & biologics 10.8%, Non-medical goods 6.0%, Vitamins & supplements 5.3%) supersede them (product category panel, 29 November 2026). `reporting_category` is unchanged, so the medicine scope,
+forecasts and the dashboard Medical / Non-Medical filter do not move.
+
+## 046. Researcher identification of top unresolved brands
+
+**Decision (29 November 2026, Adrian):** instead of waiting for the client, the top 40 unresolved labels by value were
+identified from internal evidence: catalog siblings with the same brand stem (e.g. HIVENT EM = salbutamol, SHARJVAX =
+tetanus antitoxin, XYNETIN = calcium + vitamin D, OFPLEMED = lagundi), strength and form signatures (dopamine 40MG/ML
+(200MG/5ML), dexamethasone 8MG/2ML, carvedilol 6.25MG, dobutamine 250MG vial, ampicillin + sulbactam 500MG/250MG) and
+name stems. 23 labels with high or medium confidence get a generic, ATC and `generic_evidence_tier = inferred_label`
+(₱8.7M, 34.5% of the unresolved value); 17 low-confidence labels stay unresolved. Evidence per label is in
+`outputs/catalog_standardization_20261119/brand_identification_20261129.csv`; `brand_lookup_sheet.csv` now lists the
+812 remaining labels (₱16.5M).
+
+**Consequence:** identifications are researcher-proposed, not client-confirmed. Medicine scope is 73.7% of 2020–2026
+sales; October routine medicine candidate ₱5.40M. Ingredient segments rerun (same rules, outcomes unchanged) and
+reloaded; watchlist replay is 300/320 vs 228/320.
+
+## 047. PHARMA area label is Quezon Province
+
+**Decision (29 November 2026, Adrian):** the PHARMA label (hospital pharmacy channel) delivered in Quezon Province, like
+GOVERNMENT and HOSPITAL (decision 021). `reference_area_classification_v2` sets PHARMA to province Quezon, Region IV-A
+(CALABARZON), `geography_status = user_confirmed`
+(`databricks_updated_2/medshield_project/area_pharma_quezon_20261129.sql`). Buyer type stays `hospital_pharmacy`.
+
+**Consequence:** a province is known for 93.77% of eligible itemized net sales (was about 93.6%); Quezon holds 80.55%.
+On-screen names now read Government accounts (Quezon), Hospital accounts (Quezon) and Hospital pharmacy channel (Quezon).
+ADMIN, EQUIPMENT, SUPPLIES, MINDORO and BICOL remain without a province.
+
+## 048. Product planning: reduce, predict, forecast
+
+**Decision (29 November 2026, Adrian):** product-level peso forecasts stay out (about 78% error in earlier studies).
+Products → Planning studies shows three candidate outputs from `outputs/product_planning_20261129` (rules fixed in its
+docstring before the run):
+
+1. **Reduce:** review flags per label over the last 24 months: keep 633 labels (85.7% of sales), consolidate 76, slow
+   mover 989, non-core 880, dormant 3,045.
+2. **Predict:** the P5 rule (passed 17 November: AUC 0.87, Brier 0.142 vs 0.244) gives the chance each of 127 class-A
+   families sells in October 2026: 27 likely, 29 possible, 71 unlikely.
+3. **Forecast:** routine pesos only for 14 steady ingredients (A/B, smooth, not large-order-led): six-month mean with a
+   range calibrated on 2022–2023; backtest 2024–2026 40.5% error, bias −0.5%, 87% inside the range.
+
+**Consequence:** tables in `workspace.medshield_warehouse` (`product_review_flags_v1`, `product_sell_outlook_v1`,
+`ingredient_routine_forecast_v1`, `product_planning_summary_v1`), served by `GET /api/sales/product-planning`. No
+delisting, forecast or procurement approval; mean_6 stays the company forecast reference.
+
+## 049. Proper-case area names as warehouse data quality
+
+**Decision (29 November 2026, Adrian):** area names must not appear in all capitals. Gold keeps the recorded labels
+(upper case, used as join keys), and `reference_area_classification_v2` gains `area_name`, a proper-case display name
+(e.g. CAM SUR → Camarines Sur, LOWER CAVITE → Lower Cavite (Cavite), GOVERNMENT → Government accounts (Quezon),
+HOSPITAL → Hospital accounts (Quezon), PHARMA → Hospital pharmacy channel (Quezon)); unknown future labels fall back to
+INITCAP. `vw_itemized_area_classified_v2` exposes `area_name` as its last column and `vw_itemized_generic_v2` was rebuilt
+(`databricks_updated_2/medshield_project/area_names_20261129.sql`). All 22 labels have a name; view = Gold
+₱638,015,351.53.
+
+**Consequence:** the delivery-area, area-ranking and catalog-area panels show proper names; CSV exports keep recorded
+labels for traceability. No analytical value changes.
+
+## 050. Dashboard product categories follow the reviewed catalog
+
+**Decision (29 November 2026, Adrian):** the Medical / Non-Medical / Unclassified filter and the category breakdowns
+read the reviewed catalog v2 (decisions 043–046) instead of the October category stored in pinned Gold. The shared fact
+adapter (`backend/src/originalItemizedSource.ts`) sets `product_category = COALESCE(catalog v2 reporting_category, Gold
+product_category)` and keeps Gold's value as `gold_product_category`. Totals are unchanged (40,171 rows,
+₱638,015,351.53); Medical moves from 87.28% to 93.08% of sales, Non-Medical is 6.06% and Unclassified falls from 6.59% to
+0.85%.
+
+Studies that read the catalog: crisp_semma_analysis and the forecast_pipeline watchlist were refreshed (63 eligible
+families, was 49). accuracy_round3 keeps its original pre-registered results; a same-rules rerun is saved as
+`results_catalog_v2_rerun_20261129.json` (ensemble test WAPE 36.2% vs 35.7%; pass/fail unchanged). decision_grain and
+bias_correction_round4 refuse a second execution by design and keep their original results; their ingredient figures use
+the pre-review catalog. The disease outlook keeps its hash-bound payload.
+
+## 051. Three-bucket buyer-sector grouping confirmed (Government, Private, Internal)
+
+**Decision (29 November 2026, Adrian):** the existing area-derived 3-bucket buyer-sector grouping (`DIAGNOSTIC_SECTOR` in `backend/src/databricksDashboard.ts`) is confirmed accurate for dashboard reporting:
+- **Government:** `GOVERNMENT` (Quezon government accounts, per decision 021) and `PAGBILAO`.
+- **Private:** all provincial/route accounts plus `HOSPITAL` and `PHARMA`.
+- **Internal:** internal personal assets, expenses, and direct store/internal buying (`ADMIN`, `SUPPLIES`, `SUPPLLIES`, `EQUIPMENT`, `SUPPLIES AND EQUIPMENT`, `PERSONAL`, `LOSSES`).
+
+**Consequence:** no SQL, calculation, or historical figure changes. The tabbed Overview `Sales change by buyer sector` badge (`frontend/services/api/overview-workspace.ts`) now reads `Area-derived buyer sectors · Confirmed` (preserving derived-mapping provenance while removing the stale `Draft grouping · Buyer categories under review` wording). Client walkthrough sign-off and billed-customer ID coverage remain separate documented limits.
+
+## 056. MINDORO and BICOL are confirmed region-level areas
+
+**Decision (29 November 2026, Adrian):** MINDORO is MIMAROPA (Region IV-B) and BICOL is Region V. They become confirmed
+region-level areas (`geography_status = region_confirmed`, names Mindoro (MIMAROPA) and Bicol (Region V)); province stays
+empty because Mindoro spans Oriental and Occidental Mindoro and BICOL names the whole region
+(`databricks_updated_2/medshield_project/area_region_confirmed_20261129.sql`).
+
+**Consequence:** region is known for 93.99% of eligible net sales and province for 93.77%. Only the business lines
+(ADMIN, EQUIPMENT, SUPPLIES) and internal adjustments (LOSSES, PERSONAL) have no place.
+
+## 052. Client-side verification of the catalog classifications
+
+**Decision (29 November 2026, Adrian, client side):** the classifications from decisions 043–046 are verified: the 517
+promoted medicines and vitamins/supplements (043), the ATC corrections and additions, category moves, therapeutic groups
+and subcategories (044), the business categories derived from them (045) and the 23 brand identifications (046). In
+`catalog_standardized_v2.csv`, the 23 brands carry `status = generic name verified by Adrian (client side) 2026-11-29
+(decision 052)` (evidence tier stays `inferred_label`), and 1,190 changed rows carry a verification note. The same form was
+used for the 20 November generic verification.
+
+**Consequence:** catalog categories and those generics are verified for analysis. The 812 labels in
+`brand_lookup_sheet.csv` (₱16.5M) stay unresolved; there was no proposal to verify. Planning outputs (decision 048) remain
+review prompts, not approvals. Category values are unchanged, so no figure or pin moves.
+
+## 053. Data-quality checks table in the warehouse
+
+**Decision (29 November 2026, Adrian):** `workspace.medshield_warehouse.data_quality_checks_v1` holds 15 checks
+(completeness, validity, uniqueness, coverage, consistency, timeliness) plus the 25 Gold rule codes, rebuilt on every
+load (`databricks_updated_2/medshield_project/data_quality_checks_20261129.sql`; step 7 of the reload runbook). Status
+uses the larger of value share and row share. Current result: 7 pass, 3 warn (missing net sales 2.2% of rows, mostly the
+2023 workbook; medicine without a generic 5.7% of rows), 5 info.
+
+**Findings:** the 2023 lines without a selling price are mostly offsetting relabel or transfer entries on 21 receipts
+(₱2.35M net at transfer price); 55 lines (₱0.81M at transfer price) look like unpriced deliveries and need the client.
+Price outliers are mostly unit-of-measure mixes, so quantities stay a limitation. Nothing is imputed.
+
+## 054. Release manifest replaces hardcoded check values
+
+**Decision (29 November 2026, Adrian):** expected values move from code to `workspace.medshield_warehouse.release_manifest_v1`
+(Gold rows, eligible net, latest month, catalog category hash, watchlist replay counts), built by
+`outputs/release_manifest_20261129/build.ts` with the same code the gateway uses; it writes only with `--approve <name>`
+and records the approver. The first manifest (approved by Adrian) reproduces the previous pins exactly (40,171 rows,
+₱638,015,351.53, 2026-09, category hash `d0de7954…`, watchlist 300/228/320/1,145). The catalog loader now checks its view
+against live Gold; the data-quality date check flags dates before 2017 or after today; product planning takes its latest
+month from its cells and moves its windows with it (outputs unchanged; rules SHA `d3a42b74…`).
+
+**Kept pinned on purpose:** the Gold release identity in `backend/src/itemizedPreviewBinding.ts` (dataset-identity gate,
+rule 10) and the pre-registered study windows. Bronze, Silver and Gold are not modified by any of this.
+
+## 055. Publish reviewed itemized product categories from Gold v1
+
+**Decision (29 November 2026, Adrian).** Approve Gold v1 for dashboard category reporting on the frozen 2017–September 2026 itemized dataset. The gateway can use `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_376bbbf1b147e4b2` to read the stored Gold category, superseding Decision 050's query-time category override for this release. Warehouse mode uses the exact v1 copy for release `5df98130b9ec13ef` and checks that release is current. The area and generic views use the same v1 categories.
+
+The original Gold v0 source and receipt remain the provenance for frozen studies. Financial publication, physical units, models and operational replenishment retain their own acceptance requirements. See the [classification release runbook](../databricks_updated_2/medshield_project/original_source_20261129/README.md).
+
+## 057. Warehouse layer rebuilt by one Databricks job on Gold v1
+
+**Decision (30 November 2026, Adrian):** the analytical-warehouse layer is rebuilt by the Databricks job
+`medshield-warehouse-refresh` (`databricks_updated_2/jobs/medshield_warehouse_refresh.job.json`, job 1086024686425733):
+verify classified Silver v1 and Gold v1 (decision 055) → `08_reference_area` → `07_reference_catalog` →
+`10_product_marts` → `09_data_quality` (`databricks_updated_2/medshield_project/warehouse_refresh/`). The notebooks replace
+the local area, catalog and data-quality runners. The area view SQL now reads Gold v1, so rerunning it keeps the
+decision-055 binding. New derived tables: `dim_product_v1` and `mart_business_category_monthly_v1`; the release-bound marts
+are unchanged. `reference_generic_v2` keeps 10 years of Delta history because Gold v1 verification reads its version 272.
+
+**Evidence:** job run 758035642541790 passed all six tasks; Gold v1 still has only Delta version 0; views and marts equal
+Gold v1 (40,171 rows, ₱638,015,351.53) in total and in every month; data quality 7 pass, 3 accepted warnings, 5 info.
+Bronze, Silver v0, Gold v0 and Gold v1 are not modified.

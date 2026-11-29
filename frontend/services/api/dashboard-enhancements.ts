@@ -2,9 +2,13 @@ import {
   SALES_DATA_NAV_ITEM,
   WEATHER_VALIDATION_NAV_ITEM,
   SEASONAL_OUTLOOK_NAV_ITEM,
+  SETTINGS_NAV_ITEM,
+  AUDIT_LOGS_NAV_ITEM,
   SALES_DATA_PAGE,
   WEATHER_VALIDATION_PAGE,
   SEASONAL_OUTLOOK_PAGE,
+  SETTINGS_PAGE,
+  AUDIT_LOGS_PAGE,
   DATABRICKS_SOURCE_PAGE,
 } from './dashboard-markup'
 import { DashboardDataStatus } from '@/types/api.types'
@@ -419,6 +423,12 @@ export function enhanceDashboardContent(root: HTMLElement) {
     if (!navigation.querySelector('#seasonalOutlookNavItem')) {
       navigation.insertAdjacentHTML('beforeend', SEASONAL_OUTLOOK_NAV_ITEM)
     }
+    if (!navigation.querySelector('#settingsNavItem')) {
+      navigation.insertAdjacentHTML('beforeend', SETTINGS_NAV_ITEM)
+    }
+    if (!navigation.querySelector('#auditLogsNavItem')) {
+      navigation.insertAdjacentHTML('beforeend', AUDIT_LOGS_NAV_ITEM)
+    }
 
     // Normalize the legacy inline routes into data attributes. A single
     // delegated listener owns navigation after the dashboard runtime starts.
@@ -458,6 +468,12 @@ export function enhanceDashboardContent(root: HTMLElement) {
     }
     if (!content.querySelector('#page-seasonal-outlook')) {
       content.insertAdjacentHTML('beforeend', SEASONAL_OUTLOOK_PAGE)
+    }
+    if (!content.querySelector('#page-settings')) {
+      content.insertAdjacentHTML('beforeend', SETTINGS_PAGE)
+    }
+    if (!content.querySelector('#page-audit-logs')) {
+      content.insertAdjacentHTML('beforeend', AUDIT_LOGS_PAGE)
     }
   }
   installAnalyticsReadingGuide(root)

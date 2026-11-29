@@ -230,7 +230,9 @@ test('product controls and expanded row evidence fit a mobile viewport', async (
       const label = node.labels![0].getBoundingClientRect()
       const toolbar = node.parentElement!.getBoundingClientRect()
       const previous = document.getElementById('productTablePrevious')!.getBoundingClientRect()
-      return { labelGap: input.top - label.bottom, pagingGap: previous.top - input.bottom, fillsToolbar: input.width === toolbar.width }
+      // The category filter (720f8fb) sits between search and paging; paging follows it.
+      const category = document.getElementById('productTableCategorySelect')!.getBoundingClientRect()
+      return { labelGap: input.top - label.bottom, pagingGap: Math.round(previous.top - category.bottom), fillsToolbar: input.width === toolbar.width }
     })).toEqual({ labelGap: 8, pagingGap: 8, fillsToolbar: true })
   }
   await page.locator('#productTable tbody tr').first().locator('summary').click()

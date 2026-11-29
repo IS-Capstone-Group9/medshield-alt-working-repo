@@ -174,13 +174,36 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     const svg = mixCard.querySelector<SVGSVGElement>('.ms-pie-svg')
     if (!svg || svg.querySelector('[data-overview-donut-hole]')) return
     const NS = 'http://www.w3.org/2000/svg'
+    const group = document.createElementNS(NS, 'g')
+    group.setAttribute('data-overview-donut-hole', 'true')
+    group.setAttribute('aria-hidden', 'true')
     const hole = document.createElementNS(NS, 'circle')
     hole.setAttribute('cx', '90')
     hole.setAttribute('cy', '90')
-    hole.setAttribute('r', '46')
+    hole.setAttribute('r', '52')
     hole.setAttribute('fill', '#ffffff')
-    hole.setAttribute('data-overview-donut-hole', 'true')
-    svg.append(hole)
+    group.append(hole)
+    const totalText = svg.dataset.mixTotal?.trim()
+    if (totalText) {
+      const value = document.createElementNS(NS, 'text')
+      value.setAttribute('x', '90')
+      value.setAttribute('y', '87')
+      value.setAttribute('text-anchor', 'middle')
+      value.setAttribute('font-size', '20')
+      value.setAttribute('font-weight', '800')
+      value.setAttribute('fill', '#0f2a44')
+      value.textContent = totalText
+      const caption = document.createElementNS(NS, 'text')
+      caption.setAttribute('x', '90')
+      caption.setAttribute('y', '105')
+      caption.setAttribute('text-anchor', 'middle')
+      caption.setAttribute('font-size', '10.5')
+      caption.setAttribute('font-weight', '600')
+      caption.setAttribute('fill', '#475569')
+      caption.textContent = 'Recorded sales'
+      group.append(value, caption)
+    }
+    svg.append(group)
   }
 
   const revertDonutToPie = () => {
@@ -235,7 +258,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
 
     const mappingBadge = page.querySelector<HTMLElement>('#overviewMappingBadge')
     if (mappingBadge && mappingBadge.textContent?.includes('Candidate · Buyer mapping under review')) {
-      rememberText(mappingBadge, 'Draft grouping · Buyer categories under review')
+      rememberText(mappingBadge, 'Area-derived buyer sectors · Confirmed')
     }
 
     const tenderTag = page.querySelector<HTMLElement>('#mgmtSummaryTender .ms-tag')

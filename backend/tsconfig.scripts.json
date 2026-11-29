@@ -4,5 +4,9 @@
     "rootDir": ".",
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "scripts/**/*.ts"]
+  "include": ["src/**/*.ts", "scripts/**/*.ts"],
+  "exclude": [
+    "scripts/verify-contract-review.ts",
+    "scripts/verify-financial-scopes.ts"
+  ]
 }

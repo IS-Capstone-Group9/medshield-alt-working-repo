@@ -19,7 +19,7 @@ const month = (ym: string) => { const [y, m] = ym.split('-').map(Number); return
 const span = (w: string) => { const [a, b] = w.split('..'); return `${month(a)}–${month(b)}` }
 const errText = (r: Range) => !r ? 'No point forecast' : Math.round(r.low) === Math.round(r.high) ? `about ${pct(r.low)}` : `${pct(r.low)}–${pct(r.high)}`
 const SHORT: Record<string, string> = {forecast: 'Forecast usable', buffer: 'Larger buffer', on_demand: 'Order on demand', readiness: 'Plan for readiness', too_few: 'Too few sales'}
-const COLOR: Record<string, string> = {forecast: '#1E3A5F', buffer: '#4F7CAC', on_demand: '#9DB4CF', readiness: '#B7791F', too_few: '#C9CED6'}
+const COLOR: Record<string, string> = {forecast: '#1E3A5F', buffer: '#45729F', on_demand: '#9DB4CF', readiness: '#94621A', too_few: '#C9CED6'}
 const STYLE = `.seg-panel .seg-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
   .seg-panel dt{font-size:12px;color:var(--text-secondary)}.seg-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}
   .seg-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}

@@ -1,4 +1,5 @@
 import { API_BASE_URL, authHeaders, getJson } from './api-client'
+import { createRegionalMarketMap, REGIONAL_MAP_STYLE } from './regional-market-map'
 
 /**
  * Sales by Area — Regional Health Market (2026 Minimalist v3).
@@ -141,6 +142,9 @@ const STYLE = `
 .ms-rmc th { padding: 8px 10px; border-bottom: 1px solid #cbd5e1; text-align: left; font-size: 11.5px; font-weight: 600; color: #64748b; white-space: nowrap; }
 .ms-rmc td { padding: 10px; border-bottom: 1px solid #f1f5f9; text-align: left; color: #0f172a; white-space: nowrap; }
 .ms-rmc th.num, .ms-rmc td.num { text-align: right; }
+.ms-rmc tbody tr[data-province] { cursor: pointer; }
+.ms-rmc tbody tr.is-selected { background: #fffbeb; }
+.ms-rmc tbody tr.is-selected td:first-child { font-weight: 700; color: #0f2a44; }
 .ms-rmc .ms-rmc-tier { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; }
 .ms-rmc .ms-rmc-tier.core { background: #dbeafe; color: #1e40af; }
 .ms-rmc .ms-rmc-tier.t1 { background: #fef3c7; color: #92400e; }
@@ -191,7 +195,7 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
   panel.setAttribute('data-runtime-panel', '')
   panel.dataset.summaryLayout = 'done'
 
-  panel.innerHTML = `<style>${STYLE}</style>
+  panel.innerHTML = `<style>${STYLE}${REGIONAL_MAP_STYLE}</style>
     <header class="ms-rmc-head">
       <div>
         <h2 class="ms-rmc-title">Regional Health Market</h2>
@@ -265,12 +269,29 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
   let disposed = false
   let controller: AbortController | null = null
 
+  let selectedProvince = 'Quezon'
+
+  const highlightTableRow = (prov: string) => {
+    selectedProvince = prov
+    q<HTMLTableElement>('rmcTable')
+      .querySelectorAll<HTMLTableRowElement>('tbody tr[data-province]')
+      .forEach((tr) => {
+        tr.classList.toggle('is-selected', tr.dataset.province === prov)
+      })
+  }
+
+  const regionalMap = createRegionalMarketMap((prov) => {
+    highlightTableRow(prov)
+  })
+  panel.querySelector('.ms-rmc-kpis')?.after(regionalMap.element)
+
   const clearBody = (msg: string) => {
     lastData = null
     q('rmcStatus').textContent = msg
     q('rmcStatus').hidden = false
     q('rmcBody').hidden = true
     q<HTMLButtonElement>('rmcExportCsv').disabled = true
+    regionalMap.clear()
     q('rmcCalendar').replaceChildren()
     q('rmcCpi').replaceChildren()
     q('rmcTable').replaceChildren()
@@ -320,6 +341,8 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
     const body = tb.createTBody()
     visible.forEach((p, idx) => {
       const row = body.insertRow()
+      row.dataset.province = p.province
+      if (p.province === selectedProvince) row.classList.add('is-selected')
       const [tierLabel, tierCls] = shortTier(p.expansion_tier)
       const pctWidth = Math.max(8, Math.round((p.item_budget_php / maxBudget) * 100))
 
@@ -395,6 +418,12 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
       return row
     }))
 
+    regionalMap.update(d.provinces)
+    if (!d.provinces.some((p) => p.province === selectedProvince)) {
+      selectedProvince = d.provinces.some((p) => p.province === 'Quezon')
+        ? 'Quezon'
+        : (d.provinces[0]?.province ?? '')
+    }
     renderTable(d)
 
     q('rmcProvenance').textContent = `PhilGEPS ${d.source.philgeps_period} · PSA Census ${d.source.psa_census_year} · PSA Medicines CPI ${d.source.psa_cpi_period} · HDX/DOH ${d.source.hdx_facilities_vintage} · SHA-256 ${d.source.scorecard_sha256.slice(0, 12)}…`
@@ -437,6 +466,12 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
   })
 
   panel.addEventListener('click', (e) => {
+    const tr = (e.target as HTMLElement)?.closest<HTMLTableRowElement>('#rmcTable tbody tr[data-province]')
+    if (tr?.dataset.province) {
+      highlightTableRow(tr.dataset.province)
+      regionalMap.selectProvince(tr.dataset.province)
+      return
+    }
     const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>('button')
     if (!btn) return
     if (btn.id === 'rmcRefreshBtn') {

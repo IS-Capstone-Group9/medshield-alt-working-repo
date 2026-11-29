@@ -55,13 +55,16 @@ const STYLE = `.ms-sum{display:flex;flex-direction:column;gap:16px;margin:0 0 va
 .ms-sum .ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
 .ms-sum .ms-pie-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;flex:1;align-content:center}
 .ms-sum .ms-pie-svg{width:148px;height:148px;flex:0 0 auto;display:block}
-.ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 170px;min-width:0}
+.ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 190px;min-width:0}
 .ms-sum .ms-pie-legend{margin:0;display:grid;gap:10px}
-.ms-sum .ms-pie-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.ms-sum .ms-pie-swatch{width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:4px}
-.ms-sum .ms-pie-item dt{font-size:13px;font-weight:600;color:var(--text-secondary,#4a5c6a);margin:0}
-.ms-sum .ms-pie-item dd{margin:2px 0 0;font-size:15.5px;font-weight:700;color:var(--text-primary,#0f2a44);font-variant-numeric:tabular-nums}
-.ms-sum .ms-pie-item dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary,#4a5c6a);margin-top:2px}
+.ms-sum .ms-pie-item{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ms-sum .ms-pie-item dt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-secondary,#4a5c6a);margin:0}
+.ms-sum .ms-pie-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.ms-sum .ms-pie-share{margin-left:auto;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#0b5255;background:#e4f3f3;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.ms-sum .ms-pie-item[data-mix-kind=large] .ms-pie-share{color:#7c4600;background:#fef3dc}
+.ms-sum .ms-pie-item dd{margin:0;display:flex;flex-direction:column;gap:2px}
+.ms-sum .ms-pie-amount{font-size:16px;font-weight:700;color:var(--text-primary,#0f2a44);font-variant-numeric:tabular-nums}
+.ms-sum .ms-pie-item dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary,#4a5c6a)}
 .ms-sum .ms-pie-total{margin:0;padding-top:10px;border-top:1px solid var(--border,#d5e0e7);font-size:12px;color:var(--text-secondary,#4a5c6a);font-variant-numeric:tabular-nums}
 @media (max-width:960px){.ms-sum .ms-charts-row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.ms-sum .ms-pie-wrap{gap:16px;justify-content:center}.ms-sum .ms-pie-svg{width:136px;height:136px}.ms-sum .ms-bars{gap:4px}.ms-sum .ms-bar{font-size:10.5px}}
@@ -129,7 +132,7 @@ const prependTo = (selector: string) => (page: HTMLElement, node: HTMLElement) =
 // ---- Overview: what sold and why it changed -------------------------------------------------------------------
 type MarginYear = {year: number; months: number; net_php: number; margin_pct: number | null; margin_coverage_pct: number | null
   coverage?: {cohort_shift_flag?: boolean}; change: {from_year: number; change_pts: number; by_category: {mix_pts: number; rate_pts: number} | null} | null}
-type LargeTotals = {window: {from: string; to: string}; totals: {large_orders: number; large_order_php: number}}
+type LargeTotals = {window: {from: string; to: string}; totals: {large_orders: number; large_order_php: number; months_with_large_order?: number; months?: number}}
 export function installOverviewSummary(root: HTMLElement) {
   return mount(root, 'overview', 'msOverview', (page, node) => {
     const header = page.querySelector<HTMLElement>('#overviewPageHeader')
@@ -155,6 +158,7 @@ export function installOverviewSummary(root: HTMLElement) {
       svg.setAttribute('class', 'ms-pie-svg')
       svg.setAttribute('role', 'img')
       svg.setAttribute('aria-label', `Sales mix pie chart, ${lo.window.from.slice(0, 4)} to ${monthLabel(lo.window.to)}: Routine sales ${m1(routine)} (${pct(100 * routineShare)}), Large orders ${m1(lo.totals.large_order_php)} (${pct(100 * largeShare)}), out of ${m1(since)} recorded sales`)
+      svg.dataset.mixTotal = m1(since)
       const cx = 90, cy = 90, rad = 82
       const addSlice = (startFrac: number, endFrac: number, fill: string) => {
         const span = endFrac - startFrac
@@ -182,26 +186,31 @@ export function installOverviewSummary(root: HTMLElement) {
       addSlice(routineShare, 1, '#e7a33e')
 
       const legend = el('dl', 'ms-pie-legend')
-      const rows: [string, string, string, string][] = [
-        ['#0e6b6f', 'Routine sales', `${m1(routine)} · ${pct(100 * routineShare)}`, 'Receipts under ₱500,000'],
-        ['#e7a33e', 'Large orders', `${m1(lo.totals.large_order_php)} · ${pct(100 * largeShare)}`, 'Receipts of ₱500,000 or more'],
+      const largeNote = lo.totals.large_orders > 0
+        ? `Receipts of ₱500,000 or more · ${lo.totals.large_orders} receipts (avg ${m1(lo.totals.large_order_php / lo.totals.large_orders)})`
+        : 'Receipts of ₱500,000 or more'
+      const rows: ['routine' | 'large', string, string, string, string, string][] = [
+        ['routine', '#0e6b6f', 'Routine sales', m1(routine), pct(100 * routineShare), 'Receipts under ₱500,000'],
+        ['large', '#e7a33e', 'Large orders', m1(lo.totals.large_order_php), pct(100 * largeShare), largeNote],
       ]
-      for (const [color, title, value, note] of rows) {
+      for (const [kind, color, title, amount, share, note] of rows) {
         const item = el('div', 'ms-pie-item')
+        item.dataset.mixKind = kind
         const swatch = el('span', 'ms-pie-swatch')
         swatch.style.background = color
         swatch.setAttribute('aria-hidden', 'true')
-        const body = el('div', '')
-        const dd = el('dd', '', value)
-        dd.append(el('small', '', note))
-        body.append(el('dt', '', title), dd)
-        item.append(swatch, body)
+        // dl > div > (dt, dd) only: the decorative swatch and share badge sit inside dt so the list stays valid for screen readers.
+        const dt = el('dt', '')
+        dt.append(swatch, el('span', 'ms-pie-label', title), el('span', 'ms-pie-share', share))
+        const dd = el('dd', '')
+        dd.append(el('strong', 'ms-pie-amount', amount), el('small', 'ms-pie-note', note))
+        item.append(dt, dd)
         legend.append(item)
       }
       const details = el('div', 'ms-pie-details')
-      details.append(legend, el('p', 'ms-pie-total', `Basis: ${m1(since)} recorded sales (${lo.window.from.slice(0, 4)} – ${monthLabel(lo.window.to)})`))
+      details.append(legend)
       wrap.append(svg, details)
-      mix.append(wrap)
+      mix.append(wrap, el('p', 'ms-pie-total', `Basis: ${m1(since)} recorded sales (${lo.window.from.slice(0, 4)} – ${monthLabel(lo.window.to)})`))
     } else {
       mix.append(el('p', 'ms-note', 'Sales mix chart unavailable for this period.'))
     }
@@ -308,7 +317,7 @@ export function installResearchSummary(root: HTMLElement) {
     const c = el('section', 'ms-card'), ch = chip('research'); ch.dataset.label = 'research'
     c.append(ch, el('h2', 'ms-kicker', `${reg.total} register entries${reg.reviewed ? ` · reviewed ${reg.reviewed.date}` : ''}`))
     const split = el('div', 'ms-split'); split.setAttribute('role', 'img')
-    const parts: [string, string, string, string][] = [['kept', 'Kept', '#0e6b6f', '#fff'], ['failed', 'Failed', '#c2553a', '#fff'], ['benchmark', 'Benchmark', '#6b7b88', '#fff'], ['waiting', 'Waiting', '#e7a33e', '#13202b']]
+    const parts: [string, string, string, string][] = [['kept', 'Kept', '#0e6b6f', '#fff'], ['failed', 'Failed', '#c2553a', '#fff'], ['benchmark', 'Benchmark', '#56646f', '#fff'], ['waiting', 'Waiting', '#e7a33e', '#13202b']]
     split.setAttribute('aria-label', parts.map(([k, l]) => `${l} ${reg.counts[k] ?? 0}`).join(', '))
     for (const [k, l, bg, fg] of parts) { const n = reg.counts[k] ?? 0, s = el('div', '', `${l} ${n}`); s.style.cssText = `width:${100 * n / reg.total}%;background:${bg};color:${fg}`; split.append(s) }
     c.append(split, el('p', 'ms-text', 'A failed test is an accomplished finding: it shows which approach not to rely on. Each entry has a dated evidence folder and a rule fixed before scoring.'))

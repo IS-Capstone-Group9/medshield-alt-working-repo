@@ -1,11 +1,11 @@
 {
-  "loaded_at": "2026-11-21T17:56:29.700Z",
+  "loaded_at": "2026-11-29T14:21:16.805Z",
   "table_rows": 5717,
   "unique_labels": 5717,
   "labels_with_apostrophe": 200,
   "view_rows": 40171,
   "view_eligible_net": 638015351.53,
-  "net_share_with_generic_pct": 74.7,
-  "net_share_with_atc_pct": 61,
+  "net_share_with_generic_pct": 75.9,
+  "net_share_with_atc_pct": 75.8,
   "pass": true
 }

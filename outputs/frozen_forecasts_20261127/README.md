@@ -20,7 +20,7 @@ Frozen 27 November 2026 (Asia/Manila), before any October–December 2026 outcom
 
 1. Load the new months through the Databricks refresh runbook (`docs/NEW_MONTH_REFRESH_RUNBOOK.md`); never edit this folder.
 2. Check `sha256sum forecasts.json` against `forecasts.sha256`.
-3. For each target, record the actual value, absolute error, and whether it fell inside the 80% range. Report every target, including misses.
+3. Run `python scripts/score_frozen_forecasts.py --actuals <actuals.json> --out <report.json>` (it re-checks the hash and refuses on mismatch). For each target it records the actual value, absolute error, and whether it fell inside the 80% range. Report every target, including misses.
 4. Three months is too few to declare accuracy. Report these as the first prospective observations, not a validation. The registered retests (R1–R6) still need 12 new months.
 
 These are planning figures, not approved forecasts or purchase quantities (`forecast_approved: false`, `procurement_approved: false`).

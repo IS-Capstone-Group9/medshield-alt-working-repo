@@ -1,0 +1,47 @@
+{
+  "_operator_notes": "Rebuilds the analytical-warehouse layer on reviewed-category Gold v1 in order. The two classify tasks are create-only: on a rerun they verify the existing Silver/Gold v1 Delta v0 tables and fail on drift; they never rewrite Gold. Bronze, Silver v0 and Gold v0 are not touched. For a new dataset, load it through the Bronze -> Silver -> Gold chain first and update the pins in classify_itemized_20261129 and the warehouse_refresh notebooks (see docs/WAREHOUSE_RELOAD_RUNBOOK.md). Serverless compute; no cluster spec.",
+  "name": "medshield-warehouse-refresh",
+  "max_concurrent_runs": 1,
+  "queue": {
+    "enabled": true
+  },
+  "tasks": [
+    {
+      "task_key": "classify_silver_v1",
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
+        "source": "WORKSPACE",
+        "base_parameters": {"layer": "silver"}
+      }
+    },
+    {
+      "task_key": "classify_gold_v1",
+      "depends_on": [{"task_key": "classify_silver_v1"}],
+      "notebook_task": {
+        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
+        "source": "WORKSPACE",
+        "base_parameters": {"layer": "gold"}
+      }
+    },
+    {
+      "task_key": "reference_area",
+      "depends_on": [{"task_key": "classify_gold_v1"}],
+      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/08_reference_area", "source": "WORKSPACE"}
+    },
+    {
+      "task_key": "reference_catalog",
+      "depends_on": [{"task_key": "reference_area"}],
+      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/07_reference_catalog", "source": "WORKSPACE"}
+    },
+    {
+      "task_key": "product_marts",
+      "depends_on": [{"task_key": "reference_catalog"}],
+      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/10_product_marts", "source": "WORKSPACE"}
+    },
+    {
+      "task_key": "data_quality",
+      "depends_on": [{"task_key": "product_marts"}],
+      "notebook_task": {"notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/09_data_quality", "source": "WORKSPACE"}
+    }
+  ]
+}

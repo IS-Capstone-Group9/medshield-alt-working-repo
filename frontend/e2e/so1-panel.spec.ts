@@ -11,10 +11,10 @@ test.beforeEach(async ({ page }) => {
   const css = await readFile(path.resolve('app/overrides.css'), 'utf8')
   // Production mounts page content in a width-constrained main region. The bare
   // test body is flex; model that region instead of giving it min-content width.
-  await page.setContent('<style>' + MEDSHIELD_STYLE + css + DESCRIPTIVE_CHART_STYLE + '</style><main style="width:100%;min-width:0"><div class="medshield-root"><div id="page-revenue"></div></div></main>')
+  await page.setContent('<style>' + MEDSHIELD_STYLE + css + DESCRIPTIVE_CHART_STYLE + '</style><main style="width:100%;min-width:0"><div class="medshield-root"><div id="page-revenue"></div><div id="page-territory"><section id="confirmedAreaReview"></section><section id="acWhere"></section><section id="ewWarning"></section></div></div></main>')
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   const views = JSON.parse(await readFile(path.resolve('../outputs/so1_financial_scope_20261027/test-views.json'), 'utf8'))
-  const scripts = Object.fromEntries(await Promise.all(['so1-panel', 'sales-output-sections'].map(async name => [name,
+  const scripts = Object.fromEntries(await Promise.all(['so1-panel', 'sales-output-sections', 'area-names', 'area-workspace'].map(async name => [name,
     ts.transpileModule(await readFile(path.resolve('services/api/' + name + '.ts'), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText])))
   await page.evaluate(({ scripts, views }) => {
     const app = window as any; app.__so1Failure = false; app.__so1WrongScope = false; app.__so1Views = views
@@ -25,10 +25,12 @@ test.beforeEach(async ({ page }) => {
       if (!data) throw Error('fixture scope unavailable')
       return app.__so1WrongScope ? { ...data, scope: { ...data.scope, area: 'WRONG' } } : data
     } } }
-    const load = (name: string) => { if (modules[name]) return modules[name]; const module = { exports: {} as any }; new Function('require', 'module', 'exports', scripts[name])(load, module, module.exports); return module.exports }
+    const load = (name: string) => { if (modules[name]) return modules[name]; const module = { exports: {} as any }; new Function('require', 'module', 'exports', scripts[name.replace(/^\.\//, '')])(load, module, module.exports); return module.exports }
     const root = document.querySelector<HTMLElement>('.medshield-root')!
     load('sales-output-sections').installSalesOutputSections(root)
     app.__disposeSo1 = load('so1-panel').installSo1Panel(root)
+    // Production relocates the SO1 host into Sales by Area as the Territory baseline tab.
+    load('area-workspace').installAreaWorkspace(root)
   }, { scripts, views })
   await page.getByRole('tab', { name: 'Territory baseline', exact: true }).click()
   await expect(page.locator('#so1Status')).toContainText('Validated Databricks diagnostics loaded')
@@ -119,8 +121,8 @@ test('source failure and invalid scope remove stale plots/table/export; recovery
 
 test('keyboard activation and navigation retain independent filters', async ({ page }) => {
   await page.selectOption('#so1Area', 'QUEZON'); await page.selectOption('#so1Year', '2025')
-  await page.getByRole('tab', { name: 'Investigate changes', exact: true }).click()
-  await page.getByRole('tab', { name: 'Investigate changes', exact: true }).press('ArrowRight')
+  await page.getByRole('tab', { name: 'Sales history', exact: true }).click()
+  await page.getByRole('tab', { name: 'Sales history', exact: true }).press('ArrowRight')
   await expect(page.getByRole('tab', { name: 'Territory baseline', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#so1Area')).toHaveValue('QUEZON')
   await expect(page.locator('#so1Year')).toHaveValue('2025')

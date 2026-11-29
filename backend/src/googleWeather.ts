@@ -159,11 +159,10 @@ export async function fetchGoogleCurrentConditions(
   const fetcher = deps.fetch ?? fetch
   const url = `${GOOGLE_WEATHER_BASE_URL}/currentConditions:lookup?key=${encodeURIComponent(key)}&location.latitude=${lat}&location.longitude=${lon}`
 
-  const response = await fetcher(url)
+  const response = await fetcher(url, { signal: AbortSignal.timeout(10_000) })
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => '')
     throw new GoogleWeatherError(
-      `Google Weather API error (${response.status}): ${errorBody.slice(0, 200)}`,
+      `Google Weather API request failed with status ${response.status}`,
       response.status >= 500 ? 502 : response.status
     )
   }
@@ -211,7 +210,7 @@ export async function fetchGoogleForecastDays(
 ): Promise<{ area: WeatherArea; timeZone: string; forecastDays: GoogleDailyForecastItem[] }> {
   const area = validateWeatherArea(areaInput)
   const [lat, lon] = WEATHER_AREA_COORDINATES[area]
-  const clampedDays = Math.max(1, Math.min(10, days))
+  const clampedDays = Math.max(1, Math.min(10, Math.trunc(days)))
   const cacheKey = `forecast:${area}:${clampedDays}`
   const cached = getCached<{ area: WeatherArea; timeZone: string; forecastDays: GoogleDailyForecastItem[] }>(cacheKey)
   if (cached) return cached
@@ -220,11 +219,10 @@ export async function fetchGoogleForecastDays(
   const fetcher = deps.fetch ?? fetch
   const url = `${GOOGLE_WEATHER_BASE_URL}/forecast/days:lookup?key=${encodeURIComponent(key)}&location.latitude=${lat}&location.longitude=${lon}&days=${clampedDays}`
 
-  const response = await fetcher(url)
+  const response = await fetcher(url, { signal: AbortSignal.timeout(10_000) })
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => '')
     throw new GoogleWeatherError(
-      `Google Forecast API error (${response.status}): ${errorBody.slice(0, 200)}`,
+      `Google Forecast API request failed with status ${response.status}`,
       response.status >= 500 ? 502 : response.status
     )
   }
@@ -286,11 +284,10 @@ export async function fetchGooglePublicAlerts(
   const fetcher = deps.fetch ?? fetch
   const url = `${GOOGLE_WEATHER_BASE_URL}/publicAlerts:lookup?key=${encodeURIComponent(key)}&location.latitude=${lat}&location.longitude=${lon}`
 
-  const response = await fetcher(url)
+  const response = await fetcher(url, { signal: AbortSignal.timeout(10_000) })
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => '')
     throw new GoogleWeatherError(
-      `Google Public Alerts API error (${response.status}): ${errorBody.slice(0, 200)}`,
+      `Google Public Alerts API request failed with status ${response.status}`,
       response.status >= 500 ? 502 : response.status
     )
   }
@@ -333,7 +330,7 @@ export async function fetchGoogleHourlyHistory(
   const area = validateWeatherArea(areaInput)
   const [lat, lon] = WEATHER_AREA_COORDINATES[area]
   // Google Weather API allows up to 24 hours only. Anything > 24 results in 400.
-  const clampedHours = Math.max(1, Math.min(24, hours))
+  const clampedHours = Math.max(1, Math.min(24, Math.trunc(hours)))
   const cacheKey = `history:${area}:${clampedHours}`
   const cached = getCached<{
     area: WeatherArea
@@ -348,11 +345,10 @@ export async function fetchGoogleHourlyHistory(
   const fetcher = deps.fetch ?? fetch
   const url = `${GOOGLE_WEATHER_BASE_URL}/history/hours:lookup?key=${encodeURIComponent(key)}&location.latitude=${lat}&location.longitude=${lon}&hours=${clampedHours}`
 
-  const response = await fetcher(url)
+  const response = await fetcher(url, { signal: AbortSignal.timeout(10_000) })
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => '')
     throw new GoogleWeatherError(
-      `Google Hourly History API error (${response.status}): ${errorBody.slice(0, 200)}`,
+      `Google Hourly History API request failed with status ${response.status}`,
       response.status >= 500 ? 502 : response.status
     )
   }

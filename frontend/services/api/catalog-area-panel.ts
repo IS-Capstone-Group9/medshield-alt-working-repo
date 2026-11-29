@@ -1,6 +1,7 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
 import {buildCatalogActivity} from './catalog-activity'
+import {areaDisplayName} from './area-names'
 
 type AreaProduct = {rank: number; product: string; therapeutic_category: string | null; net_php: number; share_pct: number | null; margin_pct: number | null}
 type AreaProducts = {source: {dataset_id: string; fact_version: number}; years: {year: number; areas: {area: string; net_php: number; share_pct: number; products: AreaProduct[]}[]}[]; notes: {areas: string}}
@@ -12,8 +13,8 @@ type Catalog = {source: {dataset_id: string; fact_version: number; total_php: nu
 const peso = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
 const pct = (v: number | null | undefined, d = 0) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
 const title = (s: string | null) => s ? s.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '–'
-// Government is a buyer group, not a place: say so wherever an area name is shown.
-const areaName = (s: string | null) => s && /government/i.test(s) ? 'Government (buyer group)' : title(s)
+// Government is a buyer group, not a place: areaDisplayName says so wherever an area name is shown.
+const areaName = (s: string | null) => areaDisplayName(s)
 const ACTIVITY: Record<string, string> = {ACTIVE_2026: 'Sold before and during 2026', NEW_IN_2026: 'First recorded in 2026', LAST_SOLD_2025: 'Last recorded in 2025', NOT_SOLD_SINCE_2024_OR_EARLIER: 'Last recorded in 2024 or earlier'}
 const mPeso = (v: number) => Math.abs(v) >= 1e6 ? '₱' + (v / 1e6).toFixed(1) + 'M' : peso(v)
 const STYLE = `.ca-panel{min-width:0}.ca-panel .ca-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3);margin:var(--space-3) 0}

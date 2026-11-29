@@ -1,5 +1,36 @@
 # MedShield Current State
 
+## Signed-in accessibility audit passes on all ten pages — 29 November 2026
+
+The live audit (`frontend/e2e/step3-accessibility-live.spec.ts`) now covers the current **ten** pages (Seasonal & Health added) and the renamed Planning and Product tabs. It passes **7/7**: every page at 1440/824/390px with all sections expanded, plus expanded Planning fields and the Products/Forecast research regions. axe (WCAG 2.1 AA) found 7 real issues, all fixed:
+- Overview pie legend: invalid `dl` structure (`summary-headlines.ts`).
+- Sales monthly-change table: scroll region not keyboard-focusable (`sales-diagnostics-runtime.ts`).
+- Area "exploratory ranking" label: amber at 3.2:1 → `#B45309` (`overrides.css`, `sales-sectors-runtime.ts`).
+- Planning Stock review intro: grey on navy at 1.9:1 → inherits the header text (`planning-guidance.ts`).
+- Products segment badges and Benchmark bar: white on 3.6–4.4:1 → darker shades of the same hues (`ingredient-segment-panel.ts`, `summary-headlines.ts`).
+
+Checks: frontend source typecheck clean (only dev-generated `.next` types error), focused lint clean, related fixture specs pass (20 passed). Pre-existing and unrelated: `planning-guidance.spec.ts` fails 9/9 with or without these changes (likely the retired "Seasonal plan" tab), and 3 `descriptive-chart-integrity` cases plus 1 `margin-drivers` duplicate-ID case remain open. Adrian decided (29 November) not to run a manual NVDA pass; screen-reader testing is listed as a Chapter 5 limitation and accessibility rests on the automated audit (adviser memo SO5 standard updated). No production build (`next dev` running).
+
+## Analytics completion pass: Automatic Baseline Plan (SO4), v2 policy replay (G05/R6), CPI-deflated growth, and PhilGEPS tender-lag study — 29 November 2026
+
+Completed all four code-ready analytics enhancements on existing Gold and external reference data without altering `mean_6`/`mean_2` forecast references, Decision 017, or publication gates:
+- **Forecast-linked Automatic Baseline Plan (`frontend/services/api/automatic-baseline-plan-panel.ts`, `frontend/hooks/use-dashboard-runtime.ts`):** Added an automatic, zero-manual-input planning header card at the top of **Inventory Planning → Stock review** (Decision 041 follow-up), synthesizing live `/api/sales/quarterly-range`, `/api/sales/receipt-forecast`, `/api/sales/prescriptive-policy?lead_days=14`, and `/api/sales/readiness` into a 3-column ledger (Routine Demand & Workload, A-Class Family Stock Target `v2`, Government Large-Order Reserve) with combined working-capital envelope, CSV export, and fail-closed `503` handling.
+- **Stock-Policy `v2` Cohort Replay — G05/R6 closed (`outputs/v2_policy_replay_20261129/`, `backend/src/prescriptivePolicy.ts`):** Pre-registered offline replay (registration SHA-256 `30559aa7dc82…`) on the exact served `45`-family `sales_led_family_policy_v2` cohort (mapping `8b96ff67…`, first-observation history gates, recorded family TP cost ratios, Gold control `₱638,015,351.53`). **T1 Calibration PASS:** `93.9%` cycle service vs `91.6%` target at `14d` (`94.4%` at `7d`, `93.5%` at `30d`; `75.0%` peso fill rate across `4,250` family-months). **T2 Prescriptive Value PASS:** `32.8%` less stock than uniform months-of-cover (`5.68` mo) at `14d` (`38.7%` first half, `34.1%` second half; `42.4%` at `7d`, `23.6%` at `30d`). **T3 FEFO Screen (12-mo assumed shelf life):** `62.9%` simulated fill rate, `3.4%` simulated expiry share. Registered in `POLICY_STUDIES` so `policyValidationCrosswalk()` reports `evaluated_on_matching_population` for the `45`-family `v2` cohort while keeping earlier `v1` studies non-transferable.
+- **Pre-registered PhilGEPS Public Tender-Lag Study (`outputs/philgeps_tender_lag_20261129/`):** Tested `12` pre-registered hypotheses (`7_provinces` & `Quezon` × `unique_awards` & `contract_amount_php` × lags `1–3` months; `45` paired months `2022-01..2025-09`, `19` non-zero Government large-order target months; `10,000` within-year block permutations, Holm correction; strictly aggregate public awards, zero buyer matching per Decisions 026 & 036). **Result: 0 of 12 passed** (strongest positive: 7-province `unique_awards` lag 3, within-year `ρ = +0.1992`, perm `p = 0.2123`, Holm `p = 1.0000`). Confirms PhilGEPS remains descriptive regional market context (Decision 040) and MedShield’s own dated tender/PO pipeline (`docs/FORECAST_DATA_REQUIREMENTS.md`) remains the required lever for peso error.
+- **CPI-Deflated ("Real") Revenue Growth Benchmark (`frontend/services/api/growth-inflation-context.ts`):** Extended the **Sales Analysis → Growth & Margin** PSA `06.1.1` Medicines CPI disclosure to pair CALABARZON annual deflators with live Gold annual net sales (`/api/sales/margin-drivers`), displaying Nominal vs. Real (`2021 ₱`) sales, full-year Nominal vs. Real YoY %, and explicit `YTD (9 mo)` separation on partial years (fail-closed on CPI `503`).
+- **Verification:** Backend `tsc --noEmit` clean; `prescriptivePolicy.test.ts` `12/12` passed (including new G05 `45`-family `v2` crosswalk test); focused frontend ESLint clean; Playwright Chromium `analytics-enhancements.spec.ts` + `regional-market-context.spec.ts` `6/6` passed (including `390px` zero overflow and `503` fail-closed checks). `npm run build` skipped while `next dev` is running.
+
+## Objective closeout workarounds, prospective scorer and analytics rescore — 29 November 2026
+
+Defense-week closeout. The client will load October 2026 onward after turnover, so prospective accuracy is a post-turnover step.
+- **Prospective scorer:** `scripts/score_frozen_forecasts.py` scores the 29 frozen September-cutoff targets ([packet](../outputs/frozen_forecasts_20261127/README.md), SHA-256 `a4d0d39d…`) once actuals arrive. It refuses to run if the hash fails and keeps targets without actuals as PENDING. Tests 4/4.
+- **SO4 sensitivity (post-hoc):** lead time 7–30 days × shelf life 6–24 months. The policy ordering holds in 12/12 cells, and the 14-day / 12-month cell reproduces the registered 87.0% / ₱12.58M / 7.8% ([README](../outputs/so4_segment_policy_20261121/README.md#post-hoc-sensitivity-lead-time--shelf-life-29-november-2026)).
+- **Rescore:** [analytics completion 26/40 = 65.0%](ANALYTICS_COMPLETION_ASSESSMENT_20261129.md) (was 57.5%). G8, F7 and F8 are newly earned. The 14 open checkpoints need client data, reviewers or post-turnover time.
+- **Overview e2e:** six stale cases repaired. The fixture now applies the mobile drawer state, padding follows `--overview-inset`, and the topbar title is the single h1. The Overview set has 47 passed, 7 skipped and 0 failed. No product code changed.
+- **Docs:** `OBJECTIVE_EVALUATION_TABLE.md` drops the removed Growth Scenario from SO4 and cites 782 backend tests.
+
+Not run: production build (`next dev` running), live Databricks, full backend suite. Open before the defense: client walkthrough/SUS, hosted deployment.
+
 ## 16-province NASA POWER weather & disease seasonal calendar wired into Regional Health Market — 29 November 2026
 
 Extended the **Regional Health Market** card (decision 040) with full 16-province **disease- and weather-informed planning** context (decisions 012, 017, 033 — never sales forecast inputs):
@@ -436,6 +467,66 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 ## SO4 third test: occurrence × size stock target — 22 November 2026
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
+
+## Warehouse refresh job — 30 November 2026
+
+[Decision 057](DECISIONS.md#057-warehouse-layer-rebuilt-by-one-databricks-job-on-gold-v1): Databricks job `medshield-warehouse-refresh` (1086024686425733) verifies Gold v1 and rebuilds the area and catalog references, `dim_product_v1`, `mart_business_category_monthly_v1` and `data_quality_checks_v1`; run 758035642541790 passed all six tasks. The area view SQL reads Gold v1. [Runbook](WAREHOUSE_RELOAD_RUNBOOK.md) rewritten around the job. Business-category shares in the mart: Medicines 59.40%, Hospital & surgical supplies 10.87%, Vaccines & biologics 10.79%.
+
+## Release manifest — 29 November 2026
+
+[Decision 054](DECISIONS.md#054-release-manifest-replaces-hardcoded-check-values): `release_manifest_v1` holds the expected values the gateway checks against (approved by Adrian; identical to the previous code pins). Catalog loader checks against live Gold; data-quality and product-planning windows derive from the data. Reload runbook step 6 is now `build.ts` (dry run, then `--approve`). Gateway 784+ tests pass; six dependent readers load live. Gold release identity stays a deliberate code pin.
+
+## Data-quality checks — 29 November 2026
+
+[Decision 053](DECISIONS.md#053-data-quality-checks-table-in-the-warehouse) and [report](../outputs/data_quality_20261129/README.md): `data_quality_checks_v1` (15 checks + 25 Gold rule codes): 7 pass, 3 warn, 5 info. 2023 lines without a selling price are mostly relabel/transfer pairs (₱2.35M net at transfer price; 55 lines ₱0.81M need the client); price outliers are unit-of-measure mixes. Contract summaries are absent from itemized Gold.
+
+## Databricks Gold classification published to the local dashboard — 29 November 2026
+
+Databricks run `352264592325790` applied the reviewed catalog in Silver and materialized Gold v1. Adrian approved dashboard publication in [Decision 055](DECISIONS.md#055-publish-reviewed-itemized-product-categories-from-gold-v1). The local gateway serves the verified Databricks warehouse copy for release `5df98130b9ec13ef`, and the area and generic views use the v1 categories. Gold retains 40,171 records, 39,286 technically eligible records and ₱638,015,351.53 eligible net. Classification changed on 3,606 records with exact parity across the other 34 columns. The manifest dry run reported zero differences, six dependent live readers passed, and the signed-in local dashboard reported the approved classification identity. Gold v0 remains available to frozen studies. See the [runbook and evidence](../databricks_updated_2/medshield_project/original_source_20261129/README.md).
+
+## Classifications verified — 29 November 2026
+
+[Decision 052](DECISIONS.md#052-client-side-verification-of-the-catalog-classifications): Adrian verified the decisions 043–046 classifications on the client side (1,190 catalog rows noted; 23 brand generics now `verified`). Catalog reloaded (view = Gold ₱638,015,351.53). No figure or pin changes; 812 unknown labels (₱16.5M) remain unresolved.
+
+## Defense warehouse frozen — 29 November 2026
+
+[Decision 056](DECISIONS.md#056-mindoro-and-bicol-are-confirmed-region-level-areas): MINDORO = MIMAROPA and BICOL = Region V as confirmed region-level areas; region known for 93.99% of sales, province 93.77%. The warehouse is frozen as git tag `defense-warehouse-20261129`; [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) gives the reload order (Gold and release pin → area SQL ×6 → catalog → ingredient segments → product planning → watchlist pins → verify). Classifications remain researcher-assigned (812 labels, ₱16.5M await client confirmation).
+
+## Remaining fixes and build — 29 November 2026
+
+Frontend production build passes (dev server stopped for the build, then restarted); dashboard-script binding check passes. Sales Analysis page title is now consistent when opened via `showPage` (base script title map). The base dashboard script shows proper-case area names (`displayAreaName`, decision 049). SO1 tests open Territory baseline on Sales by Area, where the area workspace moved it (`so1-panel` 5/5; the SO1 readability case passes). Still failing and not caused here: `dashboard-shell-alignment` ×3, `sales-growth-layout` ×1 and `sales-analysis-readability` ×3, from other sessions' uncommitted frontend work (they also fail with the committed `overrides.css`).
+
+## Catalog categories everywhere — 29 November 2026
+
+[Decision 050](DECISIONS.md#050-dashboard-product-categories-follow-the-reviewed-catalog): the dashboard category filter and breakdowns use the reviewed catalog (Medical 93.08%, Non-Medical 6.06%, Unclassified 0.85%; totals unchanged). crisp_semma and the forecast_pipeline watchlist refreshed; accuracy_round3 rerun saved as sensitivity (outcomes unchanged); decision_grain and bias_correction_round4 keep their single executions. STUDY_OVERVIEW notes the current split. Area names are proper case in the SO1 panel and delivery-area cards too. Checks: gateway 783/783 and build; frontend lint; Databricks project tests OK; compose OK. Not run: frontend production build (next dev running). Local `.venv-predictive` lacks flask/pulp and differs from the frozen package versions, so 14 `services/tests` errors are environmental. Pre-existing, not from this work: 4 `sales-analysis-readability` and 5 `so1-panel` Playwright tests fail because the SO1 tab is no longer rendered.
+
+## Proper-case area names — 29 November 2026
+
+[Decision 049](DECISIONS.md#049-proper-case-area-names-as-warehouse-data-quality): `area_name` added to `reference_area_classification_v2` and `vw_itemized_area_classified_v2` (all 22 labels, none in capitals; view = Gold). Delivery-area, area-ranking and catalog-area panels show it; exports keep recorded labels. Three Sales by Area Playwright tests that failed before this change are fixed (minus-sign format `-₱`, and the Seasonal context tab that now exists only without a separate Seasonality page, `00fff42`); area-readability 10/10.
+
+## Product planning — 29 November 2026
+
+[Decision 048](DECISIONS.md#048-product-planning-reduce-predict-forecast) and [study](../outputs/product_planning_20261129/README.md): Products → Planning studies shows reduce (633 keep labels = 85.7% of 24-month sales; 76 consolidate, 989 slow movers, 880 non-core, 3,045 dormant), predict (P5 rule: 27 of 127 class-A families likely to sell in Oct 2026) and forecast (14 steady ingredients, ₱411,231 routine; backtest 40.5% error, −0.5% bias, 87% inside range). [Decision 047](DECISIONS.md#047-pharma-area-label-is-quezon-province): PHARMA is Quezon; province known for 93.77% of sales, Quezon 80.55%. Gateway 783/783; Products specs 57/57.
+
+## Product category panel — 29 November 2026
+
+Products → Sales summary shows **Sales by product category** (`GET /api/sales/product-categories`, reconciled to Gold ₱638,015,351.53): Medicines 59.4%, Hospital & surgical supplies 10.9%, Vaccines & biologics 10.8%, Non-medical goods 6.0%, Vitamins & supplements 5.3%, Medical equipment 2.3%, IV fluids 2.2%, Antiseptics & infection control 1.5%, Unclassified 0.9%, others under 0.5%; subcategories open per category; year filter and CSV. These Gold shares supersede the raw-export estimates in decision 045. [Decision 046](DECISIONS.md#046-researcher-identification-of-top-unresolved-brands): 23 top unresolved brands identified from internal evidence (₱8.7M). The 7 Products Playwright failures found here are fixed: two real UI bugs (study-card buttons now align to the card bottom; rebuilding study cards keeps keyboard focus) and three stale assertions updated to intended designs (header date-range scope text and framed header card from `6ff72d1`; category filter between search and paging from `720f8fb`). Products specs 55/55.
+
+## Warehouse dependants refreshed — 29 November 2026
+
+After decisions 043–045: `vw_itemized_generic_v2` now carries `catalog_reporting_category`, `therapeutic_group`, `product_subcategory`, `business_category` and `business_subcategory`; `reference_area_classification_v2` writes MIMAROPA as `Region IV-B (MIMAROPA)`. [Ingredient segments](../outputs/ingredient_segments_20261120/README.md) rerun under the same rules SHA (255 ingredients, 76.0% of value, was 227 / 71.7%; C1 fail, C2 pass, C3 fail unchanged) and reloaded (table = live ₱182,746,608.40). Medicine watchlist pins updated: category SHA `311fa8d0…`, replay 300/320 vs 228/320 after decision 046 (was 301 vs 229), 1,145 eligible sellers (was 1,030). All six dependent gateway readers load live; gateway 779/779.
+
+## Business categories — 29 November 2026
+
+[Decision 045](DECISIONS.md#045-business-category-hierarchy-for-a-pharmaceutical-distributor): the catalog and `reference_generic_v2` gain `business_category` / `business_subcategory` (Medicines 65.1%, Hospital & surgical supplies 12.1%, Vitamins & supplements 6.2%, Vaccines & biologics 6.0%, Non-medical goods 3.8%, Medical equipment 2.6%, Antiseptics & infection control 1.8%, IV fluids 1.0%, others under 1%). Loaded 29 November 2026 (5,717 rows, view = Gold). [Area check](../outputs/area_quality_20261129/README.md): all 22 Gold area labels are mapped; raw typos (BATNGAS, HOPITAL, LEGASPI, …) occur only on excluded `#REF!` rows; on-screen area names now use proper names (Camarines Sur, etc.).
+
+## Whole-catalog classification — 29 November 2026
+
+[Decision 044](DECISIONS.md#044-whole-catalog-classification-atc-corrections-therapeutic-groups-and-subcategories): 368 systemic products that had eye/ear ATC codes are corrected, 363 medicines gain an ATC code, 122 labels change category, and the catalog gains `therapeutic_group` and `product_subcategory` columns. Counts: medicine 2,868, medical supply 1,464, non-medical 929, equipment 204, unclassified 252; 587 medicines still lack a therapeutic class; [brand_lookup_sheet.csv](../outputs/catalog_standardization_20261119/brand_lookup_sheet.csv) ranks the 835 unresolved labels (₱25.2M; top 29 = half, top 136 = 80%) for registry or client lookup. Loaded to `reference_generic_v2` 29 November 2026 (5,717 rows, view = Gold ₱638,015,351.53, 74.6% of net sales with an ATC; [receipt](../outputs/catalog_standardization_20261119/warehouse_receipt.json)). [Medicine scope rerun](../outputs/medicine_scope_20261121/README.md): medicines 72.9% of 2020–2026 sales; October routine medicine candidate ₱5.38M (was ₱4.90M), antiinfectives 48.7%, sensory organs 0.6% (was 14.9%); medicine total WAPE 32.3%, bias −18.6%.
+
+## Unclassified medicines and vitamins promoted — 29 November 2026
+
+[Decision 043](DECISIONS.md#043-unclassified-medicines-and-vitaminssupplements-promoted-to-medicine): 517 unclassified catalog labels become medicine (287 generic known, 110 strength/form, 120 vitamins/supplements). Catalog counts are now medicine 2,866, medical supply 1,388, non-medical 891, equipment 200 and unclassified 372. Non-product rows stay ignored (decision 029). Only `reporting_category` and `research_note` changed in `catalog_standardized_v2.csv`; the warehouse reference table is unchanged until `load_warehouse.ts` runs.
 
 ## No-product lines excluded; client requests closed — 22 November 2026
 

@@ -48,7 +48,7 @@ test('Products shows top products by area and catalog activity with a full-list 
   for (const id of ['caAreaProducts', 'caCatalog']) await reveal(page, id)
   await expect(page.locator('#caYear')).toHaveValue('2026')
   // Government is labelled as a buyer group; the chart is visible and its table starts closed.
-  await expect(page.locator('#caAreaSummary')).toHaveText('Government (buyer group): ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
+  await expect(page.locator('#caAreaSummary')).toHaveText('Government accounts (Quezon): ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
   await expect(page.locator('#caAreaChart')).toBeVisible()
   await expect(page.locator('#caAreaTable')).toBeHidden()
   await page.locator('#caAreaProductsDetails > summary').click()

@@ -88,6 +88,7 @@ export function readOriginalItemizedRelease(execute = executeDatabricksStatement
 }
 
 /** Only supported aliases/derived dates are projected. Missing identity/unit/geo facts stay null. */
+export const CATALOG_V2_TABLE = 'workspace.medshield_warehouse.reference_generic_v2'
 export function originalItemizedFactSql(release:DescriptiveRelease,_scope:FinancialScope='itemized'){
   if(!release.original_itemized||release.source_table!==ITEMIZED_PREVIEW_BINDING.itemizedTable||release.fact_delta_version!==0)
     throw new Error('Original itemized adapter requires the checked source binding')
@@ -95,7 +96,10 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
   const copies=factSource.mode==='warehouse'?warehouseCopyTables(factSource.releaseId):undefined
   const table=copies?quote(copies.itemized):quote(release.source_table)
   const from=`${table} VERSION AS OF 0`
-  return `(SELECT f.*,
+  // Decision 050: product_category comes from the reviewed catalog v2 (decisions 043-046); Gold's accepted value is the
+  // fallback for labels missing from the catalog, and stays available as gold_product_category.
+  return `(SELECT f.* EXCEPT (product_category), COALESCE(cat.reporting_category, f.product_category) AS product_category,
+    f.product_category AS gold_product_category,
     YEAR(f.date_delivered) AS calendar_year, CAST(DATE_TRUNC('MONTH',f.date_delivered) AS DATE) AS month_start,
     f.area AS normalized_area, CAST(NULL AS STRING) AS area_raw, f.normalized_product AS product_raw,
     f.recorded_quantity AS quantity, CAST(NULL AS DECIMAL(24,6)) AS unit_selling_price,
@@ -117,5 +121,5 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
     CAST(NULL AS STRING) AS mapped_province, CAST(NULL AS STRING) AS territory,
     'unknown' AS proposed_area_type, 'unapproved' AS area_mapping_status,
     'recorded_label_only' AS area_evidence_status
-    FROM ${from} AS f)`
+    FROM ${from} AS f LEFT JOIN ${CATALOG_V2_TABLE} AS cat ON cat.product_label = f.normalized_product)`
 }

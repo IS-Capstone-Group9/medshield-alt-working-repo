@@ -18,7 +18,7 @@ test('Signed-in Inventory Planning binds stock, medicine watchlist and seasonal 
   expect(api.status()).toBe(200)
   expect(await api.json()).toMatchObject({
     status: 'historical_watchlist_candidate', forecast_approved: false, procurement_approved: false,
-    evaluation: {hits: 301, baseline_hits: 229, slots: 320, eligible_sellers: 1030, months: 32},
+    evaluation: {hits: 300, baseline_hits: 228, slots: 320, eligible_sellers: 1145, months: 32},
   })
 
   expect(stock.status()).toBe(200)

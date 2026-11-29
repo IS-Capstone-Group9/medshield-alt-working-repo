@@ -23,6 +23,8 @@ const ICONS: Record<string, string> = {
   data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
   'sales-data': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
   'weather-validation': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  'audit-logs': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   signout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -39,16 +41,19 @@ export const DASHBOARD_PAGE_LABELS = {
   data: 'Data Sources',
   'sales-data': 'Sales Records',
   'weather-validation': 'Weather Data Checks',
+  settings: 'Settings',
+  'audit-logs': 'Audit Logs',
 } as const
 export type DashboardPageName = keyof typeof DASHBOARD_PAGE_LABELS
 
-type NavGroup = { heading: string | null; pages: DashboardPageName[] }
+type NavGroup = { heading: string | null; pages: DashboardPageName[]; utility?: boolean }
 
 const NAV_GROUPS: NavGroup[] = [
   { heading: null, pages: ['overview'] },
   { heading: 'Sales', pages: ['revenue', 'products', 'territory'] },
   { heading: 'Planning', pages: ['forecast', 'inventory', 'seasonal-outlook'] },
   { heading: 'Data & checks', pages: ['data', 'sales-data', 'weather-validation'] },
+  { heading: 'System', pages: ['settings', 'audit-logs'] },
 ]
 
 const FOCUSABLE = 'a[href],button:not(:disabled),[tabindex]:not([tabindex="-1"])'
@@ -111,7 +116,7 @@ export function installDashboardNavigation(root: HTMLElement, activeListeners: a
   const used = new Set<HTMLElement>()
   const groups = NAV_GROUPS.map((group, index) => {
     const section = document.createElement('div')
-    section.className = 'nav-group'
+    section.className = group.utility ? 'nav-group nav-group-utility' : 'nav-group'
     section.setAttribute('role', 'group')
     if (group.heading) {
       const heading = document.createElement('div')
@@ -120,6 +125,8 @@ export function installDashboardNavigation(root: HTMLElement, activeListeners: a
       heading.textContent = group.heading
       section.append(heading)
       section.setAttribute('aria-labelledby', heading.id)
+    } else if (group.utility) {
+      section.setAttribute('aria-label', 'Settings')
     } else {
       section.setAttribute('aria-label', 'Overview')
     }

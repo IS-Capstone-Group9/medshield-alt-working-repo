@@ -1,3 +1,4 @@
+import {areaDisplayName} from '../services/api/area-names'
 import {test,expect} from '@playwright/test'
 import {writeFile} from 'node:fs/promises'
 import path from 'node:path'
@@ -25,7 +26,7 @@ for(const width of [1440,390])test(`current area STL API/table accessibility and
   expect(rows).toHaveLength(18)
   const money=(s:string)=>Number(s.replace(/[^\d.−-]/g,'').replace('−','-'))
   for(let i=0;i<rows.length;i++){
-    const p=expected[i];expect(rows[i][0]).toBe(p.area);expect(rows[i][1]).toBe(p.period)
+    const p=expected[i];expect(rows[i][0]).toBe(areaDisplayName(p.area));expect(rows[i][1]).toBe(p.period)
     for(const [cell,key] of [[2,'observed_net_sales_php'],[3,'trend_php'],[4,'seasonal_php'],[5,'residual_php']] as const)expect(money(rows[i][cell])).toBeCloseTo(Number(p[key]),2)
   }
   await panel.evaluate(element=>Promise.all(element.getAnimations({subtree:true}).filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>undefined))))

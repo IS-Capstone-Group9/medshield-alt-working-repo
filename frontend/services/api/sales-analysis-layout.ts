@@ -81,7 +81,7 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
         studies.id = 'salesAdditionalStudies'
         studies.className = 'sales-trend-disclosure investigation-disclosure'
         const summary = document.createElement('summary')
-        summary.innerHTML = '<span class="investigation-disclosure-title">Additional studies &amp; breakdowns</span><span class="investigation-disclosure-hint">Price, volume &amp; buyers · Sales &amp; order breakdowns</span>'
+        summary.innerHTML = '<span class="investigation-disclosure-title">Additional studies &amp; comparison notes</span><span class="investigation-disclosure-hint">Price, volume &amp; buyers · Comparison rules</span>'
         studies.append(summary)
         investigation.append(studies)
         studies.addEventListener('toggle', () => {
@@ -89,7 +89,17 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
         })
       }
       if (decomposition) keepIn(decomposition, studies)
-      if (breakdowns) keepIn(breakdowns, studies)
+      if (breakdowns?.closest('#salesAdditionalStudies')) returnHome(breakdowns)
+      if (!studies.querySelector('#salesGrowthBreakdownShortcut')) {
+        const shortcut = document.createElement('div')
+        shortcut.id = 'salesGrowthBreakdownShortcut'
+        shortcut.className = 'sales-study-shortcut'
+        shortcut.innerHTML = '<span>Looking for order-size or growth-source breakdown tables?</span><button type="button" class="btn btn-secondary">Open Growth &amp; margin</button>'
+        shortcut.querySelector('button')!.addEventListener('click', () => {
+          page.querySelector<HTMLButtonElement>('.sales-output-nav button[data-sales-output-tab="growth"]')?.click()
+        })
+        studies.append(shortcut)
+      }
       if (evidence) {
         let notes = studies.querySelector<HTMLDetailsElement>('#salesInvestigationNotes')
         if (!notes) {

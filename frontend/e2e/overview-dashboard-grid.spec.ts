@@ -3,6 +3,11 @@ import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
+// These specs cover the classic single-page Overview; the 3-tab workspace is covered by overview-workspace.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
+})
+
 // Synthetic observations test the layout and existing annual aggregation only.
 async function open(page: Page, width = 1440) {
   await page.setViewportSize({ width, height: 1000 })
@@ -75,7 +80,7 @@ test('switching intervals keeps scope and supporting sections visible without du
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
   await expect(page.locator('#mgmtSummary')).toBeVisible()
   await page.locator('#ovmInterval [data-g="monthly"]').click()
-  expect((await chart(page)).type).toBe('bar')
+  expect((await chart(page)).type).toBe('line') // long monthly ranges draw a line since update_13
   await expect(page.locator('#ovmHistory')).toHaveJSProperty('tagName', 'SECTION')
   await expect(page.locator('#mgmtSummary')).toBeVisible()
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()

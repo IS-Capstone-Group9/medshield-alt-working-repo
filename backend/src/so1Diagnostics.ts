@@ -240,19 +240,28 @@ export async function readSo1Diagnostics(input: Record<string, unknown>, env: No
   assert.ok(hash && HASH.test(hash), 'SO1 candidate is not configured')
   if(!release.original_itemized)requireUncorrectedResearchEligible(release.dataset_id)
   const table = so1Table(release, hash)
-  if(release.original_itemized){
-    const history=(await execute(`DESCRIBE HISTORY ${table} LIMIT 1`,{rowLimit:1})).rows
-    assert.equal(history[0]?.version,'0','Original SO1 candidate must remain immutable Delta0')
+  let rows: Record<string, string | null>[]
+  if (release.original_itemized) {
+    const [historyRes, rowsRes] = await Promise.all([
+      execute(`DESCRIBE HISTORY ${table} LIMIT 1`, { rowLimit: 1 }),
+      execute(`SELECT record_key,payload_json,payload_sha256 FROM ${table} VERSION AS OF 0 ORDER BY record_key`, { rowLimit: 102 }),
+    ])
+    assert.equal(historyRes.rows[0]?.version, '0', 'Original SO1 candidate must remain immutable Delta0')
+    rows = rowsRes.rows
+  } else {
+    rows = (await execute(`SELECT record_key,payload_json,payload_sha256 FROM ${table} VERSION AS OF 0 ORDER BY record_key`, { rowLimit: 102 })).rows
   }
-  const rows = (await execute(`SELECT record_key,payload_json,payload_sha256 FROM ${table} VERSION AS OF 0 ORDER BY record_key`, { rowLimit: 102 })).rows
   const payload = decodeSo1Rows(rows, hash, release)
-  const controls = await reconcileSo1Source(payload, execute)
   const view=so1View(payload,hash,input)
   if(release.original_itemized){
-    const financial=await readSo1Financial(payload,execute)
+    const [controls, financial] = await Promise.all([
+      reconcileSo1Source(payload, execute),
+      readSo1Financial(payload, execute),
+    ])
     return {...enrichSo1Financial(view,payload,financial),release,
       source:{system_of_record:'databricks',table,version:0,source_reconciled:true,...controls,financial:financial.source}}
   }
+  const controls = await reconcileSo1Source(payload, execute)
   return { ...view, source: { system_of_record: 'databricks', table, version: 0, source_reconciled: true, ...controls } }
 }
 
