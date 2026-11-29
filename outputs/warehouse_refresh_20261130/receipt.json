@@ -1,8 +1,8 @@
 {
-  "run_id": 918408827550772,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/10958888972223/run/918408827550772",
+  "run_id": 894737636615308,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/343801967161795/run/894737636615308",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T15:31:39.513Z",
+  "finished_at": "2026-11-29T15:37:53.752Z",
   "tasks": [
     {
       "task": "08_reference_area",
@@ -44,6 +44,41 @@
           "view_rows_equal_gold_v1": true,
           "view_net_equals_gold_v1": true,
           "view_category_equals_catalog": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "10_product_marts",
+      "result_state": "SUCCESS",
+      "error": null,
+      "receipt": {
+        "notebook": "10_product_marts",
+        "gold_v1_labels": 5693,
+        "gold_v1_product_keys": 5693,
+        "gold_v1_eligible_net": "638015351.530000",
+        "business_categories": 13,
+        "business_category_shares_pct": {
+          "Medicines (Rx & OTC)": 59.4,
+          "Hospital & surgical supplies": 10.87,
+          "Vaccines & biologics": 10.79,
+          "Non-medical goods": 5.96,
+          "Vitamins & supplements": 5.27,
+          "Medical equipment & devices": 2.28,
+          "IV fluids & electrolytes": 2.25,
+          "Antiseptics & infection control": 1.46,
+          "Unclassified": 0.85,
+          "Laboratory & diagnostics supplies": 0.43,
+          "Patient care & hygiene": 0.4,
+          "Equipment repairs & services": 0.03,
+          "Other services": 0
+        },
+        "checks": {
+          "one_dim_row_per_label": true,
+          "dim_net_equals_gold_v1": true,
+          "mart_net_equals_gold_v1": true,
+          "routine_plus_large_equals_net": true,
+          "every_month_reconciles": true
         },
         "pass": true
       }

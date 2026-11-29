@@ -1,6 +1,6 @@
 /**
  * Uploads the warehouse refresh notebooks and their inputs to the Databricks workspace and runs them once as a
- * serverless one-time run: 08_reference_area -> 07_reference_catalog -> 09_data_quality.
+ * serverless one-time run: 08_reference_area -> 07_reference_catalog -> 10_product_marts -> 09_data_quality.
  * Writes receipt.json with each task's result. Run from backend/:
  *   npx tsx ../outputs/warehouse_refresh_20261130/deploy.ts            # upload and run
  *   npx tsx ../outputs/warehouse_refresh_20261130/deploy.ts --upload   # upload only
@@ -11,7 +11,7 @@ import path from 'node:path'
 
 const ROOT = path.resolve(__dirname, '../..'), PROJECT = path.join(ROOT, 'databricks_updated_2/medshield_project')
 const BASE = '/Workspace/medshield/medshield_project/warehouse_refresh'
-const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '09_data_quality']
+const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '10_product_marts', '09_data_quality']
 const SQL = ['area_classification_20261118.sql', 'area_classification_v2_20261119.sql', 'area_region_names_20261129.sql',
   'area_pharma_quezon_20261129.sql', 'area_names_20261129.sql', 'area_region_confirmed_20261129.sql', 'data_quality_checks_20261129.sql']
 const DATA = [path.join(ROOT, 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv')]
@@ -35,7 +35,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
   const tasks = NOTEBOOKS.map((n, i) => ({task_key: n, notebook_task: {notebook_path: `${BASE}/${n}`, source: 'WORKSPACE'},
     ...(i ? {depends_on: [{task_key: NOTEBOOKS[i - 1]}]} : {})}))
-  const {run_id} = await call('POST', '/api/2.1/jobs/runs/submit', {run_name: 'medshield warehouse refresh (area, catalog, data quality)', tasks})
+  const {run_id} = await call('POST', '/api/2.1/jobs/runs/submit', {run_name: 'medshield warehouse refresh (area, catalog, product marts, data quality)', tasks})
   console.log('run', run_id)
   let run: any
   for (;;) {
