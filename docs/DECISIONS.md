@@ -650,3 +650,27 @@ unclassified; both need an FDA registry lookup. The "Other" subcategories are a 
 unclassified 252. Any therapeutic split computed before this is wrong for the S group, notably
 `outputs/medicine_scope_20261121` (sensory organs 14.9% of the October medicine forecast), which must be rerun.
 The warehouse reference table changes only when `load_warehouse.ts` runs.
+
+## 045. Business category hierarchy for a pharmaceutical distributor
+
+**Decision (29 November 2026, Adrian):** Medical / Non-medical is too coarse for a company that supplies pharmacies and
+hospitals. `catalog_standardized_v2.csv` and `reference_generic_v2` gain `business_category` and
+`business_subcategory`, derived from `reporting_category`, `therapeutic_group` and `product_subcategory` (decision 044):
+
+| Business category | Share of 2017–2025 net sales | Subcategories |
+|---|---|---|
+| Medicines (Rx & OTC) | 65.1% | therapeutic group (Anti-infectives, Cardiovascular, Pain, GI, …) |
+| Hospital & surgical supplies | 12.1% | Gloves, Syringes & needles, IV/catheters/tubes, Sutures, Wound care, Respiratory, Instruments |
+| Vitamins & supplements | 6.2% | Vitamins & minerals, Iron & anti-anemia |
+| Vaccines & biologics | 6.0% | Vaccines & immune sera |
+| Non-medical goods | 3.8% | Office, Food, Cleaning, Signage, Furniture, Clothing |
+| Medical equipment & devices | 2.6% | Diagnostic & monitoring, Beds & mobility, Resuscitation, Sterilization |
+| Antiseptics & infection control | 1.8% | antiseptic medicines plus disinfectant supplies |
+| IV fluids & electrolytes | 1.0% | |
+| Laboratory & diagnostics supplies | 0.5% | Lab & specimen |
+| Patient care & hygiene | 0.4% | Diapers, underpads, personal care |
+| Unclassified | 0.5% | needs registry or client lookup |
+| Equipment repairs & services, Other services | <0.1% | |
+
+Shares are from the raw yearly exports and are approximate. `reporting_category` is unchanged, so the medicine scope,
+forecasts and the dashboard Medical / Non-Medical filter do not move.
