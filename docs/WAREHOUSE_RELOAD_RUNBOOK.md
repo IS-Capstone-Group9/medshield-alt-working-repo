@@ -77,7 +77,12 @@ Its table must match live medicine sales; the receipt shows `table_w2_net` = `li
 catalog change, recompute both and update them, as was done on 29 November 2026 (decisions 043–046). The watchlist
 panel shows "unavailable" until they match.
 
-### 7. Verify
+### 7. Data-quality checks
+
+`npx tsx ../outputs/data_quality_20261129/run.ts` rebuilds `data_quality_checks_v1`. Read every `warn` row before
+publishing; see [the check list](../outputs/data_quality_20261129/README.md).
+
+### 8. Verify
 
 ```
 npx tsx ../outputs/area_quality_20261129/smoke_readers.ts      # every dependent reader must print OK
