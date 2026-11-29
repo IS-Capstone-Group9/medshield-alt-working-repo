@@ -60,3 +60,12 @@ Recorded financial sales, not verified unit demand or stock-outs. Generic names 
 Adrian 2026-11-20, not client-confirmed). 28.3% of value (non-medicines and unresolved generics) is outside scope.
 Both windows were already inspected in earlier studies; this is retrospective. The large-order flag is the existing
 ₱500,000-document rule.
+
+
+## Rerun after catalog reclassification — 29 November 2026
+
+Same rules SHA (`769d5506aff8…`), same windows and cells; only the catalog changed (decisions 043–044 promoted
+unclassified medicines and vitamins). Scope: 76.0% of value, 255 ingredients
+(1,533 labels). C1 58.0% vs labels 13.0% — **Fail**; C2 75.9% vs labels
+59.4% — **Pass**; C3 mean_6 WAPE {'erratic': 87.4, 'intermittent': 114.8, 'lumpy': 114.5, 'smooth': 49.9} — **Fail**. Outcomes are unchanged. The warehouse table holds this rerun
+([warehouse_receipt.json](warehouse_receipt.json)); the figures above are the original pre-registered execution.
