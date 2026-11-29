@@ -172,6 +172,8 @@ test('comparison retains sector in inspection and clears stale results on failur
   await page.setViewportSize({width:1440,height:1100})
   await page.locator('#overviewSectorComparison').screenshot({path:testInfo.outputPath('desktop.png')})
   await page.setViewportSize({width:390,height:844})
+  // The fixture has no shell init; apply the mobile drawer state the live shell sets at <=1024px.
+  await page.evaluate(()=>{document.body.dataset.navState='hidden';document.body.classList.add('nav-hidden');for(const a of document.getAnimations())a.finish()})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   await expect(page.locator('.contribution-row[data-sector=Government]')).toBeVisible()
   await page.locator('#overviewSectorComparison').screenshot({path:testInfo.outputPath('mobile.png')})

@@ -159,7 +159,8 @@ and its later evidence for the selected dataset, including subsequent 2026 addit
 
 ## Maintenance rule
 
-The [17 October analytics completion assessment](ANALYTICS_COMPLETION_ASSESSMENT_20261017.md)
+The [29 November rescore](ANALYTICS_COMPLETION_ASSESSMENT_20261129.md) (26/40, 65.0%) supersedes the scores in the
+[17 October analytics completion assessment](ANALYTICS_COMPLETION_ASSESSMENT_20261017.md), which
 defines a proposed 40-checkpoint delivery rubric and evidence/demonstration map.
 Its percentages are planning assessments, not model accuracy or formal original-objective acceptance.
 An [eight-page Word report and verification record](../outputs/analytics_completion_20261017/README.md)

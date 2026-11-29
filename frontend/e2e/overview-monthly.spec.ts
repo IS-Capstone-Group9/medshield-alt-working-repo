@@ -30,7 +30,8 @@ const chartData = (page: Page) => page.evaluate(() => {
 test('Monthly layout: one page title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
   await open(page, 1440)
   await expect(page.locator('#topbar-title')).toHaveText('Overview')
-  await expect(page.locator('#overviewWelcomeHeading')).toHaveClass(/sr-only/)
+  // The topbar title is the single page heading (5c0c09d removed the hidden duplicate).
+  await expect(page.getByRole('heading', { name: 'Overview', exact: true, level: 1 })).toHaveCount(1)
   await expect(page.locator('#ovmStatus')).not.toContainText('ontracts')
   await expect(page.locator('#ovmStatus .ovm-chip')).toHaveText('Candidate data · Approval pending')
   await expect(page.locator('#ovmKpis .ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])

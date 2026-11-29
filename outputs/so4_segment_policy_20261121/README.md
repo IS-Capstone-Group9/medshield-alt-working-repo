@@ -95,3 +95,16 @@ Recorded sales are treated as demand, and lost sales are assumed when stock runs
 supplier records exist (decision 019), so this is a simulation under cited assumption ranges, not measured stock
 performance. The fill rate here is a peso fill rate at ingredient level; the earlier O4 study reported cycle service at
 family level (94.4%), and the two are not comparable. All months were already inspected in earlier studies.
+
+## Post-hoc sensitivity: lead time × shelf life (29 November 2026)
+
+**Not pre-registered.** This does not change any pre-registered verdict. [sensitivity_lead_time.py](sensitivity_lead_time.py) re-runs the replay unchanged except for lead time (7/14/21/30 days, via protection period P = 1 + lead/30) and shelf life (6/12/24 months). Output: [sensitivity_lead_time.json](sensitivity_lead_time.json). The 14-day / 12-month cell reproduces the registered reference exactly (87.0% fill / ₱12.58M stock / 7.8% expired).
+
+| Lead | SINGLE fill / stock / expired (SL 12) | COVER (SL 12) | SEGMENT (SL 12) |
+|---|---|---|---|
+| 7 d | 84.9% / ₱9.88M / 6.3% | 80.8% / ₱8.14M / 5.1% | 65.4% / ₱4.11M / 3.3% |
+| 14 d | 87.0% / ₱12.58M / 7.8% | 80.8% / ₱8.14M / 5.1% | 68.5% / ₱4.96M / 4.1% |
+| 21 d | 88.7% / ₱15.03M / 9.0% | 80.8% / ₱8.14M / 5.1% | 71.2% / ₱5.87M / 5.1% |
+| 30 d | 90.2% / ₱18.11M / 10.4% | 80.8% / ₱8.14M / 5.1% | 74.3% / ₱7.14M / 6.5% |
+
+Across all 12 cells (4 lead times × 3 shelf lives), the fill-rate ordering stays SINGLE > COVER > SEGMENT, and SINGLE always holds the most stock. SINGLE also has the highest expired share in every cell. The trade-off conclusion therefore does not depend on the 14-day or 12-month assumptions. Longer lead times raise SINGLE stock steeply (₱9.9M → ₱18.1M at SL 12). COVER does not change with lead time because it is a fixed two months of demand. Simulated only. There are no stock, lead-time or expiry records, and this is not a purchase instruction.

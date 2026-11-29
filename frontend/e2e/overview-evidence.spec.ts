@@ -299,6 +299,8 @@ test('sales sections retain the shared period, support keyboard navigation and r
   await page.screenshot({path:test.info().outputPath('growth-comparison-desktop.png'),fullPage:true})
   await page.setViewportSize({width:390,height:844})
   await expect(page.locator('[data-sales-growth-detail] #growthChart')).toBeVisible()
+  // The fixture has no shell init; apply the mobile drawer state the live shell sets at <=1024px.
+  await page.evaluate(()=>{document.body.dataset.navState='hidden';document.body.classList.add('nav-hidden');for(const a of document.getAnimations())a.finish()})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   await page.screenshot({path:test.info().outputPath('growth-comparison-mobile.png'),fullPage:true})
   await page.setViewportSize({width:1280,height:900})

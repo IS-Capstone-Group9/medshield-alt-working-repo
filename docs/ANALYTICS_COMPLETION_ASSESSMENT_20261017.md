@@ -1,5 +1,7 @@
 # Analytical delivery completion assessment
 
+> Superseded for scores by the [29 November rescore](ANALYTICS_COMPLETION_ASSESSMENT_20261129.md) (26/40, 65.0%). Kept as the dated record.
+
 17 October 2026, Asia/Manila. Accountable role: Data Analyst, with sequential
 BI interpretation and documentation self-review. Prepared at the user's request
 for percentage progress by descriptive, diagnostic, predictive and prescriptive

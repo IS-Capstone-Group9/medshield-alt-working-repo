@@ -48,7 +48,9 @@ for (const width of [1440, 1024, 824, 390]) {
     }))
     const cards = await measureCards()
     expect(cards.every(card => card.x >= 0 && card.right <= width)).toBe(true)
-    expect(cards.every(card => card.padding === '16px')).toBe(true)
+    // Cards follow the --overview-inset token: 20px, or 16px at max-width 600px.
+    const inset = width <= 600 ? '16px' : '20px'
+    expect(cards.every(card => card.padding === inset)).toBe(true)
     const grid = page.locator('#overviewAnalyticsSections')
     await expect(grid).toHaveCSS('align-items', 'start')
     await expect(grid).toHaveCSS('gap', '16px')

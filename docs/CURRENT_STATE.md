@@ -1,5 +1,16 @@
 # MedShield Current State
 
+## Objective closeout workarounds, prospective scorer and analytics rescore — 29 November 2026
+
+Defense-week closeout. The client will load October 2026 onward after turnover, so prospective accuracy is a post-turnover step.
+- **Prospective scorer:** `scripts/score_frozen_forecasts.py` scores the 29 frozen September-cutoff targets ([packet](../outputs/frozen_forecasts_20261127/README.md), SHA-256 `a4d0d39d…`) once actuals arrive. It refuses to run if the hash fails and keeps targets without actuals as PENDING. Tests 4/4.
+- **SO4 sensitivity (post-hoc):** lead time 7–30 days × shelf life 6–24 months. The policy ordering holds in 12/12 cells, and the 14-day / 12-month cell reproduces the registered 87.0% / ₱12.58M / 7.8% ([README](../outputs/so4_segment_policy_20261121/README.md#post-hoc-sensitivity-lead-time--shelf-life-29-november-2026)).
+- **Rescore:** [analytics completion 26/40 = 65.0%](ANALYTICS_COMPLETION_ASSESSMENT_20261129.md) (was 57.5%). G8, F7 and F8 are newly earned. The 14 open checkpoints need client data, reviewers or post-turnover time.
+- **Overview e2e:** six stale cases repaired. The fixture now applies the mobile drawer state, padding follows `--overview-inset`, and the topbar title is the single h1. The Overview set has 47 passed, 7 skipped and 0 failed. No product code changed.
+- **Docs:** `OBJECTIVE_EVALUATION_TABLE.md` drops the removed Growth Scenario from SO4 and cites 782 backend tests.
+
+Not run: production build (`next dev` running), live Databricks, full backend suite. Open before the defense: client walkthrough/SUS, NVDA pass, hosted deployment.
+
 ## 16-province NASA POWER weather & disease seasonal calendar wired into Regional Health Market — 29 November 2026
 
 Extended the **Regional Health Market** card (decision 040) with full 16-province **disease- and weather-informed planning** context (decisions 012, 017, 033 — never sales forecast inputs):
