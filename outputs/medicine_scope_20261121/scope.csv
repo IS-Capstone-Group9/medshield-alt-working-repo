@@ -1,7 +1,7 @@
 part,net_php_2020_2026,share_pct
-Medicines (kept),355944717.95,69.3
-Excluded: Not a medicine: medical_supply,63185739.65,12.3
-Excluded: Not a medicine: non_medical,38130075.42,7.42
-Excluded: Not a medicine: unclassified,31919025.85,6.21
-Excluded: Not a medicine: medical_equipment,12251629.65,2.39
-"Excluded: Medicine label, generic not identified",12210999.9,2.38
+Medicines (kept),374329216.25,72.88
+Excluded: Not a medicine: medical_supply,66804212.13,13.01
+Excluded: Not a medicine: non_medical,37750451.44,7.35
+"Excluded: Medicine label, generic not identified",17439612.4,3.4
+Excluded: Not a medicine: medical_equipment,12320424.65,2.4
+Excluded: Not a medicine: unclassified,4998271.55,0.97
