@@ -468,6 +468,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Equivalent-product groups — 30 November 2026
+
+[Decision 058](DECISIONS.md#058-equivalent-product-groups-in-the-catalog-and-warehouse) and [report](../outputs/equivalent_products_20261130/README.md): 509 medicine labels in 291 equivalent-product groups (same generic, strength, form; brands kept), 102 with several labels selling, ₱113.66M. Warehouse table `dim_equivalent_product_v1`; job run 232839798915835 passed.
+
 ## Warehouse refresh job — 30 November 2026
 
 [Decision 057](DECISIONS.md#057-warehouse-layer-rebuilt-by-one-databricks-job-on-gold-v1): Databricks job `medshield-warehouse-refresh` (1086024686425733) verifies Gold v1 and rebuilds the area and catalog references, `dim_product_v1`, `mart_business_category_monthly_v1` and `data_quality_checks_v1`; run 758035642541790 passed all six tasks. The area view SQL reads Gold v1. [Runbook](WAREHOUSE_RELOAD_RUNBOOK.md) rewritten around the job. Business-category shares in the mart: Medicines 59.40%, Hospital & surgical supplies 10.87%, Vaccines & biologics 10.79%.

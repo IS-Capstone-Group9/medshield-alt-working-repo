@@ -1,5 +1,5 @@
 # Databricks notebook source
-"""Product dimension and business-category mart on reviewed-category Gold v1 (decisions 045, 055).
+"""Product dimension, equivalent-product groups and business-category mart on Gold v1 (decisions 045, 055, 058).
 
 Adds two derived tables; the release-bound marts (release_<id>_*) are not touched:
   dim_product_v1                     one row per Gold v1 product label with its catalog attributes and sales span
@@ -37,11 +37,23 @@ spark.sql(f"""CREATE OR REPLACE TABLE {W}.dim_product_v1
     c.generic_inn, c.atc_code, c.atc_level1, c.atc_level3, c.therapeutic_group, c.product_subcategory,
     COALESCE(c.business_category, 'Not in catalog') AS business_category, c.business_subcategory,
     c.generic_evidence_tier, c.status AS catalog_status,
+    c.equivalent_group_key, c.equivalent_group_name, CAST(c.equivalent_group_size AS INT) AS equivalent_group_size,
     MIN(f.date_delivered) AS first_sold, MAX(f.date_delivered) AS last_sold, COUNT(*) AS lines,
     SUM(CASE WHEN f.is_net_sales_technically_eligible THEN f.net_sales END) AS net_sales_eligible
   FROM {GOLD_V1} VERSION AS OF 0 f LEFT JOIN {CATALOG} c ON c.product_label = f.normalized_product
   GROUP BY f.product_key, f.normalized_product, f.product_category, c.generic_inn, c.atc_code, c.atc_level1, c.atc_level3,
-    c.therapeutic_group, c.product_subcategory, c.business_category, c.business_subcategory, c.generic_evidence_tier, c.status""")
+    c.therapeutic_group, c.product_subcategory, c.business_category, c.business_subcategory, c.generic_evidence_tier, c.status,
+    c.equivalent_group_key, c.equivalent_group_name, c.equivalent_group_size""")
+
+# Equivalent-product groups (decision 058): same generic, strength and form; brands stay separate labels.
+spark.sql(f"""CREATE OR REPLACE TABLE {W}.dim_equivalent_product_v1
+  COMMENT 'Equivalent-product groups on Gold v1 (decision 058): same generic, strength and dosage form; every label kept.' AS
+  SELECT equivalent_group_key, equivalent_group_name, FIRST(generic_inn) AS generic_inn, FIRST(therapeutic_group) AS therapeutic_group,
+    MAX(equivalent_group_size) AS labels_in_catalog, COUNT(*) AS labels_sold,
+    SUM(net_sales_eligible) AS net_sales_eligible, MIN(first_sold) AS first_sold, MAX(last_sold) AS last_sold,
+    MAX_BY(product_label, COALESCE(net_sales_eligible, 0)) AS top_label
+  FROM {W}.dim_product_v1 WHERE equivalent_group_key IS NOT NULL
+  GROUP BY equivalent_group_key, equivalent_group_name""")
 
 spark.sql(f"""CREATE OR REPLACE TABLE {W}.mart_business_category_monthly_v1
   COMMENT 'Monthly sales by business category and subcategory on Gold v1, with routine / large-order split (decisions 045, 055).' AS
@@ -74,6 +86,9 @@ bad_months = one(f"""SELECT COUNT(*) AS n FROM (
     FROM {GOLD_V1} VERSION AS OF 0 GROUP BY 1) a
   FULL JOIN (SELECT calendar_month AS m, SUM(net_sales) AS s FROM {W}.mart_business_category_monthly_v1 GROUP BY 1) b USING (m)
   WHERE a.g IS NULL OR b.s IS NULL OR ROUND(a.g, 2) <> ROUND(b.s, 2)""")
+eq = one(f"""SELECT COUNT(*) AS groups, COUNT_IF(labels_sold > 1) AS multi_sold, SUM(labels_sold) AS labels,
+                    (SELECT SUM(net_sales_eligible) FROM {W}.dim_product_v1 WHERE equivalent_group_key IS NOT NULL) AS dim_net,
+                    SUM(net_sales_eligible) AS net FROM {W}.dim_equivalent_product_v1""")
 shares = [r.asDict() for r in spark.sql(f"""SELECT business_category, ROUND(100 * SUM(net_sales) / SUM(SUM(net_sales)) OVER (), 2) AS share_pct
                                           FROM {W}.mart_business_category_monthly_v1 GROUP BY 1 ORDER BY 2 DESC""").collect()]
 checks = {
@@ -82,10 +97,13 @@ checks = {
     'mart_net_equals_gold_v1': round(mart['net'], 2) == round(gold['net'], 2),
     'routine_plus_large_equals_net': round(mart['split_net'], 2) == round(mart['net'], 2),
     'every_month_reconciles': bad_months['n'] == 0,
+    'equivalent_groups_equal_grouped_labels': round(eq['net'] or 0, 2) == round(eq['dim_net'] or 0, 2),
 }
 receipt = {'notebook': '10_product_marts', 'gold_v1_labels': gold['labels'], 'gold_v1_product_keys': gold['keys'],
            'gold_v1_eligible_net': str(gold['net']), 'business_categories': mart['categories'],
            'business_category_shares_pct': {r['business_category']: float(r['share_pct']) for r in shares},
+           'equivalent_groups_sold': eq['groups'], 'equivalent_groups_with_several_labels_sold': eq['multi_sold'],
+           'labels_in_sold_groups': eq['labels'], 'equivalent_group_net': str(eq['net']),
            'checks': checks, 'pass': all(checks.values())}
 print(json.dumps(receipt, indent=1))
 require(receipt['pass'], 'Product mart checks failed: ' + json.dumps(checks))

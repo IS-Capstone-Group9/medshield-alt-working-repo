@@ -822,3 +822,16 @@ are unchanged. `reference_generic_v2` keeps 10 years of Delta history because Go
 **Evidence:** job run 758035642541790 passed all six tasks; Gold v1 still has only Delta version 0; views and marts equal
 Gold v1 (40,171 rows, ₱638,015,351.53) in total and in every month; data quality 7 pass, 3 accepted warnings, 5 info.
 Bronze, Silver v0, Gold v0 and Gold v1 are not modified.
+
+## 058. Equivalent-product groups in the catalog and warehouse
+
+**Decision (30 November 2026, Adrian):** medicine labels with the same generic, strength and dosage form form an
+equivalent-product group (`equivalent_group_key`, `_name`, `_size` in `catalog_standardized_v2.csv`;
+`outputs/equivalent_products_20261130/build.py`). Every label and brand is kept; nothing is merged away. Labels missing
+any of the three fields get no group, and forms are not guessed. The warehouse job builds `dim_equivalent_product_v1` and
+adds the group to `dim_product_v1`.
+
+**Result:** 509 labels in 291 groups (102 with several labels selling, 320 labels), ₱113.66M of net sales. Labels in a
+top-50 group rank a median of 256 places lower on their own, so label rankings understate brand-split products. Job run
+232839798915835 passed. Limits: 2,215 medicines lack a dosage form; salbutamol 1MG/ML is recorded as "injection" (should
+be nebule). Categories are unchanged, so Gold v1 is unaffected.

@@ -1,9 +1,9 @@
 {
   "job_id": 1086024686425733,
-  "run_id": 758035642541790,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/758035642541790",
+  "run_id": 232839798915835,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/232839798915835",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T15:45:21.681Z",
+  "finished_at": "2026-11-29T15:51:56.546Z",
   "tasks": [
     {
       "task": "classify_silver_v1",
@@ -27,13 +27,13 @@
       "task": "reference_catalog",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"07_reference_catalog\", \"catalog_sha256\": \"df9f8c9d487cb0e7df1ab496ceec7691902393c99683fb1163b22f7496189464\", \"catalog_rows\": 5717, \"gold_v1_rows\": 40171, \"gold_v1_labels\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"net_share_with_generic_pct\": 75.9, \"net_share_with_atc_pct\": 75.8, \"checks\": {\"table_rows_equal_csv\": true, \"every_gold_label_in_catalog\": true, \"view_rows_equal_gold_v1\": true, \"view_net_equals_gold_v1\": true, \"view_category_equals_catalog\": true, \"pinned_catalog_version_readable\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"07_reference_catalog\", \"catalog_sha256\": \"4e71e3876a54e20ae2665e77f395180fa2a565632a962bdd3c1a0287613f0f41\", \"catalog_rows\": 5717, \"gold_v1_rows\": 40171, \"gold_v1_labels\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"net_share_with_generic_pct\": 75.9, \"net_share_with_atc_pct\": 75.8, \"checks\": {\"table_rows_equal_csv\": true, \"every_gold_label_in_catalog\": true, \"view_rows_equal_gold_v1\": true, \"view_net_equals_gold_v1\": true, \"view_category_equals_catalog\": true, \"pinned_catalog_version_readable\": true}, \"pass\": true}"
     },
     {
       "task": "product_marts",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_product_keys\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"business_categories\": 13, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 59.4, \"Hospital & surgical supplies\": 10.87, \"Vaccines & biologics\": 10.79, \"Non-medical goods\": 5.96, \"Vitamins & supplements\": 5.27, \"Medical equipment & devices\": 2.28, \"IV fluids & electrolytes\": 2.25, \"Antiseptics & infection control\": 1.46, \"Unclassified\": 0.85, \"Laboratory & diagnostics supplies\": 0.43, \"Patient care & hygiene\": 0.4, \"Equipment repairs & services\": 0.03, \"Other services\": 0.0}, \"checks\": {\"one_dim_row_per_label\": true, \"dim_net_equals_gold_v1\": true, \"mart_net_equals_gold_v1\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_product_keys\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"business_categories\": 13, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 59.4, \"Hospital & surgical supplies\": 10.87, \"Vaccines & biologics\": 10.79, \"Non-medical goods\": 5.96, \"Vitamins & supplements\": 5.27, \"Medical equipment & devices\": 2.28, \"IV fluids & electrolytes\": 2.25, \"Antiseptics & infection control\": 1.46, \"Unclassified\": 0.85, \"Laboratory & diagnostics supplies\": 0.43, \"Patient care & hygiene\": 0.4, \"Equipment repairs & services\": 0.03, \"Other services\": 0.0}, \"equivalent_groups_sold\": 291, \"equivalent_groups_with_several_labels_sold\": 102, \"labels_in_sold_groups\": 509, \"equivalent_group_net\": \"113660709.480000\", \"checks\": {\"one_dim_row_per_label\": true, \"dim_net_equals_gold_v1\": true, \"mart_net_equals_gold_v1\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles\": true, \"equivalent_groups_equal_grouped_labels\": true}, \"pass\": true}"
     },
     {
       "task": "data_quality",
