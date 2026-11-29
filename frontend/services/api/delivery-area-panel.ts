@@ -1,5 +1,6 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
+import {areaDisplayName} from './area-names'
 import {DELIVERY_AREAS,CAVITE_ROLLUP,validDeliveryAreaData,deliveryAreaView,deliveryAreaCsv,deliveryAreaOverview,deliveryAreaCoverageCsv,type DeliveryAreaData} from './delivery-area-model'
 
 const pesos=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'})
@@ -48,7 +49,7 @@ export function installDeliveryAreaPanel(root:HTMLElement){
   const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#deliveryArea'+id)!
   const area=el<HTMLSelectElement>(''),peer=el<HTMLSelectElement>('Peer'),year=el<HTMLSelectElement>('Year'),base=el<HTMLSelectElement>('Base'),end=el<HTMLSelectElement>('End'),download=el<HTMLButtonElement>('Export')
   const period=el<HTMLSelectElement>('Period'),start=el<HTMLSelectElement>('Start'),reload=el<HTMLButtonElement>('Reload')
-  for(const select of [area,peer])for(const label of [...DELIVERY_AREAS,CAVITE_ROLLUP])select.add(new Option(label===CAVITE_ROLLUP?'Cavite province (Cavite + Lower Cavite)':label,label))
+  for(const select of [area,peer])for(const label of [...DELIVERY_AREAS,CAVITE_ROLLUP])select.add(new Option(label===CAVITE_ROLLUP?'Cavite province (Cavite + Lower Cavite)':areaDisplayName(label),label))
   area.value='QUEZON';peer.value='BATANGAS'
   for(const select of [start,end])for(let m=1;m<=12;m++)select.add(new Option(monthLabel(m),String(m)))
   type StlPoint={period:string;observed_net_sales_php:string;trend_php:number;seasonal_php:number;residual_php:number;segment_start:string;segment_end:string}
@@ -87,7 +88,8 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     el('EndLabel').textContent=period.value==='month'?'Month':range?'To month':'Through month'
     const months=v.startMonth===v.endMonth?monthLabel(v.endMonth):monthLabel(v.startMonth)+'–'+monthLabel(v.endMonth)
     const scope=history?'Full recorded history':months+' '+v.year
-    const selection=area.value===peer.value?area.value:area.value+' vs '+peer.value
+    const shown=(v:string)=>v===CAVITE_ROLLUP?'Cavite province':areaDisplayName(v)
+    const selection=area.value===peer.value?shown(area.value):shown(area.value)+' vs '+shown(peer.value)
     const comparison=history||!base.value?scope:`${scope} vs ${months} ${base.value}`
     el('Selection').textContent=`${selection} · ${comparison} · All buyers`
     const overview=deliveryAreaOverview(data,v.year,v.baseYear,v.endMonth,v.startMonth)
