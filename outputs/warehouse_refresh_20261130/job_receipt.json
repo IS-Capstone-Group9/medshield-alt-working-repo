@@ -1,15 +1,15 @@
 {
   "job_id": 1086024686425733,
-  "run_id": 945885360563462,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/945885360563462",
+  "run_id": 383807994389830,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/383807994389830",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T15:56:54.064Z",
+  "finished_at": "2026-11-29T16:11:48.655Z",
   "tasks": [
     {
       "task": "dq_followups",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"11_dq_followups\", \"unpriced\": {\"lines\": 884, \"receipts\": 122, \"unpriced_receipts\": 112, \"unpriced_lines\": 220, \"unpriced_cost\": \"926719.260000\", \"lines_2023\": 716, \"receipts_2023\": 21}, \"uom_inconsistent\": {\"products\": 215, \"outlier_lines\": 370, \"outlier_net_sales\": \"6112547.420000\"}, \"brand_lookup\": {\"labels\": 805, \"net_sales\": \"23633603.160000\", \"labels_for_half_of_value\": 45, \"labels_for_80pct_of_value\": 181}, \"checks\": {\"unpriced_lines_equal_gold_missing\": true, \"uom_table_not_empty_or_explained\": true, \"brand_lookup_ranked\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"11_dq_followups\", \"unpriced\": {\"lines\": 884, \"receipts\": 122, \"unpriced_receipts\": 112, \"unpriced_lines\": 220, \"unpriced_cost\": \"926719.260000\", \"lines_2023\": 716, \"receipts_2023\": 21}, \"uom_inconsistent\": {\"products\": 215, \"outlier_lines\": 370, \"outlier_net_sales\": \"6112547.420000\"}, \"brand_lookup\": {\"labels\": 791, \"net_sales\": \"20678790.670000\", \"labels_for_half_of_value\": 49, \"labels_for_80pct_of_value\": 187}, \"checks\": {\"unpriced_lines_equal_gold_missing\": true, \"uom_table_not_empty_or_explained\": true, \"brand_lookup_ranked\": true}, \"pass\": true}"
     },
     {
       "task": "classify_silver_v1",
@@ -33,19 +33,19 @@
       "task": "reference_catalog",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"07_reference_catalog\", \"catalog_sha256\": \"4e71e3876a54e20ae2665e77f395180fa2a565632a962bdd3c1a0287613f0f41\", \"catalog_rows\": 5717, \"gold_v1_rows\": 40171, \"gold_v1_labels\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"net_share_with_generic_pct\": 75.9, \"net_share_with_atc_pct\": 75.8, \"checks\": {\"table_rows_equal_csv\": true, \"every_gold_label_in_catalog\": true, \"view_rows_equal_gold_v1\": true, \"view_net_equals_gold_v1\": true, \"view_category_equals_catalog\": true, \"pinned_catalog_version_readable\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"07_reference_catalog\", \"catalog_sha256\": \"dd892534fa978c50492ee024d6cd731a01c9f54225d6d30b5d2c85c7ef33ecac\", \"catalog_rows\": 5717, \"gold_v1_rows\": 40171, \"gold_v1_labels\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"net_share_with_generic_pct\": 76.4, \"net_share_with_atc_pct\": 76.2, \"checks\": {\"table_rows_equal_csv\": true, \"every_gold_label_in_catalog\": true, \"view_rows_equal_gold_v1\": true, \"view_net_equals_gold_v1\": true, \"view_category_equals_catalog\": true, \"pinned_catalog_version_readable\": true}, \"pass\": true}"
     },
     {
       "task": "product_marts",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_product_keys\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"business_categories\": 13, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 59.4, \"Hospital & surgical supplies\": 10.87, \"Vaccines & biologics\": 10.79, \"Non-medical goods\": 5.96, \"Vitamins & supplements\": 5.27, \"Medical equipment & devices\": 2.28, \"IV fluids & electrolytes\": 2.25, \"Antiseptics & infection control\": 1.46, \"Unclassified\": 0.85, \"Laboratory & diagnostics supplies\": 0.43, \"Patient care & hygiene\": 0.4, \"Equipment repairs & services\": 0.03, \"Other services\": 0.0}, \"equivalent_groups_sold\": 291, \"equivalent_groups_with_several_labels_sold\": 102, \"labels_in_sold_groups\": 509, \"equivalent_group_net\": \"113660709.480000\", \"checks\": {\"one_dim_row_per_label\": true, \"dim_net_equals_gold_v1\": true, \"mart_net_equals_gold_v1\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles\": true, \"equivalent_groups_equal_grouped_labels\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_product_keys\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"business_categories\": 13, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 59.14, \"Vaccines & biologics\": 10.91, \"Hospital & surgical supplies\": 10.87, \"Non-medical goods\": 5.96, \"Vitamins & supplements\": 5.4, \"Medical equipment & devices\": 2.28, \"IV fluids & electrolytes\": 2.25, \"Antiseptics & infection control\": 1.46, \"Unclassified\": 0.85, \"Laboratory & diagnostics supplies\": 0.43, \"Patient care & hygiene\": 0.4, \"Equipment repairs & services\": 0.03, \"Other services\": 0.0}, \"core_medical\": {\"rows\": 38271, \"labels\": 4779, \"eligible_net\": \"599327602.430000\", \"share_pct\": 93.94}, \"non_core\": {\"labels\": 914, \"eligible_net\": \"38687749.100000\"}, \"equivalent_groups_sold\": 291, \"equivalent_groups_with_several_labels_sold\": 103, \"labels_in_sold_groups\": 512, \"equivalent_group_net\": \"113947382.480000\", \"checks\": {\"one_dim_row_per_label\": true, \"dim_net_equals_gold_v1\": true, \"mart_net_equals_gold_v1\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles\": true, \"equivalent_groups_equal_grouped_labels\": true, \"core_plus_non_core_equals_gold_v1\": true}, \"pass\": true}"
     },
     {
       "task": "data_quality",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"09_data_quality\", \"checks\": 15, \"by_status\": {\"warn\": 3, \"pass\": 7, \"info\": 5}, \"warnings\": [{\"check_id\": \"C01\", \"status\": \"warn\", \"records\": 885, \"share_of_abs_net_pct\": \"0.003\", \"share_of_rows_pct\": \"2.203\", \"description\": \"Rows not eligible for net sales\"}, {\"check_id\": \"C02\", \"status\": \"warn\", \"records\": 884, \"share_of_abs_net_pct\": \"0.0\", \"share_of_rows_pct\": \"2.201\", \"description\": \"Lines with missing net sales\"}, {\"check_id\": \"C11\", \"status\": \"warn\", \"records\": 2305, \"share_of_abs_net_pct\": \"2.916\", \"share_of_rows_pct\": \"5.738\", \"description\": \"Medicine lines without an identified generic\"}], \"unaccepted_warnings\": [], \"pass\": true}"
+      "output": "{\"notebook\": \"09_data_quality\", \"checks\": 15, \"by_status\": {\"warn\": 3, \"pass\": 7, \"info\": 5}, \"warnings\": [{\"check_id\": \"C01\", \"status\": \"warn\", \"records\": 885, \"share_of_abs_net_pct\": \"0.003\", \"share_of_rows_pct\": \"2.203\", \"description\": \"Rows not eligible for net sales\"}, {\"check_id\": \"C02\", \"status\": \"warn\", \"records\": 884, \"share_of_abs_net_pct\": \"0.0\", \"share_of_rows_pct\": \"2.201\", \"description\": \"Lines with missing net sales\"}, {\"check_id\": \"C11\", \"status\": \"warn\", \"records\": 2200, \"share_of_abs_net_pct\": \"2.455\", \"share_of_rows_pct\": \"5.477\", \"description\": \"Medicine lines without an identified generic\"}], \"unaccepted_warnings\": [], \"pass\": true}"
     }
   ]
 }

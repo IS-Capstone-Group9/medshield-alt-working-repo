@@ -38,12 +38,19 @@ spark.sql(f"""CREATE OR REPLACE TABLE {W}.dim_product_v1
     COALESCE(c.business_category, 'Not in catalog') AS business_category, c.business_subcategory,
     c.generic_evidence_tier, c.status AS catalog_status,
     c.equivalent_group_key, c.equivalent_group_name, CAST(c.equivalent_group_size AS INT) AS equivalent_group_size,
+    CASE WHEN f.product_category = 'non_medical' THEN 'non_core' ELSE 'core_medical' END AS analysis_scope,
     MIN(f.date_delivered) AS first_sold, MAX(f.date_delivered) AS last_sold, COUNT(*) AS lines,
     SUM(CASE WHEN f.is_net_sales_technically_eligible THEN f.net_sales END) AS net_sales_eligible
   FROM {GOLD_V1} VERSION AS OF 0 f LEFT JOIN {CATALOG} c ON c.product_label = f.normalized_product
   GROUP BY f.product_key, f.normalized_product, f.product_category, c.generic_inn, c.atc_code, c.atc_level1, c.atc_level3,
     c.therapeutic_group, c.product_subcategory, c.business_category, c.business_subcategory, c.generic_evidence_tier, c.status,
     c.equivalent_group_key, c.equivalent_group_name, c.equivalent_group_size""")
+
+# Analysis scope (decision 061): non-medical items stay in Gold and in revenue totals but are excluded from the core
+# analytical view used for product, medicine and planning analysis. Unclassified items stay in the core (they may be medicines).
+spark.sql(f"""CREATE OR REPLACE VIEW {W}.vw_itemized_core_medical_v1
+  COMMENT 'Itemized Gold v1 without non-medical items (decision 061): the default view for product, medicine and planning analysis. Company revenue totals use vw_itemized_generic_v2.' AS
+  SELECT * FROM {W}.vw_itemized_generic_v2 WHERE product_category <> 'non_medical'""")
 
 # Equivalent-product groups (decision 058): same generic, strength and form; brands stay separate labels.
 spark.sql(f"""CREATE OR REPLACE TABLE {W}.dim_equivalent_product_v1
@@ -89,6 +96,9 @@ bad_months = one(f"""SELECT COUNT(*) AS n FROM (
 eq = one(f"""SELECT COUNT(*) AS groups, COUNT_IF(labels_sold > 1) AS multi_sold, SUM(labels_sold) AS labels,
                     (SELECT SUM(net_sales_eligible) FROM {W}.dim_product_v1 WHERE equivalent_group_key IS NOT NULL) AS dim_net,
                     SUM(net_sales_eligible) AS net FROM {W}.dim_equivalent_product_v1""")
+scope = one(f"""SELECT SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS core_net, COUNT(*) AS core_rows,
+                        COUNT(DISTINCT normalized_product) AS core_labels FROM {W}.vw_itemized_core_medical_v1""")
+noncore = one(f"""SELECT SUM(net_sales_eligible) AS net, COUNT(*) AS labels FROM {W}.dim_product_v1 WHERE analysis_scope = 'non_core'""")
 shares = [r.asDict() for r in spark.sql(f"""SELECT business_category, ROUND(100 * SUM(net_sales) / SUM(SUM(net_sales)) OVER (), 2) AS share_pct
                                           FROM {W}.mart_business_category_monthly_v1 GROUP BY 1 ORDER BY 2 DESC""").collect()]
 checks = {
@@ -98,10 +108,14 @@ checks = {
     'routine_plus_large_equals_net': round(mart['split_net'], 2) == round(mart['net'], 2),
     'every_month_reconciles': bad_months['n'] == 0,
     'equivalent_groups_equal_grouped_labels': round(eq['net'] or 0, 2) == round(eq['dim_net'] or 0, 2),
+    'core_plus_non_core_equals_gold_v1': round((scope['core_net'] or 0) + (noncore['net'] or 0), 2) == round(gold['net'], 2),
 }
 receipt = {'notebook': '10_product_marts', 'gold_v1_labels': gold['labels'], 'gold_v1_product_keys': gold['keys'],
            'gold_v1_eligible_net': str(gold['net']), 'business_categories': mart['categories'],
            'business_category_shares_pct': {r['business_category']: float(r['share_pct']) for r in shares},
+           'core_medical': {'rows': scope['core_rows'], 'labels': scope['core_labels'], 'eligible_net': str(scope['core_net']),
+                            'share_pct': round(100 * float(scope['core_net']) / float(gold['net']), 2)},
+           'non_core': {'labels': noncore['labels'], 'eligible_net': str(noncore['net'])},
            'equivalent_groups_sold': eq['groups'], 'equivalent_groups_with_several_labels_sold': eq['multi_sold'],
            'labels_in_sold_groups': eq['labels'], 'equivalent_group_net': str(eq['net']),
            'checks': checks, 'pass': all(checks.values())}

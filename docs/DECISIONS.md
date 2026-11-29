@@ -848,3 +848,27 @@ work) and `dq_brand_lookup_v1` (medicine and unclassified labels without a gener
 unpriced deliveries for the client to confirm. 215 products show unit-of-measure mixes (370 lines, ₱6.11M). 805 labels
 lack a generic (₱23.63M); 45 cover half the value and 181 cover 80%. These Gold-based figures supersede the raw-file
 lookup sheet (812 labels, ₱16.5M).
+
+## 060. Second round of brand identifications (top-45 lookup)
+
+**Decision (30 November 2026, Adrian):** of the 45 highest-value labels without a generic (`dq_brand_lookup_v1`), 14
+medicine labels get a researcher-proposed generic and ATC from internal evidence (8 high confidence, e.g. XOPRAZOLE =
+omeprazole, CEPROTRON 500MG TAB = ciprofloxacin, GENVAC-PEPIA = hepatitis B vaccine; 6 medium, e.g. OSCIVIT = calcium +
+vitamin D). Status reads "awaiting owner verification" until verified as in decision 052. Three category changes
+(OMERLIFE and SCILIN 30 to medicine, MARINE 3/4 to non-medical) are deferred to the next classification release because
+Gold v1 is create-only; 28 labels stay unresolved for the client
+(`outputs/client_requests_20261130/brand_ids_20261130.csv`). No category changed, so Gold v1 stays valid; generic
+coverage rises to 76.4% of net sales.
+
+## 061. Non-medical items excluded from the core analytical view
+
+**Decision (30 November 2026, Adrian):** non-medical items (rice, groceries, coffee, jackets, tarpaulins, office supplies
+and similar; `reporting_category = non_medical`) are excluded from product, medicine and planning analysis through
+`workspace.medshield_warehouse.vw_itemized_core_medical_v1` and the `analysis_scope` column of `dim_product_v1`. They
+are **not deleted**: Gold keeps them, and company revenue totals still include them, because they are real sales and
+removing them would break reconciliation to the source workbooks. Unclassified items stay in the core view because some
+may be medicines.
+
+**Result (job run 383807994389830):** core view 4,779 labels, ₱599.33M (93.94% of eligible net sales); excluded 914
+labels, ₱38.69M. Core plus excluded equals Gold v1. The dashboard gateway does not read the core view yet (no backend
+change in this step).

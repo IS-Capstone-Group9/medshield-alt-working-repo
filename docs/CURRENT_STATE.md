@@ -468,6 +468,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Core medical view and brand round 2 — 30 November 2026
+
+[Decision 061](DECISIONS.md#061-non-medical-items-excluded-from-the-core-analytical-view): `vw_itemized_core_medical_v1` excludes non-medical items (914 labels, ₱38.69M) from analysis without deleting them; core = ₱599.33M (93.94%). [Decision 060](DECISIONS.md#060-second-round-of-brand-identifications-top-45-lookup): 14 more generics proposed (awaiting verification), 3 category changes deferred to the next classification release. Client request for 112 possibly unpriced receipts prepared in `outputs/client_requests_20261130/` (not yet sent).
+
 ## Data-quality follow-ups — 30 November 2026
 
 [Decision 059](DECISIONS.md#059-data-quality-follow-up-tables-in-the-warehouse): job task `dq_followups` builds `dq_unpriced_receipts_v1` (112 receipts, 220 lines, ₱0.93M at cost to confirm with the client), `dq_uom_inconsistent_products_v1` (215 products) and `dq_brand_lookup_v1` (805 labels, ₱23.63M; 45 cover half). Job run 945885360563462 passed all seven tasks.
