@@ -696,6 +696,22 @@ request. Labels missing from the catalog are returned as `Not in catalog`, never
 `years[]`, each with categories, shares and subcategories. Failures return 503 `PRODUCT_CATEGORIES_UNAVAILABLE` with no
 substitute values. Researcher-assigned classification; no forecast or procurement approval.
 
+Authenticated `GET /api/sales/business-category-analytics` (30 November 2026, decisions 064–065) accepts no query
+parameters (400). It reads `workspace.medshield_warehouse.mart_business_category_monthly_v1`, reconciles every calendar
+year to pinned itemized Gold v2 to the cent in the same request, and asserts `routine_net_sales + large_order_net_sales
+= net_sales` on every row. Returns Gold v2 `scope_summary`, `all_years` and `years[]` category breakdowns (with
+zero-denominator gross margins returned as `null`), matched-period YoY `diagnostic_yoy` driver decomposition (routine
+vs large-order deltas and margin point shifts with exact additive reconciliation), and last-12-month
+`prescriptive_posture` planning guidance. Failures return 503 `BUSINESS_CATEGORY_ANALYTICS_UNAVAILABLE` with no
+substitute values. Candidate planning context only; `forecast_approved: false`, `procurement_approved: false`.
+
+Authenticated `GET /api/sales/category-forecasts` (30 November 2026, decision 066) accepts no query parameters (400). It
+reads `workspace.medshield_warehouse.forecast_business_category_v1` (reference `mean_6` on routine sales under ₱500,000,
+2024–2026 one-month-ahead backtest), validates metadata and rules SHA consistency, and separates `with_peso_forecast`
+series (WAPE ≤ 50%) from `irregular_series` (no peso forecast published). Failures return 503
+`CATEGORY_FORECASTS_UNAVAILABLE` with no substitute values. Candidate planning figures only; `forecast_approved: false`,
+`procurement_approved: false`.
+
 Authenticated `GET /api/sales/product-planning` (29 November 2026, decision 048) accepts no query parameters (400). It
 reads `product_review_flags_v1`, `product_sell_outlook_v1`, `ingredient_routine_forecast_v1` and
 `product_planning_summary_v1` in `workspace.medshield_warehouse` and checks counts and rules SHA against the stored

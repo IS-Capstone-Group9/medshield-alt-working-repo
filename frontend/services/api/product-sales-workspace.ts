@@ -300,9 +300,10 @@ export function installProductPageLayout(root: HTMLElement) {
     if (review.previousElementSibling?.id !== 'productAnalyticalLayout') overview.append(review)
     move('#productCommercialDetails', overview)
     move('#pcPanel', overview)
+    move('#bizTaxonomyPanel', overview)
     move('#productLookupDetails', explorer); move('#productIngredientDetails', explorer); move('#caCatalogContext', explorer); move('#caAreaProductsContext', explorer); move('#productConcentrationDetails', explorer)
     move('#productIngredientResearchDetails', studyEvidence); move('#productPatternsDetails', studyEvidence); move('#productResearchDetails', studies); move('#planPanel', studies)
-    order(overview, [overview.querySelector('.pp-intro'), kpis, guide, page.querySelector('#productAnalyticalLayout'), page.querySelector('#pcPanel'), review, page.querySelector('#productCommercialDetails')])
+    order(overview, [overview.querySelector('.pp-intro'), kpis, guide, page.querySelector('#productAnalyticalLayout'), page.querySelector('#pcPanel'), page.querySelector('#bizTaxonomyPanel'), review, page.querySelector('#productCommercialDetails')])
     order(explorer, [explorer.querySelector('.pp-intro'), ...['#productLookupDetails', '#productIngredientDetails', '#caCatalogContext', '#caAreaProductsContext', '#productConcentrationDetails'].map(selector => page.querySelector<HTMLElement>(selector))])
     order(studies, [studies.querySelector('.pp-intro'), planning, page.querySelector('#planPanel'), studyEvidence, page.querySelector('#productResearchDetails')])
     for (const [selector, label] of [['#productConcentrationDetails > summary', 'More about sales groups'], ['#productResearchDetails > summary', 'How sales grouping was tested'], ['#caCatalog > h2', 'Product catalog'], ['#caAreaProducts > h2', 'Products by recorded group'], ['#productLookupDetails .chart-title', 'Product sales records']]) {

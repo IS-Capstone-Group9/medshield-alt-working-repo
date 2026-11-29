@@ -26,6 +26,7 @@ import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readProductCategories } from './productCategories'
+import { readBusinessCategoryAnalytics, readCategoryForecasts } from './businessCategoryAnalytics'
 import { readProductPlanning } from './productPlanning'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
@@ -842,6 +843,18 @@ app.get('/api/sales/product-categories', requireAuth, async (req: Request, res: 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_PRODUCT_CATEGORIES_SCOPE',error:'Product categories have fixed itemized scope and years.'})
   try { return res.json(await cachedRead('product-categories', () => readProductCategories())) }
   catch { return res.status(503).json({code:'PRODUCT_CATEGORIES_UNAVAILABLE',error:'Catalog view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/business-category-analytics', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_BUSINESS_CATEGORY_SCOPE',error:'Business category analytics have fixed Gold v2 scope and years.'})
+  try { return res.json(await cachedRead('business-category-analytics', () => readBusinessCategoryAnalytics())) }
+  catch { return res.status(503).json({code:'BUSINESS_CATEGORY_ANALYTICS_UNAVAILABLE',error:'Gold v2 business category mart unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/category-forecasts', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CATEGORY_FORECASTS_SCOPE',error:'Category forecasts have fixed Gold v2 rules and horizon.'})
+  try { return res.json(await cachedRead('category-forecasts', () => readCategoryForecasts())) }
+  catch { return res.status(503).json({code:'CATEGORY_FORECASTS_UNAVAILABLE',error:'Category forecast table unavailable or failed validation. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/product-planning', requireAuth, async (req: Request, res: Response) => {
