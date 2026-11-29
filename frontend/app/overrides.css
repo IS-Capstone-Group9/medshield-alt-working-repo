@@ -6725,7 +6725,7 @@ body.nav-hidden .sidebar-backdrop {
   overflow: hidden;
 }
 
-.medshield-root .content #page-products :is(.chart-card, .pp-card):not(#productLookupDetails):not(#caCatalogContext):not(#caAreaProductsContext):not(#productIngredientDetails):not(#productIngredientResearchDetails):not(#productPatternsDetails) > :is(.chart-header, h2, #ppReviewTitle) {
+.medshield-root .content #page-products :is(.chart-card, .pp-card):not(#productLookupDetails):not(#caCatalogContext):not(#caAreaProductsContext):not(#productIngredientDetails):not(#productIngredientResearchDetails):not(#productPatternsDetails) > :is(.chart-header, h2, #ppReviewTitle, #productAbcShareTitle, #ppPlanningTitle) {
   background: #0f2a44;
   color: #fff !important;
   width: calc(100% + 2 * var(--product-inset, 20px));
@@ -8601,8 +8601,367 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 /* Product Sales: hide duplicate inline "Sales approved" pill (already shown in top .data-freshness-bar) */
+#productPageHeader #productPublicationStatus,
 #page-products #productPublicationStatus {
   display: none !important;
+}
+
+/* Product Sales -> Sales summary: color-matched Group A / B / C cards using exact chart colors */
+#page-products #productSalesGroupKey {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#page-products #productSalesGroupKey li {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 0 !important;
+  padding: 12px 14px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 42, 68, 0.08);
+}
+
+#page-products #productSalesGroupKey li .product-share-swatch {
+  display: none;
+}
+
+#page-products #productSalesGroupKey li[data-group="A"],
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="15, 42, 68"]) {
+  background: #0F2A44 !important;
+  color: #ffffff !important;
+}
+
+#page-products #productSalesGroupKey li[data-group="B"],
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="15, 138, 132"]) {
+  background: #0F8A84 !important;
+  color: #ffffff !important;
+}
+
+#page-products #productSalesGroupKey li[data-group="C"],
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="122, 135, 148"]) {
+  background: #7A8794 !important;
+  color: #ffffff !important;
+}
+
+#page-products #productSalesGroupKey li[data-group="Unclassified"],
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="203, 213, 225"]) {
+  background: #CBD5E1 !important;
+  color: #0F2A44 !important;
+}
+
+#page-products #productSalesGroupKey li .product-share-label {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+  color: inherit !important;
+}
+
+#page-products #productSalesGroupKey li[data-group="A"] .product-share-meta,
+#page-products #productSalesGroupKey li[data-group="B"] .product-share-meta,
+#page-products #productSalesGroupKey li[data-group="C"] .product-share-meta,
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="15, 42, 68"]) .product-share-meta,
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="15, 138, 132"]) .product-share-meta,
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="122, 135, 148"]) .product-share-meta {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+#page-products #productSalesGroupKey li[data-group="Unclassified"] .product-share-meta,
+#page-products #productSalesGroupKey li:has(.product-share-swatch[style*="203, 213, 225"]) .product-share-meta {
+  color: #334155 !important;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+#page-products #productSalesGroupKey li > strong {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: inherit !important;
+}
+
+@media (max-width: 1180px) {
+  #page-products #productSalesGroupKey {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Product Sales: standardized scope bar framing (matches Sales Analysis & Sales by Area) */
+#productPageHeader {
+  background: #ffffff;
+  border: 1px solid var(--ms-card-border, #d5dee9);
+  border-left: 4px solid var(--ms-navy, #0f2a44);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+#productPageHeader .pph-scope {
+  color: var(--ms-navy, #0f2a44);
+  font-weight: 600;
+}
+
+/* Product Sales: prevent mobile 2-line tab clipping on .pp-tabs */
+#page-products .pp-tabs button {
+  height: auto !important;
+  min-height: 44px;
+  line-height: 1.25;
+  padding: 8px 8px;
+}
+
+/* Product Sales -> Planning studies: sticky-topbar scroll offset & bounded table scroll (fixes 1440px overflow) */
+#page-products #ppStudyEvidence .chart-card,
+#page-products #ppStudyEvidence [id] {
+  scroll-margin-top: 84px;
+}
+
+#page-products #ppView-studies,
+#page-products #ppStudyEvidence,
+#page-products #ppStudyEvidence > *,
+#page-products #ppStudyEvidence .chart-card,
+#page-products #ppStudyEvidence details {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+#page-products #ppStudyEvidence {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#page-products #ppStudyEvidence .table-responsive-wrap,
+#page-products #ppStudyEvidence .dp-scroll,
+#page-products #ppStudyEvidence details > div,
+#page-products #ppStudyEvidence details {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Sales by Area (#page-territory) Polish
+   1. Prevent mobile 390px 2-line clipping on .area-task-tabs
+   2. Uniform #0f2a44 dark-navy full-bleed headers on Territory baseline cards
+   3. Clear #0f2a44 active state on Regional sales region buttons
+   4. Clean spacing on scope card text and KPI peso + percentage pairs
+   ========================================================================== */
+
+#page-territory .area-task-tabs button {
+  height: auto !important;
+  min-height: 44px;
+  line-height: 1.25;
+  padding: 8px 8px;
+}
+
+#page-territory > .analytics-output-hub.dashboard-page-toolbar {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px !important;
+  padding: 12px 16px !important;
+  border-inline-start: 4px solid var(--ms-navy, #0f2a44) !important;
+}
+
+#page-territory > .analytics-output-hub .dashboard-toolbar-context {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+#page-territory > .analytics-output-hub .dashboard-scope-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 0;
+}
+
+#page-territory > .analytics-output-hub .dashboard-scope-value {
+  font-size: 15px !important;
+  font-weight: 700;
+  color: var(--ms-navy, #0f2a44);
+  line-height: 1.3 !important;
+}
+
+#page-territory > .analytics-output-hub .analytics-reading-guide__limit {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+#page-territory > .analytics-output-hub .dashboard-toolbar-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px !important;
+  width: auto !important;
+  margin: 0 !important;
+  position: relative;
+}
+
+#page-territory > .analytics-output-hub .analytics-output-hub__heading {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#page-territory > .analytics-output-hub .analytics-reading-guide {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#page-territory > .analytics-output-hub .analytics-reading-guide > summary {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 14px !important;
+  border: 1px solid #b9cbd9 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--ms-navy, #0f2a44) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+#page-territory > .analytics-output-hub .analytics-reading-guide > summary:hover {
+  background: #f4f7fb !important;
+  border-color: #8ba6be !important;
+}
+
+#page-territory > .analytics-output-hub .analytics-reading-guide[open] > .dashboard-toolbar-help-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(560px, calc(100vw - 48px));
+  z-index: 25;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 28px rgba(15, 42, 68, 0.14);
+}
+
+#page-territory > .analytics-output-hub .analytics-output-hub__menu > summary {
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 14px !important;
+  border: 1px solid #b9cbd9 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--ms-navy, #0f2a44) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+#page-territory > .analytics-output-hub .analytics-output-hub__menu > summary:hover {
+  background: #f4f7fb !important;
+  border-color: #8ba6be !important;
+}
+
+#page-territory .chart-card {
+  overflow: hidden;
+}
+
+#page-territory .chart-card .territory-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff !important;
+  width: calc(100% + 40px);
+  box-sizing: border-box;
+  margin: -20px -20px 16px !important;
+  padding: 15px 20px;
+  gap: 12px 16px;
+}
+
+#page-territory .regional-decision-board .territory-region-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 1.5fr);
+  gap: 16px 24px;
+  align-items: start;
+  margin: 12px 0;
+}
+
+#page-territory .regional-decision-board .territory-region-grid > section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+@media (max-width: 760px) {
+  #page-territory .regional-decision-board .territory-region-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#page-territory .chart-card .territory-card-heading :is(h2, .chart-title) {
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+#page-territory .chart-card .territory-card-heading p,
+#page-territory .chart-card .territory-card-heading label {
+  color: #d5e4ef !important;
+  margin: 2px 0 0;
+}
+
+#page-territory .chart-card .territory-card-heading select {
+  background: #ffffff !important;
+  color: var(--ms-navy, #0f2a44) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+#page-territory .chart-card .territory-card-heading button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+}
+
+#page-territory .chart-card .territory-card-heading button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+@media (max-width: 600px) {
+  #page-territory .chart-card .territory-card-heading {
+    width: calc(100% + 32px);
+    margin: -16px -16px 14px !important;
+    padding: 13px 16px;
+  }
+}
+
+#page-territory .regional-decision-board .board-controls button[aria-pressed="true"] {
+  background: var(--ms-navy, #0f2a44) !important;
+  border-color: var(--ms-navy, #0f2a44) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+#page-territory #deliveryAreaChanges dd,
+#page-territory .regional-decision-board .territory-region-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
 }
 
 /* ==========================================================================
@@ -8739,4 +9098,28 @@ body.nav-hidden .sidebar-backdrop {
 /* Growth & Margin: full-width stacking for Where sales growth came from & How orders changed */
 #page-revenue .sales-growth-breakdown-grid {
   grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Sales trend: clarifying note when Gross profit is selected above the net-sales comparison card */
+#page-revenue .sales-trend-comparison-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Investigate changes: compact cross-link to Growth & margin instead of duplicating breakdown tables */
+#page-revenue .sales-study-shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #334155;
 }

@@ -3,8 +3,8 @@ import { appendTableSkeletonRows } from './dashboard-loading'
 import {areaPriorityView,areaPriorityCsv,areaRecommendation,validAreaPriority,type AreaPriorityData} from './area-priority-model'
 import {REGION_NAMES} from './regional-sales-model'
 
-const money=(value:string|null)=>value===null?'Unavailable':'₱'+Number(value).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
-const shortMoney=(value:string|null)=>value===null?'Unavailable':Math.abs(Number(value))>=1e6?'₱'+(Number(value)/1e6).toFixed(2)+'M':Math.abs(Number(value))>=1e3?'₱'+(Number(value)/1e3).toFixed(1)+'K':money(value)
+const money=(value:string|null)=>{if(value===null)return 'Unavailable';const n=Number(value);return (n<0?'-':'')+'₱'+Math.abs(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+const shortMoney=(value:string|null)=>{if(value===null)return 'Unavailable';const n=Number(value),abs=Math.abs(n),sign=n<0?'-':'';return abs>=1e6?`${sign}₱${(abs/1e6).toFixed(2)}M`:abs>=1e3?`${sign}₱${(abs/1e3).toFixed(1)}K`:money(value)}
 const percent=(value:number|null)=>value===null?'Unavailable':value.toFixed(2)+'%'
 export function installAreaPriorityPanel(root:HTMLElement){
   const host=root.querySelector<HTMLElement>('#page-territory')

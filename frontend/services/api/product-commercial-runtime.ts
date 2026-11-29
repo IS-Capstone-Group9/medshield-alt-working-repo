@@ -41,7 +41,7 @@ function renderProductCommercialReview(anchor, selectedRows, sourceRows, categor
     ['negative_profit','Negative supported gross profit ('+model.counts.negativeProfit+')'],['margin_gaps','Margin gaps by unsupported net sales ('+model.counts.marginGaps+')']]) {
     const option=new Option(text,value,false,value===productCommercialFocus);option.disabled=value==='declines'&&!model.comparison.available;focus.add(option);
   }
-  focus.onchange = () => { productCommercialFocus=focus.value; renderProductCommercialReview(scopeCard,selectedRows,sourceRows,category,dateScope,release,hasSource); document.getElementById('productCommercialFocus')?.focus(); };
+  focus.onchange = () => { productCommercialFocus=focus.value; renderProductCommercialReview(anchor,selectedRows,sourceRows,category,dateScope,release,hasSource); document.getElementById('productCommercialFocus')?.focus(); };
   const queue=productCommercialQueue(model,productCommercialFocus);
   const exportButton=document.createElement('button'); exportButton.type='button'; exportButton.className='btn btn-secondary'; exportButton.textContent='Export review rows'; exportButton.disabled=!queue.length;
   exportButton.onclick=()=>{
