@@ -6,13 +6,13 @@ export function useDashboardFilters() {
   const searchParams = useSearchParams()
 
   const filters: DashboardFilters = {
-    comparisonMode: (searchParams.get('comparison') as ComparisonMode) || 'single',
-    year: searchParams.get('year') || 'all',
-    yoyYear: searchParams.get('yoyYear') || '2025',
+    comparisonMode: (searchParams?.get('comparison') as ComparisonMode) || 'single',
+    year: searchParams?.get('year') || 'all',
+    yoyYear: searchParams?.get('yoyYear') || '2025',
   }
 
   const updateFilters = (updates: Partial<DashboardFilters>) => {
-    const params = new URLSearchParams(searchParams.toString())
+    const params = new URLSearchParams(searchParams?.toString() ?? '')
     if (updates.comparisonMode !== undefined) {
       params.set('comparison', updates.comparisonMode)
     }

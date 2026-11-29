@@ -166,6 +166,19 @@ const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/$/, ''))
   .filter(Boolean)
+if (process.env.VERCEL === '1') {
+  for (const host of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]) {
+    const trimmed = host?.trim().replace(/^https?:\/\//, '').replace(/\/$/, '')
+    if (trimmed) {
+      const origin = `https://${trimmed}`
+      if (!allowedOrigins.includes(origin)) allowedOrigins.push(origin)
+    }
+  }
+}
 if (!allowedOrigins.length) {
   allowedOrigins.push('http://localhost:3000', 'http://localhost:5000')
 }
