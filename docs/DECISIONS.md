@@ -903,3 +903,21 @@ view" part of decision 061.
 **Not yet changed:** `vw_itemized_area_classified_v2`, `vw_itemized_generic_v2` and the gateway's Gold copy keep every
 line because the gateway reconciles them to Gold; the dashboard includes non-medical items until the gateway moves to the
 medical scope (backend hand-over).
+
+## 064. All products kept with business taxonomy v2 and corrected categories (supersedes 063's removal)
+
+**Decision (30 November 2026, Adrian):** the corporation sells non-medical goods too, so they are revenue and stay in the
+analytical warehouse; decision 063's removal is reversed. Every product gets a proper business category (taxonomy v2:
+medicines, vitamins & minerals, supplements & nutrition, vaccines & biologics, IV fluids, antiseptics & disinfectants,
+medical & surgical supplies, laboratory & diagnostic supplies, patient care & hygiene, medical equipment, repairs; and for
+non-medical goods office, food & beverages, household, furniture/appliances/IT, clothing, signage, personal care,
+construction & hardware, events & gifts, pest & vector control, vehicle parts, services). An item-by-item review of the 929
+non-medical and 250 unclassified labels corrected 219 categories (41 non-medical → medical, 98 unclassified → medical,
+80 unclassified → non-medical), recorded in the catalog's new `corrected_category` and `category_correction_reason`
+columns (`outputs/business_taxonomy_20261130/`). `reporting_category` stays equal to Gold v1 for the gateway's checks.
+
+**Warehouse (job run 685908114537921):** `dim_product_v1` and `mart_business_category_monthly_v1` hold every Gold v1 line
+with `analysis_scope` and taxonomy v2; `vw_itemized_core_medical_v1` is the medical-scope view. Medical 4,673 names,
+₱603.46M (94.6%); non-medical 948, ₱31.93M; unclassified 63, ₱2.57M; not a product 9, ₱0.06M; all equal Gold v1 in
+total and every month. The decision-063 tables are dropped. The dashboard keeps Gold's October categories until the
+gateway reads the corrected ones, and Gold's stored category is updated in the next classification release.

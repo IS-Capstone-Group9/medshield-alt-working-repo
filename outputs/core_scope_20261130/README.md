@@ -1,37 +1,59 @@
-# Non-medical items removed from the analytical warehouse
+# Product scope and business categories
 
-30 November 2026 · Gold v1 · decisions 061 and 063
+30 November 2026 · Gold v1 · decision 064 (supersedes the removal in decision 063)
 
-Items whose catalog category is non-medical are removed from the analytical warehouse: the product dimension,
-business-category mart, equivalent-product groups and the analysis view `vw_itemized_core_medical_v1` no longer contain
-them. Many are company purchases (TVs, tents, air conditioners, meals, printed shirts) rather than pharma sales. They are
-kept only in the audit table `excluded_non_medical_products_v1`, so totals still reconcile to Gold v1, and Gold itself is
-not modified. Full list: [excluded_non_medical_items.csv](excluded_non_medical_items.csv).
+The corporation sells non-medical goods as well as medicines and medical supplies, so every product stays in the
+analytical warehouse with a proper business category. Analyses that need only medical products use
+`vw_itemized_core_medical_v1`; company totals use everything. Categories come from the catalog's `corrected_category` and
+business taxonomy v2 ([build.py](../business_taxonomy_20261130/build.py)); 219 labels were corrected after an item-by-item
+review of the 929 non-medical and 250 unclassified labels
+([category_corrections.csv](../business_taxonomy_20261130/category_corrections.csv)).
 
-**Removed: 896 product names, ₱33.85M (5.3% of eligible net sales). Kept: 4,797 names, ₱604.17M (94.7%).**
+## Sales by scope and business category (eligible net sales, January 2017 – September 2026)
 
-| Subcategory | Items | Net sales | Examples |
-|---|---|---|---|
-| Other non-medical | 425 | ₱18.63M | modular tents, Samsung 50" TV, JBL speakers, shoes, jackets (₱0.55M), split-type air conditioners |
-| Food & groceries | 51 | ₱4.48M | rice (₱1.52M), bread and biscuits, meals, coffee |
-| Office & printing | 189 | ₱3.88M | printed raincoats and T-shirts, paper towels, printer ink |
-| Furniture, appliances & machinery | 52 | ₱3.50M | wall fans, air coolers, filing cabinets, plastic chairs, computer sets |
-| Clothing & linen | 14 | ₱1.22M | T-shirts, polo shirts, pillow cases and bedding |
-| Signage & fixtures | 77 | ₱0.80M | tarpaulins, alarm lights, directional signs, LED bulbs |
-| Cleaning & household | 67 | ₱0.70M | garbage bags, bleach, mops, hand soap |
-| Personal care | 19 | ₱0.62M | toothbrushes, toothpaste |
-| Services & fees | 2 | ₱0.01M | load card, assistance fee |
+| Scope | Business category | Share |
+|---|---|---|
+| Medical (94.6%) | Medicines (Rx & OTC) | 59.27% |
+| | Vaccines & biologics | 10.91% |
+| | Medical & surgical supplies | 10.90% |
+| | Vitamins & minerals | 5.81% |
+| | Medical equipment & devices | 2.32% |
+| | IV fluids & electrolytes | 2.25% |
+| | Antiseptics & disinfectants | 1.78% |
+| | Laboratory & diagnostic supplies | 0.75% |
+| | Patient care & hygiene | 0.30% |
+| | Supplements & nutrition | 0.26% |
+| | Equipment repairs & services | 0.03% |
+| Non-medical (5.0%) | Furniture, appliances & IT | 1.51% |
+| | Food & beverages | 0.97% |
+| | Office & printing supplies | 0.71% |
+| | Clothing & merchandise | 0.47% |
+| | Construction & hardware | 0.29% |
+| | Household & cleaning | 0.25% |
+| | Other non-medical goods (modular tent, CO₂ refill) | 0.22% |
+| | Signage & fixtures | 0.21% |
+| | Pest & vector control | 0.14% |
+| | Personal care & toiletries | 0.13% |
+| | Events, gifts & awards | 0.08% |
+| | Services & fees, vehicle parts | 0.02% |
+| Unclassified (0.4%) | 63 labels still unknown (brand names to look up) | 0.40% |
+| Not a product (0.01%) | numeric codes in the product column | 0.01% |
 
-## Medical items kept despite a non-medical category
+## Corrections found in the review
 
-18 names (₱4.84M) carry the October catalog's non-medical category but are medical, so they stay in
-([proposed_category_corrections.csv](proposed_category_corrections.csv); warehouse list
-`ref_scope_medical_overrides_v1`): MAXXIVIT PLUS vitamins (₱1.40M), APCELAC supplements (₱0.51M), ECG and ultrasound
-thermal paper (₱1.34M), LYSOL and other disinfectants (₱1.16M), water-sample vessels, medical-grade HEPA purifiers and
-blood-pressure devices. Their Gold category is corrected in the next classification release.
+- **Non-medical → medical (41):** vitamins (MAXXIVIT, SANOMAX-FA iron + folic acid), supplements (APCELAC, ANMUM MATERNA),
+  ECG and ultrasound paper, X-ray envelopes, the COLIKAT water test, disinfectants (LYSOL, HYPOSOL), cautery pencils,
+  Ansell surgical gloves, baby wipes, HEPA purifiers, BP devices and a reflex hammer.
+- **Unclassified → medical (98):** medicines by name (SCILIN insulin, ONDEX, QUETINOL, SPIRODED, topical analgesics such as
+  ALVICA and white flower), TETOX tetanus toxoid, calcium gluconate, vitamin and supplement brands, hydrogen peroxide and
+  povidone-iodine antiseptics, and medical supplies.
+- **Unclassified → non-medical (80):** toiletries, office items, hardware, vehicle parts, and room or office names
+  ordered as signs (for example "METERS ER LAB", "CHIEF OF HOSPITAL").
 
-## Still showing non-medical items
+The legacy `reporting_category` still equals Gold v1's stored October category so the gateway's checks keep passing; the
+warehouse marts read `corrected_category`. Gold's stored category is updated in the next classification release.
 
-The two views the dashboard gateway reads (`vw_itemized_area_classified_v2`, `vw_itemized_generic_v2`) and the gateway's
-own Gold copy keep every line, because the gateway checks them against Gold's full totals. The dashboard therefore still
-includes non-medical items until the gateway is switched to the medical scope (a backend change, not done here).
+## Still showing the October categories
+
+The dashboard gateway reads Gold v1's stored category, so the dashboard's Medical / Non-Medical split shows the October
+categories until the gateway reads the corrected categories (a backend change, not done here).
