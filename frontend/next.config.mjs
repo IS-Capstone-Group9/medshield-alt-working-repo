@@ -1,6 +1,8 @@
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const frontendRoot = fileURLToPath(new URL('.', import.meta.url))
+const frontendNodeModules = path.resolve(frontendRoot, 'node_modules')
 
 // Optional external backend URL. When unset, Next.js serves the Express API
 // directly via pages/api/[...path].ts on the same Vercel project.
@@ -16,6 +18,13 @@ const nextConfig = {
   },
   turbopack: {
     root: frontendRoot,
+  },
+  webpack(config) {
+    config.resolve.modules = [
+      ...(config.resolve.modules || ['node_modules']),
+      frontendNodeModules,
+    ]
+    return config
   },
   async rewrites() {
     if (!BACKEND) return []
