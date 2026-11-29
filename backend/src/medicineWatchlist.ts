@@ -4,10 +4,10 @@ import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
 import {decimalMicros} from './itemizedPreview'
 import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 import {originalItemizedFactSql, readOriginalItemizedRelease} from './originalItemizedSource'
+import {readReleaseManifest} from './releaseManifest'
 
 type Row = Record<string, string | null>
 const CATALOG_TABLE = 'workspace.medshield_warehouse.reference_generic_v2'
-const CATEGORY_SHA = 'd0de79548f40348165b3cf72a72f0b34f629da17d7728b2aca5e28de29ae02af'
 const FIRST_ORIGIN = '2024-01'
 const LAST_TARGET = '2026-09'
 const SLOTS = 10
@@ -16,7 +16,12 @@ const compareValue = (a: bigint, b: bigint) => a > b ? -1 : a < b ? 1 : 0
 const monthKey = (index: number) => `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, '0')}`
 const monthIndex = (key: string) => Number(key.slice(0, 4)) * 12 + Number(key.slice(5)) - 1
 
-function readCategories(rows: Row[]) {
+/** Expected values from the release manifest (decision 054); null computes without checking (manifest build only). */
+export type WatchlistPins = {category_sha256: string; hits: number; baseline_hits: number; slots: number; eligible_sellers: number}
+
+export function catalogCategorySha(rows: Row[]) { return readCategories(rows, null).sha }
+
+function readCategories(rows: Row[], expectedSha: string | null) {
   const categories = new Map<string, string>()
   for (const row of rows) {
     const label = row.product_label?.trim().toUpperCase()
@@ -24,9 +29,9 @@ function readCategories(rows: Row[]) {
     categories.set(label, row.reporting_category)
   }
   const sorted = [...categories].sort(([a], [b]) => compare(a, b))
-  if (createHash('sha256').update(JSON.stringify(sorted)).digest('hex') !== CATEGORY_SHA)
-    throw new Error('Medicine catalog categories differ from the tested mapping')
-  return categories
+  const sha = createHash('sha256').update(JSON.stringify(sorted)).digest('hex')
+  if (expectedSha !== null && sha !== expectedSha) throw new Error('Medicine catalog categories differ from the tested mapping')
+  return {categories, sha}
 }
 
 /**
@@ -38,8 +43,8 @@ export function familyGenerics(family: string, families: Record<string, string>,
   return [...new Set(Object.entries(families).filter(([, f]) => f === family).map(([label]) => generic.get(label.trim().toUpperCase()) ?? '').filter(Boolean))].sort()
 }
 
-export function buildMedicineWatchlist(rows: Row[], families: Record<string, string>, catalog: Row[]) {
-  const categories = readCategories(catalog)
+export function buildMedicineWatchlist(rows: Row[], families: Record<string, string>, catalog: Row[], pins: WatchlistPins | null) {
+  const {categories, sha: categorySha} = readCategories(catalog, pins?.category_sha256 ?? null)
   const series = new Map<string, Map<number, bigint>>()
   const seenMonths = new Set<number>()
   const first = monthIndex(FIRST_ORIGIN), last = monthIndex(LAST_TARGET)
@@ -94,7 +99,7 @@ export function buildMedicineWatchlist(rows: Row[], families: Record<string, str
     if (origin === last - 1)
       latest = selected.map(({family, months_with_sales, recorded_sale}) => ({family, months_with_sales, recorded_sale}))
   }
-  if (hits !== 300 || baselineHits !== 228 || slots !== 320 || eligibleSellers !== 1145 || latest.length !== SLOTS)
+  if (latest.length !== SLOTS || (pins && (hits !== pins.hits || baselineHits !== pins.baseline_hits || slots !== pins.slots || eligibleSellers !== pins.eligible_sellers)))
     throw new Error('Medicine watchlist did not reproduce the pilot')
   return {
     status: 'historical_watchlist_candidate',
@@ -102,11 +107,13 @@ export function buildMedicineWatchlist(rows: Row[], families: Record<string, str
     families: latest,
     evaluation: {first_target: monthKey(first + 1), last_target: LAST_TARGET, months: last - first,
       hits, baseline_hits: baselineHits, slots, eligible_sellers: eligibleSellers},
+    category_sha256: categorySha,
     forecast_approved: false, procurement_approved: false,
   }
 }
 
-export async function readMedicineWatchlist(execute = executeDatabricksStatement) {
+/** Runs the watchlist replay. pins = null computes without checks (used by the release-manifest build). */
+export async function computeMedicineWatchlist(execute = executeDatabricksStatement, pins: WatchlistPins | null) {
   const release = await readOriginalItemizedRelease(execute)
   const [sales, catalog, mapping] = await Promise.all([
     execute(`SELECT DATE_FORMAT(month_start, 'yyyy-MM') AS period, normalized_product,
@@ -119,10 +126,17 @@ export async function readMedicineWatchlist(execute = executeDatabricksStatement
   const saved = mapping.rows[0]
   if (mapping.rows.length !== 1 || saved?.mapping_sha256 !== FAMILY_BINDING.mappingSha256 || !saved.payload_json)
     throw new Error('Candidate family mapping unavailable')
-  const families = parseFamilyMapping(saved.payload_json).families, built = buildMedicineWatchlist(sales.rows, families, catalog.rows)
+  const families = parseFamilyMapping(saved.payload_json).families, built = buildMedicineWatchlist(sales.rows, families, catalog.rows, pins)
   return {
     ...built, families: built.families.map(f => ({...f, generics: familyGenerics(f.family, families, catalog.rows)})),
     source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version, policy_version: release.policy_version,
-      catalog_table: CATALOG_TABLE, catalog_categories_sha256: CATEGORY_SHA, family_mapping_sha256: FAMILY_BINDING.mappingSha256},
+      catalog_table: CATALOG_TABLE, catalog_categories_sha256: built.category_sha256, family_mapping_sha256: FAMILY_BINDING.mappingSha256},
   }
+}
+
+export async function readMedicineWatchlist(execute = executeDatabricksStatement) {
+  const m = await readReleaseManifest(execute)
+  const pins: WatchlistPins = {category_sha256: m.catalog_category_sha256, hits: Number(m.watchlist_hits), baseline_hits: Number(m.watchlist_baseline_hits),
+    slots: Number(m.watchlist_slots), eligible_sellers: Number(m.watchlist_eligible_sellers)}
+  return computeMedicineWatchlist(execute, pins)
 }

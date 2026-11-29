@@ -789,3 +789,16 @@ uses the larger of value share and row share. Current result: 7 pass, 3 warn (mi
 **Findings:** the 2023 lines without a selling price are mostly offsetting relabel or transfer entries on 21 receipts
 (₱2.35M net at transfer price); 55 lines (₱0.81M at transfer price) look like unpriced deliveries and need the client.
 Price outliers are mostly unit-of-measure mixes, so quantities stay a limitation. Nothing is imputed.
+
+## 054. Release manifest replaces hardcoded check values
+
+**Decision (29 November 2026, Adrian):** expected values move from code to `workspace.medshield_warehouse.release_manifest_v1`
+(Gold rows, eligible net, latest month, catalog category hash, watchlist replay counts), built by
+`outputs/release_manifest_20261129/build.ts` with the same code the gateway uses; it writes only with `--approve <name>`
+and records the approver. The first manifest (approved by Adrian) reproduces the previous pins exactly (40,171 rows,
+₱638,015,351.53, 2026-09, category hash `d0de7954…`, watchlist 300/228/320/1,145). The catalog loader now checks its view
+against live Gold; the data-quality date check flags dates before 2017 or after today; product planning takes its latest
+month from its cells and moves its windows with it (outputs unchanged; rules SHA `d3a42b74…`).
+
+**Kept pinned on purpose:** the Gold release identity in `backend/src/itemizedPreviewBinding.ts` (dataset-identity gate,
+rule 10) and the pre-registered study windows. Bronze, Silver and Gold are not modified by any of this.

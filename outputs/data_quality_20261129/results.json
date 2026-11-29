@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-29T14:11:56.822Z",
+  "built_at": "2026-11-29T14:21:28.570Z",
   "table": "workspace.medshield_warehouse.data_quality_checks_v1",
   "gold_rows": 40171,
   "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
@@ -84,14 +84,14 @@
     {
       "check_id": "C06",
       "dimension": "validity",
-      "description": "Delivery dates outside 2017-01-01 to 2026-09-30",
+      "description": "Delivery dates before 2017 or after today",
       "records": "0",
       "net_php": "0.00",
       "share_pct": "0.0",
       "row_pct": "0.0",
       "threshold_pct": "0.0",
       "status": "pass",
-      "note": "Covered period of the frozen release",
+      "note": "Future or pre-2017 dates are entry errors",
       "gold_rows": "40171",
       "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10"
     },

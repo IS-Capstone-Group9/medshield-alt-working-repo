@@ -1,6 +1,6 @@
 {
-  "loaded_at": "2026-11-29T12:24:11.418Z",
-  "rules_sha256": "a1ef12e3a37f354ebc7067526c88a37a591c9687c6d1121c95b13944e5226441",
+  "loaded_at": "2026-11-29T14:20:30.320Z",
+  "rules_sha256": "d3a42b74d2e80e214002ca59fc1e50f60f7d0b75c146b49d0198a1829efaa6ff",
   "tables": [
     {
       "table": "product_review_flags_v1",

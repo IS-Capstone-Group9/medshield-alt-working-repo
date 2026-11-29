@@ -3,14 +3,14 @@
 Inputs: ../forecast_second_chance_20261118/cells.csv (pinned Gold v0: month x source label x big-order flag, net PHP;
 big order = delivery document >= PHP 500,000 in the month), ../catalog_standardization_20261119/catalog_standardized_v2.csv
 (decisions 043-046), ../predictive_targets_20261117/family_mapping.json (label -> family, used by P5).
-Latest month M = 2026-09; target month T = 2026-10. A label with no lines in a recorded month counts as 0 for that month.
+Latest month M = the last month in cells.csv (2026-09 at the first run); target month T = the month after M. A label with no lines in a recorded month counts as 0 for that month.
 
-1. REDUCE (label grain). Window W = the 24 months 2024-10..2026-09.
+1. REDUCE (label grain). Window W = the 24 months ending at M (2024-10..2026-09 for M = 2026-09).
    ABC on positive net in W across all labels (descending; A up to and including the label crossing 80%, B to 95%, C rest;
    labels with no positive net in W are 'none'). Months sold = months in W with net > 0.
    Review flag, first match wins:
      non_core       business_category == 'Non-medical goods' or 'Other services'
-     dormant        last month with net > 0 is before 2025-01 (nothing sold in the last 21 months)
+     dormant        nothing sold in the last 21 months (last sale before 2025-01 for M = 2026-09)
      consolidate    medicine with the same generic_inn + strength_from_label + dosage_form_from_label (all non-empty) as
                     another label sold in W; every label in the group except the one with the highest positive net in W
      slow_mover     ABC C or none in W and months sold <= 3
@@ -18,15 +18,15 @@ Latest month M = 2026-09; target month T = 2026-10. A label with no lines in a r
    Flags are prompts for owner review, never delisting or purchase decisions.
 
 2. PREDICT (family grain; the rule that passed P5, predictive_targets_20261117, unchanged). Universe: class-A families by
-   positive total net over 2025-10..2026-09 (80% crossing rule). p(sells in 2026-10) = months with net > 0 in 2026-04..2026-09
+   positive total net over the 12 months ending at M (80% crossing rule). p(sells in T) = months with net > 0 in the 6 months ending at M
    divided by 6, clipped to [0.02, 0.98]. Labels: likely >= 0.67, possible 0.34-0.66, unlikely <= 0.33. Validated skill is
    copied from that study's results.json, not re-estimated here.
 
 3. FORECAST (ingredient grain, routine sales only). Eligible: ingredient_segments_20261120 rows with abc_W2 in (A, B),
-   pattern_W2 == 'smooth' and large_order_led_W2 false. Point for 2026-10 = mean routine net 2026-04..2026-09 (mean_6).
+   pattern_W2 == 'smooth' and large_order_led_W2 false. Point for T = mean routine net of the 6 months ending at M (mean_6).
    Range: ratio r = actual / mean_6 at every origin O (target O+1) where mean_6 > 0, pooled over eligible ingredients.
    Calibrate the 10th and 90th percentile of r on origins 2021-12..2023-11 (targets 2022-01..2023-12); test on origins
-   2023-12..2026-08 (targets 2024-01..2026-09), reporting WAPE, bias and the share of actuals inside the range.
+   2023-12 through the month before M (targets 2024-01..M), reporting WAPE, bias and the share of actuals inside the range.
    Range for 2026-10 = point x [q10, q90]. Other ingredients get no peso forecast; part 2 covers whether they sell.
 """
 import csv, hashlib, json
@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE
 RULES_SHA = hashlib.sha256(__doc__.encode('utf-8')).hexdigest()
-M, T = '2026-09', '2026-10'
+M = T = None  # set from the latest month in cells.csv (decision 054)
 
 
 def months(a, b):
@@ -67,13 +67,19 @@ with open(HERE.parent / 'forecast_second_chance_20261118/cells.csv', encoding='u
         k = (r['normalized_product'], r['period']); v = float(r['net_php'])
         cells[k] += v; labels.add(r['normalized_product'])
         if r['large'] == '0': routine[k] += v
+M = max(p for _, p in cells)
+T = f'{int(M[:4]) + (M[5:] == "12")}-{(int(M[5:]) % 12) + 1:02d}'
 with open(HERE.parent / 'catalog_standardization_20261119/catalog_standardized_v2.csv', encoding='utf-8') as f:
     cat = {r['product_label'].strip().upper(): r for r in csv.DictReader(f)}
 fam = json.load(open(HERE.parent / 'predictive_targets_20261117/family_mapping.json', encoding='utf-8'))['families']
 info = lambda lbl: cat.get(lbl.strip().upper(), {})
 
 # 1. REDUCE
-W = months('2024-10', M)
+def back(m, k):
+    y, mo = int(m[:4]), int(m[5:]) - k
+    while mo < 1: y, mo = y - 1, mo + 12
+    return f'{y}-{mo:02d}'
+W = months(back(M, 23), M)
 netW = {l: sum(max(cells.get((l, p), 0.0), 0.0) for p in W) for l in labels}
 cls = abc(netW)
 last = {l: max([p for (x, p), v in cells.items() if x == l and v > 0], default=None) for l in labels}
@@ -92,7 +98,7 @@ reduce_rows = []
 for l in sorted(labels):
     c = info(l); sold = sum(1 for p in W if cells.get((l, p), 0.0) > 0)
     if c.get('business_category') in ('Non-medical goods', 'Other services'): flag, why = 'non_core', 'Non-medical item; outside the pharmacy and hospital lines'
-    elif last[l] is None or last[l] < '2025-01': flag, why = 'dormant', f"No sale since {last[l] or 'before 2017'}"
+    elif last[l] is None or last[l] < back(M, 20): flag, why = 'dormant', f"No sale since {last[l] or 'before 2017'}"
     elif l in consolidate: flag, why = 'consolidate', f'Same generic, strength and form as {consolidate[l]}'
     elif cls[l] in ('C', 'none') and sold <= 3: flag, why = 'slow_mover', f'Class {cls[l]}; sold in {sold} of 24 months'
     else: flag, why = 'keep', ''
@@ -104,7 +110,7 @@ for l in sorted(labels):
 famnet = defaultdict(lambda: defaultdict(float))
 for (l, p), v in cells.items():
     if l in fam: famnet[fam[l]][p] += v
-w12, w6 = months('2025-10', M), months('2026-04', M)
+w12, w6 = months(back(M, 11), M), months(back(M, 5), M)
 fcls = abc({f: sum(max(famnet[f].get(p, 0.0), 0.0) for p in w12) for f in famnet})
 famcat = defaultdict(lambda: defaultdict(float))
 for l in labels:
@@ -138,7 +144,7 @@ def cases(o0, o1):
             m6 = mean6(i, o)
             if m6 > 0: out.append((i, o, m6, ing[i].get(t, 0.0)))
     return out
-cal, test = cases('2021-12', '2023-11'), cases('2023-12', '2026-08')
+cal, test = cases('2021-12', '2023-11'), cases('2023-12', back(M, 1))
 q10, q90 = pct([a / m for _, _, m, a in cal], 0.10), pct([a / m for _, _, m, a in cal], 0.90)
 err = sum(abs(m - a) for _, _, m, a in test); act = sum(abs(a) for _, _, _, a in test)
 inside = sum(1 for _, _, m, a in test if m * q10 <= a <= m * q90)

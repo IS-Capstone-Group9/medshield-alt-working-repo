@@ -49,9 +49,8 @@ Steps 3–6 have runners in `outputs/area_quality_20261129/` (`apply_region_name
 1. Add a row for every new product label to `outputs/catalog_standardization_20261119/catalog_standardized_v2.csv`
    (`reporting_category`, `generic_inn`, `atc_code`, `therapeutic_group`, `product_subcategory`, `business_category`,
    `business_subcategory`). Labels missing from the catalog are shown as "Not in catalog", never guessed.
-2. Update the expected row count and net total in `load_warehouse.ts` (the check on line 37) to the new release.
-3. Run `npx tsx ../outputs/catalog_standardization_20261119/load_warehouse.ts`. It rebuilds `reference_generic_v2` and
-   `vw_itemized_generic_v2` and checks the view against Gold.
+2. Run `npx tsx ../outputs/catalog_standardization_20261119/load_warehouse.ts`. It rebuilds `reference_generic_v2` and
+   `vw_itemized_generic_v2` and checks the view's rows and net sales against the live Gold release (no code edit needed).
 
 The dashboard's Medical / Non-Medical filter reads this catalog (decision 050).
 
@@ -68,14 +67,21 @@ Its table must match live medicine sales; the receipt shows `table_w2_net` = `li
 ### 5. Product planning (reduce, predict, forecast)
 
 1. Refresh the monthly cells: `npx tsx ../outputs/forecast_second_chance_20261118/extract.ts`.
-2. Update `M` and `T` (latest and target month) in `outputs/product_planning_20261129/run.py`, then run it.
+2. `python -B -X utf8 outputs/product_planning_20261129/run.py` (the latest month comes from the cells; windows move with it).
 3. `npx tsx ../outputs/product_planning_20261129/load_warehouse.ts`.
 
-### 6. Medicine watchlist pins (a code change)
+### 6. Release manifest
 
-`backend/src/medicineWatchlist.ts` pins a hash of the catalog categories (`CATEGORY_SHA`) and its replay counts. After any
-catalog change, recompute both and update them, as was done on 29 November 2026 (decisions 043–046). The watchlist
-panel shows "unavailable" until they match.
+The gateway compares several results against expected values stored in `release_manifest_v1` (Gold rows and net sales,
+latest month, catalog category hash, watchlist replay counts; decision 054).
+
+```
+npx tsx ../outputs/release_manifest_20261129/build.ts                      # dry run: shows which values changed
+npx tsx ../outputs/release_manifest_20261129/build.ts --approve "Your Name"  # writes the manifest
+```
+
+Read the dry-run differences first. A changed value means the data or catalog changed; approve only when that is
+expected. Until the manifest matches, the watchlist panel shows "unavailable".
 
 ### 7. Data-quality checks
 

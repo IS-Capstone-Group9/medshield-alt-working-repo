@@ -8,6 +8,7 @@ import '../../backend/node_modules/dotenv/config'
 import {readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {executeDatabricksStatement as ex} from '../../backend/src/databricks'
+import {readOriginalItemizedRelease, originalItemizedFactSql} from '../../backend/src/originalItemizedSource'
 
 const here = path.resolve(__dirname), W = 'workspace.medshield_warehouse'
 const splitCsv = (line: string) => { const out: string[] = []; let cur = '', q = false
@@ -30,11 +31,13 @@ const s = (v: string) => v === '' ? 'NULL' : `'${v.replace(/\\/g, '\\\\').replac
     FROM ${W}.vw_itemized_area_classified_v2 v LEFT JOIN ${T} g ON g.product_label = v.normalized_product`, {rowLimit: 1})
   const c = (await ex(`SELECT (SELECT CAST(COUNT(*) AS STRING) FROM ${T}) n, (SELECT CAST(COUNT(DISTINCT product_label) AS STRING) FROM ${T}) d,
     (SELECT CAST(COUNT(*) AS STRING) FROM ${W}.vw_itemized_generic_v2) vn,
+    (SELECT CAST(COUNT(*) AS STRING) FROM ${originalItemizedFactSql(await readOriginalItemizedRelease(ex))}) gn,
+    (SELECT CAST(SUM(CASE WHEN is_net_sales_eligible THEN net_sales END) AS STRING) FROM ${originalItemizedFactSql(await readOriginalItemizedRelease(ex))}) gs,
     (SELECT CAST(SUM(net_sales) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) vs,
     (SELECT CAST(ROUND(100 * SUM(CASE WHEN generic_inn IS NOT NULL THEN net_sales END) / SUM(net_sales), 1) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) gp,
     (SELECT CAST(SUM(CASE WHEN INSTR(product_label, CHAR(39)) > 0 THEN 1 ELSE 0 END) AS STRING) FROM ${T}) apos,
     (SELECT CAST(ROUND(100 * SUM(CASE WHEN atc_code IS NOT NULL THEN net_sales END) / SUM(net_sales), 1) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) ap`, {rowLimit: 1})).rows[0]
-  const pass = Number(c.n) === rows.length && c.n === c.d && Number(c.vn) === 40171 && Math.round(Number(c.vs) * 100) === 63801535153
+  const pass = Number(c.n) === rows.length && c.n === c.d && c.vn === c.gn && Math.round(Number(c.vs) * 100) === Math.round(Number(c.gs) * 100) /* view equals live Gold (decision 054) */
     && Number(c.apos) === rows.filter(r => r[0].includes("'")).length
   const receipt = {loaded_at: new Date().toISOString(), table_rows: Number(c.n), unique_labels: Number(c.d), labels_with_apostrophe: Number(c.apos),view_rows: Number(c.vn), view_eligible_net: Number(c.vs),
     net_share_with_generic_pct: Number(c.gp), net_share_with_atc_pct: Number(c.ap), pass}
