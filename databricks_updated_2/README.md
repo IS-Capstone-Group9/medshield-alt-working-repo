@@ -20,6 +20,13 @@ in `jobs/` and the remote `/Workspace/medshield/` paths point at them by exact n
 Planned warehouse additions (not built yet): a coded-customer lookup (repeat / new / lapsed customers, concentration),
 a price–volume–mix summary, a delivery-receipt summary (routine vs large orders), and a labelled anomaly table.
 
+## Reviewed itemized classification candidate — 29 November 2026
+
+Use the [reviewed classification runbook](medshield_project/original_source_20261129/README.md)
+to apply the Decision 050/052 category mapping at Silver and materialize it in an isolated Gold v1 candidate.
+This is a versioned migration for the frozen 2017–September 2026 itemized population. New sales still follow
+the original-source or controlled-intake paths above. Dashboard publication requires its own release decision.
+
 ## Contracts excluded — 21 November 2026 (decision 026)
 
 `original_layers.py` drops the 352 contract lines before Gold. The decision-026 notebooks are generated into `medshield_project/original_source_20261122/`; the `original_source_20261026/` notebooks stay byte-identical because frozen studies pin their SHA-256.

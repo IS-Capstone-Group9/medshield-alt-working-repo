@@ -28,17 +28,42 @@ export async function authHeaders(extra?: HeadersInit): Promise<Headers> {
   return headers
 }
 
-export async function getJson<T>(path: string, options: Pick<RequestInit, 'signal'> = {}): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    cache: 'no-store',
-    headers: await authHeaders(),
-    signal: options.signal,
+const inFlightGet = new Map<string, Promise<unknown>>()
+
+function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal | null): Promise<T> {
+  if (!signal) return promise
+  if (signal.aborted) return Promise.reject(signal.reason ?? new DOMException('Aborted', 'AbortError'))
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason ?? new DOMException('Aborted', 'AbortError'))
+    signal.addEventListener('abort', onAbort, { once: true })
+    promise.then(
+      (value) => { signal.removeEventListener('abort', onAbort); resolve(value) },
+      (error) => { signal.removeEventListener('abort', onAbort); reject(error) },
+    )
   })
-  if (!response.ok) throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(error => {
-    if (options.signal?.aborted) throw error
-    return null
-  }))
-  return (await response.json()) as T
+}
+
+export async function getJson<T>(path: string, options: Pick<RequestInit, 'signal'> = {}): Promise<T> {
+  const existing = inFlightGet.get(path) as Promise<T> | undefined
+  if (existing) return raceWithSignal(existing, options.signal)
+
+  const request = (async (): Promise<T> => {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      cache: 'no-store',
+      headers: await authHeaders(),
+    })
+    if (!response.ok) {
+      throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(() => null))
+    }
+    return (await response.json()) as T
+  })()
+
+  inFlightGet.set(path, request)
+  void request.finally(() => {
+    if (inFlightGet.get(path) === request) inFlightGet.delete(path)
+  })
+
+  return raceWithSignal(request, options.signal)
 }
 
 export async function authenticatedJson<T>(path: string, init: RequestInit): Promise<T> {

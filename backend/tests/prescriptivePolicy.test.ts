@@ -159,4 +159,10 @@ test('G05: retained policy benefits are not carried onto the served v2 cohort un
   // A hypothetically matching population with history gates would still be blocked by the gates difference only.
   const o4 = policyValidationCrosswalk({mapping_sha256: POLICY_STUDIES[0].mapping_sha256, families: 65, start: '2020-01', lead_days: 14}).studies[0]
   assert.deepEqual(o4.differences, ['first-observation history gates: absent in study, applied in v2'])
+  // The 45-family v2 cohort matches the v2_policy_replay_20261129 study while earlier v1 studies stay non-transferable.
+  const v2 = policyValidationCrosswalk({mapping_sha256: FAMILY_BINDING.mappingSha256, families: 45, start: '2020-01', lead_days: 14})
+  assert.equal(v2.transferable_claims.length, 1)
+  assert.match(v2.transferable_claims[0], /93\.9% cycle service/)
+  assert.equal(v2.studies.filter(s => s.claim_status === 'evaluated_on_matching_population').length, 1)
+  assert.equal(v2.studies.filter(s => s.claim_status === 'not_evaluated_for_this_cohort').length, POLICY_STUDIES.length - 1)
 })

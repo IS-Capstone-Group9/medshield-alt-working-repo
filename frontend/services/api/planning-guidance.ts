@@ -3,7 +3,7 @@ export function installPlanningGuidance(page: HTMLElement, scenario: HTMLElement
   const style = document.createElement('style')
   style.textContent = `#page-inventory[data-planning-task="scenario"]>#planningSummary{display:none!important}
     #planningSteps{margin:12px 0;padding-left:22px;font-size:13px;line-height:1.7}
-    #planningInputHelp,#planningNextStep,#planningStockPurpose{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+    #planningInputHelp,#planningNextStep,#planningStockPurpose{font-size:13px;line-height:1.6;color:var(--text-secondary)}#planningStockPurpose{color:inherit}
     #planningInputErrors{margin:16px 0;padding:12px 16px;border:1px solid #c47878;border-radius:8px;background:#fff6f6;color:#7d2929;overflow-wrap:anywhere}
     #planningInputErrors[hidden],#planningReloadSource[hidden]{display:none!important}
     #planningInputErrors p{margin:0 0 8px;font-weight:600}#planningInputErrors ul{margin:0;padding-left:20px}

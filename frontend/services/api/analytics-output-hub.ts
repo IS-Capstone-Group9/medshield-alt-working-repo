@@ -130,9 +130,9 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
   },
   {
-    page: 'seasonal-outlook', name: 'Seasonal & Health Outlook', evidence: 'Planning context',
+    page: 'seasonal-outlook', name: 'Seasonal & Health Outlook', evidence: 'Seasonal planning context',
     question: 'When do seasonal disease and weather windows peak across our territories?',
-    scope: 'Disease, rainfall, ENSO, and regional health market indicators inform preparedness under decisions 017, 033, and 040. They do not change sales forecasts.',
+    scope: 'Tracks rainfall, temperature, ENSO, and regional health indicators to guide proactive stock readiness and buffer timing.',
     readings: [
       { label: 'Season calendar', selectors: ['#surgePrepStatus', '#medicineOutlookStatus'] },
       { label: 'Regional & climate context', selectors: ['#rmcStatus', '#ewStatus'] },
@@ -147,7 +147,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
       { label: 'Open regional health market', selector: '#regionalMarketContext' },
       { label: 'Open disease & weather signals', selector: '#ewWarning' },
     ],
-    interpretation: 'DOH surveillance, NASA POWER rainfall, PhilGEPS awards, and PSA Medicines CPI are planning context and territory-need indicators, never MedShield sales forecasts or purchase quantities.',
+    interpretation: 'DOH surveillance, NASA POWER rainfall, PhilGEPS awards, and PSA Medicines CPI provide seasonal planning and territory-need context to support proactive buffer reviews.',
   },
   {
     page: 'data', name: 'Data Sources', evidence: 'Data connection',
@@ -268,6 +268,10 @@ const PAGE_TOOLBAR_SCOPE: Partial<Record<string, { label: string; value: string 
   territory: { label: 'Area coverage', value: 'Sales rankings by delivery area' },
   forecast: { label: 'Forecast scope', value: 'Company and regional sales outlook' },
   inventory: { label: 'Planning scope', value: 'Stock review and purchase scenarios' },
+  'seasonal-outlook': { label: 'Planning context', value: 'Disease, weather & regional health outlook' },
+  data: { label: 'Data source', value: 'Serving warehouse status & review gates' },
+  'sales-data': { label: 'Sales ledger', value: 'Filtered source records & matching totals' },
+  'weather-validation': { label: 'Weather checks', value: 'Provider observations, proxies & coverage' },
 }
 
 export function installAnalyticsOutputHub(root: HTMLElement) {

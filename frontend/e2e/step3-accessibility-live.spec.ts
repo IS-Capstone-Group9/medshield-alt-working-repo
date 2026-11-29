@@ -4,18 +4,17 @@ import path from 'node:path'
 import { signInToReadyDashboard, waitForReadyDashboard } from './helpers/dashboard'
 
 // Real local frontend/gateway/Gold. axe checks supplement visual and human AT review.
-for (const width of [1440, 824, 390]) test(`Step 3 current nine-page responsive accessibility audit at ${width}px`, async ({ page }, info) => {
-  test.setTimeout(360000)
+for (const width of [1440, 824, 390]) test(`Step 3 current ten-page responsive accessibility audit at ${width}px`, async ({ page }, info) => {
+  test.setTimeout(480000)
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await signInToReadyDashboard(page)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const records: unknown[] = []
-  const ids = ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'salesdata', 'weather']
+  const ids = ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'seasonal-outlook', 'data', 'sales-data', 'weather-validation']
   const actualIds = await page.locator('[data-dashboard-page]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-dashboard-page')))
-  // Discover appended ledger/weather IDs from actual markup; never silently omit a page.
-  expect(actualIds.length).toBe(9)
-  expect(actualIds.slice(0, 7)).toEqual(ids.slice(0, 7))
+  // Every current page is audited; a new or removed page fails here instead of being silently skipped.
+  expect(actualIds).toEqual(ids)
   await page.setViewportSize({ width, height: width === 1440 ? 900 : 1024 })
   await expect(page.locator('body')).toHaveAttribute('data-nav-state', width <= 1024 ? 'hidden' : 'expanded')
   for (const id of actualIds) {
@@ -107,8 +106,9 @@ test('Step 3 blank Planning expanded fields retain names and keyboard access', a
   page.setDefaultTimeout(15000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
-  await page.locator('#planningScenarioBuilder > summary').click()
+  await page.getByRole('tab', { name: 'Scenario planner', exact: true }).click()
+  // The builder opens by default now; only open it if it is closed.
+  if (!(await page.locator('#planningScenarioBuilder').evaluate(e => (e as HTMLDetailsElement).open))) await page.locator('#planningScenarioBuilder > summary').click()
   await page.selectOption('#planTerritory', 'all')
   await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
   const records: unknown[] = []
@@ -150,6 +150,8 @@ test('Step 3 expanded research regions and help keyboard behavior', async ({ pag
       if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
       await page.locator(`[data-dashboard-page="${id}"]`).click()
       if (id === 'forecast') await page.getByRole('tab', { name: 'Research', exact: true }).click()
+      // ABC study regions live in the Planning studies tab of Product Sales.
+      if (id === 'products') await page.getByRole('tab', { name: 'Planning studies', exact: true }).click()
       const active = page.locator(`#page-${id}`)
       const expanded = await expandForAudit(active)
       await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })

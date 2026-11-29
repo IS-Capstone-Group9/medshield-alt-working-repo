@@ -24,6 +24,7 @@ const num = (v: string | null | undefined) => { const n = Number(v); if (v === n
 const nextMonth = (ym: string) => { const [y, m] = ym.split('-').map(Number); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}` }
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2 }
 const wapeBias = (actual: number[], fc: number[]) => { const d = actual.reduce((a, v) => a + Math.abs(v), 0)
+  if (d === 0) throw new Error('Zero denominator in WAPE/bias calculation')
   return {wape_pct: 100 * actual.reduce((a, v, i) => a + Math.abs(v - fc[i]), 0) / d, bias_pct: 100 * actual.reduce((a, v, i) => a + fc[i] - v, 0) / d} }
 
 /** Today's date in Manila as YYYY-MM-DD. */
@@ -43,7 +44,9 @@ export function buildMonthEndEstimate(rows: Row[], today: string, registered: Re
     if (t < MONTH_END.shareMonths) return null
     const shares = []; for (let k = t - MONTH_END.shareMonths; k < t; k++) if (total[k] > 0) shares.push(mtd[k] / total[k])
     if (!shares.length) return null
-    const share = median(shares), pace = mtd[t] / share, mean6 = total.slice(t - MONTH_END.meanMonths, t).reduce((a, b) => a + b, 0) / MONTH_END.meanMonths
+    const share = median(shares)
+    if (share <= 0) return null
+    const pace = mtd[t] / share, mean6 = total.slice(t - MONTH_END.meanMonths, t).reduce((a, b) => a + b, 0) / MONTH_END.meanMonths
     return {month_to_date_php: mtd[t], median_share_by_day_pct: 100 * share, pace_php: pace, mean6_php: mean6, estimate_php: MONTH_END.weight * pace + (1 - MONTH_END.weight) * mean6}
   }
   // Reproduce the registered evaluation before showing anything.
@@ -64,7 +67,7 @@ export function buildMonthEndEstimate(rows: Row[], today: string, registered: Re
   else { estimate = parts(ci); state = estimate ? 'estimate' : 'waiting' }
   const closed = months.map((m, i) => i).filter(i => months[i] < current && parts(i)).slice(-12)
   const recent = closed.map(i => { const p = parts(i)!; return {month: months[i], ...p, actual_php: total[i],
-    estimate_error_pct: 100 * (p.estimate_php - total[i]) / total[i], mean6_error_pct: 100 * (p.mean6_php - total[i]) / total[i]} })
+    estimate_error_pct: total[i] === 0 ? null : 100 * (p.estimate_php - total[i]) / total[i], mean6_error_pct: total[i] === 0 ? null : 100 * (p.mean6_php - total[i]) / total[i]} })
   return {status: 'month_end_estimate', forecast_approved: false as const,
     method: {day: MONTH_END.day, weight_month_to_date: MONTH_END.weight, share_window_months: MONTH_END.shareMonths, reference: 'mean_6', registration_sha256_prefix: MONTH_END.registration},
     source: {gold: 'pinned Gold v0 (original itemized candidates)', first_month: months[0], latest_month: latest, latest_delivery: rows.at(-1)!.last_delivery, today},

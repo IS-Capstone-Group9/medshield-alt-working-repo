@@ -5,7 +5,7 @@ export const SALES_SECTORS_MARKUP = String.raw`
 <style>
 [data-sector-analysis] {margin-bottom:20px}
 [data-sector-analysis] p {line-height:1.55;color:var(--text-secondary)}
-[data-sector-analysis] .area-section-eyebrow {font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#D97706;margin-bottom:5px}
+[data-sector-analysis] .area-section-eyebrow {font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#B45309;margin-bottom:5px}
 [data-sector-analysis] .area-priority-header {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 [data-sector-analysis] .area-priority-intro {max-width:760px;margin-top:7px;font-size:12px}
 [data-sector-analysis] .area-filter-grid {display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;margin:18px 0;padding:14px;border:1px solid var(--border);border-radius:9px;background:var(--bg-elevated,#f8fafc)}

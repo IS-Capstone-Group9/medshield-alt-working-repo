@@ -1,5 +1,25 @@
 # MedShield Current State
 
+## Signed-in accessibility audit passes on all ten pages — 29 November 2026
+
+The live audit (`frontend/e2e/step3-accessibility-live.spec.ts`) now covers the current **ten** pages (Seasonal & Health added) and the renamed Planning and Product tabs. It passes **7/7**: every page at 1440/824/390px with all sections expanded, plus expanded Planning fields and the Products/Forecast research regions. axe (WCAG 2.1 AA) found 7 real issues, all fixed:
+- Overview pie legend: invalid `dl` structure (`summary-headlines.ts`).
+- Sales monthly-change table: scroll region not keyboard-focusable (`sales-diagnostics-runtime.ts`).
+- Area "exploratory ranking" label: amber at 3.2:1 → `#B45309` (`overrides.css`, `sales-sectors-runtime.ts`).
+- Planning Stock review intro: grey on navy at 1.9:1 → inherits the header text (`planning-guidance.ts`).
+- Products segment badges and Benchmark bar: white on 3.6–4.4:1 → darker shades of the same hues (`ingredient-segment-panel.ts`, `summary-headlines.ts`).
+
+Checks: frontend source typecheck clean (only dev-generated `.next` types error), focused lint clean, related fixture specs pass (20 passed). Pre-existing and unrelated: `planning-guidance.spec.ts` fails 9/9 with or without these changes (likely the retired "Seasonal plan" tab), and 3 `descriptive-chart-integrity` cases plus 1 `margin-drivers` duplicate-ID case remain open. Adrian decided (29 November) not to run a manual NVDA pass; screen-reader testing is listed as a Chapter 5 limitation and accessibility rests on the automated audit (adviser memo SO5 standard updated). No production build (`next dev` running).
+
+## Analytics completion pass: Automatic Baseline Plan (SO4), v2 policy replay (G05/R6), CPI-deflated growth, and PhilGEPS tender-lag study — 29 November 2026
+
+Completed all four code-ready analytics enhancements on existing Gold and external reference data without altering `mean_6`/`mean_2` forecast references, Decision 017, or publication gates:
+- **Forecast-linked Automatic Baseline Plan (`frontend/services/api/automatic-baseline-plan-panel.ts`, `frontend/hooks/use-dashboard-runtime.ts`):** Added an automatic, zero-manual-input planning header card at the top of **Inventory Planning → Stock review** (Decision 041 follow-up), synthesizing live `/api/sales/quarterly-range`, `/api/sales/receipt-forecast`, `/api/sales/prescriptive-policy?lead_days=14`, and `/api/sales/readiness` into a 3-column ledger (Routine Demand & Workload, A-Class Family Stock Target `v2`, Government Large-Order Reserve) with combined working-capital envelope, CSV export, and fail-closed `503` handling.
+- **Stock-Policy `v2` Cohort Replay — G05/R6 closed (`outputs/v2_policy_replay_20261129/`, `backend/src/prescriptivePolicy.ts`):** Pre-registered offline replay (registration SHA-256 `30559aa7dc82…`) on the exact served `45`-family `sales_led_family_policy_v2` cohort (mapping `8b96ff67…`, first-observation history gates, recorded family TP cost ratios, Gold control `₱638,015,351.53`). **T1 Calibration PASS:** `93.9%` cycle service vs `91.6%` target at `14d` (`94.4%` at `7d`, `93.5%` at `30d`; `75.0%` peso fill rate across `4,250` family-months). **T2 Prescriptive Value PASS:** `32.8%` less stock than uniform months-of-cover (`5.68` mo) at `14d` (`38.7%` first half, `34.1%` second half; `42.4%` at `7d`, `23.6%` at `30d`). **T3 FEFO Screen (12-mo assumed shelf life):** `62.9%` simulated fill rate, `3.4%` simulated expiry share. Registered in `POLICY_STUDIES` so `policyValidationCrosswalk()` reports `evaluated_on_matching_population` for the `45`-family `v2` cohort while keeping earlier `v1` studies non-transferable.
+- **Pre-registered PhilGEPS Public Tender-Lag Study (`outputs/philgeps_tender_lag_20261129/`):** Tested `12` pre-registered hypotheses (`7_provinces` & `Quezon` × `unique_awards` & `contract_amount_php` × lags `1–3` months; `45` paired months `2022-01..2025-09`, `19` non-zero Government large-order target months; `10,000` within-year block permutations, Holm correction; strictly aggregate public awards, zero buyer matching per Decisions 026 & 036). **Result: 0 of 12 passed** (strongest positive: 7-province `unique_awards` lag 3, within-year `ρ = +0.1992`, perm `p = 0.2123`, Holm `p = 1.0000`). Confirms PhilGEPS remains descriptive regional market context (Decision 040) and MedShield’s own dated tender/PO pipeline (`docs/FORECAST_DATA_REQUIREMENTS.md`) remains the required lever for peso error.
+- **CPI-Deflated ("Real") Revenue Growth Benchmark (`frontend/services/api/growth-inflation-context.ts`):** Extended the **Sales Analysis → Growth & Margin** PSA `06.1.1` Medicines CPI disclosure to pair CALABARZON annual deflators with live Gold annual net sales (`/api/sales/margin-drivers`), displaying Nominal vs. Real (`2021 ₱`) sales, full-year Nominal vs. Real YoY %, and explicit `YTD (9 mo)` separation on partial years (fail-closed on CPI `503`).
+- **Verification:** Backend `tsc --noEmit` clean; `prescriptivePolicy.test.ts` `12/12` passed (including new G05 `45`-family `v2` crosswalk test); focused frontend ESLint clean; Playwright Chromium `analytics-enhancements.spec.ts` + `regional-market-context.spec.ts` `6/6` passed (including `390px` zero overflow and `503` fail-closed checks). `npm run build` skipped while `next dev` is running.
+
 ## Objective closeout workarounds, prospective scorer and analytics rescore — 29 November 2026
 
 Defense-week closeout. The client will load October 2026 onward after turnover, so prospective accuracy is a post-turnover step.
@@ -9,7 +29,7 @@ Defense-week closeout. The client will load October 2026 onward after turnover, 
 - **Overview e2e:** six stale cases repaired. The fixture now applies the mobile drawer state, padding follows `--overview-inset`, and the topbar title is the single h1. The Overview set has 47 passed, 7 skipped and 0 failed. No product code changed.
 - **Docs:** `OBJECTIVE_EVALUATION_TABLE.md` drops the removed Growth Scenario from SO4 and cites 782 backend tests.
 
-Not run: production build (`next dev` running), live Databricks, full backend suite. Open before the defense: client walkthrough/SUS, NVDA pass, hosted deployment.
+Not run: production build (`next dev` running), live Databricks, full backend suite. Open before the defense: client walkthrough/SUS, hosted deployment.
 
 ## 16-province NASA POWER weather & disease seasonal calendar wired into Regional Health Market — 29 November 2026
 
@@ -455,6 +475,10 @@ Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c
 ## Data-quality checks — 29 November 2026
 
 [Decision 053](DECISIONS.md#053-data-quality-checks-table-in-the-warehouse) and [report](../outputs/data_quality_20261129/README.md): `data_quality_checks_v1` (15 checks + 25 Gold rule codes): 7 pass, 3 warn, 5 info. 2023 lines without a selling price are mostly relabel/transfer pairs (₱2.35M net at transfer price; 55 lines ₱0.81M need the client); price outliers are unit-of-measure mixes. Contract summaries are absent from itemized Gold.
+
+## Databricks Gold classification candidate — 29 November 2026
+
+Databricks run `352264592325790` applied the reviewed catalog in Silver and materialized an isolated itemized Gold v1 candidate. Gold returned `PASS_CANDIDATE`: 40,171 records, 39,286 technically eligible records and ₱638,015,351.53 eligible net. Classification changed on 3,606 records with exact parity across the other 34 columns. The serving release remains on Gold v0. See the [candidate runbook and evidence](../databricks_updated_2/medshield_project/original_source_20261129/README.md) for identity and the publication gate.
 
 ## Classifications verified — 29 November 2026
 

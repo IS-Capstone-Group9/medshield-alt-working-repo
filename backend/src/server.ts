@@ -191,7 +191,11 @@ app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
   }
   next(error)
 })
-app.use(express.json())
+const defaultJsonParser = express.json()
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.path.startsWith('/api/sales/ingestions/')) return next()
+  return defaultJsonParser(req, res, next)
+})
 
 function validateScalarQuery(req: Request, res: Response, next: NextFunction) {
   const invalid = invalidScalarQueryKey(req.query)
@@ -204,7 +208,7 @@ function validateScalarQuery(req: Request, res: Response, next: NextFunction) {
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 10000, // Increased for local development to prevent lockouts
-  message: '{"error": "Too many requests from this IP, please try again after 15 minutes"}',
+  message: { error: 'Too many requests from this IP, please try again after 15 minutes', code: 'RATE_LIMITED' },
   standardHeaders: true,
   legacyHeaders: false,
 })
@@ -278,6 +282,7 @@ async function supabaseAuthFetch(pathName: string, init: RequestInit): Promise<g
   return fetch(`${baseUrl}/auth/v1${pathName}`, {
     ...init,
     headers,
+    signal: init.signal ?? AbortSignal.timeout(10000),
   })
 }
 
@@ -662,7 +667,10 @@ app.get('/api/seasonality/stl', requireAuth, async (_req: Request, res: Response
 })
 
 app.get('/api/sales/so1', requireAuth, async (req: Request, res: Response) => {
-  try { return res.json(await readSo1Diagnostics(req.query)) }
+  try {
+    const key = `sales-so1:${JSON.stringify(Object.entries(req.query).sort(([a], [b]) => a.localeCompare(b)))}`
+    return res.json(await cachedRead(key, () => readSo1Diagnostics(req.query)))
+  }
   catch (error) {
     if (error instanceof So1InputError) return res.status(400).json({ code: 'INVALID_SO1_SCOPE', error: error.message })
     return res.status(503).json({ code: 'SO1_UNAVAILABLE', error: 'Validated territorial diagnostics are unavailable for the active sales source.' })
@@ -1137,7 +1145,7 @@ app.post('/api/sales/planning-solve', requireAuth, async (req: AuthenticatedRequ
     const secret = planningDecisionSecret()
     if (req.authSource !== 'supabase' || !req.user || !planningReviewerRoles.includes(req.user.role.toLowerCase()) ||
         secret.length < 32 || !('source_release' in result) || !result.source_release) return res.json(result)
-    const receipt = createPlanningReceipt(req.user.account_id, req.body.checksum, result.source_release, result, req.body, secret)
+    const receipt = createPlanningReceipt(req.user.account_id, typeof req.body?.checksum === 'string' ? req.body.checksum : '', result.source_release, result, req.body ?? {}, secret)
     return res.set('Cache-Control', 'no-store').json({ ...result, decision_receipt: receipt })
   } catch (error) { return databricksDashboardFailure(res, error) }
 })
@@ -1319,7 +1327,7 @@ app.get('/api/weather/google/operational', requireAuth, async (req: Request, res
     if (error instanceof GoogleWeatherError) {
       return res.status(error.status).json({ error: error.message, code: error.code })
     }
-    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+    return res.status(502).json({ error: 'Google Weather service is temporarily unavailable.', code: 'GOOGLE_WEATHER_UNAVAILABLE' })
   }
 })
 
@@ -1331,7 +1339,7 @@ app.get('/api/weather/google/current', requireAuth, async (req: Request, res: Re
     if (error instanceof GoogleWeatherError) {
       return res.status(error.status).json({ error: error.message, code: error.code })
     }
-    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+    return res.status(502).json({ error: 'Google Weather service is temporarily unavailable.', code: 'GOOGLE_WEATHER_UNAVAILABLE' })
   }
 })
 
@@ -1344,7 +1352,7 @@ app.get('/api/weather/google/forecast', requireAuth, async (req: Request, res: R
     if (error instanceof GoogleWeatherError) {
       return res.status(error.status).json({ error: error.message, code: error.code })
     }
-    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+    return res.status(502).json({ error: 'Google Weather service is temporarily unavailable.', code: 'GOOGLE_WEATHER_UNAVAILABLE' })
   }
 })
 
@@ -1356,14 +1364,9 @@ app.get('/api/weather/google/alerts', requireAuth, async (req: Request, res: Res
     if (error instanceof GoogleWeatherError) {
       return res.status(error.status).json({ error: error.message, code: error.code })
     }
-    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+    return res.status(502).json({ error: 'Google Weather service is temporarily unavailable.', code: 'GOOGLE_WEATHER_UNAVAILABLE' })
   }
 })
-
-app.options('/api/auth/login', (_req: Request, res: Response) => res.json({}))
-app.options('/api/auth/me', (_req: Request, res: Response) => res.json({}))
-app.options('/api/auth/logout', (_req: Request, res: Response) => res.json({}))
-app.options('/api/auth/complete-password-reset', (_req: Request, res: Response) => res.json({}))
 
 app.get('/api/auth/me', requireAuthDuringPasswordReset, (req: AuthenticatedRequest, res: Response) => {
   res.json({ user: req.user })
@@ -1427,16 +1430,21 @@ app.post('/api/auth/login', validateScalarQuery, authLoginLimiter, async (req: R
     }
   }
 
-  const result = await verifyLocalLogin({ username, password })
-  if (result.error === 'Account is disabled') {
-    return res.status(403).json({ error: 'Account is disabled' })
-  }
+  try {
+    const result = await verifyLocalLogin({ username, password })
+    if (result.error === 'Account is disabled') {
+      return res.status(403).json({ error: 'Account is disabled' })
+    }
 
-  if (!result.account) {
-    return res.status(401).json({ error: 'Invalid username or password' })
-  }
+    if (!result.account) {
+      return res.status(401).json({ error: 'Invalid username or password' })
+    }
 
-  return res.json(createSession(result.account, remember))
+    return res.json(createSession(result.account, remember))
+  } catch (error) {
+    console.error('Local login error:', error)
+    return res.status(503).json({ error: 'Authentication service is unavailable' })
+  }
 })
 
 app.post(
@@ -1542,7 +1550,7 @@ app.get('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respon
   try {
     const result = await auditStore.read()
     res.setHeader('X-MedShield-Audit-Read-Degraded', String(result.remoteUnavailable))
-    res.setHeader('Access-Control-Expose-Headers', 'X-MedShield-Audit-Read-Degraded')
+    res.setHeader('Access-Control-Expose-Headers', 'X-Request-ID, Server-Timing, X-MedShield-Audit-Read-Degraded')
     return res.json(result.entries)
   } catch (error) {
     console.error('Audit retrieval failed:', error instanceof Error ? error.message : 'Unknown error')
@@ -1556,7 +1564,7 @@ app.post('/api/acceptance/survey', requireAuth, async (req: AuthenticatedRequest
   let survey
   try { survey = parseSurvey(req.body) } catch (error) {
     if (error instanceof SurveyInputError) return res.status(400).json({code:'INVALID_SURVEY', error: error.message})
-    throw error
+    return res.status(500).json({code:'SURVEY_PARSE_FAILED', error:'Survey submission could not be processed.'})
   }
   try {
     await persistAuditLog({username: req.user?.username ?? 'unknown', action: SURVEY_ACTION, detail: JSON.stringify(survey),

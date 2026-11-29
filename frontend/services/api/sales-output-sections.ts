@@ -85,6 +85,7 @@ export function installSalesOutputSections(root: Element) {
   page.querySelector('#quantityTrendChart')?.closest('.chart-card')?.remove()
   move(root.querySelector('#descriptiveStlPanel'), 'seasonality')
   move(root.querySelector('#salesDiagnosticInvestigation'), 'diagnostics')
+  move(root.querySelector('#exploratoryAnomalyPanel'), 'diagnostics')
   root.querySelectorAll('.dss-insight-card').forEach(card => {
     const badge = card.querySelector('.insight-badge')?.textContent?.trim()
     if (badge === 'DSS Executive Takeaway') card.remove()

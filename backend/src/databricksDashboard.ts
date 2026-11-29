@@ -1233,7 +1233,7 @@ async function getNasaPowerWeatherEffects(year: string, area: string) {
     const result = await query(`WITH monthly_sales AS (
       SELECT month_start AS period_start,
         COALESCE(territory, normalized_area) AS territory,
-        SUM(CASE WHEN is_net_sales_eligible THEN net_sales ELSE 0 END) AS sales_revenue
+        SUM(CASE WHEN is_net_sales_eligible THEN net_sales END) AS sales_revenue
       FROM ${FACT}
       WHERE ${OBSERVED_FACT} AND proposed_area_type = 'territory'
       GROUP BY month_start, COALESCE(territory, normalized_area)

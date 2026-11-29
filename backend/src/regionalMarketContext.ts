@@ -261,16 +261,19 @@ export function buildRegionalMarketContext(
     const isStrict = medicalScope === 'strict'
     const awards4yr = num(isStrict ? r.strict_total_awards_4yr : r.broad_total_awards_4yr, 'total_awards_4yr')
     const budget4yr = num(isStrict ? r.strict_total_budget_php_4yr : r.broad_total_budget_php_4yr, 'total_budget_php_4yr')
+    const yearsIncluded = String(r.years_included ?? '2022-2025')
+    const ymMatch = yearsIncluded.match(/^(\d{4})\s*[-–]\s*(\d{4})$/)
+    const yearCount = ymMatch ? Math.max(1, Number(ymMatch[2]) - Number(ymMatch[1]) + 1) : 4
     return {
       region: String(r.region ?? ''),
       region_code: String(r.region_code ?? ''),
       calendar_month: num(r.calendar_month, 'calendar_month'),
       month_label: String(r.month_label ?? ''),
-      years_included: String(r.years_included ?? '2022-2025'),
+      years_included: yearsIncluded,
       total_awards_4yr: awards4yr,
-      avg_monthly_awards: Math.round((awards4yr / 4) * 10) / 10,
+      avg_monthly_awards: Math.round((awards4yr / yearCount) * 10) / 10,
       total_budget_php_4yr: budget4yr,
-      avg_monthly_budget_php: Math.round((budget4yr / 4) * 100) / 100,
+      avg_monthly_budget_php: Math.round((budget4yr / yearCount) * 100) / 100,
       share_pct: num(isStrict ? r.strict_share_pct : r.broad_share_pct, 'share_pct'),
       fiscal_peak_flag: bool(r.fiscal_peak_flag),
     }
@@ -414,7 +417,7 @@ export async function readRegionalMarketContext(
   const [sc, cal, cpi, weather] = await Promise.all([
     exec(sql.scorecard),
     exec(sql.calendar),
-    exec(sql.cpi, { rowLimit: 300 }),
+    exec(sql.cpi, { rowLimit: 1000 }),
     exec(sql.weather),
   ])
   if (weather.rows.length !== EXPECTED_PROVINCES) {

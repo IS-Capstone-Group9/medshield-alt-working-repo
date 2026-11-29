@@ -60,7 +60,7 @@ async function authFetch(pathName: string, init: RequestInit, useServerSecret = 
     headers.set('Authorization', `Bearer ${key}`)
   }
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
-  return fetch(`${url}/auth/v1${pathName}`, { ...init, headers })
+  return fetch(`${url}/auth/v1${pathName}`, { ...init, headers, signal: init.signal ?? AbortSignal.timeout(10000) })
 }
 
 async function identityDbFetch(pathName: string, init: RequestInit) {
@@ -74,7 +74,7 @@ async function identityDbFetch(pathName: string, init: RequestInit) {
   headers.set('Accept-Profile', 'medshield_identity')
   headers.set('Content-Profile', 'medshield_identity')
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
-  return fetch(`${url}/rest/v1${pathName}`, { ...init, headers })
+  return fetch(`${url}/rest/v1${pathName}`, { ...init, headers, signal: init.signal ?? AbortSignal.timeout(10000) })
 }
 
 async function responseJson(response: Response): Promise<Record<string, unknown>> {

@@ -1,6 +1,11 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
+// These specs cover the classic single-page Overview; the 3-tab workspace is covered by overview-workspace.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
+})
+
 // Synthetic harness data with known answers: checks layout, wiring, keyboard access and arithmetic only.
 // Current months Oct 2025–Sep 2026 (Apr 2026 has no record, Mar 2026 is a real zero); prior months Oct 2024–Sep 2025.
 const M = 1_000_000

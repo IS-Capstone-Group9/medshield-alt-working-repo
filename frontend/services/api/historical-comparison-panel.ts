@@ -3,10 +3,10 @@ import {getJson} from './api-client'
 
 const metrics=[
   {key:'sales',label:'Recorded Quezon net sales',unit:'PHP',color:'#335f78'},
-  {key:'disease',label:'DOH Dengue surveillance cases',unit:'reported cases',color:'#95632d'},
-  {key:'tayabas',label:'PAGASA Tayabas station rainfall',unit:'mm',color:'#287f8d'},
+  {key:'disease',label:'DOH Dengue surveillance cases',unit:'reported cases',color:'#b45309'},
+  {key:'tayabas',label:'PAGASA Tayabas station rainfall',unit:'mm',color:'#0e7490'},
   {key:'alabat',label:'PAGASA Alabat station rainfall',unit:'mm',color:'#6d6990'},
-  {key:'nasa',label:'NASA POWER rainfall proxy',unit:'mm',color:'#668442'},
+  {key:'nasa',label:'NASA POWER rainfall proxy',unit:'mm',color:'#4d7c0f'},
 ] as const
 type Key=typeof metrics[number]['key']
 type Metric=typeof metrics[number]
@@ -45,78 +45,126 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
   const section=document.createElement('section');section.id='historicalComparisonPanel';section.className='chart-card historical-comparison'
   section.setAttribute('aria-labelledby','historicalContextTitle')
   section.innerHTML=`<style>
-  .historical-comparison{min-width:0;display:grid;gap:16px;padding:clamp(14px,2.2vw,28px);overflow-wrap:anywhere}
+  .historical-comparison{min-width:0;display:flex;flex-direction:column;padding:0!important;border-radius:var(--ms-card-radius,12px);border:1px solid var(--ms-card-border,#d5dee9);background:var(--ms-card-bg,#fff);overflow:hidden;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(15,42,68,.045)}
   .historical-comparison :is(h2,h3,h4,p){margin:0}
-  .historical-comparison h2{font-size:clamp(22px,3vw,32px);line-height:1.15}
-  .historical-comparison h3{font-size:var(--text-lg,16px)}
-  .historical-comparison h4{font-size:var(--text-md,14px)}
-  .historical-comparison p{line-height:1.5}
-  .historical-comparison .history-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
-  .historical-comparison .history-header p{margin-top:6px}
-  .historical-comparison .history-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
-  .historical-comparison label,.historical-comparison legend{font-size:var(--text-sm,13px);font-weight:600}
-  .historical-comparison select{display:block;min-height:38px;padding:6px 10px;margin-top:4px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text-primary)}
-  .historical-comparison .history-note{color:var(--text-secondary);font-size:var(--text-sm,13px)}
-  .historical-comparison #historicalContextResult{display:grid;gap:14px}
-  .historical-comparison .history-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-  .historical-comparison .history-coverage>div{padding:12px;border:1px solid var(--border);border-radius:10px}
-  .historical-comparison .history-coverage dt{font-size:var(--text-sm,13px);font-weight:600}
-  .historical-comparison .history-coverage dd{margin:4px 0 0}
-  .historical-comparison .history-count{display:block;font-size:var(--text-lg,16px);font-weight:700}
-  .historical-comparison .history-takeaway{border-inline-start:3px solid var(--accent,#1e5aa8);padding:10px 14px;background:var(--bg-main,var(--bg-card));border-radius:6px}
-  .historical-comparison .history-takeaway p{margin-top:4px}
-  .historical-comparison .history-chart-area{min-width:0;padding:clamp(12px,2vw,20px);border:1px solid var(--border);border-radius:12px}
-  .historical-comparison .history-plot{margin-top:14px}
-  .historical-comparison .history-plot .history-note{margin-top:4px}
-  .historical-comparison .history-canvas{height:clamp(160px,21vw,225px);min-width:0;margin-top:6px}
-  .historical-comparison .history-rain{border:0;padding:0;margin:14px 0 0;min-width:0}
-  .historical-comparison .history-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .historical-comparison .history-options label{position:relative;cursor:pointer}
+  .historical-comparison p{line-height:1.48}
+  .historical-comparison .history-header{background:var(--ms-navy,#0f2a44);color:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .historical-comparison .history-header h2{font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#fff}
+  .historical-comparison .history-header-sub{margin-top:3px;font-size:12.5px;color:#d5e4ef}
+  .historical-comparison .history-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .historical-comparison .history-period-wrap{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:500;color:#b8cfe3}
+  .historical-comparison .history-period-wrap select{min-height:28px;border:0;background:transparent;color:#fff;font-size:12.5px;font-weight:600;padding:2px 4px;cursor:pointer}
+  .historical-comparison .history-period-wrap select option{color:#0f1f30;background:#fff}
+  .historical-comparison #historicalContextExport{min-height:36px;padding:7px 13px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+  .historical-comparison #historicalContextExport:hover:not(:disabled){background:rgba(255,255,255,.22)}
+  .historical-comparison #historicalContextExport:disabled{opacity:.5;cursor:not-allowed}
+  .historical-comparison .history-body{padding:20px 22px 18px;display:flex;flex-direction:column;gap:16px}
+  .historical-comparison .history-note{color:#607387;font-size:12.5px}
+  .historical-comparison #historicalContextResult{display:flex;flex-direction:column;gap:16px}
+  .historical-comparison .history-kpi-grid{display:grid;grid-template-columns:2fr 1fr;border:1px solid #e6edf4;border-radius:10px;background:#fff;overflow:hidden}
+  .historical-comparison .history-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+  .historical-comparison .history-coverage>div,.historical-comparison .history-peak-tile{padding:15px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .historical-comparison .history-coverage>div+div,.historical-comparison .history-peak-tile{border-left:1px solid #e6edf4}
+  .historical-comparison .history-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .historical-comparison .history-coverage dt,.historical-comparison .history-peak-label{font-size:12px;font-weight:650;color:#607387}
+  .historical-comparison .history-coverage dd{margin:0;display:flex;flex-direction:column;gap:4px}
+  .historical-comparison .history-count{display:block;font-size:24px;font-weight:750;color:#0f1f30;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+  .historical-comparison .history-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+  .historical-comparison .history-pill-slate{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+  .historical-comparison .history-pill-amber{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+  .historical-comparison .history-chart-area{min-width:0;padding:18px 20px;border:1px solid #e6edf4;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:16px}
+  .historical-comparison .history-sync-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #e6edf4}
+  .historical-comparison .history-sync-head h3{font-size:15px;font-weight:700;color:#0f1f30}
+  .historical-comparison .history-rain{border:0;padding:0;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+  .historical-comparison .history-rain legend{float:left;font-size:12px;font-weight:600;color:#607387;margin:0}
+  .historical-comparison .history-options{display:inline-flex;flex-wrap:wrap;gap:3px;background:#f1f5f9;border:1px solid #d5dee9;border-radius:8px;padding:3px}
+  .historical-comparison .history-options label{position:relative;cursor:pointer;margin:0}
   .historical-comparison .history-options input{position:absolute;width:1px;height:1px;opacity:0}
-  .historical-comparison .history-options span{display:block;border:1px solid var(--border);border-radius:8px;padding:7px 10px}
-  .historical-comparison .history-options input:checked+span{background:#175b64;color:#fff;border-color:#175b64}
-  .historical-comparison :is(button,select,summary):focus-visible,.historical-comparison .history-options input:focus-visible+span{outline:2px solid var(--accent,#1e5aa8);outline-offset:2px}
-  .historical-comparison .history-table-wrap{overflow:auto;max-height:440px;max-width:100%;margin-top:10px}
-  .historical-comparison table{white-space:nowrap;font-size:12px;width:100%}
-  .historical-comparison details{border:1px solid var(--border);border-radius:10px;padding:12px}
-  .historical-comparison summary{cursor:pointer;font-weight:650}
+  .historical-comparison .history-options span{display:block;border-radius:6px;padding:5px 11px;font-size:12px;font-weight:600;color:#33485e;transition:background .15s,color .15s}
+  .historical-comparison .history-options input:checked+span{background:#0e7490;color:#fff;box-shadow:0 1px 2px rgba(14,116,144,.25)}
+  .historical-comparison .history-plot{min-width:0}
+  .historical-comparison #historicalRainfallChart{padding-top:14px;border-top:1px dashed #e6edf4}
+  .historical-comparison .history-plot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .historical-comparison .history-plot h4{font-size:13.5px;font-weight:700;color:#0f1f30}
+  .historical-comparison .history-canvas{height:clamp(165px,20vw,210px);min-width:0;margin-top:6px}
+  .historical-comparison .history-disclosures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .historical-comparison details{border:1px solid #d5dee9;border-radius:9px;padding:11px 14px;background:#f8fafc}
+  .historical-comparison summary{cursor:pointer;font-size:13px;font-weight:650;color:#0f2a44}
   .historical-comparison details p,.historical-comparison details button{margin-top:8px}
+  .historical-comparison .history-table-wrap{overflow:auto;max-height:420px;max-width:100%;margin-top:10px}
+  .historical-comparison table{white-space:nowrap;font-size:12px;width:100%}
   .historical-comparison .history-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .historical-comparison .history-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e6edf4;font-size:12px;color:#607387}
+  .historical-comparison :is(button,select,summary):focus-visible,.historical-comparison .history-options input:focus-visible+span{outline:2px solid #2563eb;outline-offset:2px}
   .historical-comparison [hidden]{display:none!important}
-  @media(max-width:620px){.historical-comparison .history-coverage{grid-template-columns:1fr}}
+  @media(max-width:820px){
+    .historical-comparison .history-kpi-grid,.historical-comparison .history-coverage,.historical-comparison .history-disclosures{grid-template-columns:1fr}
+    .historical-comparison .history-coverage>div+div,.historical-comparison .history-peak-tile{border-left:0;border-top:1px solid #e6edf4}
+    .historical-comparison .history-header,.historical-comparison .history-body{padding:14px 16px}
+  }
   </style>
   <header class="history-header">
-    <div><h2 id="historicalContextTitle">Disease &amp; weather</h2>
-    <p>Review past dengue reports and rainfall in Quezon for seasonal planning.</p>
-    <p id="historicalContextScope" class="history-note">Quezon pilot · All buyer groups · Jan 2017–Dec 2025</p></div>
-    <div class="history-controls"><label>Study period<select id="historicalContextYear"><option value="all">2017–2025</option>${Array.from({length:9},(_,i)=>'<option>'+String(2017+i)+'</option>').join('')}</select></label>
-    <button type="button" class="btn btn-secondary" id="historicalContextExport" disabled>Export comparison CSV</button></div>
+    <div>
+      <h2 id="historicalContextTitle">Historical Disease &amp; Rainfall Patterns</h2>
+      <p class="history-header-sub">Quezon 9-year seasonal reference · Aligns rainy-season cycles with stock planning</p>
+    </div>
+    <div class="history-controls">
+      <label class="history-period-wrap">Study period
+        <select id="historicalContextYear"><option value="all">2017–2025</option>${Array.from({length:9},(_,i)=>'<option>'+String(2017+i)+'</option>').join('')}</select>
+      </label>
+      <button type="button" class="btn btn-secondary" id="historicalContextExport" disabled>Export comparison CSV</button>
+    </div>
   </header>
-  <div class="history-status" id="historicalContextStatusRow" hidden>
-    <p id="historicalContextStatus" class="history-note" role="status"></p>
-    <button type="button" class="btn btn-secondary" id="historicalContextRetry" hidden>Retry loading sources</button>
-  </div>
-  <div id="historicalContextResult" hidden>
-    <dl class="history-coverage" id="historicalContextCoverage" aria-label="Records available in the selected period"></dl>
-    <section class="history-takeaway" aria-labelledby="historicalTakeawayTitle">
-      <h3 id="historicalTakeawayTitle">What can we compare?</h3>
-      <div id="historicalContextFinding" aria-live="polite">
-        <p id="historicalContextSummary"></p>
-        <p id="historicalContextPeak"></p>
+  <div class="history-body">
+    <div class="history-status" id="historicalContextStatusRow" hidden>
+      <p id="historicalContextStatus" class="history-note" role="status"></p>
+      <button type="button" class="btn btn-secondary" id="historicalContextRetry" hidden>Retry loading sources</button>
+    </div>
+    <div id="historicalContextResult" hidden>
+      <div class="history-kpi-grid">
+        <dl class="history-coverage" id="historicalContextCoverage" aria-label="Records available in the selected period"></dl>
+        <div class="history-peak-tile" aria-live="polite">
+          <div class="history-kpi-top">
+            <span class="history-peak-label">Highest recorded dengue surge</span>
+            <span id="historicalPeakMonth" class="history-pill history-pill-amber" hidden></span>
+          </div>
+          <strong id="historicalPeakCount" class="history-count">–</strong>
+          <p id="historicalContextPeak" class="history-note"></p>
+        </div>
       </div>
-    </section>
-    <section class="history-chart-area" aria-labelledby="historicalChartsTitle">
-      <h3 id="historicalChartsTitle">Dengue and rainfall over time</h3>
-      <p class="history-note">The charts share a calendar. Each source has its own scale, and gaps mark missing records.</p>
-      <div id="historicalContextCharts"></div>
-      <fieldset class="history-rain"><legend>Rainfall source</legend><div class="history-options">${rainfallOptions.map(({key,label},index)=>
-        '<label><input type="radio" name="historicalRainfallSource" value="'+key+'"'+(index===0?' checked':'')+'><span>'+label+'</span></label>').join('')}</div></fieldset>
-      <div id="historicalRainfallChart"></div>
-    </section>
-    <details id="historicalSalesTrend" hidden><summary>Recorded net sales trend</summary><div id="historicalSalesChart"></div></details>
-    <details><summary>Exact monthly values</summary><p id="historicalRainfallPeak" class="history-note" hidden></p><div class="history-table-wrap" role="region" aria-label="Scrollable monthly values" tabindex="0"><table class="product-table" id="historicalContextTable" aria-label="Historical sales disease and weather values"></table></div></details>
-    <details><summary>Sources, coverage &amp; limitations</summary><p class="history-note">Topbar filters do not change this pilot. The CSV includes all sources for the selected period.</p><p id="historicalContextNotes"></p><div id="historicalContextSources"></div><button type="button" class="btn btn-secondary" id="historicalContextReload">Reload sources</button></details>
-    <p class="history-note">Use the historical patterns to guide seasonal stock review. These records do not establish cause or predict sales.</p>
+      <section class="history-chart-area" aria-labelledby="historicalChartsTitle">
+        <div class="history-sync-head">
+          <div>
+            <h3 id="historicalChartsTitle">Dengue &amp; Rainfall Over Time</h3>
+            <p class="history-note">Synchronized monthly calendar · Gaps mark months without published records.</p>
+          </div>
+          <fieldset class="history-rain"><legend>Rainfall source</legend><div class="history-options">${rainfallOptions.map(({key,label},index)=>
+            '<label><input type="radio" name="historicalRainfallSource" value="'+key+'"'+(index===0?' checked':'')+'><span>'+label+'</span></label>').join('')}</div></fieldset>
+        </div>
+        <div id="historicalContextCharts"></div>
+        <div id="historicalRainfallChart"></div>
+      </section>
+      <details id="historicalSalesTrend" hidden><summary>Recorded net sales trend</summary><div id="historicalSalesChart"></div></details>
+      <div class="history-disclosures">
+        <details>
+          <summary>Exact monthly values</summary>
+          <p id="historicalRainfallPeak" class="history-note" hidden></p>
+          <div class="history-table-wrap" role="region" aria-label="Scrollable monthly values" tabindex="0"><table class="product-table" id="historicalContextTable" aria-label="Historical sales disease and weather values"></table></div>
+        </details>
+        <details>
+          <summary>Sources, coverage &amp; limitations</summary>
+          <p id="historicalContextSummary" class="history-note"></p>
+          <p class="history-note">Topbar filters do not change this reference study. The CSV includes all sources for the selected period.</p>
+          <p id="historicalContextNotes"></p>
+          <div id="historicalContextSources"></div>
+          <button type="button" class="btn btn-secondary" id="historicalContextReload">Reload sources</button>
+        </details>
+      </div>
+      <div class="history-footer">
+        <span>Use recurring multi-year seasonal peaks to time buffer reviews ahead of rainy-season demand.</span>
+        <span id="historicalContextScope">Quezon pilot · All buyer groups · Jan 2017–Dec 2025</span>
+      </div>
+    </div>
   </div>`
   host.append(section)
   const element=<T extends HTMLElement>(id:string)=>section.querySelector<T>('#'+id)!
@@ -138,6 +186,8 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
     clearPlots()
     for(const id of ['historicalContextCoverage','historicalContextTable','historicalContextSources']) element(id).replaceChildren()
     for(const id of ['historicalContextSummary','historicalContextPeak','historicalContextNotes','historicalRainfallPeak']) element(id).textContent=''
+    element('historicalPeakCount').textContent='–'
+    element('historicalPeakMonth').hidden=true
     element('historicalContextResult').hidden=true
     exportButton.disabled=true
   }
@@ -146,16 +196,27 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
   const peakRow = (rows:Row[],key:Key) => rows.reduce<Row|null>((peak,row) =>
     row[key]!==null && (!peak || row[key]!>peak[key]!) ? row : peak,null)
 
-  function plot(container:HTMLElement,metric:Metric,rows:Row[],heading:string,detail:string) {
+  function plot(container:HTMLElement,metric:Metric,rows:Row[],heading:string,detail:string,badgeText?:string) {
     const card=document.createElement('section')
     card.className='history-plot'
     card.setAttribute('aria-label',metric.label)
+    const head=document.createElement('div')
+    head.className='history-plot-head'
+    const left=document.createElement('div')
     const title=document.createElement('h4')
     title.textContent=heading
     const note=document.createElement('p')
     note.className='history-note'
     note.textContent=detail
-    card.append(title,note)
+    left.append(title,note)
+    head.append(left)
+    if(badgeText){
+      const badge=document.createElement('span')
+      badge.className=metric.key==='disease'?'history-pill history-pill-amber':'history-pill history-pill-slate'
+      badge.textContent=badgeText
+      head.append(badge)
+    }
+    card.append(head)
     container.append(card)
     const values=rows.map(row=>row[metric.key])
     if(!values.some(value=>value!==null))return
@@ -167,15 +228,24 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
     canvas.setAttribute('aria-label',metric.label+' by month in '+metric.unit+'. Exact monthly values are below.')
     wrap.append(canvas)
     card.append(wrap)
+    const ctx=canvas.getContext('2d')
+    let fillColor:string|CanvasGradient=metric.color
+    if(ctx){
+      const grad=ctx.createLinearGradient(0,0,0,190)
+      const rgb=metric.key==='disease'?'180,83,9':metric.key==='sales'?'51,95,120':'14,116,144'
+      grad.addColorStop(0,`rgba(${rgb},0.16)`)
+      grad.addColorStop(1,`rgba(${rgb},0.0)`)
+      fillColor=grad
+    }
     charts.push(new Chart(canvas,{
       type:'line',
       data:{labels:rows.map(row=>monthLabel(row.period)),datasets:[{
-        label:metric.label,data:values,borderColor:metric.color,backgroundColor:metric.color,borderWidth:2,spanGaps:false,
+        label:metric.label,data:values,borderColor:metric.color,backgroundColor:fillColor,fill:true,borderWidth:2,tension:0.22,spanGaps:false,
         pointRadius:({dataIndex})=>rows.length<=12||values[dataIndex-1]==null&&values[dataIndex+1]==null?2:0,
       }]},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
         plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>formatted(context.parsed.y,metric.key==='sales')+(metric.key==='sales'?'':' '+metric.unit)}}},
-        scales:{x:{ticks:{maxTicksLimit:6,maxRotation:0}},y:{afterFit:scale=>{scale.width=70},
+        scales:{x:{grid:{display:false},ticks:{maxTicksLimit:6,maxRotation:0}},y:{afterFit:scale=>{scale.width=70},grid:{color:'#eef2f6'},
           title:{display:true,text:metric.unit},ticks:{callback:value=>Number(value).toLocaleString('en-PH',{notation:'compact',maximumFractionDigits:1})}}},
       },
     }))
@@ -192,25 +262,32 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
     const salesCount=rows.filter(row=>row.sales!==null).length
     const diseaseCount=rows.filter(row=>row.disease!==null).length
     const rainCount=rows.filter(row=>row[key]!==null).length
-    for(const [label,count,source] of [
-      ['Dengue reports',diseaseCount,'DOH surveillance'],
-      [rain.label+' rainfall',rainCount,rain.source],
+    const matched=rows.filter(row=>row.disease!==null&&row[key]!==null)
+    const diseasePct=rows.length?Math.round((diseaseCount/rows.length)*100):0
+    for(const [label,count,sourceLabel,pill] of [
+      ['Dengue reports',diseaseCount,'DOH surveillance',`${diseasePct}% complete`],
+      [rain.label+' rainfall',rainCount,rain.source,`${matched.length} paired months`],
     ] as const) {
       const cell=document.createElement('div')
+      const top=document.createElement('div')
+      top.className='history-kpi-top'
       const title=document.createElement('dt')
+      title.textContent=label
+      const badge=document.createElement('span')
+      badge.className='history-pill history-pill-slate'
+      badge.textContent=pill
+      top.append(title,badge)
       const values=document.createElement('dd')
       const total=document.createElement('strong')
       const note=document.createElement('span')
-      title.textContent=label
       total.className='history-count'
       total.textContent=count?`${count} of ${rows.length} months`:'Unavailable'
       note.className='history-note'
-      note.textContent=count?source:`0 of ${rows.length} months · ${source}`
+      note.textContent=count?sourceLabel:`0 of ${rows.length} months · ${sourceLabel}`
       values.append(total,note)
-      cell.append(title,values)
+      cell.append(top,values)
       coverage.append(cell)
     }
-    const matched=rows.filter(row=>row.disease!==null&&row[key]!==null)
     const triple=matched.filter(row=>row.sales!==null).length
     const pairText=matched.length===1?'1 month has':matched.length+' months have'
     const tripleText=triple===1?'1 month also has':triple+' months also have'
@@ -227,13 +304,24 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
     rainfallPeak.textContent=rainPeak
       ? `${rain.label} · Highest monthly rainfall ${key==='nasa'?'estimate':'reading'} in this selection was ${formatted(rainPeak[key])} mm in ${monthLabel(rainPeak.period)}.`
       : ''
-    element('historicalContextPeak').textContent=denguePeak
-      ? `In ${monthLabel(denguePeak.period)}, the highest reported dengue count was ${formatted(denguePeak.disease)} cases. `
+    const peakCountEl=element('historicalPeakCount')
+    const peakMonthEl=element('historicalPeakMonth')
+    if(denguePeak){
+      peakCountEl.textContent=`${formatted(denguePeak.disease)} cases`
+      peakMonthEl.textContent=monthLabel(denguePeak.period)
+      peakMonthEl.hidden=false
+      element('historicalContextPeak').textContent=
+        `In ${monthLabel(denguePeak.period)}, the highest reported dengue count was ${formatted(denguePeak.disease)} cases. `
         +(denguePeak[key]===null?`Rainfall from ${rain.label} is unavailable for that month.`
           :`That month had ${formatted(denguePeak[key])} mm of rainfall from ${rain.label}${key==='nasa'?' (estimate)':''}.`)
-      : 'Dengue reports are unavailable for this period.'
+    }else{
+      peakCountEl.textContent='Unavailable'
+      peakMonthEl.hidden=true
+      element('historicalContextPeak').textContent='Dengue reports are unavailable for this period.'
+    }
     plot(element('historicalContextCharts'),metrics[1],rows,'Reported dengue cases',
-      diseaseCount?'DOH surveillance · reported cases per month':'No observations from this source in the selected period.')
+      diseaseCount?'DOH surveillance · Reported cases per month':'No observations from this source in the selected period.',
+      denguePeak?`Peak: ${formatted(denguePeak.disease)} (${monthLabel(denguePeak.period)})`:undefined)
     plot(element('historicalRainfallChart'),rainMetric,rows,'Monthly rainfall',
       rainPeak?`${rain.source} · Millimetres per month`
         :'No observations from this source in the selected period.')

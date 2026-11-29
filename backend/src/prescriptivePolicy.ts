@@ -49,6 +49,9 @@ export const POLICY_STUDIES = [
     families: null, start: '2020-01', origins: 'prior-year A families', cost_basis: 'not_used', history_gates: false},
   {study: 'outputs/so4_segment_policy_20261121', claim: 'Single reference: 87.0% routine fill, 7.8% simulated expiry (12-month shelf life)', grain: 'ingredient', mapping_sha256: null,
     families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
+  {study: 'outputs/v2_policy_replay_20261129', claim: '93.9% cycle service vs 91.6% target (14d); 32.8% less stock than uniform rule (23.6–42.4% across 7–30d); 3.4% simulated FEFO expiry', grain: 'family',
+    mapping_sha256: '8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf',
+    families: 45, start: '2020-01', origins: '2021-12..2026-07', cost_basis: 'recorded_family_tp', history_gates: true},
 ] as const
 
 export function policyValidationCrosswalk(served: {mapping_sha256: string; families: number; start: string; lead_days: number}) {
@@ -59,13 +62,13 @@ export function policyValidationCrosswalk(served: {mapping_sha256: string; famil
     if (st.families !== null && st.families !== served.families) differences.push(`families: ${st.families} vs ${served.families}`)
     if (st.start !== served.start) differences.push(`history start: ${st.start} vs ${served.start}`)
     if (!st.history_gates) differences.push('first-observation history gates: absent in study, applied in v2')
-    if (st.cost_basis !== 'not_used') differences.push(`cost basis: ${st.cost_basis} vs recorded family TP ratio`)
+    if (st.cost_basis !== 'not_used' && st.cost_basis !== 'recorded_family_tp') differences.push(`cost basis: ${st.cost_basis} vs recorded family TP ratio`)
     return {study: st.study, claim: st.claim, differences,
       claim_status: differences.length ? 'not_evaluated_for_this_cohort' : 'evaluated_on_matching_population'}
   })
   return {served: {...served, policy_version: POLICY.version}, studies: rows,
     transferable_claims: rows.filter(r => r.claim_status === 'evaluated_on_matching_population').map(r => r.claim),
-    note: 'A study claim applies to the served policy only when its population matches. Differences are listed rather than reconciled; the live backtest above is retrospective, on months already inspected, and not an R6 revalidation.'}
+    note: 'A study claim applies to the served policy only when its population matches. Differences are listed rather than reconciled; v2_policy_replay_20261129 matches the 45-family v2 cohort retrospectively on 2020-01..2026-09.'}
 }
 
 type Mapping = ReturnType<typeof parseFamilyMapping>

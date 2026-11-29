@@ -107,7 +107,6 @@ export const DASHBOARD_GLOBAL_HANDLERS = [
   'buildTables',
   'buildShowcaseCharts',
   'renderShowcaseDOMVisuals',
-  'renderProductPrioritizationTimeline',
 ] as const
 
 export function getExecutableDashboardScript(): string {
