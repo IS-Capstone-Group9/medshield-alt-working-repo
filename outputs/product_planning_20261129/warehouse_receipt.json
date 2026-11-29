@@ -1,0 +1,22 @@
+{
+  "loaded_at": "2026-11-29T12:24:11.418Z",
+  "rules_sha256": "a1ef12e3a37f354ebc7067526c88a37a591c9687c6d1121c95b13944e5226441",
+  "tables": [
+    {
+      "table": "product_review_flags_v1",
+      "rows": 5623,
+      "pass": true
+    },
+    {
+      "table": "product_sell_outlook_v1",
+      "rows": 127,
+      "pass": true
+    },
+    {
+      "table": "ingredient_routine_forecast_v1",
+      "rows": 14,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

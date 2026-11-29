@@ -26,6 +26,7 @@ import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readProductCategories } from './productCategories'
+import { readProductPlanning } from './productPlanning'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
 import {
@@ -833,6 +834,12 @@ app.get('/api/sales/product-categories', requireAuth, async (req: Request, res: 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_PRODUCT_CATEGORIES_SCOPE',error:'Product categories have fixed itemized scope and years.'})
   try { return res.json(await cachedRead('product-categories', () => readProductCategories())) }
   catch { return res.status(503).json({code:'PRODUCT_CATEGORIES_UNAVAILABLE',error:'Catalog view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/product-planning', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_PRODUCT_PLANNING_SCOPE',error:'Product planning has fixed rules and months.'})
+  try { return res.json(await cachedRead('product-planning', () => readProductPlanning())) }
+  catch { return res.status(503).json({code:'PRODUCT_PLANNING_UNAVAILABLE',error:'Product planning tables unavailable or did not match their summary. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/disease-sales', requireAuth, async (req: Request, res: Response) => {

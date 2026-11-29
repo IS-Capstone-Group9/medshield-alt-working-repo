@@ -20,6 +20,7 @@ import { installDescriptiveProfilePanels } from '@/services/api/descriptive-prof
 import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
 import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
 import { installProductCategoryPanel } from '@/services/api/product-category-panel'
+import { installProductPlanningPanel } from '@/services/api/product-planning-panel'
 import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
@@ -262,7 +263,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installGrowthInflationContext(root), installCatalogAreaPanels(root), installProductCategoryPanel(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installRegionalMarketContextPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installGrowthInflationContext(root), installCatalogAreaPanels(root), installProductCategoryPanel(root), installProductPlanningPanel(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installLargeOrderProductsPanel(root), installSummaryHeadlines(root), installEarlyWarningPanel(root), installRegionalMarketContextPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposers.push(installSalesMonthlyLayout(root))
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }

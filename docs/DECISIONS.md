@@ -700,3 +700,20 @@ GOVERNMENT and HOSPITAL (decision 021). `reference_area_classification_v2` sets 
 **Consequence:** a province is known for 93.77% of eligible itemized net sales (was about 93.6%); Quezon holds 80.55%.
 On-screen names now read Government accounts (Quezon), Hospital accounts (Quezon) and Hospital pharmacy channel (Quezon).
 ADMIN, EQUIPMENT, SUPPLIES, MINDORO and BICOL remain without a province.
+
+## 048. Product planning: reduce, predict, forecast
+
+**Decision (29 November 2026, Adrian):** product-level peso forecasts stay out (about 78% error in earlier studies).
+Products → Planning studies shows three candidate outputs from `outputs/product_planning_20261129` (rules fixed in its
+docstring before the run):
+
+1. **Reduce:** review flags per label over the last 24 months: keep 633 labels (85.7% of sales), consolidate 76, slow
+   mover 989, non-core 880, dormant 3,045.
+2. **Predict:** the P5 rule (passed 17 November: AUC 0.87, Brier 0.142 vs 0.244) gives the chance each of 127 class-A
+   families sells in October 2026: 27 likely, 29 possible, 71 unlikely.
+3. **Forecast:** routine pesos only for 14 steady ingredients (A/B, smooth, not large-order-led): six-month mean with a
+   range calibrated on 2022–2023; backtest 2024–2026 40.5% error, bias −0.5%, 87% inside the range.
+
+**Consequence:** tables in `workspace.medshield_warehouse` (`product_review_flags_v1`, `product_sell_outlook_v1`,
+`ingredient_routine_forecast_v1`, `product_planning_summary_v1`), served by `GET /api/sales/product-planning`. No
+delisting, forecast or procurement approval; mean_6 stays the company forecast reference.

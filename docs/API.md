@@ -696,6 +696,13 @@ request. Labels missing from the catalog are returned as `Not in catalog`, never
 `years[]`, each with categories, shares and subcategories. Failures return 503 `PRODUCT_CATEGORIES_UNAVAILABLE` with no
 substitute values. Researcher-assigned classification; no forecast or procurement approval.
 
+Authenticated `GET /api/sales/product-planning` (29 November 2026, decision 048) accepts no query parameters (400). It
+reads `product_review_flags_v1`, `product_sell_outlook_v1`, `ingredient_routine_forecast_v1` and
+`product_planning_summary_v1` in `workspace.medshield_warehouse` and checks counts and rules SHA against the stored
+summary. Returns review-flag counts with up to 300 labels per flag (consolidate, slow mover, non-core), the chance each
+class-A family sells next month with the validated P5 scores, and routine forecasts with ranges for steady ingredients.
+Failures return 503 `PRODUCT_PLANNING_UNAVAILABLE` with no substitute values. No delisting, forecast or procurement approval.
+
 Authenticated `GET /api/external/early-warning` (18 November 2026) accepts no query parameters (400). Per decision-020
 territory it returns the latest NASA POWER rainfall severity (decision 012) with a heavy-rain flag (at or above the 75th
 percentile of the same calendar month since 2018), the latest DOH dengue and leptospirosis cases per 100,000 against the
