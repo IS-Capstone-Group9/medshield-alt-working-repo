@@ -1,3 +1,4 @@
+import {areaDisplayName} from '../services/api/area-names'
 import {test,expect} from '@playwright/test'
 import {readFile,writeFile} from 'node:fs/promises'
 import {signInToReadyDashboard} from './helpers/dashboard'
@@ -18,8 +19,8 @@ for(const width of [1440,390])test(`all nine areas live history and native CSV a
  expect(data).toBeTruthy();await writeFile(info.outputPath('validated-api.json'),JSON.stringify(data,null,2))
  await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9)
  const initial=await page.locator('#deliveryAreaOverview tbody tr').evaluateAll(nodes=>nodes.map(n=>Array.from(n.querySelectorAll('td'),c=>c.textContent)))
- expect(initial.map(r=>r[0])).toEqual(areas)
- for(const row of initial){const own=data.area_months.filter((r:any)=>r.area===row[0]&&r.net_sales_php!==null).sort((a:any,b:any)=>a.period.localeCompare(b.period));expect(Number(row[5])).toBe(own.length);expect(row[3]).toBe(own[0].period);expect(row[4]).toBe(own.at(-1).period)}
+ expect(initial.map(r=>r[0])).toEqual(areas.map(areaDisplayName))
+ for(const row of initial){const own=data.area_months.filter((r:any)=>areaDisplayName(r.area)===row[0]&&r.net_sales_php!==null).sort((a:any,b:any)=>a.period.localeCompare(b.period));expect(Number(row[5])).toBe(own.length);expect(row[3]).toBe(own[0].period);expect(row[4]).toBe(own.at(-1).period)}
  const coverageEvent=page.waitForEvent('download');await page.locator('#deliveryAreaCoverageExport').click();const coverageFile=await coverageEvent;const coverageBytes=await readFile((await coverageFile.path())!);const coverage=csv(coverageBytes.toString('utf8'));expect(coverage).toHaveLength(9);expect(coverage.map(r=>r.area)).toEqual(areas);await writeFile(info.outputPath('coverage.csv'),coverageBytes)
  await page.locator('.delivery-area-review').screenshot({path:info.outputPath(`all-areas-${width}.png`),style:'.topbar, nextjs-portal { visibility: hidden !important; }'})
  for(const area of areas){

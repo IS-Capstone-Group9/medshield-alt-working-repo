@@ -1,3 +1,4 @@
+import {areaDisplayName} from './area-names'
 import {getJson} from './api-client'
 import { appendTableSkeletonRows } from './dashboard-loading'
 import {areaPriorityView,areaPriorityCsv,areaRecommendation,validAreaPriority,type AreaPriorityData} from './area-priority-model'
@@ -87,7 +88,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
     for (const row of shown) {
       const amount=Number(row.net_sales_php), end=100*(amount-low)/range
       const item=document.createElement('li'), name=document.createElement('span'), value=document.createElement('strong')
-      name.className='area-rank-name'; name.textContent=row.area
+      name.className='area-rank-name'; name.textContent=areaDisplayName(row.area)
       value.className='area-rank-value'; value.textContent=money(row.net_sales_php)
       const track=document.createElement('span'), bar=document.createElement('i')
       track.className='area-rank-track'; track.setAttribute('aria-hidden','true'); track.style.setProperty('--area-zero',zero+'%')
@@ -102,7 +103,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
       ? `${tied.length} confirmed areas tie for the highest recorded sales (${money(first.net_sales_php)} each).`
       : `${first.area} leads confirmed-area sales: ${money(first.net_sales_php)}.`
       : 'No confirmed area has positive recorded sales in this selection. Review missing records, returns and adjustments before setting targets.'
-    table(el<HTMLTableElement>('Table'),['Delivery label','Region','Recorded net sales','Positive-area share','Observed ABC'],view.rows.map(row=>[row.area,REGION_NAMES[row.region],money(row.net_sales_php),percent(row.share_pct),row.abc]),[2,3])
+    table(el<HTMLTableElement>('Table'),['Delivery label','Region','Recorded net sales','Positive-area share','Observed ABC'],view.rows.map(row=>[areaDisplayName(row.area),REGION_NAMES[row.region],money(row.net_sales_php),percent(row.share_pct),row.abc]),[2,3])
     const actions=el('Actions');actions.replaceChildren()
     const leading=view.rows.filter(row=>row.net_sales_php!==null&&Number(row.net_sales_php)>0).slice(0,3)
     for(const row of leading){

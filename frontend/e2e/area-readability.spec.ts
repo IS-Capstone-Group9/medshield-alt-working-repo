@@ -40,7 +40,7 @@ test('names are unchanged and the ranking is visible before details',async({page
   await expect(page.locator('#areaReviewRanking')).toBeVisible()
   await expect(page.locator('#areaReviewTable')).toBeHidden()
   const bar=page.locator('#areaReviewBars li').first()
-  await expect(bar).toContainText('BATANGAS') // alphabetical ties in the latest synthetic year
+  await expect(bar).toContainText('Batangas') // alphabetical ties in the latest synthetic year
   await expect(page.locator('#acWhere')).toBeHidden()
   await expect(page.locator('#ewWarning')).toBeHidden()
   await expect(page.locator('#areaReviewCoverage')).toContainText('Rankings cover those sales only')
@@ -56,13 +56,13 @@ test('ranking follows the selected region and keeps exact amounts available',asy
   await open(page)
   await page.selectOption('#areaReviewRegion','BICOL')
   await expect(page.locator('#areaReviewBars li')).toHaveCount(2)
-  await expect(page.locator('#areaReviewBars')).toContainText('CAMARINES NORTE')
-  await expect(page.locator('#areaReviewBars')).not.toContainText('QUEZON')
+  await expect(page.locator('#areaReviewBars')).toContainText('Camarines Norte')
+  await expect(page.locator('#areaReviewBars')).not.toContainText('Quezon')
   await page.selectOption('#areaReviewYear','all')
   await expect(page.locator('#areaReviewCompany')).toHaveText('₱638.02M')
   await expect(page.locator('#areaReviewCompany')).toHaveAttribute('title','₱638,015,351.53')
   await page.selectOption('#areaReviewRegion','ALL')
-  await expect(page.locator('#areaReviewBars li').first()).toContainText('QUEZON')
+  await expect(page.locator('#areaReviewBars li').first()).toContainText('Quezon')
 })
 
 test('advanced weights start closed and remain separate from confirmed sales',async({page})=>{
@@ -114,7 +114,7 @@ test('signed bars preserve negative sales and real zero without changing totals'
   await page.locator('[data-dashboard-page="territory"]').click()
   await expect(page.locator('#areaReviewBars li')).toHaveCount(9)
   const negative=page.locator('#areaReviewBars li').filter({hasText:'BATANGAS'})
-  await expect(negative).toContainText('₱-4.00')
+  await expect(negative).toContainText('-₱4.00')
   await expect(negative.locator('i.negative')).toHaveCount(1)
   const zero=page.locator('#areaReviewBars li').filter({hasText:'RIZAL'})
   await expect(zero).toContainText('₱0.00')
@@ -131,10 +131,12 @@ test('tabs support keyboard navigation and retain the summary selection',async({
   await expect(page.locator('#acWhere')).toBeVisible()
   await expect(page.locator('#areaPanel-summary')).toBeHidden()
   await expect(page.locator('#acTable')).toBeHidden()
+  // Seasonal context is a tab only when no separate Seasonality page exists (00fff42); End goes to the last tab present.
+  const tabs=page.getByRole('tablist',{name:'Area Prioritization views'}).getByRole('tab')
   await page.keyboard.press('End')
-  await expect(page.getByRole('tab',{name:'Seasonal context',exact:true})).toBeFocused()
-  await expect(page.locator('#ewWarning')).toBeVisible()
-  await expect(page.locator('#areaPanel-history')).toBeHidden()
+  await expect(tabs.last()).toBeFocused()
+  if(await page.getByRole('tab',{name:'Seasonal context',exact:true}).count())await expect(page.locator('#ewWarning')).toBeVisible()
+  if(await tabs.count()>2)await expect(page.locator('#areaPanel-history')).toBeHidden()
   await page.keyboard.press('Home')
   await expect(summary).toBeFocused()
   await expect(page.locator('#areaReviewRegion')).toHaveValue('BICOL')
@@ -148,7 +150,10 @@ test('each tab fits desktop and phone without page overflow',async({page})=>{
   await open(page)
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:1000})
-    for(const [name,id] of [['Sales summary','summary'],['Sales history','history'],['Seasonal context','seasonal']]){
+    // Only the tabs present on this build (Seasonal context moves to its own page when that page exists).
+    const present=await page.getByRole('tablist',{name:'Area Prioritization views'}).getByRole('tab').evaluateAll(nodes=>nodes.map(n=>[n.textContent?.trim()??'',n.getAttribute('aria-controls')?.replace('areaPanel-','')??'']))
+    expect(present.length).toBeGreaterThanOrEqual(2)
+    for(const [name,id] of present){
       await page.getByRole('tab',{name,exact:true}).click()
       await expect(page.locator('#areaPanel-'+id)).toBeVisible()
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)

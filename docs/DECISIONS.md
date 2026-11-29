@@ -717,3 +717,16 @@ docstring before the run):
 **Consequence:** tables in `workspace.medshield_warehouse` (`product_review_flags_v1`, `product_sell_outlook_v1`,
 `ingredient_routine_forecast_v1`, `product_planning_summary_v1`), served by `GET /api/sales/product-planning`. No
 delisting, forecast or procurement approval; mean_6 stays the company forecast reference.
+
+## 049. Proper-case area names as warehouse data quality
+
+**Decision (29 November 2026, Adrian):** area names must not appear in all capitals. Gold keeps the recorded labels
+(upper case, used as join keys), and `reference_area_classification_v2` gains `area_name`, a proper-case display name
+(e.g. CAM SUR → Camarines Sur, LOWER CAVITE → Lower Cavite (Cavite), GOVERNMENT → Government accounts (Quezon),
+HOSPITAL → Hospital accounts (Quezon), PHARMA → Hospital pharmacy channel (Quezon)); unknown future labels fall back to
+INITCAP. `vw_itemized_area_classified_v2` exposes `area_name` as its last column and `vw_itemized_generic_v2` was rebuilt
+(`databricks_updated_2/medshield_project/area_names_20261129.sql`). All 22 labels have a name; view = Gold
+₱638,015,351.53.
+
+**Consequence:** the delivery-area, area-ranking and catalog-area panels show proper names; CSV exports keep recorded
+labels for traceability. No analytical value changes.

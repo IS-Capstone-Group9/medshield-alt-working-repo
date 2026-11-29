@@ -448,6 +448,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Proper-case area names — 29 November 2026
+
+[Decision 049](DECISIONS.md#049-proper-case-area-names-as-warehouse-data-quality): `area_name` added to `reference_area_classification_v2` and `vw_itemized_area_classified_v2` (all 22 labels, none in capitals; view = Gold). Delivery-area, area-ranking and catalog-area panels show it; exports keep recorded labels. Three Sales by Area Playwright tests that failed before this change are fixed (minus-sign format `-₱`, and the Seasonal context tab that now exists only without a separate Seasonality page, `00fff42`); area-readability 10/10.
+
 ## Product planning — 29 November 2026
 
 [Decision 048](DECISIONS.md#048-product-planning-reduce-predict-forecast) and [study](../outputs/product_planning_20261129/README.md): Products → Planning studies shows reduce (633 keep labels = 85.7% of 24-month sales; 76 consolidate, 989 slow movers, 880 non-core, 3,045 dormant), predict (P5 rule: 27 of 127 class-A families likely to sell in Oct 2026) and forecast (14 steady ingredients, ₱411,231 routine; backtest 40.5% error, −0.5% bias, 87% inside range). [Decision 047](DECISIONS.md#047-pharma-area-label-is-quezon-province): PHARMA is Quezon; province known for 93.77% of sales, Quezon 80.55%. Gateway 783/783; Products specs 57/57.
