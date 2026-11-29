@@ -90,7 +90,7 @@ export function installStlPanel(root: HTMLElement): () => void {
     const evidence = document.createElement('p'); evidence.className = 'stl-evidence'; evidence.textContent = 'Historical estimate · Under review · Not a forecast'
     section.append(evidence)
     const methodology = document.createElement('details'); methodology.className = 'chart-method'
-    const methodologyHeading = document.createElement('summary'); methodologyHeading.textContent = 'STL scope and method'
+    const methodologyHeading = document.createElement('summary'); methodologyHeading.textContent = 'Seasonal-trend decomposition (STL) scope and method'
     const methodologyText = document.createElement('p')
     methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Itemized sales only; contracts excluded. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
     methodology.append(methodologyHeading, methodologyText)

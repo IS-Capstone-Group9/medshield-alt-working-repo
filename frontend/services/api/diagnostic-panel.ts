@@ -175,6 +175,8 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     if (remember && scope) history.push(scope)
     investigationNotes = ''
     scope = { ...next }
+    const samePeriod = result?.scope.start_date === next.start_date && result?.scope.end_date === next.end_date
+    const previousComparisonScope = samePeriod && result ? `Comparing ${dateRangeForComparison(result.scope)}` : `Comparing ${dateRange(next.start_date, next.end_date)}…`
     result = null
     page = 1
     const requestRevision = ++revision
@@ -182,7 +184,7 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     setDateFormOpen(false)
     results.hidden = true
     results.replaceChildren()
-    updateHeaderScope(null)
+    updateHeaderScope(previousComparisonScope)
     find<HTMLButtonElement>('diagnosticBack').disabled = history.length === 0
     find<HTMLButtonElement>('diagnosticRetry').hidden = true
     start.value = scope.start_date

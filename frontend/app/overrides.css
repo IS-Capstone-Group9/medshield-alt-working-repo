@@ -4401,7 +4401,7 @@ body.nav-collapsed .nav-evidence-label {
 
 #page-revenue .sales-output-nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-1);
   padding: var(--space-1);
   background: var(--bg-elevated);
@@ -7474,7 +7474,8 @@ body.nav-hidden .sidebar-backdrop {
   margin: 0 !important;
 }
 
-/* --- Standard C: Unified Segmented Primary Task Tabs (all 5 tabbed pages) --- */
+/* --- Standard C: Unified Segmented Primary Task Tabs (all 6 tabbed pages) --- */
+#page-overview .overview-task-tabs,
 #page-revenue .sales-output-nav,
 #page-products .pp-tabs,
 #page-territory .area-task-tabs,
@@ -7488,6 +7489,28 @@ body.nav-hidden .sidebar-backdrop {
   box-shadow: none;
 }
 
+#page-overview .overview-task-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-column: 1 / -1;
+}
+
+#page-revenue .sales-output-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  #page-revenue .sales-output-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#page-overview .overview-task-tabs[hidden] {
+  display: none !important;
+}
+
+#page-overview .overview-task-tabs button,
 #page-revenue .sales-output-nav button,
 #page-products .pp-tabs button,
 #page-territory .area-task-tabs button,
@@ -7505,6 +7528,7 @@ body.nav-hidden .sidebar-backdrop {
   cursor: pointer;
 }
 
+#page-overview .overview-task-tabs button[aria-selected="true"],
 #page-revenue .sales-output-nav button[aria-selected="true"],
 #page-products .pp-tabs button[aria-selected="true"],
 #page-territory .area-task-tabs button[aria-selected="true"],
@@ -7517,6 +7541,7 @@ body.nav-hidden .sidebar-backdrop {
   box-shadow: none;
 }
 
+#page-overview .overview-task-tabs button:hover:not([aria-selected="true"]),
 #page-revenue .sales-output-nav button:hover:not([aria-selected="true"]),
 #page-products .pp-tabs button:hover:not([aria-selected="true"]),
 #page-territory .area-task-tabs button:hover:not([aria-selected="true"]),
@@ -7527,6 +7552,7 @@ body.nav-hidden .sidebar-backdrop {
   color: var(--ms-navy);
 }
 
+#page-overview .overview-task-tabs button:focus-visible,
 #page-revenue .sales-output-nav button:focus-visible,
 #page-products .pp-tabs button:focus-visible,
 #page-territory .area-task-tabs button:focus-visible,
@@ -8321,4 +8347,396 @@ body.nav-hidden .sidebar-backdrop {
   #page-sales-data .sales-status-value {
     font-size: 21px;
   }
+}
+
+/* ==========================================================================
+   Overview 3-Tab Workspace + Reversible Classic Fallback
+   Scoped under #page-overview[data-overview-workspace="tabbed"] so switching
+   to Classic view restores the exact original single-page Overview design.
+   ========================================================================== */
+
+#page-overview[data-overview-workspace="tabbed"] .overview-task-tabs {
+  order: -2;
+}
+
+/* Uniform top freshness strip: show "Sales approved · 2017–2026" on the left (matching all other tabs) and hide the duplicate pill in Overview header */
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) .data-freshness-bar > div:first-child {
+  display: inline-flex;
+}
+
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) #overviewPageHeader .overview-page-heading,
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) #overviewPageHeader #ovmStatus,
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) #overviewPageHeader #ovmFilterSummary,
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) #overviewPageHeader #overviewScopeSummary {
+  display: none !important;
+}
+
+.medshield-root:has(#page-overview.active[data-overview-workspace="tabbed"]) #overviewPageHeader {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+/* Tab 1: Executive Summary */
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="summary"] #ovmHistory,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="summary"] #msOverview,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="summary"] #mgmtSummary {
+  display: none !important;
+}
+
+/* Tab 2: Sales Patterns & Calendar */
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #ovmKpis,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #ovmPerformance,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #ovmLower,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #mgmtSummary,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #msOverview > .ms-grid {
+  display: none !important;
+}
+
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #overviewCalendarCard {
+  order: -1;
+}
+
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #msOverview {
+  order: 2;
+  margin-top: 0;
+}
+
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #msOverview .ms-charts-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Tab 3: Planning Brief */
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="planning"] #overviewMonthly,
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="planning"] #msOverview {
+  display: none !important;
+}
+
+/* Balanced right stack in Executive Summary (Sales outlook + Where sales come from donut) */
+#page-overview[data-overview-workspace="tabbed"] #ovmStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked {
+  background: #ffffff;
+  border: 1px solid var(--ms-card-border, #d5dee9);
+  border-radius: var(--ms-card-radius, 12px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-svg {
+  width: 118px;
+  height: 118px;
+  flex: 0 0 auto;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-legend {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-item dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5c6a;
+  margin: 0;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-item dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f2a44;
+  font-variant-numeric: tabular-nums;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-item dd small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #526477;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked .ms-pie-total {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  color: #526477;
+}
+
+/* Standardized dark-navy #0f2a44 header bars on #msOverview cards & docked mix card */
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-card,
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked {
+  overflow: hidden;
+  border-color: var(--ms-card-border, #d5dee9);
+}
+
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-card > .ms-chip {
+  display: none;
+}
+
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-card > .ms-kicker,
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked > .ms-kicker {
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: -24px -24px 6px;
+  padding: 14px 20px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] .overview-mix-docked > .ms-kicker {
+  margin: -20px -20px 4px;
+}
+
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-charts-row > .ms-card > .ms-kicker {
+  margin: -20px -20px 6px;
+}
+
+/* Align #msOverview cost-coverage bars with MedShield blue + amber palette */
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-bar > div {
+  background: #2f6db5;
+}
+
+#page-overview[data-overview-workspace="tabbed"] #msOverview .ms-bar > div[data-flag] {
+  background: #d98a2b;
+}
+
+/* Subtle reversible layout switcher at bottom of Overview */
+#page-overview .overview-layout-switch {
+  grid-column: 1 / -1;
+  order: 99;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 10px;
+  padding-top: 6px;
+  border-top: 1px solid #dce4ee;
+  font-size: 12px;
+  color: #526477;
+}
+
+#page-overview .overview-layout-switch__label {
+  font-weight: 600;
+}
+
+#page-overview .overview-layout-switch__group {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+#page-overview .overview-layout-switch__group button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#page-overview .overview-layout-switch__group button[aria-pressed="true"] {
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#page-overview .overview-layout-switch__group button:focus-visible {
+  outline: 2px solid #2f6db5;
+  outline-offset: 1px;
+}
+
+@media (max-width: 600px) {
+  #page-overview .overview-task-tabs {
+    grid-template-columns: 1fr;
+  }
+  #page-overview .overview-layout-switch {
+    justify-content: space-between;
+  }
+}
+
+/* Product Sales: hide duplicate inline "Sales approved" pill (already shown in top .data-freshness-bar) */
+#page-products #productPublicationStatus {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Sales Analysis (#page-revenue) Non-Destructive Polish
+   1. Frosted white button contrast inside dark-navy #0f2a44 card headers
+   2. Dark-navy #0f2a44 header bars on Seasonality STL cards & Inflation benchmark
+   3. Full-width stacking for Sales & Order Breakdowns (eliminates cramped table scrollbars)
+   ========================================================================== */
+
+#page-revenue .chart-header :is(button.btn, button.btn-secondary, button.sales-secondary-button) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+}
+
+#page-revenue .chart-header :is(button.btn, button.btn-secondary, button.sales-secondary-button):hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#page-revenue .chart-header :is(button.btn, button.btn-secondary, button.sales-secondary-button):focus-visible {
+  outline: 2px solid #f4be47;
+  outline-offset: 2px;
+}
+
+/* Sales Analysis toolbar: align Filters (solid navy) and Exports (outlined white) with Overview, Product Sales & Forecasts */
+.medshield-root .content #salesGrowthFilters {
+  background: var(--ms-navy, #0f2a44);
+  border-color: var(--ms-navy, #0f2a44);
+  color: #ffffff;
+}
+
+.medshield-root .content #salesGrowthFilters:hover:not([aria-expanded="true"]) {
+  background: #173b5e;
+  border-color: #173b5e;
+}
+
+.medshield-root .content #salesGrowthFilters[aria-expanded="true"] {
+  background: #ffffff;
+  border-color: var(--ms-navy, #0f2a44);
+  color: var(--ms-navy, #0f2a44);
+}
+
+#salesGrowthExports .analytics-output-hub__menu > summary {
+  background: #ffffff !important;
+  color: var(--ms-navy, #0f2a44) !important;
+  border: 1px solid #b9cbd9 !important;
+}
+
+#salesGrowthExports .analytics-output-hub__menu > summary:hover {
+  background: #f4f7fb !important;
+  border-color: #8ba6be !important;
+}
+
+/* Seasonality (#descriptiveStlPanel): uniform dark-navy #0f2a44 card header bars */
+#page-revenue #descriptiveStlPanel .stl-card {
+  overflow: hidden;
+  border-color: var(--ms-card-border, #d5dee9);
+  border-radius: var(--ms-card-radius, 12px);
+}
+
+#page-revenue #descriptiveStlPanel .stl-card > h3 {
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff !important;
+  margin: -20px -20px 14px !important;
+  padding: 14px 20px;
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#page-revenue #descriptiveStlPanel #stlMonthExample > .stl-example-head {
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff;
+  margin: -20px -20px 16px;
+  padding: 14px 20px;
+}
+
+#page-revenue #descriptiveStlPanel #stlMonthExample > .stl-example-head h3,
+#page-revenue #descriptiveStlPanel #stlMonthExample > .stl-example-head label {
+  color: #ffffff !important;
+}
+
+#page-revenue #descriptiveStlPanel #stlMonthExample > .stl-example-head select {
+  background: #ffffff;
+  color: #0f2a44;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  #page-revenue #descriptiveStlPanel .stl-card > h3,
+  #page-revenue #descriptiveStlPanel #stlMonthExample > .stl-example-head {
+    margin: -16px -16px 14px !important;
+    padding: 13px 16px;
+  }
+}
+
+/* Growth & Margin: light-surface disclosure card on Medicine price inflation benchmark (matches sibling .growth-more disclosures) */
+#page-revenue #growthInflationContext {
+  padding: 0 !important;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--ms-card-border, #d5dee9);
+  border-radius: var(--ms-card-radius, 12px);
+}
+
+#page-revenue #growthInflationContext > summary {
+  background: #ffffff;
+  color: var(--ms-navy, #0f2a44) !important;
+  padding: 14px 20px !important;
+}
+
+#page-revenue #growthInflationContext > summary:hover {
+  background: #f8fafc;
+}
+
+#page-revenue #growthInflationContext[open] > summary {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#page-revenue #growthInflationContext > summary .gic-pill {
+  background: #eff6ff;
+  border-color: #dbeafe;
+  color: #1e3a5f;
+}
+
+#page-revenue #growthInflationContext > #gicStatus,
+#page-revenue #growthInflationContext > #gicBody {
+  padding: 14px 20px 16px !important;
+  margin: 0 !important;
+}
+
+/* Growth & Margin: full-width stacking for Where sales growth came from & How orders changed */
+#page-revenue .sales-growth-breakdown-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
 }

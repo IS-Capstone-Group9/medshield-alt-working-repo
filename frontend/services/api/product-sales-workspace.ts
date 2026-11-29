@@ -283,10 +283,8 @@ export function installProductPageLayout(root: HTMLElement) {
     if (!page.classList.contains('active')) return
     const scopeSelect = root.querySelector<HTMLSelectElement>('#financialScopeSelect')
     const summary = text(root, '#dashboardFilterSummary'), range = summary.split(' · ')[0] || 'Selected dates'
-    const latest = /Latest recorded month: (\d{4})-(\d{2})/.exec(summary), endYear = /(\d{4})\s*$/.exec(range)?.[1]
-    const cutoff = latest && endYear === latest[1] && latest[2] !== '12' ? ` · ${latest[1]} data through ${new Date(Date.UTC(+latest[1], +latest[2] - 1, 1)).toLocaleString('en-PH', {month: 'short', timeZone: 'UTC'})} ${latest[1]}` : ''
     const category = root.querySelector<HTMLSelectElement>('#productCategorySelect'), cohort = root.querySelector<HTMLSelectElement>('#productCohortSelect')
-    const scopeText = [scopeSelect?.selectedOptions[0]?.text, range + cutoff, category && category.value !== 'All' ? category.value : 'All categories', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
+    const scopeText = [scopeSelect?.selectedOptions[0]?.text, range, category && category.value !== 'All' ? category.value : 'All categories', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
     const scopeEl = header.querySelector('#productScopeText')!; if (scopeEl.textContent !== scopeText) scopeEl.textContent = scopeText
     const approved = root.dataset.financialPublication === 'approved', candidate = text(root, '.data-freshness-bar > div').split(' · ')[0] || 'Candidate data'
     const status = header.querySelector<HTMLElement>('#productPublicationStatus')!, statusText = approved ? 'Sales approved' : `${candidate} · Approval pending`

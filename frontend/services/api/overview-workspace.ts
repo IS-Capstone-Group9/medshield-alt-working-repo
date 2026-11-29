@@ -1,0 +1,340 @@
+/**
+ * Overview 3-tab workspace with an instant, zero-loss fallback to the classic single-page layout.
+ *
+ * Fallback options:
+ * 1. Code default: set OVERVIEW_TABBED_DEFAULT = false below to revert globally.
+ * 2. Runtime URL: append ?overview=classic (or ?overview=tabbed) to compare live.
+ * 3. UI switcher: click "Classic view" / "3-tab view" in the subtle footer switch on Overview.
+ */
+
+export const OVERVIEW_TABBED_DEFAULT = true
+
+type OverviewTab = 'summary' | 'patterns' | 'planning'
+type OverviewLayoutMode = 'tabbed' | 'classic'
+
+const STORAGE_KEY = 'medshield_overview_layout'
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const installations = new WeakMap<HTMLElement, () => void>()
+
+function formatYm(text: string): string {
+  return text.replace(/\b(20\d{2})-(0[1-9]|1[0-2])\b/g, (_match, year: string, month: string) => {
+    const label = MONTHS[Number(month) - 1]
+    return label ? `${label} ${year}` : `${year}-${month}`
+  })
+}
+
+function resolveInitialMode(): OverviewLayoutMode {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const param = params.get('overview')
+    if (param === 'classic' || param === 'tabbed') return param
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved === 'classic' || saved === 'tabbed') return saved
+  } catch {
+    // Ignore storage/URL access issues in restricted contexts.
+  }
+  return OVERVIEW_TABBED_DEFAULT ? 'tabbed' : 'classic'
+}
+
+function saveMode(mode: OverviewLayoutMode) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, mode)
+  } catch {
+    // Ignore storage write errors.
+  }
+}
+
+export function installOverviewWorkspace(root: HTMLElement): () => void {
+  installations.get(root)?.()
+  const page = root.querySelector<HTMLElement>('#page-overview')
+  if (!page) return () => {}
+
+  let mode: OverviewLayoutMode = resolveInitialMode()
+  let activeTab: OverviewTab = 'summary'
+  let frame = 0
+  let disposed = false
+
+  const movedNodes: Array<{ node: HTMLElement; marker: Comment }> = []
+  const savedText = new Map<Element, string>()
+
+  const rememberText = (el: Element | null, nextText: string) => {
+    if (!el) return
+    if (!savedText.has(el)) savedText.set(el, el.textContent ?? '')
+    if (el.textContent !== nextText) el.textContent = nextText
+  }
+
+  const restoreTexts = () => {
+    for (const [el, original] of savedText.entries()) {
+      if (el.isConnected && el.textContent !== original) el.textContent = original
+    }
+    savedText.clear()
+  }
+
+  const restoreMovedNodes = () => {
+    while (movedNodes.length) {
+      const { node, marker } = movedNodes.pop()!
+      if (marker.parentNode) {
+        marker.parentNode.insertBefore(node, marker)
+        marker.remove()
+      }
+    }
+  }
+
+  // Segmented 3-tab bar matching Sales Analysis, Product Sales, Sales Forecasts & Inventory Planning.
+  const tabBar = document.createElement('div')
+  tabBar.className = 'dashboard-task-tabs overview-task-tabs'
+  tabBar.setAttribute('role', 'tablist')
+  tabBar.setAttribute('aria-label', 'Overview sections')
+
+  const tabs: Array<{ id: OverviewTab; label: string }> = [
+    { id: 'summary', label: 'Executive Summary' },
+    { id: 'patterns', label: 'Sales Patterns & Calendar' },
+    { id: 'planning', label: 'Planning Brief' },
+  ]
+
+  const tabButtons = tabs.map(({ id, label }) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.setAttribute('role', 'tab')
+    button.dataset.overviewTabButton = id
+    button.textContent = label
+    button.addEventListener('click', () => setTab(id))
+    tabBar.append(button)
+    return button
+  })
+
+  tabBar.addEventListener('keydown', (event) => {
+    const idx = tabButtons.findIndex((b) => b === document.activeElement)
+    if (idx < 0) return
+    const nextIdx =
+      event.key === 'ArrowRight' ? (idx + 1) % tabButtons.length
+      : event.key === 'ArrowLeft' ? (idx - 1 + tabButtons.length) % tabButtons.length
+      : event.key === 'Home' ? 0
+      : event.key === 'End' ? tabButtons.length - 1
+      : -1
+    if (nextIdx < 0) return
+    event.preventDefault()
+    const target = tabButtons[nextIdx]
+    target.focus()
+    setTab(target.dataset.overviewTabButton as OverviewTab)
+  })
+
+  // Subtle footer layout switcher so groupmates can toggle back to the classic scrolling view anytime.
+  const switcher = document.createElement('div')
+  switcher.className = 'overview-layout-switch'
+  switcher.setAttribute('role', 'region')
+  switcher.setAttribute('aria-label', 'Overview layout mode')
+  switcher.innerHTML = `
+    <span class="overview-layout-switch__label">Overview layout:</span>
+    <div class="overview-layout-switch__group" role="group" aria-label="Switch Overview layout">
+      <button type="button" data-overview-layout="tabbed" aria-pressed="true">3-tab view</button>
+      <button type="button" data-overview-layout="classic" aria-pressed="false">Classic view</button>
+    </div>`
+
+  switcher.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-overview-layout]')
+    if (!btn) return
+    const next = btn.dataset.overviewLayout as OverviewLayoutMode
+    if (next === mode) return
+    mode = next
+    saveMode(mode)
+    applyLayout()
+  })
+
+  const resizeCharts = () => {
+    const ChartCtor = (window as unknown as { Chart?: { getChart?: (c: HTMLCanvasElement) => { resize: () => void } | undefined } }).Chart
+    if (!ChartCtor?.getChart) return
+    page.querySelectorAll<HTMLCanvasElement>('canvas').forEach((canvas) => {
+      if (canvas.offsetParent !== null) ChartCtor.getChart?.(canvas)?.resize()
+    })
+  }
+
+  const syncTabButtons = () => {
+    page.dataset.overviewTab = activeTab
+    for (const button of tabButtons) {
+      const selected = button.dataset.overviewTabButton === activeTab
+      button.setAttribute('aria-selected', String(selected))
+      button.tabIndex = selected ? 0 : -1
+    }
+  }
+
+  const setTab = (next: OverviewTab) => {
+    activeTab = next
+    syncTabButtons()
+    window.requestAnimationFrame(resizeCharts)
+  }
+
+  const syncSwitcher = () => {
+    for (const btn of switcher.querySelectorAll<HTMLButtonElement>('button[data-overview-layout]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.overviewLayout === mode))
+    }
+  }
+
+  const convertPieToDonut = (mixCard: HTMLElement) => {
+    const svg = mixCard.querySelector<SVGSVGElement>('.ms-pie-svg')
+    if (!svg || svg.querySelector('[data-overview-donut-hole]')) return
+    const NS = 'http://www.w3.org/2000/svg'
+    const hole = document.createElementNS(NS, 'circle')
+    hole.setAttribute('cx', '90')
+    hole.setAttribute('cy', '90')
+    hole.setAttribute('r', '46')
+    hole.setAttribute('fill', '#ffffff')
+    hole.setAttribute('data-overview-donut-hole', 'true')
+    svg.append(hole)
+  }
+
+  const revertDonutToPie = () => {
+    page.querySelectorAll('[data-overview-donut-hole]').forEach((node) => node.remove())
+  }
+
+  const polishTabbedContent = () => {
+    if (mode !== 'tabbed') return
+
+    // 1. Move ONLY the "Where sales come from" pie/donut card into the right stack beside Sales change by buyer sector.
+    const stack = page.querySelector<HTMLElement>('#ovmStack')
+    const msOverview = page.querySelector<HTMLElement>('#msOverview')
+    // Self-heal: if a non-pie card (e.g. cost coverage) was previously docked during HMR, return it to #msOverview.
+    const chartsRow = msOverview?.querySelector<HTMLElement>('.ms-charts-row')
+    if (stack && chartsRow) {
+      stack.querySelectorAll<HTMLElement>('.ms-card').forEach((card) => {
+        if (!card.querySelector('.ms-pie-svg')) {
+          card.classList.remove('overview-mix-docked')
+          chartsRow.append(card)
+        }
+      })
+    }
+
+    const mixCard = msOverview
+      ? Array.from(msOverview.querySelectorAll<HTMLElement>('.ms-charts-row > .ms-card')).find((card) =>
+          Boolean(card.querySelector('.ms-pie-svg')),
+        ) ?? null
+      : null
+    if (stack && mixCard && !stack.contains(mixCard)) {
+      const marker = document.createComment('overview-mix-card-home')
+      mixCard.before(marker)
+      movedNodes.push({ node: mixCard, marker })
+      mixCard.classList.add('overview-mix-docked')
+      stack.append(mixCard)
+    }
+    const dockedMix = page.querySelector<HTMLElement>('.overview-mix-docked')
+    if (dockedMix) convertPieToDonut(dockedMix)
+
+    // 2. Plain-English labels & human-readable dates (all reversible on classic fallback).
+    const outlookCtx = page.querySelector<HTMLElement>('#ovmOutlookContext')
+    if (outlookCtx && outlookCtx.textContent && /\b20\d{2}-\d{2}\b/.test(outlookCtx.textContent)) {
+      rememberText(
+        outlookCtx,
+        formatYm(outlookCtx.textContent).replace('Unpublished baseline estimate', 'Draft baseline estimate'),
+      )
+    }
+
+    const calNote = page.querySelector<HTMLElement>('#overviewCalendarNote')
+    if (calNote && calNote.textContent && /\b20\d{2}-\d{2}\b/.test(calNote.textContent)) {
+      rememberText(calNote, formatYm(calNote.textContent))
+    }
+
+    const mappingBadge = page.querySelector<HTMLElement>('#overviewMappingBadge')
+    if (mappingBadge && mappingBadge.textContent?.includes('Candidate · Buyer mapping under review')) {
+      rememberText(mappingBadge, 'Draft grouping · Buyer categories under review')
+    }
+
+    const tenderTag = page.querySelector<HTMLElement>('#mgmtSummaryTender .ms-tag')
+    if (tenderTag && tenderTag.textContent?.trim() === 'P10–P90') {
+      rememberText(tenderTag, 'Typical range')
+    }
+
+    const costCardHeading = msOverview?.querySelector<HTMLElement>('.ms-charts-row .ms-card:not(.overview-mix-docked) .ms-kicker')
+    if (costCardHeading && costCardHeading.textContent?.includes("Share of each year's sales with a usable cost")) {
+      rememberText(costCardHeading, 'Sales with cost data by year')
+    }
+
+    // 3. Flatten double-nested "View sector details" disclosure: opening it reveals the table immediately.
+    const sectorMore = page.querySelector<HTMLDetailsElement>('.ovm-sector-more')
+    if (sectorMore && !sectorMore.dataset.flattenBound) {
+      sectorMore.dataset.flattenBound = 'true'
+      sectorMore.addEventListener('toggle', () => {
+        if (mode !== 'tabbed' || !sectorMore.open) return
+        const inner = sectorMore.querySelector<HTMLDetailsElement>('#overviewContributionDetails')
+        if (inner && !inner.open) inner.open = true
+      })
+    }
+  }
+
+  const ensureChromePlacement = () => {
+    const monthly = page.querySelector<HTMLElement>('#overviewMonthly')
+    if (mode === 'tabbed') {
+      if (monthly) {
+        if (tabBar.parentElement !== page || tabBar.nextElementSibling !== monthly) {
+          page.insertBefore(tabBar, monthly)
+        }
+      } else if (tabBar.parentElement !== page || page.firstElementChild !== tabBar) {
+        page.prepend(tabBar)
+      }
+      tabBar.hidden = false
+    } else {
+      tabBar.hidden = true
+    }
+
+    if (switcher.parentElement !== page || page.lastElementChild !== switcher) {
+      page.append(switcher)
+    }
+  }
+
+  const applyLayout = () => {
+    if (disposed) return
+    page.dataset.overviewWorkspace = mode
+    syncSwitcher()
+
+    if (mode === 'classic') {
+      delete page.dataset.overviewTab
+      restoreMovedNodes()
+      page.querySelectorAll('.overview-mix-docked').forEach((el) => el.classList.remove('overview-mix-docked'))
+      revertDonutToPie()
+      restoreTexts()
+      ensureChromePlacement()
+      window.requestAnimationFrame(resizeCharts)
+      return
+    }
+
+    syncTabButtons()
+    ensureChromePlacement()
+    polishTabbedContent()
+    window.requestAnimationFrame(resizeCharts)
+  }
+
+  const scheduleSync = () => {
+    if (disposed || frame) return
+    frame = window.requestAnimationFrame(() => {
+      frame = 0
+      if (disposed) return
+      ensureChromePlacement()
+      if (mode === 'tabbed') polishTabbedContent()
+    })
+  }
+
+  const observer = new MutationObserver(scheduleSync)
+  observer.observe(page, { childList: true, subtree: true })
+
+  const onMonthly = () => scheduleSync()
+  window.addEventListener('medshield:overview-monthly', onMonthly)
+
+  applyLayout()
+
+  const dispose = () => {
+    disposed = true
+    window.cancelAnimationFrame(frame)
+    observer.disconnect()
+    window.removeEventListener('medshield:overview-monthly', onMonthly)
+    restoreMovedNodes()
+    page.querySelectorAll('.overview-mix-docked').forEach((el) => el.classList.remove('overview-mix-docked'))
+    revertDonutToPie()
+    restoreTexts()
+    tabBar.remove()
+    switcher.remove()
+    delete page.dataset.overviewWorkspace
+    delete page.dataset.overviewTab
+  }
+
+  installations.set(root, dispose)
+  return dispose
+}
