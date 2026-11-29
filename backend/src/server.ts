@@ -172,13 +172,24 @@ if (!allowedOrigins.length) {
 
 class CorsOriginDeniedError extends Error {}
 
+function isCorsOriginAllowed(requestOrigin: string, patterns: string[]): boolean {
+  const normalized = requestOrigin.trim().replace(/\/$/, '')
+  return patterns.some((pattern) => {
+    if (pattern === normalized) return true
+    if (!pattern.includes('*')) return false
+    const regex = new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`)
+    return regex.test(normalized)
+  })
+}
+
 app.use(
   cors({
     origin(requestOrigin, callback) {
       // Allow requests with no origin (server-to-server, curl, health checks)
-      if (!requestOrigin || allowedOrigins.includes(requestOrigin)) {
+      if (!requestOrigin || isCorsOriginAllowed(requestOrigin, allowedOrigins)) {
         return callback(null, true)
       }
+      console.warn(JSON.stringify({ event: 'cors_origin_denied', origin: requestOrigin }))
       return callback(new CorsOriginDeniedError('Browser origin is not allowed.'))
     },
     credentials: true,
