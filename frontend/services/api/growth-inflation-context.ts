@@ -33,6 +33,9 @@ const STYLE = `
 #growthInflationContext { margin-top: 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff; padding: 12px 16px; }
 #growthInflationContext > summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: #0f2a44; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 #growthInflationContext > summary::-webkit-details-marker { display: none; }
+#growthInflationContext > summary > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+#growthInflationContext > summary > span:first-child::before { content: '▸'; font-size: 12px; color: #475569; transition: transform 0.15s ease; }
+#growthInflationContext[open] > summary > span:first-child::before { transform: rotate(90deg); }
 #growthInflationContext .gic-pill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eff6ff; color: #1e3a5f; border: 1px solid #dbeafe; }
 #growthInflationContext .gic-lead { margin: 10px 0; font-size: 12.5px; color: #334155; line-height: 1.5; }
 #growthInflationContext .gic-scroll { overflow-x: auto; max-width: 100%; }
@@ -94,7 +97,7 @@ export function installGrowthInflationContext(root: HTMLElement) {
         tb.replaceChildren()
         const head = tb.createTHead().insertRow()
         const cols: Array<[string, boolean]> = [
-          ['Year', false], ['Months', true], ['CALABARZON Medicines CPI', true], ['YoY Inflation', true], ['Deflator (2021 = 1.00×)', true], ['₱1.00M (2021) equals', true],
+          ['Year', false], ['Months', true], ['Medicine price index', true], ['Yearly inflation', true], ['Price level vs 2021', true], ['₱1.00M (2021) equals', true],
         ]
         for (const [label, isNum] of cols) {
           const th = document.createElement('th')

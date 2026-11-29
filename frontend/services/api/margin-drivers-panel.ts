@@ -136,7 +136,7 @@ export function installMarginDriversPanel(root: HTMLElement) {
           y: {stacked: true, beginAtZero: true, border: {display: true, color: '#334155'}, grid: {color: c => c.tick.value === 0 ? '#475569' : '#E2E8F0', lineWidth: c => c.tick.value === 0 ? 1.5 : 1},
             title: {display: true, text: 'Margin change (pts)'}, ticks: {callback: v => `${v} pts`}},
         }}}) : null
-    table(q<HTMLTableElement>('mdYears'), [['Year', false], ['Months recorded', true], ['Net sales', true], ['Gross margin', true], ['Margin', true], ['Sales with cost (value)', true], ['Lines with cost', true], ['Sales without cost', true], ['Change', true], ['Mix (buyer)', true], ['Rate (buyer)', true]],
+    table(q<HTMLTableElement>('mdYears'), [['Year', false], ['Months recorded', true], ['Net sales', true], ['Gross margin', true], ['Margin', true], ['Sales with cost (value)', true], ['Lines with cost', true], ['Sales without cost', true], ['Change', true], ['Buyer mix', true], ['Within-buyer margin', true]],
       ys.map(y => [String(y.year), String(y.months), peso(y.net_php), peso(y.gross_margin_php), pct(y.margin_pct),
         pct(y.margin_coverage_pct, 0) + (y.coverage?.cohort_shift_flag ? ' ⚠' : ''), pct(y.coverage?.row_coverage_pct ?? null, 0),
         y.coverage?.missing_cost_positive_php == null ? '–' : peso(y.coverage.missing_cost_positive_php + (y.coverage.missing_cost_negative_php ?? 0)), pts(y.change?.change_pts), pts(y.change?.by_buyer?.mix_pts), pts(y.change?.by_buyer?.rate_pts)]))

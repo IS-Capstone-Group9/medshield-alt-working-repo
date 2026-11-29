@@ -96,8 +96,20 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     const scale = Math.max(...values.map(v => Math.abs(v ?? 0)), ...priors.map(v => Math.abs(v ?? 0)), 1)
     const divisor = measure === 'margin' ? 1 : scale >= 1e6 ? 1e6 : 1e3, tickSuffix = measure === 'margin' ? '%' : scale >= 1e6 ? 'M' : 'K'
     const datasets: any[] = [{ type: 'bar', label: 'Current', data: values, backgroundColor: values.map((_, i) => i === idx ? BLUE_DARK : BLUE), borderRadius: 3, maxBarThickness: long ? 8 : 56, categoryPercentage: long ? 0.9 : 0.62, barPercentage: 1, order: 3 }]
-    if (yearly()) datasets[0] = {type:'line', label:'Current', data:values, borderColor:BLUE, backgroundColor:BLUE,
-      borderWidth:3, pointRadius:4, pointHoverRadius:6, tension:0, spanGaps:false, fill:false}
+    if (!yearly() && long) {
+      datasets[0] = { type: 'line', label: 'Current', data: values, borderColor: BLUE, backgroundColor: BLUE,
+        borderWidth: 2.25, pointRadius: 0, pointHoverRadius: 5, tension: 0, spanGaps: false, fill: false, order: 3 }
+    }
+    if (yearly()) {
+      const partialFlags = months.map(m => (m.observedMonths ?? 12) < 12)
+      datasets[0] = {
+        type: 'line', label: 'Current', data: values, borderColor: BLUE, backgroundColor: BLUE,
+        borderWidth: 3, pointRadius: 4.5, pointHoverRadius: 6, pointBorderColor: BLUE, pointBorderWidth: 2.2,
+        pointBackgroundColor: partialFlags.map(isPartial => isPartial ? '#ffffff' : BLUE),
+        segment: { borderDash: (ctx: any) => partialFlags[ctx.p1DataIndex] && ctx.p1DataIndex === months.length - 1 ? [6, 4] : undefined },
+        tension: 0, spanGaps: false, fill: false,
+      }
+    }
     if (showPrior) {
       datasets.push({ type: 'line', label: 'halo', data: priors, borderColor: '#fff', borderWidth: 6, pointRadius: 0, tension: 0, spanGaps: false, order: 2 })
       datasets.push({ type: 'line', label: 'Prior year', data: priors, borderColor: SLATE, borderWidth: 2.25, borderDash: [7, 5], pointBackgroundColor: '#fff', pointBorderColor: SLATE, pointBorderWidth: 2, pointRadius: narrow() ? 3.5 : 4.5, tension: 0, spanGaps: false, order: 1 })
