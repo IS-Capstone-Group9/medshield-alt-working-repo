@@ -61,7 +61,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
       </div>
     </fieldset>
     <label>Product scope<select id="forecastProduct" onchange="changeForecastScope('product')"><option value="">All products — revenue only</option></select></label>
-    <label>Target measure<select id="forecastMetric" onchange="changeForecastScope('metric')"><option value="revenue">Recorded net sales (₱)</option><option value="quantity">Delivered source units — eligible only</option></select></label>
+    <label>Target measure<select id="forecastMetric" onchange="changeForecastScope('metric')"><option value="revenue">Recorded net sales (₱)</option></select></label>
     <label>Display window<select id="forecastHorizon" onchange="renderForecastValidation()"><option value="3" selected>3 months after latest sales</option><option value="6">6 months after latest sales</option><option value="12">12 months after latest sales</option></select></label>
   </div>
   <p id="forecastAvailability" role="status" hidden></p>

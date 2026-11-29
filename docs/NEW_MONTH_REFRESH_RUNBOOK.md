@@ -16,7 +16,7 @@ rebuild them so they reconcile again.
 
 | Dashboard card (page) | Gateway route | Warehouse objects read | Built by | On a new Gold release |
 |---|---|---|---|---|
-| Next quarter's sales: a planning range (Forecast) | `GET /api/sales/quarterly-range` | Pinned itemized Gold fact (through the release reader) | Computed live in `backend/src/quarterlyRange.ts` | Recomputes after the release pin moves; fails closed if the registered backtest (8/11, 32.0% / 35.8%) no longer reproduces |
+| Next quarter's sales: a planning range (Forecast) | `GET /api/sales/quarterly-range` | Pinned itemized Gold fact (or active `warehouse_head` release) | Computed live in `backend/src/quarterlyRange.ts` | Recomputes automatically; registered backtest stays bounded to `2024Q1–2026Q3` while `next` rolls forward to new quarters |
 | Where sales are delivered (Area) | `GET /api/sales/area-classification` | `vw_itemized_area_classified_v2`, `reference_area_classification_v2`, Gold | SQL `databricks_updated_2/medshield_project/area_classification_v2_20261119.sql` (via `outputs/area_classification_20261118/run_v2.ts`); estimated-province columns by `outputs/business_line_location_20261120/load_warehouse.ts` | View follows Gold automatically once repointed; new area labels make the route fail closed until classified |
 | Demand by active ingredient (Products) | `GET /api/sales/active-ingredients` | `vw_itemized_generic_v2`, Gold | Catalog chain (step 2) | New product labels appear as "no generic" until the catalog is rebuilt; totals still reconcile |
 | How to plan each active ingredient (Products) | `GET /api/sales/ingredient-segments` | `reference_ingredient_segment_v1`, `_checks_v1`, `vw_itemized_generic_v2` | `outputs/ingredient_segments_20261120/` (pre-registered study; rules SHA `769d5506…`) | Fails closed (W2 total no longer matches). Re-running is a new period's segmentation (decision 024) |
@@ -29,7 +29,7 @@ strength check thresholds) are **not** re-run on refresh; a new month is new dat
 
 ## Refresh steps
 
-Run from the repo root unless noted. Use the system Python (`C:\Python313\python.exe`, which has pandas and openpyxl); the
+Run from the repo root unless noted. Use Python 3.11+ on `PATH` (`python` with `pandas` and `openpyxl`); the
 `.venv-predictive` environment is only for the forecasting studies. Never run `npm run build` while `next dev` is running.
 
 1. **New Gold release.** Ingest the month through the Databricks upload pipeline (`databricks_updated_2/README.md`,

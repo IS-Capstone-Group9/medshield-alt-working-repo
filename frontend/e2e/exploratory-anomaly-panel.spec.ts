@@ -54,7 +54,7 @@ async function openInvestigateChanges(page: Page) {
   await expect(page.locator('#exploratoryAnomalyPanel')).toBeVisible()
 }
 
-test('exploratory anomaly inspector renders clickable spikes, explains items/actions, and fits 390px', async ({ page }) => {
+test('exploratory anomaly inspector renders clickable spikes, explains items/actions, and fits 390px', async ({ page }, info) => {
   await mountDashboardHarness(page, {
     '/api/sales/sales-streams': SAMPLE_STREAMS,
     '/api/sales/large-order-products': SAMPLE_LARGE_PRODUCTS,
@@ -65,6 +65,14 @@ test('exploratory anomaly inspector renders clickable spikes, explains items/act
   const panel = page.locator('#exploratoryAnomalyPanel')
   await expect(panel.locator('#eapBody')).toBeVisible()
   await expect(panel.locator('#eapSvg circle[data-period]')).toHaveCount(6)
+  await expect(panel.locator('#eapSvg [data-axis-line="x"]')).toHaveCount(1)
+  await expect(panel.locator('#eapSvg [data-axis-line="y"]')).toHaveCount(1)
+  await expect(panel.locator('#eapSvg [data-axis-title="x"]')).toHaveText('Recorded month')
+  await expect(panel.locator('#eapSvg [data-axis-title="y"]')).toHaveText('Monthly sales (₱)')
+  await expect(panel.locator('#eapSvg [data-axis-tick="x"]')).toHaveText(['2024', '2025', '2026'])
+  await expect(panel.locator('#eapSvg [data-axis-tick="y"]').first()).toContainText('₱')
+  await expect(panel.locator('#eapSvg [data-axis-tick="y"]').last()).toHaveText('₱0')
+  await panel.screenshot({ path: info.outputPath('anomaly-panel-1440.png'), animations: 'disabled' })
   // Defaults to largest big-bid month (Sep 2025)
   await expect(panel.locator('#eapInspect')).toContainText('Sep 2025')
   await expect(panel.locator('#eapInspect')).toContainText('SPEEDA, SEROALBUMIN, MONOWEL 1G IV')

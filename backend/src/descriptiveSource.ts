@@ -16,6 +16,18 @@ export type DescriptiveRelease = {
   analytical_integrity?: AnalyticalTruth
   original_itemized?: OriginalItemizedSource
   itemized_classification?: { id: string; gold_table: string; serving_table: string; delta_version: 0 }
+  warehouse_head?: {
+    release_id: string
+    previous_release_id: string
+    ingestion_id: string
+    plan_sha256: string
+    source_sha256: string
+    declared_first_month: string
+    declared_last_month: string
+    records: number
+    net_sales: string
+    serving_table: string
+  }
 }
 export type DescriptiveBinding = { schema: string; table: string; version?: number; dataset?: string; policy?: string; auditSchema?: string; financialId?: string; financialHash?: string; adapter?:typeof ORIGINAL_ITEMIZED_ADAPTER }
 const identifier = /^[a-z][a-z0-9_]*$/

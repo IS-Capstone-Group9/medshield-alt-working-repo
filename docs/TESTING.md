@@ -1,5 +1,9 @@
 # Database migration regressions — 16 October 2026
 
+## Dashboard toolbar and chart accessibility regressions — 29 November 2026
+
+From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/qa-frontend-remediation.spec.ts e2e/exploratory-anomaly-panel.spec.ts --workers=2`. The seven Chromium fixture tests passed with the frontend changes from `08d7684` applied to `medshield/update_12`. Coverage includes seven page toolbars at 1440px and 390px, keyboard dismissal and focus restoration for toolbar help, Sales Records scope placement, sidebar and topbar label parity, the recorded-net-sales forecast target, the Sales Growth chart's signed peso description, and the unusual-months chart's axes, click behavior and unavailable-source state. Frontend TypeScript, focused lint and the generated CSV binding check also passed. The production build, signed-in warehouse flow and manual screen-reader behavior remain unverified for this import.
+
 ## Disease & weather analytics redesign — 27 November 2026
 
 From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/historical-comparison.spec.ts e2e/sales-analysis-readability.spec.ts --workers=2`. The scoped run passed 13 Chromium cases. It checked 320/390/1440px layouts, keyboard source switching, matched-month counts, the peak-month reading, missing sales, real zero, independent scales, exact table and CSV parity, and source failure and recovery. The older warehouse capture replay was skipped because the capture is absent. Frontend TypeScript, focused lint and generated-script binding passed.

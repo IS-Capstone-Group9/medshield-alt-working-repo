@@ -13,6 +13,7 @@ import type {DescriptiveRelease} from './descriptiveSource'
  */
 type Row = Record<string, string | null>
 export const QUARTERLY_RANGE = {study: 'outputs/forecast_alternatives_20261119', rules_sha256: 'a0464609959ea275bed5bcc0bcf2a3f335bde8807cc80c28ce9c80c846643892', min_lines: 50, large_php: 500000,
+  registered_cutoff: '2026Q3',
   registered: {routine: {coverage_pct: 72.7, wape_pct: 32.0}, total: {coverage_pct: 72.7, wape_pct: 35.8}}} as const
 
 export function quarterlyRangeSql(release: DescriptiveRelease) {
@@ -59,7 +60,7 @@ export function buildQuarterlyRange(rows: Row[]) {
     }
     const test = quarters.flatMap((qq, i) => {
       const past = quarters.slice(0, i).map(p => p.actual / p.forecast - 1)
-      if (qq.quarter < '2024Q1' || past.length < 8) return []
+      if (qq.quarter < '2024Q1' || qq.quarter > QUARTERLY_RANGE.registered_cutoff || past.length < 8) return []
       const low = qq.forecast * (1 + percentile(past, 10)), high = qq.forecast * (1 + percentile(past, 90))
       return [{...qq, low, high, covered: low <= qq.actual && qq.actual <= high}]
     })
@@ -81,10 +82,9 @@ export function buildQuarterlyRange(rows: Row[]) {
     const reg = QUARTERLY_RANGE.registered[k]
     if (Math.abs(s.coverage_pct - reg.coverage_pct) > 0.1 || Math.abs(s.wape_pct - reg.wape_pct) > 0.1) throw new Error('Quarterly range does not reproduce the registered result')
   }
-  const lm = Number(latest.slice(5))
   return {status: 'quarterly_range', latest_period: latest, routine, total,
     notes: {method: 'Quarter forecast = 3 x the average of the last six recorded months; the 80% range comes from how far past quarters landed from their forecast (10th to 90th percentile).',
-      evidence: `Pre-registered test: actual sales fell inside the range in ${routine.covered} of ${routine.test_quarters.length} quarters (2024Q1–${latest.slice(0, 4)}Q${Math.ceil(lm / 3)}), within the 70–90% target.`,
+      evidence: `Pre-registered test: actual sales fell inside the range in ${routine.covered} of ${routine.test_quarters.length} quarters (2024Q1–${QUARTERLY_RANGE.registered_cutoff}), within the 70–90% target.`,
       limits: 'Retrospective; the range is wide and can be exceeded, mostly by large orders. Monthly figures use the six-month average (reference). Candidate planning range, not a procurement quantity.'},
     study: QUARTERLY_RANGE.study, rules_sha256: QUARTERLY_RANGE.rules_sha256, reproduces_registered: true, forecast_approved: false}
 }

@@ -222,3 +222,46 @@ test('classification releases are selected by ID; unknown IDs are rejected (deci
   assert.equal(itemizedClassificationBinding('catalog_ece3e324e4fadfef'), ITEMIZED_CLASSIFICATION_BINDING_V2)
   assert.equal(itemizedClassificationBinding('catalog_unknown'), undefined)
 })
+
+test('warehouse_head dynamically resolves the promoted release_pointer head and fails closed on mismatch', async () => {
+  const saved = process.env
+  process.env = {...saved, DATABRICKS_ITEMIZED_SOURCE: 'warehouse_head'}
+  let factNet = '685123456.78'
+  let headRows: Record<string, string | null>[] = [{
+    release_id: 'abcdef0123456789',
+    previous_release_id: '5df98130b9ec13ef',
+    ingestion_id: 'ing_202611_oct_nov',
+    plan_sha256: 'a'.repeat(64),
+    source_sha256: 'b'.repeat(64),
+    declared_first_month: '2026-10',
+    declared_last_month: '2026-11',
+    records: '42500',
+    net_sales: '685123456.78',
+  }]
+  const execute = async (sql: string): Promise<DatabricksStatementResult> => {
+    if (sql.includes('release_pointer')) return {rows: headRows, columns: Object.keys(headRows[0] ?? {})}
+    if (sql.includes('release_abcdef0123456789_fact_sales_lines')) {
+      const row = {records: '42500', unique_records: '42500', net_sales: factNet}
+      return {rows: [row], columns: Object.keys(row)}
+    }
+    throw new Error('Unexpected SQL: ' + sql)
+  }
+  try {
+    const release = await readOriginalItemizedRelease(execute)
+    assert.equal(release.warehouse_head?.release_id, 'abcdef0123456789')
+    assert.equal(release.warehouse_head?.declared_last_month, '2026-11')
+    assert.equal(release.source_table, 'workspace.medshield_warehouse.release_abcdef0123456789_fact_sales_lines')
+    assert.equal(release.original_itemized?.application_connection, 'warehouse_head_live')
+    assert.equal(release.original_itemized?.financial_release_approved, false)
+    const sql = originalItemizedFactSql(release)
+    assert.ok(sql.includes('`workspace`.`medshield_warehouse`.`release_abcdef0123456789_fact_sales_lines`'))
+    assert.ok(sql.includes('cat.reporting_category'))
+
+    factNet = '685123456.79'
+    await assert.rejects(readOriginalItemizedRelease(execute), /does not reconcile to release_pointer/)
+
+    factNet = '685123456.78'
+    headRows = []
+    await assert.rejects(readOriginalItemizedRelease(execute), /Ambiguous or missing warehouse release_pointer head/)
+  } finally { process.env = saved }
+})

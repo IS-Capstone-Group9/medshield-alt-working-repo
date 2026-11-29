@@ -48,11 +48,16 @@ test('Products shows how to plan each active ingredient', async ({ page }) => {
 test('ingredient segments show an unavailable state with no values and fit a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await mountDashboardHarness(page, {})
+  const requestErrors: string[] = []
+  page.on('pageerror', error => {
+    if (error.message.includes('/api/sales/ingredient-segments')) requestErrors.push(error.message)
+  })
   await openProducts(page)
   await expect(page.locator('#segStatus')).toContainText('unavailable')
   await expect(page.locator('#segReadiness')).toHaveText('–')
   await expect(page.locator('#segReadings tbody tr')).toHaveCount(0)
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  expect(requestErrors).toEqual([])
 })
 
 test('populated segments fit a phone without page overflow', async ({ page }) => {

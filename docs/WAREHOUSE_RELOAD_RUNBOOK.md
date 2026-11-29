@@ -45,9 +45,9 @@ Each notebook ends with a JSON receipt (Workflows → the run → task output).
      (decision 052).
    - **Area labels:** add a new label to the CASE lists in `area_classification_20261118.sql`,
      `area_classification_v2_20261119.sql` and `area_names_20261129.sql` with its province, region and proper name.
-2. From `backend/`, upload the notebooks and inputs: `npx tsx ../outputs/warehouse_refresh_20261130/deploy.ts --upload`.
+2. From `backend/`, upload the notebooks and inputs: `npx tsx ../scripts/ops/warehouse-deploy.ts --upload`.
 3. Run the job: Databricks → Workflows → `medshield-warehouse-refresh` → Run now, or
-   `npx tsx ../outputs/warehouse_refresh_20261130/create_job.ts` (updates the job definition and runs it).
+   `npx tsx ../scripts/ops/warehouse-create-job.ts` (updates the job definition and runs it).
 4. Read the `data_quality` task output. Every `warn` needs a reason before publishing; see
    [the check list](../outputs/data_quality_20261129/README.md).
 
@@ -56,13 +56,25 @@ needs a new classification release: freeze a new mapping table, copy `original_s
 with the new mapping hash and control totals, run it, publish the warehouse copy (`publish_classification_v2.sql` pattern)
 and register the release in `backend/src/itemizedPreviewBinding.ts` (decision 065).
 
-## Load a new dataset (new months of sales)
+## Load a new dataset (new months of sales — post-turnover `warehouse_head` mode)
 
-1. Load the files through Bronze → Silver → Gold ([databricks_updated_2/README.md](../databricks_updated_2/README.md)).
-   `POST /api/sales/upload` deliberately refuses uploads (409); new data only enters through this pipeline.
-2. Create a classification release for the new Gold following the decision-055 runbook, then update the Gold v1 table
-   name and expected totals in `classify_itemized_20261129`, the warehouse-refresh notebooks and `area_names_20261129.sql`.
-3. Run the job as above.
+1. Run the clean-clone preflight check from `backend/`: `npx tsx ../scripts/ops/turnover-preflight.ts`.
+2. Upload the new monthly CSV (e.g., October–November 2026) through **Data Sources** (`POST /api/sales/ingestions`,
+   which triggers `medshield-upload-pipeline` Bronze → Silver → Gold). `POST /api/sales/upload` deliberately refuses
+   uploads (`409`).
+3. Promote the reviewed candidate via `medshield-promote-release` (`mode=plan`, then `mode=apply` with the exact
+   `approved_plan_sha256`). This atomically writes `release_<release_id>_fact_sales_lines` and advances
+   `workspace.medshield_warehouse.release_pointer`.
+4. To serve newly promoted releases automatically **without editing source code pins**, set
+   `DATABRICKS_ITEMIZED_SOURCE=warehouse_head` in `backend/.env` and restart the gateway. In this mode:
+   - The gateway resolves the unique head of `workspace.medshield_warehouse.release_pointer`, verifies exact row count
+     and `net_sales` parity against `release_<release_id>_fact_sales_lines` (failing closed on any mismatch), and serves
+     the new months across Overview, Sales Analysis, Sales Records, Monthly Estimates, Quarterly Range, and Receipt Forecast.
+   - Registered historical backtests (`2024Q1–2026Q3` and `2024-01–2026-09`) continue to verify on their registered
+     window while `next` automatically rolls forward to the new months/quarters.
+   - Leave `DATABRICKS_ITEMIZED_SOURCE=gold` (or `warehouse`) whenever you need the frozen September 2026 defense baseline.
+5. Run `python -X utf8 scripts/score_frozen_forecasts.py` once October–December 2026 actuals are exported to score the
+   29 frozen defense-cutoff targets prospectively.
 
 ## After the job: hand-over to the gateway team
 
@@ -73,8 +85,8 @@ These tables are built by local scripts that use gateway code, so they are outsi
 | Ingredient segments | `python -B -X utf8 outputs/ingredient_segments_20261120/run.py` (repo root), then `npx tsx ../outputs/ingredient_segments_20261120/load_warehouse.ts` | Receipt `table_w2_net` = `live_view_w2_net`; windows are pre-registered (October 2022 – September 2026) |
 | Product planning | `npx tsx ../outputs/forecast_second_chance_20261118/extract.ts`, `python -B -X utf8 outputs/product_planning_20261129/run.py` (repo root), `npx tsx ../outputs/product_planning_20261129/load_warehouse.ts` | Receipt `pass: true` |
 | Release manifest (decision 054) | `npx tsx ../outputs/release_manifest_20261129/build.ts` (dry run), then `--approve "Your Name"` | Approve only expected differences |
-| Gateway release pin | Update `backend/src/itemizedPreviewBinding.ts` for a new dataset | Deliberate, reviewed change (rule 10) |
-| Verify | `npx tsx ../outputs/area_quality_20261129/smoke_readers.ts` and the gateway tests | Every reader prints OK |
+| Gateway release pin | Use `DATABRICKS_ITEMIZED_SOURCE=warehouse_head` (automatic) or update `backend/src/itemizedPreviewBinding.ts` (frozen pin) | Deliberate, reviewed change |
+| Verify | `npx tsx ../scripts/ops/smoke-readers.ts` and the gateway tests | Every reader prints OK (exits 0) |
 
 ## What not to do
 

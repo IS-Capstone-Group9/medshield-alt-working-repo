@@ -20,7 +20,7 @@ export function installSalesScopeControl(root:HTMLElement,_listeners:ListenerRec
   if(!content||!filters||root.querySelector('#salesScopeContext')) return
   selectFinancialScope('itemized')
 
-  const ledger=document.createElement('div');ledger.className='sales-scope-control sales-scope-ledger dashboard-filter-panel'
+  const ledger=document.createElement('div');ledger.className='sales-scope-ledger'
   const description=document.createElement('p');description.id='salesScopeLedgerDescription'
   description.setAttribute('data-financial-scope-description','');description.setAttribute('role','status')
   description.textContent=SCOPE_GUIDANCE;description.dataset.scopeState='guidance'

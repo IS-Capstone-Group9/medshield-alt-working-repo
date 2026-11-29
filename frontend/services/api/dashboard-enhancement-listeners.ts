@@ -30,7 +30,7 @@ const DASHBOARD_PAGE_META = {
   forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
   inventory: ['Inventory Planning', 'Stock review, medicine watchlist, and scenario planner'],
   'seasonal-outlook': [
-    'Seasonal & Health Outlook',
+    'Seasonal & Health',
     'Disease- and weather-informed planning context (not sales forecasts)',
   ],
   data: ['Data Sources', 'Live Gold provenance, release status, and intake policy'],
