@@ -1,34 +1,34 @@
 {
  "scope": {
   "total_php": 513642188.41999936,
-  "medicine_php": 378711409.85,
-  "medicine_share_pct": 73.73058880053131,
+  "medicine_php": 381541249.34000003,
+  "medicine_share_pct": 74.28152475435255,
   "excluded_php": {
-   "Not a medicine: medical_supply": 66804212.13,
-   "Not a medicine: medical_equipment": 12320424.65,
-   "Not a medicine: non_medical": 37750451.44000003,
-   "Medicine label, generic not identified": 13562914.010000002,
-   "Not a medicine: unclassified": 4492776.34
+   "Not a medicine: medical_supply": 70880969.74999999,
+   "Not a medicine: medical_equipment": 12571464.65,
+   "Medicine label, generic not identified": 14751783.63000002,
+   "Not a medicine: non_medical": 31731258.359999996,
+   "Not a medicine: unclassified": 2165462.69
   }
  },
- "medicine_routine_share_pct": 54.95163603928053,
+ "medicine_routine_share_pct": 54.73650120170778,
  "categories": 14,
  "test_2024_01_2026_09": {
   "medicine_routine_total_mean6": [
-   32.09436688318382,
-   -18.46517682029198
+   32.0684611197733,
+   -18.402673160714684
   ],
   "categories_direct_mean6": [
-   50.96331124023048,
-   -18.46110121452029
+   50.85760701102336,
+   -18.39862968312579
   ],
   "categories_topdown": [
-   49.67718023856238,
-   -18.461101214520294
+   49.67361624359085,
+   -18.39862968312579
   ]
  },
  "forecast_2026_10": {
-  "medicine_routine_total_php": 5398484.136666666
+  "medicine_routine_total_php": 5417593.803333333
  },
  "forecast_approved": false
 }

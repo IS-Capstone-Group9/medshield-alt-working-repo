@@ -938,3 +938,15 @@ catalog's `reporting_category` now equals the corrected category; the warehouse 
 passed). Release manifest re-approved: category hash `e73579ff…`, watchlist 301/320 vs 229/320, 1,182 eligible sellers.
 Ingredient segments reran (outcomes unchanged) and product planning reloaded (its non-core rule now uses the corrected
 category). Gold v0 and v1 are kept and unchanged. Gateway 787/787 tests and build pass.
+
+## 066. Routine forecast by business category on the corrected categories
+
+**Decision (30 November 2026, Adrian):** forecasts are re-run on Gold v2's corrected categories with the reference method
+(mean_6 on routine sales; decisions 017 and 027). A new series-by-category forecast
+(`outputs/category_forecast_20261130/`, rules fixed before the run; table `forecast_business_category_v1`) gives a peso
+forecast only where the 2024–2026 one-month-ahead backtest error is 50% or less. October 2026: company routine ₱7.45M
+(Q4 ₱22.35M; WAPE 32.7%, bias −20.0%; equal to the forecast pipeline), all medical ₱6.30M (Q4 ₱18.91M; 31.1%, −17.1%),
+Medicines (Rx & OTC) ₱3.34M (Q4 ₱10.01M; 34.3%, −13.1%). Vaccines, vitamins, supplies, equipment, IV fluids,
+antiseptics, laboratory, patient care and non-medical goods are too irregular for a peso forecast (WAPE 62–184%). The
+medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.1%) and the pipeline watchlist now draws on
+65 eligible families. Candidate planning figures; no forecast, purchase or stock-level approval.

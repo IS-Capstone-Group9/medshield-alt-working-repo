@@ -46,3 +46,11 @@ Per category: [category_error_2024_2026.csv](category_error_2024_2026.csv).
 
 ₱13.6M of medicine labels have no identified generic and ₱4.5M of labels stay unclassified (mostly brand-only names);
 an FDA registry lookup would move value into categories. Contract lines (NDA) are excluded throughout.
+
+
+## Rerun on corrected categories — 30 November 2026
+
+After decisions 064–065 (corrected categories stored in Gold v2): medicines with an identified generic are
+74.3% of 2020-01 – 2026-09 sales (₱381.5M); October 2026 routine medicine candidate
+₱5.42M; medicine total backtest WAPE 32.1%, bias -18.4%; categories
+directly 50.9%, top-down 49.7%. The figures above are the 30 November pre-correction run.

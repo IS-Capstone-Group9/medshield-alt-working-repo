@@ -1,15 +1,15 @@
 atc_group,direct_mean6_wape_pct,direct_bias_pct,topdown_wape_pct,topdown_bias_pct
-J Antiinfectives For Systemic Use,47.62,-26.19,46.65,-27.99
-B Blood And Blood Forming Organs,57.51,-10.36,51.65,-11.9
-C Cardiovascular System,31.11,-9.16,30.77,-6.62
-A Alimentary Tract And Metabolism,59.32,-18.79,57.95,-14.73
-N Nervous System,37.64,-5.77,37.86,-3.39
-R Respiratory System,72.88,-17.92,69.65,-21.45
-G Genito Urinary System And Sex Hormones,75.75,0.19,78.65,13.58
-"H Systemic Hormonal Preparations, Excl. Sex Hormones And Insulins",66.66,-16.01,64.32,-24.07
-M Musculo-Skeletal System,39.04,-12.81,40.83,-11.3
-"P Antiparasitic Products, Insecticides And Repellents",66.92,-20.29,65.37,-14.5
-D Dermatologicals,136.79,-3.69,134.64,5.29
-V Various,66.91,-23.61,65.07,-21.5
-"Medicine, no ATC group",93.99,-36.36,90.37,-50.94
-S Sensory Organs,105.2,-18.67,94.09,-32.07
+J Antiinfectives For Systemic Use,47.55,-26.06,46.67,-27.88
+B Blood And Blood Forming Organs,56.6,-10.11,51.08,-11.65
+C Cardiovascular System,31.41,-9.09,31.27,-6.51
+A Alimentary Tract And Metabolism,58.93,-19.19,57.72,-15.11
+N Nervous System,37.64,-5.77,37.85,-3.41
+R Respiratory System,72.88,-17.92,69.68,-21.46
+G Genito Urinary System And Sex Hormones,75.75,0.19,78.62,13.55
+"H Systemic Hormonal Preparations, Excl. Sex Hormones And Insulins",66.66,-16.01,64.34,-24.08
+M Musculo-Skeletal System,39.04,-12.81,40.77,-11.32
+"P Antiparasitic Products, Insecticides And Repellents",66.92,-20.29,65.47,-14.46
+D Dermatologicals,136.79,-3.69,134.61,5.25
+V Various,66.91,-23.61,65.08,-21.53
+"Medicine, no ATC group",93.99,-36.36,90.37,-50.95
+S Sensory Organs,105.2,-18.67,94.1,-32.1

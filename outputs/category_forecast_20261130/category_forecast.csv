@@ -1,0 +1,15 @@
+series,routine_last_12m_php,large_orders_last_12m_php,test_wape_pct,test_bias_pct,test_months,range_inside_pct,status,forecast_next_month_php,range_low_php,range_high_php,forecast_quarter_php
+Company total,69821972.16,94447955.62,32.7,-20.0,33,87.9,peso forecast,7448854.92,3652238.47,14216850.83,22346564.76
+All medical,62347949.24,82494737.02,31.1,-17.1,33,87.9,peso forecast,6304459.89,2824451.94,12148660.25,18913379.67
+All non-medical,7311322.45,10237629.2,83.3,-58.4,33,84.8,too irregular for a peso forecast,,,,
+Medicines (Rx & OTC),34693526.15,38880377.16,34.3,-13.1,33,75.8,peso forecast,3336203.03,1535970.73,5528295.26,10008609.08
+Vaccines & biologics,14964827.8,27529334.1,63.7,-45.2,33,87.9,too irregular for a peso forecast,,,,
+Medical & surgical supplies,7008163.54,2161975.0,69.3,-10.9,33,93.9,too irregular for a peso forecast,,,,
+Vitamins & minerals,2720017.57,2484316.0,62.4,-3.4,33,51.5,too irregular for a peso forecast,,,,
+Medical equipment & devices,1390935.0,679880.0,122.7,-11.3,33,54.5,too irregular for a peso forecast,,,,
+IV fluids & electrolytes,740222.5,8835260.36,116.7,-8.3,33,87.9,too irregular for a peso forecast,,,,
+Antiseptics & disinfectants,412143.18,319252.9,132.1,-4.1,33,87.9,too irregular for a peso forecast,,,,
+Laboratory & diagnostic supplies,172879.0,1550460.0,184.4,3.1,24,83.3,too irregular for a peso forecast,,,,
+Supplements & nutrition,159555.0,0.0,43.7,-11.1,33,84.8,peso forecast,15060.83,0.0,23719.43,45182.5
+Patient care & hygiene,85679.5,53881.5,180.0,2.8,33,90.9,too irregular for a peso forecast,,,,
+Equipment repairs & services,0.0,0.0,,,0,0.0,too irregular for a peso forecast,,,,
