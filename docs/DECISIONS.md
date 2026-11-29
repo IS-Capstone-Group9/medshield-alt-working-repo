@@ -605,3 +605,47 @@ after the final client month (decision 039); scenario-builder multipliers are la
 
 **Consequence:** no forecast, model or approved figure changes. Supersedes the uplift part of the surge-preparedness
 scenario.
+
+## 043. Unclassified medicines and vitamins/supplements promoted to medicine
+
+**Decision (29 November 2026, Adrian):** 517 `unclassified` labels in `catalog_standardized_v2.csv` become
+`medicine`: 287 with a generic already identified, 110 with a strength or dosage form on the label, and 120
+vitamins/supplements (vitamin C, zinc, iron, folic acid, calcium, B-complex, multivitamins). Vitamins and supplements
+count as medicine for this study even where FDA registers them as food supplements. Antiseptics follow the existing
+povidone-iodine convention (medicine); hand rubs, disinfectants and alcohol stay out. The list and reason per label are in
+`outputs/catalog_standardization_20261119/decision_043_promotions.csv`, and each row's `research_note` records it.
+
+Non-product rows (contract lump sums such as `PAGBILAO # …`, `QMC # …`, `#REF!`, blank labels) are ignored, as in
+decision 029; they are not reclassified. 372 labels stay `unclassified`, mostly brand-only names that need a registry
+lookup.
+
+**Consequence:** only `reporting_category` and `research_note` changed (517 rows). Generic, SKU and unit approvals
+are unchanged. The warehouse reference table and Gold category scope are unchanged until `load_warehouse.ts` runs;
+dashboard medicine figures and forecasts move only after that load.
+
+## 044. Whole-catalog classification: ATC corrections, therapeutic groups and subcategories
+
+**Decision (29 November 2026, Adrian):** every label in `catalog_standardized_v2.csv` gets a proper category.
+
+- **ATC corrections (368 labels):** systemic products had been given eye/ear (S) ATC codes because the lookup matched
+  the generic to its ophthalmic entry, e.g. amikacin injection `S01AA21` → `J01GB06`, cefuroxime `S01AA27` → `J01DC02`,
+  cetirizine tablets `S01GX12` → `R06AE07`. 29 generics were remapped to their systemic codes; chlorhexidine goes to
+  `A01AB03` (gargle) or `D08AC02` (wash). Genuine eye products (e.g. OPTRYL ointment, tobramycin 0.3% drops) keep S.
+- **ATC added (363 labels):** generics that had none (combinations, vitamins, iron, vaccines, sera) get a WHO ATC code.
+- **Category moves (122 labels):** unclassified alcohol, disinfectants, diapers and wipes → medical supply (79);
+  soaps, toothbrushes, water, milk, tarpaulins, acrylic signs and services → non-medical (40); repairs and a push cart →
+  medical equipment (4, one later to non-medical); two vitamin products moved out of non-medical into medicine.
+- **New column `therapeutic_group`** for medicines (plain-language grouping of ATC, e.g. Anti-infectives,
+  Cardiovascular & antithrombotic, Vitamins & minerals); **new column `product_subcategory`** for supplies, equipment
+  and non-medical items (e.g. Gloves, Syringes & needles, Office & printing, Food & groceries).
+
+Each changed row's `research_note` records the change; full lists are in
+`outputs/catalog_standardization_20261119/decision_044_atc_changes.csv` and `decision_044_category_changes.csv`.
+
+**Still open:** 600 medicines have no therapeutic class (brand-only names with no generic), and 252 labels stay
+unclassified; both need an FDA registry lookup. The "Other" subcategories are a residual bucket.
+
+**Consequence:** catalog counts are medicine 2,868, medical supply 1,464, non-medical 929, equipment 204,
+unclassified 252. Any therapeutic split computed before this is wrong for the S group, notably
+`outputs/medicine_scope_20261121` (sensory organs 14.9% of the October medicine forecast), which must be rerun.
+The warehouse reference table changes only when `load_warehouse.ts` runs.

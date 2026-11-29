@@ -448,6 +448,14 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Whole-catalog classification — 29 November 2026
+
+[Decision 044](DECISIONS.md#044-whole-catalog-classification-atc-corrections-therapeutic-groups-and-subcategories): 368 systemic products that had eye/ear ATC codes are corrected, 363 medicines gain an ATC code, 122 labels change category, and the catalog gains `therapeutic_group` and `product_subcategory` columns. Counts: medicine 2,868, medical supply 1,464, non-medical 929, equipment 204, unclassified 252; 600 medicines still lack a therapeutic class. `outputs/medicine_scope_20261121` (sensory organs 14.9%) is superseded until rerun. The warehouse reference table is unchanged until `load_warehouse.ts` runs.
+
+## Unclassified medicines and vitamins promoted — 29 November 2026
+
+[Decision 043](DECISIONS.md#043-unclassified-medicines-and-vitaminssupplements-promoted-to-medicine): 517 unclassified catalog labels become medicine (287 generic known, 110 strength/form, 120 vitamins/supplements). Catalog counts are now medicine 2,866, medical supply 1,388, non-medical 891, equipment 200 and unclassified 372. Non-product rows stay ignored (decision 029). Only `reporting_category` and `research_note` changed in `catalog_standardized_v2.csv`; the warehouse reference table is unchanged until `load_warehouse.ts` runs.
+
 ## No-product lines excluded; client requests closed — 22 November 2026
 
 [Decision 029](DECISIONS.md#029-no-product-lines-excluded-permanently-units-stay-a-limitation-so4-stays-in-pesos): the 651 no-product lines (₱32.3M) are excluded permanently and request 1c is withdrawn, so no client request remains open. Units stay a limitation (approved estimates, 60.5% of drug value; non-drug separate) and SO4 stays in pesos. Noted, not fixed: two Overview Playwright tests fail (`overview-hero-layout.spec.ts` evidence toggle at line 104 and period ranking at line 128), most likely since the flat Overview redesign (`eee4281`).
