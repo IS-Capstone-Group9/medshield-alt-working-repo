@@ -644,7 +644,7 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
       [
         'Period coverage',
         matchedLabel,
-        `${data.coverage.unmatched_months.length} unmatched · ${data.coverage.partial_boundary_months.length} partial · Fact v${data.release.fact_delta_version}`,
+        `${data.coverage.unmatched_months.length} unmatched · ${data.coverage.partial_boundary_months.length} partial · Snapshot v${data.release.fact_delta_version}`,
       ],
     ]
     for (const [label, value, sub, tileTitle] of tiles) {
@@ -688,16 +688,16 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     lineage.open = wasLineageOpen
     const lineageSummary = document.createElement('summary')
     const shortDataset = data.release.dataset_id.length > 10 ? `${data.release.dataset_id.slice(0, 8)}…` : data.release.dataset_id
-    lineageSummary.innerHTML = `<span><strong>Technical lineage &amp; data rules (${data.limitations.length})</strong> · Dataset ${shortDataset} · Fact v${data.release.fact_delta_version}</span>`
+    lineageSummary.innerHTML = `<span><strong>Technical lineage &amp; data rules (${data.limitations.length})</strong> · Source ID ${shortDataset} · Snapshot v${data.release.fact_delta_version}</span>`
     lineage.append(lineageSummary)
 
     const lineageContent = document.createElement('div')
     lineageContent.className = 'investigation-lineage-body'
-    const releaseLine = paragraph(`Dataset ${data.release.dataset_id} · Fact version ${data.release.fact_delta_version} · Policy ${data.release.policy_version}. Candidate evidence pending business acceptance.`)
+    const releaseLine = paragraph(`Source dataset ID: ${data.release.dataset_id} · Data snapshot version: ${data.release.fact_delta_version} (Fact v${data.release.fact_delta_version}) · Processing rule: ${data.release.policy_version}. Candidate evidence pending business acceptance.`)
     releaseLine.id = 'diagnosticRelease'
     lineageContent.append(
       releaseLine,
-      paragraph(`Original source rows: ${financial.original_source_rows}. Adjusted or estimated rows: ${financial.adjusted_estimated_rows}. Rows with unresolved products: ${financial.unresolved_product_rows}.`),
+      paragraph(`Original source rows: ${financial.original_source_rows}. Adjusted or estimated rows: ${financial.adjusted_estimated_rows}. Rows without a standardized product catalog match: ${financial.unresolved_product_rows}.`),
       paragraph(`Months without records in both periods are excluded. Unmatched months: ${data.coverage.unmatched_months.join(', ') || 'none'}. Partial months: ${data.coverage.partial_boundary_months.join(', ') || 'none'}.`),
       paragraph('The transaction view includes every retained row in the selected scope. Its totals can differ because this comparison uses only eligible sales in matched months.'),
       paragraph('Increases and decreases can offset each other, so a group’s share of the total change can exceed 100%. This percentage is unavailable when the total change is zero.'),

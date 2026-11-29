@@ -107,7 +107,7 @@ export function installDeliveryAreaPanel(root:HTMLElement){
       amount.textContent=a.change===null?'Unavailable':(change>0?'+':'')+compactPesos.format(change)
       if(a.change!==null)amount.title=money(a.change)
       value.append(amount)
-      if(a.growth_pct!==null){const percent=document.createElement('span');percent.textContent=(a.growth_pct>0?'+':'')+pct(a.growth_pct);value.append(percent)}
+      if(a.growth_pct!==null){const percent=document.createElement('span');percent.textContent=(a.growth_pct>0?'+':'')+pct(a.growth_pct);value.append(' ',percent)}
       card.append(label,value)
       el('Changes').append(card)
     }
@@ -132,7 +132,8 @@ export function installDeliveryAreaPanel(root:HTMLElement){
       })},
       options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{y:{beginAtZero:true,ticks:{callback:value=>compactPesos.format(Number(value))}}},plugins:{tooltip:{callbacks:{label:item=>item.parsed.y===null?'Unavailable':item.dataset.label+' · '+pesos.format(item.parsed.y)}}}}
     })
-    el('Source').textContent=JSON.stringify(data.regional.source)+' · Paired margin = supported gross profit / its paired eligible revenue; gross profit is before operating expenses. Candidate only; source completeness unknown.'
+    const sourceSummary=Object.entries(data.regional.source).map(([key,val])=>`${key.replaceAll('_',' ')}: ${Array.isArray(val)?val.join(', '):String(val)}`).join(' · ')
+    el('Source').textContent=sourceSummary+' · Paired margin = supported gross profit / its paired eligible revenue; gross profit is before operating expenses. Candidate only; source completeness unknown.'
     el('Excluded').textContent='Separate unallocated source categories (not delivery areas): '+data.regional.unallocated_labels.join(', ')+'. No inferred Bicol/Mindoro/East territory assignment. Cavite province is a replacement rollup, never added to constituent totals.'
     el<HTMLButtonElement>('StlLoad').disabled=false;renderStl()
   }

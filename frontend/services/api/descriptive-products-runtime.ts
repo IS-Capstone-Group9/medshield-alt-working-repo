@@ -510,6 +510,7 @@ function renderProductPrioritizationTimeline() {
   const shareKey = document.getElementById('productSalesGroupKey');
   shareKey.replaceChildren(...(showGroups ? positiveGroups.map(group => {
     const item = document.createElement('li');
+    item.dataset.group = group.code;
     const swatch = document.createElement('span');
     swatch.className = 'product-share-swatch';
     swatch.style.backgroundColor = productSalesGroupColors[group.code];

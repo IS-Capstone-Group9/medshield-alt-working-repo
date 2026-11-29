@@ -198,7 +198,7 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
       const change=document.createElement('span'),rate=sales.matched_yoy_pct
       change.dataset.direction=rate>0?'up':rate<0?'down':'flat'
       change.textContent=(rate>0?'+':'')+rate.toFixed(2)+'%'
-      amountEl.append(change)
+      amountEl.append(' ',change)
     }
     field('period').textContent=periodLabel(sales?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
     const products=field('products'),productDetails=field('product-details') as HTMLDetailsElement
