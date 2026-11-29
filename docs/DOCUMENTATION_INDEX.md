@@ -74,7 +74,7 @@ The repository contains more than 100 Markdown files across product documentatio
 | [API.md](API.md) | Canonical | Gateway endpoints and Databricks contracts |
 | [BUSINESS_DEFINITIONS.md](BUSINESS_DEFINITIONS.md) | Canonical pending named approvals | KPI and analytical definitions |
 | [SETUP.md](SETUP.md) | Canonical | Local environment and startup steps |
-| [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) | Canonical | Reload order for the analytical warehouse after new sales (frozen tag `defense-warehouse-20261129`) |
+| [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) | Canonical | Reload order for the analytical warehouse after new sales (frozen tag `defense-warehouse-20261129-verified`) |
 | [TESTING.md](TESTING.md) | Canonical | Verification commands and acceptance checks |
 | [SYSTEM_TESTING_SPECIFICATION.md](SYSTEM_TESTING_SPECIFICATION.md) | Canonical | System test boundary reference; 20 October numeric/label examples are historical, with current execution routed through the source-bound client walkthrough |
 | [SECURITY.md](SECURITY.md) | Canonical | Authentication, secrets, and trust boundaries |

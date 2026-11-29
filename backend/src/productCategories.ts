@@ -51,7 +51,7 @@ export function buildProductCategories(release: DescriptiveRelease, fact: Row[],
     source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version, view: PRODUCT_CATEGORIES.view, decision: PRODUCT_CATEGORIES.decision, total_php: total},
     all_years: summarize(rows, total),
     years: years.map(y => ({year: y, total_php: factYear.get(y)!, categories: summarize(rows.filter(r => Number(r.year) === y), factYear.get(y)!)})),
-    notes: {classification: 'Business categories are researcher-assigned from catalog v2 (decisions 043–046), not client-confirmed.',
+    notes: {classification: 'Business categories come from catalog v2 (decisions 043–046), verified by Adrian on the client side on 29 November 2026 (decision 052).',
       not_in_catalog: `${NOT_IN_CATALOG} is shown as recorded; its value is never redistributed.`},
     interpretation: 'recorded_counts_and_ratios_only', forecast_approved: false, procurement_approved: false}
 }

@@ -1,7 +1,7 @@
 # Warehouse reload runbook
 
 For the IT team that refreshes the MedShield analytical warehouse after turnover. Frozen state: git tag
-`defense-warehouse-20261129`. Decisions referenced below are in [DECISIONS.md](DECISIONS.md).
+`defense-warehouse-20261129-verified` (the earlier `defense-warehouse-20261129` is the same warehouse before decision 052). Decisions referenced below are in [DECISIONS.md](DECISIONS.md).
 
 The dashboard reads only through the gateway (`backend/`), and the gateway reads only from Databricks. Several
 reference tables sit on top of the sales data and must be reloaded **in the order below**. If a step is skipped, the
@@ -92,6 +92,6 @@ panel should show live data or an explicit "unavailable" message.
 - Do not substitute local files, mock data or Supabase for any analytical number. Only audit logging may fall back
   locally.
 - Do not edit the frozen Gold release in place; load a new release and re-pin it.
-- Do not treat the catalog categories, brand identifications (decision 046) or planning outputs (decision 048) as
-  client-approved. They are researcher-assigned and need owner confirmation.
+- Do not treat planning outputs (decision 048) as approvals. Catalog categories and the 23 brand identifications were
+  verified by Adrian on the client side (decision 052); new labels you add need the same owner verification.
 - Do not run `npm run build` in `frontend/` while `next dev` is running.

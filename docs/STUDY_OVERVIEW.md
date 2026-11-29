@@ -184,7 +184,7 @@ has different financial eligibility; neither count is a verified SKU count.
 review the same Gold sales (January 2017 – September 2026, ₱638,015,351.53) split **93.08% Medical / 6.06% Non-Medical /
 0.85% Unclassified**, and the dashboard category filter now uses the reviewed catalog. By business category: Medicines
 59.4%, Hospital & surgical supplies 10.9%, Vaccines & biologics 10.8%, Non-medical goods 6.0%, Vitamins & supplements
-5.3%, other medical lines 6.7%, Unclassified 0.9%. The reviewed categories are researcher-assigned, not client-confirmed.
+5.3%, other medical lines 6.7%, Unclassified 0.9%. The reviewed categories were verified by Adrian on the client side on 29 November 2026 (decision 052).
 
 Candidate ABC assigns **442 A labels, 932 B labels, 3,097 C labels and 20 labels
 without positive contribution**. Their positive-sales shares are 80.02%, 14.99%

@@ -764,3 +764,16 @@ empty because Mindoro spans Oriental and Occidental Mindoro and BICOL names the 
 
 **Consequence:** region is known for 93.99% of eligible net sales and province for 93.77%. Only the business lines
 (ADMIN, EQUIPMENT, SUPPLIES) and internal adjustments (LOSSES, PERSONAL) have no place.
+
+## 052. Client-side verification of the catalog classifications
+
+**Decision (29 November 2026, Adrian, client side):** the classifications from decisions 043–046 are verified: the 517
+promoted medicines and vitamins/supplements (043), the ATC corrections and additions, category moves, therapeutic groups
+and subcategories (044), the business categories derived from them (045) and the 23 brand identifications (046). In
+`catalog_standardized_v2.csv`, the 23 brands carry `status = generic name verified by Adrian (client side) 2026-11-29
+(decision 052)` (evidence tier stays `inferred_label`), and 1,190 changed rows carry a verification note. The same form was
+used for the 20 November generic verification.
+
+**Consequence:** catalog categories and those generics are verified for analysis. The 812 labels in
+`brand_lookup_sheet.csv` (₱16.5M) stay unresolved; there was no proposal to verify. Planning outputs (decision 048) remain
+review prompts, not approvals. Category values are unchanged, so no figure or pin moves.
