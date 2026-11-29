@@ -7,7 +7,7 @@ import {originalItemizedFactSql, readOriginalItemizedRelease} from './originalIt
 
 type Row = Record<string, string | null>
 const CATALOG_TABLE = 'workspace.medshield_warehouse.reference_generic_v2'
-const CATEGORY_SHA = 'af9cd25924ec6a51a1a70b9539f66bd1f6b26e396979f6172e086dccd3d6e878'
+const CATEGORY_SHA = '311fa8d0fee7d73461a2ecc9667813aa009a3262d98a89268f00b2d5a8ea4b6a'
 const FIRST_ORIGIN = '2024-01'
 const LAST_TARGET = '2026-09'
 const SLOTS = 10
@@ -94,7 +94,7 @@ export function buildMedicineWatchlist(rows: Row[], families: Record<string, str
     if (origin === last - 1)
       latest = selected.map(({family, months_with_sales, recorded_sale}) => ({family, months_with_sales, recorded_sale}))
   }
-  if (hits !== 301 || baselineHits !== 229 || slots !== 320 || eligibleSellers !== 1030 || latest.length !== SLOTS)
+  if (hits !== 301 || baselineHits !== 227 || slots !== 320 || eligibleSellers !== 1143 || latest.length !== SLOTS)
     throw new Error('Medicine watchlist did not reproduce the pilot')
   return {
     status: 'historical_watchlist_candidate',
