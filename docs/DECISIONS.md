@@ -802,3 +802,23 @@ month from its cells and moves its windows with it (outputs unchanged; rules SHA
 
 **Kept pinned on purpose:** the Gold release identity in `backend/src/itemizedPreviewBinding.ts` (dataset-identity gate,
 rule 10) and the pre-registered study windows. Bronze, Silver and Gold are not modified by any of this.
+
+## 055. Publish reviewed itemized product categories from Gold v1
+
+**Decision (29 November 2026, Adrian).** Approve Gold v1 for dashboard category reporting on the frozen 2017–September 2026 itemized dataset. The gateway can use `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_376bbbf1b147e4b2` to read the stored Gold category, superseding Decision 050's query-time category override for this release. Warehouse mode uses the exact v1 copy for release `5df98130b9ec13ef` and checks that release is current. The area and generic views use the same v1 categories.
+
+The original Gold v0 source and receipt remain the provenance for frozen studies. Financial publication, physical units, models and operational replenishment retain their own acceptance requirements. See the [classification release runbook](../databricks_updated_2/medshield_project/original_source_20261129/README.md).
+
+## 057. Warehouse layer rebuilt by one Databricks job on Gold v1
+
+**Decision (30 November 2026, Adrian):** the analytical-warehouse layer is rebuilt by the Databricks job
+`medshield-warehouse-refresh` (`databricks_updated_2/jobs/medshield_warehouse_refresh.job.json`, job 1086024686425733):
+verify classified Silver v1 and Gold v1 (decision 055) → `08_reference_area` → `07_reference_catalog` →
+`10_product_marts` → `09_data_quality` (`databricks_updated_2/medshield_project/warehouse_refresh/`). The notebooks replace
+the local area, catalog and data-quality runners. The area view SQL now reads Gold v1, so rerunning it keeps the
+decision-055 binding. New derived tables: `dim_product_v1` and `mart_business_category_monthly_v1`; the release-bound marts
+are unchanged. `reference_generic_v2` keeps 10 years of Delta history because Gold v1 verification reads its version 272.
+
+**Evidence:** job run 758035642541790 passed all six tasks; Gold v1 still has only Delta version 0; views and marts equal
+Gold v1 (40,171 rows, ₱638,015,351.53) in total and in every month; data quality 7 pass, 3 accepted warnings, 5 info.
+Bronze, Silver v0, Gold v0 and Gold v1 are not modified.

@@ -41,9 +41,13 @@ Independent SQL Warehouse readback compared the 35-column schema and joined Delt
 It found zero missing records, zero differences in the 34 other columns, and zero category mismatches against
 the pinned catalog.
 
-## Serving gate
+Local verification with `python -B -X utf8 -m unittest discover -s databricks_updated_2/medshield_project/tests`
+reported 314 tests, with 305 passing and nine skipped.
 
-The candidate is scoped to this historical dataset. To serve it, Engineering needs the release owner's approval,
-a candidate receipt and gateway binding compatible with the source validation contract, and verification of the
-dependent references, marts, planning outputs, release manifest, API readers and dashboard. The existing warehouse
-refresh and serving steps are in the [warehouse reload runbook](../../../docs/WAREHOUSE_RELOAD_RUNBOOK.md).
+## Approved dashboard publication
+
+Adrian approved serving these categories on 29 November 2026 ([Decision 055](../../../docs/DECISIONS.md#055-publish-reviewed-itemized-product-categories-from-gold-v1)). The live Databricks workspace has the exact Delta v0 copy under `release_5df98130b9ec13ef_gold_itemized_catalog_376bbbf1b147e4b2_v1`. All statements in [publish_classification.sql](publish_classification.sql) passed, and a separate two-way `EXCEPT ALL` found zero differences between the copy and Gold v1. The area and generic views each returned 40,171 unique records and ₱638,015,351.53 eligible net sales.
+
+The running local dashboard gateway uses `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_376bbbf1b147e4b2` in `backend/.env`. In warehouse mode it verifies the configured release head, pinned row count, unique key count, and full-row fingerprint before using the copy. In Gold mode it validates and reads the original Gold v1 table directly. The gateway exposes the classification identity and serving table in `/api/dashboard_status`. The release-manifest dry run matched all eight stored values, so the existing approved manifest, ingredient segments and planning tables were reused. Six dependent live readers and the signed-in local Overview, Sales Analysis, Products and Sales by Area smoke checks passed.
+
+To back out the serving change, remove `DATABRICKS_ITEMIZED_CLASSIFICATION` from the applicable gateway environment and restart the gateway. Restore the previous area view body from the final `SELECT` in [area_names_20261129.sql](../area_names_20261129.sql) using `ALTER VIEW ... AS`. Recheck the area and generic views and signed-in readers. Future datasets still follow the [warehouse reload runbook](../../../docs/WAREHOUSE_RELOAD_RUNBOOK.md).
