@@ -472,6 +472,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Non-medical removed from the warehouse — 30 November 2026
+
+[Decision 063](DECISIONS.md#063-non-medical-items-removed-from-the-analytical-warehouse): warehouse marts and the analysis view now hold medical scope only: 4,797 names, ₱604.17M (94.7%). 896 non-medical names (₱33.85M, many company purchases) are in the audit table `excluded_non_medical_products_v1`; 18 medical items kept by override. [List](../outputs/core_scope_20261130/README.md). The gateway-read views and dashboard still include them until the backend hand-over.
+
 ## Approved estimates and excluded-items list — 30 November 2026
 
 [Decision 062](DECISIONS.md#062-approved-estimates-for-unpriced-delivery-lines-separate-from-recorded-sales): 191 unpriced lines get approved estimates (₱2,928,434) in `adj_unpriced_estimates_v1`, visible only in `vw_itemized_generic_adjusted_v1`; recorded sales unchanged. [Excluded items](../outputs/core_scope_20261130/README.md): 914 non-medical names (₱38.69M) listed by subcategory; 18 of them (₱4.84M) are medical and await the next classification release.

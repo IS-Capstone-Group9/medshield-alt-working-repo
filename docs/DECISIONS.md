@@ -887,3 +887,19 @@ remain missing until the client answers.
 **Also recorded (decision 061 follow-up):** 18 excluded items (₱4.84M) are medical-related but carry a non-medical
 category (vitamins, ECG paper, disinfectants, BP devices; `outputs/core_scope_20261130/proposed_category_corrections.csv`).
 They need the next classification release, with the three deferred changes from decision 060.
+
+## 063. Non-medical items removed from the analytical warehouse
+
+**Decision (30 November 2026, Adrian):** non-medical items are removed from the analytical warehouse, not only from one
+view: many are company purchases (TVs, tents, air conditioners, meals, printed shirts) rather than pharma sales. The
+product-marts task now builds `dim_product_v1`, `dim_equivalent_product_v1`, `mart_business_category_monthly_v1` and
+`vw_itemized_core_medical_v1` from medical-scope lines only. Removed items live only in the audit table
+`excluded_non_medical_products_v1`. The 18 medical items wrongly categorised non-medical stay in through
+`ref_scope_medical_overrides_v1` (`warehouse_refresh/scope_medical_overrides.csv`). Supersedes the "excluded only from one
+view" part of decision 061.
+
+**Result (job run 253965718958559):** in scope 4,797 product names, ₱604,168,693.59 (94.7%); removed 896 names,
+₱33,846,657.94; in scope + removed equals Gold v1 in labels, in total and in every month. Gold v0/v1 are not modified.
+**Not yet changed:** `vw_itemized_area_classified_v2`, `vw_itemized_generic_v2` and the gateway's Gold copy keep every
+line because the gateway reconciles them to Gold; the dashboard includes non-medical items until the gateway moves to the
+medical scope (backend hand-over).

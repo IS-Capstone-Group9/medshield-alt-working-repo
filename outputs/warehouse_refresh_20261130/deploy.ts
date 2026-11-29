@@ -15,7 +15,8 @@ const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '10_product_mart
 const SQL = ['area_classification_20261118.sql', 'area_classification_v2_20261119.sql', 'area_region_names_20261129.sql',
   'area_pharma_quezon_20261129.sql', 'area_names_20261129.sql', 'area_region_confirmed_20261129.sql', 'data_quality_checks_20261129.sql',
   'approved_unpriced_estimates_20261130.sql']
-const DATA = [path.join(ROOT, 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv')]
+const DATA = [path.join(ROOT, 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv'),
+  path.join(PROJECT, 'warehouse_refresh/scope_medical_overrides.csv')]
 const h = {Authorization: `Bearer ${process.env.DATABRICKS_TOKEN}`, 'Content-Type': 'application/json'}
 const call = async (method: string, p: string, body?: unknown) => {
   const r = await fetch(new URL(p, process.env.DATABRICKS_HOST), {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)})

@@ -1,15 +1,15 @@
 {
   "job_id": 1086024686425733,
-  "run_id": 523400785129434,
-  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/523400785129434",
+  "run_id": 253965718958559,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/1086024686425733/run/253965718958559",
   "result_state": "SUCCESS",
-  "finished_at": "2026-11-29T16:37:59.423Z",
+  "finished_at": "2026-11-29T16:47:37.364Z",
   "tasks": [
     {
       "task": "dq_followups",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"11_dq_followups\", \"unpriced\": {\"lines\": 884, \"receipts\": 122, \"unpriced_receipts\": 112, \"unpriced_lines\": 220, \"unpriced_cost\": \"926719.260000\", \"lines_2023\": 716, \"receipts_2023\": 21}, \"uom_inconsistent\": {\"products\": 215, \"outlier_lines\": 370, \"outlier_net_sales\": \"6112547.420000\"}, \"brand_lookup\": {\"labels\": 791, \"net_sales\": \"20678790.670000\", \"labels_for_half_of_value\": 49, \"labels_for_80pct_of_value\": 187}, \"checks\": {\"unpriced_lines_equal_gold_missing\": true, \"uom_table_not_empty_or_explained\": true, \"brand_lookup_ranked\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"11_dq_followups\", \"unpriced\": {\"lines\": 884, \"receipts\": 122, \"unpriced_receipts\": 112, \"unpriced_lines\": 220, \"unpriced_cost\": \"926719.260000\", \"lines_2023\": 716, \"receipts_2023\": 21}, \"uom_inconsistent\": {\"products\": 215, \"outlier_lines\": 370, \"outlier_net_sales\": \"6112547.420000\"}, \"brand_lookup\": {\"labels\": 795, \"net_sales\": \"22589958.990000\", \"labels_for_half_of_value\": 41, \"labels_for_80pct_of_value\": 177}, \"checks\": {\"unpriced_lines_equal_gold_missing\": true, \"uom_table_not_empty_or_explained\": true, \"brand_lookup_ranked\": true}, \"pass\": true}"
     },
     {
       "task": "classify_silver_v1",
@@ -39,7 +39,7 @@
       "task": "product_marts",
       "result_state": "SUCCESS",
       "error": null,
-      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_product_keys\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"business_categories\": 13, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 59.14, \"Vaccines & biologics\": 10.91, \"Hospital & surgical supplies\": 10.87, \"Non-medical goods\": 5.96, \"Vitamins & supplements\": 5.4, \"Medical equipment & devices\": 2.28, \"IV fluids & electrolytes\": 2.25, \"Antiseptics & infection control\": 1.46, \"Unclassified\": 0.85, \"Laboratory & diagnostics supplies\": 0.43, \"Patient care & hygiene\": 0.4, \"Equipment repairs & services\": 0.03, \"Other services\": 0.0}, \"core_medical\": {\"rows\": 38271, \"labels\": 4779, \"eligible_net\": \"599327602.430000\", \"share_pct\": 93.94}, \"non_core\": {\"labels\": 914, \"eligible_net\": \"38687749.100000\"}, \"equivalent_groups_sold\": 291, \"equivalent_groups_with_several_labels_sold\": 103, \"labels_in_sold_groups\": 512, \"equivalent_group_net\": \"113947382.480000\", \"checks\": {\"one_dim_row_per_label\": true, \"dim_net_equals_gold_v1\": true, \"mart_net_equals_gold_v1\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles\": true, \"equivalent_groups_equal_grouped_labels\": true, \"core_plus_non_core_equals_gold_v1\": true}, \"pass\": true}"
+      "output": "{\"notebook\": \"10_product_marts\", \"gold_v1_labels\": 5693, \"gold_v1_eligible_net\": \"638015351.530000\", \"in_scope\": {\"labels\": 4797, \"eligible_net\": \"604168693.590000\", \"share_pct\": 94.7, \"medical_overrides\": 18, \"core_view_rows\": 38624}, \"removed_non_medical\": {\"labels\": 896, \"eligible_net\": \"33846657.940000\"}, \"business_categories\": 11, \"business_category_shares_pct\": {\"Medicines (Rx & OTC)\": 62.45, \"Vaccines & biologics\": 11.52, \"Hospital & surgical supplies\": 11.48, \"Vitamins & supplements\": 6.02, \"Medical equipment & devices\": 2.45, \"IV fluids & electrolytes\": 2.37, \"Antiseptics & infection control\": 1.74, \"Unclassified\": 0.9, \"Laboratory & diagnostics supplies\": 0.71, \"Patient care & hygiene\": 0.32, \"Equipment repairs & services\": 0.03}, \"equivalent_groups_sold\": 291, \"equivalent_groups_with_several_labels_sold\": 103, \"checks\": {\"labels_in_scope_plus_removed_equal_gold_v1\": true, \"net_in_scope_plus_removed_equals_gold_v1\": true, \"core_view_equals_dim\": true, \"mart_equals_dim\": true, \"routine_plus_large_equals_net\": true, \"every_month_reconciles_with_removed\": true, \"all_overrides_applied\": true, \"equivalent_groups_equal_grouped_labels\": true}, \"pass\": true}"
     },
     {
       "task": "data_quality",
