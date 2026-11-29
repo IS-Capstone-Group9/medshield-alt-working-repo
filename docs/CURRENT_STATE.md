@@ -448,6 +448,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Data-quality checks — 29 November 2026
+
+[Decision 053](DECISIONS.md#053-data-quality-checks-table-in-the-warehouse) and [report](../outputs/data_quality_20261129/README.md): `data_quality_checks_v1` (15 checks + 25 Gold rule codes): 7 pass, 3 warn, 5 info. 2023 lines without a selling price are mostly relabel/transfer pairs (₱2.35M net at transfer price; 55 lines ₱0.81M need the client); price outliers are unit-of-measure mixes. Contract summaries are absent from itemized Gold.
+
 ## Classifications verified — 29 November 2026
 
 [Decision 052](DECISIONS.md#052-client-side-verification-of-the-catalog-classifications): Adrian verified the decisions 043–046 classifications on the client side (1,190 catalog rows noted; 23 brand generics now `verified`). Catalog reloaded (view = Gold ₱638,015,351.53). No figure or pin changes; 812 unknown labels (₱16.5M) remain unresolved.

@@ -777,3 +777,15 @@ used for the 20 November generic verification.
 **Consequence:** catalog categories and those generics are verified for analysis. The 812 labels in
 `brand_lookup_sheet.csv` (₱16.5M) stay unresolved; there was no proposal to verify. Planning outputs (decision 048) remain
 review prompts, not approvals. Category values are unchanged, so no figure or pin moves.
+
+## 053. Data-quality checks table in the warehouse
+
+**Decision (29 November 2026, Adrian):** `workspace.medshield_warehouse.data_quality_checks_v1` holds 15 checks
+(completeness, validity, uniqueness, coverage, consistency, timeliness) plus the 25 Gold rule codes, rebuilt on every
+load (`databricks_updated_2/medshield_project/data_quality_checks_20261129.sql`; step 7 of the reload runbook). Status
+uses the larger of value share and row share. Current result: 7 pass, 3 warn (missing net sales 2.2% of rows, mostly the
+2023 workbook; medicine without a generic 5.7% of rows), 5 info.
+
+**Findings:** the 2023 lines without a selling price are mostly offsetting relabel or transfer entries on 21 receipts
+(₱2.35M net at transfer price); 55 lines (₱0.81M at transfer price) look like unpriced deliveries and need the client.
+Price outliers are mostly unit-of-measure mixes, so quantities stay a limitation. Nothing is imputed.
