@@ -2,7 +2,7 @@ family,business_category,months_sold_last_6,probability_sells_2026_10,outlook,ne
 SPEEDA,Vaccines & biologics,6,0.98,likely,20808100.0
 SHARJVAX,Vaccines & biologics,6,0.98,likely,14386275.0
 BUPIRIGHT,Medicines (Rx & OTC),6,0.98,likely,1107692.05
-FERGLOBIN,Vitamins & supplements,6,0.98,likely,1037800.06
+FERGLOBIN,Vitamins & minerals,6,0.98,likely,1037800.06
 ENHAMOX,Medicines (Rx & OTC),6,0.98,likely,1014832.6
 GOPERISONE,Medicines (Rx & OTC),6,0.98,likely,817520.0
 AMBIDOL,Medicines (Rx & OTC),6,0.98,likely,812655.0
@@ -13,10 +13,10 @@ LAZICARE,Medicines (Rx & OTC),6,0.98,likely,461209.0
 BENERVA PLUS,Medicines (Rx & OTC),6,0.98,likely,459528.0
 PHYTOBAS,Medicines (Rx & OTC),6,0.98,likely,454332.75
 OPTRYL,Medicines (Rx & OTC),6,0.98,likely,402744.9
-HYCLENS WOUND CARE,Hospital & surgical supplies,6,0.98,likely,386414.2
+HYCLENS WOUND CARE,Medical & surgical supplies,6,0.98,likely,386414.2
 PHYTOCARE,Medicines (Rx & OTC),6,0.98,likely,346970.0
-CIUMADE,Vitamins & supplements,6,0.98,likely,242990.32
-SANOMAX FA,Non-medical goods,6,0.98,likely,240790.8
+CIUMADE,Vitamins & minerals,6,0.98,likely,242990.32
+SANOMAX FA,Vitamins & minerals,6,0.98,likely,240790.8
 ZELEX,Medicines (Rx & OTC),6,0.98,likely,234360.0
 RELAXSAPH,Medicines (Rx & OTC),5,0.8333,likely,2119160.0
 ABHAY TOX,Vaccines & biologics,5,0.8333,likely,2033970.4
@@ -28,7 +28,7 @@ CELEKOP,Medicines (Rx & OTC),5,0.8333,likely,258866.0
 AMADOL,Medicines (Rx & OTC),5,0.8333,likely,214963.0
 ZINACARE,Medicines (Rx & OTC),4,0.6667,possible,3301640.0
 LOMOH,Medicines (Rx & OTC),4,0.6667,possible,3230793.96
-IV CANNULA,Hospital & surgical supplies,4,0.6667,possible,1808002.36
+IV CANNULA,Medical & surgical supplies,4,0.6667,possible,1808002.36
 OMCARE,Medicines (Rx & OTC),4,0.6667,possible,1541110.5
 HAIXONE,Medicines (Rx & OTC),4,0.6667,possible,1468610.8
 DROXISUR,Medicines (Rx & OTC),4,0.6667,possible,1031191.0
@@ -48,12 +48,12 @@ XED,Medicines (Rx & OTC),3,0.5,possible,1230280.0
 CLINTOP,Medicines (Rx & OTC),3,0.5,possible,876330.0
 CLINDACARE,Medicines (Rx & OTC),3,0.5,possible,554482.0
 DINOSED,Medicines (Rx & OTC),3,0.5,possible,405390.0
-J CHEMIE,Unclassified,3,0.5,possible,366877.66
+J CHEMIE,Antiseptics & disinfectants,3,0.5,possible,366877.66
 EXECORE,Medicines (Rx & OTC),3,0.5,possible,352045.0
 AZCORE,Medicines (Rx & OTC),3,0.5,possible,271853.4
-IRCRON,Vitamins & supplements,3,0.5,possible,271307.5
+IRCRON,Vitamins & minerals,3,0.5,possible,271307.5
 MUSILAC,Medicines (Rx & OTC),3,0.5,possible,223200.0
-ORDINARY MEALS,Non-medical goods,3,0.5,possible,220743.0
+ORDINARY MEALS,Food & beverages,3,0.5,possible,220743.0
 KOVENT,Medicines (Rx & OTC),3,0.5,possible,220320.0
 SEROALBUMIN,IV fluids & electrolytes,2,0.3333,unlikely,8634183.36
 CEFOXITIN,Medicines (Rx & OTC),2,0.3333,unlikely,3073000.0
@@ -63,66 +63,66 @@ BLESOFOXITIN,Medicines (Rx & OTC),2,0.3333,unlikely,598102.5
 HITHRO,Medicines (Rx & OTC),2,0.3333,unlikely,570400.0
 NORFINE,Medicines (Rx & OTC),2,0.3333,unlikely,504605.2
 K LYTE,IV fluids & electrolytes,2,0.3333,unlikely,485136.5
-MEAL,Non-medical goods,2,0.3333,unlikely,446169.0
+MEAL,Food & beverages,2,0.3333,unlikely,446169.0
 CLINDATEC,Medicines (Rx & OTC),2,0.3333,unlikely,424637.16
-CAREPLUS IV CANNULA,Hospital & surgical supplies,2,0.3333,unlikely,366598.0
+CAREPLUS IV CANNULA,Medical & surgical supplies,2,0.3333,unlikely,366598.0
 ISOREY,Medicines (Rx & OTC),2,0.3333,unlikely,365454.0
 HYOSAPH,Medicines (Rx & OTC),2,0.3333,unlikely,361592.5
 SCILIN M,Medicines (Rx & OTC),2,0.3333,unlikely,360571.77
 HAIZURE,Medicines (Rx & OTC),2,0.3333,unlikely,354930.0
 SCILIN R,Medicines (Rx & OTC),2,0.3333,unlikely,326178.39
-TARPAULIN,Non-medical goods,2,0.3333,unlikely,257187.0
+TARPAULIN,Signage & fixtures,2,0.3333,unlikely,257187.0
 CLOVAS,Medicines (Rx & OTC),2,0.3333,unlikely,249006.0
 BETZINE,Medicines (Rx & OTC),2,0.3333,unlikely,219184.0
-RICE,Non-medical goods,1,0.1667,unlikely,1520250.0
+RICE,Food & beverages,1,0.1667,unlikely,1520250.0
 TAMPARIN,Medicines (Rx & OTC),1,0.1667,unlikely,1300172.56
-ECG THERMAL PAPER,Non-medical goods,1,0.1667,unlikely,1198800.0
-EPOGEN,Vitamins & supplements,1,0.1667,unlikely,1158720.75
+ECG THERMAL PAPER,Laboratory & diagnostic supplies,1,0.1667,unlikely,1198800.0
+EPOGEN,Vitamins & minerals,1,0.1667,unlikely,1158720.75
 ID IM,Unclassified,1,0.1667,unlikely,1120000.0
 CORSIN,Medicines (Rx & OTC),1,0.1667,unlikely,973289.6
-MATERNITY PADS,Hospital & surgical supplies,1,0.1667,unlikely,913750.0
-ACTIVE SPEAKER,Non-medical goods,1,0.1667,unlikely,847000.0
-WALL FAN HEAVY DUTY,Non-medical goods,1,0.1667,unlikely,837210.0
-GENVAC PEPIA,Medicines (Rx & OTC),1,0.1667,unlikely,785457.5
+MATERNITY PADS,Medical & surgical supplies,1,0.1667,unlikely,913750.0
+ACTIVE SPEAKER,"Furniture, appliances & IT",1,0.1667,unlikely,847000.0
+WALL FAN HEAVY DUTY,"Furniture, appliances & IT",1,0.1667,unlikely,837210.0
+GENVAC PEPIA,Vaccines & biologics,1,0.1667,unlikely,785457.5
 OMERECID,Medicines (Rx & OTC),1,0.1667,unlikely,781080.0
 ECG MACHINE,Medical equipment & devices,1,0.1667,unlikely,739600.0
-SHOES,Non-medical goods,1,0.1667,unlikely,660030.0
-FLAT LATEX WHITE GAL,Non-medical goods,1,0.1667,unlikely,589800.0
+SHOES,Clothing & merchandise,1,0.1667,unlikely,660030.0
+FLAT LATEX WHITE GAL,Construction & hardware,1,0.1667,unlikely,589800.0
 ANTI TETANUS,Vaccines & biologics,1,0.1667,unlikely,550000.0
-JACKETS,Non-medical goods,1,0.1667,unlikely,549780.0
+JACKETS,Clothing & merchandise,1,0.1667,unlikely,549780.0
 XANEM,Medicines (Rx & OTC),1,0.1667,unlikely,540000.0
 SALBUSAPH,Medicines (Rx & OTC),1,0.1667,unlikely,527520.0
 EFXONE,Medicines (Rx & OTC),1,0.1667,unlikely,507000.0
-BIFENTHRIN,Non-medical goods,1,0.1667,unlikely,467500.0
-TSHIRTS,Non-medical goods,1,0.1667,unlikely,449805.0
-EVAPORATIVE AIR COOLER,Non-medical goods,1,0.1667,unlikely,449000.0
-BAG,Hospital & surgical supplies,1,0.1667,unlikely,439530.0
-STERIFEED,Hospital & surgical supplies,1,0.1667,unlikely,437300.0
-CEREAL,Non-medical goods,1,0.1667,unlikely,427392.0
-QUICK DRY ENAMEL WHITE,Non-medical goods,1,0.1667,unlikely,416640.0
-CLING WRAP,Non-medical goods,1,0.1667,unlikely,412340.0
-METOFLUTHRIN,Non-medical goods,1,0.1667,unlikely,387990.0
+BIFENTHRIN,Pest & vector control,1,0.1667,unlikely,467500.0
+TSHIRTS,Clothing & merchandise,1,0.1667,unlikely,449805.0
+EVAPORATIVE AIR COOLER,"Furniture, appliances & IT",1,0.1667,unlikely,449000.0
+BAG,Medical & surgical supplies,1,0.1667,unlikely,439530.0
+STERIFEED,Medical & surgical supplies,1,0.1667,unlikely,437300.0
+CEREAL,Food & beverages,1,0.1667,unlikely,427392.0
+QUICK DRY ENAMEL WHITE,Construction & hardware,1,0.1667,unlikely,416640.0
+CLING WRAP,Household & cleaning,1,0.1667,unlikely,412340.0
+METOFLUTHRIN,Pest & vector control,1,0.1667,unlikely,387990.0
 AMTRIX,Medicines (Rx & OTC),1,0.1667,unlikely,371174.7
 3 IN 1,Unclassified,1,0.1667,unlikely,368256.0
 VAXPRO,Medicines (Rx & OTC),1,0.1667,unlikely,343122.0
 FARIDOL IV,Medicines (Rx & OTC),1,0.1667,unlikely,259750.0
-CAPS,Hospital & surgical supplies,1,0.1667,unlikely,249630.0
-BREAD BISCUIT,Non-medical goods,1,0.1667,unlikely,249250.0
-SHORTS,Non-medical goods,1,0.1667,unlikely,246400.0
+CAPS,Medical & surgical supplies,1,0.1667,unlikely,249630.0
+BREAD BISCUIT,Food & beverages,1,0.1667,unlikely,249250.0
+SHORTS,Clothing & merchandise,1,0.1667,unlikely,246400.0
 HYDROCORTISONE,Medicines (Rx & OTC),1,0.1667,unlikely,240000.0
 PHILVAN,Medicines (Rx & OTC),1,0.1667,unlikely,239875.0
 ABHAYTOX,Vaccines & biologics,1,0.1667,unlikely,228008.0
 KOVENT SF,Medicines (Rx & OTC),1,0.1667,unlikely,225280.0
-SUPPLY DELIVERY OF ORDINARY MEALS,Non-medical goods,1,0.1667,unlikely,224100.0
-COFFEE SUGAR FREE,Non-medical goods,1,0.1667,unlikely,217728.0
+SUPPLY DELIVERY OF ORDINARY MEALS,Food & beverages,1,0.1667,unlikely,224100.0
+COFFEE SUGAR FREE,Food & beverages,1,0.1667,unlikely,217728.0
 MONOWEL,Medicines (Rx & OTC),0,0.02,unlikely,3864000.0
-OSCIVIT,Medicines (Rx & OTC),0,0.02,unlikely,567040.0
-FLEXIMA APDL SET,Hospital & surgical supplies,0,0.02,unlikely,468000.0
+OSCIVIT,Vitamins & minerals,0,0.02,unlikely,567040.0
+FLEXIMA APDL SET,Medical & surgical supplies,0,0.02,unlikely,468000.0
 DUOMED,Medicines (Rx & OTC),0,0.02,unlikely,456400.0
 ANTITET,Vaccines & biologics,0,0.02,unlikely,414492.5
 GENVAC B,Vaccines & biologics,0,0.02,unlikely,403910.0
 BCG VACCINE,Vaccines & biologics,0,0.02,unlikely,373986.0
-FERROLITAB,Vitamins & supplements,0,0.02,unlikely,347400.0
+FERROLITAB,Vitamins & minerals,0,0.02,unlikely,347400.0
 MINOR SURGERY SET,Medical equipment & devices,0,0.02,unlikely,310000.0
-CHROMOGENIC ENZYME SUBSTRATE TEST,Non-medical goods,0,0.02,unlikely,244080.0
+CHROMOGENIC ENZYME SUBSTRATE TEST,Laboratory & diagnostic supplies,0,0.02,unlikely,244080.0
 GIOZOLE,Medicines (Rx & OTC),0,0.02,unlikely,217060.0

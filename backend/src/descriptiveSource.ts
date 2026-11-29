@@ -15,6 +15,7 @@ export type DescriptiveRelease = {
   financial_publication?: FinancialPublication
   analytical_integrity?: AnalyticalTruth
   original_itemized?: OriginalItemizedSource
+  itemized_classification?: { id: string; gold_table: string; serving_table: string; delta_version: 0 }
 }
 export type DescriptiveBinding = { schema: string; table: string; version?: number; dataset?: string; policy?: string; auditSchema?: string; financialId?: string; financialHash?: string; adapter?:typeof ORIGINAL_ITEMIZED_ADAPTER }
 const identifier = /^[a-z][a-z0-9_]*$/

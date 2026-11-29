@@ -1,57 +1,37 @@
 {
-  "written_at": "2026-11-29T14:18:26.460Z",
+  "written_at": "2026-11-29T17:19:03.833Z",
   "approved_by": "Adrian",
   "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
   "manifest": {
     "gold_rows": "40171",
     "gold_eligible_net": "638015351.53",
     "gold_latest_month": "2026-09",
-    "catalog_category_sha256": "d0de79548f40348165b3cf72a72f0b34f629da17d7728b2aca5e28de29ae02af",
-    "watchlist_hits": "300",
-    "watchlist_baseline_hits": "228",
+    "catalog_category_sha256": "e73579ff005a7e2f8c779d40a9ff353c2d6fab707e3a335acea55d1bf5a689ca",
+    "watchlist_hits": "301",
+    "watchlist_baseline_hits": "229",
     "watchlist_slots": "320",
-    "watchlist_eligible_sellers": "1145"
+    "watchlist_eligible_sellers": "1182"
   },
   "changed_from_previous": [
     {
-      "key": "gold_rows",
-      "stored": null,
-      "computed": "40171"
-    },
-    {
-      "key": "gold_eligible_net",
-      "stored": null,
-      "computed": "638015351.53"
-    },
-    {
-      "key": "gold_latest_month",
-      "stored": null,
-      "computed": "2026-09"
-    },
-    {
       "key": "catalog_category_sha256",
-      "stored": null,
-      "computed": "d0de79548f40348165b3cf72a72f0b34f629da17d7728b2aca5e28de29ae02af"
+      "stored": "d0de79548f40348165b3cf72a72f0b34f629da17d7728b2aca5e28de29ae02af",
+      "computed": "e73579ff005a7e2f8c779d40a9ff353c2d6fab707e3a335acea55d1bf5a689ca"
     },
     {
       "key": "watchlist_hits",
-      "stored": null,
-      "computed": "300"
+      "stored": "300",
+      "computed": "301"
     },
     {
       "key": "watchlist_baseline_hits",
-      "stored": null,
-      "computed": "228"
-    },
-    {
-      "key": "watchlist_slots",
-      "stored": null,
-      "computed": "320"
+      "stored": "228",
+      "computed": "229"
     },
     {
       "key": "watchlist_eligible_sellers",
-      "stored": null,
-      "computed": "1145"
+      "stored": "1145",
+      "computed": "1182"
     }
   ],
   "pass": true

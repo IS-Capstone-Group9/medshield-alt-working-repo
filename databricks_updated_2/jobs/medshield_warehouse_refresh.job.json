@@ -1,5 +1,5 @@
 {
-  "_operator_notes": "Rebuilds the analytical-warehouse layer on reviewed-category Gold v1 in order. The two classify tasks are create-only: on a rerun they verify the existing Silver/Gold v1 Delta v0 tables and fail on drift; they never rewrite Gold. Bronze, Silver v0 and Gold v0 are not touched. For a new dataset, load it through the Bronze -> Silver -> Gold chain first and update the pins in classify_itemized_20261129 and the warehouse_refresh notebooks (see docs/WAREHOUSE_RELOAD_RUNBOOK.md). Serverless compute; no cluster spec.",
+  "_operator_notes": "Rebuilds the analytical-warehouse layer on reviewed-category Gold v1 in order. The two classify tasks are create-only: on a rerun they verify the existing Silver/Gold v2 (decision 065) Delta v0 tables and fail on drift; they never rewrite Gold. Bronze, Silver v0 and Gold v0 are not touched. For a new dataset, load it through the Bronze -> Silver -> Gold chain first and update the pins in classify_itemized_20261129 and the warehouse_refresh notebooks (see docs/WAREHOUSE_RELOAD_RUNBOOK.md). Serverless compute; no cluster spec.",
   "name": "medshield-warehouse-refresh",
   "max_concurrent_runs": 1,
   "queue": {
@@ -7,9 +7,9 @@
   },
   "tasks": [
     {
-      "task_key": "classify_silver_v1",
+      "task_key": "classify_silver_v2",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
+        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261130/classify_itemized_20261130",
         "source": "WORKSPACE",
         "base_parameters": {
           "layer": "silver"
@@ -17,14 +17,14 @@
       }
     },
     {
-      "task_key": "classify_gold_v1",
+      "task_key": "classify_gold_v2",
       "depends_on": [
         {
-          "task_key": "classify_silver_v1"
+          "task_key": "classify_silver_v2"
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129",
+        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261130/classify_itemized_20261130",
         "source": "WORKSPACE",
         "base_parameters": {
           "layer": "gold"
@@ -35,7 +35,7 @@
       "task_key": "reference_area",
       "depends_on": [
         {
-          "task_key": "classify_gold_v1"
+          "task_key": "classify_gold_v2"
         }
       ],
       "notebook_task": {

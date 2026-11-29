@@ -1,7 +1,7 @@
 import {executeDatabricksStatement} from './databricks'
 import type {DescriptiveRelease} from './descriptiveSource'
 import {readItemizedPreviewSource} from './itemizedPreview'
-import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
+import {itemizedClassificationBinding, ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 import type {FinancialScope} from './financialScope'
 import {salesApprovalFor} from './salesApproval'
 import {decimalMicros} from './itemizedPreview'
@@ -25,6 +25,12 @@ export function warehouseCopyTables(releaseId:string){
 const quote=(name:string)=>name.split('.').map(part=>'`'+part+'`').join('.')
 let copyVerification:{key:string;check:Promise<void>}|undefined
 
+async function requireCurrentWarehouseRelease(releaseId:string,execute:typeof executeDatabricksStatement){
+  const head=(await execute(`SELECT release_id FROM workspace.medshield_warehouse.release_pointer p
+    WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)`,{rowLimit:2})).rows
+  if(head.length!==1||head[0].release_id!==releaseId) throw new Error('Configured warehouse release is not the current release; refresh its copies before serving')
+}
+
 /** The copies must equal pinned Gold row for row (count, keys, eligible net, row-hash sum); otherwise fail closed, never fall back. */
 export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabricksStatement){
   const gold=quote(ITEMIZED_PREVIEW_BINDING.itemizedTable)
@@ -33,9 +39,7 @@ export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabr
     CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net,
     CAST(SUM(CAST(XXHASH64(*) AS DECIMAL(38,0))) AS STRING) AS h FROM ${table}${version}`
   // A newer promoted release would hold months these copies lack; refuse rather than serve a silently stale history.
-  const head=(await execute(`SELECT release_id FROM workspace.medshield_warehouse.release_pointer p
-    WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)`,{rowLimit:2})).rows
-  if(head.length!==1||head[0].release_id!==releaseId) throw new Error('Configured warehouse release is not the current release; refresh its copies before serving')
+  await requireCurrentWarehouseRelease(releaseId,execute)
   for(const [source,copy] of pairs){
     const rows=(await execute(`SELECT a.n=b.n AND a.ids=b.ids AND a.net<=>b.net AND a.h=b.h AS same FROM (${profile(source,' VERSION AS OF 0')}) a CROSS JOIN (${profile(quote(copy),' VERSION AS OF 0')}) b`,{rowLimit:1})).rows
     if(rows.length!==1||String(rows[0].same)!=='true') throw new Error('Warehouse copy differs from pinned Gold; refusing to serve it')
@@ -54,16 +58,37 @@ function ensureWarehouseCopy(releaseId:string,execute:typeof executeDatabricksSt
 export const ORIGINAL_ITEMIZED_ADAPTER='original_itemized_v1'
 export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate';sales_approval?:ReturnType<typeof salesApprovalFor>}
 
+async function readItemizedClassification(factSource: ReturnType<typeof itemizedFactSource>, execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease['itemized_classification']> {
+  const configured = process.env.DATABRICKS_ITEMIZED_CLASSIFICATION?.trim()
+  if (!configured) return undefined
+  const pin = itemizedClassificationBinding(configured)
+  if (!pin) throw new Error('Unknown itemized classification release')
+  if (factSource.mode === 'warehouse') {
+    if (factSource.releaseId !== pin.warehouseReleaseId) throw new Error('Itemized classification copy is unavailable for this warehouse release')
+    await requireCurrentWarehouseRelease(factSource.releaseId, execute)
+  }
+  const servingTable = factSource.mode === 'warehouse' ? pin.warehouseTable : pin.goldTable
+  const rows = (await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT source_record_id) AS unique_records,
+    CAST(SUM(CAST(XXHASH64(*) AS DECIMAL(38,0))) AS STRING) AS row_hash_sum
+    FROM ${quote(servingTable)} VERSION AS OF 0`, {rowLimit:1})).rows
+  const expectedRecords = String(ITEMIZED_PREVIEW_BINDING.expectedRecords)
+  if (rows.length !== 1 || rows[0].records !== expectedRecords || rows[0].unique_records !== expectedRecords || rows[0].row_hash_sum !== pin.rowHashSum)
+    throw new Error('Itemized classification snapshot differs from approved Gold')
+  return {id:pin.id,gold_table:pin.goldTable,serving_table:servingTable,delta_version:0}
+}
+
 /** A typed Gold adapter is a source-bound candidate connection, never finance/SKU approval. */
 async function validateOriginalItemizedRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
   const source=await readItemizedPreviewSource(execute)
   const factSource=itemizedFactSource()
-  if(factSource.mode==='warehouse') await ensureWarehouseCopy(factSource.releaseId,execute)
+  const classification=await readItemizedClassification(factSource,execute)
+  if(!classification&&factSource.mode==='warehouse') await ensureWarehouseCopy(factSource.releaseId,execute)
   const {note:_previewNote,live_serving_changed:_previewFlag,...identity}=source
   return {fact_delta_version:0,dataset_id:source.dataset_id,policy_version:source.policy_version,
     area_mapping_sha256:null,product_master_sha256:ITEMIZED_PREVIEW_BINDING.expectedGoldReceipt.accepted_master_sha256,
     publication_status:'CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE',source_table:source.source_table,
     source_audit_table:ITEMIZED_PREVIEW_BINDING.receiptTable,
+    ...(classification?{itemized_classification:classification}:{}),
     original_itemized:{...identity,sales_approval:salesApprovalFor(identity),application_connection:'main_dashboard_candidate',note:'Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance.'}}
 }
 
@@ -94,11 +119,16 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
     throw new Error('Original itemized adapter requires the checked source binding')
   const factSource=itemizedFactSource()
   const copies=factSource.mode==='warehouse'?warehouseCopyTables(factSource.releaseId):undefined
-  const table=copies?quote(copies.itemized):quote(release.source_table)
+  const classification=release.itemized_classification
+  const classificationPin=classification?itemizedClassificationBinding(classification.id):undefined
+  if(classification&&(!classificationPin||classification.id!==classificationPin.id||classification.delta_version!==0||
+    classification.gold_table!==classificationPin.goldTable||classification.serving_table!==(copies?classificationPin.warehouseTable:classificationPin.goldTable)))
+    throw new Error('Original itemized adapter requires the checked classification binding')
+  const table=quote(classification?.serving_table??copies?.itemized??release.source_table)
   const from=`${table} VERSION AS OF 0`
-  // Decision 050: product_category comes from the reviewed catalog v2 (decisions 043-046); Gold's accepted value is the
-  // fallback for labels missing from the catalog, and stays available as gold_product_category.
-  return `(SELECT f.* EXCEPT (product_category), COALESCE(cat.reporting_category, f.product_category) AS product_category,
+  const factColumns=classification?'f.*':'f.* EXCEPT (product_category), COALESCE(cat.reporting_category, f.product_category) AS product_category'
+  const catalogJoin=classification?'':` LEFT JOIN ${CATALOG_V2_TABLE} AS cat ON cat.product_label = f.normalized_product`
+  return `(SELECT ${factColumns},
     f.product_category AS gold_product_category,
     YEAR(f.date_delivered) AS calendar_year, CAST(DATE_TRUNC('MONTH',f.date_delivered) AS DATE) AS month_start,
     f.area AS normalized_area, CAST(NULL AS STRING) AS area_raw, f.normalized_product AS product_raw,
@@ -121,5 +151,5 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
     CAST(NULL AS STRING) AS mapped_province, CAST(NULL AS STRING) AS territory,
     'unknown' AS proposed_area_type, 'unapproved' AS area_mapping_status,
     'recorded_label_only' AS area_evidence_status
-    FROM ${from} AS f LEFT JOIN ${CATALOG_V2_TABLE} AS cat ON cat.product_label = f.normalized_product)`
+    FROM ${from} AS f${catalogJoin})`
 }

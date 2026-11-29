@@ -8,7 +8,7 @@
 CREATE TABLE IF NOT EXISTS workspace.medshield_warehouse.adj_unpriced_estimates_v1
   COMMENT 'Approved estimated net sales for unpriced delivery lines (decision 062). Derived values, kept separate from recorded sales.'
 AS
-WITH g AS (SELECT * FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1 VERSION AS OF 0),
+WITH g AS (SELECT * FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2 VERSION AS OF 0),
 r AS (SELECT dr_number, year FROM workspace.medshield_warehouse.dq_unpriced_receipts_v1 WHERE reading = 'possible_unpriced_delivery'),
 miss AS (SELECT g.* FROM g JOIN r ON r.dr_number = COALESCE(g.dr_number, '(no DR number)') AND r.year = YEAR(g.date_delivered)
          WHERE g.net_sales IS NULL AND g.acquisition_cost IS NOT NULL AND g.acquisition_cost <> 0),

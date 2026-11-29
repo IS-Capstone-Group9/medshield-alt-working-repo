@@ -32,7 +32,8 @@ export function financialScopeMetadata(_scope=currentFinancialScope()) {
 }
 export function scopedFinancialRelease(release:DescriptiveRelease) {
   const metadata=financialScopeMetadata()
-  return {...release, financial_scope:release.original_itemized?metadata:{...metadata,
+  return {...release, financial_scope:release.original_itemized?{...metadata,
+    source_tables:release.itemized_classification?[release.itemized_classification.gold_table]:metadata.source_tables}:{...metadata,
     source_tables:release.source_table?[release.source_table]:[],delta_version:release.fact_delta_version,
     note:'Source-bound legacy reporting. Contracts excluded (decision 026).'}}
 }

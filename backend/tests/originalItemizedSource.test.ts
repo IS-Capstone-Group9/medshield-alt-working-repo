@@ -3,7 +3,7 @@ import test from 'node:test'
 import {deflateSync} from 'node:zlib'
 import {EventEmitter} from 'node:events'
 import type {Request, Response as ExpressResponse, NextFunction} from 'express'
-import {ITEMIZED_PREVIEW_BINDING as pin} from '../src/itemizedPreviewBinding'
+import {ITEMIZED_CLASSIFICATION_BINDING as classificationPin, ITEMIZED_PREVIEW_BINDING as pin} from '../src/itemizedPreviewBinding'
 import {descriptiveBinding,readDescriptiveRelease} from '../src/descriptiveSource'
 import {originalItemizedFactSql,readOriginalItemizedRelease} from '../src/originalItemizedSource'
 import {requestContextMiddleware,withoutRequestCancellation} from '../src/requestContext'
@@ -184,4 +184,41 @@ test('a copy that differs from gold, or a stale release, is refused, never serve
   await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('false')), /differs from pinned Gold/)
   await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('true', 'aaaaaaaaaaaaaaaa')), /not the current release/)
   await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows: []})) as any), /not the current release/)
+})
+
+test('approved classification uses the stored warehouse category and rejects a mismatched snapshot', async () => {
+  const saved = process.env
+  const f = fixture()
+  let rowHash = classificationPin.rowHashSum as string
+  let head = classificationPin.warehouseReleaseId as string
+  process.env = {...saved, DATABRICKS_ITEMIZED_CLASSIFICATION:classificationPin.id,
+    DATABRICKS_ITEMIZED_SOURCE:'warehouse', DATABRICKS_WAREHOUSE_RELEASE_ID:classificationPin.warehouseReleaseId}
+  const execute = async (sql:string):Promise<DatabricksStatementResult> => {
+    if (sql.includes('release_pointer')) return {rows:[{release_id:head}],columns:['release_id']}
+    if (sql.includes('row_hash_sum')) {
+      assert.ok(sql.includes('`'+classificationPin.warehouseTable.split('.').join('`.`')+'` VERSION AS OF 0'))
+      const row = {records:'40171',unique_records:'40171',row_hash_sum:rowHash}
+      return {rows:[row],columns:Object.keys(row)}
+    }
+    return f.execute(sql)
+  }
+  try {
+    const release = await readOriginalItemizedRelease(execute)
+    assert.equal(release.source_table,pin.itemizedTable)
+    assert.equal(release.itemized_classification?.gold_table,classificationPin.goldTable)
+    const sql = originalItemizedFactSql(release)
+    assert.ok(sql.includes('`'+classificationPin.warehouseTable.split('.').join('`.`')+'`'))
+    assert.ok(!sql.includes('cat.reporting_category'))
+    rowHash = '0'
+    await assert.rejects(readOriginalItemizedRelease(execute), /differs from approved Gold/)
+    head = 'aaaaaaaaaaaaaaaa'
+    await assert.rejects(readOriginalItemizedRelease(execute), /not the current release/)
+  } finally { process.env = saved }
+})
+
+test('classification releases are selected by ID; unknown IDs are rejected (decision 065)', async () => {
+  const {itemizedClassificationBinding, ITEMIZED_CLASSIFICATION_BINDING_V2} = await import('../src/itemizedPreviewBinding')
+  assert.equal(itemizedClassificationBinding('catalog_376bbbf1b147e4b2')?.goldTable.endsWith('_catalog_376bbbf1b147e4b2_itemized_v1'), true)
+  assert.equal(itemizedClassificationBinding('catalog_ece3e324e4fadfef'), ITEMIZED_CLASSIFICATION_BINDING_V2)
+  assert.equal(itemizedClassificationBinding('catalog_unknown'), undefined)
 })

@@ -1,9 +1,9 @@
 {
-  "loaded_at": "2026-11-29T11:48:48.441Z",
-  "segment_rows": 255,
+  "loaded_at": "2026-11-29T17:17:56.989Z",
+  "segment_rows": 256,
   "check_rows": 7,
-  "table_w2_net": 183558979.32,
-  "live_view_w2_net": 183558979.32,
+  "table_w2_net": 185282839.82,
+  "live_view_w2_net": 185282839.82,
   "rules_sha256": "769d5506aff82d97b85ba0f3aced9de279c9d19391cf92896391d2801fd9ec14",
   "pass": true
 }

@@ -19,7 +19,7 @@ SQL_FILES = [
 ]
 W = 'workspace.medshield_warehouse'
 GOLD_V1 = ('workspace.medshield_original_gold_20261026.'
-           'original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1')
+           'original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2')
 
 
 def require(condition, message):
@@ -71,9 +71,9 @@ gold_labels = one(f"""SELECT COUNT(DISTINCT f.area) AS n, COUNT(DISTINCT CASE WH
 source = ' '.join(r[0] for r in spark.sql(f'SHOW CREATE TABLE {W}.vw_itemized_area_classified_v2').collect())
 
 checks = {
-    'view_reads_gold_v1': 'catalog_376bbbf1b147e4b2_itemized_v1' in source,
-    'view_rows_equal_gold_v1': view['n'] == gold['n'] == view['u'],
-    'view_net_equals_gold_v1': view['net'] == gold['net'],
+    'view_reads_gold_v2': 'catalog_ece3e324e4fadfef_itemized_v2' in source,
+    'view_rows_equal_gold': view['n'] == gold['n'] == view['u'],
+    'view_net_equals_gold': view['net'] == gold['net'],
     'no_unmapped_rows': view['unmapped'] == 0 and view['unnamed'] == 0,
     'every_gold_label_classified': gold_labels['missing'] == 0,
     'names_proper_case': labels['bad'] == 0,

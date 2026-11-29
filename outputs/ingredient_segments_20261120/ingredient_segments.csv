@@ -5,16 +5,16 @@ enoxaparin,B Blood And Blood Forming Organs,A,lumpy,10,True,C,none,12667283.92
 cefoxitin,J Antiinfectives For Systemic Use,A,lumpy,5,True,A,lumpy,10464450.5
 human albumin,B Blood And Blood Forming Organs,A,none,0,True,A,none,8634183.36
 cefuroxime,J Antiinfectives For Systemic Use,A,erratic,24,False,A,erratic,7882419.74
-omeprazole,A Alimentary Tract And Metabolism,A,lumpy,17,False,A,erratic,6037567.44
+omeprazole,A Alimentary Tract And Metabolism,A,lumpy,17,False,A,erratic,6143695.44
 ceftriaxone,J Antiinfectives For Systemic Use,A,erratic,22,False,A,erratic,5469955.5
 clindamycin,J Antiinfectives For Systemic Use,A,lumpy,11,True,B,lumpy,5406705.31
 tetanus antitoxin refined,J Antiinfectives For Systemic Use,A,lumpy,3,False,A,lumpy,3749892.5
+hepatitis b vaccine,J Antiinfectives For Systemic Use,A,lumpy,2,True,C,none,3495467.5
 hydrocortisone,"H Systemic Hormonal Preparations, Excl. Sex Hormones And Insulins",A,lumpy,17,False,A,lumpy,3339594.8
 carboprost,G Genito Urinary System And Sex Hormones,A,erratic,23,False,A,erratic,3322440.8
 ipratropium + salbutamol,R Respiratory System,A,lumpy,15,True,A,lumpy,3112203.25
 tetanus toxoid,J Antiinfectives For Systemic Use,A,intermittent,14,True,C,rare,3045223.4
 meropenem,J Antiinfectives For Systemic Use,A,lumpy,6,True,C,rare,3016450.0
-hepatitis b vaccine,J Antiinfectives For Systemic Use,A,lumpy,2,True,C,none,2710010.0
 co-amoxiclav,J Antiinfectives For Systemic Use,A,smooth,24,False,A,smooth,2440160.58
 ampicillin,J Antiinfectives For Systemic Use,A,erratic,21,False,A,erratic,2028862.65
 levetiracetam,N Nervous System,A,lumpy,4,True,B,lumpy,1855464.62
@@ -29,6 +29,7 @@ atorvastatin,C Cardiovascular System,A,erratic,19,False,A,lumpy,1280195.0
 celecoxib,M Musculo-Skeletal System,A,smooth,24,False,A,erratic,1270428.5
 furosemide,C Cardiovascular System,A,lumpy,17,True,B,lumpy,1228423.6
 acetylcysteine,V Various,A,erratic,22,False,A,erratic,1221567.86
+calcium carbonate + colecalciferol,A Alimentary Tract And Metabolism,A,smooth,24,False,B,erratic,1172451.22
 dried ferrous,B Blood And Blood Forming Organs,A,erratic,23,True,B,smooth,1171555.38
 azithromycin,J Antiinfectives For Systemic Use,A,lumpy,14,False,B,lumpy,1130447.45
 paracetamol,N Nervous System,A,erratic,23,False,A,erratic,1121442.9
@@ -50,7 +51,6 @@ insulin human,,B,lumpy,4,True,C,none,686750.16
 carvedilol,C Cardiovascular System,B,erratic,20,False,A,erratic,642775.2
 hyoscine,A Alimentary Tract And Metabolism,B,lumpy,7,False,C,lumpy,632092.5
 ciprofloxacin,J Antiinfectives For Systemic Use,B,erratic,21,False,A,smooth,618987.7
-calcium carbonate + colecalciferol,A Alimentary Tract And Metabolism,B,smooth,24,False,B,erratic,605411.22
 phenytoin,N Nervous System,B,lumpy,12,False,B,lumpy,568501.5
 tetanus toxoid vaccine,J Antiinfectives For Systemic Use,B,rare,1,True,C,none,498250.0
 cefalexin,J Antiinfectives For Systemic Use,B,smooth,24,False,A,smooth,496779.75
@@ -81,9 +81,10 @@ ketorolac,M Musculo-Skeletal System,B,lumpy,4,True,B,lumpy,295170.7
 ascorbic acid + zinc,A Alimentary Tract And Metabolism,B,lumpy,18,False,B,lumpy,294806.3
 iron,B Blood And Blood Forming Organs,B,intermittent,9,False,B,lumpy,292195.25
 piperacillin + tazobactam,J Antiinfectives For Systemic Use,B,lumpy,7,False,A,lumpy,288625.0
-dopamine,C Cardiovascular System,B,intermittent,15,False,A,intermittent,286065.25
+dopamine,C Cardiovascular System,B,intermittent,15,False,A,lumpy,286065.25
 cyanocobalamin + pyridoxine + thiamine,A Alimentary Tract And Metabolism,B,lumpy,7,True,B,lumpy,283445.0
 cefixime,J Antiinfectives For Systemic Use,B,lumpy,11,True,C,intermittent,276213.33
+multivitamins,A Alimentary Tract And Metabolism,B,lumpy,17,False,A,smooth,269102.3
 vitamin b-complex,A Alimentary Tract And Metabolism,B,lumpy,17,False,A,lumpy,257444.5
 insulin human (biphasic isophane 30/70),A Alimentary Tract And Metabolism,B,rare,1,True,A,rare,255790.23
 hyoscine-,A Alimentary Tract And Metabolism,B,lumpy,12,False,B,lumpy,251327.5
@@ -96,7 +97,6 @@ iron sucrose,B Blood And Blood Forming Organs,C,intermittent,5,False,A,intermitt
 betahistine,N Nervous System,C,lumpy,5,False,B,lumpy,231115.25
 atropine,A Alimentary Tract And Metabolism,C,erratic,19,False,C,lumpy,226577.5
 lactulose,A Alimentary Tract And Metabolism,C,lumpy,7,False,C,rare,222493.5
-multivitamins,A Alimentary Tract And Metabolism,C,lumpy,16,False,A,smooth,215672.3
 epinephrine + lidocaine,,C,intermittent,7,False,C,none,213989.5
 ambroxol,R Respiratory System,C,smooth,24,False,B,smooth,204417.5
 cefazolin,J Antiinfectives For Systemic Use,C,intermittent,4,True,B,rare,191025.2
@@ -117,6 +117,7 @@ vitex negundo l.,R Respiratory System,C,lumpy,3,False,C,intermittent,136084.75
 amoxicillin,J Antiinfectives For Systemic Use,C,lumpy,6,True,C,lumpy,135795.48
 gentamicin,J Antiinfectives For Systemic Use,C,lumpy,9,False,C,lumpy,131567.5
 sitagliptin,A Alimentary Tract And Metabolism,C,intermittent,6,False,C,rare,128520.0
+folic acid + iron + multivitamins,B Blood And Blood Forming Organs,C,intermittent,10,False,C,lumpy,121805.0
 clotrimazole + lidocaine,G Genito Urinary System And Sex Hormones,C,none,0,True,C,none,120000.0
 hydrochlorothiazide + losartan,C Cardiovascular System,C,lumpy,13,False,B,intermittent,119725.0
 cetirizine,R Respiratory System,C,lumpy,9,False,B,lumpy,116439.1
@@ -131,6 +132,7 @@ magnesium sulfate,V Various,C,lumpy,10,False,C,intermittent,95460.0
 adenosine,C Cardiovascular System,C,intermittent,5,False,C,intermittent,93924.25
 isoniazid + rifampicin,J Antiinfectives For Systemic Use,C,intermittent,2,False,C,none,93650.0
 isosorbide,C Cardiovascular System,C,lumpy,10,False,C,intermittent,92014.25
+clotrimazole,D Dermatologicals,C,none,0,True,C,none,90000.0
 iron + multivitamins,A Alimentary Tract And Metabolism,C,rare,1,False,C,none,90000.0
 clarithromycin,J Antiinfectives For Systemic Use,C,intermittent,4,False,B,lumpy,89197.65
 hydralazine,C Cardiovascular System,C,intermittent,11,False,B,lumpy,80075.11
@@ -224,7 +226,7 @@ atracurium,M Musculo-Skeletal System,C,none,0,False,B,none,0.0
 benzylpenicillin,J Antiinfectives For Systemic Use,C,none,0,False,C,intermittent,0.0
 betamethasone,D Dermatologicals,C,none,0,False,C,rare,0.0
 candesartan,C Cardiovascular System,C,none,0,False,C,rare,0.0
-chloramphenicol,J Antiinfectives For Systemic Use,C,none,0,False,C,rare,0.0
+chloramphenicol,J Antiinfectives For Systemic Use,C,none,0,False,C,intermittent,0.0
 chlorphenamine,R Respiratory System,C,none,0,False,C,rare,0.0
 chlorphenamine + paracetamol + phenylpropanolamine,N Nervous System,C,none,0,False,C,rare,0.0
 cilostazol,B Blood And Blood Forming Organs,C,none,0,False,C,none,0.0
@@ -233,7 +235,6 @@ dydrogesterone,G Genito Urinary System And Sex Hormones,C,none,0,False,C,intermi
 evening primrose oil,A Alimentary Tract And Metabolism,C,none,0,False,C,intermittent,0.0
 ferrous sulfate + folic acid + vitamin b complex,A Alimentary Tract And Metabolism,C,none,0,False,C,rare,0.0
 finasteride,G Genito Urinary System And Sex Hormones,C,none,0,False,B,none,0.0
-folic acid + iron + multivitamins,B Blood And Blood Forming Organs,C,none,0,False,C,intermittent,0.0
 folic acid + iron zinc,B Blood And Blood Forming Organs,C,none,0,False,C,rare,0.0
 glibenclamide,A Alimentary Tract And Metabolism,C,none,0,False,C,rare,0.0
 hydrochlorothiazide,C Cardiovascular System,C,none,0,False,C,rare,0.0

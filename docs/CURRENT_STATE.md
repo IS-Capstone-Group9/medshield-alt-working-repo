@@ -472,6 +472,10 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
+## Gold v2 served — 30 November 2026
+
+[Decision 065](DECISIONS.md#065-classification-release-v2-corrected-categories-stored-in-gold-and-served): corrected categories stored in Gold v2 (`…_catalog_ece3e324e4fadfef_itemized_v2`, PASS_CANDIDATE) and served by the gateway (`DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_ece3e324e4fadfef`). Dashboard split Medical ₱603.46M / Non-Medical ₱31.93M / Unclassified ₱2.63M. Warehouse job on Gold v2 passed; manifest re-approved (watchlist 301/320 vs 229/320); segments and planning refreshed. Gateway 787/787.
+
 ## Business taxonomy v2 — 30 November 2026
 
 [Decision 064](DECISIONS.md#064-all-products-kept-with-business-taxonomy-v2-and-corrected-categories-supersedes-063s-removal) supersedes decision 063's removal: all products stay in the warehouse with corrected categories (219 corrections from an item-by-item review) and business taxonomy v2. Medical ₱603.46M (94.6%), non-medical ₱31.93M, unclassified ₱2.57M. [Scope and categories](../outputs/core_scope_20261130/README.md). Job run 685908114537921 passed.

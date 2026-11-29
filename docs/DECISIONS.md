@@ -921,3 +921,20 @@ with `analysis_scope` and taxonomy v2; `vw_itemized_core_medical_v1` is the medi
 ₱603.46M (94.6%); non-medical 948, ₱31.93M; unclassified 63, ₱2.57M; not a product 9, ₱0.06M; all equal Gold v1 in
 total and every month. The decision-063 tables are dropped. The dashboard keeps Gold's October categories until the
 gateway reads the corrected ones, and Gold's stored category is updated in the next classification release.
+
+## 065. Classification release v2: corrected categories stored in Gold and served
+
+**Decision (30 November 2026, Adrian):** the decision-064 corrected categories are stored in Gold through classification
+release v2 and served by the dashboard. Frozen mapping `reference_catalog_mapping_ece3e324e4fadfef` (5,717 labels,
+mapping SHA `ece3e324e4fadfef…`); notebook `original_source_20261130/classify_itemized_20261130.py` (decision-055 logic,
+new pins); Databricks run 11808730190301 returned `PASS_CANDIDATE`: 40,171 rows, ₱638,015,351.53, 4,555 category values
+differ from Gold v0 and all 34 other columns are identical. Warehouse copy
+`release_5df98130b9ec13ef_gold_itemized_catalog_ece3e324e4fadfef_v2` matches Gold v2 (row fingerprint
+-632982972307589425830, zero `EXCEPT ALL` differences). The gateway accepts approved classification releases by ID
+(`ITEMIZED_CLASSIFICATION_BINDINGS`) and serves v2 with `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_ece3e324e4fadfef`.
+
+**Consequences:** dashboard split Medical ₱603,455,719.33 / Non-Medical ₱31,932,342.36 / Unclassified ₱2,627,289.84. The
+catalog's `reporting_category` now equals the corrected category; the warehouse job verifies Gold v2 (run 507721704431081
+passed). Release manifest re-approved: category hash `e73579ff…`, watchlist 301/320 vs 229/320, 1,182 eligible sellers.
+Ingredient segments reran (outcomes unchanged) and product planning reloaded (its non-core rule now uses the corrected
+category). Gold v0 and v1 are kept and unchanged. Gateway 787/787 tests and build pass.

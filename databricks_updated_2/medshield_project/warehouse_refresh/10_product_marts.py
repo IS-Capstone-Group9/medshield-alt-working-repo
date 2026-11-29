@@ -20,7 +20,7 @@ import json
 
 W = 'workspace.medshield_warehouse'
 GOLD_V1 = ('workspace.medshield_original_gold_20261026.'
-           'original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1')
+           'original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2')
 CATALOG = f'{W}.reference_generic_v2'
 LARGE_ORDER_PHP = 500000
 MEDICAL = "('medicine', 'medical_supply', 'medical_equipment')"
@@ -126,8 +126,8 @@ shares = [r.asDict() for r in spark.sql(f"""SELECT analysis_scope, business_cate
 medical_like = sum(float(by_scope[k]['net'] or 0) for k in ('medical', 'unclassified') if k in by_scope)
 checks = {
     'one_dim_row_per_gold_label': dim['n'] == dim['d'] == gold['labels'],
-    'dim_net_equals_gold_v1': round(dim['net'], 2) == round(gold['net'], 2),
-    'mart_net_equals_gold_v1': round(mart['net'], 2) == round(gold['net'], 2),
+    'dim_net_equals_gold': round(dim['net'], 2) == round(gold['net'], 2),
+    'mart_net_equals_gold': round(mart['net'], 2) == round(gold['net'], 2),
     'every_month_reconciles': bad_months['n'] == 0,
     'routine_plus_large_equals_net': round(mart['split_net'], 2) == round(mart['net'], 2),
     'core_view_equals_medical_plus_unclassified': round(float(core['net']), 2) == round(medical_like, 2),

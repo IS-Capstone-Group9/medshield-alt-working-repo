@@ -67,5 +67,10 @@ Both windows were already inspected in earlier studies; this is retrospective. T
 Same rules SHA (`769d5506aff8…`), same windows and cells; only the catalog changed (decisions 043–044 promoted
 unclassified medicines and vitamins). Scope: 76.0% of value, 255 ingredients
 (1,533 labels). C1 58.0% vs labels 13.0% — **Fail**; C2 75.9% vs labels
-59.4% — **Pass**; C3 mean_6 WAPE {'erratic': 87.4, 'intermittent': 114.8, 'lumpy': 114.5, 'smooth': 49.9} — **Fail**. Outcomes are unchanged. The warehouse table holds this rerun
-([warehouse_receipt.json](warehouse_receipt.json)); the figures above are the original pre-registered execution.
+59.4% — **Pass**; C3 mean_6 WAPE {'erratic': 87.4, 'intermittent': 114.8, 'lumpy': 114.5, 'smooth': 49.9} — **Fail**. Outcomes are unchanged. This was the previous warehouse snapshot.
+
+## Rerun after brand identifications — 30 November 2026
+
+The Decision 060 catalog update increased W2 eligible sales with a resolved ingredient from ₱183,558,979.32 to ₱185,282,839.82. The prior segment table failed the gateway reconciliation. The documented runner used the same frozen cells and rules SHA (`769d5506aff8…`) with catalog CSV SHA-256 `dd892534fa978c50492ee024d6cd731a01c9f54225d6d30b5d2c85c7ef33ecac`.
+
+The refreshed tables contain 256 candidate ingredient rows and seven check rows. The warehouse receipt and live reader both reconcile W2 to ₱185,282,839.82. C1 failed (57.3% versus labels at 13.1%), C2 passed (74.0% versus 59.5%), and C3 failed. The existing publication limits still apply. [Warehouse receipt](warehouse_receipt.json)

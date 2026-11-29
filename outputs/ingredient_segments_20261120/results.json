@@ -11,34 +11,34 @@
   ]
  },
  "coverage": {
-  "ingredient_share_of_value_pct": 76.67408217372746,
-  "ingredients": 255,
-  "labels": 1542
+  "ingredient_share_of_value_pct": 77.4289986323665,
+  "ingredients": 256,
+  "labels": 1554
  },
  "A_counts": {
   "ingredient": [
    52,
-   35
+   36
   ],
   "label": [
-   156,
-   125
+   159,
+   127
   ]
  },
  "checks": {
   "C1": {
-   "ingredient": 58.00292384990558,
-   "label": 13.24148635753602,
+   "ingredient": 57.271355129027626,
+   "label": 13.120727612545192,
    "PASS": false
   },
   "C2": {
-   "ingredient": 75.0921552000319,
-   "label": 59.368567389835334,
-   "ingredient_count_pct": 60.0,
-   "label_count_pct": 63.23529411764706,
+   "ingredient": 73.97175265521058,
+   "label": 59.52453810286703,
+   "ingredient_count_pct": 58.8235294117647,
+   "label_count_pct": 63.768115942028984,
    "units_compared": {
-    "ingredient": 135,
-    "label": 136
+    "ingredient": 136,
+    "label": 138
    },
    "PASS": true
   },
@@ -46,19 +46,19 @@
    "by_W1_pattern": {
     "erratic": {
      "units": 18,
-     "wape_pct": 85.79208950617218
+     "wape_pct": 85.68902459749799
     },
     "intermittent": {
-     "units": 52,
-     "wape_pct": 115.67230844863306
+     "units": 51,
+     "wape_pct": 117.08899734423571
     },
     "lumpy": {
-     "units": 75,
-     "wape_pct": 114.4513172429166
+     "units": 77,
+     "wape_pct": 114.46078525031096
     },
     "smooth": {
      "units": 17,
-     "wape_pct": 49.85594383601161
+     "wape_pct": 49.75518055115659
     }
    },
    "evaluable": true,
@@ -71,181 +71,181 @@
    "pattern": "lumpy",
    "orders": "large-order led",
    "ingredients": 9,
-   "value_share_pct": 30.17954578153622
+   "value_share_pct": 30.322680586383946
   },
   {
    "abc": "A",
    "pattern": "intermittent",
    "orders": "large-order led",
    "ingredients": 4,
-   "value_share_pct": 16.727488196843826
+   "value_share_pct": 16.57185664351288
   },
   {
    "abc": "A",
    "pattern": "erratic",
    "orders": "mostly routine",
    "ingredients": 10,
-   "value_share_pct": 14.55304007407356
+   "value_share_pct": 14.417639456493516
   },
   {
    "abc": "A",
    "pattern": "lumpy",
    "orders": "mostly routine",
    "ingredients": 5,
-   "value_share_pct": 8.707132170383874
+   "value_share_pct": 8.683400446382473
+  },
+  {
+   "abc": "B",
+   "pattern": "lumpy",
+   "orders": "mostly routine",
+   "ingredients": 17,
+   "value_share_pct": 4.794285082541759
   },
   {
    "abc": "A",
    "pattern": "none",
    "orders": "large-order led",
    "ingredients": 1,
-   "value_share_pct": 4.703765183259137
-  },
-  {
-   "abc": "B",
-   "pattern": "lumpy",
-   "orders": "mostly routine",
-   "ingredients": 16,
-   "value_share_pct": 4.692707097146872
-  },
-  {
-   "abc": "B",
-   "pattern": "smooth",
-   "orders": "mostly routine",
-   "ingredients": 11,
-   "value_share_pct": 3.523344400779925
+   "value_share_pct": 4.660001632308747
   },
   {
    "abc": "A",
    "pattern": "smooth",
    "orders": "mostly routine",
-   "ingredients": 3,
-   "value_share_pct": 2.782725121332953
+   "ingredients": 4,
+   "value_share_pct": 3.389624779122192
+  },
+  {
+   "abc": "B",
+   "pattern": "smooth",
+   "orders": "mostly routine",
+   "ingredients": 10,
+   "value_share_pct": 3.163813662233839
   },
   {
    "abc": "A",
    "pattern": "erratic",
    "orders": "large-order led",
    "ingredients": 3,
-   "value_share_pct": 2.4718368977690393
+   "value_share_pct": 2.44883907457804
   },
   {
    "abc": "B",
    "pattern": "erratic",
    "orders": "mostly routine",
    "ingredients": 6,
-   "value_share_pct": 2.0635556615275257
+   "value_share_pct": 2.0443564626275386
   },
   {
    "abc": "C",
    "pattern": "lumpy",
    "orders": "mostly routine",
-   "ingredients": 34,
-   "value_share_pct": 1.932586873789335
+   "ingredients": 33,
+   "value_share_pct": 1.7982045413578338
   },
   {
    "abc": "C",
    "pattern": "intermittent",
    "orders": "mostly routine",
-   "ingredients": 38,
-   "value_share_pct": 1.3742792585495407
+   "ingredients": 39,
+   "value_share_pct": 1.4272330792042156
   },
   {
    "abc": "B",
    "pattern": "lumpy",
    "orders": "large-order led",
    "ingredients": 5,
-   "value_share_pct": 1.365610878468683
+   "value_share_pct": 1.3529053162371807
   },
   {
    "abc": "B",
    "pattern": "intermittent",
    "orders": "mostly routine",
    "ingredients": 7,
-   "value_share_pct": 1.262127523579869
+   "value_share_pct": 1.250384764315299
   },
   {
    "abc": "B",
    "pattern": "intermittent",
    "orders": "large-order led",
    "ingredients": 3,
-   "value_share_pct": 0.9134677073339482
+   "value_share_pct": 0.9049688582218105
   },
   {
    "abc": "B",
    "pattern": "rare",
    "orders": "large-order led",
    "ingredients": 3,
-   "value_share_pct": 0.5902749808338823
+   "value_share_pct": 0.584783097588859
+  },
+  {
+   "abc": "C",
+   "pattern": "none",
+   "orders": "large-order led",
+   "ingredients": 14,
+   "value_share_pct": 0.4806295072253497
   },
   {
    "abc": "C",
    "pattern": "rare",
    "orders": "mostly routine",
    "ingredients": 26,
-   "value_share_pct": 0.4497340163135529
-  },
-  {
-   "abc": "C",
-   "pattern": "none",
-   "orders": "large-order led",
-   "ingredients": 13,
-   "value_share_pct": 0.43611268866582625
+   "value_share_pct": 0.4455497178270743
   },
   {
    "abc": "B",
    "pattern": "none",
    "orders": "large-order led",
    "ingredients": 2,
-   "value_share_pct": 0.33084733977589215
+   "value_share_pct": 0.327769155843026
   },
   {
    "abc": "B",
    "pattern": "rare",
    "orders": "mostly routine",
    "ingredients": 1,
-   "value_share_pct": 0.20374159923172536
+   "value_share_pct": 0.20184599953418397
   },
   {
    "abc": "C",
    "pattern": "lumpy",
    "orders": "large-order led",
    "ingredients": 5,
-   "value_share_pct": 0.19574359223997456
+   "value_share_pct": 0.19392240552285378
   },
   {
    "abc": "C",
    "pattern": "intermittent",
    "orders": "large-order led",
    "ingredients": 8,
-   "value_share_pct": 0.18101220721039257
+   "value_share_pct": 0.17932808042168966
   },
   {
    "abc": "C",
    "pattern": "rare",
    "orders": "large-order led",
    "ingredients": 4,
-   "value_share_pct": 0.1245215575106958
+   "value_share_pct": 0.12336301636031348
   },
   {
    "abc": "C",
    "pattern": "erratic",
    "orders": "mostly routine",
    "ingredients": 1,
-   "value_share_pct": 0.12343580294429805
+   "value_share_pct": 0.12228736358969738
   },
   {
    "abc": "C",
    "pattern": "smooth",
    "orders": "mostly routine",
    "ingredients": 1,
-   "value_share_pct": 0.11136338889945403
+   "value_share_pct": 0.11032727056568709
   },
   {
    "abc": "C",
    "pattern": "none",
    "orders": "mostly routine",
-   "ingredients": 36,
+   "ingredients": 35,
    "value_share_pct": 0.0
   }
  ],

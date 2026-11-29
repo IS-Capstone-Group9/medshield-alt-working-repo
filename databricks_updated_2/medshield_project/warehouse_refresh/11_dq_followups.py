@@ -16,7 +16,7 @@ import json
 
 W = 'workspace.medshield_warehouse'
 GOLD_V1 = ('workspace.medshield_original_gold_20261026.'
-           'original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1')
+           'original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2')
 
 
 def require(condition, message):
