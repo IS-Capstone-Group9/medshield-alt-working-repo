@@ -25,6 +25,7 @@ import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
+import { readProductCategories } from './productCategories'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
 import {
@@ -826,6 +827,12 @@ app.get('/api/sales/area-products', requireAuth, async (req: Request, res: Respo
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_PRODUCTS_SCOPE',error:'Products by area have fixed itemized scope and ranking rules.'})
   try { return res.json(await cachedRead('area-products', () => readAreaProducts())) }
   catch { return res.status(503).json({code:'AREA_PRODUCTS_UNAVAILABLE',error:'Area-product view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/product-categories', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_PRODUCT_CATEGORIES_SCOPE',error:'Product categories have fixed itemized scope and years.'})
+  try { return res.json(await cachedRead('product-categories', () => readProductCategories())) }
+  catch { return res.status(503).json({code:'PRODUCT_CATEGORIES_UNAVAILABLE',error:'Catalog view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/disease-sales', requireAuth, async (req: Request, res: Response) => {

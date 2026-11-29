@@ -689,6 +689,13 @@ main area, activity and mapping status) with summary counts; `area-products` ret
 of sales with their ten best-selling labels. Failures return 503 `CATALOG_REVIEW_UNAVAILABLE` / `AREA_PRODUCTS_UNAVAILABLE`
 with no substitute values. Description only; no forecast or procurement approval.
 
+Authenticated `GET /api/sales/product-categories` (29 November 2026, decision 045) accepts no query parameters (400). It
+groups eligible itemized net sales by year, `business_category` and `business_subcategory` from
+`workspace.medshield_warehouse.vw_itemized_generic_v2` and reconciles every year to pinned itemized Gold v0 in the same
+request. Labels missing from the catalog are returned as `Not in catalog`, never redistributed. Returns `all_years` and
+`years[]`, each with categories, shares and subcategories. Failures return 503 `PRODUCT_CATEGORIES_UNAVAILABLE` with no
+substitute values. Researcher-assigned classification; no forecast or procurement approval.
+
 Authenticated `GET /api/external/early-warning` (18 November 2026) accepts no query parameters (400). Per decision-020
 territory it returns the latest NASA POWER rainfall severity (decision 012) with a heavy-rain flag (at or above the 75th
 percentile of the same calendar month since 2018), the latest DOH dengue and leptospirosis cases per 100,000 against the
