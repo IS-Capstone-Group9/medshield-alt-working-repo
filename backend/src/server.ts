@@ -152,6 +152,9 @@ loadEnvironment()
 const authenticationMode = resolveAuthenticationMode()
 
 const app = express()
+if (process.env.VERCEL === '1' || process.env.TRUST_PROXY === '1') {
+  app.set('trust proxy', 1)
+}
 const port = Number(process.env.PORT ?? '5000')
 app.use(requestContextMiddleware)
 
@@ -161,7 +164,7 @@ app.use(requestContextMiddleware)
 // Falls back to localhost development origins when unset.
 const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? '')
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/$/, ''))
   .filter(Boolean)
 if (!allowedOrigins.length) {
   allowedOrigins.push('http://localhost:3000', 'http://localhost:5000')
@@ -313,8 +316,12 @@ async function supabaseDbFetch(
   })
 }
 
+const defaultAuditLogPath = process.env.VERCEL === '1'
+  ? '/tmp/medshield_audit_logs.jsonl'
+  : path.resolve(__dirname, '..', 'data', 'local_audit_logs.jsonl')
+
 const auditStore = createAuditStore({
-  logPath: path.resolve(process.env.MEDSHIELD_AUDIT_LOG_PATH || path.resolve(__dirname, '..', 'data', 'local_audit_logs.jsonl')),
+  logPath: path.resolve(process.env.MEDSHIELD_AUDIT_LOG_PATH || defaultAuditLogPath),
   remoteRequest: supabaseEnabled() ? supabaseDbFetch : undefined,
 })
 const persistAuditLog = auditStore.persist
