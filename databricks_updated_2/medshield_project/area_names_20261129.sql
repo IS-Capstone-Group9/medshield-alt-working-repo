@@ -8,7 +8,7 @@ UPDATE workspace.medshield_warehouse.reference_area_classification_v2 SET area_n
   WHEN 'CAM SUR' THEN 'Camarines Sur' WHEN 'CAM NORTE' THEN 'Camarines Norte'
   WHEN 'LOWER CAVITE' THEN 'Lower Cavite (Cavite)' WHEN 'CAVITE' THEN 'Cavite' WHEN 'BATANGAS' THEN 'Batangas'
   WHEN 'QUEZON' THEN 'Quezon' WHEN 'LAGUNA' THEN 'Laguna' WHEN 'MARINDUQUE' THEN 'Marinduque' WHEN 'ALBAY' THEN 'Albay'
-  WHEN 'MINDORO' THEN 'Mindoro (MIMAROPA)' WHEN 'BICOL' THEN 'Bicol (Region V)'
+  WHEN 'MINDORO' THEN 'Mindoro' WHEN 'BICOL' THEN 'Bicol'
   WHEN 'EAST' THEN 'Eastern Quezon route' WHEN 'EASTERN' THEN 'Eastern Quezon route'
   WHEN 'GOVERNMENT' THEN 'Government accounts (Quezon)' WHEN 'HOSPITAL' THEN 'Hospital accounts (Quezon)'
   WHEN 'PHARMA' THEN 'Hospital pharmacy channel (Quezon)' WHEN 'ADMIN' THEN 'Office / house accounts'

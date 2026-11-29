@@ -4,7 +4,7 @@
 UPDATE workspace.medshield_warehouse.reference_area_classification_v2 SET
   region = CASE area_label WHEN 'MINDORO' THEN 'Region IV-B (MIMAROPA)' ELSE 'Region V (Bicol)' END,
   geography_status = 'region_confirmed',
-  area_name = CASE area_label WHEN 'MINDORO' THEN 'Mindoro (MIMAROPA)' ELSE 'Bicol (Region V)' END,
+  area_name = CASE area_label WHEN 'MINDORO' THEN 'Mindoro' ELSE 'Bicol' END,
   basis = CASE area_label
     WHEN 'MINDORO' THEN 'Confirmed by Adrian 2026-11-29: MIMAROPA (Region IV-B); province not distinguished (Oriental or Occidental Mindoro)'
     ELSE 'Confirmed by Adrian 2026-11-29: Region V (Bicol); province not distinguished' END,
