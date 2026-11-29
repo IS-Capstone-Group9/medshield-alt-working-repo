@@ -134,6 +134,8 @@ ${P} #ppPlanningList li{min-width:0;padding:16px;background:#edf5ff;border-radiu
 ${P} .pp-label{font-size:13px;font-weight:600;color:#526477}
 ${P} .pp-metric,${P} .pp-note-text{font-size:13px;line-height:1.5;color:#526477}
 ${P} .pp-value{font-size:22px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+${P} #ppPlanningList .pp-link{margin-top:auto}
+${P} #ppPlanningList .pp-note-text{margin-bottom:9px}
 ${P} .pp-tag{align-self:start;font-size:12px;padding:3px 8px;background:#edf5ff;border:1px solid #cbd2d9;border-radius:6px}
 ${P} #ppStudyEvidence{display:grid;gap:20px;min-width:0}
 @media(max-width:1050px){${P} .pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -353,6 +355,8 @@ export function installProductPageLayout(root: HTMLElement) {
     const pl = planning.querySelector('#ppPlanningList')!, plKey = JSON.stringify(results)
     if (pl.getAttribute('data-key') !== plKey) {
       pl.setAttribute('data-key', plKey)
+      // Rebuilding cards must not drop keyboard focus from a study button.
+      const focusedLabel = pl.contains(document.activeElement) ? document.activeElement?.getAttribute('aria-label') : null
       pl.replaceChildren(...results.map(r => {
         const li = document.createElement('li'); li.innerHTML = '<span class="pp-label"></span><span class="pp-metric"></span><strong class="pp-value"></strong><span class="pp-note-text"></span>'
         li.querySelector('.pp-label')!.textContent = r.label
@@ -366,6 +370,7 @@ export function installProductPageLayout(root: HTMLElement) {
         }
         return li
       }))
+      if (focusedLabel) [...pl.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === focusedLabel)?.focus()
     }
   }
   const timer = window.setInterval(tick, 400); tick()
