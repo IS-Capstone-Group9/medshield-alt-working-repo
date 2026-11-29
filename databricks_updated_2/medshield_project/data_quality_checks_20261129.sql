@@ -1,5 +1,5 @@
 -- MedShield data-quality checks v1 — 29 November 2026 (decision 053)
--- Recomputed on every load from pinned Gold v0 plus the reference tables. One row per check (and per Gold rule code).
+-- Recomputed on every load from reviewed-category Gold v1 (decision 055) plus the reference tables. One row per check (and per Gold rule code).
 -- status: pass = within threshold; warn = above threshold, needs review; info = descriptive, no threshold.
 -- Shares use absolute net sales of all Gold itemized rows as the denominator. Run with outputs/data_quality_20261129/run.ts.
 CREATE OR REPLACE TABLE workspace.medshield_warehouse.data_quality_checks_v1
@@ -7,7 +7,7 @@ CREATE OR REPLACE TABLE workspace.medshield_warehouse.data_quality_checks_v1
 AS
 WITH g AS (
   SELECT f.*, cat.reporting_category, cat.generic_inn, a.province, a.region, a.area_name
-  FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0 f
+  FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1 VERSION AS OF 0 f
   LEFT JOIN workspace.medshield_warehouse.reference_generic_v2 cat ON cat.product_label = f.normalized_product
   LEFT JOIN workspace.medshield_warehouse.reference_area_classification_v2 a ON a.area_label = f.area
 ),
