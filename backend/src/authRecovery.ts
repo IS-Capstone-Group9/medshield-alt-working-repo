@@ -108,7 +108,7 @@ export async function recoverDeletedAuthAccount(input: AuthRecoveryInput, option
   if (account.account_id !== input.accountId || account.is_active !== true || typeof account.email !== 'string' ||
       normalizedEmail(account.email) !== email || account.password_hash !== null || typeof account.auth_migrated_at !== 'string' || !account.auth_migrated_at ||
       !Number.isFinite(Date.parse(account.auth_migrated_at)) || typeof account.username !== 'string' || !account.username ||
-      !['admin', 'manager', 'analyst', 'viewer'].includes(account.role) ||
+      !['admin', 'coo', 'manager', 'analyst', 'viewer'].includes(account.role) ||
       typeof account.password_reset_required !== 'boolean' ||
       (account.auth_user_id !== null && (typeof account.auth_user_id !== 'string' || !UUID.test(account.auth_user_id)))) {
     return fail('RECOVERY_ACCOUNT_INELIGIBLE')

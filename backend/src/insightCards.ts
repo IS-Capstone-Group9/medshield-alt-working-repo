@@ -12,6 +12,9 @@ export type EvidenceType = 'Observed' | 'Derived' | 'Forecast' | 'Scenario'
 export type InsightPage = 'overview' | 'diagnostics' | 'areas' | 'products' | 'forecast' | 'seasonal' | 'planning'
 export const INSIGHT_PAGES: readonly InsightPage[] = ['overview', 'diagnostics', 'areas', 'products', 'forecast', 'seasonal', 'planning']
 
+export type MissMatrixPoint = {label: string; wapePct: number; missPhp: number; forecastable: boolean}
+export type LeadTimeRow = {days: number; stockPhp: number; coveredPct: number; fullyCoveredPct: number}
+
 export type Visual =
   | {kind: 'stacked-split'; leftPct: number; rightPct: number; leftLabel: string; rightLabel: string; title: string}
   | {kind: 'driver-pills'; parts: Array<{label: string; value: string}>; title: string}
@@ -20,6 +23,8 @@ export type Visual =
   | {kind: 'margin-bridge'; title: string; fromLabel: string; fromPct: number; mixPts: number; ratePts: number; toLabel: string; toPct: number}
   | {kind: 'range-history'; title: string; points: Array<{label: string; value: number}>; nextLabel: string; low: number; point: number; high: number}
   | {kind: 'month-strip'; title: string; months: number[]}
+  | {kind: 'miss-matrix'; title: string; points: MissMatrixPoint[]; wapeLimit: number; missMedianPhp: number}
+  | {kind: 'lead-time-compare'; title: string; rows: LeadTimeRow[]; defaultDays: number; targetPct: number}
 
 /** Traffic light from a fixed, documented rule (docs/INSIGHT_CARDS.md); never a judgement call. */
 export type Light = 'green' | 'amber' | 'red'
@@ -59,9 +64,15 @@ export type InsightReaders = {
   medicineWatchlist: () => Promise<any>
   receiptForecast: () => Promise<any>
   quarterlyRange: () => Promise<any>
+  categoryForecasts?: () => Promise<any>
   surgePreparedness: () => Promise<any>
   prescriptivePolicy: () => Promise<any>
+  prescriptivePolicyByLead?: (leadDays: number) => Promise<any>
 }
+
+export const LEAD_TIME_COMPARE_DAYS: readonly number[] = [7, 14, 30]
+const CATEGORY_ROLLUPS = new Set(['Company total', 'All medical', 'All non-medical'])
+const WAPE_GATE_PCT = 50
 
 /** Itemized sales are understated in these years (decision 029); comparisons touching them carry a caveat. */
 export const PARTIAL_ITEMIZATION_YEARS: readonly number[] = [2024, 2025]
@@ -320,7 +331,34 @@ export function buildProductsCard(w: any): InsightCard {
       {label: 'Baseline hits', value: String(baseHits)}, {label: 'Status', value: 'Historical candidate; not approved for procurement'}]}
 }
 
-export function buildForecastCard(rf: any, qr: any): InsightCard {
+function medianOf(values: number[]): number {
+  const s = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(s.length / 2)
+  return s.length % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2
+}
+
+export function buildMissMatrix(cf: any): Extract<Visual, {kind: 'miss-matrix'}> | undefined {
+  if (!cf || typeof cf !== 'object') return undefined
+  const raw: any[] = [...(cf.with_peso_forecast ?? []), ...(cf.irregular_series ?? [])]
+  const points: MissMatrixPoint[] = []
+  for (const r of raw) {
+    const label = String(r?.series ?? '').trim()
+    if (!label || CATEGORY_ROLLUPS.has(label)) continue
+    if (!fin(r?.test_wape_pct) || !fin(r?.avg_monthly_miss_php)) continue
+    const forecastable = r.status === 'peso forecast' ? true : r.status === 'too irregular for a peso forecast' ? false : r.test_wape_pct <= WAPE_GATE_PCT
+    points.push({label, wapePct: r.test_wape_pct, missPhp: r.avg_monthly_miss_php, forecastable})
+  }
+  if (points.length < 3) return undefined
+  return {
+    kind: 'miss-matrix',
+    title: 'Which category misses cost the most?',
+    points,
+    wapeLimit: WAPE_GATE_PCT,
+    missMedianPhp: medianOf(points.map(p => p.missPhp)),
+  }
+}
+
+export function buildForecastCard(rf: any, qr: any, cf?: any): InsightCard {
   const q = rf.quarter ?? {}, n = q.next ?? {}
   const point = need(n.forecast, 'receipts forecast'), low = need(n.low, 'low'), high = need(n.high, 'high')
   const err = need(q.backtest?.wape_pct, 'receipt error')
@@ -332,22 +370,38 @@ export function buildForecastCard(rf: any, qr: any): InsightCard {
   const qLabel = `Q${quarter.slice(5)} ${quarter.slice(0, 4)}`
   const qName = (p: string) => /^\d{4}Q[1-4]$/.test(p) ? `Q${p.slice(5)} ${p.slice(2, 4)}` : p
   const history = ((q.test ?? []) as any[]).slice(-4).map(t => ({label: qName(String(t.period)), value: need(t.actual, 'recorded receipts')}))
+  const matrix = buildMissMatrix(cf)
+  const costliest = matrix ? [...matrix.points].sort((a, b) => b.missPhp - a.missPhp)[0] : undefined
+  const highestPct = matrix ? [...matrix.points].sort((a, b) => b.wapePct - a.wapePct)[0] : undefined
+  const cfEnd = formatPeriod(cf?.source?.latest_month ?? rf.latest_period)
+  const cfPeriod = cfEnd ? `Jan 2024–${cfEnd}` : 'Jan 2024 onward'
+  const baseDecision = `Staff and schedule for about ${Math.round(point)} routine deliveries in ${qLabel}, with room up to ${Math.round(high)}.`
   const decision: Decision = {
     light: err <= 12 ? 'green' : 'amber',
     rule: 'Green when the receipts forecast missed by 12% or less on average in its test; otherwise amber.',
-    text: `Staff and schedule for about ${Math.round(point)} routine deliveries in ${qLabel}, with room up to ${Math.round(high)}.`}
+    text: costliest && !costliest.forecastable
+      ? `Staff and schedule for about ${Math.round(point)} routine deliveries in ${qLabel}, with room up to ${Math.round(high)}; hold a cash buffer for ${costliest.label} instead of a forecast.`
+      : baseDecision}
+  const missDefend = costliest && highestPct
+    ? highestPct.label !== costliest.label
+      ? ` Percent error alone misleads: ${highestPct.label} had the highest average miss (${highestPct.wapePct.toFixed(1)}%, about ${formatPeso(highestPct.missPhp)}/month), while ${costliest.label} cost the most in pesos (about ${formatPeso(costliest.missPhp)}/month at ${costliest.wapePct.toFixed(1)}% average miss).`
+      : ` Percent error alone can mislead across categories of different sizes; here ${costliest.label} led both percent miss (${costliest.wapePct.toFixed(1)}%) and peso miss (about ${formatPeso(costliest.missPhp)}/month).`
+    : ''
   const model: ModelExplanation = {name: 'Average of recent periods (simple baseline)',
     how: 'Next quarter’s routine deliveries = the average of the last two quarters. The likely range comes from how far past forecasts landed from the actual number.',
     why: String(rf.notes?.evidence ?? 'More complex models were tested and none beat this simple average on months they had not seen, so the simplest honest method is kept (decisions 017, 031).'),
     read: 'Use the middle figure for staffing and scheduling and the range for capacity. Large orders are planned separately because they follow no calendar.',
-    defend: `Pre-registered method, tested on ${need(q.backtest?.scored, 'scored')} past quarters it never saw: average miss ${err.toFixed(1)}%. For pesos, the range held the actual in ${covered} of ${tested} quarters. A new model can replace it only if it beats this baseline on held-out months.`}
+    defend: `Pre-registered method, tested on ${need(q.backtest?.scored, 'scored')} past quarters it never saw: average miss ${err.toFixed(1)}%. For pesos, the range held the actual in ${covered} of ${tested} quarters. A new model can replace it only if it beats this baseline on held-out months.${missDefend}`}
+  const baseMeaning = `Plan staffing and deliveries for about ${Math.round(point)}, with room up to ${Math.round(high)}. For pesos, plan against the range, not the middle figure (${txt(formatPeso(pesoPoint), 'p')}): past quarters landed inside the range ${covered} of ${tested} times.`
+  const costliestLine = costliest ? ` The costliest category to get wrong is ${costliest.label}, off by about ${txt(formatPeso(costliest.missPhp), 'miss')} a month on average (${cfPeriod}).` : ''
+  const fallbackVisual: Visual = history.length
+    ? {kind: 'range-history', title: `Recent quarters and the ${qLabel} range (routine deliveries)`, points: history, nextLabel: qName(quarter), low, point, high}
+    : {kind: 'range-track', low: String(Math.round(low)), point: `~${Math.round(point)}`, high: String(Math.round(high)), title: `Routine deliveries expected in ${qLabel}`}
   return {...SPECS.forecast, status: 'ok', model, decision,
     stats: [{value: `~${Math.round(point)}`, label: `Routine deliveries, ${qLabel} · likely ${Math.round(low)}–${Math.round(high)}`}, {value: `${txt(formatPeso(pesoLow), 'l')}–${txt(formatPeso(pesoHigh), 'h')}`, label: `Routine sales range, ${qLabel}`}],
-    visual: history.length
-      ? {kind: 'range-history', title: `Recent quarters and the ${qLabel} range (routine deliveries)`, points: history, nextLabel: qName(quarter), low, point, high}
-      : {kind: 'range-track', low: String(Math.round(low)), point: `~${Math.round(point)}`, high: String(Math.round(high)), title: `Routine deliveries expected in ${qLabel}`},
+    visual: matrix ?? fallbackVisual,
     answer: `Expect about ${Math.round(point)} routine deliveries in ${qLabel} (likely ${Math.round(low)}–${Math.round(high)}) and routine sales between ${txt(formatPeso(pesoLow), 'l')} and ${txt(formatPeso(pesoHigh), 'h')}.`,
-    meaning: `Plan staffing and deliveries for about ${Math.round(point)}, with room up to ${Math.round(high)}. For pesos, plan against the range, not the middle figure (${txt(formatPeso(pesoPoint), 'p')}): past quarters landed inside the range ${covered} of ${tested} times.`,
+    meaning: `${baseMeaning}${costliestLine}`,
     scope: {period: qLabel, population: 'Routine orders (delivery receipts under ₱500k); large orders excluded', denominator: null},
     confidence: confidenceLevel('forecast-error', err),
     caveats: ['Large orders are not in this forecast; prepare for them separately.', 'Not a procurement quantity.'],
@@ -388,12 +442,36 @@ export function buildSeasonalCard(sp: any, now = new Date()): InsightCard {
       {label: 'Evidence', value: String(sp.evidence_note ?? '')}, {label: 'Status', value: 'Readiness checklist; not a forecast or purchase order'}]}
 }
 
-export function buildPlanningCard(pp: any): InsightCard {
+export function buildLeadTimeCompare(policies: any[], defaultDays: number, targetPct: number): Extract<Visual, {kind: 'lead-time-compare'}> | undefined {
+  const byDays = new Map<number, LeadTimeRow>()
+  for (const p of policies) {
+    if (!p || typeof p !== 'object') continue
+    const days = p.lead_days, stockPhp = p.totals?.order_up_to_php
+    const fill = p.backtest?.fill_rate, svc = p.backtest?.cycle_service
+    if (!fin(days) || !fin(stockPhp) || !fin(fill) || !fin(svc)) continue
+    byDays.set(days, {days, stockPhp, coveredPct: 100 * fill, fullyCoveredPct: 100 * svc})
+  }
+  const rows = [...byDays.values()].sort((a, b) => a.days - b.days)
+  if (rows.length < 2) return undefined
+  return {
+    kind: 'lead-time-compare',
+    title: `Supplier delivery lead time vs ${targetPct}% target`,
+    rows,
+    defaultDays: byDays.has(defaultDays) ? defaultDays : rows[0].days,
+    targetPct,
+  }
+}
+
+export function buildPlanningCard(pp: any, extraPolicies: any[] = []): InsightCard {
   const t = pp.totals ?? {}, b = pp.backtest ?? {}
   const orderUpTo = need(t.order_up_to_php, 'stock level'), safety = need(t.safety_stock_php, 'safety stock'), demand = need(t.monthly_demand_php, 'monthly demand')
   const fill = 100 * need(b.fill_rate, 'fill rate'), service = 100 * need(b.cycle_service, 'months fully covered')
   const target = 95
   const lead = need(pp.lead_days, 'lead time')
+  const compare = buildLeadTimeCompare([pp, ...extraPolicies], lead, target)
+  const leadSensitivity = compare
+    ? ` If delivery takes ${compare.rows[0].days}–${compare.rows.at(-1)!.days} days instead of ${lead}, the stock level moves from ${txt(formatPeso(compare.rows[0].stockPhp), 'low stock')} to ${txt(formatPeso(compare.rows.at(-1)!.stockPhp), 'high stock')}.`
+    : ''
   const decision: Decision = {
     light: service >= target ? 'green' : service >= target - 10 ? 'amber' : 'red',
     rule: `Green when past product-months were fully covered at least ${target}% of the time; amber within 10 points; otherwise red.`,
@@ -405,9 +483,9 @@ export function buildPlanningCard(pp: any): InsightCard {
     defend: `Replayed month by month on past data (${need(b.family_months, 'family months')} product-months): covered ${txt(formatPct(fill), 'fill')} of demand and fully covered ${txt(formatPct(service), 'svc')} of product-months against a ${target}% target. Assumptions (${lead}-day lead time, service targets) are stated on the card.`}
   return {...SPECS.planning, status: 'ok', model, decision,
     stats: [{value: txt(formatPeso(orderUpTo), 'stock'), label: `Stock to hold (sales value) · ${need(t.families, 'families')} product families`}, {value: txt(formatPct(fill), 'fill'), label: 'Demand covered when replayed on past months'}],
-    visual: {kind: 'target-meter', valuePct: service, targetPct: target, title: `Months fully covered vs ${target}% target`},
+    visual: compare ?? {kind: 'target-meter', valuePct: service, targetPct: target, title: `Months fully covered vs ${target}% target`},
     answer: `Hold about ${txt(formatPeso(orderUpTo), 'stock')} of stock at sales value (including ${txt(formatPeso(safety), 'safety')} safety stock) against about ${txt(formatPeso(demand), 'demand')} of monthly demand.`,
-    meaning: `Replayed on past months, this level covered ${txt(formatPct(fill), 'fill')} of demand and fully covered ${txt(formatPct(service), 'svc')} of product-months${service < target ? `, below the ${target}% target` : ''}. Holding more raises coverage but also raises expiry risk.`,
+    meaning: `Replayed on past months, this level covered ${txt(formatPct(fill), 'fill')} of demand and fully covered ${txt(formatPct(service), 'svc')} of product-months${service < target ? `, below the ${target}% target` : ''}. Holding more raises coverage but also raises expiry risk.${leadSensitivity}`,
     scope: {period: `Origin ${txt(formatPeriod(pp.origin_period), 'origin')}; replay ${txt(formatPeriod(b.first_origin), 'f')}–${txt(formatPeriod(b.last_origin), 'l')}`, population: 'Mapped product families', denominator: `${need(b.family_months, 'family months')} product-months replayed`},
     confidence: confidenceLevel('scenario'),
     caveats: [SCENARIO_CAVEAT, PAST_DATA_CAVEAT, `Assumes a ${lead}-day supplier lead time; ordering cost and shelf life are not yet supplied by the client.`],
@@ -419,12 +497,31 @@ export function buildPlanningCard(pp: any): InsightCard {
 /** True when every number in a chart is finite; a chart with a missing number is dropped, never drawn as NaN. */
 export function visualIsFinite(v: Visual | undefined): boolean {
   if (!v) return true
+  if (v.kind === 'miss-matrix') {
+    const valid = Array.isArray(v.points) ? v.points.filter(p => fin(p?.wapePct) && fin(p?.missPhp)) : []
+    return valid.length >= 3 && valid.length === v.points.length && fin(v.wapeLimit) && fin(v.missMedianPhp)
+  }
+  if (v.kind === 'lead-time-compare') {
+    return Array.isArray(v.rows) && v.rows.length >= 2 && fin(v.defaultDays) && fin(v.targetPct)
+      && v.rows.every(r => fin(r?.days) && fin(r?.stockPhp) && fin(r?.coveredPct) && fin(r?.fullyCoveredPct))
+  }
   const nums: unknown[] = v.kind === 'stacked-split' ? [v.leftPct, v.rightPct]
     : v.kind === 'target-meter' ? [v.valuePct, v.targetPct]
     : v.kind === 'margin-bridge' ? [v.fromPct, v.mixPts, v.ratePts, v.toPct]
     : v.kind === 'range-history' ? [v.low, v.point, v.high, ...v.points.map(p => p.value)]
     : v.kind === 'month-strip' ? v.months : []
   return nums.every(fin)
+}
+
+/** Filters non-finite points out of miss-matrix (recomputing median) and drops visuals that fail finite/minimum checks. */
+export function sanitizeVisual(v: Visual | undefined): Visual | undefined {
+  if (!v) return undefined
+  if (v.kind === 'miss-matrix') {
+    const valid = Array.isArray(v.points) ? v.points.filter(p => fin(p?.wapePct) && fin(p?.missPhp)) : []
+    if (valid.length < 3 || !fin(v.wapeLimit)) return undefined
+    return {...v, points: valid, missMedianPhp: medianOf(valid.map(p => p.missPhp))}
+  }
+  return visualIsFinite(v) ? v : undefined
 }
 
 // ---------- validator ----------
@@ -451,28 +548,51 @@ export function validateCard(card: InsightCard): string[] {
 
 // ---------- orchestration ----------
 type Builder = (r: Record<string, any>, f: InsightFilters) => InsightCard
-const PLAN: Record<InsightPage, {needs: Array<keyof InsightReaders>; build: Builder}> = {
+type RequiredReaderKey = Exclude<keyof InsightReaders, 'categoryForecasts' | 'prescriptivePolicyByLead'>
+const PLAN: Record<InsightPage, {needs: RequiredReaderKey[]; build: Builder}> = {
   overview: {needs: ['marginDrivers', 'salesStreams'], build: (r, f) => buildOverviewCard(r.marginDrivers, r.salesStreams, f)},
   diagnostics: {needs: ['marginDrivers', 'salesStreams', 'descriptiveExtensions'], build: (r, f) => buildDiagnosticsCard(r.marginDrivers, r.salesStreams, r.descriptiveExtensions, f)},
   areas: {needs: ['areaClassification'], build: (r, f) => buildAreasCard(r.areaClassification, f)},
   products: {needs: ['medicineWatchlist'], build: r => buildProductsCard(r.medicineWatchlist)},
-  forecast: {needs: ['receiptForecast', 'quarterlyRange'], build: r => buildForecastCard(r.receiptForecast, r.quarterlyRange)},
+  forecast: {needs: ['receiptForecast', 'quarterlyRange'], build: r => buildForecastCard(r.receiptForecast, r.quarterlyRange, r.categoryForecasts)},
   seasonal: {needs: ['surgePreparedness'], build: r => buildSeasonalCard(r.surgePreparedness)},
-  planning: {needs: ['prescriptivePolicy'], build: r => buildPlanningCard(r.prescriptivePolicy)},
+  planning: {needs: ['prescriptivePolicy'], build: r => buildPlanningCard(r.prescriptivePolicy, r.extraPolicies)},
 }
 
 export async function readInsightCards(pages: readonly InsightPage[], filters: InsightFilters, readers: InsightReaders, log: (msg: string) => void = () => {}) {
   const needed = [...new Set(pages.flatMap(p => PLAN[p].needs))]
-  const settled = await Promise.allSettled(needed.map(k => readers[k]()))
+  const tasks: Array<{key: string; run: () => Promise<any>}> = needed.map(k => ({key: k, run: () => readers[k]()}))
+  if (pages.includes('forecast') && readers.categoryForecasts) {
+    tasks.push({key: 'categoryForecasts', run: () => readers.categoryForecasts!()})
+  }
+  const extraLeadDays = pages.includes('planning') && readers.prescriptivePolicyByLead
+    ? LEAD_TIME_COMPARE_DAYS.filter(d => d !== 14)
+    : []
+  for (const d of extraLeadDays) {
+    tasks.push({key: `prescriptivePolicy:${d}`, run: () => readers.prescriptivePolicyByLead!(d)})
+  }
+  const settled = await Promise.allSettled(tasks.map(t => t.run()))
   const got: Record<string, any> = {}, failed = new Set<string>()
-  needed.forEach((k, i) => { const s = settled[i]; if (s.status === 'fulfilled') got[k] = s.value; else failed.add(k) })
+  const extraPolicies: any[] = []
+  tasks.forEach((t, i) => {
+    const s = settled[i]
+    if (s.status === 'fulfilled') {
+      if (t.key.startsWith('prescriptivePolicy:')) extraPolicies.push(s.value)
+      else got[t.key] = s.value
+    } else {
+      failed.add(t.key)
+    }
+  })
+  got.extraPolicies = extraPolicies
   const cards = pages.map(page => {
     const miss = PLAN[page].needs.filter(k => failed.has(k))
     if (miss.length) return unavailableCard(page, `Live source unavailable: ${miss.join(', ')}`)
     let card: InsightCard
     try { card = PLAN[page].build(got, filters) }
     catch (e) { return unavailableCard(page, e instanceof Missing ? e.message : 'Source values did not support this card') }
-    if (!visualIsFinite(card.visual)) { log(`insight card ${card.id}: chart dropped (non-finite value)`); card = {...card, visual: undefined} }
+    const cleaned = sanitizeVisual(card.visual)
+    if (card.visual && !cleaned) { log(`insight card ${card.id}: chart dropped (non-finite value)`); card = {...card, visual: undefined} }
+    else if (cleaned !== card.visual) card = {...card, visual: cleaned}
     const problems = validateCard(card)
     if (problems.length) { log(`insight card ${card.id} blocked: ${problems.join('; ')}`); return unavailableCard(page, 'Card did not pass wording checks') }
     return card
