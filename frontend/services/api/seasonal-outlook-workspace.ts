@@ -1,3 +1,6 @@
+import { getJson } from './api-client'
+import { installSeasonalAnalyticalCharts } from './seasonal-analytical-charts'
+
 const installations = new WeakMap<HTMLElement, () => void>()
 
 /**
@@ -69,16 +72,40 @@ export function installSeasonalOutlookWorkspace(root: HTMLElement) {
     return button
   })
 
+  const evidenceLine = document.createElement('p')
+  evidenceLine.id = 'seasonalEvidenceLine'
+  evidenceLine.className = 'planning-meta seasonal-evidence-line'
+  evidenceLine.setAttribute('role', 'status')
+  evidenceLine.style.cssText = 'margin:0 0 var(--space-3);padding:var(--space-2) var(--space-3);border-left:3px solid var(--accent,#1e3a5f);background:var(--bg-elevated,#f0f4f8);border-radius:var(--radius-sm,6px);font-size:var(--text-sm,13px);color:var(--text-secondary,#4a6080);'
+  evidenceLine.textContent = 'Loading Track 2 literature evidence…'
+
   const hub = page.querySelector(':scope > .analytics-output-hub')
   if (hub) hub.after(tabs)
   else page.prepend(tabs)
+  tabs.after(evidenceLine)
   page.append(...panels)
+
+  const evidenceController = new AbortController()
+  void getJson<{ evidence_line_summary?: string }>('/api/planning/disease-evidence', { signal: evidenceController.signal })
+    .then((data) => {
+      if (disposed || evidenceController.signal.aborted) return
+      if (typeof data?.evidence_line_summary === 'string' && data.evidence_line_summary.trim()) {
+        evidenceLine.textContent = data.evidence_line_summary.trim()
+      } else {
+        evidenceLine.textContent = 'Literature benchmark evidence unavailable — no substitute values shown.'
+      }
+    })
+    .catch(() => {
+      if (disposed || evidenceController.signal.aborted) return
+      evidenceLine.textContent = 'Literature benchmark evidence unavailable — no substitute values shown.'
+    })
 
   const panelByName = (name: string) =>
     panels[tabSpecs.findIndex((spec) => spec.name === name)]
 
   move(surge, panelByName('preparedness'))
   move(medicineOutlook, panelByName('preparedness'))
+  const disposeCharts = installSeasonalAnalyticalCharts(panelByName('preparedness'))
   move(regionalMarket, panelByName('market'))
   move(earlyWarning, panelByName('signals'))
   if (externalHost) {
@@ -142,11 +169,14 @@ export function installSeasonalOutlookWorkspace(root: HTMLElement) {
   const dispose = () => {
     if (disposed) return
     disposed = true
+    disposeCharts()
+    evidenceController.abort()
     cancelAnimationFrame(frame)
     tabs.removeEventListener('click', click)
     tabs.removeEventListener('keydown', keydown)
     moves.forEach(({ node, marker }) => marker.replaceWith(node))
     panels.forEach((panel) => panel.remove())
+    evidenceLine.remove()
     tabs.remove()
     page.classList.remove('seasonal-workspace')
     if (installations.get(root) === dispose) installations.delete(root)

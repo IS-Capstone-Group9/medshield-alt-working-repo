@@ -7,6 +7,9 @@
 import {getJson} from './api-client'
 import {esc} from './panel-kit'
 
+export type MissMatrixPoint = {label: string; wapePct: number; missPhp: number; forecastable: boolean}
+export type LeadTimeRow = {days: number; stockPhp: number; coveredPct: number; fullyCoveredPct: number}
+
 type Visual =
   | {kind: 'stacked-split'; leftPct: number; rightPct: number; leftLabel: string; rightLabel: string; title: string}
   | {kind: 'driver-pills'; parts: Array<{label: string; value: string}>; title: string}
@@ -15,6 +18,9 @@ type Visual =
   | {kind: 'margin-bridge'; title: string; fromLabel: string; fromPct: number; mixPts: number; ratePts: number; toLabel: string; toPct: number}
   | {kind: 'range-history'; title: string; points: Array<{label: string; value: number}>; nextLabel: string; low: number; point: number; high: number}
   | {kind: 'month-strip'; title: string; months: number[]}
+  | {kind: 'miss-matrix'; title: string; points: MissMatrixPoint[]; wapeLimit: number; missMedianPhp: number}
+  | {kind: 'lead-time-compare'; title: string; rows: LeadTimeRow[]; defaultDays: number; targetPct: number}
+
 export type Decision = {text: string; light: 'green' | 'amber' | 'red'; rule: string}
 export type ModelExplanation = {name: string; how: string; why: string; read: string; defend: string}
 export type InsightCard = {
@@ -37,80 +43,127 @@ export const INSIGHT_PAGE_HOSTS: Record<string, {pageId: string; nav: string}> =
   planning: {pageId: 'page-inventory', nav: 'inventory'},
 }
 const LAYER_LABEL: Record<string, string> = {descriptive: 'What happened', diagnostic: 'Why it happened', predictive: 'What will happen', prescriptive: 'What to do'}
+const BOTTOM_INSIGHT_PAGES = new Set(['diagnostics', 'areas', 'products', 'forecast', 'planning'])
 export const UNAVAILABLE_TEXT = 'Live data unavailable — no substitute figures shown.'
 
 const CSS = `
-.ia-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4,16px);margin:var(--space-3,12px) 0}
-.ia-card{min-width:0;border:1px solid var(--border,#d8dee6);border-radius:var(--radius-card,12px);background:var(--bg-card,#fff);overflow:hidden;display:flex;flex-direction:column}
-.ia-single{margin:0 0 var(--space-4,16px)}
-.ia-head{background:#0F2A44;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.ia-step{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.75;text-transform:uppercase}
-.ia-q{flex:1 1 16rem;margin:0;font-size:15px;font-weight:700;line-height:1.35;color:#fff}
-.ia-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);white-space:nowrap}
-.ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}.ia-dots i.on{background:#7fd1a8}
-.ia-body{padding:14px 16px;display:grid;gap:10px;flex:1}
-.ia-stats{display:flex;flex-wrap:wrap;gap:10px 24px}
-.ia-stat{min-width:0;flex:1 1 9rem}.ia-stat strong{display:block;font-size:22px;color:var(--text-primary,#0f2a44);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.ia-stat span{display:block;font-size:12px;color:var(--text-secondary,#475569);line-height:1.35}
-.ia-answer{margin:0;font-size:14px;line-height:1.5;color:var(--text-primary,#0f2a44);font-weight:600}
-.ia-meaning{margin:0;font-size:13px;line-height:1.5;color:var(--text-secondary,#475569)}
-.ia-meaning b{color:var(--text-primary,#0f2a44)}
-.ia-scope{font-size:11.5px;color:var(--text-secondary,#475569);display:flex;flex-wrap:wrap;gap:4px 10px}
-.ia-scope span+span:before{content:'·';margin-right:10px}
-.ia-caveats{margin:0;padding:0;list-style:none;display:grid;gap:3px}
-.ia-caveats li{font-size:12px;color:#7a4b08;background:color-mix(in srgb,#a06a12 9%,transparent);border-radius:6px;padding:4px 8px}
-.ia-vis{display:grid;gap:4px}.ia-vis-title{font-size:11.5px;font-weight:700;color:var(--text-secondary,#475569)}
-.ia-split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e7ecf2}.ia-split span:first-child{background:#1f5f8b}.ia-split span:last-child{background:#a9c3d8}
-.ia-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--text-secondary,#475569)}
-.ia-pills{display:flex;flex-wrap:wrap;gap:6px}.ia-pills span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border,#d8dee6)}
-.ia-track{position:relative;height:22px;margin:0 6px}.ia-track:before{content:'';position:absolute;left:0;right:0;top:10px;height:3px;background:#a9c3d8;border-radius:2px}
+.ia-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0}
+.ia-card{min-width:0;border:1px solid #E2E9F1;border-radius:16px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03),0 8px 24px rgba(15,42,68,.04);overflow:hidden;display:flex;flex-direction:column}
+.ia-single{margin:0 0 20px}
+.ia-page-host[data-insight-page="diagnostics"],.ia-page-host[data-insight-page="areas"],.ia-page-host[data-insight-page="products"],.ia-page-host[data-insight-page="forecast"],.ia-page-host[data-insight-page="planning"]{order:999}
+.ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="areas"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
+.ia-head{background:#0F2A44;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
+.ia-head-main{flex:1 1 16rem;min-width:0;display:grid;gap:3px}
+.ia-step{font-size:11px;font-weight:600;letter-spacing:.07em;color:#9BB4CA;text-transform:uppercase}
+.ia-q{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:#fff}
+.ia-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto}
+.ia-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);color:#E2EEF7;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28)}.ia-dots i.on{background:#6EE7B7}
+.ia-body{padding:20px;display:grid;gap:16px;flex:1;align-content:start}
+.ia-decision{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.5;color:#0F2A44;background:#F2FAF6;border-left:3px solid #248A61}
+.ia-decision[data-light=amber]{background:#FEF8EE;border-left-color:#D9822B}.ia-decision[data-light=red]{background:#FDF3F3;border-left-color:#C53030}
+.ia-light{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px;background:#248A61}.ia-light[data-light=amber]{background:#D9822B}.ia-light[data-light=red]{background:#C53030}
+.ia-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 20px;padding:12px 0;border-top:1px solid #EEF2F6;border-bottom:1px solid #EEF2F6}
+.ia-stat{min-width:0}.ia-stat+.ia-stat{border-left:1px solid #EEF2F6;padding-left:20px}
+.ia-stat strong{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#0F2A44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ia-stat span{display:block;font-size:12px;color:#5B7083;line-height:1.4;margin-top:4px}
+.ia-copy{display:grid;gap:6px}
+.ia-answer{margin:0;font-size:13.5px;line-height:1.55;color:#0F2A44;font-weight:600}
+.ia-meaning{margin:0;font-size:13px;line-height:1.55;color:#475569}
+.ia-meaning b{color:#0F2A44;font-weight:600}
+.ia-read{margin:0;font-size:12.5px;line-height:1.5;color:#475569;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:8px;padding:8px 12px}
+.ia-read b{color:#0F2A44;font-weight:600}
+.ia-scope{font-size:11.5px;color:#64748B;display:flex;flex-wrap:wrap;gap:4px 10px}
+.ia-scope span+span:before{content:'·';margin-right:10px;color:#CBD5E1}
+.ia-caveats{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ia-caveats li{font-size:11.5px;font-weight:500;color:#854D0E;background:#FEF9EC;border:1px solid #FDE68A;border-radius:6px;padding:3px 9px}
+.ia-vis{display:grid;gap:8px}
+.ia-vis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.ia-vis-title{font-size:12.5px;font-weight:600;color:#0F2A44}
+.ia-split{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#E6ECF2}.ia-split span:first-child{background:#126DA1}.ia-split span:last-child{background:#A9C3D8}
+.ia-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#5B7083}
+.ia-pills{display:flex;flex-wrap:wrap;gap:6px}.ia-pills span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid #E2E9F1;background:#FAFBFD}
+.ia-track{position:relative;height:22px;margin:0 6px}.ia-track:before{content:'';position:absolute;left:0;right:0;top:10px;height:3px;background:#A9C3D8;border-radius:2px}
 .ia-track b{position:absolute;top:2px;width:3px;height:18px;background:#0F2A44;left:50%}
-.ia-track-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary,#475569);font-variant-numeric:tabular-nums}
-.ia-meter{position:relative;height:12px;border-radius:6px;background:#e7ecf2;overflow:visible}.ia-meter span{display:block;height:100%;border-radius:6px;background:#1f5f8b}
-.ia-meter i{position:absolute;top:-4px;width:2px;height:20px;background:#b23b3b}
-.ia-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 12px;border-top:1px solid var(--border,#e2e8f0)}
-.ia-foot details{flex:1 1 100%}.ia-foot summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent,#1f5f8b)}
-.ia-foot table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.ia-foot th,.ia-foot td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--border,#e2e8f0);vertical-align:top;overflow-wrap:anywhere}
-.ia-foot th{width:34%;color:var(--text-secondary,#475569);font-weight:600}
-.ia-btn{border:1px solid var(--accent,#1f5f8b);background:transparent;color:var(--accent,#1f5f8b);border-radius:var(--radius-control,8px);padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.ia-btn:hover{background:var(--accent,#1f5f8b);color:#fff}
-.ia-card :is(button,summary):focus-visible{outline:2px solid var(--accent,#1f5f8b);outline-offset:2px}
-.ia-unavail .ia-body{color:var(--text-secondary,#475569);font-size:13px}
-.ia-status{font-size:13px;color:var(--text-secondary,#475569);margin:8px 0}
-.ia-intro{font-size:13px;color:var(--text-secondary,#475569);margin:0 0 4px;max-width:80ch}
-.ia-decision{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:700;line-height:1.45;color:var(--text-primary,#0f2a44);background:#eef6f1;border-left:4px solid #2f7d5b}
-.ia-decision[data-light=amber]{background:#fdf5e6;border-left-color:#c27c0e}.ia-decision[data-light=red]{background:#fbeeee;border-left-color:#b23b3b}
-.ia-light{flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:4px;background:#2f7d5b}.ia-light[data-light=amber]{background:#c27c0e}.ia-light[data-light=red]{background:#b23b3b}
-.ia-strip{border:1px solid var(--border,#d8dee6);border-radius:var(--radius-card,12px);background:var(--bg-card,#fff);padding:12px 16px;margin:0 0 var(--space-4,16px)}
-.ia-strip h3{margin:0 0 8px;font-size:15px;color:var(--text-primary,#0f2a44)}
-.ia-strip ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.ia-strip li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--text-primary,#0f2a44)}
-.ia-strip li span.ia-text{flex:1 1 18rem;min-width:0}
-.ia-strip .ia-btn{padding:3px 10px;font-size:12px}
-.ia-bridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;height:92px}
+.ia-track-l{display:flex;justify-content:space-between;font-size:11.5px;color:#5B7083;font-variant-numeric:tabular-nums}
+.ia-meter{position:relative;height:10px;border-radius:999px;background:#E2E8F0;overflow:visible}.ia-meter span{display:block;height:100%;border-radius:999px;background:#126DA1;transition:width 220ms ease}
+.ia-meter i{position:absolute;top:-4px;width:2.5px;height:18px;border-radius:2px;background:#C53030}
+.ia-matrix-wrap{border:1px solid #E6ECF2;border-radius:12px;background:#fff;padding:10px}
+.ia-matrix-svg{width:100%;height:auto;display:block}
+.ia-matrix-readout{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:#334155;font-variant-numeric:tabular-nums}
+.ia-matrix-readout[data-risk=high]{background:#FEF2F2;color:#991B1B}
+.ia-matrix-readout[data-risk=forecast]{background:#EFF6FF;color:#1D4ED8}
+.ia-matrix-pt{cursor:pointer}
+.ia-lead-box{background:#F8FAFC;border:1px solid #E6ECF2;border-radius:12px;padding:14px 16px;display:grid;gap:14px}
+.ia-lead-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.ia-lead-tray{display:inline-flex;background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:3px;gap:3px}
+.ia-lead-btn{border:0;background:transparent;color:#475569;border-radius:6px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}
+.ia-lead-btn:hover{color:#0F2A44;background:#F1F5F9}
+.ia-lead-btn[aria-pressed=true]{background:#0F2A44;color:#fff}
+.ia-lead-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding-top:12px;border-top:1px solid #E6ECF2}
+.ia-lead-metric strong{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#0F2A44;font-variant-numeric:tabular-nums;line-height:1.15}
+.ia-lead-metric span{display:block;font-size:12px;color:#5B7083;margin-top:3px}
+.ia-lead-metric+.ia-lead-metric{border-left:1px solid #E6ECF2;padding-left:20px}
+.ia-lead-meter-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#475569;font-variant-numeric:tabular-nums}
+.ia-lead-meter-head strong{color:#0F2A44}
+.ia-lead-note{margin:0;font-size:11.5px;color:#64748B;padding-top:10px;border-top:1px solid #E6ECF2}
+.ia-model-bar{padding:10px 20px 0;background:#FAFBFD;border-top:1px solid #EEF2F6}
+.ia-model summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
+.ia-model summary:hover{color:#0F2A44}
+.ia-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 20px 12px;background:#FAFBFD}
+.ia-foot details{flex:1 1 12rem;min-width:0;max-width:100%}.ia-foot summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
+.ia-foot summary:hover{color:#0F2A44}
+.ia-foot table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.ia-foot th,.ia-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #EEF2F6;vertical-align:top;overflow-wrap:anywhere}
+.ia-foot th{width:36%;color:#5B7083;font-weight:600}
+.ia-model dl{margin:8px 0 4px;display:grid;gap:6px;background:#fff;border:1px solid #E2E9F1;border-radius:8px;padding:10px 12px}
+.ia-model dt{font-size:11px;font-weight:700;color:#5B7083;text-transform:uppercase;letter-spacing:.04em}
+.ia-model dd{margin:0;font-size:12.5px;line-height:1.5;color:#0F2A44}
+.ia-btn{border:1px solid #CBD5E1;background:#fff;color:#0F2A44;border-radius:8px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+.ia-btn:hover{background:#0F2A44;border-color:#0F2A44;color:#fff}
+.ia-card :is(button,summary):focus-visible{outline:2px solid #126DA1;outline-offset:2px}
+.ia-unavail .ia-body{color:#5B7083;font-size:13px}
+.ia-status{font-size:13px;color:#5B7083;margin:8px 0}
+.ia-intro{font-size:12.5px;color:#5B7083;margin:0 0 4px;max-width:78ch;line-height:1.5}
+.ia-strip{border:1px solid #E2E9F1;border-radius:14px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03);padding:14px 20px;margin:0 0 16px}
+.ia-strip h3{margin:0 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B7083}
+.ia-strip ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ia-strip li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:#0F2A44;padding-top:8px;border-top:1px solid #F1F5F9}
+.ia-strip li:first-child{padding-top:0;border-top:0}
+.ia-strip li span.ia-text{flex:1 1 16rem;min-width:0;font-weight:500}
+.ia-strip .ia-light{margin-top:0}
+.ia-strip .ia-btn{padding:4px 11px;font-size:12px}
+.ia-bridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:94px;padding-top:4px}
 .ia-bridge div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
-.ia-bridge i{display:block;border-radius:3px 3px 0 0;background:#1f5f8b}.ia-bridge i.neg{background:#b23b3b}.ia-bridge i.pos{background:#2f7d5b}
-.ia-bridge span{font-size:11px;color:var(--text-secondary,#475569);text-align:center;margin-top:3px;overflow-wrap:anywhere}
-.ia-bridge b{font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums}
+.ia-bridge i{display:block;border-radius:4px 4px 0 0;background:#126DA1}.ia-bridge i.neg{background:#C53030}.ia-bridge i.pos{background:#248A61}
+.ia-bridge span{font-size:11px;color:#5B7083;text-align:center;margin-top:4px;overflow-wrap:anywhere}
+.ia-bridge b{font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums;color:#0F2A44}
 .ia-hist{position:relative;height:96px;display:grid;gap:6px;align-items:end}
 .ia-hist div{position:relative;height:100%;min-width:0}
-.ia-hist .dot{position:absolute;left:50%;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:#1f5f8b}
-.ia-hist .band{position:absolute;left:15%;right:15%;background:color-mix(in srgb,#1f5f8b 22%,transparent);border-radius:4px}
-.ia-hist .mid{position:absolute;left:10%;right:10%;height:3px;margin-bottom:-1px;background:#0F2A44}
-.ia-hist-l{display:grid;gap:6px;font-size:11px;color:var(--text-secondary,#475569);text-align:center;font-variant-numeric:tabular-nums}
-.ia-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
-.ia-months span{font-size:10.5px;text-align:center;padding:6px 0;border-radius:4px;background:#e7ecf2;color:var(--text-secondary,#475569);overflow:hidden}
-.ia-months span.on{background:#c27c0e;color:#fff;font-weight:700}
-.ia-read{margin:0;font-size:13px;line-height:1.5;color:var(--text-primary,#0f2a44);background:#f1f5f9;border-radius:6px;padding:6px 10px}
-.ia-model{border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:2px 10px}
-.ia-model summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent,#1f5f8b);padding:6px 0}
-.ia-model dl{margin:0 0 8px;display:grid;gap:6px}.ia-model dt{font-size:11.5px;font-weight:700;color:var(--text-secondary,#475569);text-transform:uppercase;letter-spacing:.03em}
-.ia-model dd{margin:0;font-size:13px;line-height:1.5;color:var(--text-primary,#0f2a44)}
-@media(max-width:960px){.ia-board{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.ia-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:520px){.ia-stat strong{font-size:19px}.ia-head{padding:10px 12px}.ia-body{padding:12px}.ia-foot{padding:8px 12px 12px}}`
+.ia-hist .dot{position:absolute;left:50%;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:#126DA1;border:2px solid #fff;box-shadow:0 0 0 1px #126DA1}
+.ia-hist .band{position:absolute;left:16%;right:16%;background:color-mix(in srgb,#126DA1 20%,transparent);border-radius:6px}
+.ia-hist .mid{position:absolute;left:12%;right:12%;height:3px;margin-bottom:-1px;background:#0F2A44;border-radius:2px}
+.ia-hist-l{display:grid;gap:6px;font-size:11px;color:#5B7083;text-align:center;font-variant-numeric:tabular-nums}
+.ia-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.ia-months span{font-size:11px;text-align:center;padding:7px 0;border-radius:6px;background:#EEF2F6;color:#5B7083;overflow:hidden;font-weight:500}
+.ia-months span.on{background:#D9822B;color:#fff;font-weight:700}
+@media(max-width:1040px){.ia-board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .ia-head{padding:12px 14px}.ia-body{padding:14px;gap:12px}.ia-foot{padding:10px 14px}
+  .ia-stat strong,.ia-lead-metric strong{font-size:21px}
+  .ia-stat+.ia-stat,.ia-lead-metric+.ia-lead-metric{border-left:0;padding-left:0}
+  .ia-stats,.ia-lead-metrics{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ia-months{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+`
 
 const pct = (n: number) => `${Math.max(0, Math.min(100, Number.isFinite(n) ? n : 0)).toFixed(1)}%`
+const fmtPeso = (value: number): string => {
+  const a = Math.abs(value), sign = value < 0 ? '−' : ''
+  if (a >= 1e9) return `${sign}₱${(a / 1e9).toFixed(2)}B`
+  if (a >= 1e6) return `${sign}₱${(a / 1e6).toFixed(1)}M`
+  if (a >= 1e3) return `${sign}₱${(a / 1e3).toFixed(1)}k`
+  return `${sign}₱${a.toFixed(0)}`
+}
 
 /** Only draw a known chart kind whose numbers are all finite; otherwise draw nothing (never "NaN%"). */
 export function visualIsDrawable(v: Visual): boolean {
@@ -123,17 +176,113 @@ export function visualIsDrawable(v: Visual): boolean {
     case 'month-strip': return Array.isArray(v.months) && ok(...v.months)
     case 'driver-pills': return Array.isArray(v.parts)
     case 'range-track': return typeof v.low === 'string' && typeof v.high === 'string'
+    case 'miss-matrix':
+      return Array.isArray(v.points) && v.points.length >= 3 && ok(v.wapeLimit, v.missMedianPhp)
+        && v.points.every(p => p && typeof p.label === 'string' && ok(p.wapePct, p.missPhp))
+    case 'lead-time-compare':
+      return Array.isArray(v.rows) && v.rows.length >= 2 && ok(v.defaultDays, v.targetPct)
+        && v.rows.every(r => r && ok(r.days, r.stockPhp, r.coveredPct, r.fullyCoveredPct))
     default: return false
   }
 }
 
+function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
+  const W = 500, H = 228, L = 54, R = 486, T = 14, B = 186
+  const plotW = R - L, plotH = B - T
+  const maxWape = Math.max(100, Math.ceil(Math.max(...v.points.map(p => p.wapePct), v.wapeLimit) / 10) * 10)
+  const maxMiss = Math.max(...v.points.map(p => p.missPhp), v.missMedianPhp, 1) * 1.18
+  const xOf = (w: number) => L + (Math.max(0, Math.min(maxWape, w)) / maxWape) * plotW
+  const yOf = (m: number) => B - (Math.max(0, Math.min(maxMiss, m)) / maxMiss) * plotH
+  const sx = xOf(v.wapeLimit), sy = yOf(v.missMedianPhp)
+  const costliest = [...v.points].sort((a, b) => b.missPhp - a.missPhp)[0]
+  const costliestRisk = !costliest.forecastable ? 'high' : 'forecast'
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => ({val: Math.round(maxWape * f), x: L + plotW * f}))
+
+  const dots = v.points.map(p => {
+    const cx = xOf(p.wapePct), cy = yOf(p.missPhp)
+    const isCostly = p.missPhp >= v.missMedianPhp
+    const isHighRisk = isCostly && !p.forecastable
+    const fill = isHighRisk ? '#C53030' : isCostly ? '#126DA1' : '#64748B'
+    const risk = isHighRisk ? 'high' : isCostly ? 'forecast' : 'low'
+    const tip = `${p.label}: off by ${fmtPeso(p.missPhp)}/month (${Math.round(p.wapePct)}% average miss)`
+    const alignRight = cx > R - 95
+    const lx = alignRight ? cx - 9 : cx + 9
+    const anchor = alignRight ? 'end' : 'start'
+    const isTop = p.label === costliest.label
+    return `<g class="ia-matrix-pt" data-miss-point data-label="${esc(p.label)}" data-tip="${esc(tip)}" data-risk="${risk}">
+      ${isTop ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="${fill}" fill-opacity="0.15"></circle>` : ''}
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isTop ? '6' : '4.8'}" fill="${fill}" stroke="#fff" stroke-width="1.8"><title>${esc(tip)}</title></circle>
+      <text x="${lx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="${isTop ? '700' : '500'}" fill="${isTop ? '#0F2A44' : '#334155'}">${esc(p.label)}</text>
+    </g>`
+  }).join('')
+
+  return `<div class="ia-vis" data-miss-matrix>
+    <div class="ia-vis-head">
+      <div class="ia-vis-title">${esc(v.title)}</div>
+      <span class="ia-matrix-readout" data-miss-readout data-risk="${costliestRisk}">${esc(`${costliest.label}: off by ${fmtPeso(costliest.missPhp)}/month (${Math.round(costliest.wapePct)}% average miss)`)}</span>
+    </div>
+    <div class="ia-matrix-wrap">
+      <svg class="ia-matrix-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Category forecast miss matrix: ${v.points.length} categories split at ${v.wapeLimit}% average miss and ${fmtPeso(v.missMedianPhp)} monthly median`)}">
+        <rect x="${L}" y="${T}" width="${(sx - L).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#F2F8FD" />
+        <rect x="${sx.toFixed(1)}" y="${T}" width="${(R - sx).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#FFF5F5" />
+        <rect x="${L}" y="${sy.toFixed(1)}" width="${(sx - L).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
+        <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${(R - sx).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
+        <rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" fill="none" stroke="#E2E8F0" stroke-width="1" />
+        <line x1="${sx.toFixed(1)}" y1="${T}" x2="${sx.toFixed(1)}" y2="${B}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
+        <line x1="${L}" y1="${sy.toFixed(1)}" x2="${R}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
+        <text x="${L + 8}" y="${T + 14}" font-size="10" font-weight="600" fill="#1D5E8A">Costly but predictable — forecast</text>
+        <text x="${R - 8}" y="${T + 14}" text-anchor="end" font-size="10" font-weight="600" fill="#B91C1C">Costly and unpredictable — hold cash buffer</text>
+        <text x="${L + 8}" y="${B - 8}" font-size="10" font-weight="500" fill="#64748B">Predictable and cheap</text>
+        <text x="${R - 8}" y="${B - 8}" text-anchor="end" font-size="10" font-weight="500" fill="#64748B">Unpredictable but cheap — low priority</text>
+        <text x="${L + 6}" y="${(sy - 5).toFixed(1)}" font-size="9.5" fill="#64748B">Median ${esc(fmtPeso(v.missMedianPhp))}</text>
+        ${ticks.map(t => `<text x="${t.x.toFixed(1)}" y="${B + 15}" text-anchor="middle" font-size="10" fill="#64748B">${t.val}%</text>`).join('')}
+        <text x="${((L + R) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">Average miss (%)</text>
+        <text x="15" y="${((T + B) / 2).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" transform="rotate(-90 15 ${((T + B) / 2).toFixed(1)})">Average miss per month (₱)</text>
+        ${dots}
+      </svg>
+    </div>
+  </div>`
+}
+
+function leadTimeCompareHtml(v: Extract<Visual, {kind: 'lead-time-compare'}>): string {
+  const active = v.rows.find(r => r.days === v.defaultDays) ?? v.rows[0]
+  const btns = v.rows.map(r => {
+    const on = r.days === active.days
+    return `<button type="button" class="ia-lead-btn" data-lead-btn="${r.days}" data-stock="${esc(fmtPeso(r.stockPhp))}" data-covered="${r.coveredPct.toFixed(1)}%" data-full="${r.fullyCoveredPct.toFixed(1)}" aria-pressed="${on ? 'true' : 'false'}">${r.days} days</button>`
+  }).join('')
+  return `<div class="ia-vis" data-lead-compare>
+    <div class="ia-lead-box">
+      <div class="ia-lead-top">
+        <div class="ia-vis-title">Supplier delivery lead time</div>
+        <div class="ia-lead-tray" role="group" aria-label="Supplier delivery lead time">${btns}</div>
+      </div>
+      <div class="ia-lead-metrics">
+        <div class="ia-lead-metric"><strong data-lead-stock>${esc(fmtPeso(active.stockPhp))}</strong><span>Stock to hold (sales value)</span></div>
+        <div class="ia-lead-metric"><strong data-lead-covered>${active.coveredPct.toFixed(1)}%</strong><span>Demand covered (past months)</span></div>
+      </div>
+      <div class="ia-vis">
+        <div class="ia-lead-meter-head">
+          <span>Months fully covered</span>
+          <span><strong data-lead-full>${active.fullyCoveredPct.toFixed(1)}%</strong> · target ${Math.round(v.targetPct)}%</span>
+        </div>
+        <div class="ia-meter" role="img" aria-label="${esc(`${Math.round(active.fullyCoveredPct)}% against a ${Math.round(v.targetPct)}% target`)}">
+          <span data-lead-fill style="width:${pct(active.fullyCoveredPct)}"></span>
+          <i style="left:${pct(v.targetPct)}"></i>
+        </div>
+      </div>
+      <p class="ia-lead-note">Lead time to be confirmed with the client.</p>
+    </div>
+  </div>`
+}
+
 function visualHtml(v: Visual | undefined): string {
   if (!v || !visualIsDrawable(v)) return ''
+  if (v.kind === 'miss-matrix') return missMatrixHtml(v)
+  if (v.kind === 'lead-time-compare') return leadTimeCompareHtml(v)
   const title = `<div class="ia-vis-title">${esc(v.title)}</div>`
   if (v.kind === 'stacked-split') return `<div class="ia-vis">${title}<div class="ia-split" role="img" aria-label="${esc(`${v.leftLabel} ${Math.round(v.leftPct)}%, ${v.rightLabel} ${Math.round(v.rightPct)}%`)}"><span style="width:${pct(v.leftPct)}"></span><span style="width:${pct(v.rightPct)}"></span></div>
     <div class="ia-legend"><span>■ ${esc(v.leftLabel)} ${Math.round(v.leftPct)}%</span><span style="color:#5d84a3">■ ${esc(v.rightLabel)} ${Math.round(v.rightPct)}%</span></div></div>`
   if (v.kind === 'margin-bridge') {
-    // Floating-step bars: start margin, mix step, price/cost step, end margin. Heights scale to the largest level.
     const top = Math.max(v.fromPct, v.toPct, v.fromPct + v.mixPts, 1)
     const h = (n: number) => `${Math.max(2, 100 * Math.abs(n) / top).toFixed(1)}%`
     const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
@@ -158,14 +307,13 @@ function visualHtml(v: Visual | undefined): string {
   if (v.kind === 'driver-pills') return `<div class="ia-vis">${title}<div class="ia-pills">${v.parts.map(p => `<span>${esc(p.label)}: <b>${esc(p.value)}</b></span>`).join('')}</div></div>`
   if (v.kind === 'range-track') return `<div class="ia-vis">${title}<div class="ia-track" role="img" aria-label="${esc(`Likely between ${v.low} and ${v.high}, middle ${v.point}`)}"><b></b></div><div class="ia-track-l"><span>${esc(v.low)}</span><strong>${esc(v.point)}</strong><span>${esc(v.high)}</span></div></div>`
   return `<div class="ia-vis">${title}<div class="ia-meter" role="img" aria-label="${esc(`${Math.round(v.valuePct)}% against a ${Math.round(v.targetPct)}% reference`)}"><span style="width:${pct(v.valuePct)}"></span><i style="left:${pct(v.targetPct)}"></i></div>
-    <div class="ia-legend"><span>${Math.round(v.valuePct)}%</span><span style="color:#b23b3b">| reference ${Math.round(v.targetPct)}%</span></div></div>`
+    <div class="ia-legend"><span>${Math.round(v.valuePct)}%</span><span style="color:#C53030">| reference ${Math.round(v.targetPct)}%</span></div></div>`
 }
 
-function modelHtml(m: ModelExplanation | undefined): string {
+function modelDetailsHtml(m: ModelExplanation | undefined): string {
   if (!m) return ''
-  return `<p class="ia-read" data-insight-read><b>How to read it:</b> ${esc(m.read)}</p>
-    <details class="ia-model" data-insight-model><summary>How this answer was made ▸ ${esc(m.name)}</summary><dl>
-      <dt>How it works</dt><dd>${esc(m.how)}</dd><dt>Why this method</dt><dd>${esc(m.why)}</dd><dt>Evidence to defend it</dt><dd>${esc(m.defend)}</dd></dl></details>`
+  return `<details class="ia-model" data-insight-model><summary>How this answer was made ▸ ${esc(m.name)}</summary><dl>
+    <dt>How it works</dt><dd>${esc(m.how)}</dd><dt>Why this method</dt><dd>${esc(m.why)}</dd><dt>Evidence to defend it</dt><dd>${esc(m.defend)}</dd></dl></details>`
 }
 
 const LIGHT_WORD: Record<string, string> = {green: 'On track', amber: 'Needs attention', red: 'Act now'}
@@ -184,23 +332,38 @@ export function decisionStripHtml(cards: InsightCard[]): string {
 }
 
 export function cardHtml(c: InsightCard, single = false): string {
-  const head = (extra: string) => `<header class="ia-head"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><h3 class="ia-q">${esc(c.question)}</h3>${extra}</header>`
+  const head = (extra: string) => `<header class="ia-head"><div class="ia-head-main"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><h3 class="ia-q">${esc(c.question)}</h3></div><div class="ia-tags">${extra}</div></header>`
   if (c.status !== 'ok') return `<article class="ia-card ia-unavail${single ? ' ia-single' : ''}" data-insight-card="${esc(c.id)}" data-insight-status="unavailable">
     ${head('<span class="ia-badge">Unavailable</span>')}<div class="ia-body"><p role="status">${esc(UNAVAILABLE_TEXT)}</p></div>
     <div class="ia-foot"><button type="button" class="ia-btn" data-insight-retry>Retry</button></div></article>`
   const dots = Math.max(0, Math.min(4, c.confidence?.dots ?? 0))
-  const conf = `<span class="ia-badge" title="${esc(c.confidence?.phrase ?? '')}"><span class="ia-dots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= dots ? 'on' : ''}"></i>`).join('')}</span> <span class="sr-only">Confidence ${dots} of 4:</span> ${esc(c.confidence?.phrase ?? '')}</span>`
-  const tags = `<span class="ia-badge" data-insight-evidence>${esc(c.evidenceType)}</span>${c.retrospective ? '<span class="ia-badge" data-insight-retro>Tested on past data</span>' : ''}${conf}`
+  const conf = `<span class="ia-badge" title="${esc(c.confidence?.phrase ?? '')}"><span class="ia-dots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= dots ? 'on' : ''}"></i>`).join('')}</span> <span class="sr-only">Confidence ${dots} of 4:</span> ${esc(c.evidenceType)}</span>`
+  const retro = c.retrospective ? '<span class="ia-badge" data-insight-retro>Tested on past data</span>' : ''
+  const tags = `<span class="sr-only" data-insight-evidence>${esc(c.evidenceType)}</span>${retro}${conf}`
   const scope = c.scope ? `<div class="ia-scope" data-insight-scope><span>${esc(c.scope.period)}</span><span>${esc(c.scope.population)}</span>${c.scope.denominator ? `<span>${esc(c.scope.denominator)}</span>` : ''}</div>` : ''
-  const stats = (c.stats ?? []).map(s => `<div class="ia-stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')
+  const stats = c.visual?.kind === 'lead-time-compare' ? '' : `<div class="ia-stats">${(c.stats ?? []).map(s => `<div class="ia-stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}</div>`
+  const readNote = c.model ? `<p class="ia-read" data-insight-read><b>How to read it:</b> ${esc(c.model.read)}</p>` : ''
   const caveats = c.caveats.length ? `<ul class="ia-caveats" data-insight-caveats>${c.caveats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
   const details = (c.details ?? []).map(d => `<tr><th scope="row">${esc(d.label)}</th><td>${esc(d.value)}</td></tr>`).join('')
   return `<article class="ia-card${single ? ' ia-single' : ''}" data-insight-card="${esc(c.id)}" data-insight-status="ok">
     ${head(tags)}
-    <div class="ia-body">${decisionHtml(c.decision)}<div class="ia-stats">${stats}</div>${visualHtml(c.visual)}
-      <p class="ia-answer">${esc(c.answer ?? '')}</p><p class="ia-meaning"><b>What it means:</b> ${esc(c.meaning ?? '')}</p>${modelHtml(c.model)}${scope}${caveats}</div>
-    <div class="ia-foot"><details><summary>Details ▸</summary><table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
-      ${single ? '' : `<button type="button" class="ia-btn" data-insight-goto="${esc(c.action.targetPage)}">${esc(c.action.label)} →</button>`}</div></article>`
+    <div class="ia-body">
+      ${decisionHtml(c.decision)}
+      ${stats}
+      ${visualHtml(c.visual)}
+      <div class="ia-copy">
+        <p class="ia-answer">${esc(c.answer ?? '')}</p>
+        <p class="ia-meaning"><b>What it means:</b> ${esc(c.meaning ?? '')}</p>
+      </div>
+      ${readNote}
+      ${scope}
+      ${caveats}
+    </div>
+    ${c.model ? `<div class="ia-model-bar">${modelDetailsHtml(c.model)}</div>` : ''}
+    <div class="ia-foot">
+      <details><summary>Details ▸</summary><table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
+      ${single ? '' : `<button type="button" class="ia-btn" data-insight-goto="${esc(c.action.targetPage)}">${esc(c.action.label)} →</button>`}
+    </div></article>`
 }
 
 const readYear = (root: HTMLElement, id: string) => {
@@ -230,7 +393,7 @@ export function installInsightCards(root: HTMLElement): () => void {
   const render = (slot: Slot, cards: InsightCard[]) => {
     slot.host.innerHTML = slot.single
       ? cards.map(c => cardHtml(c, true)).join('')
-      : `${decisionStripHtml(cards)}<p class="ia-intro">Seven business questions answered from live sales data. Each card starts with the decision, then shows its period, what is counted, how sure we are, and its limits. Green = on track, amber = needs attention, red = act now.</p><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
+      : `${decisionStripHtml(cards)}<p class="ia-intro">Seven business questions answered from live sales data. Each card leads with the action, key numbers, and visual, with method details in the footer.</p><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
   }
   const failAll = (slot: Slot) => {
     const pages = slot.single ? [slot.page] : Object.keys(INSIGHT_PAGE_HOSTS)
@@ -257,8 +420,10 @@ export function installInsightCards(root: HTMLElement): () => void {
   const place = (slot: Slot) => {
     const target = slot.target()
     if (!target) return false
-    if (slot.single) { if (target.firstElementChild !== slot.host) target.prepend(slot.host) }
-    else if (slot.host.parentElement !== target) target.append(slot.host)
+    if (slot.single) {
+      if (BOTTOM_INSIGHT_PAGES.has(slot.page)) { if (target.lastElementChild !== slot.host) target.append(slot.host) }
+      else if (target.firstElementChild !== slot.host) target.prepend(slot.host)
+    } else if (slot.host.parentElement !== target) target.append(slot.host)
     return true
   }
   const isVisible = (slot: Slot) => {
@@ -278,8 +443,40 @@ export function installInsightCards(root: HTMLElement): () => void {
     slots.push({page, host, target: () => root.querySelector<HTMLElement>('#' + pageId), single: true, controller: null, loadedKey: null})
   }
 
+  const updateMissReadout = (pt: Element | null) => {
+    if (!pt) return
+    const box = pt.closest('[data-miss-matrix]')
+    const readout = box?.querySelector<HTMLElement>('[data-miss-readout]')
+    const tip = pt.getAttribute('data-tip')
+    const risk = pt.getAttribute('data-risk')
+    if (readout && tip) {
+      readout.textContent = tip
+      if (risk) readout.dataset.risk = risk
+    }
+  }
+
   const onClick = (event: Event) => {
     const el = event.target as HTMLElement
+    // Client-side lead-time what-if toggle (no refetch).
+    const leadBtn = el.closest?.<HTMLButtonElement>('[data-lead-btn]')
+    if (leadBtn) {
+      const box = leadBtn.closest<HTMLElement>('[data-lead-compare]')
+      if (box) {
+        box.querySelectorAll<HTMLButtonElement>('[data-lead-btn]').forEach(b => b.setAttribute('aria-pressed', String(b === leadBtn)))
+        const stockEl = box.querySelector<HTMLElement>('[data-lead-stock]')
+        const covEl = box.querySelector<HTMLElement>('[data-lead-covered]')
+        const fullEl = box.querySelector<HTMLElement>('[data-lead-full]')
+        const fillEl = box.querySelector<HTMLElement>('[data-lead-fill]')
+        const fullVal = Number(leadBtn.dataset.full ?? '0')
+        if (stockEl && leadBtn.dataset.stock) stockEl.textContent = leadBtn.dataset.stock
+        if (covEl && leadBtn.dataset.covered) covEl.textContent = leadBtn.dataset.covered
+        if (fullEl && Number.isFinite(fullVal)) fullEl.textContent = `${fullVal.toFixed(1)}%`
+        if (fillEl && Number.isFinite(fullVal)) fillEl.style.width = pct(fullVal)
+      }
+      return
+    }
+    const missPt = el.closest?.('[data-miss-point]')
+    if (missPt) { updateMissReadout(missPt); return }
     const go = el.closest?.<HTMLElement>('[data-insight-goto]')
     if (go) {
       const nav = INSIGHT_PAGE_HOSTS[go.dataset.insightGoto ?? '']?.nav
@@ -288,22 +485,32 @@ export function installInsightCards(root: HTMLElement): () => void {
       return
     }
     if (el.closest?.('[data-insight-retry]')) { const slot = slots.find(s => s.host.contains(el)); if (slot) void load(slot, true); return }
+    if (el.closest?.('[data-insight-card]')) return
     // Page navigation (sidebar, tabs): let the page switch first, then load what became visible.
     window.setTimeout(() => refreshVisible(), 0)
+  }
+  const onPointerOver = (event: Event) => {
+    const pt = (event.target as Element | null)?.closest?.('[data-miss-point]') ?? null
+    if (pt) updateMissReadout(pt)
   }
   const onChange = (event: Event) => {
     const id = (event.target as HTMLElement)?.id
     if (id === 'topbarYearSelect' || id === 'yoyBaseYearSelect' || id === 'yoyTargetYearSelect') refreshVisible()
   }
-  const onKey = (event: KeyboardEvent) => { if (event.key === 'Enter' || event.key === ' ') window.setTimeout(() => refreshVisible(), 0) }
+  const onKey = (event: KeyboardEvent) => {
+    if ((event.target as Element | null)?.closest?.('[data-insight-card]')) return
+    if (event.key === 'Enter' || event.key === ' ') window.setTimeout(() => refreshVisible(), 0)
+  }
   const onOverviewTab = () => refreshVisible()
-  root.addEventListener('click', onClick); root.addEventListener('change', onChange); root.addEventListener('keydown', onKey)
+  root.addEventListener('click', onClick); root.addEventListener('pointerover', onPointerOver)
+  root.addEventListener('change', onChange); root.addEventListener('keydown', onKey)
   window.addEventListener('medshield:overview-tab', onOverviewTab)
   refreshVisible()
 
   return () => {
     disposed = true
-    root.removeEventListener('click', onClick); root.removeEventListener('change', onChange); root.removeEventListener('keydown', onKey)
+    root.removeEventListener('click', onClick); root.removeEventListener('pointerover', onPointerOver)
+    root.removeEventListener('change', onChange); root.removeEventListener('keydown', onKey)
     window.removeEventListener('medshield:overview-tab', onOverviewTab)
     for (const s of slots) { s.controller?.abort(); s.host.remove() }
   }

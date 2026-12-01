@@ -258,7 +258,9 @@ fact 19 and its 72 STL months. Local CSV review remains unpublished and all
 category/SKU/unit/forecast approval coverage is zero. A populated proposal file
 does not establish classification accuracy or an eligible quantity series.
 
-Report net sales ₱626,946,741.81, gross margin amount ₱288,487,498.72 and weighted
+*Superseded (1 Dec 2026 note): these 7 October figures come from the earlier extract. The current control is
+₱638,015,351.53 eligible net sales and 59.03% margin on ₱566,954,921.92 margin-eligible sales; see
+[OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md).* Report net sales ₱626,946,741.81, gross margin amount ₱288,487,498.72 and weighted
 margin 60.262177% on the same margin-eligible revenue population ₱478,720,670.03.
 Keep signed negative adjustments separate from positive sales, disclose the
 98/108 observed-month coverage and 47.73% adjusted-source net-sales share, and

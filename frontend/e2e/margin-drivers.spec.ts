@@ -26,8 +26,7 @@ async function openRevenue(page: Page) {
 async function openGrowth(page: Page) {
   await expect(page.locator('#mdMarginDrivers')).toBeHidden()
   await page.getByRole('tab', { name: 'Growth & margin', exact: true }).click()
-  await expect(page.locator('#growthMarginMore')).not.toHaveAttribute('open')
-  await page.locator('#growthMarginMore > summary').press('Enter')
+  await expect(page.locator('#growthMarginMore')).toHaveCount(0)
   await expect(page.locator('#mdMarginDrivers')).toBeVisible()
 }
 

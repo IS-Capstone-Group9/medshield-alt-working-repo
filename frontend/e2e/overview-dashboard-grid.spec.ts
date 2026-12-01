@@ -80,7 +80,7 @@ test('switching intervals keeps scope and supporting sections visible without du
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
   await expect(page.locator('#mgmtSummary')).toBeVisible()
   await page.locator('#ovmInterval [data-g="monthly"]').click()
-  expect((await chart(page)).type).toBe('line') // long monthly ranges draw a line since update_13
+  expect((await chart(page)).type).toBe('bar')
   await expect(page.locator('#ovmHistory')).toHaveJSProperty('tagName', 'SECTION')
   await expect(page.locator('#mgmtSummary')).toBeVisible()
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()

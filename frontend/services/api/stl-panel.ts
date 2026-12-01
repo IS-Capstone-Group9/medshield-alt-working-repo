@@ -183,10 +183,7 @@ export function installStlPanel(root: HTMLElement): () => void {
         available.textContent = 'Latest analyzed month: ' + month(view.latest.period, true) + '. Choose any analyzed month to review its sales records.'
         residual.append(available)
         explain(monthSelect.value)
-        const detail = document.createElement('details'); detail.id = 'stlResidualDetail'
-        const summary = document.createElement('summary'); summary.textContent = 'See unusual differences over time'
-        detail.append(summary); residual.append(detail); section.append(residual); target = detail
-        detail.addEventListener('toggle', () => { if (detail.open) charts.forEach(chart => chart.resize()) })
+        section.append(residual); target = residual
       }
       const wrap = document.createElement('div'); wrap.className = 'chart-wrap stl-component-wrap'
       const componentCanvas = document.createElement('canvas'); componentCanvas.id = key === 'seasonal' ? 'stlSeasonalChart' : 'stlResidualChart'; componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + ' over the full qualifying history; zero means no contribution; exact values in the component table')

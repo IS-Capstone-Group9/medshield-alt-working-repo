@@ -253,12 +253,7 @@ export function installDashboardEnhancements(
       } catch(error) {
         if(root.isConnected&&financialSelectionIsCurrent(selection)&&JSON.stringify(salesState)===fingerprint) {
           const status=root.querySelector('#salesDataStatus')
-          if (status && error instanceof ApiRequestError && error.code === 'MFA_REQUIRED') {
-            const link = document.createElement('a')
-            link.href = '/security/mfa'
-            link.textContent = 'Verify your authenticator'
-            status.replaceChildren(link, ' and retry the export.')
-          } else if (status) {
+          if (status) {
             status.textContent = error instanceof Error ? error.message : 'Financial export unavailable.'
           }
         }

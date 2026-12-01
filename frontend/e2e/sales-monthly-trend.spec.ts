@@ -45,8 +45,7 @@ for (const interval of ['monthly', 'yearly']) for (const width of [1440, 390, 32
       await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveAttribute('data-m', measure)
       const sales = await chart(page, 'salesMonthlyChart')
       expect(sales.type).toBe('bar')
-      // The yearly and 33-month views both use a line for the recorded trend.
-      expect(sales.datasets[0].type).toBe('line')
+      expect(sales.datasets[0].type).toBe(interval === 'yearly' ? 'line' : 'bar')
       expect(sales.datasets[0].data).toHaveLength(interval === 'yearly' ? 3 : 33)
       expect(sales.ticks.filter(Boolean).every((label: string) => /^\d{4}( YTD)?$/.test(label))).toBe(true)
       if (interval === 'yearly') expect(sales.datasets[0].data).toEqual(

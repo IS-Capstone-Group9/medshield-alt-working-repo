@@ -140,12 +140,16 @@ test('long history keeps every month with year-only labels and no prior-year lin
   await open(page, 1440, 'all')
   await expect(page.locator('#overviewMonthly')).toBeVisible()
   const d = await chartData(page)
-  expect(d.labels.length).toBe(33); expect(d.datasets.map((set: { label: string }) => set.label)).toEqual(['Current'])
+  expect(d.labels.length).toBe(33); expect(d.datasets.map((set: { label: string }) => set.label)).toEqual(['Current', 'Estimated gap (not recorded)'])
+  const est = d.datasets.find((set: { label: string }) => set.label === 'Estimated gap (not recorded)')!
+  expect(est.data[27]).toBe(6 * M) // Apr 2026 interpolated between Mar 2026 (0) and May 2026 (12M)
+  expect(est.data[26]).toBeNull(); expect(est.data[28]).toBeNull()
   const shown = d.ticks.filter(Boolean); expect(shown.length).toBeGreaterThan(0)
   expect(shown.every((label: unknown) => /^\d{4}$/.test(String(label)))).toBe(true) // only years label a long axis
   expect(d.xTitle).toContain('Year')
   await expect(page.locator('#ovmHits .ovm-hit')).toHaveCount(33)
   await expect(page.locator('#ovmLegend')).not.toContainText('Prior-year')
+  await expect(page.locator('#ovmLegend')).toContainText('Estimated gap (not recorded · excluded from totals)')
   // nothing recorded: short unavailable state, no chart and no invented figures
   await page.evaluate(() => {
     const app = window as any

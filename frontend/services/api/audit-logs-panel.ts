@@ -387,17 +387,8 @@ export function installAuditLogsPanel(root: HTMLElement): () => void {
       if (error instanceof ApiRequestError && error.status === 403) {
         if (badge) badge.dataset.state = 'warn'
         if (countText) countText.textContent = 'Restricted'
-        if (error.code === 'MFA_REQUIRED') {
-          updateKpis([], 'Authenticator verification required')
-          showState('restricted', 'Verify your authenticator to view audit logs.')
-          const link = document.createElement('a')
-          link.href = '/security/mfa'
-          link.textContent = 'Verify your authenticator'
-          stateBox?.append(' ', link)
-          return
-        }
-        updateKpis([], 'Admin or Manager role required')
-        showState('restricted', 'Access restricted: Admin or Manager role is required to view Supabase audit logs.')
+        updateKpis([], 'Admin or COO role required')
+        showState('restricted', 'Access restricted: Admin or COO role is required to view Supabase audit logs.')
         return
       }
       if (badge) badge.dataset.state = 'unavailable'

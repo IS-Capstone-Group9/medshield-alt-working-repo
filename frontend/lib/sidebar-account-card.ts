@@ -4,7 +4,7 @@ const SIDEBAR_ACCOUNT_CARD_MARKUP = `
   <div class="sidebar-account-card" data-testid="sidebar-account-card" role="group" aria-label="Signed-in MedShield account">
     <div class="sidebar-account-mark" aria-hidden="true">MS</div>
     <div class="sidebar-account-content">
-      <div class="sidebar-account-kicker">Workspace access</div>
+      <div class="sidebar-account-kicker" data-sidebar-account-role>Workspace access</div>
       <div class="sidebar-account-name" data-sidebar-account-name>MedShield Account</div>
       <div class="sidebar-account-status">
         <span class="sidebar-account-status-dot" aria-hidden="true"></span>
@@ -13,6 +13,15 @@ const SIDEBAR_ACCOUNT_CARD_MARKUP = `
     </div>
   </div>
 `
+
+export function formatWorkspaceRole(role?: string | null): string {
+  const normalized = (role ?? '').trim().toLowerCase()
+  if (normalized === 'admin') return 'Admin · Technical'
+  if (normalized === 'coo' || normalized === 'manager') return 'COO · Executive DSS'
+  if (normalized === 'analyst') return 'Analyst'
+  if (normalized === 'viewer') return 'Viewer'
+  return 'Workspace access'
+}
 
 function formatAccountName(user: User | null) {
   const username = user?.username?.trim()
@@ -26,8 +35,9 @@ function formatAccountName(user: User | null) {
 }
 
 function formatAccountDetail(user: User | null) {
-  const email = user?.email?.trim()
-  return email ? email.slice(0, 48) : 'Secure session'
+  const email = user?.email?.trim() ?? ''
+  if (!email || email.toLowerCase().endsWith('@internal.medshield.local')) return 'Secure session'
+  return email.slice(0, 48)
 }
 
 /**
@@ -42,8 +52,10 @@ export function hydrateSidebarAccountCard(root: ParentNode, user: User | null) {
   sidebarUser.replaceChildren()
   sidebarUser.insertAdjacentHTML('beforeend', SIDEBAR_ACCOUNT_CARD_MARKUP)
 
+  const accountRole = sidebarUser.querySelector<HTMLElement>('[data-sidebar-account-role]')
   const accountName = sidebarUser.querySelector<HTMLElement>('[data-sidebar-account-name]')
   const accountDetail = sidebarUser.querySelector<HTMLElement>('[data-sidebar-account-detail]')
+  if (accountRole) accountRole.textContent = formatWorkspaceRole(user?.role)
   if (accountName) accountName.textContent = formatAccountName(user)
   if (accountDetail) accountDetail.textContent = formatAccountDetail(user)
 

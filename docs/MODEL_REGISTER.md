@@ -244,6 +244,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Typhoon delivery-disruption flag, W2 (17 Nov) | 25 TY/STY events: median activity ratio 1.03, p = 0.43 (rule p < 0.05) | [weather tests](../outputs/weather_prediction_tests_20261117/README.md) |
 | Large-order chance by segment and budget-cycle model, P1 (17 Nov) | Government Brier 0.261, Hospital 0.329 (rule < 0.25); calendar model worse than long-run share in all segments | [new targets](../outputs/new_prediction_targets_20261117/README.md) |
 | New-product survival model, P3 (17 Nov) | AUC 0.662 (rule ≥ 0.70); predicted 31% vs 17% observed on 2023–24 cohorts | [new targets](../outputs/new_prediction_targets_20261117/README.md) |
+| Private-channel directly-indicated protocol-generic disease → sales link (1 Dec, Phase 3) | Pre-registered (SHA-256 `1a17c6c46d9e…`), 100 recorded months (2018-01–2026-09), `private_accounts` + `house_accounts` routine orders (`₱120.33M`): **0 of 6 passed** after Holm (Dengue `paracetamol`+ORS lag 0 ρ −0.1146, lag 1 −0.1094, Holm 1.00; Leptospirosis `doxycycline` `INSUFFICIENT_SAMPLE` 1 positive month / ₱225; Typhoid `azithromycin`+`cefixime` lag 0 −0.0684, lag 1 +0.0994, Holm 1.00). Decision 017 & 067 stand. | [Phase 3 test](../outputs/disease_weather_program_20261201/sales_link_test/README.md) |
 
 **DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,
 0 for the other diseases (60 required). Needs generic names for brand labels and delivery locations for Government and

@@ -189,13 +189,13 @@ export function installSalesGrowthLayout(root: HTMLElement) {
       restore.push(() => { original.hidden = wasHidden; section.remove() })
       original.querySelectorAll(':scope > section').forEach(card => move(card, node => section.lastElementChild!.append(node)))
     }
-    const marginMore = disclosure('growthMarginMore', 'What changed in margins?', panel)
     const drivers = panel.querySelector('#mdMarginDrivers')
-    if (drivers && !marginMore.contains(drivers)) move(drivers, node => marginMore.append(node))
-    const ordersMore = disclosure('growthOrdersMore', 'Where did sales growth come from?', panel)
+    if (drivers && drivers.parentElement !== panel) move(drivers, node => panel.append(node))
     const breakdowns = panel.querySelector('#salesGrowthBreakdowns')
-    if (breakdowns && !ordersMore.contains(breakdowns)) move(breakdowns, node => ordersMore.append(node))
+    if (breakdowns && breakdowns.parentElement !== panel) move(breakdowns, node => panel.append(node))
     const evidenceMore = disclosure('growthEvidenceMore', 'Definitions, exact values & source notes', panel)
+    if (drivers && evidenceMore.compareDocumentPosition(drivers) & Node.DOCUMENT_POSITION_FOLLOWING) evidenceMore.before(drivers)
+    if (breakdowns && evidenceMore.compareDocumentPosition(breakdowns) & Node.DOCUMENT_POSITION_FOLLOWING) evidenceMore.before(breakdowns)
     if (definitions && !evidenceMore.contains(definitions)) {
       move(definitions, node => evidenceMore.append(node))
       const label = definitions.querySelector('[data-metric-definitions] > summary')
