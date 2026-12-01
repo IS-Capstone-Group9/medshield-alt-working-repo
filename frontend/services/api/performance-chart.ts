@@ -6,7 +6,32 @@ export type PerformancePayload = { active: boolean; interval?: 'monthly' | 'year
 type Measure = 'net' | 'profit' | 'margin'
 
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const NAVY = '#0F2A44', BLUE = '#2F6DB5', BLUE_DARK = '#1F4E8C', SLATE = '#52637A', GRID = '#E6ECF3'
+const NAVY = '#0F2A44', BLUE = '#2F6DB5', BLUE_DARK = '#1F4E8C', SLATE = '#52637A', AMBER = '#D97706', GRID = '#E6ECF3'
+const createHatchPattern = (canvas: HTMLCanvasElement | null) => {
+  const ctx = canvas?.getContext('2d')
+  if (!ctx) return 'rgba(217, 119, 6, 0.22)'
+  const tile = document.createElement('canvas')
+  tile.width = 8; tile.height = 8
+  const tctx = tile.getContext('2d')
+  if (!tctx) return 'rgba(217, 119, 6, 0.22)'
+  tctx.fillStyle = 'rgba(217, 119, 6, 0.14)'
+  tctx.fillRect(0, 0, 8, 8)
+  tctx.strokeStyle = 'rgba(217, 119, 6, 0.65)'
+  tctx.lineWidth = 1.5
+  tctx.beginPath()
+  tctx.moveTo(-2, 8); tctx.lineTo(8, -2)
+  tctx.moveTo(0, 10); tctx.lineTo(10, 0)
+  tctx.stroke()
+  return ctx.createPattern(tile, 'repeat') ?? 'rgba(217, 119, 6, 0.22)'
+}
+const estimateMissingMonths = (months: PerformanceMonth[], values: Array<number | null>) =>
+  months.map((m, i) => {
+    if (m.recorded) return null
+    let prev = i - 1; while (prev >= 0 && (!months[prev].recorded || values[prev] == null)) prev--
+    let next = i + 1; while (next < months.length && (!months[next].recorded || values[next] == null)) next++
+    if (prev < 0 || next >= months.length) return null
+    return values[prev]! + (values[next]! - values[prev]!) * ((i - prev) / (next - prev))
+  })
 const monthName = (period: string) => NAMES[Number(period.slice(5, 7)) - 1]
 const monthYear = (period: string) => `${monthName(period)} ${period.slice(0, 4)}`
 const MEASURES: Record<Measure, { label: string; axis: (unit: string) => string }> = {
@@ -58,9 +83,13 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
   const renderChart = () => {
     if (!box) return
     const months = plotRows(), values = months.map(m => current(m, measure)), priors = months.map(m => before(m, measure))
+    const estimates = yearly() ? months.map(() => null) : estimateMissingMonths(months, values)
+    const hasEstimates = estimates.some(v => v != null)
     $('#ovmChartTitle', box)!.textContent = (yearly() ? 'Yearly ' : 'Monthly ') + (presentation.metricTitle ? MEASURES[measure].label.toLowerCase() : 'performance')
     $('#ovmValues summary', box)!.textContent = yearly() ? 'View yearly values' : 'View monthly values'
-    $('.ovm-hint', box)!.textContent = `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
+    $('.ovm-hint', box)!.textContent = hasEstimates
+      ? 'Hover, or focus a month and use the arrow keys, for its exact value. Hatched bars are illustrative gap estimates (not recorded and excluded from totals); real zeros sit on the zero line.'
+      : `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
     $('#ovmUnavailable', box)!.textContent = `${yearly() ? 'Yearly' : 'Monthly'} performance is unavailable for this selection.`
     $('#ovmChart', box)!.setAttribute('aria-label', `${yearly() ? 'Yearly line' : 'Monthly column'} performance chart; exact values in the table below`)
     $('#ovmHits')!.setAttribute('aria-label', `Exact values by ${yearly() ? 'year' : 'month'}. Use the arrow keys to move between ${yearly() ? 'years' : 'months'}.`)
@@ -77,9 +106,12 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     if (presentation.metricTitle && data.scopeLabel) $('#ovmChartSub')!.textContent = `${data.scopeLabel} · Recorded months only${yearly() ? ' · Partial years are labelled; compare matching periods below.' : ' · Missing records stay blank.'}`
     const showPrior = !yearly() && months.length <= 24 && priors.some(v => v != null)
     const curLabel = measure === 'margin' ? 'margin' : MEASURES[measure].label.toLowerCase()
-    $('#ovmLegend', box)!.innerHTML = `<span><i class="ovm-sw-col"></i><span class="ovm-lg-cur"></span></span>` + (showPrior ? `<span><i class="ovm-sw-line"></i><span class="ovm-lg-prior"></span></span>` : '')
+    $('#ovmLegend', box)!.innerHTML = `<span><i class="ovm-sw-col"></i><span class="ovm-lg-cur"></span></span>` +
+      (hasEstimates ? `<span><i class="ovm-sw-est"></i><span class="ovm-lg-est"></span></span>` : '') +
+      (showPrior ? `<span><i class="ovm-sw-line"></i><span class="ovm-lg-prior"></span></span>` : '')
     const years = [...new Set(months.map(m => m.period.slice(0, 4)))]
     $('.ovm-lg-cur', box)!.textContent = years.length === 1 ? `${years[0]} ${curLabel} (recorded)` : `${MEASURES[measure].label}, selected months (recorded)`
+    const estEl = $('.ovm-lg-est', box); if (estEl) estEl.textContent = 'Estimated gap (not recorded · excluded from totals)'
     const priorEl = $('.ovm-lg-prior', box); if (priorEl) priorEl.textContent = (years.length === 1 ? `${Number(years[0]) - 1} ${curLabel}` : `Prior-year ${curLabel}`) + ' (same months)'
     // the peak month for money measures, the latest month for margin
     let idx = -1
@@ -95,10 +127,14 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     }
     const scale = Math.max(...values.map(v => Math.abs(v ?? 0)), ...priors.map(v => Math.abs(v ?? 0)), 1)
     const divisor = measure === 'margin' ? 1 : scale >= 1e6 ? 1e6 : 1e3, tickSuffix = measure === 'margin' ? '%' : scale >= 1e6 ? 'M' : 'K'
-    const datasets: any[] = [{ type: 'bar', label: 'Current', data: values, backgroundColor: values.map((_, i) => i === idx ? BLUE_DARK : BLUE), borderRadius: 3, maxBarThickness: long ? 8 : 56, categoryPercentage: long ? 0.9 : 0.62, barPercentage: 1, order: 3 }]
-    if (!yearly() && long) {
-      datasets[0] = { type: 'line', label: 'Current', data: values, borderColor: BLUE, backgroundColor: BLUE,
-        borderWidth: 2.25, pointRadius: 0, pointHoverRadius: 5, tension: 0, spanGaps: false, fill: false, order: 3 }
+    const datasets: any[] = [{ type: 'bar', label: 'Current', data: values, backgroundColor: values.map((_, i) => i === idx ? BLUE_DARK : BLUE), borderRadius: 3, maxBarThickness: long ? 8 : 56, categoryPercentage: long ? 0.9 : 0.62, barPercentage: 1, grouped: false, order: 3 }]
+    if (hasEstimates) {
+      datasets.push({
+        type: 'bar', label: 'Estimated gap (not recorded)', data: estimates,
+        backgroundColor: createHatchPattern($('#ovmChart', box) as HTMLCanvasElement),
+        borderColor: AMBER, borderWidth: 1.5, borderRadius: 3,
+        maxBarThickness: long ? 8 : 56, categoryPercentage: long ? 0.9 : 0.62, barPercentage: 1, grouped: false, order: 4,
+      })
     }
     if (yearly()) {
       const partialFlags = months.map(m => (m.observedMonths ?? 12) < 12)
@@ -130,10 +166,26 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
       responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { top: 46 } },
       interaction: { mode: 'index', intersect: false },
       plugins: { legend: { display: false },
-        tooltip: { filter: (item: any) => item.dataset.label !== 'halo', callbacks: {
-          title: (items: any[]) => items.length ? labels[items[0].dataIndex] : '',
-          label: (item: any) => item.dataset.label === 'Current' ? `${MEASURES[measure].label}: ${fmt(values[item.dataIndex], measure, 2)}` : `${(months[item.dataIndex].priorPeriod || '').slice(0, 4) || 'Prior year'}: ${fmt(priors[item.dataIndex], measure, 2)}`,
-          afterBody: (items: any[]) => months[items[0]?.dataIndex]?.open ? ['Open month: not yet complete'] : [] } } },
+        tooltip: {
+          filter: (item: any) => item.dataset.label !== 'halo' &&
+            !(item.dataset.label === 'Estimated gap (not recorded)' && estimates[item.dataIndex] == null) &&
+            !(item.dataset.label === 'Current' && estimates[item.dataIndex] != null),
+          callbacks: {
+            title: (items: any[]) => items.length ? labels[items[0].dataIndex] : '',
+            label: (item: any) => item.dataset.label === 'Current'
+              ? `${MEASURES[measure].label}: ${fmt(values[item.dataIndex], measure, 2)}`
+              : item.dataset.label === 'Estimated gap (not recorded)'
+                ? `Estimated gap (not recorded): ${fmt(estimates[item.dataIndex], measure, 2)}`
+                : `${(months[item.dataIndex].priorPeriod || '').slice(0, 4) || 'Prior year'}: ${fmt(priors[item.dataIndex], measure, 2)}`,
+            afterBody: (items: any[]) => {
+              const i = items[0]?.dataIndex
+              const notes: string[] = []
+              if (i != null && estimates[i] != null) notes.push('Illustrative gap estimate · excluded from totals')
+              if (i != null && months[i]?.open) notes.push('Open month: not yet complete')
+              return notes
+            },
+          },
+        } },
       scales: {
         x: { grid: { display: false }, border: { display: true, color: '#334155', width: 1.5 }, title: { display: true, text: long ? 'Year (every month plotted; labels sit at January)' : 'Month', color: NAVY, font: { size: narrow() ? 13 : 14, weight: 700 } },
           ticks: { autoSkip: false, maxRotation: 0, minRotation: 0, color: '#334155', font: { size: narrow() ? 12 : 14 }, callback: (_: unknown, i: number) => labelFor(i) } },
@@ -151,7 +203,7 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     chart?.destroy()
     chart = new Chart($('#ovmChart', box) as HTMLCanvasElement, { type: 'bar', data: { labels, datasets }, options, plugins: [peakPlugin, layoutPlugin] })
     renderTable(values, priors, unit)
-    buildHits(values, priors)
+    buildHits(values, priors, estimates)
   }
   const renderTable = (values: Array<number | null>, priors: Array<number | null>, unit: string) => {
     const months = plotRows(), hasPrior = priors.some(v => v != null)
@@ -164,10 +216,10 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     $('#ovmTable', box!)!.innerHTML = `<thead><tr><th scope="col">${yearly() ? 'Year' : 'Month'}</th><th scope="col">${MEASURES[measure].label}</th>${hasPrior ? '<th scope="col">Same month last year</th><th scope="col">Change</th>' : ''}</tr></thead><tbody>${rows}</tbody><caption class="ovm-cap">${MEASURES[measure].label}, ${measure === 'margin' ? '%' : unit}. ${yearly() ? 'Years' : 'Months'} without records read “No record”.</caption>`
   }
   /* keyboard- and hover-reachable month layer over the plot */
-  const buildHits = (values: Array<number | null>, priors: Array<number | null>) => {
+  const buildHits = (values: Array<number | null>, priors: Array<number | null>, estimates: Array<number | null>) => {
     const layer = $('#ovmHits', box!)!, months = plotRows()
     layer.replaceChildren(...months.map((m, i) => {
-      const b = h('button', { type: 'button', class: 'ovm-hit', tabindex: i === hitIndex ? '0' : '-1', 'aria-label': `${pointLabel(m)}: ${fmt(values[i], measure, 2)}${priors[i] != null || m.priorPeriod ? `; ${m.priorPeriod ? monthYear(m.priorPeriod) : 'prior year'}: ${fmt(priors[i], measure, 2)}` : ''}${m.open ? '. Open month, not yet complete' : ''}` })
+      const b = h('button', { type: 'button', class: 'ovm-hit', tabindex: i === hitIndex ? '0' : '-1', 'aria-label': `${pointLabel(m)}: ${fmt(values[i], measure, 2)}${estimates[i] != null ? ` (illustrative gap estimate: ${fmt(estimates[i], measure, 2)}; excluded from totals)` : ''}${priors[i] != null || m.priorPeriod ? `; ${m.priorPeriod ? monthYear(m.priorPeriod) : 'prior year'}: ${fmt(priors[i], measure, 2)}` : ''}${m.open ? '. Open month, not yet complete' : ''}` })
       b.addEventListener('focus', () => { hitIndex = i; showTooltip(i) })
       b.addEventListener('mouseenter', () => showTooltip(i))
       b.addEventListener('blur', () => clearTooltip())

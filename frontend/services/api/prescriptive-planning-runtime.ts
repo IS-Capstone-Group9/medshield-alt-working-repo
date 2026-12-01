@@ -20,6 +20,15 @@ export const PLANNING_MARKUP = String.raw`
 [data-planning] .scenario-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; background: var(--bg-elevated,#f8fafc); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); align-items: center; }
 [data-planning] .scenario-chip { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card,#fff); color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; }
 [data-planning] .scenario-chip.active { background: var(--accent,#1e3a5f); color: #fff; border-color: var(--accent,#1e3a5f); }
+[data-planning] .plan-anomaly-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 12.5px; color: #0f2a44; }
+[data-planning] .plan-anomaly-banner[hidden] { display: none; }
+[data-planning] .plan-anomaly-banner strong { color: #b45309; }
+[data-planning] .plan-anomaly-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+[data-planning] .plan-anomaly-seg { display: inline-flex; background: #fff; border: 1px solid #d5dee9; border-radius: 6px; padding: 2px; gap: 2px; }
+[data-planning] .plan-anomaly-seg[hidden] { display: none; }
+[data-planning] .plan-anomaly-seg button { border: 0; background: transparent; padding: 4px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 600; color: #51647a; cursor: pointer; }
+[data-planning] .plan-anomaly-seg button[aria-pressed="true"] { background: #0f2a44; color: #fff; }
+[data-planning] .plan-prefilled { border-color: #d97706 !important; background: #fffdf5 !important; }
 @media(max-width:900px){[data-planning] .plan-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){[data-planning] .plan-hero-grid{grid-template-columns:1fr}[data-planning] .chart-header{flex-wrap:wrap}}
 </style>
@@ -63,6 +72,17 @@ export const PLANNING_MARKUP = String.raw`
     <button type="button" class="scenario-chip" id="chipScenarioSource" onclick="setPrescriptivePreset('source')">
       Recorded Qty &amp; trade price (candidate)
     </button>
+  </div>
+
+  <div id="planAnomalyBanner" class="plan-anomaly-banner" hidden role="status">
+    <div id="planAnomalySummary"></div>
+    <div class="plan-anomaly-actions">
+      <div id="planAnomalyBasis" class="plan-anomaly-seg" role="group" aria-label="Anomaly budget basis">
+        <button type="button" data-anomaly-basis="tender" aria-pressed="true">Big-bid only</button>
+        <button type="button" data-anomaly-basis="full" aria-pressed="false">Full month</button>
+      </div>
+      <button type="button" id="planAnomalyClear" class="btn btn-secondary" style="font-size:11.5px;padding:4px 10px;">Clear anomaly</button>
+    </div>
   </div>
 
   <div class="plan-controls">
@@ -426,6 +446,123 @@ function setPlanningData(data, error) {
   // Keep new source-bound scenarios blank until examples are explicitly requested.
   ['chipScenarioNormal','chipScenarioSurge','chipScenarioIsland','chipScenarioSource'].forEach(id => { if (el(id)) el(id).classList.remove('active'); });
   el('planTakeaway').textContent = data.products.length ? 'The historical shortlist captures ' + fmt(data.shortlist_share_pct) + '% of positive-product net sales across ' + data.products.length + ' products. No scenario result has been calculated.' : 'No eligible historical products are available for a scenario in this scope.';
+  if (window.__medshieldPendingAnomalyScenario && data.products.length) {
+    applyAnomalyScenario(window.__medshieldPendingAnomalyScenario);
+  }
+}
+
+let activeAnomalyScenario = null;
+
+function clearAnomalyHighlight() {
+  document.querySelectorAll('[data-planning] .plan-prefilled').forEach(node => node.classList.remove('plan-prefilled'));
+}
+
+function applyAnomalyScenario(scenario) {
+  if (!scenario) return;
+  const el = id => document.getElementById(id);
+  activeAnomalyScenario = { ...scenario };
+  const isBig = Boolean(scenario.isBig);
+  const basis = isBig ? (scenario.basis === 'full' ? 'full' : 'tender') : 'routine';
+  activeAnomalyScenario.basis = basis;
+
+  const sectorEl = el('planSector');
+  const territoryEl = el('planTerritory');
+  const scopeChanged = (sectorEl && sectorEl.value !== 'All') || (territoryEl && territoryEl.value !== 'all');
+  if (sectorEl && sectorEl.value !== 'All') sectorEl.value = 'All';
+  if (territoryEl && territoryEl.value !== 'all') territoryEl.value = 'all';
+
+  const basePhp = Number(scenario.base_php) || 0;
+  const largePhp = Number(scenario.large_php) || 0;
+  const totalPhp = Number(scenario.total_php) || (basePhp + largePhp);
+  const exactBudget = !isBig ? Math.round(basePhp) : (basis === 'full' ? Math.round(totalPhp) : Math.round(largePhp));
+  const multFull = basePhp > 0 ? totalPhp / basePhp : 1;
+  const demandMult = !isBig ? 1 : (basis === 'full' ? multFull : (basePhp > 0 ? largePhp / basePhp : 1));
+
+  clearAnomalyHighlight();
+  if (el('planHorizon')) { el('planHorizon').value = '1'; el('planHorizon').classList.add('plan-prefilled'); }
+  if (el('planBudget')) { el('planBudget').value = String(exactBudget); el('planBudget').classList.add('plan-prefilled'); }
+  if (el('planMinimum')) { el('planMinimum').value = isBig ? '85' : '0'; el('planMinimum').classList.add('plan-prefilled'); }
+  if (el('planAllocationMethod')) el('planAllocationMethod').value = 'balanced';
+
+  const fmtPhp = v => '₱' + Math.round(v).toLocaleString('en-PH');
+  const banner = el('planAnomalyBanner');
+  const summary = el('planAnomalySummary');
+  const basisGroup = el('planAnomalyBasis');
+  if (banner && summary) {
+    banner.hidden = false;
+    summary.innerHTML = isBig
+      ? '<strong>Loaded from Anomaly:</strong> ' + scenario.label + ' · Big Bid (' + fmtPhp(largePhp) + ' big-bid + ' + fmtPhp(basePhp) + ' everyday = ' + fmtPhp(totalPhp) + ' · ' + multFull.toFixed(2) + '× baseline). Spending limit set to ' + fmtPhp(exactBudget) + ' (' + (basis === 'full' ? 'full month' : 'big-bid tender only') + ').'
+      : '<strong>Loaded from Anomaly:</strong> ' + scenario.label + ' · Routine Month (' + fmtPhp(basePhp) + ' everyday · 1.00× baseline). Spending limit set to ' + fmtPhp(exactBudget) + '.';
+  }
+  if (basisGroup) {
+    basisGroup.hidden = !isBig;
+    basisGroup.querySelectorAll('button[data-anomaly-basis]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-anomaly-basis') === basis));
+    });
+  }
+
+  if (scopeChanged) {
+    window.__medshieldPendingAnomalyScenario = activeAnomalyScenario;
+    changePlanningScope();
+    return;
+  }
+
+  if (planningData && Array.isArray(planningData.products) && planningData.products.length) {
+    const refs = window.__medshieldProductScenarioReference || {};
+    planningData.products.forEach((p, i) => {
+      const demandInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="demand"]');
+      const stockInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="stock"]');
+      const reserveInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="reserve"]');
+      const packInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="pack"]');
+      const costInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="pack_cost"]');
+      const maxInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="max_packs"]');
+
+      const hasSourceQuantity = typeof p.quantity === 'number' && Number.isFinite(p.quantity);
+      const ref = refs[p.product];
+      const monthlyQty = ref && typeof ref.monthly_recorded_qty === 'number' && ref.monthly_recorded_qty > 0
+        ? ref.monthly_recorded_qty
+        : (hasSourceQuantity && p.quantity > 0 ? p.quantity / Math.max(1, Number(p.observed_months) || 12) : null);
+      const horizonDemand = monthlyQty !== null ? Math.max(1, Math.round(monthlyQty * demandMult)) : null;
+      const assumedPack = ref && Number.isInteger(ref.assumed_units_per_pack) && ref.assumed_units_per_pack > 0 ? ref.assumed_units_per_pack : 1;
+      const assumedCost = ref && typeof ref.assumed_pack_cost_php === 'number' && ref.assumed_pack_cost_php > 0
+        ? ref.assumed_pack_cost_php.toFixed(2)
+        : (hasSourceQuantity && p.quantity > 0 && p.revenue > 0 ? Math.max(0.01, Number(((p.revenue / p.quantity) * 0.4097).toFixed(2))).toFixed(2) : '250');
+
+      if (horizonDemand !== null && demandInput) { demandInput.value = String(horizonDemand); demandInput.classList.add('plan-prefilled'); }
+      if (stockInput) stockInput.value = '0';
+      if (reserveInput) reserveInput.value = '0';
+      if (packInput) packInput.value = String(assumedPack);
+      if (costInput) costInput.value = String(assumedCost);
+      if (maxInput) maxInput.value = String(Math.min(100000, Math.max(500, horizonDemand ? Math.ceil((horizonDemand / assumedPack) * 2) : 500)));
+    });
+    window.__medshieldPendingAnomalyScenario = null;
+    invalidatePlan(true);
+    const note = el('planPresetNote');
+    if (note) note.textContent = 'Pre-filled from ' + scenario.label + ' anomaly (' + (isBig ? (basis === 'full' ? 'full month ' : 'big-bid tender ') + fmtPhp(exactBudget) : 'routine ' + fmtPhp(exactBudget)) + '). Review all inputs as scenario assumptions before calculating.';
+  } else {
+    window.__medshieldPendingAnomalyScenario = activeAnomalyScenario;
+  }
+}
+
+if (!window.__medshieldAnomalyScenarioBound) {
+  window.__medshieldAnomalyScenarioBound = true;
+  window.addEventListener('medshield:build-anomaly-scenario', event => {
+    applyAnomalyScenario(event?.detail || window.__medshieldPendingAnomalyScenario);
+  });
+  document.addEventListener('click', event => {
+    const basisBtn = event.target?.closest?.('#planAnomalyBasis button[data-anomaly-basis]');
+    if (basisBtn && activeAnomalyScenario) {
+      applyAnomalyScenario({ ...activeAnomalyScenario, basis: basisBtn.getAttribute('data-anomaly-basis') });
+      return;
+    }
+    if (event.target?.closest?.('#planAnomalyClear')) {
+      activeAnomalyScenario = null;
+      window.__medshieldPendingAnomalyScenario = null;
+      clearAnomalyHighlight();
+      const banner = document.getElementById('planAnomalyBanner');
+      if (banner) banner.hidden = true;
+    }
+  });
 }
 
 function getPlanningRequest(forDraft = false) {

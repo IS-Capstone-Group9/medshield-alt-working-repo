@@ -43,12 +43,15 @@ export const INSIGHT_PAGE_HOSTS: Record<string, {pageId: string; nav: string}> =
   planning: {pageId: 'page-inventory', nav: 'inventory'},
 }
 const LAYER_LABEL: Record<string, string> = {descriptive: 'What happened', diagnostic: 'Why it happened', predictive: 'What will happen', prescriptive: 'What to do'}
+const BOTTOM_INSIGHT_PAGES = new Set(['diagnostics', 'areas', 'products', 'forecast', 'planning'])
 export const UNAVAILABLE_TEXT = 'Live data unavailable — no substitute figures shown.'
 
 const CSS = `
 .ia-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0}
 .ia-card{min-width:0;border:1px solid #E2E9F1;border-radius:16px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03),0 8px 24px rgba(15,42,68,.04);overflow:hidden;display:flex;flex-direction:column}
 .ia-single{margin:0 0 20px}
+.ia-page-host[data-insight-page="diagnostics"],.ia-page-host[data-insight-page="areas"],.ia-page-host[data-insight-page="products"],.ia-page-host[data-insight-page="forecast"],.ia-page-host[data-insight-page="planning"]{order:999}
+.ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="areas"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
 .ia-head{background:#0F2A44;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
 .ia-head-main{flex:1 1 16rem;min-width:0;display:grid;gap:3px}
 .ia-step{font-size:11px;font-weight:600;letter-spacing:.07em;color:#9BB4CA;text-transform:uppercase}
@@ -417,8 +420,10 @@ export function installInsightCards(root: HTMLElement): () => void {
   const place = (slot: Slot) => {
     const target = slot.target()
     if (!target) return false
-    if (slot.single) { if (target.firstElementChild !== slot.host) target.prepend(slot.host) }
-    else if (slot.host.parentElement !== target) target.append(slot.host)
+    if (slot.single) {
+      if (BOTTOM_INSIGHT_PAGES.has(slot.page)) { if (target.lastElementChild !== slot.host) target.append(slot.host) }
+      else if (target.firstElementChild !== slot.host) target.prepend(slot.host)
+    } else if (slot.host.parentElement !== target) target.append(slot.host)
     return true
   }
   const isVisible = (slot: Slot) => {

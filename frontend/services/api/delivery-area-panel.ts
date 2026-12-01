@@ -1,7 +1,7 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
 import {areaDisplayName} from './area-names'
-import {DELIVERY_AREAS,CAVITE_ROLLUP,validDeliveryAreaData,deliveryAreaView,deliveryAreaCsv,deliveryAreaOverview,deliveryAreaCoverageCsv,type DeliveryAreaData} from './delivery-area-model'
+import {DELIVERY_AREAS,CAVITE_ROLLUP,areaRows,validDeliveryAreaData,deliveryAreaView,deliveryAreaCsv,deliveryAreaOverview,deliveryAreaCoverageCsv,type DeliveryAreaData} from './delivery-area-model'
 
 const pesos=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'})
 const compactPesos=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',notation:'compact',maximumFractionDigits:2})
@@ -61,11 +61,35 @@ export function installDeliveryAreaPanel(root:HTMLElement){
   const viewYear=()=>period.value==='history'?'history':year.value
   const fromMonth=()=>period.value==='month'?Number(end.value):period.value==='range'?Number(start.value):1
   const view=()=>deliveryAreaView(data!,[...new Set([area.value,peer.value])],viewYear(),base.value,Number(end.value),fromMonth())
-  const updateComparisonYears=(previous:string)=>{
-    const options=Array.from(year.options,option=>option.value).filter(value=>value!==year.value)
-    base.replaceChildren(...options.map(value=>new Option(value,value)))
-    if(!options.length)base.add(new Option('Unavailable',''))
-    base.value=options.includes(previous)?previous:options.filter(value=>value<year.value).at(-1)??options[0]??''
+  const commonPeriods=()=>{
+    if(!data)return [] as string[]
+    const selected=[...new Set([area.value,peer.value])]
+    const sets=selected.map(name=>new Set(areaRows(data!,name).filter(r=>r.net_sales_php!==null).map(r=>r.period)))
+    if(!sets.length)return [] as string[]
+    return [...sets[0]].filter(p=>sets.every(s=>s.has(p))).sort()
+  }
+  const syncPeriodFilters=(yearSelected=false)=>{
+    if(!data)return
+    if((area.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(peer.value))||(peer.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(area.value)))peer.value=area.value
+    const periods=commonPeriods()
+    const years=[...new Set(periods.map(p=>p.slice(0,4)))].sort()
+    const prevYear=year.value,prevBase=base.value,prevStart=start.value,prevEnd=end.value
+    year.replaceChildren(...(years.length?years.map(y=>new Option(y,y)):[new Option('Unavailable','')]))
+    year.value=years.includes(prevYear)?prevYear:years.at(-1)??''
+    const yearChanged=yearSelected||year.value!==prevYear
+    const baseYears=years.filter(y=>y!==year.value)
+    base.replaceChildren(...(baseYears.length?baseYears.map(y=>new Option(y,y)):[new Option('Unavailable','')]))
+    const yearMonths=year.value?periods.filter(p=>p.startsWith(year.value+'-')).map(p=>Number(p.slice(5))).sort((a,b)=>a-b):[]
+    const bestBase=baseYears.filter(y=>y<year.value&&yearMonths.some(m=>periods.includes(`${y}-${String(m).padStart(2,'0')}`))).at(-1)
+      ??baseYears.filter(y=>y<year.value).at(-1)??baseYears[0]??''
+    base.value=!yearChanged&&baseYears.includes(prevBase)?prevBase:bestBase
+    for(const select of [start,end]){
+      select.replaceChildren(...(yearMonths.length?yearMonths.map(m=>new Option(monthLabel(m),String(m))):[new Option('Unavailable','')]))
+    }
+    const monthStrings=yearMonths.map(String)
+    start.value=!yearChanged&&monthStrings.includes(prevStart)?prevStart:monthStrings[0]??''
+    end.value=!yearChanged&&monthStrings.includes(prevEnd)?prevEnd:monthStrings.at(-1)??''
+    if(period.value==='range'&&Number(start.value)>Number(end.value))start.value=end.value
   }
   const selectedStl=()=>stl?.series.filter(s=>[area.value,peer.value].includes(s.area))??[]
   const selectedPoints=()=>selectedStl().flatMap(s=>s.components.filter(p=>viewYear()==='history'||p.period.startsWith(year.value+'-')&&Number(p.period.slice(5))>=fromMonth()&&Number(p.period.slice(5))<=Number(end.value)).map(p=>({area:s.area,...p})))
@@ -80,7 +104,19 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     if(!data)return
     // A rollup replaces its members; never present duplicate populations as additive areas.
     if((area.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(peer.value))||(peer.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(area.value)))peer.value=area.value
-    const v=view(),history=v.year==='history',single=v.calendar.length===1,range=period.value==='range'
+    const history=period.value==='history'
+    if(!history&&(!year.value||!end.value)){
+      year.disabled=base.disabled=start.disabled=end.disabled=download.disabled=true
+      year.closest('label')!.hidden=base.closest('label')!.hidden=el('EndField').hidden=false
+      el('StartField').hidden=period.value!=='range'
+      chart?.destroy();chart=null;el('ChartWrap').hidden=true
+      el('Status').textContent='0 months with sales records in every selected area.'
+      el('Takeaway').textContent='No overlapping recorded years across the selected areas.'
+      el('Changes').replaceChildren()
+      return
+    }
+    download.disabled=false
+    const v=view(),single=v.calendar.length===1,range=period.value==='range'
     year.disabled=end.disabled=history
     base.disabled=history||!base.value
     year.closest('label')!.hidden=base.closest('label')!.hidden=el('EndField').hidden=history
@@ -148,31 +184,23 @@ export function installDeliveryAreaPanel(root:HTMLElement){
       if(disposed||request!==sequence)return
       if(!validDeliveryAreaData(value))throw Error('Invalid area contract')
       data=value
-      const years=[...new Set(value.area_months.map(r=>r.period.slice(0,4)))].sort()
-      const last=value.regional.source.calendar_end
-      if(!year.value)end.value=String(Number(last.slice(5)))
-      const previous=year.value
-      year.replaceChildren(...years.map(y=>new Option(y,y)))
-      year.value=years.includes(previous)?previous:years.at(-1)!
-      updateComparisonYears(base.value)
+      syncPeriodFilters(true)
       controls.forEach(c=>c.disabled=false);render()
     }catch{
       if(!disposed&&request===sequence){clear();el('Status').textContent='Delivery area source unavailable. Reload to try again.'}
     }finally{if(!disposed&&request===sequence)reload.disabled=false}
   }
   for(const select of [area,peer,period,year,base,start,end])select.addEventListener('change',()=>{
+    if(select===area||select===peer)syncPeriodFilters(false)
+    else if(select===year)syncPeriodFilters(true)
     if(period.value==='range'&&Number(start.value)>Number(end.value)){
       if(select===start)end.value=start.value
       else start.value=end.value
     }
-    if(select===year){
-      updateComparisonYears('')
-      if(period.value==='ytd'&&data)end.value=year.value===data.regional.source.calendar_end.slice(0,4)?String(Number(data.regional.source.calendar_end.slice(5))):'12'
-    }
     render()
   })
   el('Reload').addEventListener('click',load)
-  el('Overview').addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button[data-area-history]');if(!data||!target)return;area.value=target.dataset.areaHistory!;peer.value=area.value;period.value='history';render();area.focus()})
+  el('Overview').addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button[data-area-history]');if(!data||!target)return;area.value=target.dataset.areaHistory!;peer.value=area.value;period.value='history';syncPeriodFilters(false);render();area.focus()})
   el('CoverageExport').addEventListener('click',()=>{if(!data||el<HTMLButtonElement>('CoverageExport').disabled)return;const records=deliveryAreaCoverageCsv(data,viewYear(),base.value,Number(end.value),fromMonth()),url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-all-area-coverage-${viewYear()}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
   download.addEventListener('click',()=>{if(!data||download.disabled)return;const records=deliveryAreaCsv(data,view()),quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-delivery-areas-${area.value}-${peer.value}-${viewYear()}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
   el('StlLoad').addEventListener('click',async()=>{if(!data)return;stlController?.abort();stlController=new AbortController();const current=data,request=++stlSequence;stl=null;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el<HTMLButtonElement>('StlExport').disabled=true;el('Stl').textContent='Loading verified area STL…';try{const value=await getJson<AreaStl>('/api/sales/delivery-area-stl',{signal:stlController.signal});if(disposed||request!==stlSequence||data!==current)return;if(value.status!=='delivery_area_stl_review'||JSON.stringify(value.source)!==JSON.stringify(current.regional.source))throw Error('Source mismatch');stl=value;renderStl()}catch{if(!disposed&&request===stlSequence)el('Stl').textContent='Area STL unavailable. No local files or regional components substituted.'}})

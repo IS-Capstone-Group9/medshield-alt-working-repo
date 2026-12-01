@@ -4301,7 +4301,7 @@ body.nav-collapsed .nav-evidence-label {
 #salesGrowthExports:empty { display: none; }
 
 /* Seasonality: preserve STL history; explain its three parts beside each result. */
-#page-revenue[data-sales-view="seasonality"] #salesBreakdownDetails { display: none !important; }
+#page-revenue:is([data-sales-view="seasonality"], [data-sales-output="diagnostics"]) #salesBreakdownDetails { display: none !important; }
 #descriptiveStlPanel { display: grid; gap: 16px; min-width: 0; color: #0f2a44; }
 .medshield-root #descriptiveStlPanel > h2 { margin: 4px 0 -8px; font-size: 20px; font-weight: 700; }
 .medshield-root #descriptiveStlPanel > p { margin: 0; line-height: 1.5; font-size: 13px; }
@@ -5949,6 +5949,7 @@ body.nav-hidden .sidebar-backdrop {
 .ovm-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #0F2A44; }
 .ovm-legend > span { display: inline-flex; align-items: center; gap: 8px; }
 .ovm-sw-col { width: 14px; height: 14px; border-radius: 3px; background: #2F6DB5; }
+.ovm-sw-est { width: 14px; height: 14px; border-radius: 3px; border: 1.5px dashed #D97706; background: repeating-linear-gradient(-45deg, rgba(217, 119, 6, 0.28) 0 2px, rgba(217, 119, 6, 0.08) 2px 5px); }
 .ovm-sw-line { width: 28px; height: 0; border-top: 3px dashed #52637A; }
 .ovm-chart { position: relative; height: 400px; }
 .ovm-chart canvas { width: 100% !important; height: 100% !important; }
@@ -5988,7 +5989,7 @@ body.nav-hidden .sidebar-backdrop {
 #page-revenue .sales-trend-disclosure > summary:focus-visible { outline: 3px solid #f4be47; outline-offset: 2px; }
 #page-revenue .sales-trend-disclosure > :is(#salesMovementCard, #salesSupportingEvidence) { padding: 0 0 18px !important; border: 0; border-radius: 0; box-shadow: none; }
 #salesTrendEvidence > #salesBreakdownDetails { margin-block: 0 18px; }
-#salesMonthlyChanges { order: 1; }
+#salesMonthlyChanges, #page-revenue [data-sales-output-panel="trend"] > #salesMovementCard { order: 1; }
 #salesTrendEvidence { order: 2; }
 #page-revenue [data-sales-metric-period] { display: block !important; position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: normal !important; }
 .ovm-chartcard .ovm-cardhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px 20px; }

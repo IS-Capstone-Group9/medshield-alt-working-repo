@@ -81,9 +81,8 @@ test('Territory baseline filters the chart, details and CSV by month and keeps r
     type: 'bar', labels: ['2026', '2025'],
     values: ['2026-06', '2025-06'].map(period => Number(areas.area_months.find((row: {area:string;period:string}) => row.area === 'QUEZON' && row.period === period).net_sales_php)),
   })
-  await page.getByRole('combobox', { name: 'Month', exact: true }).selectOption('10')
-  await expect(page.locator('#deliveryAreaTakeaway')).toContainText('No months with records')
-  await expect(page.locator('#deliveryAreaChanges dd')).toHaveCount(0)
+  // Unrecorded months (e.g. Oct 2026) are omitted from the Month filter for the selected areas
+  await expect(page.locator('#deliveryAreaEnd option[value="10"]')).toHaveCount(0)
   await selectPeriod.selectOption('range')
   await page.getByRole('combobox', { name: 'From month', exact: true }).selectOption('6')
   await page.getByRole('combobox', { name: 'To month', exact: true }).selectOption('8')

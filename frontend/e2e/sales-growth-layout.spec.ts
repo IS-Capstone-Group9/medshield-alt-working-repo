@@ -26,9 +26,9 @@ test('Growth shows comparable KPIs and two full-width charts before optional bre
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#page-revenue > .kpi-grid')).toBeHidden()
   await expect(page.locator('#salesGrowthOverview')).toBeVisible()
-  for (const id of ['#mdMarginDrivers', '#salesGrowthBreakdowns', '#salesSupportingEvidence']) await expect(page.locator(id)).toBeHidden()
-  for (const id of ['#growthChart', '#marginChart']) await expect(page.locator(id)).toBeVisible()
-  const order = await page.evaluate(() => ['#salesGrowthOverview', '[data-sales-growth-chart]', '#salesMarginDetails', '#growthMarginMore', '#growthOrdersMore', '#growthEvidenceMore']
+  await expect(page.locator('#salesSupportingEvidence')).toBeHidden()
+  for (const id of ['#growthChart', '#marginChart', '#mdMarginDrivers', '#salesGrowthBreakdowns']) await expect(page.locator(id)).toBeVisible()
+  const order = await page.evaluate(() => ['#salesGrowthOverview', '[data-sales-growth-chart]', '#salesMarginDetails', '#mdMarginDrivers', '#salesGrowthBreakdowns', '#growthEvidenceMore']
     .map(sel => document.querySelector(sel)!.getBoundingClientRect().top))
   expect([...order].sort((a, b) => a - b)).toEqual(order)
   await expect(page.locator('#salesMarginSnapshot')).toHaveText(/^[\d.]+% · 2026 YTD · through Sep$/)
@@ -75,7 +75,6 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
   await page.locator('#growthEvidenceMore > summary').press('Enter')
   await page.getByText('Metric definitions', { exact: true }).press('Enter')
   await expect(page.locator('[data-metric-definitions]')).toHaveJSProperty('open', true)
-  await page.locator('#growthOrdersMore > summary').press('Enter')
   const tables = page.locator('#dxDiagnosticsDetails > summary')
   await tables.focus(); await page.keyboard.press('Enter')
   await expect(page.locator('#dxDiagnosticsDetails')).toHaveJSProperty('open', true)
@@ -92,7 +91,6 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
 
 test('phone layout stacks breakdowns, keeps axis labels apart and has no page overflow', async ({ page }) => {
   await openGrowth(page, 390)
-  await page.locator('#growthOrdersMore > summary').press('Enter')
   const [a, b] = await Promise.all([page.locator('#dxDiagnostics').boundingBox(), page.locator('#dpStructure').boundingBox()])
   expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1)
   const growth = await chartInfo(page, 'growthChart')
