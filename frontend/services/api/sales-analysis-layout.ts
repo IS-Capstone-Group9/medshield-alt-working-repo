@@ -3,7 +3,6 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-revenue')
   if (!page) return () => {}
   const homes = new Map<Element, { parent: Node; next: ChildNode | null }>()
-  let interval = ''
   const disclose = (id: string, label: string, output = 'trend') => {
     let details = page.querySelector<HTMLDetailsElement>('#' + id)
     if (!details) {
@@ -33,10 +32,7 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
     if (!panel) return
     const movement = page.querySelector('#salesMovementCard')
     if (movement) {
-      const details = disclose('salesMonthlyChanges', 'View monthly net sales changes')
-      keepIn(movement, details)
-      const nextInterval = page.dataset.salesInterval ?? 'daily'
-      if (nextInterval !== interval) { interval = nextInterval; details.open = interval !== 'yearly' }
+      keepIn(movement, panel)
       const title = movement.querySelector('.chart-title')
       if (title && title.textContent !== 'Monthly net sales change') title.textContent = 'Monthly net sales change'
     }

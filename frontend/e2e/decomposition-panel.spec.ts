@@ -120,7 +120,7 @@ test('the redesign shows the dated sales totals and buyer changes before support
   await expect(page.locator('#diagnosticNotes')).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   await page.getByRole('tab', { name: 'Growth & margin', exact: true }).click()
-  await expect(page.locator('#growthOrdersMore > summary')).toBeVisible()
+  await expect(page.locator('#salesGrowthBreakdowns')).toBeVisible()
   await page.getByRole('tab', { name: 'Sales trend', exact: true }).click()
   await expect(page.locator('#diagnosticDates')).toBeHidden()
   await page.getByRole('tab', { name: 'Investigate changes', exact: true }).click()

@@ -73,11 +73,10 @@ test('headline sales use matched months while margin keeps its own eligible cost
   await expect(page.locator('#growthMarginValue')).toHaveText('40.0%')
   await expect(page.locator('#growthMarginScope')).toContainText('3 recorded months')
   expect((await charts(page))[1].data).toEqual([50, 40])
-  await page.locator('#growthOrdersMore > summary').press('Enter')
-  await page.locator('#growthMarginMore > summary').press('Enter')
   await page.evaluate(() => (window as any).buildCharts())
-  await expect(page.locator('#growthOrdersMore')).toHaveJSProperty('open', true)
-  await expect(page.locator('#growthMarginMore')).toHaveJSProperty('open', true)
+  await expect(page.locator('#growthOrdersMore')).toHaveCount(0)
+  await expect(page.locator('#growthMarginMore')).toHaveCount(0)
+  await expect(page.locator('#salesGrowthBreakdowns')).toBeVisible()
   await page.evaluate(() => {
     const app = window as any
     app.setCustomDateRange('2025-01-01', '2025-03-31'); app.setDescriptivePeriod('custom')

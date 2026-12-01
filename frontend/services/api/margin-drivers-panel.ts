@@ -41,7 +41,7 @@ export function installMarginDriversPanel(root: HTMLElement) {
   const revenue = root.querySelector<HTMLElement>('#page-revenue')
   const growth = revenue?.querySelector('#salesOutputPanel-growth')
   if (!revenue || !growth) return () => {}
-  const panel = document.createElement('section'); panel.className = 'chart-card md-panel'; panel.id = 'mdMarginDrivers'; panel.setAttribute('data-runtime-panel', '')
+  const panel = document.createElement('section'); panel.className = 'chart-card md-panel'; panel.id = 'mdMarginDrivers'; panel.setAttribute('data-runtime-panel', ''); panel.dataset.summaryLayout = 'done'
   panel.setAttribute('aria-labelledby', 'mdHeading')
   panel.innerHTML = `<style>${STYLE}</style><h2 id="mdHeading" class="chart-title">Gross margin drivers</h2>
     <p id="mdStatus" role="status">Open Sales Diagnostics to load margin drivers.</p>
