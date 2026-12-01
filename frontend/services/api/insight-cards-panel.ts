@@ -93,7 +93,9 @@ const CSS = `
 .ia-matrix-readout{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:#334155;font-variant-numeric:tabular-nums}
 .ia-matrix-readout[data-risk=high]{background:#FEF2F2;color:#991B1B}
 .ia-matrix-readout[data-risk=forecast]{background:#EFF6FF;color:#1D4ED8}
-.ia-matrix-pt{cursor:pointer}
+.ia-matrix-pt{cursor:pointer;outline:none}
+.ia-matrix-pt:focus-visible circle:not([fill-opacity]){stroke:#0F2A44;stroke-width:2.4}
+.ia-matrix-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
 .ia-lead-box{background:#F8FAFC;border:1px solid #E6ECF2;border-radius:12px;padding:14px 16px;display:grid;gap:14px}
 .ia-lead-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .ia-lead-tray{display:inline-flex;background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:3px;gap:3px}
@@ -187,32 +189,119 @@ export function visualIsDrawable(v: Visual): boolean {
 }
 
 function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
-  const W = 500, H = 228, L = 54, R = 486, T = 14, B = 186
+  const W = 760, H = 340, L = 72, R = 740, T = 16, B = 294
   const plotW = R - L, plotH = B - T
   const maxWape = Math.max(100, Math.ceil(Math.max(...v.points.map(p => p.wapePct), v.wapeLimit) / 10) * 10)
-  const maxMiss = Math.max(...v.points.map(p => p.missPhp), v.missMedianPhp, 1) * 1.18
+  const maxMiss = Math.max(...v.points.map(p => p.missPhp), v.missMedianPhp, 1) * 1.35
+  const sqrtMax = Math.sqrt(maxMiss)
   const xOf = (w: number) => L + (Math.max(0, Math.min(maxWape, w)) / maxWape) * plotW
-  const yOf = (m: number) => B - (Math.max(0, Math.min(maxMiss, m)) / maxMiss) * plotH
+  const yOf = (m: number) => B - (Math.sqrt(Math.max(0, Math.min(maxMiss, m))) / sqrtMax) * plotH
   const sx = xOf(v.wapeLimit), sy = yOf(v.missMedianPhp)
   const costliest = [...v.points].sort((a, b) => b.missPhp - a.missPhp)[0]
   const costliestRisk = !costliest.forecastable ? 'high' : 'forecast'
   const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => ({val: Math.round(maxWape * f), x: L + plotW * f}))
 
-  const dots = v.points.map(p => {
+  // Nice Y-axis reference ticks for the square-root scale (spaced >= 26px apart).
+  const yTickCandidates = [0, 0.08, 0.25, 0.55, 0.9].map(f => {
+    const raw = maxMiss * f
+    if (raw <= 0) return 0
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)))
+    return Math.round(raw / (mag / 2)) * (mag / 2)
+  })
+  const yTicks: {val: number; y: number}[] = []
+  for (const val of Array.from(new Set(yTickCandidates))) {
+    const y = yOf(val)
+    if (y >= T + 8 && y <= B + 1 && yTicks.every(t => Math.abs(t.y - y) >= 26)) yTicks.push({val, y})
+  }
+
+  type Box = {x1: number; y1: number; x2: number; y2: number}
+  const overlapArea = (a: Box, b: Box) => {
+    const ox = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)
+    const oy = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1)
+    return ox > 0 && oy > 0 ? ox * oy : 0
+  }
+
+  // Reserve quadrant labels, median label, and all dot markers as obstacles.
+  const occupied: Box[] = [
+    {x1: L + 4, y1: T + 2, x2: L + 162, y2: T + 17},
+    {x1: R - 200, y1: T + 2, x2: R - 4, y2: T + 17},
+    {x1: L + 4, y1: B - 18, x2: L + 112, y2: B - 3},
+    {x1: R - 178, y1: B - 18, x2: R - 4, y2: B - 3},
+    {x1: L + 4, y1: sy - 15, x2: L + 80, y2: sy - 1},
+  ]
+  const pts = v.points.map(p => {
     const cx = xOf(p.wapePct), cy = yOf(p.missPhp)
+    const isTop = p.label === costliest.label
+    const r = isTop ? 6 : 4.5
+    occupied.push({x1: cx - r - 4, y1: cy - r - 4, x2: cx + r + 4, y2: cy + r + 4})
+    return {p, cx, cy, isTop}
+  })
+
+  // Place labels greedily (costliest first) with generous breathing room and zero overlap.
+  const ordered = [...pts].sort((a, b) => b.p.missPhp - a.p.missPhp)
+  const placed = new Map<string, {lx: number; ly: number; anchor: 'start' | 'end' | 'middle'; leader?: {x1: number; y1: number; x2: number; y2: number}}>()
+  for (const {p, cx, cy, isTop} of ordered) {
+    const tw = Math.max(30, p.label.length * (isTop ? 5.0 : 4.65) + 8)
+    const preferLeft = cx > R - 150
+    const makeCand = (lx: number, ly: number, anchor: 'start' | 'end' | 'middle') => {
+      const x1 = anchor === 'start' ? lx : anchor === 'end' ? lx - tw : lx - tw / 2
+      const x2 = x1 + tw
+      const box: Box = {x1, y1: ly - 8.5, x2, y2: ly + 2.5}
+      return {lx, ly, anchor, box}
+    }
+    const cands: ReturnType<typeof makeCand>[] = []
+    const sides: Array<{dx: number; anchor: 'start' | 'end'}> = preferLeft
+      ? [{dx: -9, anchor: 'end'}, {dx: 9, anchor: 'start'}]
+      : [{dx: 9, anchor: 'start'}, {dx: -9, anchor: 'end'}]
+    for (const s of sides) cands.push(makeCand(cx + s.dx, cy + 2.8, s.anchor))
+    for (const dy of [-12, 15, -24, 27, -36, 39, -48, 51]) {
+      for (const s of sides) {
+        cands.push(makeCand(cx + s.dx, cy + dy, s.anchor))
+        cands.push(makeCand(cx + (s.anchor === 'end' ? -18 : 18), cy + dy, s.anchor))
+      }
+      cands.push(makeCand(Math.max(L + tw / 2 + 5, Math.min(R - tw / 2 - 5, cx)), cy + dy, 'middle'))
+    }
+
+    const isCostly = p.missPhp >= v.missMedianPhp
+    let best = cands[0]
+    let bestScore = Number.POSITIVE_INFINITY
+    for (const c of cands) {
+      if (c.box.x1 < L + 4 || c.box.x2 > R - 4 || c.box.y1 < T + 17 || c.box.y2 > B - 17) continue
+      let ov = 0
+      for (const ob of occupied) ov += overlapArea(c.box, ob)
+      const labelMidY = (c.box.y1 + c.box.y2) / 2
+      const crossesMedian = isCostly ? labelMidY > sy : labelMidY < sy
+      const nearestX = Math.max(c.box.x1, Math.min(cx, c.box.x2))
+      const nearestY = Math.max(c.box.y1, Math.min(cy, c.box.y2))
+      const dist = Math.hypot(nearestX - cx, nearestY - cy)
+      const score = ov * 10000 + (crossesMedian ? 2500 : 0) + dist
+      if (score < bestScore) { bestScore = score; best = c }
+      if (ov === 0 && !crossesMedian && dist <= 10) break
+    }
+    occupied.push({x1: best.box.x1 - 5, y1: best.box.y1 - 3.5, x2: best.box.x2 + 5, y2: best.box.y2 + 3.5})
+    const nearestX = Math.max(best.box.x1, Math.min(cx, best.box.x2))
+    const nearestY = Math.max(best.box.y1, Math.min(cy, best.box.y2))
+    const dist = Math.hypot(nearestX - cx, nearestY - cy)
+    let leader: {x1: number; y1: number; x2: number; y2: number} | undefined
+    if (dist > 11) {
+      const ux = (nearestX - cx) / dist, uy = (nearestY - cy) / dist
+      leader = {x1: cx + ux * 6, y1: cy + uy * 6, x2: nearestX - ux * 2.5, y2: nearestY - uy * 2.5}
+    }
+    placed.set(p.label, {lx: best.lx, ly: best.ly, anchor: best.anchor, leader})
+  }
+
+  const dots = pts.map(({p, cx, cy, isTop}) => {
     const isCostly = p.missPhp >= v.missMedianPhp
     const isHighRisk = isCostly && !p.forecastable
     const fill = isHighRisk ? '#C53030' : isCostly ? '#126DA1' : '#64748B'
     const risk = isHighRisk ? 'high' : isCostly ? 'forecast' : 'low'
     const tip = `${p.label}: off by ${fmtPeso(p.missPhp)}/month (${Math.round(p.wapePct)}% average miss)`
-    const alignRight = cx > R - 95
-    const lx = alignRight ? cx - 9 : cx + 9
-    const anchor = alignRight ? 'end' : 'start'
-    const isTop = p.label === costliest.label
-    return `<g class="ia-matrix-pt" data-miss-point data-label="${esc(p.label)}" data-tip="${esc(tip)}" data-risk="${risk}">
-      ${isTop ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="${fill}" fill-opacity="0.15"></circle>` : ''}
-      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isTop ? '6' : '4.8'}" fill="${fill}" stroke="#fff" stroke-width="1.8"><title>${esc(tip)}</title></circle>
-      <text x="${lx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="${isTop ? '700' : '500'}" fill="${isTop ? '#0F2A44' : '#334155'}">${esc(p.label)}</text>
+    const pos = placed.get(p.label)!
+    return `<g class="ia-matrix-pt" tabindex="0" role="button" aria-label="${esc(tip)}" data-miss-point data-label="${esc(p.label)}" data-tip="${esc(tip)}" data-risk="${risk}">
+      ${pos.leader ? `<line x1="${pos.leader.x1.toFixed(1)}" y1="${pos.leader.y1.toFixed(1)}" x2="${pos.leader.x2.toFixed(1)}" y2="${pos.leader.y2.toFixed(1)}" stroke="#94A3B8" stroke-width="0.85" stroke-opacity="0.7" />` : ''}
+      ${isTop ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9.5" fill="${fill}" fill-opacity="0.15"></circle>` : ''}
+      <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isTop ? '5' : '4'}" fill="${fill}" stroke="#fff" stroke-width="1.5"><title>${esc(tip)}</title></circle>
+      <text class="ia-matrix-lbl" x="${pos.lx.toFixed(1)}" y="${pos.ly.toFixed(1)}" text-anchor="${pos.anchor}" font-size="${isTop ? '8.5' : '8'}" font-weight="${isTop ? '700' : '500'}" fill="${isTop ? '#0F2A44' : '#334155'}">${esc(p.label)}</text>
     </g>`
   }).join('')
 
@@ -228,16 +317,17 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
         <rect x="${L}" y="${sy.toFixed(1)}" width="${(sx - L).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
         <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${(R - sx).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
         <rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" fill="none" stroke="#E2E8F0" stroke-width="1" />
-        <line x1="${sx.toFixed(1)}" y1="${T}" x2="${sx.toFixed(1)}" y2="${B}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
-        <line x1="${L}" y1="${sy.toFixed(1)}" x2="${R}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
-        <text x="${L + 8}" y="${T + 14}" font-size="10" font-weight="600" fill="#1D5E8A">Costly but predictable — forecast</text>
-        <text x="${R - 8}" y="${T + 14}" text-anchor="end" font-size="10" font-weight="600" fill="#B91C1C">Costly and unpredictable — hold cash buffer</text>
-        <text x="${L + 8}" y="${B - 8}" font-size="10" font-weight="500" fill="#64748B">Predictable and cheap</text>
-        <text x="${R - 8}" y="${B - 8}" text-anchor="end" font-size="10" font-weight="500" fill="#64748B">Unpredictable but cheap — low priority</text>
-        <text x="${L + 6}" y="${(sy - 5).toFixed(1)}" font-size="9.5" fill="#64748B">Median ${esc(fmtPeso(v.missMedianPhp))}</text>
-        ${ticks.map(t => `<text x="${t.x.toFixed(1)}" y="${B + 15}" text-anchor="middle" font-size="10" fill="#64748B">${t.val}%</text>`).join('')}
-        <text x="${((L + R) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">Average miss (%)</text>
-        <text x="15" y="${((T + B) / 2).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" transform="rotate(-90 15 ${((T + B) / 2).toFixed(1)})">Average miss per month (₱)</text>
+        <line x1="${sx.toFixed(1)}" y1="${T}" x2="${sx.toFixed(1)}" y2="${B}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="${L}" y1="${sy.toFixed(1)}" x2="${R}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4" />
+        <text x="${L + 8}" y="${T + 13}" font-size="8" font-weight="600" fill="#1D5E8A">Costly but predictable — forecast</text>
+        <text x="${R - 8}" y="${T + 13}" text-anchor="end" font-size="8" font-weight="600" fill="#B91C1C">Costly and unpredictable — hold cash buffer</text>
+        <text x="${L + 8}" y="${B - 7}" font-size="8" font-weight="500" fill="#64748B">Predictable and cheap</text>
+        <text x="${R - 8}" y="${B - 7}" text-anchor="end" font-size="8" font-weight="500" fill="#64748B">Unpredictable but cheap — low priority</text>
+        <text x="${L + 6}" y="${(sy - 5).toFixed(1)}" font-size="7.5" fill="#64748B">Median ${esc(fmtPeso(v.missMedianPhp))}</text>
+        ${yTicks.map(t => `<text x="${L - 7}" y="${(t.y + 2.5).toFixed(1)}" text-anchor="end" font-size="7.5" fill="#64748B">${esc(fmtPeso(t.val))}</text>`).join('')}
+        ${ticks.map(t => `<text x="${t.x.toFixed(1)}" y="${B + 15}" text-anchor="middle" font-size="8" fill="#64748B">${t.val}%</text>`).join('')}
+        <text x="${((L + R) / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" font-weight="500" fill="#475569">Average miss (%)</text>
+        <text x="16" y="${((T + B) / 2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="500" fill="#475569" transform="rotate(-90 16 ${((T + B) / 2).toFixed(1)})">Average miss per month (₱)</text>
         ${dots}
       </svg>
     </div>
@@ -493,6 +583,10 @@ export function installInsightCards(root: HTMLElement): () => void {
     const pt = (event.target as Element | null)?.closest?.('[data-miss-point]') ?? null
     if (pt) updateMissReadout(pt)
   }
+  const onFocusIn = (event: Event) => {
+    const pt = (event.target as Element | null)?.closest?.('[data-miss-point]') ?? null
+    if (pt) updateMissReadout(pt)
+  }
   const onChange = (event: Event) => {
     const id = (event.target as HTMLElement)?.id
     if (id === 'topbarYearSelect' || id === 'yoyBaseYearSelect' || id === 'yoyTargetYearSelect') refreshVisible()
@@ -503,6 +597,7 @@ export function installInsightCards(root: HTMLElement): () => void {
   }
   const onOverviewTab = () => refreshVisible()
   root.addEventListener('click', onClick); root.addEventListener('pointerover', onPointerOver)
+  root.addEventListener('focusin', onFocusIn)
   root.addEventListener('change', onChange); root.addEventListener('keydown', onKey)
   window.addEventListener('medshield:overview-tab', onOverviewTab)
   refreshVisible()
@@ -510,6 +605,7 @@ export function installInsightCards(root: HTMLElement): () => void {
   return () => {
     disposed = true
     root.removeEventListener('click', onClick); root.removeEventListener('pointerover', onPointerOver)
+    root.removeEventListener('focusin', onFocusIn)
     root.removeEventListener('change', onChange); root.removeEventListener('keydown', onKey)
     window.removeEventListener('medshield:overview-tab', onOverviewTab)
     for (const s of slots) { s.controller?.abort(); s.host.remove() }
