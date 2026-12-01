@@ -1,0 +1,91 @@
+{
+ "rules_sha256": "1cf838307c87024926a38a3d26e481152fc42ecf46905f0227a18c70a0617b12",
+ "window": "2020-01..2026-09",
+ "grand_total": 513642188.42,
+ "R1": [
+  {
+   "threshold": 250000,
+   "large_documents": 504,
+   "large_share_pct": 64.1,
+   "routine_share_pct": 35.9,
+   "calendar_p": 0.2242
+  },
+  {
+   "threshold": 500000,
+   "large_documents": 231,
+   "large_share_pct": 44.6,
+   "routine_share_pct": 55.4,
+   "calendar_p": 0.1342
+  },
+  {
+   "threshold": 1000000,
+   "large_documents": 70,
+   "large_share_pct": 21.6,
+   "routine_share_pct": 78.4,
+   "calendar_p": 0.0316
+  }
+ ],
+ "R1_robust": false,
+ "R2": {
+  "total": {
+   "calendar_p": 0.2753,
+   "stl_strength": 0.311,
+   "band": "weak"
+  },
+  "routine": {
+   "calendar_p": 0.6391,
+   "stl_strength": 0.21,
+   "band": "weak"
+  }
+ },
+ "R2_no_hidden_seasonality": true,
+ "R3": [
+  {
+   "year": 2020,
+   "receipts": 1384,
+   "mean": 38352,
+   "median": 8000
+  },
+  {
+   "year": 2021,
+   "receipts": 1315,
+   "mean": 59209,
+   "median": 8775
+  },
+  {
+   "year": 2022,
+   "receipts": 1596,
+   "mean": 39621,
+   "median": 8775
+  },
+  {
+   "year": 2023,
+   "receipts": 1326,
+   "mean": 46930,
+   "median": 7600
+  },
+  {
+   "year": 2024,
+   "receipts": 1059,
+   "mean": 26883,
+   "median": 9275
+  },
+  {
+   "year": 2025,
+   "receipts": 1155,
+   "mean": 76684,
+   "median": 12800
+  },
+  {
+   "year": 2026,
+   "receipts": 1021,
+   "mean": 137316,
+   "median": 15260
+  }
+ ],
+ "R3_ratio_2026_vs_2020": {
+  "mean": 3.58,
+  "median": 1.91
+ },
+ "R3_growth_not_outlier_artifact": false
+}

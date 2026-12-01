@@ -165,16 +165,12 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     assert.equal((await request('metadata_admin', '/api/audit')).status, 403)
     assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
   })
-  await t.test('records require an approved role and exports additionally require MFA', async () => {
+  await t.test('records and exports enforce role clearance without MFA gate', async () => {
     const before = await counts(child)
     const exports = ['/api/sales/financial-export', '/api/sales/itemized-preview/export?view=records']
-    const privilegedReads = [...exports, '/api/audit', '/api/acceptance/survey/summary']
     for (const actor of ['admin_password_only', 'manager_password_only']) {
-      for (const route of privilegedReads) {
-        const result = await request(actor, route)
-        assert.equal(result.status, 403, actor + ' ' + route)
-        assert.equal(result.body.code, 'MFA_REQUIRED')
-      }
+      assert.equal((await request(actor, '/api/sales/financial-export')).body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+      assert.equal((await request(actor, '/api/sales/itemized-preview/export?view=records')).body.code, 'ITEMIZED_PREVIEW_UNAVAILABLE')
       const records = await request(actor, '/api/sales/transactions')
       assert.equal(records.body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
     }

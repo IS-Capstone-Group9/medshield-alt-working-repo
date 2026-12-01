@@ -4,7 +4,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { requireLocalAuthentication } from './authConfiguration'
 
-export type AccountRole = 'admin' | 'analyst' | 'manager' | 'viewer'
+export type AccountRole = 'admin' | 'coo' | 'analyst' | 'manager' | 'viewer'
 
 export interface LocalAccount {
   account_id: number

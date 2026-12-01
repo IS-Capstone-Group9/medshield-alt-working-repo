@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 
-export const planningReviewerRoles = ['analyst', 'manager', 'admin']
+export const planningReviewerRoles = ['analyst', 'coo', 'manager', 'admin']
 const decisions = ['adopted', 'modified', 'rejected', 'deferred']
 const hashPattern = /^[a-f0-9]{64}$/
 const uuidPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/

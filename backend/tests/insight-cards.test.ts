@@ -7,7 +7,8 @@ import ts from 'typescript'
 import {
   formatPeso, formatPesoExact, formatPct, formatPts, formatRatio, confidenceLevel, isNarrowPass, validateCard, readInsightCards,
   parseInsightQuery, InsightInputError, INSIGHT_PAGES, SCENARIO_CAVEAT, RECORDING_CAVEAT, PAST_DATA_CAVEAT, UNAVAILABLE_TEXT,
-  buildOverviewCard, buildDiagnosticsCard, visualIsFinite, type InsightReaders, type InsightCard,
+  buildOverviewCard, buildDiagnosticsCard, buildForecastCard, buildMissMatrix, buildPlanningCard, visualIsFinite, sanitizeVisual,
+  type InsightReaders, type InsightCard,
 } from '../src/insightCards'
 
 // Gold-shaped fixtures. Two years whose totals sum to the reconciled control ₱638,015,351.53.
@@ -202,9 +203,11 @@ test('actual route denies unauthenticated access, rejects bad filters and fails 
   const r = readers()
   const wrap = (k: keyof InsightReaders) => async () => { await fail(); return r[k]() }
   new Function('app', 'requireAuth', 'parseInsightQuery', 'InsightInputError', 'readInsightCards', 'POLICY', 'readMarginDrivers', 'readSalesStreams', 'readDescriptiveExtensions', 'readAreaClassification',
-    'readMedicineWatchlist', 'readReceiptForecast', 'readQuarterlyRange', 'readSurgePreparedness', 'readPrescriptivePolicy', 'const cachedRead=(_k,read)=>read();' + code)(
-    app, (req: any, res: any, next: any) => req.headers.authorization ? next() : res.sendStatus(401), parseInsightQuery, InsightInputError, readInsightCards, {defaultLeadDays: 14},
-    wrap('marginDrivers'), wrap('salesStreams'), wrap('descriptiveExtensions'), wrap('areaClassification'), wrap('medicineWatchlist'), wrap('receiptForecast'), wrap('quarterlyRange'), wrap('surgePreparedness'), wrap('prescriptivePolicy'))
+    'readMedicineWatchlist', 'readReceiptForecast', 'readQuarterlyRange', 'readCategoryForecasts', 'readSurgePreparedness', 'readPrescriptivePolicy', 'const cachedRead=(_k,read)=>read();' + code)(
+    app, (req: any, res: any, next: any) => req.headers.authorization ? next() : res.sendStatus(401), parseInsightQuery, InsightInputError, readInsightCards, {defaultLeadDays: 14, leadDays: [7, 14, 30]},
+    wrap('marginDrivers'), wrap('salesStreams'), wrap('descriptiveExtensions'), wrap('areaClassification'), wrap('medicineWatchlist'), wrap('receiptForecast'), wrap('quarterlyRange'),
+    async () => { await fail(); return {source: {latest_month: '2026-09'}, with_peso_forecast: [], irregular_series: []} },
+    wrap('surgePreparedness'), async (days: number = 14) => { await fail(); return {...policy, lead_days: days} })
   const server = app.listen(0); await new Promise<void>(res => server.once('listening', res))
   const url = 'http://127.0.0.1:' + (server.address() as AddressInfo).port + '/api/insights'
   try {
@@ -214,4 +217,127 @@ test('actual route denies unauthenticated access, rejects bad filters and fails 
     offline = true; const down = await fetch(url, {headers}); assert.equal(down.status, 503)
     const body = JSON.stringify(await down.json()); assert.doesNotMatch(body, /private|₱/)
   } finally { server.closeAllConnections(); await new Promise<void>(res => server.close(() => res())) }
+})
+
+const categoryForecastFixture = {
+  source: {latest_month: '2026-09'},
+  with_peso_forecast: [
+    {series: 'Company total', status: 'peso forecast', test_wape_pct: 22, avg_monthly_miss_php: 1_500_000},
+    {series: 'All medical', status: 'peso forecast', test_wape_pct: 25, avg_monthly_miss_php: 1_200_000},
+    {series: 'All non-medical', status: 'peso forecast', test_wape_pct: 40, avg_monthly_miss_php: 300_000},
+    {series: 'Medicines', status: 'peso forecast', test_wape_pct: 32, avg_monthly_miss_php: 735_000},
+    {series: 'Vitamins', status: 'peso forecast', test_wape_pct: 24, avg_monthly_miss_php: 210_000},
+  ],
+  irregular_series: [
+    {series: 'Vaccines', status: 'too irregular for a peso forecast', test_wape_pct: 64, avg_monthly_miss_php: 980_000},
+    {series: 'Topicals', status: 'too irregular for a peso forecast', test_wape_pct: 88, avg_monthly_miss_php: 95_000},
+  ],
+}
+
+test('miss-matrix builds from fixture, excludes rollups, and computes median split correctly', () => {
+  const m = buildMissMatrix(categoryForecastFixture)!
+  assert.ok(m)
+  assert.equal(m.kind, 'miss-matrix')
+  assert.equal(m.wapeLimit, 50)
+  assert.deepEqual(m.points.map(p => p.label).sort(), ['Medicines', 'Topicals', 'Vaccines', 'Vitamins'])
+  // Sorted missPhp: 95_000, 210_000, 735_000, 980_000 -> even median = (210_000 + 735_000) / 2 = 472_500
+  assert.equal(m.missMedianPhp, 472_500)
+  // Odd count check: drop Topicals -> 210_000, 735_000, 980_000 -> median = 735_000
+  const odd = buildMissMatrix({...categoryForecastFixture, irregular_series: [categoryForecastFixture.irregular_series[0]]})!
+  assert.equal(odd.missMedianPhp, 735_000)
+})
+
+test('miss-matrix drops non-finite points and drops the visual when fewer than 3 points remain', () => {
+  const dirty = {
+    source: {latest_month: '2026-09'},
+    with_peso_forecast: [
+      {series: 'Medicines', status: 'peso forecast', test_wape_pct: 32, avg_monthly_miss_php: 735_000},
+      {series: 'Broken', status: 'peso forecast', test_wape_pct: NaN, avg_monthly_miss_php: 500_000},
+      {series: 'Vitamins', status: 'peso forecast', test_wape_pct: 24, avg_monthly_miss_php: 210_000},
+    ],
+    irregular_series: [
+      {series: 'NullMiss', status: 'too irregular for a peso forecast', test_wape_pct: 70, avg_monthly_miss_php: null},
+    ],
+  }
+  assert.equal(buildMissMatrix(dirty), undefined)
+  // visualIsFinite and sanitizeVisual drop non-finite points and drop visual if < 3 remain
+  const raw = {
+    kind: 'miss-matrix' as const, title: 't', wapeLimit: 50, missMedianPhp: 500,
+    points: [
+      {label: 'A', wapePct: 20, missPhp: 100, forecastable: true},
+      {label: 'B', wapePct: 60, missPhp: 900, forecastable: false},
+      {label: 'C', wapePct: 40, missPhp: 500, forecastable: true},
+      {label: 'Bad', wapePct: Infinity, missPhp: 300, forecastable: false},
+    ],
+  }
+  assert.equal(visualIsFinite(raw), false)
+  const cleaned = sanitizeVisual(raw) as any
+  assert.equal(cleaned.points.length, 3)
+  assert.equal(cleaned.missMedianPhp, 500)
+  assert.equal(sanitizeVisual({...raw, points: raw.points.slice(0, 2)}), undefined)
+})
+
+test('card 05 adds costliest-category sentence, cash-buffer decision line, and percent-vs-peso defend example with no jargon', async () => {
+  const cards = await byId({categoryForecasts: async () => categoryForecastFixture})
+  const c = cards.forecast
+  assert.equal(c.status, 'ok')
+  assert.equal(c.visual?.kind, 'miss-matrix')
+  assert.match(c.meaning!, /The costliest category to get wrong is Vaccines, off by about ₱980\.0k a month on average \(Jan 2024–Sep 2026\)\./)
+  assert.match(c.decision!.text, /hold a cash buffer for Vaccines instead of a forecast\./)
+  assert.match(c.model!.defend, /Percent error alone misleads: Topicals had the highest average miss \(88\.0%/)
+  assert.match(c.model!.defend, /Vaccines cost the most in pesos/)
+  assert.deepEqual(validateCard(c), [])
+  for (const s of [c.decision!.text, c.answer, c.meaning, ...c.stats!.map(x => x.label)]) assert.doesNotMatch(String(s), /\bWAPE\b|\bBrier\b|\bSTL\b|CRISP-DM/)
+
+  // When costliest IS forecastable, no cash-buffer clause is appended
+  const forecastableTop = buildForecastCard(receipt, quarterly, {
+    ...categoryForecastFixture,
+    irregular_series: [{series: 'Topicals', status: 'too irregular for a peso forecast', test_wape_pct: 88, avg_monthly_miss_php: 95_000}],
+  })
+  assert.doesNotMatch(forecastableTop.decision!.text, /hold a cash buffer/)
+  // Category forecast failure drops only the matrix, never the card
+  const degraded = await byId({categoryForecasts: async () => { throw new Error('mart offline') }})
+  assert.equal(degraded.forecast.status, 'ok')
+  assert.notEqual(degraded.forecast.visual?.kind, 'miss-matrix')
+})
+
+test('card 07 builds lead-time-compare from 3 fixtures and survives a single failed lead time', async () => {
+  const byLead = (d: number) => ({
+    ...policy,
+    lead_days: d,
+    totals: {...policy.totals, order_up_to_php: d === 7 ? 9_400_000 : d === 30 ? 18_200_000 : 12_580_000},
+    backtest: {...policy.backtest, fill_rate: d === 7 ? 0.82 : d === 30 ? 0.93 : 0.87, cycle_service: d === 7 ? 0.76 : d === 30 ? 0.90 : 0.81},
+  })
+  const cards = await byId({prescriptivePolicy: async () => byLead(14), prescriptivePolicyByLead: async d => byLead(d)})
+  const c = cards.planning
+  assert.equal(c.status, 'ok')
+  assert.equal(c.visual?.kind, 'lead-time-compare')
+  const vis = c.visual as any
+  assert.deepEqual(vis.rows.map((r: any) => r.days), [7, 14, 30])
+  assert.equal(vis.defaultDays, 14)
+  assert.equal(vis.targetPct, 95)
+  assert.match(c.meaning!, /If delivery takes 7–30 days instead of 14, the stock level moves from ₱9\.4M to ₱18\.2M\./)
+  assert.equal(c.confidence!.dots, 2)
+  assert.ok(c.caveats.includes(SCENARIO_CAVEAT))
+  assert.ok(c.caveats.includes(PAST_DATA_CAVEAT))
+  assert.deepEqual(validateCard(c), [])
+
+  // One failed lead time (30 days fails) -> 2 rows remain, card stays valid
+  const partial = await byId({
+    prescriptivePolicy: async () => byLead(14),
+    prescriptivePolicyByLead: async d => { if (d === 30) throw new Error('timeout'); return byLead(d) },
+  })
+  assert.equal(partial.planning.status, 'ok')
+  assert.equal(partial.planning.visual?.kind, 'lead-time-compare')
+  assert.deepEqual((partial.planning.visual as any).rows.map((r: any) => r.days), [7, 14])
+  assert.deepEqual(validateCard(partial.planning), [])
+
+  // Both extra lead times fail -> lead-time-compare dropped (<2 rows), falls back to target-meter, card stays valid
+  const fallback = await byId({
+    prescriptivePolicy: async () => byLead(14),
+    prescriptivePolicyByLead: async () => { throw new Error('timeout') },
+  })
+  assert.equal(fallback.planning.status, 'ok')
+  assert.equal(fallback.planning.visual?.kind, 'target-meter')
+  assert.deepEqual(validateCard(fallback.planning), [])
 })
