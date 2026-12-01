@@ -103,4 +103,17 @@ test('identity dependency recovery never bypasses current token and account chec
     await assert.rejects(signInWithIdentifier('fixture', 'synthetic-password'), /fetch failed/)
     assert.equal(calls, 1)
   })
+  await t.test('retries the read-only login lookup before one password exchange', async () => {
+    let lookupCalls = 0, passwordCalls = 0
+    globalThis.fetch = async input => {
+      if (new URL(String(input)).pathname === '/rest/v1/rpc/resolve_login_identifier') {
+        return ++lookupCalls === 1 ? Response.json({}, { status: 503 }) : Response.json([account])
+      }
+      passwordCalls++
+      return Response.json({ user: { id: account.auth_user_id }, access_token: 'token', refresh_token: 'refresh' })
+    }
+    assert.deepEqual((await signInWithIdentifier('fixture', 'synthetic-password'))?.user, account)
+    assert.equal(lookupCalls, 2)
+    assert.equal(passwordCalls, 1)
+  })
 })

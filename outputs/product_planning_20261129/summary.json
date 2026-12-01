@@ -1,5 +1,5 @@
 {
- "rules_sha256": "d3a42b74d2e80e214002ca59fc1e50f60f7d0b75c146b49d0198a1829efaa6ff",
+ "rules_sha256": "b8a5c551dd690ae5aa569012462b688150764b3adf2e908a1541df0fed6c97aa",
  "latest_month": "2026-09",
  "target_month": "2026-10",
  "reduce": {
@@ -8,20 +8,20 @@
    "net_php_24m": 4976321.93
   },
   "dormant": {
-   "labels": 3045,
-   "net_php_24m": 969217.5
+   "labels": 3044,
+   "net_php_24m": 976717.5
   },
   "keep": {
-   "labels": 633,
-   "net_php_24m": 201165405.07
+   "labels": 635,
+   "net_php_24m": 203305567.01
   },
   "non_core": {
-   "labels": 880,
-   "net_php_24m": 19602760.59
+   "labels": 932,
+   "net_php_24m": 17762381.65
   },
   "slow_mover": {
-   "labels": 989,
-   "net_php_24m": 8134403.22
+   "labels": 936,
+   "net_php_24m": 7827120.22
   }
  },
  "predict": {

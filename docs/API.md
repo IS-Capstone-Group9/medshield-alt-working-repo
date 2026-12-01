@@ -1,5 +1,15 @@
 # API Gateway
 
+## Category forecast peso miss — 1 December 2026
+
+`GET /api/sales/category-forecasts` rows now include `avg_monthly_miss_php`, `worst_month_miss_php` and `avg_monthly_routine_php`, plus a top-level `peso_miss_note`. The gateway recomputes them live from `mart_business_category_monthly_v1` with the decision-066 rules (mean_6 one month ahead, targets from 2024-01 to the latest month). A series shows a peso miss only when its recomputed WAPE matches the stored `test_wape_pct` within 0.1 point; otherwise the value is `null` and the panel shows a dash. If the peso-miss query fails, the forecasts still load and the column shows unavailable. Live check on 1 December 2026: all 13 series with a stored WAPE reproduced (for example Medicines ₱735k a month, Vaccines ₱347k a month).
+
+## Business answer cards — 30 November 2026
+
+`GET /api/insights?page=<all|overview|diagnostics|areas|products|forecast|seasonal|planning>&year=<all|YYYY>&baseYear=<YYYY>&targetYear=<YYYY>` (session auth). Returns `{status: 'insight_cards', filters, cards[], forecast_approved: false, procurement_approved: false}`. `page=all` (default) returns all seven cards for Overview → Business Answers; a page value returns that page's card. Years run from 2017 to next year, and `baseYear` must be before `targetYear`. Unknown parameters, repeated values or bad years return `400 INVALID_INSIGHTS_SCOPE`.
+
+The route composes the existing cached readers under their existing cache keys (margin drivers, sales streams, descriptive extensions, area classification, medicine watchlist, receipt forecast, quarterly range, surge preparedness, prescriptive policy at 14 days). It runs no new SQL. Each card fails closed on its own: `status: 'unavailable'` with no numbers. If every card is unavailable the route returns `503 INSIGHTS_UNAVAILABLE`, again with no figures. Each card carries `question`, `stats`, `answer`, `meaning`, `scope {period, population, denominator}`, `confidence {dots, phrase}`, `evidenceType`, `retrospective`, `caveats`, `details` and `action`. Wording rules and the card catalog: [INSIGHT_CARDS.md](INSIGHT_CARDS.md).
+
 ## Analytical routes added 17–22 November 2026
 
 All require a signed-in session, accept no query parameters (any parameter returns 400), and fail closed with 503 and no
@@ -9,7 +19,7 @@ substitute values when their stored evidence does not match pinned Gold. Lineage
 | Route | Returns | Reads | Errors |
 |---|---|---|---|
 | `GET /api/sales/medicine-watchlist` | Ten ranked medicine families in the September 2026 historical replay, ranked as of August 2026, with the six-month sales count, target-month occurrence and 32-month pilot results. Both approval flags are false. | Pinned itemized Gold, hash-verified catalog v2 reporting categories and version-0 candidate family mapping | `400 INVALID_MEDICINE_WATCHLIST_SCOPE`; `503 MEDICINE_WATCHLIST_UNAVAILABLE` |
-| `GET /api/sales/quarterly-range` | Next quarter's total and routine sales as a forecast with an 80% range, the 2024Q1–2026Q3 backtest (quarters, coverage, WAPE, width) and the monthly mean_6 reference. Recomputes the pre-registered method (rules SHA `a0464609…`) and refuses to serve unless coverage and WAPE reproduce the registered result. `forecast_approved` is false. | Pinned itemized Gold fact | `400 INVALID_QUARTERLY_RANGE_SCOPE`; `503 QUARTERLY_RANGE_UNAVAILABLE` |
+| `GET /api/sales/quarterly-range` | Total and routine sales for the target quarter, an 80% range, the 2024Q1–2026Q3 backtest, and the rolling monthly mean_6 reference. `next.origin_period` identifies the latest observation used in the quarter's pre-quarter estimate. Observations within the target quarter update the monthly reference only. The gateway verifies registered coverage and WAPE. `forecast_approved` is false. | Active itemized Gold binding or reconciled `warehouse_head` fact | `400 INVALID_QUARTERLY_RANGE_SCOPE`; `503 QUARTERLY_RANGE_UNAVAILABLE` |
 | `GET /api/sales/receipt-forecast` | Routine delivery receipts for next month (six-month mean) and next quarter (two-quarter mean) with 80% ranges, plus the 2024–2026 backtest (error, bias, coverage). Recomputes the pre-registered method (decision 031, rules SHA `272081b0…`) and refuses to serve unless the backtest reproduces the registered errors and coverage. `forecast_approved` is false. | View `medshield_warehouse.sales_routine_activity_v1` | `400 INVALID_RECEIPT_FORECAST_SCOPE`; `503 RECEIPT_FORECAST_UNAVAILABLE` |
 | `GET /api/sales/segment-receipt-forecast` | Next-quarter routine delivery receipts with 80% ranges for private accounts, QUEZON and BATANGAS, plus each 2024Q1–2026Q3 backtest. Recomputes the pre-registered method (rules SHA `24cc63e0…`) and refuses to serve unless every backtest reproduces and stays under the 20% approval bar (decision 035). `forecast_approved` is false; `planning_use_approved` is true. | View `medshield_warehouse.sales_area_v1` | `400 INVALID_SEGMENT_RECEIPT_SCOPE`; `503 SEGMENT_RECEIPT_FORECAST_UNAVAILABLE` |
 | `GET /api/sales/area-classification` | Sales by year, province and buyer type; province-known and Quezon shares (decisions 021–022). | `vw_itemized_area_classified_v2`, Gold | `400 INVALID_AREA_CLASSIFICATION_SCOPE`; `503 AREA_CLASSIFICATION_UNAVAILABLE` (unclassified label or total mismatch) |
@@ -696,6 +706,23 @@ request. Labels missing from the catalog are returned as `Not in catalog`, never
 `years[]`, each with categories, shares and subcategories. Failures return 503 `PRODUCT_CATEGORIES_UNAVAILABLE` with no
 substitute values. Researcher-assigned classification; no forecast or procurement approval.
 
+Authenticated `GET /api/sales/business-category-analytics` (30 November 2026, decisions 064–065) accepts no query
+parameters (400). It reads `workspace.medshield_warehouse.mart_business_category_monthly_v1`, reconciles every calendar
+year to pinned itemized Gold v2 to the cent in the same request, and asserts `routine_net_sales + large_order_net_sales
+= net_sales` on every row. Returns Gold v2 `scope_summary`, `all_years` and `years[]` category breakdowns (with
+zero-denominator gross margins returned as `null`), matched-period YoY `diagnostic_yoy` driver decomposition (routine
+vs large-order deltas and margin point shifts with exact additive reconciliation), and last-12-month
+`prescriptive_posture` planning guidance. Failures return 503 `BUSINESS_CATEGORY_ANALYTICS_UNAVAILABLE` with no
+substitute values. Candidate planning context only; `forecast_approved: false`, `procurement_approved: false`.
+
+Authenticated `GET /api/sales/category-forecasts` (30 November 2026, decision 066) accepts no query parameters (400). It
+reads `workspace.medshield_warehouse.forecast_business_category_v1` (reference `mean_6` on routine sales under ₱500,000,
+2024–2026 one-month-ahead backtest), validates metadata and rules SHA consistency, requires its observation cutoff to
+match the active itemized sales cutoff, and separates `with_peso_forecast`
+series (WAPE ≤ 50%) from `irregular_series` (no peso forecast published). Failures return 503
+`CATEGORY_FORECASTS_UNAVAILABLE` with no substitute values. Candidate planning figures only; `forecast_approved: false`,
+`procurement_approved: false`.
+
 Authenticated `GET /api/sales/product-planning` (29 November 2026, decision 048) accepts no query parameters (400). It
 reads `product_review_flags_v1`, `product_sell_outlook_v1`, `ingredient_routine_forecast_v1` and
 `product_planning_summary_v1` in `workspace.medshield_warehouse` and checks counts and rules SHA against the stored
@@ -914,6 +941,8 @@ because allocation is unavailable. Exports contain the complete selected ledger
 (up to49,999 rows; larger scopes fail explicitly), record_kind, eligibility, raw and
 eligible financial amounts, scope/filter/source/batch/Delta/receipt identity and
 unreconciled/unverified/approval status. Responses are not browser-cached.
+
+Administrators, managers and analysts can read detailed transactions and the itemized preview. A text search on the summary route requires the same role. Aggregates without a text search remain available to viewers. Financial and itemized-preview CSV exports require an administrator or manager role plus verified MFA for Supabase sessions. A missing role returns `403 FORBIDDEN_ROLE`. An allowed Supabase role at password-only assurance receives `403 MFA_REQUIRED`. The gateway commits a server-side export audit event before sending the CSV and returns `503 AUDIT_PERSISTENCE_FAILED` without an attachment if persistence fails.
 
 `release.financial_scope` describes the selected reporting population and source
 tables; `release.original_itemized` remains the original itemized partition identity.
@@ -1539,7 +1568,7 @@ These administrator routes validate the sales/external contracts and may maintai
 
 ## Audit
 
-- `POST /api/audit`
+- `POST /api/audit` stores authenticated client events under the `CLIENT_TELEMETRY:` action prefix. Authoritative action types are set by their gateway handlers.
 - `GET /api/audit`
 
 Audit events use Supabase when configured and may fall back to a local audit file. This fallback never supplies dashboard measures.
@@ -1558,8 +1587,8 @@ failure. No substitute values are returned.
 | `GET /api/forecast/month-end-estimate` | Day-20 month-end estimate of the current month's total eligible net sales (accuracy round 2, E1; registration `0976d8fc9811…`): 0.75 × (sales delivered days 1–20 ÷ median day-20 share over the 24 prior months) + 0.25 × mean_6, from pinned Gold v0, 2020-01 onward. `current.state` is `estimate` (current Manila month has sales and day ≥ 20), `before_day` or `waiting` (no current-month sales). Returns the last 12 closed months as replays, a 12-month summary and the 33-month evaluation. Every read recomputes the evaluation and fails unless it reproduces 28.7526% / −2.2655% (estimate) and 41.8043% / −24.1974% (mean_6); a gap in the monthly series also fails. Rows are cached; the date state is computed per request. `forecast_approved` is always false. | `400 INVALID_MONTH_END_SCOPE` (any query); `503 MONTH_END_ESTIMATE_UNAVAILABLE` |
 | `GET /api/models/register` | Tested-model register (status kept/failed/waiting/benchmark, result, use, evidence path), mirrored from `docs/MODEL_REGISTER.md`. Evidence metadata, not analytical measures. | — |
 | `GET /api/acceptance/survey/questions` | System Usability Scale items, three usefulness items and roles. | — |
-| `POST /api/acceptance/survey` | Body `{sus: int[10] 1–5, usefulness: int[3] 1–5, role, comment?}`. Stored as audit event `CLIENT_ACCEPTANCE_SURVEY`; returns `201 {saved, sus_score}`. | `400 INVALID_SURVEY`; `503 SURVEY_NOT_SAVED` |
-| `GET /api/acceptance/survey/summary` | Admin/manager only: responses, mean and median SUS, count at or above 68, usefulness means, role counts and recent comments. | `403`; `503 SURVEY_SUMMARY_UNAVAILABLE` |
+| `POST /api/acceptance/survey` | Body `{sus: int[10] 1–5, usefulness: int[3] 1–5, role, comment?}`. The survey handler signs and persists the response as `CLIENT_ACCEPTANCE_SURVEY`. Returns `201 {saved, sus_score}`. | `400 INVALID_SURVEY`, `503 SURVEY_NOT_SAVED` |
+| `GET /api/acceptance/survey/summary` | Admin/manager only. Returns response counts, SUS statistics, usefulness means, roles, and recent comments from the latest 100 survey audit entries. Schema and signature verification run before aggregation. `excluded_unverified_responses` counts excluded entries in that window. | `403`, `503 SURVEY_SUMMARY_UNAVAILABLE` |
 
 ## Error rules
 

@@ -1,0 +1,895 @@
+{
+  "status": "post_hoc_retrospective_sensitivity",
+  "forecast_approved": false,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "catalog_sha256": "af7ec7969dcd6b5975957b5e8129ee73dd070af12f8c2f304c6fec80df118c61",
+  "shortlist_sha256": "29154b58b945a1fd390d7fafc01c8c2d2a5d62a9c6694c38b68238bdd63785e5",
+  "unmapped_anchors": {
+    "medical_supply": 1
+  },
+  "mapped_scopes": {
+    "medicine": {
+      "metrics": {
+        "last_value": {
+          "wape": 56.009114618703514,
+          "bias": 1.8228894038100132,
+          "mae": 21588.939901960784,
+          "cases": 204,
+          "expected": 297
+        },
+        "seasonal_naive_12": {
+          "wape": 59.64475755722444,
+          "bias": 1.1825504908486741,
+          "mae": 22990.313186274507,
+          "cases": 204,
+          "expected": 297
+        },
+        "mean_3": {
+          "wape": 46.96119503183252,
+          "bias": 2.6801500232917737,
+          "mae": 18101.38267973856,
+          "cases": 204,
+          "expected": 297
+        },
+        "mean_6": {
+          "wape": 44.72993219835543,
+          "bias": 2.296376433516081,
+          "mae": 17241.333390522876,
+          "cases": 204,
+          "expected": 297
+        },
+        "ses_0_30": {
+          "wape": 44.33522378008136,
+          "bias": 1.9903519046612055,
+          "mae": 17089.19143329095,
+          "cases": 204,
+          "expected": 297
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 88.19055031769484,
+          "bias": 9.382925872007176,
+          "mae": 36718.375111111105,
+          "cases": 45,
+          "expected": 81
+        },
+        "seasonal_naive_12": {
+          "wape": 72.06616780829664,
+          "bias": -12.389849136567017,
+          "mae": 30004.944666666666,
+          "cases": 45,
+          "expected": 81
+        },
+        "mean_3": {
+          "wape": 77.76140306934843,
+          "bias": 12.192050320810079,
+          "mae": 32376.171333333332,
+          "cases": 45,
+          "expected": 81
+        },
+        "mean_6": {
+          "wape": 73.13870643645119,
+          "bias": 9.98450128198462,
+          "mae": 30451.49903703704,
+          "cases": 45,
+          "expected": 81
+        },
+        "ses_0_30": {
+          "wape": 72.78795464389168,
+          "bias": 9.126690201163099,
+          "mae": 30305.462575718917,
+          "cases": 45,
+          "expected": 81
+        }
+      },
+      "status_counts": {
+        "matched": 204,
+        "no_actual": 36,
+        "incomplete_history": 57
+      }
+    }
+  },
+  "mapped_groups": [
+    {
+      "category": "medicine",
+      "presentation": "BUPIVACAINE | 5MG/ML | INJECTION",
+      "anchors": [
+        "BUPIRIGHT AMPULE"
+      ],
+      "catalog_members": 5,
+      "metrics": {
+        "last_value": {
+          "wape": 108.0573346017481,
+          "bias": 2.191490957019382,
+          "mae": 54323.36666666667,
+          "cases": 18,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 90.72299033808977,
+          "bias": -13.492963740389156,
+          "mae": 45608.919444444444,
+          "cases": 18,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 93.05684919384991,
+          "bias": 0.9582823084080465,
+          "mae": 46782.21388888889,
+          "cases": 18,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 85.78705690551627,
+          "bias": -5.622554922324332,
+          "mae": 43127.49120370371,
+          "cases": 18,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 82.69368166765315,
+          "bias": -6.5790152027324345,
+          "mae": 41572.36717715469,
+          "cases": 18,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 147.70275277479024,
+          "bias": 0.9344540767100479,
+          "mae": 107428.60625,
+          "cases": 8,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 79.05300175058149,
+          "bias": -64.60769685276863,
+          "mae": 57497.6,
+          "cases": 8,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 129.91782040172743,
+          "bias": 2.8613511730179217,
+          "mae": 94493.09583333333,
+          "cases": 8,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 114.33204099195262,
+          "bias": -10.170150643501108,
+          "mae": 83157.09479166666,
+          "cases": 8,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 116.20461140207254,
+          "bias": -9.14851433156751,
+          "mae": 84519.07095991659,
+          "cases": 8,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 18,
+        "no_actual": 1,
+        "incomplete_history": 14
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "CARBOPROST | 250MCG/ML | INJECTION",
+      "anchors": [
+        "EVAPROST 250MCG/ML"
+      ],
+      "catalog_members": 3,
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 15,
+        "incomplete_history": 18
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "CO-AMOXICLAV | 500MG/125MG | TABLET",
+      "anchors": [
+        "LACTAMOX 500MG/125MG TAB"
+      ],
+      "catalog_members": 7,
+      "metrics": {
+        "last_value": {
+          "wape": 31.62374718671611,
+          "bias": 4.500281434128088,
+          "mae": 25782.282758620688,
+          "cases": 29,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 44.29617528735973,
+          "bias": 1.76057475836169,
+          "mae": 36113.88965517242,
+          "cases": 29,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 29.27542597047403,
+          "bias": 8.339196896797505,
+          "mae": 23867.73793103448,
+          "cases": 29,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 29.14816168896795,
+          "bias": 8.272964993835293,
+          "mae": 23763.9816091954,
+          "cases": 29,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 27.878329136341677,
+          "bias": 7.316490823658487,
+          "mae": 22728.70954815186,
+          "cases": 29,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 49.06027639377733,
+          "bias": 21.41099480428456,
+          "mae": 25759.0,
+          "cases": 5,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 66.28186375340921,
+          "bias": 55.44872087885299,
+          "mae": 34801.159999999996,
+          "cases": 5,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 63.15430208285718,
+          "bias": 50.81496040996887,
+          "mae": 33159.03999999999,
+          "cases": 5,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 81.22995738802292,
+          "bias": 48.600280355319896,
+          "mae": 42649.62666666666,
+          "cases": 5,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 69.046618161531,
+          "bias": 45.52835692532167,
+          "mae": 36252.78877247553,
+          "cases": 5,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 29,
+        "no_actual": 3,
+        "incomplete_history": 1
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "DRIED FERROUS | 250MG | CAPSULE",
+      "anchors": [
+        "FERGLOBIN 250MG"
+      ],
+      "catalog_members": 3,
+      "metrics": {
+        "last_value": {
+          "wape": 52.062645527337985,
+          "bias": 0.779394801944099,
+          "mae": 5485.210000000001,
+          "cases": 26,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 85.98930334480109,
+          "bias": -3.9280256827197304,
+          "mae": 9059.65076923077,
+          "cases": 26,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 42.89844235058804,
+          "bias": -0.23058891083403082,
+          "mae": 4519.6889743589745,
+          "cases": 26,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 44.55949877406248,
+          "bias": -0.975304598866182,
+          "mae": 4694.69435897436,
+          "cases": 26,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 43.6777274197893,
+          "bias": -0.6434136399930007,
+          "mae": 4601.792797765122,
+          "cases": 26,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 37.023809523809526,
+          "bias": 37.023809523809526,
+          "mae": 1555.0,
+          "cases": 2,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 209.10809523809527,
+          "bias": 209.10809523809527,
+          "mae": 8782.54,
+          "cases": 2,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 71.3295238095238,
+          "bias": 71.3295238095238,
+          "mae": 2995.84,
+          "cases": 2,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 46.994166666666665,
+          "bias": 46.994166666666665,
+          "mae": 1973.755,
+          "cases": 2,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 55.19494087545871,
+          "bias": 55.19494087545871,
+          "mae": 2318.187516769266,
+          "cases": 2,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 26,
+        "no_actual": 1,
+        "incomplete_history": 6
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "ISOXSUPRINE | 10MG | TABLET",
+      "anchors": [
+        "SOLVAPRINE 10MG"
+      ],
+      "catalog_members": 7,
+      "metrics": {
+        "last_value": {
+          "wape": 44.50957612452577,
+          "bias": 0.13957792880798156,
+          "mae": 8992.333913043478,
+          "cases": 23,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 50.21898442325981,
+          "bias": 21.92049227292041,
+          "mae": 10145.813913043477,
+          "cases": 23,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 40.00099181002791,
+          "bias": 6.234917687084668,
+          "mae": 8081.4581159420295,
+          "cases": 23,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 34.436514316152945,
+          "bias": 11.249936299196818,
+          "mae": 6957.2586956521745,
+          "cases": 23,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 37.59862383817026,
+          "bias": 11.175883356862126,
+          "mae": 7596.104246821687,
+          "cases": 23,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 54.662788772242806,
+          "bias": 16.08918396728865,
+          "mae": 8215.147142857142,
+          "cases": 7,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 71.0245451059501,
+          "bias": 62.1654061323507,
+          "mae": 10674.118571428571,
+          "cases": 7,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 37.23434848439626,
+          "bias": 7.949243143929681,
+          "mae": 5595.866190476191,
+          "cases": 7,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 33.41848585947477,
+          "bias": 20.081340156815376,
+          "mae": 5022.388809523809,
+          "cases": 7,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 37.905343356149594,
+          "bias": 18.250224480903906,
+          "mae": 5696.708495220718,
+          "cases": 7,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 23,
+        "no_actual": 2,
+        "incomplete_history": 8
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "METRONIDAZOLE | 5MG/ML | INJECTION",
+      "anchors": [
+        "ANTIZOAL 5MG/ML"
+      ],
+      "catalog_members": 5,
+      "metrics": {
+        "last_value": {
+          "wape": 90.06456979728074,
+          "bias": -1.5122069666942897,
+          "mae": 28425.58181818182,
+          "cases": 22,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 69.88144585420538,
+          "bias": -38.5819300772781,
+          "mae": 22055.518181818185,
+          "cases": 22,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 64.88782160681639,
+          "bias": -9.74490172622986,
+          "mae": 20479.46363636364,
+          "cases": 22,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 61.429668310123596,
+          "bias": -15.735737655998554,
+          "mae": 19388.024242424242,
+          "cases": 22,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 62.641147377840795,
+          "bias": -14.014744448349699,
+          "mae": 19770.383225961516,
+          "cases": 22,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 93.40570951365844,
+          "bias": -0.39997362811243214,
+          "mae": 42502.4,
+          "cases": 5,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 72.43434498824253,
+          "bias": -60.566995582708834,
+          "mae": 32959.8,
+          "cases": 5,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 74.74100608751071,
+          "bias": -21.041982579903152,
+          "mae": 34009.4,
+          "cases": 5,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 63.67287138576944,
+          "bias": -23.996513050421584,
+          "mae": 28973.06666666667,
+          "cases": 5,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 68.16764045536145,
+          "bias": -19.326445514457017,
+          "mae": 31018.321436403123,
+          "cases": 5,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 22,
+        "no_actual": 1,
+        "incomplete_history": 10
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "MULTIVITAMINS | 300MG/100MG | CAPSULE",
+      "anchors": [
+        "JAGA 300MG/100MG/100MCG"
+      ],
+      "catalog_members": 2,
+      "metrics": {
+        "last_value": {
+          "wape": 59.329849639564934,
+          "bias": 4.805215888100597,
+          "mae": 10141.8,
+          "cases": 20,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 41.40930184261368,
+          "bias": 6.814262961841707,
+          "mae": 7078.475,
+          "cases": 20,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 49.944302824931476,
+          "bias": 6.344310429972442,
+          "mae": 8537.441666666668,
+          "cases": 20,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 47.13502018992127,
+          "bias": 6.956418727705896,
+          "mae": 8057.225,
+          "cases": 20,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 48.67000128729141,
+          "bias": 6.753898983364528,
+          "mae": 8319.613517548629,
+          "cases": 20,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 20,
+        "no_actual": 13,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "PARACETAMOL VITAMIN B1 VITAMIN B6 VITAMIN B12 | 500MG/50MG | TABLET",
+      "anchors": [
+        "DOLO JAGA 500MG/50MG/100MG/100MCG"
+      ],
+      "catalog_members": 5,
+      "metrics": {
+        "last_value": {
+          "wape": 32.20298416685204,
+          "bias": 2.013284864321495,
+          "mae": 13862.545454545454,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 43.04895801949085,
+          "bias": 8.48409504957186,
+          "mae": 18531.454545454544,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 30.405669860703213,
+          "bias": 1.3814231530575183,
+          "mae": 13088.848484848484,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 33.252520360457765,
+          "bias": 3.8821200593567062,
+          "mae": 14314.343434343435,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 29.982889902357208,
+          "bias": 3.478809242083834,
+          "mae": 12906.852730682474,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 29.578024912295653,
+          "bias": 10.013208913886404,
+          "mae": 9255.555555555555,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 55.72173221412643,
+          "bias": 38.60695669464684,
+          "mae": 17436.444444444445,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 45.406706719502324,
+          "bias": 16.833316763011254,
+          "mae": 14208.666666666666,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 51.07138968189715,
+          "bias": 27.329668924964846,
+          "mae": 15981.259259259257,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 43.30998933770164,
+          "bias": 23.694420627777124,
+          "mae": 13552.561863553596,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "category": "medicine",
+      "presentation": "TRIMETAZIDINE | 35MG | FORM NOT STATED",
+      "anchors": [
+        "TRIVASC 35MG MR"
+      ],
+      "catalog_members": 6,
+      "metrics": {
+        "last_value": {
+          "wape": 74.61069324486644,
+          "bias": -1.444617628553452,
+          "mae": 31622.272727272728,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 79.68648115312017,
+          "bias": 14.759838128467655,
+          "mae": 33773.545454545456,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 57.32878605883812,
+          "bias": 0.20877423783103635,
+          "mae": 24297.67676767677,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 50.738455451962864,
+          "bias": 1.1851989551755033,
+          "mae": 21504.49494949495,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 54.133730942395914,
+          "bias": 1.2647468577237118,
+          "mae": 22943.515589476552,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 75.6971866504287,
+          "bias": 16.44093442078459,
+          "mae": 34186.11111111111,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 74.35632480840438,
+          "bias": -13.69524301583201,
+          "mae": 33580.555555555555,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 47.26230456016041,
+          "bias": 15.866455081128292,
+          "mae": 21344.444444444445,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 40.35174045507293,
+          "bias": 17.520184686291636,
+          "mae": 18223.518518518522,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 45.45430758916964,
+          "bias": 14.296810191174826,
+          "mae": 20527.922879062164,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    }
+  ]
+}

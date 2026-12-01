@@ -132,10 +132,17 @@ test('CSV retains signed values, prevents formulas, and includes scope and match
 
 test('HTTP routes enforce auth and role before queries, preserve safe failures and never cache exports', async () => {
   let reads = 0
+  let audits = 0
+  let auditUnavailable = false
   const auth: RequestHandler = (req,res,next)=>req.headers.authorization ? next() : void res.sendStatus(401)
-  const role: RequestHandler = (req,res,next)=>req.headers.authorization === 'Bearer analyst' ? next() : void res.sendStatus(403)
+  const role: RequestHandler = (req,res,next)=>['Bearer analyst','Bearer manager'].includes(req.headers.authorization ?? '') ? next() : void res.sendStatus(403)
+  const exportRole: RequestHandler = (req,res,next)=>req.headers.authorization === 'Bearer manager' ? next() : void res.sendStatus(403)
   const app = express()
-  app.use('/api/sales/itemized-preview',itemizedPreviewRouter(auth,role,{
+  app.use('/api/sales/itemized-preview',itemizedPreviewRouter(auth,role,[exportRole],async (_req, filename) => {
+    if (auditUnavailable) throw new Error('fixture audit unavailable')
+    assert.equal(filename, 'fixture.csv')
+    audits++
+  },{
     preview: async input=>{reads++;parseItemizedFilters(input);throw new Error('private warehouse diagnostic')},
     csv: async ()=>{reads++;return {csv:'fixture',filename:'fixture.csv'}},
   }))
@@ -154,9 +161,16 @@ test('HTTP routes enforce auth and role before queries, preserve safe failures a
     assert.ok(!(await response.text()).includes('private warehouse diagnostic'))
     const invalid = await fetch(url+'?year=2016',{headers:{Authorization:'Bearer analyst'}})
     assert.equal(invalid.status,400)
-    const csv = await fetch(url+'/export?view=records',{headers:{Authorization:'Bearer analyst'}})
+    assert.equal((await fetch(url+'/export?view=records',{headers:{Authorization:'Bearer analyst'}})).status,403)
+    const csv = await fetch(url+'/export?view=records',{headers:{Authorization:'Bearer manager'}})
     assert.equal(csv.status,200)
     assert.equal(csv.headers.get('cache-control'),'no-store')
     assert.match(csv.headers.get('content-disposition')!,/attachment/)
+    assert.equal(audits,1)
+    auditUnavailable = true
+    const unavailable = await fetch(url+'/export?view=records',{headers:{Authorization:'Bearer manager'}})
+    assert.equal(unavailable.status,503)
+    assert.equal(unavailable.headers.get('content-disposition'),null)
+    assert.equal((await unavailable.json() as {code:string}).code,'AUDIT_PERSISTENCE_FAILED')
   } finally {await new Promise<void>(resolve=>server.close(()=>resolve()))}
 })

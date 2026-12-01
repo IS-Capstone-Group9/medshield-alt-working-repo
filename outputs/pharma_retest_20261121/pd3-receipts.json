@@ -1,0 +1,11 @@
+[
+  {
+    "job": "all_models_20261118__replay_intervals",
+    "exit_code": 0,
+    "source_sha256": "5a57888ae22254743c1d0eb6ffdbb24a2035c1810a40838983ef1e720b241346",
+    "prior_sha256": "288f22d9947dc0f31cfa9bb1dc85d4894f154aa6dd69d8dec4dc004cb5f197ba",
+    "fresh_sha256": "288f22d9947dc0f31cfa9bb1dc85d4894f154aa6dd69d8dec4dc004cb5f197ba",
+    "exact": true,
+    "result": "replays/all_models_20261118__replay_intervals/interval-replay.json"
+  }
+]

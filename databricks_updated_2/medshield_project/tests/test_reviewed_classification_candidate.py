@@ -9,14 +9,16 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 NOTEBOOK = runpy.run_path(str(PROJECT / 'original_source_20261129/classify_itemized_20261129.py'))
-CATALOG = PROJECT.parents[1] / 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv'
+NOTEBOOK_V2 = runpy.run_path(str(PROJECT / 'original_source_20261130/classify_itemized_20261130.py'))
+HISTORICAL_MAPPING = Path(__file__).parent / 'fixtures/reviewed_categories_376bbbf1b147e4b2.csv'
+ACTIVE_CATALOG = PROJECT.parents[1] / 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv'
 SHA256 = NOTEBOOK['sha256']
 
 
 class ReviewedClassificationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with CATALOG.open(encoding='utf-8-sig', newline='') as catalog:
+        with HISTORICAL_MAPPING.open(encoding='utf-8-sig', newline='') as catalog:
             cls.rows = list(csv.DictReader(catalog))
 
     def evidence(self):
@@ -40,6 +42,13 @@ class ReviewedClassificationTests(unittest.TestCase):
         mapping = NOTEBOOK['reviewed_categories'](self.rows)
         self.assertEqual(len(mapping), 5717)
         self.assertEqual(set(mapping.values()), NOTEBOOK['KNOWN_CATEGORIES'])
+
+    def test_active_catalog_matches_v2_identity(self):
+        with ACTIVE_CATALOG.open(encoding='utf-8-sig', newline='') as catalog:
+            rows = list(csv.DictReader(catalog))
+        self.assertEqual(len(NOTEBOOK_V2['reviewed_categories'](rows)), 5717)
+        with self.assertRaisesRegex(ValueError, 'identity changed'):
+            NOTEBOOK['reviewed_categories'](rows)
 
     def test_catalog_rejects_duplicates_and_valid_category_drift(self):
         with self.assertRaisesRegex(ValueError, 'duplicate'):

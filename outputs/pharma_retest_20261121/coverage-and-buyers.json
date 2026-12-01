@@ -1,0 +1,783 @@
+{
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "company_itemized_coverage_context_pct": {
+    "2024": 48.5,
+    "2025": 47.7,
+    "2026_through_september": 98.5
+  },
+  "coverage_context_source": "outputs/transformation_round2_20261121/README.md",
+  "months": [
+    {
+      "month": "2024-01",
+      "category": "medicine",
+      "routine_php": "1570275.570000",
+      "all_itemized_php": "1570275.570000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "1147652.170000",
+        "HOSPITAL": "422623.400000"
+      }
+    },
+    {
+      "month": "2024-02",
+      "category": "medicine",
+      "routine_php": "962726.100000",
+      "all_itemized_php": "962726.100000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "664971.500000",
+        "HOSPITAL": "297754.600000"
+      }
+    },
+    {
+      "month": "2024-03",
+      "category": "medicine",
+      "routine_php": "1687220.550000",
+      "all_itemized_php": "1687220.550000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "686889.390000",
+        "GOVERNMENT": "222.000000",
+        "HOSPITAL": "1000109.160000"
+      }
+    },
+    {
+      "month": "2024-04",
+      "category": "medicine",
+      "routine_php": "1275708.690000",
+      "all_itemized_php": "1275708.690000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "643458.110000",
+        "HOSPITAL": "632250.580000"
+      }
+    },
+    {
+      "month": "2024-05",
+      "category": "medicine",
+      "routine_php": "1612754.750000",
+      "all_itemized_php": "1612754.750000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "794797.630000",
+        "HOSPITAL": "817957.120000"
+      }
+    },
+    {
+      "month": "2024-06",
+      "category": "medicine",
+      "routine_php": "1494814.370000",
+      "all_itemized_php": "5747704.370000",
+      "large_php": "4252890.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "683538.270000",
+        "GOVERNMENT": "122990.000000",
+        "HOSPITAL": "688286.100000"
+      }
+    },
+    {
+      "month": "2024-07",
+      "category": "medicine",
+      "routine_php": "1147049.440000",
+      "all_itemized_php": "1147049.440000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "608263.000000",
+        "HOSPITAL": "538786.440000"
+      }
+    },
+    {
+      "month": "2024-08",
+      "category": "medicine",
+      "routine_php": "1500719.960000",
+      "all_itemized_php": "2214479.960000",
+      "large_php": "713760.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "808900.940000",
+        "GOVERNMENT": "135887.500000",
+        "HOSPITAL": "555931.520000"
+      }
+    },
+    {
+      "month": "2024-09",
+      "category": "medicine",
+      "routine_php": "1680479.120000",
+      "all_itemized_php": "1680479.120000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "547964.070000",
+        "GOVERNMENT": "656362.500000",
+        "HOSPITAL": "476152.550000"
+      }
+    },
+    {
+      "month": "2024-10",
+      "category": "medicine",
+      "routine_php": "1167849.450000",
+      "all_itemized_php": "1167849.450000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "540984.100000",
+        "GOVERNMENT": "137048.000000",
+        "HOSPITAL": "489817.350000"
+      }
+    },
+    {
+      "month": "2024-11",
+      "category": "medicine",
+      "routine_php": "941718.060000",
+      "all_itemized_php": "941718.060000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "503866.060000",
+        "GOVERNMENT": "37647.000000",
+        "HOSPITAL": "400205.000000"
+      }
+    },
+    {
+      "month": "2024-12",
+      "category": "medicine",
+      "routine_php": "1016174.960000",
+      "all_itemized_php": "2036174.360000",
+      "large_php": "1019999.400000",
+      "buyer_php": {
+        "OTHER_RECORDED": "519806.460000",
+        "GOVERNMENT": "132307.000000",
+        "HOSPITAL": "364061.500000"
+      }
+    },
+    {
+      "month": "2025-01",
+      "category": "medicine",
+      "routine_php": "1547381.080000",
+      "all_itemized_php": "1580630.480000",
+      "large_php": "33249.400000",
+      "buyer_php": {
+        "OTHER_RECORDED": "964573.330000",
+        "GOVERNMENT": "202613.000000",
+        "HOSPITAL": "380194.750000"
+      }
+    },
+    {
+      "month": "2025-02",
+      "category": "medicine",
+      "routine_php": "2899147.720000",
+      "all_itemized_php": "7362168.040000",
+      "large_php": "4463020.320000",
+      "buyer_php": {
+        "OTHER_RECORDED": "854287.660000",
+        "GOVERNMENT": "1588115.460000",
+        "HOSPITAL": "456744.600000"
+      }
+    },
+    {
+      "month": "2025-03",
+      "category": "medicine",
+      "routine_php": "1561329.960000",
+      "all_itemized_php": "1561329.960000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "550578.860000",
+        "GOVERNMENT": "693759.900000",
+        "HOSPITAL": "316991.200000"
+      }
+    },
+    {
+      "month": "2025-04",
+      "category": "medicine",
+      "routine_php": "1820636.210000",
+      "all_itemized_php": "4212865.710000",
+      "large_php": "2392229.500000",
+      "buyer_php": {
+        "OTHER_RECORDED": "597792.310000",
+        "HOSPITAL": "1222843.900000"
+      }
+    },
+    {
+      "month": "2025-05",
+      "category": "medicine",
+      "routine_php": "1870912.030000",
+      "all_itemized_php": "6061812.030000",
+      "large_php": "4190900.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "540600.030000",
+        "HOSPITAL": "1330312.000000"
+      }
+    },
+    {
+      "month": "2025-06",
+      "category": "medicine",
+      "routine_php": "3011259.380000",
+      "all_itemized_php": "9776323.400000",
+      "large_php": "6765064.020000",
+      "buyer_php": {
+        "OTHER_RECORDED": "701588.860000",
+        "GOVERNMENT": "1987088.960000",
+        "HOSPITAL": "322581.560000"
+      }
+    },
+    {
+      "month": "2025-07",
+      "category": "medicine",
+      "routine_php": "2066579.640000",
+      "all_itemized_php": "3104503.640000",
+      "large_php": "1037924.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "786266.740000",
+        "GOVERNMENT": "840696.000000",
+        "HOSPITAL": "439616.900000"
+      }
+    },
+    {
+      "month": "2025-08",
+      "category": "medicine",
+      "routine_php": "2468655.590000",
+      "all_itemized_php": "5907171.710000",
+      "large_php": "3438516.120000",
+      "buyer_php": {
+        "OTHER_RECORDED": "743866.110000",
+        "GOVERNMENT": "275000.000000",
+        "HOSPITAL": "1449789.480000"
+      }
+    },
+    {
+      "month": "2025-09",
+      "category": "medicine",
+      "routine_php": "6551608.680000",
+      "all_itemized_php": "12298665.380000",
+      "large_php": "5747056.700000",
+      "buyer_php": {
+        "OTHER_RECORDED": "677477.720000",
+        "GOVERNMENT": "1293409.140000",
+        "HOSPITAL": "4580721.820000"
+      }
+    },
+    {
+      "month": "2025-10",
+      "category": "medicine",
+      "routine_php": "1774091.090000",
+      "all_itemized_php": "4672091.090000",
+      "large_php": "2898000.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "758620.540000",
+        "GOVERNMENT": "272416.000000",
+        "HOSPITAL": "743054.550000"
+      }
+    },
+    {
+      "month": "2025-11",
+      "category": "medicine",
+      "routine_php": "2163640.910000",
+      "all_itemized_php": "4966571.050000",
+      "large_php": "2802930.140000",
+      "buyer_php": {
+        "OTHER_RECORDED": "416235.630000",
+        "GOVERNMENT": "1032720.000000",
+        "HOSPITAL": "714685.280000"
+      }
+    },
+    {
+      "month": "2025-12",
+      "category": "medicine",
+      "routine_php": "5878908.170000",
+      "all_itemized_php": "8894833.870000",
+      "large_php": "3015925.700000",
+      "buyer_php": {
+        "OTHER_RECORDED": "502559.340000",
+        "GOVERNMENT": "3545271.180000",
+        "HOSPITAL": "1831077.650000"
+      }
+    },
+    {
+      "month": "2026-01",
+      "category": "medicine",
+      "routine_php": "1117958.030000",
+      "all_itemized_php": "1497718.030000",
+      "large_php": "379760.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "713522.310000",
+        "GOVERNMENT": "137508.400000",
+        "HOSPITAL": "266927.320000"
+      }
+    },
+    {
+      "month": "2026-02",
+      "category": "medicine",
+      "routine_php": "3977567.430000",
+      "all_itemized_php": "15555705.560000",
+      "large_php": "11578138.130000",
+      "buyer_php": {
+        "OTHER_RECORDED": "564712.030000",
+        "GOVERNMENT": "3082751.400000",
+        "HOSPITAL": "330104.000000"
+      }
+    },
+    {
+      "month": "2026-03",
+      "category": "medicine",
+      "routine_php": "3350007.000000",
+      "all_itemized_php": "6281707.120000",
+      "large_php": "2931700.120000",
+      "buyer_php": {
+        "OTHER_RECORDED": "533320.350000",
+        "GOVERNMENT": "1816488.970000",
+        "HOSPITAL": "1000197.680000"
+      }
+    },
+    {
+      "month": "2026-04",
+      "category": "medicine",
+      "routine_php": "3277263.820000",
+      "all_itemized_php": "16908057.410000",
+      "large_php": "13630793.590000",
+      "buyer_php": {
+        "OTHER_RECORDED": "367013.560000",
+        "GOVERNMENT": "2305789.660000",
+        "HOSPITAL": "604460.600000"
+      }
+    },
+    {
+      "month": "2026-05",
+      "category": "medicine",
+      "routine_php": "3395099.830000",
+      "all_itemized_php": "7990414.250000",
+      "large_php": "4595314.420000",
+      "buyer_php": {
+        "OTHER_RECORDED": "493408.590000",
+        "GOVERNMENT": "1429041.540000",
+        "HOSPITAL": "1472649.700000"
+      }
+    },
+    {
+      "month": "2026-06",
+      "category": "medicine",
+      "routine_php": "4784014.210000",
+      "all_itemized_php": "11161306.810000",
+      "large_php": "6377292.600000",
+      "buyer_php": {
+        "OTHER_RECORDED": "1614600.060000",
+        "GOVERNMENT": "1429686.700000",
+        "HOSPITAL": "1739727.450000"
+      }
+    },
+    {
+      "month": "2026-07",
+      "category": "medicine",
+      "routine_php": "7132860.690000",
+      "all_itemized_php": "20910164.050000",
+      "large_php": "13777303.360000",
+      "buyer_php": {
+        "OTHER_RECORDED": "512240.500000",
+        "GOVERNMENT": "4364659.630000",
+        "HOSPITAL": "2255960.560000"
+      }
+    },
+    {
+      "month": "2026-08",
+      "category": "medicine",
+      "routine_php": "5348640.550000",
+      "all_itemized_php": "8532512.870000",
+      "large_php": "3183872.320000",
+      "buyer_php": {
+        "OTHER_RECORDED": "406884.350000",
+        "GOVERNMENT": "3629740.000000",
+        "HOSPITAL": "1312016.200000"
+      }
+    },
+    {
+      "month": "2026-09",
+      "category": "medicine",
+      "routine_php": "6289493.630000",
+      "all_itemized_php": "14007109.500000",
+      "large_php": "7717615.870000",
+      "buyer_php": {
+        "OTHER_RECORDED": "295290.900000",
+        "GOVERNMENT": "4260529.050000",
+        "HOSPITAL": "1733673.680000"
+      }
+    },
+    {
+      "month": "2024-01",
+      "category": "medical_supply",
+      "routine_php": "86217.120000",
+      "all_itemized_php": "86217.120000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "20937.120000",
+        "HOSPITAL": "65280.000000"
+      }
+    },
+    {
+      "month": "2024-02",
+      "category": "medical_supply",
+      "routine_php": "49688.400000",
+      "all_itemized_php": "49688.400000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "16388.400000",
+        "HOSPITAL": "33300.000000"
+      }
+    },
+    {
+      "month": "2024-03",
+      "category": "medical_supply",
+      "routine_php": "91771.400000",
+      "all_itemized_php": "91771.400000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "27208.400000",
+        "GOVERNMENT": "288.000000",
+        "HOSPITAL": "64275.000000"
+      }
+    },
+    {
+      "month": "2024-04",
+      "category": "medical_supply",
+      "routine_php": "54980.900000",
+      "all_itemized_php": "54980.900000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "15478.400000",
+        "HOSPITAL": "39502.500000"
+      }
+    },
+    {
+      "month": "2024-05",
+      "category": "medical_supply",
+      "routine_php": "97139.700000",
+      "all_itemized_php": "97139.700000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "20710.000000",
+        "GOVERNMENT": "21370.000000",
+        "HOSPITAL": "55059.700000"
+      }
+    },
+    {
+      "month": "2024-06",
+      "category": "medical_supply",
+      "routine_php": "181201.100000",
+      "all_itemized_php": "181201.100000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "49420.400000",
+        "GOVERNMENT": "106316.000000",
+        "HOSPITAL": "25464.700000"
+      }
+    },
+    {
+      "month": "2024-07",
+      "category": "medical_supply",
+      "routine_php": "226749.800000",
+      "all_itemized_php": "226749.800000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "35494.800000",
+        "GOVERNMENT": "158295.000000",
+        "HOSPITAL": "32960.000000"
+      }
+    },
+    {
+      "month": "2024-08",
+      "category": "medical_supply",
+      "routine_php": "69446.740000",
+      "all_itemized_php": "69446.740000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "27547.240000",
+        "HOSPITAL": "41899.500000"
+      }
+    },
+    {
+      "month": "2024-09",
+      "category": "medical_supply",
+      "routine_php": "145182.000000",
+      "all_itemized_php": "145182.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "60782.000000",
+        "HOSPITAL": "84400.000000"
+      }
+    },
+    {
+      "month": "2024-10",
+      "category": "medical_supply",
+      "routine_php": "86222.900000",
+      "all_itemized_php": "86222.900000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "18388.400000",
+        "HOSPITAL": "67834.500000"
+      }
+    },
+    {
+      "month": "2024-11",
+      "category": "medical_supply",
+      "routine_php": "18125.000000",
+      "all_itemized_php": "18125.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "HOSPITAL": "18125.000000"
+      }
+    },
+    {
+      "month": "2024-12",
+      "category": "medical_supply",
+      "routine_php": "324683.900000",
+      "all_itemized_php": "1095323.900000",
+      "large_php": "770640.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "23298.400000",
+        "GOVERNMENT": "256121.000000",
+        "HOSPITAL": "45264.500000"
+      }
+    },
+    {
+      "month": "2025-01",
+      "category": "medical_supply",
+      "routine_php": "204640.400000",
+      "all_itemized_php": "975280.400000",
+      "large_php": "770640.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "34436.400000",
+        "GOVERNMENT": "127984.000000",
+        "HOSPITAL": "42220.000000"
+      }
+    },
+    {
+      "month": "2025-02",
+      "category": "medical_supply",
+      "routine_php": "892280.340000",
+      "all_itemized_php": "892280.340000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "17622.400000",
+        "GOVERNMENT": "851383.440000",
+        "HOSPITAL": "23274.500000"
+      }
+    },
+    {
+      "month": "2025-03",
+      "category": "medical_supply",
+      "routine_php": "277801.200000",
+      "all_itemized_php": "277801.200000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "38688.400000",
+        "GOVERNMENT": "217337.800000",
+        "HOSPITAL": "21775.000000"
+      }
+    },
+    {
+      "month": "2025-04",
+      "category": "medical_supply",
+      "routine_php": "35936.000000",
+      "all_itemized_php": "35936.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "21786.000000",
+        "HOSPITAL": "14150.000000"
+      }
+    },
+    {
+      "month": "2025-05",
+      "category": "medical_supply",
+      "routine_php": "93831.700000",
+      "all_itemized_php": "93831.700000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "33047.200000",
+        "HOSPITAL": "60784.500000"
+      }
+    },
+    {
+      "month": "2025-06",
+      "category": "medical_supply",
+      "routine_php": "180727.440000",
+      "all_itemized_php": "1421560.140000",
+      "large_php": "1240832.700000",
+      "buyer_php": {
+        "OTHER_RECORDED": "48107.200000",
+        "GOVERNMENT": "125558.000000",
+        "HOSPITAL": "7062.240000"
+      }
+    },
+    {
+      "month": "2025-07",
+      "category": "medical_supply",
+      "routine_php": "82377.700000",
+      "all_itemized_php": "82377.700000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "36103.200000",
+        "HOSPITAL": "46274.500000"
+      }
+    },
+    {
+      "month": "2025-08",
+      "category": "medical_supply",
+      "routine_php": "63433.200000",
+      "all_itemized_php": "63433.200000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "28113.200000",
+        "HOSPITAL": "35320.000000"
+      }
+    },
+    {
+      "month": "2025-09",
+      "category": "medical_supply",
+      "routine_php": "2278743.160000",
+      "all_itemized_php": "3383295.560000",
+      "large_php": "1104552.400000",
+      "buyer_php": {
+        "OTHER_RECORDED": "30009.800000",
+        "GOVERNMENT": "1381069.800000",
+        "HOSPITAL": "867663.560000"
+      }
+    },
+    {
+      "month": "2025-10",
+      "category": "medical_supply",
+      "routine_php": "1108768.120000",
+      "all_itemized_php": "1497198.120000",
+      "large_php": "388430.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "15977.200000",
+        "GOVERNMENT": "74095.000000",
+        "HOSPITAL": "1018695.920000"
+      }
+    },
+    {
+      "month": "2025-11",
+      "category": "medical_supply",
+      "routine_php": "783830.980000",
+      "all_itemized_php": "909668.480000",
+      "large_php": "125837.500000",
+      "buyer_php": {
+        "OTHER_RECORDED": "19990.000000",
+        "GOVERNMENT": "574900.900000",
+        "HOSPITAL": "188940.080000"
+      }
+    },
+    {
+      "month": "2025-12",
+      "category": "medical_supply",
+      "routine_php": "974657.000000",
+      "all_itemized_php": "974657.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "24457.000000",
+        "GOVERNMENT": "486944.000000",
+        "HOSPITAL": "463256.000000"
+      }
+    },
+    {
+      "month": "2026-01",
+      "category": "medical_supply",
+      "routine_php": "519187.200000",
+      "all_itemized_php": "519187.200000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "51187.200000",
+        "HOSPITAL": "468000.000000"
+      }
+    },
+    {
+      "month": "2026-02",
+      "category": "medical_supply",
+      "routine_php": "412225.480000",
+      "all_itemized_php": "739425.480000",
+      "large_php": "327200.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "13100.200000",
+        "GOVERNMENT": "383225.280000",
+        "HOSPITAL": "15900.000000"
+      }
+    },
+    {
+      "month": "2026-03",
+      "category": "medical_supply",
+      "routine_php": "262737.000000",
+      "all_itemized_php": "262737.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "4590.000000",
+        "GOVERNMENT": "19017.000000",
+        "HOSPITAL": "239130.000000"
+      }
+    },
+    {
+      "month": "2026-04",
+      "category": "medical_supply",
+      "routine_php": "705284.000000",
+      "all_itemized_php": "900913.000000",
+      "large_php": "195629.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "26291.200000",
+        "GOVERNMENT": "666392.800000",
+        "HOSPITAL": "12600.000000"
+      }
+    },
+    {
+      "month": "2026-05",
+      "category": "medical_supply",
+      "routine_php": "274015.000000",
+      "all_itemized_php": "274015.000000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "27206.000000",
+        "GOVERNMENT": "48004.000000",
+        "HOSPITAL": "198805.000000"
+      }
+    },
+    {
+      "month": "2026-06",
+      "category": "medical_supply",
+      "routine_php": "181142.200000",
+      "all_itemized_php": "675752.200000",
+      "large_php": "494610.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "38514.400000",
+        "GOVERNMENT": "115391.500000",
+        "HOSPITAL": "27236.300000"
+      }
+    },
+    {
+      "month": "2026-07",
+      "category": "medical_supply",
+      "routine_php": "519078.060000",
+      "all_itemized_php": "519078.060000",
+      "large_php": "0.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "29410.000000",
+        "GOVERNMENT": "162000.000000",
+        "HOSPITAL": "327668.060000"
+      }
+    },
+    {
+      "month": "2026-08",
+      "category": "medical_supply",
+      "routine_php": "684685.000000",
+      "all_itemized_php": "1373845.000000",
+      "large_php": "689160.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "41914.000000",
+        "GOVERNMENT": "205471.000000",
+        "HOSPITAL": "437300.000000"
+      }
+    },
+    {
+      "month": "2026-09",
+      "category": "medical_supply",
+      "routine_php": "684999.000000",
+      "all_itemized_php": "687969.000000",
+      "large_php": "2970.000000",
+      "buyer_php": {
+        "OTHER_RECORDED": "38602.000000",
+        "GOVERNMENT": "624907.000000",
+        "HOSPITAL": "21490.000000"
+      }
+    }
+  ]
+}

@@ -140,6 +140,6 @@ test('nullable summary cards display unavailable and ledger cells show a missing
   await expect(page.locator('#kpiOverviewTotalRevenue')).toContainText('0')
   await expect(page.locator('#kpiOverviewGrossProfit')).toHaveText('Unavailable')
   await expect(page.locator('#kpiOverviewGrossMargin')).toHaveText('Unavailable')
-  await expect(page.locator('#salesComputationGrid .sales-status-value')).toHaveText(['Unavailable', '0.00', 'Unavailable', 'Unavailable'])
+  await expect(page.locator('#salesComputationGrid .sales-status-value')).toHaveText(['Unavailable', '₱0.00', 'Unavailable', 'Unavailable'])
   expect(await page.evaluate(() => [(window as any).__missingLedgerCell, (window as any).__zeroLedgerCell])).toEqual(['-', '0.00'])
 })

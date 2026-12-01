@@ -98,25 +98,25 @@ Acceptance criteria:
 
 ### FR6 - Historical Weather Analysis
 
-The system shall use historical weather data to support weather-context analysis and optional weather-adjusted forecasting.
+The system shall use historical weather data for seasonal preparedness and planning context under Decision 017.
 
 Acceptance criteria:
 
 - PAGASA 2017-2024 is treated as official historical data only for its covered period.
 - Weather API data by latitude/longitude is labeled as provider weather proxy.
 - Weather features are joined only to approved geographic territories.
-- Weather-adjusted models are compared against sales-only baseline.
-- Weather is kept contextual if it does not improve forecasting accuracy.
+- Weather observations inform the seasonal calendar and planning scenarios.
+- The sales forecast uses the sales-only reference.
 
 ### FR7 - Historical Disease Analysis
 
-The system shall prepare DOH 2018-2026 data as historical disease candidates; model training may use only mapped, closed periods overlapping sales through 2025.
+The system shall prepare DOH 2018–2026 historical disease observations for seasonal preparedness and planning under Decision 017.
 
 Acceptance criteria:
 
 - Disease data is mapped by period, disease, and available geography.
 - Disease Intensity Indicator is calculated using a documented formula.
-- Disease-adjusted forecasts are historical or scenario-based.
+- Disease signals inform the risk calendar and buffer scenarios.
 - Partial 2026 data is labeled by its maximum observed onset date and is not a live alert or complete-year signal.
 
 ### FR8 - Product Prioritization
@@ -191,9 +191,9 @@ Acceptance criteria:
 7. Run descriptive analytics.
 8. Run baseline forecast and benchmarks.
 9. Prepare historical PAGASA 2017-2024 and weather API proxy data; do not invent 2025 PAGASA observations.
-10. Run weather-context or weather-adjusted forecast comparison.
+10. Verify weather-context outputs and source coverage.
 11. Prepare DOH 2018-2026 disease data, then integrate only approved 2018-2025 territory-month signals.
-12. Run disease-context or disease-adjusted scenario analysis.
+12. Review disease-informed seasonal planning scenarios.
 13. Build product demand-priority model or deterministic priority score.
 14. Build scenario-based prescriptive outputs.
 15. Publish outputs through API and dashboard.

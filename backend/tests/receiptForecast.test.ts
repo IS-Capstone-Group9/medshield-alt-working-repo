@@ -47,3 +47,21 @@ test('G10: calendar-year reliability windows reconcile to the registered backtes
   assert.deepEqual(d.quarter.reliability.windows.map(x => x.low_count), [false, false, true])   // 2026 has 3 quarters
   assert.ok(d.month.reliability.windows.every(x => !x.low_count))
 })
+
+test('new post-cutoff months (Oct-Nov 2026) roll next forecast forward while preserving registered backtest verification', () => {
+  const extended = [...rows, {period: '2026-10', receipts: '120'}, {period: '2026-11', receipts: '115'}]
+  const d = buildReceiptForecast(extended)
+  assert.equal(d.latest_period, '2026-11')
+  assert.equal(d.month.next.period, '2026-12')
+  assert.equal(d.quarter.next.period, '2026Q4')
+  assert.equal(d.month.backtest.scored, 33)
+  assert.equal(d.quarter.backtest.scored, 11)
+  assert.equal(d.reproduces_registered, true)
+
+  const withDec = [...extended, {period: '2026-12', receipts: '130'}]
+  const dDec = buildReceiptForecast(withDec)
+  assert.equal(dDec.latest_period, '2026-12')
+  assert.equal(dDec.month.next.period, '2027-01')
+  assert.equal(dDec.quarter.next.period, '2027Q1')
+  assert.equal(dDec.quarter.backtest.scored, 11)
+})

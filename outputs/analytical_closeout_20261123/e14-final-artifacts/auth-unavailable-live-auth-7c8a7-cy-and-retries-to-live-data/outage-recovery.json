@@ -1,0 +1,10 @@
+{
+  "live_login_and_core_data": true,
+  "outage": "Browser-only 503 simulation; provider was not interrupted",
+  "code": "AUTHENTICATION_UNAVAILABLE",
+  "intercepted": 1,
+  "analytics_hidden": true,
+  "retry_returned_to_live_data": true,
+  "uncaught_errors": [],
+  "safe_gateway_warning": "Dashboard request unavailable: Authentication service is unavailable (503 AUTHENTICATION_UNAVAILABLE; /api/financial/dashboard)"
+}

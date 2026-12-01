@@ -130,7 +130,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
   },
   {
-    page: 'seasonal-outlook', name: 'Seasonal & Health Outlook', evidence: 'Seasonal planning context',
+    page: 'seasonal-outlook', name: 'Seasonal & Health', evidence: 'Seasonal planning context',
     question: 'When do seasonal disease and weather windows peak across our territories?',
     scope: 'Tracks rainfall, temperature, ENSO, and regional health indicators to guide proactive stock readiness and buffer timing.',
     readings: [
@@ -234,6 +234,12 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub--compact .analytics-output-hub__menu-panel { left: auto; right: 0; }',
   '.analytics-output-hub--compact > .analytics-output-hub__help { margin: var(--space-2, 8px) 0 0; padding: 0; border: 0; }',
   '.analytics-output-hub--compact .analytics-reading-guide__limit { flex-basis: 100%; font-weight: 400; }',
+  '.analytics-output-hub.dashboard-page-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }',
+  '.analytics-output-hub.dashboard-page-toolbar .dashboard-toolbar-context { display: flex; flex-direction: column; gap: 2px; flex: 1 1 280px; min-width: 0; }',
+  '.analytics-output-hub.dashboard-page-toolbar .dashboard-scope-value { display: block; }',
+  '.analytics-output-hub.dashboard-page-toolbar .analytics-reading-guide__limit { flex: 0 1 auto; }',
+  '.analytics-output-hub.dashboard-page-toolbar .dashboard-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; margin-left: auto; position: relative; }',
+  '.analytics-output-hub.dashboard-page-toolbar .analytics-output-hub__help { margin: 0; padding: 0; border: 0; background: transparent; }',
   '.analytics-output-hub--overview { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4, 16px); border-radius: 16px; padding: var(--space-4, 16px) var(--space-6, 24px); }',
   '.analytics-output-hub--overview > .analytics-output-hub__heading, .analytics-output-hub--overview > .analytics-output-hub__readings { grid-column: 1 / -1; }',
   '.analytics-output-hub--overview h2 { font-size: 28px; font-weight: 700; color: #0f2a3f; }',
@@ -250,7 +256,7 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub--overview > .analytics-output-hub__help > summary { color: #1570a6; }',
   '.analytics-output-hub--overview > .analytics-output-hub__help[open] { grid-column: 1 / -1; text-align: left; border-top: 0; }',
   '@media (max-width: 700px) { .analytics-output-hub--overview { padding: var(--space-4, 16px); } .analytics-output-hub--overview .analytics-output-hub__reading, .analytics-output-hub--overview .analytics-output-hub__reading + .analytics-output-hub__reading { padding: 0; border-left: 0; } .analytics-output-hub--overview .analytics-output-hub__reading + .analytics-output-hub__reading { margin-top: var(--space-3, 12px); padding-top: var(--space-3, 12px); border-top: 1px solid var(--border); } .analytics-output-hub--overview .analytics-output-hub__menu > summary { min-width: 0; width: 100%; } .analytics-output-hub--overview .analytics-output-hub__more, .analytics-output-hub--overview .analytics-output-hub__menu { width: 100%; } .analytics-output-hub__headline { font-size: 26px; } }',
-  '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } }',
+  '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel, .analytics-output-hub--compact.dashboard-page-toolbar .analytics-output-hub__menu-panel { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } .analytics-output-hub.dashboard-page-toolbar .dashboard-toolbar-actions { margin-left: 0; justify-content: flex-start; } }',
 ].join('\n')
 
 const installations = new WeakMap<HTMLElement, () => void>()
@@ -442,6 +448,10 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       footnote.textContent = definition.footnote
       hub.append(footnote)
     }
+    const ledgerScope = definition.page === 'sales-data'
+      ? page.querySelector<HTMLElement>(':scope > .sales-scope-ledger')
+      : null
+    const ledgerScopeNext = ledgerScope?.nextSibling ?? null
     if (toolbarScope) {
       const context = document.createElement('div')
       context.className = 'dashboard-toolbar-context'
@@ -452,6 +462,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       value.className = 'dashboard-scope-value'
       value.textContent = toolbarScope.value
       context.append(label, value)
+      if (ledgerScope) context.append(ledgerScope)
       if (guideLimit) context.append(guideLimit)
       if (guideTypes) detailsPanel.prepend(guideTypes)
       const toolbarActions = document.createElement('div')
@@ -597,6 +608,9 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       document.removeEventListener('click', closeOverlays)
       document.removeEventListener('keydown', closeOverlays)
       if (shortcut?.isConnected) page.prepend(shortcut)
+      if (ledgerScope?.isConnected) {
+        page.insertBefore(ledgerScope, ledgerScopeNext?.parentNode === page ? ledgerScopeNext : null)
+      }
       if (readingGuide) {
         if (guideTypes) detailsTitle.prepend(guideTypes)
         if (guideLimit) detailsTitle.insertBefore(guideLimit, guideMore)

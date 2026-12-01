@@ -1,0 +1,19 @@
+{
+  "run_id": 11808730190301,
+  "run_page_url": "https://dbc-470e400f-fa68.cloud.databricks.com/?o=7474649033877016#job/310798369661691/run/11808730190301",
+  "result_state": "SUCCESS",
+  "tasks": [
+    {
+      "task": "classify_silver_v2",
+      "state": "SUCCESS",
+      "error": null,
+      "output": "{\"catalog_table\": \"workspace.medshield_warehouse.reference_catalog_mapping_ece3e324e4fadfef\", \"catalog_version\": 0, \"labels\": 5693, \"mapping_sha256\": \"ece3e324e4fadfef3ee40487cd44b92018e1d0ca1eb293ca5ebf507acf22e000\", \"records\": 40171, \"table\": \"workspace.medshield_original_silver_20261026.original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_classified\", \"version\": 0}"
+    },
+    {
+      "task": "classify_gold_v2",
+      "state": "SUCCESS",
+      "error": null,
+      "output": "{\"base_gold_table\": \"workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates\", \"base_version\": 0, \"category_net_php\": {\"Medical\": \"603455719.330000\", \"Non-Medical\": \"31932342.360000\", \"Unclassified\": \"2627289.840000\"}, \"changed_category_records\": 4555, \"compared_non_category_fields\": 34, \"eligible_net_php\": \"638015351.530000\", \"eligible_records\": 39286, \"mapping_sha256\": \"ece3e324e4fadfef3ee40487cd44b92018e1d0ca1eb293ca5ebf507acf22e000\", \"records\": 40171, \"silver_table\": \"workspace.medshield_original_silver_20261026.original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_classified\", \"status\": \"PASS_CANDIDATE\", \"table\": \"workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2\", \"version\": 0}"
+    }
+  ]
+}

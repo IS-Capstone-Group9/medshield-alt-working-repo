@@ -1,0 +1,28 @@
+{
+  "width": 390,
+  "area": "QUEZON",
+  "months": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "coverage": "9/9",
+  "base_php": 2869780.21,
+  "target_php": 4176874.21,
+  "growth_pct": 45.546833009904965,
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "csv_rows": {
+    "base": 9,
+    "target": 9
+  },
+  "csv_sha256": {
+    "base": "3bdffc3c23f60f3ccd8a2bc322447c46f4ab37c087877210ebeb5f037f4e12ff",
+    "target": "3c93517f767b1cf05c22a047e8c4d11e02c4166dff268249bab7e4091ad50161"
+  }
+}

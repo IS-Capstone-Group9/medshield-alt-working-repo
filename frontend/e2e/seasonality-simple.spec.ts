@@ -205,12 +205,28 @@ test('the displayed parts reconstruct a hand-worked recorded sale; seasonal plot
   await page.locator('#stlExampleMonth').selectOption('2025-01')
   await expect(page.locator('.stl-equation strong')).toHaveText(['₱100', '₱20', '₱5', '₱115'])
   await expect(page.locator('.stl-equation > span')).toHaveText(['+', '−', '='])
-  await page.locator('#stlSeasonalChart').scrollIntoViewIfNeeded()
-  const point = await page.locator('#stlSeasonalChart').evaluate(canvas => {
-    const chart = (window as any).Chart.getChart(canvas)
-    return { x: chart.scales.x.getPixelForValue(1), y: (chart.chartArea.top + chart.chartArea.bottom) / 2 }
+  const seasonalCanvas = page.locator('#stlSeasonalChart')
+  await seasonalCanvas.evaluate(async canvas => {
+    await document.fonts.ready
+    canvas.scrollIntoView({ behavior: 'instant', block: 'center' })
   })
-  await page.locator('#stlSeasonalChart').click({ position: point })
+  // The chart initializes while its workspace is hidden and resizes on the next frame.
+  const plottedMonth = () => seasonalCanvas.evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    const bounds = canvas.getBoundingClientRect()
+    if (!chart?.chartArea?.width || Math.abs(chart.width - bounds.width) > 1) return null
+    return {
+      x: bounds.left + chart.scales.x.getPixelForValue(1),
+      y: bounds.top + (chart.chartArea.top + chart.chartArea.bottom) / 2,
+    }
+  })
+  await expect.poll(async () => {
+    const point = await plottedMonth()
+    if (!point) return null
+    return page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point)
+  }).toBe('stlSeasonalChart')
+  const point = (await plottedMonth())!
+  await page.mouse.click(point.x, point.y)
   await expect(page.locator('#stlExampleMonth')).toHaveValue('2025-02')
   await expect(page.locator('#stlInvestigationMonth')).toHaveValue('2025-02')
   await expect(page.locator('#stlSeasonalChart')).toHaveAttribute('data-selected-month', '2025-02')

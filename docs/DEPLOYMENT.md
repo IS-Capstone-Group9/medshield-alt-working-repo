@@ -213,6 +213,7 @@ Before deployment:
 4. Secrets and owners are configured in the target environment.
 5. HTTPS, allowed origins, monitoring, backup, rollback, and cost ownership are defined.
 6. Candidate/model/scenario limitations remain visible.
+7. Verify the release candidate's browser assets, permitted and denied ledger and export access, MFA enrollment and recovery for named privileged accounts, and durable export audit persistence. Confirm separate warehouse identities and the dedicated survey key in staging. Review earlier package distribution with the data owner and review the browser's report-only policy before enabling enforcement. [Detailed sales access and authenticator verification](SECURITY.md#detailed-sales-access-and-authenticator-verification)
 
 ## Cloud options
 

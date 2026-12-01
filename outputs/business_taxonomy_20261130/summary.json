@@ -1,0 +1,42 @@
+{
+ "labels": 5717,
+ "category_corrections": 219,
+ "corrections_by_move": {
+  "non_medical -> medical_equipment": 5,
+  "non_medical -> medical_supply": 24,
+  "non_medical -> medicine": 12,
+  "unclassified -> medical_equipment": 1,
+  "unclassified -> medical_supply": 24,
+  "unclassified -> medicine": 73,
+  "unclassified -> non_medical": 80
+ },
+ "business_categories": {
+  "Medicines (Rx & OTC)": 2572,
+  "Medical & surgical supplies": 1293,
+  "Office & printing supplies": 310,
+  "Vitamins & minerals": 259,
+  "Medical equipment & devices": 206,
+  "Signage & fixtures": 153,
+  "Antiseptics & disinfectants": 133,
+  "Furniture, appliances & IT": 128,
+  "Household & cleaning": 117,
+  "Food & beverages": 83,
+  "Laboratory & diagnostic supplies": 73,
+  "Unclassified": 63,
+  "Construction & hardware": 55,
+  "Patient care & hygiene": 43,
+  "Vaccines & biologics": 37,
+  "Events, gifts & awards": 37,
+  "Personal care & toiletries": 36,
+  "IV fluids & electrolytes": 34,
+  "Clothing & merchandise": 26,
+  "Supplements & nutrition": 23,
+  "Not a product (record label)": 9,
+  "Pest & vector control": 8,
+  "Services & fees": 7,
+  "Vehicle parts": 6,
+  "Equipment repairs & services": 4,
+  "Other non-medical goods": 2
+ },
+ "applied": true
+}

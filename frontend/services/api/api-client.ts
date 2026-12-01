@@ -62,9 +62,10 @@ export async function getJson<T>(path: string, options: Pick<RequestInit, 'signa
   })()
 
   inFlightGet.set(path, request)
-  void request.finally(() => {
+  const clearInFlight = () => {
     if (inFlightGet.get(path) === request) inFlightGet.delete(path)
-  })
+  }
+  void request.then(clearInFlight, clearInFlight)
 
   return raceWithSignal(request, options.signal)
 }

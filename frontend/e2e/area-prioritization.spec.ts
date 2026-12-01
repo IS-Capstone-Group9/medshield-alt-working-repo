@@ -67,7 +67,7 @@ test.describe('Area Prioritization Dynamic Interactions & Visualizations', () =>
     await expect(page.locator('#areaScoreExplanation')).toHaveText('Historical sales score (0–100): 60% sales size + 40% periods with records.')
     await expect(page.locator('#areaCoveragePanel .area-kpi')).toHaveCount(3)
     await expect(page.locator('#areaMappingDetails')).not.toHaveAttribute('open', '')
-    await expect(page.locator('#clientReferenceTable')).not.toBeVisible()
+    await expect(page.locator('#clientReferenceTable')).toHaveCount(0)
     await expect(page.locator('#areaRankedCount')).toHaveText('2')
 
     // The primary ranking is horizontal and visibly separates actual and estimated evidence.
@@ -307,7 +307,8 @@ test.describe('Area Prioritization Dynamic Interactions & Visualizations', () =>
     await expect(page.locator('#areaBuyerValues')).toContainText('Unknown buyer type')
     await expect(page.locator('#areaBuyerValues')).not.toContainText('%')
     await page.locator('#areaMappingDetails > summary').click()
-    await expect(page.locator('#clientReferenceTable')).toBeVisible()
+    await expect(page.locator('#areaMappingDetails')).toContainText('Unassigned sales stay visible in coverage')
+    await expect(page.locator('#clientReferenceTable')).toHaveCount(0)
 
     await page.evaluate(() => {
       const row = (territory: string, region: string, revenue: number | null) => ({

@@ -1,0 +1,97 @@
+region_code,province,disease,total_cases_2018_2025,avg_annual_cases,cases_2026_ytd_sep,peak_3mo_window,peak_share_pct,prepare_by_month
+IV-A,Batangas,Dengue,37407,4675.9,2580,Jul–Sep,46.7,Apr
+IV-A,Batangas,Leptospirosis,226,28.3,70,Jul–Sep,51.8,Apr
+IV-A,Batangas,Typhoid Fever,1380,172.5,41,Jun–Aug,33.3,Mar
+IV-A,Batangas,Influenza-like Illness,31183,3897.9,2166,Aug–Oct,31.8,May
+IV-A,Batangas,Acute Bloody Diarrhea,487,60.9,78,Jul–Sep,32.2,Apr
+IV-A,Batangas,Rabies,43,5.4,4,Jan–Mar,34.9,Oct
+IV-A,Cavite,Dengue,70535,8816.9,3014,Aug–Oct,41.5,May
+IV-A,Cavite,Leptospirosis,1100,137.5,339,Jul–Sep,63.9,Apr
+IV-A,Cavite,Typhoid Fever,1767,220.9,39,Jul–Sep,31.2,Apr
+IV-A,Cavite,Influenza-like Illness,32353,4044.1,2328,Aug–Oct,35.3,May
+IV-A,Cavite,Acute Bloody Diarrhea,734,91.8,188,Jun–Aug,28.9,Mar
+IV-A,Cavite,Rabies,77,9.6,6,Jun–Aug,31.2,Mar
+IV-A,Laguna,Dengue,62053,7756.6,2797,Aug–Oct,47.1,May
+IV-A,Laguna,Leptospirosis,663,82.9,155,Sep–Nov,48,Jun
+IV-A,Laguna,Typhoid Fever,2838,354.8,30,Jul–Sep,36.6,Apr
+IV-A,Laguna,Influenza-like Illness,35573,4446.6,3045,Aug–Oct,35.2,May
+IV-A,Laguna,Acute Bloody Diarrhea,1416,177,78,May–Jul,30.6,Feb
+IV-A,Laguna,Rabies,72,9,3,Mar–May,31.9,Dec
+IV-A,Quezon,Dengue,33511,4188.9,3221,Jul–Sep,43.3,Apr
+IV-A,Quezon,Leptospirosis,310,38.8,43,Oct–Dec,43.9,Jul
+IV-A,Quezon,Typhoid Fever,1173,146.6,42,Jun–Aug,33.5,Mar
+IV-A,Quezon,Influenza-like Illness,8389,1048.6,1465,Aug–Oct,37,May
+IV-A,Quezon,Acute Bloody Diarrhea,331,41.4,21,May–Jul,39,Feb
+IV-A,Quezon,Rabies,63,7.9,9,Feb–Apr,33.3,Nov
+IV-A,Rizal,Dengue,62905,7863.1,4424,Jul–Sep,40.1,Apr
+IV-A,Rizal,Leptospirosis,1709,213.6,369,Jul–Sep,64.5,Apr
+IV-A,Rizal,Typhoid Fever,967,120.9,128,Jul–Sep,34.4,Apr
+IV-A,Rizal,Influenza-like Illness,44490,5561.3,5017,Aug–Oct,39.5,May
+IV-A,Rizal,Acute Bloody Diarrhea,716,89.5,253,Jul–Sep,35.8,Apr
+IV-A,Rizal,Rabies,71,8.9,7,Apr–Jun,32.4,Jan
+IV-B,Marinduque,Dengue,3199,399.9,159,Jun–Aug,52.5,Mar
+IV-B,Marinduque,Leptospirosis,107,13.4,13,Oct–Dec,54.2,Jul
+IV-B,Marinduque,Typhoid Fever,54,6.8,6,Jan–Mar,42.6,Oct
+IV-B,Marinduque,Influenza-like Illness,1547,193.4,202,Sep–Nov,54.6,Jun
+IV-B,Marinduque,Acute Bloody Diarrhea,19,2.4,6,Jul–Sep,57.9,Apr
+IV-B,Marinduque,Rabies,3,0.4,0,Jan–Mar,66.7,Oct
+IV-B,Occidental Mindoro,Dengue,15652,1956.5,781,Jul–Sep,45.4,Apr
+IV-B,Occidental Mindoro,Leptospirosis,267,33.4,57,Aug–Oct,50.6,May
+IV-B,Occidental Mindoro,Typhoid Fever,146,18.3,11,Jun–Aug,34.9,Mar
+IV-B,Occidental Mindoro,Influenza-like Illness,5060,632.5,841,Aug–Oct,33.5,May
+IV-B,Occidental Mindoro,Acute Bloody Diarrhea,38,4.8,0,Apr–Jun,42.1,Jan
+IV-B,Occidental Mindoro,Rabies,9,1.1,0,Jun–Aug,55.6,Mar
+IV-B,Oriental Mindoro,Dengue,16587,2073.4,997,Jun–Aug,48.8,Mar
+IV-B,Oriental Mindoro,Leptospirosis,217,27.1,66,Nov–Jan,37.3,Aug
+IV-B,Oriental Mindoro,Typhoid Fever,798,99.8,13,Jun–Aug,38.3,Mar
+IV-B,Oriental Mindoro,Influenza-like Illness,11960,1495,931,Sep–Nov,33.5,Jun
+IV-B,Oriental Mindoro,Acute Bloody Diarrhea,108,13.5,21,May–Jul,34.3,Feb
+IV-B,Oriental Mindoro,Rabies,40,5,1,May–Jul,37.5,Feb
+IV-B,Palawan,Dengue,29851,3731.4,2764,Jun–Aug,45.2,Mar
+IV-B,Palawan,Leptospirosis,387,48.4,55,Nov–Jan,35.7,Aug
+IV-B,Palawan,Typhoid Fever,6648,831,769,Aug–Oct,32.8,May
+IV-B,Palawan,Influenza-like Illness,5154,644.3,448,Nov–Jan,31.9,Aug
+IV-B,Palawan,Acute Bloody Diarrhea,863,107.9,74,Mar–May,29.9,Dec
+IV-B,Palawan,Rabies,10,1.3,0,Jan–Mar,50,Oct
+IV-B,Romblon,Dengue,5386,673.3,448,Jul–Sep,56.3,Apr
+IV-B,Romblon,Leptospirosis,37,4.6,8,Oct–Dec,51.4,Jul
+IV-B,Romblon,Typhoid Fever,508,63.5,149,Jul–Sep,36.2,Apr
+IV-B,Romblon,Influenza-like Illness,1365,170.6,62,Aug–Oct,36.5,May
+IV-B,Romblon,Acute Bloody Diarrhea,132,16.5,20,May–Jul,30.3,Feb
+IV-B,Romblon,Rabies,9,1.1,0,Feb–Apr,44.4,Nov
+V,Albay,Dengue,2483,310.4,270,Jun–Aug,45.4,Mar
+V,Albay,Leptospirosis,227,28.4,19,Nov–Jan,44.5,Aug
+V,Albay,Typhoid Fever,245,30.6,15,Jun–Aug,32.2,Mar
+V,Albay,Influenza-like Illness,15,1.9,0,May–Jul,40,Feb
+V,Albay,Acute Bloody Diarrhea,8,1,0,Feb–Apr,62.5,Nov
+V,Albay,Rabies,33,4.1,3,Aug–Oct,33.3,May
+V,Camarines Norte,Dengue,3310,413.8,479,Aug–Oct,40.3,May
+V,Camarines Norte,Leptospirosis,125,15.6,22,Nov–Jan,38.4,Aug
+V,Camarines Norte,Typhoid Fever,355,44.4,15,Aug–Oct,29.9,May
+V,Camarines Norte,Influenza-like Illness,1129,141.1,35,May–Jul,34,Feb
+V,Camarines Norte,Acute Bloody Diarrhea,79,9.9,7,Jan–Mar,34.2,Oct
+V,Camarines Norte,Rabies,22,2.8,4,Sep–Nov,36.4,Jun
+V,Camarines Sur,Dengue,11529,1441.1,1050,Jul–Sep,45.1,Apr
+V,Camarines Sur,Leptospirosis,846,105.8,50,Nov–Jan,49.1,Aug
+V,Camarines Sur,Typhoid Fever,459,57.4,83,Jul–Sep,30.3,Apr
+V,Camarines Sur,Influenza-like Illness,739,92.4,58,Sep–Nov,43.2,Jun
+V,Camarines Sur,Acute Bloody Diarrhea,805,100.6,124,Dec–Feb,29.9,Sep
+V,Camarines Sur,Rabies,89,11.1,3,Sep–Nov,36,Jun
+V,Catanduanes,Dengue,1867,233.4,316,Jun–Aug,45.3,Mar
+V,Catanduanes,Leptospirosis,44,5.5,3,Nov–Jan,52.3,Aug
+V,Catanduanes,Typhoid Fever,272,34,0,Jul–Sep,32.7,Apr
+V,Catanduanes,Influenza-like Illness,11,1.4,1,Feb–Apr,54.5,Nov
+V,Catanduanes,Acute Bloody Diarrhea,29,3.6,0,Nov–Jan,41.4,Aug
+V,Catanduanes,Rabies,0,0,0,No reported cases,0,–
+V,Masbate,Dengue,1878,234.8,108,Jul–Sep,45.7,Apr
+V,Masbate,Leptospirosis,63,7.9,10,Oct–Dec,39.7,Jul
+V,Masbate,Typhoid Fever,489,61.1,187,Jan–Mar,28.2,Oct
+V,Masbate,Influenza-like Illness,19,2.4,1,Nov–Jan,36.8,Aug
+V,Masbate,Acute Bloody Diarrhea,30,3.8,0,Jan–Mar,50,Oct
+V,Masbate,Rabies,15,1.9,2,Jul–Sep,53.3,Apr
+V,Sorsogon,Dengue,3878,484.8,319,Jul–Sep,50.6,Apr
+V,Sorsogon,Leptospirosis,174,21.8,19,Nov–Jan,41.4,Aug
+V,Sorsogon,Typhoid Fever,262,32.8,18,Jan–Mar,27.9,Oct
+V,Sorsogon,Influenza-like Illness,18,2.3,0,Jan–Mar,61.1,Oct
+V,Sorsogon,Acute Bloody Diarrhea,6,0.8,0,Mar–May,50,Dec
+V,Sorsogon,Rabies,33,4.1,4,Jan–Mar,33.3,Oct

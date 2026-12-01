@@ -9,7 +9,7 @@
 
 export const OVERVIEW_TABBED_DEFAULT = true
 
-type OverviewTab = 'summary' | 'patterns' | 'planning'
+type OverviewTab = 'summary' | 'answers' | 'patterns' | 'planning'
 type OverviewLayoutMode = 'tabbed' | 'classic'
 
 const STORAGE_KEY = 'medshield_overview_layout'
@@ -88,6 +88,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
 
   const tabs: Array<{ id: OverviewTab; label: string }> = [
     { id: 'summary', label: 'Executive Summary' },
+    { id: 'answers', label: 'Business Answers' },
     { id: 'patterns', label: 'Sales Patterns & Calendar' },
     { id: 'planning', label: 'Planning Brief' },
   ]
@@ -118,6 +119,12 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     target.focus()
     setTab(target.dataset.overviewTabButton as OverviewTab)
   })
+
+  // Business Answers tab content; insight-cards-panel.ts renders the seven cards into it.
+  const answersHost = document.createElement('section')
+  answersHost.id = 'overviewAnswersPanel'
+  answersHost.setAttribute('role', 'tabpanel')
+  answersHost.setAttribute('aria-label', 'Business Answers')
 
   // Subtle footer layout switcher so groupmates can toggle back to the classic scrolling view anytime.
   const switcher = document.createElement('div')
@@ -162,6 +169,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     activeTab = next
     syncTabButtons()
     window.requestAnimationFrame(resizeCharts)
+    window.dispatchEvent(new CustomEvent('medshield:overview-tab', { detail: next }))
   }
 
   const syncSwitcher = () => {
@@ -286,16 +294,22 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
   const ensureChromePlacement = () => {
     const monthly = page.querySelector<HTMLElement>('#overviewMonthly')
     if (mode === 'tabbed') {
+      // Order: tab bar, Business Answers panel, then the existing content. Only move nodes when out of place
+      // so the MutationObserver below does not loop.
       if (monthly) {
-        if (tabBar.parentElement !== page || tabBar.nextElementSibling !== monthly) {
+        if (tabBar.parentElement !== page || tabBar.nextElementSibling !== answersHost || answersHost.nextElementSibling !== monthly) {
           page.insertBefore(tabBar, monthly)
+          page.insertBefore(answersHost, monthly)
         }
-      } else if (tabBar.parentElement !== page || page.firstElementChild !== tabBar) {
+      } else if (tabBar.parentElement !== page || page.firstElementChild !== tabBar || tabBar.nextElementSibling !== answersHost) {
         page.prepend(tabBar)
+        tabBar.after(answersHost)
       }
       tabBar.hidden = false
+      answersHost.hidden = false
     } else {
       tabBar.hidden = true
+      answersHost.hidden = true
     }
 
     if (switcher.parentElement !== page || page.lastElementChild !== switcher) {
@@ -353,6 +367,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     revertDonutToPie()
     restoreTexts()
     tabBar.remove()
+    answersHost.remove()
     switcher.remove()
     delete page.dataset.overviewWorkspace
     delete page.dataset.overviewTab

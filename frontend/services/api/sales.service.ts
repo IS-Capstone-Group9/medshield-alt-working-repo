@@ -1,5 +1,5 @@
 import {financialScopeSelection, type FinancialScope} from './financial-scope'
-import { getJson, authenticatedJson, authHeaders, API_BASE_URL } from './api-client'
+import { getJson, authenticatedJson, authHeaders, API_BASE_URL, ApiRequestError } from './api-client'
 import {
   SalesDatasetStatus,
   SalesPage,
@@ -61,8 +61,7 @@ export async function getSalesLedgerExport(params:SalesEvidenceFilters & {year?:
   addEvidenceFilters(query,params)
   const response=await fetch(API_BASE_URL+'/api/sales/financial-export?'+query,{cache:'no-store',headers:await authHeaders(),signal:options.signal})
   if(!response.ok) {
-    const body=await response.json().catch(()=>null)
-    throw new Error(body?.error??'Financial export unavailable.')
+    throw new ApiRequestError('/api/sales/financial-export', response.status, response.statusText, await response.json().catch(()=>null))
   }
   return response.blob()
 }

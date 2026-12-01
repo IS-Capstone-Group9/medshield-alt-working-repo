@@ -52,6 +52,23 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 const fmtCompactPhp = (v: number) =>
   v >= 1e9 ? `₱${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `₱${(v / 1e6).toFixed(1)}M` : `₱${Math.round(v).toLocaleString('en-US')}`
 
+const fmtAxisPhp = (v: number) => {
+  if (v <= 0) return '₱0'
+  if (v >= 1e9) return `₱${Number((v / 1e9).toFixed(1))}B`
+  if (v >= 1e6) return `₱${Number((v / 1e6).toFixed(1))}M`
+  if (v >= 1e3) return `₱${Math.round(v / 1e3)}k`
+  return `₱${Math.round(v)}`
+}
+
+const niceCeiling = (value: number) => {
+  if (!Number.isFinite(value) || value <= 0) return 1_000_000
+  const exp = Math.pow(10, Math.floor(Math.log10(value)))
+  const norm = value / exp
+  const steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
+  const step = steps.find((s) => norm <= s) ?? 10
+  return step * exp
+}
+
 const STYLE = `
 #exploratoryAnomalyPanel { margin-top: 20px; overflow: hidden; }
 #exploratoryAnomalyPanel > .ms-eap-head {
@@ -76,11 +93,11 @@ const STYLE = `
 .ms-eap-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: #64748b; }
 .ms-eap-leg-item { display: inline-flex; align-items: center; gap: 5px; }
 .ms-eap-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.ms-eap-svg { width: 100%; height: auto; max-height: 205px; display: block; overflow: visible; }
+.ms-eap-svg { width: 100%; height: auto; max-height: 255px; display: block; overflow: visible; }
 .ms-eap-pt { cursor: pointer; transition: opacity .14s; outline: none; }
 .ms-eap-pt:hover { opacity: 0.85; }
 .ms-eap-pt:focus-visible { stroke: #0f2a44; stroke-width: 2.5; }
-.ms-eap-axis { display: flex; justify-content: space-between; padding: 6px 2px 0; font-size: 11px; color: #64748b; font-variant-numeric: tabular-nums; }
+.ms-eap-axis[hidden] { display: none; }
 .ms-eap-inspect { padding: 16px 18px 14px; background: #fafbfd; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .ms-eap-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; width: fit-content; }
 .ms-eap-tag.routine { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
@@ -139,8 +156,8 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
               <span class="ms-eap-leg-item"><span class="ms-eap-dot" style="background:#d97706;"></span>Big Bid (₱500k+)</span>
             </span>
           </div>
-          <svg id="eapSvg" class="ms-eap-svg" viewBox="0 0 520 190" role="img" aria-label="Monthly routine orders versus big-bid anomalies"></svg>
-          <div id="eapAxis" class="ms-eap-axis"></div>
+          <svg id="eapSvg" class="ms-eap-svg" viewBox="0 0 560 245" role="img" aria-label="Scatter chart of monthly sales in Philippine pesos by recorded month, separating everyday orders under ₱500k from big-bid orders of ₱500k or more"></svg>
+          <div id="eapAxis" class="ms-eap-axis" hidden></div>
         </div>
         <div id="eapInspect" class="ms-eap-inspect" aria-live="polite"></div>
       </div>
@@ -232,58 +249,256 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
 
     const months = streamData.months.filter((m) => m.period >= '2020-01')
     const list = months.length >= 6 ? months : streamData.months
-    const maxLarge = Math.max(...list.map((m) => m.large_php), streamData.threshold_php, 1)
-    const maxBase = Math.max(...list.map((m) => m.base_php), 1)
-    const thresholdY = 104
+    const thresholdPhp = Math.max(streamData.threshold_php || 500_000, 1)
+    const maxLarge = niceCeiling(Math.max(...list.map((m) => m.large_php), thresholdPhp * 2))
+    const maxBase = niceCeiling(Math.max(...list.map((m) => m.base_php), 1))
 
-    // Baseline & threshold line
-    const baseLine = document.createElementNS(SVG_NS, 'line')
-    baseLine.setAttribute('x1', '0')
-    baseLine.setAttribute('y1', '174')
-    baseLine.setAttribute('x2', '520')
-    baseLine.setAttribute('y2', '174')
-    baseLine.setAttribute('stroke', '#e2e8f0')
-    baseLine.setAttribute('stroke-width', '1')
-    svg.append(baseLine)
+    const padL = 68
+    const padR = 544
+    const padT = 18
+    const thresholdY = 122
+    const baseTop = 138
+    const axisBottom = 196
+    const plotW = padR - padL
 
-    const threshLine = document.createElementNS(SVG_NS, 'line')
-    threshLine.setAttribute('x1', '0')
-    threshLine.setAttribute('y1', String(thresholdY))
-    threshLine.setAttribute('x2', '520')
-    threshLine.setAttribute('y2', String(thresholdY))
-    threshLine.setAttribute('stroke', '#d97706')
-    threshLine.setAttribute('stroke-width', '1.3')
-    threshLine.setAttribute('stroke-dasharray', '5 4')
-    svg.append(threshLine)
+    const svgEl = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string>, text?: string) => {
+      const node = document.createElementNS(SVG_NS, tag)
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v)
+      if (text !== undefined) node.textContent = text
+      return node
+    }
 
-    const labelBg = document.createElementNS(SVG_NS, 'rect')
-    labelBg.setAttribute('x', '0')
-    labelBg.setAttribute('y', String(thresholdY - 12))
-    labelBg.setAttribute('width', '132')
-    labelBg.setAttribute('height', '22')
-    labelBg.setAttribute('rx', '5')
-    labelBg.setAttribute('fill', '#fffbeb')
-    labelBg.setAttribute('stroke', '#fde68a')
-    svg.append(labelBg)
+    // Horizontal gridlines & Y-axis ticks (upper big-bid scale: thresholdPhp..maxLarge; lower everyday scale: 0..maxBase)
+    const midLarge = (maxLarge + thresholdPhp) / 2
+    const midLargeY = padT + (thresholdY - padT) / 2
+    const yTicks: Array<{ y: number; label: string; grid?: boolean; accent?: boolean }> = [
+      { y: padT, label: fmtAxisPhp(maxLarge), grid: true },
+      { y: midLargeY, label: fmtAxisPhp(midLarge), grid: true },
+      { y: thresholdY, label: fmtAxisPhp(thresholdPhp), accent: true },
+      { y: baseTop, label: fmtAxisPhp(maxBase), grid: true },
+      { y: axisBottom, label: '₱0' },
+    ]
 
-    const labelTxt = document.createElementNS(SVG_NS, 'text')
-    labelTxt.setAttribute('x', '8')
-    labelTxt.setAttribute('y', String(thresholdY + 3))
-    labelTxt.setAttribute('font-size', '11')
-    labelTxt.setAttribute('font-weight', '600')
-    labelTxt.setAttribute('fill', '#b45309')
-    labelTxt.textContent = '₱500k Big-Order Line'
-    svg.append(labelTxt)
+    for (const tick of yTicks) {
+      if (tick.grid) {
+        svg.append(
+          svgEl('line', {
+            x1: String(padL),
+            y1: tick.y.toFixed(1),
+            x2: String(padR),
+            y2: tick.y.toFixed(1),
+            stroke: '#e2e8f0',
+            'stroke-width': '1',
+          }),
+        )
+      }
+      svg.append(
+        svgEl('line', {
+          x1: String(padL - 5),
+          y1: tick.y.toFixed(1),
+          x2: String(padL),
+          y2: tick.y.toFixed(1),
+          stroke: tick.accent ? '#d97706' : '#475569',
+          'stroke-width': '1.2',
+        }),
+      )
+      svg.append(
+        svgEl(
+          'text',
+          {
+            x: String(padL - 8),
+            y: (tick.y + 3.5).toFixed(1),
+            'text-anchor': 'end',
+            'font-size': '10.5',
+            'font-weight': tick.accent ? '600' : '500',
+            fill: tick.accent ? '#b45309' : '#475569',
+            'data-axis-tick': 'y',
+          },
+          tick.label,
+        ),
+      )
+    }
+
+    // Y-axis spine (with subtle scale-break indicator between upper big-bid band and lower everyday band)
+    svg.append(
+      svgEl('line', {
+        x1: String(padL),
+        y1: String(padT),
+        x2: String(padL),
+        y2: String(thresholdY + 4),
+        stroke: '#334155',
+        'stroke-width': '1.25',
+        'data-axis-line': 'y',
+      }),
+    )
+    svg.append(
+      svgEl('line', {
+        x1: String(padL),
+        y1: String(baseTop - 3),
+        x2: String(padL),
+        y2: String(axisBottom),
+        stroke: '#334155',
+        'stroke-width': '1.25',
+      }),
+    )
+    // Scale-break slashes on Y-axis spine
+    const breakMid = (thresholdY + baseTop) / 2
+    svg.append(
+      svgEl('line', {
+        x1: String(padL - 4),
+        y1: String(breakMid - 1),
+        x2: String(padL + 4),
+        y2: String(breakMid - 5),
+        stroke: '#64748b',
+        'stroke-width': '1.2',
+      }),
+    )
+    svg.append(
+      svgEl('line', {
+        x1: String(padL - 4),
+        y1: String(breakMid + 4),
+        x2: String(padL + 4),
+        y2: String(breakMid),
+        stroke: '#64748b',
+        'stroke-width': '1.2',
+      }),
+    )
+
+    // X-axis spine
+    svg.append(
+      svgEl('line', {
+        x1: String(padL),
+        y1: String(axisBottom),
+        x2: String(padR),
+        y2: String(axisBottom),
+        stroke: '#334155',
+        'stroke-width': '1.25',
+        'data-axis-line': 'x',
+      }),
+    )
+
+    // Y-axis and X-axis titles
+    const yMid = (padT + axisBottom) / 2
+    svg.append(
+      svgEl(
+        'text',
+        {
+          x: '14',
+          y: yMid.toFixed(1),
+          transform: `rotate(-90 14 ${yMid.toFixed(1)})`,
+          'text-anchor': 'middle',
+          'font-size': '11',
+          'font-weight': '600',
+          fill: '#1e293b',
+          'data-axis-title': 'y',
+        },
+        'Monthly sales (₱)',
+      ),
+    )
+    svg.append(
+      svgEl(
+        'text',
+        {
+          x: String((padL + padR) / 2),
+          y: '236',
+          'text-anchor': 'middle',
+          'font-size': '11',
+          'font-weight': '600',
+          fill: '#1e293b',
+          'data-axis-title': 'x',
+        },
+        'Recorded month',
+      ),
+    )
+
+    // Threshold divider line
+    svg.append(
+      svgEl('line', {
+        x1: String(padL),
+        y1: String(thresholdY),
+        x2: String(padR),
+        y2: String(thresholdY),
+        stroke: '#d97706',
+        'stroke-width': '1.3',
+        'stroke-dasharray': '5 4',
+      }),
+    )
+    svg.append(
+      svgEl('rect', {
+        x: String(padL + 8),
+        y: String(thresholdY - 11),
+        width: '132',
+        height: '20',
+        rx: '5',
+        fill: '#fffbeb',
+        stroke: '#fde68a',
+      }),
+    )
+    svg.append(
+      svgEl(
+        'text',
+        {
+          x: String(padL + 16),
+          y: String(thresholdY + 3),
+          'font-size': '10.5',
+          'font-weight': '600',
+          fill: '#b45309',
+        },
+        '₱500k Big-Order Line',
+      ),
+    )
 
     const n = list.length
+    const xAt = (i: number) => (n === 1 ? padL + plotW / 2 : padL + 10 + (i / (n - 1)) * (plotW - 20))
+
+    // X-axis year ticks aligned with first plotted month of each year
+    const seenYears = new Set<string>()
+    let lastTickX = -Infinity
+    list.forEach((m, i) => {
+      const yr = m.period.slice(0, 4)
+      if (seenYears.has(yr)) return
+      seenYears.add(yr)
+      const tx = xAt(i)
+      if (tx - lastTickX < 34) return
+      lastTickX = tx
+      svg.append(
+        svgEl('line', {
+          x1: tx.toFixed(1),
+          y1: String(axisBottom),
+          x2: tx.toFixed(1),
+          y2: String(axisBottom + 5),
+          stroke: '#475569',
+          'stroke-width': '1.2',
+        }),
+      )
+      svg.append(
+        svgEl(
+          'text',
+          {
+            x: tx.toFixed(1),
+            y: String(axisBottom + 18),
+            'text-anchor': 'middle',
+            'font-size': '10.5',
+            'font-weight': '500',
+            fill: '#475569',
+            'data-axis-tick': 'x',
+          },
+          yr,
+        ),
+      )
+    })
+
     let selectedHalo: SVGGElement | null = null
+    const largeRange = Math.max(maxLarge - thresholdPhp, 1)
 
     list.forEach((m, i) => {
-      const x = n === 1 ? 260 : 12 + (i / (n - 1)) * 496
+      const x = xAt(i)
       const isBig = m.large_documents > 0 && m.large_php > 0
+      const largeRatio = Math.min(1, Math.max(0, (m.large_php - thresholdPhp) / largeRange))
+      const baseRatio = Math.min(1, Math.max(0, m.base_php / maxBase))
       const y = isBig
-        ? 86 - (m.large_php / maxLarge) * 62
-        : 162 - (m.base_php / maxBase) * 42
+        ? thresholdY - 6 - largeRatio * (thresholdY - 6 - padT)
+        : axisBottom - baseRatio * (axisBottom - baseTop)
       const isSel = m.period === selectedPeriod
 
       const circle = document.createElementNS(SVG_NS, 'circle')
@@ -318,16 +533,7 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
       }
     })
     if (selectedHalo) svg.append(selectedHalo)
-
-    const years = Array.from(new Set(list.map((m) => m.period.slice(0, 4))))
-    const axis = q('eapAxis')
-    axis.replaceChildren(
-      ...years.map((yr) => {
-        const s = document.createElement('span')
-        s.textContent = yr
-        return s
-      }),
-    )
+    q('eapAxis').replaceChildren()
   }
 
   const renderFindings = () => {

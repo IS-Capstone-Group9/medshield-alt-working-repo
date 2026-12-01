@@ -1,0 +1,1690 @@
+{
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "catalog_sha256": "af7ec7969dcd6b5975957b5e8129ee73dd070af12f8c2f304c6fec80df118c61",
+  "protocol_sha256": "c820955575855d69426232853ab20f10d959ab5e68c789c053e62405e60f6b39",
+  "shortlist_sha256": "29154b58b945a1fd390d7fafc01c8c2d2a5d62a9c6694c38b68238bdd63785e5",
+  "python": "3.13.3",
+  "assessment": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "status": "retrospective",
+  "forecast_approved": false,
+  "stock_policy_approved": false,
+  "category_scopes": {
+    "medicine:routine": {
+      "metrics": {
+        "last_value": {
+          "wape": 43.62912816110328,
+          "bias": -6.209689603696734,
+          "mae": 1167998.6512121214,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 53.223553792898755,
+          "bias": -26.61992934079538,
+          "mae": 1424851.736969697,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 30.847513695587946,
+          "bias": -11.37824861736879,
+          "mae": 825821.0949494949,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 31.93592828510615,
+          "bias": -17.63295235775983,
+          "mae": 854959.1232828284,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 31.76892168453409,
+          "bias": -15.267024818516047,
+          "mae": 850488.1770954232,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {
+        "last_value": {
+          "interval": [
+            -10934.54238257568,
+            734020.4610258838
+          ],
+          "halves": [
+            2433086.165000001,
+            7897218.256666666
+          ],
+          "pass": false
+        },
+        "seasonal_naive_12": {
+          "interval": [
+            193511.43733838387,
+            913431.9745404044
+          ],
+          "halves": [
+            9830871.374999998,
+            8975584.876666665
+          ],
+          "pass": false
+        },
+        "mean_3": {
+          "interval": [
+            -158067.74560858594,
+            109973.28865530288
+          ],
+          "halves": [
+            443013.03833333415,
+            -1404567.9733333343
+          ],
+          "pass": false
+        },
+        "ses_0_30": {
+          "interval": [
+            -86283.79008490013,
+            99444.17883228874
+          ],
+          "halves": [
+            -129636.10104299593,
+            -17905.12314137118
+          ],
+          "pass": false
+        }
+      },
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 38.53223120111811,
+          "bias": -1.06168765439988,
+          "mae": 1655725.9155555558,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 42.04098714622583,
+          "bias": -38.46464295070975,
+          "mae": 1806496.7888888891,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 24.628750680108915,
+          "bias": -11.171064251422655,
+          "mae": 1058294.8222222223,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 29.608720753570054,
+          "bias": -16.197549863118176,
+          "mae": 1272283.6116666668,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 27.576082927890468,
+          "bias": -14.284755043784799,
+          "mae": 1184941.3784243173,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    },
+    "medicine:all_itemized": {
+      "metrics": {
+        "last_value": {
+          "wape": 73.75312836986005,
+          "bias": -6.761066405114206,
+          "mae": 4364571.623636364,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 64.27023800788803,
+          "bias": -41.079788482588796,
+          "mae": 3803391.9815151514,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 46.71522510444123,
+          "bias": -12.537748764439753,
+          "mae": 2764519.2873737374,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 46.04744619858697,
+          "bias": -20.757935593498996,
+          "mae": 2725001.385858586,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 48.32838728642394,
+          "bias": -18.187481422019072,
+          "mae": 2859983.195677352,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {
+        "last_value": {
+          "interval": [
+            629282.366907197,
+            2641451.3515378796
+          ],
+          "halves": [
+            11222103.758333335,
+            42883714.08833334
+          ],
+          "pass": false
+        },
+        "seasonal_naive_12": {
+          "interval": [
+            230445.5699204546,
+            1890363.3696401517
+          ],
+          "halves": [
+            16748211.888333334,
+            18838677.76833333
+          ],
+          "pass": false
+        },
+        "mean_3": {
+          "interval": [
+            -275248.4000612375,
+            390855.8877613639
+          ],
+          "halves": [
+            2044562.3849999993,
+            -740471.6350000002
+          ],
+          "pass": false
+        },
+        "ses_0_30": {
+          "interval": [
+            372.7081640338563,
+            276968.31463199033
+          ],
+          "halves": [
+            1099263.867997524,
+            3355135.856021769
+          ],
+          "pass": false
+        }
+      },
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 78.80337668090682,
+          "bias": -4.970869523386484,
+          "mae": 9005010.31888889,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 49.730372433520046,
+          "bias": -49.56913426850573,
+          "mae": 5682783.35,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 45.2043690395897,
+          "bias": -12.545383199455292,
+          "mae": 5165588.415185186,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 44.99796658124065,
+          "bias": -20.745457850007647,
+          "mae": 5142002.417407407,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 47.19467018899439,
+          "bias": -18.241627554493075,
+          "mae": 5393023.877255024,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    },
+    "medical_supply:routine": {
+      "metrics": {
+        "last_value": {
+          "wape": 71.28834965708256,
+          "bias": -5.173821605439748,
+          "mae": 273310.656969697,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 138.62427966452816,
+          "bias": 8.43650449899926,
+          "mae": 531468.2290909091,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 67.92111622772957,
+          "bias": -8.504821002731317,
+          "mae": 260401.10323232328,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 72.57731678678083,
+          "bias": -9.142955017664796,
+          "mae": 278252.3964646465,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 63.134950482333835,
+          "bias": -7.445563249968245,
+          "mae": 242051.53965661486,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {
+        "last_value": {
+          "interval": [
+            -73369.67509595961,
+            87358.57164141418
+          ],
+          "halves": [
+            422082.04333333316,
+            -585159.4466666668
+          ],
+          "pass": false
+        },
+        "seasonal_naive_12": {
+          "interval": [
+            -7384.572060606059,
+            458569.3334141415
+          ],
+          "halves": [
+            6249620.363333333,
+            2106502.1133333333
+          ],
+          "pass": false
+        },
+        "mean_3": {
+          "interval": [
+            -64052.93835101009,
+            38213.76635984852
+          ],
+          "halves": [
+            61276.55666666662,
+            -650369.2333333329
+          ],
+          "pass": false
+        },
+        "ses_0_30": {
+          "interval": [
+            -75683.6244470149,
+            2422.6260551373757
+          ],
+          "halves": [
+            157334.1270892788,
+            -1351962.401754322
+          ],
+          "pass": false
+        }
+      },
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 51.432573035039596,
+          "bias": 6.826158561300347,
+          "mae": 242496.17777777778,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 101.60145293028582,
+          "bias": -3.1480247315935004,
+          "mae": 479034.2488888889,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 61.22335874642879,
+          "bias": 13.016090840026456,
+          "mae": 288658.1325925926,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 71.38570519189477,
+          "bias": 38.6532822006238,
+          "mae": 336571.93555555557,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 58.180279337721196,
+          "bias": 25.383129901666738,
+          "mae": 274310.5104197117,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    },
+    "medical_supply:all_itemized": {
+      "metrics": {
+        "last_value": {
+          "wape": 85.0557453838923,
+          "bias": -3.504641352764795,
+          "mae": 483588.0678787879,
+          "cases": 33,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": 141.29093290023286,
+          "bias": 7.449550160845659,
+          "mae": 803315.6248484849,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": 77.63291982046468,
+          "bias": -7.740865477424464,
+          "mae": 441385.2765656566,
+          "cases": 33,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": 75.3726820424132,
+          "bias": -9.816554823660443,
+          "mae": 428534.5982828283,
+          "cases": 33,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": 71.85014659627119,
+          "bias": -7.9822061291226625,
+          "mae": 408507.07277298823,
+          "cases": 33,
+          "expected": 33
+        }
+      },
+      "guards": {
+        "last_value": {
+          "interval": [
+            -87892.3100820707,
+            216507.7465164141
+          ],
+          "halves": [
+            -1253754.5033333334,
+            3070518.9999999995
+          ],
+          "pass": false
+        },
+        "seasonal_naive_12": {
+          "interval": [
+            -29926.045921717174,
+            634181.0838459596
+          ],
+          "halves": [
+            8503237.696666667,
+            3864536.1799999997
+          ],
+          "pass": false
+        },
+        "mean_3": {
+          "interval": [
+            -78923.4422840909,
+            117911.76640151527
+          ],
+          "halves": [
+            -153221.77666666685,
+            577294.1600000001
+          ],
+          "pass": false
+        },
+        "ses_0_30": {
+          "interval": [
+            -74811.10360285685,
+            20174.886896564014
+          ],
+          "halves": [
+            -152407.79953316203,
+            -508500.5422915592
+          ],
+          "pass": false
+        }
+      },
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": 75.87072173165436,
+          "bias": 4.815920700616479,
+          "mae": 501836.0933333333,
+          "cases": 9,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": 115.19417336757486,
+          "bias": 21.382344885913287,
+          "mae": 761935.4688888888,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": 54.63519953362601,
+          "bias": 5.0945906854385345,
+          "mae": 361376.75333333336,
+          "cases": 9,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": 61.46076812154537,
+          "bias": 28.54244498962807,
+          "mae": 406523.5055555556,
+          "cases": 9,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": 54.30984034319125,
+          "bias": 19.452267924249853,
+          "mae": 359224.7112632003,
+          "cases": 9,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 33,
+        "no_actual": 0,
+        "incomplete_history": 0
+      }
+    }
+  },
+  "shortlist_scopes": {
+    "medicine": {
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 297
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 297
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 297
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 297
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 297
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 81
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 81
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 81
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 81
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 81
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 284,
+        "incomplete_history": 13
+      }
+    },
+    "medical_supply": {
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 22,
+        "incomplete_history": 11
+      }
+    }
+  },
+  "shortlist_labels": [
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "1",
+        "normalized_product": "EVAPROST 250MCG/ML",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "2538197.00",
+        "large_signed_net_php_dev": "167700.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand and strength",
+        "unit_evidence": "approved for analysis (price-based, not client-verified)",
+        "unit_source_status": "accepted by Adrian 2026-11-21 (decision 025; price-based box sizes; not client-verified)",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 33,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "2",
+        "normalized_product": "BUPIRIGHT AMPULE",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "2067095.30",
+        "large_signed_net_php_dev": "874788.22",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand lead",
+        "unit_evidence": "approved for analysis (price-based, not client-verified)",
+        "unit_source_status": "accepted by Adrian 2026-11-21 (decision 025; price-based box sizes; not client-verified)",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 33,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "3",
+        "normalized_product": "ANTIZOAL 5MG/ML",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "1331678.00",
+        "large_signed_net_php_dev": "50000.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand and strength",
+        "unit_evidence": "price estimate",
+        "unit_source_status": "working estimate (decision 023); strength check not passed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 32,
+        "incomplete_history": 1
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "4",
+        "normalized_product": "TRIVASC 35MG MR",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "1261953.74",
+        "large_signed_net_php_dev": "284781.40",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand and strength",
+        "unit_evidence": "price estimate",
+        "unit_source_status": "working estimate (decision 023); strength check not passed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 33,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "5",
+        "normalized_product": "LACTAMOX 500MG/125MG TAB",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "1070444.20",
+        "large_signed_net_php_dev": "0.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand and strength",
+        "unit_evidence": "approved for analysis (price-based, not client-verified)",
+        "unit_source_status": "accepted by Adrian 2026-11-21 (decision 025; price-based box sizes; not client-verified)",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 29,
+        "incomplete_history": 4
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "6",
+        "normalized_product": "DOLO JAGA 500MG/50MG/100MG/100MCG",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "985540.00",
+        "large_signed_net_php_dev": "0.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: FDA brand and strength",
+        "unit_evidence": "price estimate",
+        "unit_source_status": "working estimate (decision 023); strength check not passed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 33,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "7",
+        "normalized_product": "JAGA 300MG/100MG/100MCG",
+        "routine_positive_months_dev": "19",
+        "routine_observed_months_dev": "19",
+        "routine_signed_net_php_dev": "382151.00",
+        "large_signed_net_php_dev": "96250.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: Secondary registry brand lead",
+        "unit_evidence": "approved for analysis (price-based, not client-verified)",
+        "unit_source_status": "approved for analysis by Adrian 2026-11-20 (strength check); not client-confirmed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 32,
+        "incomplete_history": 1
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "8",
+        "normalized_product": "SOLVAPRINE 10MG",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "319536.27",
+        "large_signed_net_php_dev": "38750.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: Secondary registry brand and strength",
+        "unit_evidence": "approved for analysis (price-based, not client-verified)",
+        "unit_source_status": "approved for analysis by Adrian 2026-11-20 (strength check); not client-confirmed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 26,
+        "incomplete_history": 7
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medicine",
+        "rank": "9",
+        "normalized_product": "FERGLOBIN 250MG",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "221135.47",
+        "large_signed_net_php_dev": "0.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "registry: Secondary registry brand and strength",
+        "unit_evidence": "price estimate",
+        "unit_source_status": "working estimate (decision 023); strength check not passed",
+        "review_note": "Review exact SKU, strength, form and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 33,
+        "incomplete_history": 0
+      }
+    },
+    {
+      "shortlist": {
+        "category": "medical_supply",
+        "rank": "1",
+        "normalized_product": "HYCLENS WOUND SPRAY (60ML)",
+        "routine_positive_months_dev": "18",
+        "routine_observed_months_dev": "18",
+        "routine_signed_net_php_dev": "821301.16",
+        "large_signed_net_php_dev": "2800.00",
+        "category_evidence": "Catalog v2 reporting category (retrospective)",
+        "generic_evidence_tier": "non_drug",
+        "unit_evidence": "unavailable",
+        "unit_source_status": "",
+        "review_note": "Review exact SKU, specification and pack before physical planning."
+      },
+      "metrics": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 33
+        }
+      },
+      "guards": {},
+      "sensitivity_2026": {
+        "last_value": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "seasonal_naive_12": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_3": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "mean_6": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        },
+        "ses_0_30": {
+          "wape": null,
+          "bias": null,
+          "mae": null,
+          "cases": 0,
+          "expected": 9
+        }
+      },
+      "status_counts": {
+        "matched": 0,
+        "no_actual": 22,
+        "incomplete_history": 11
+      }
+    }
+  ]
+}

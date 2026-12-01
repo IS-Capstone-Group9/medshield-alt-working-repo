@@ -168,6 +168,20 @@ During a remote audit failure, `backend/data/local_audit_logs.jsonl` is an expli
 
 Gateway unit tests cover selected authentication mode, production configuration denial, concurrent local audit writes, restart continuity, payload corruption, exhausted persistence, fallback visibility, and lost-receipt deduplication. The migration still needs execution against a disposable or reviewed Supabase-compatible PostgreSQL instance to verify SQL execution, role denial, distributed concurrency, and PostgREST readback. Docker was unavailable during the local 5 October 2026 remediation checks; no migration was applied to the live project.
 
+## Client reference data and acceptance evidence
+
+Sales by Area serves aggregated warehouse evidence. The dashboard package excludes the client reference directory. Run `npm run check:public-assets` after building the frontend.
+
+The gateway prefixes client telemetry action types and signs survey events over the event ID, username, timestamp, and validated response. Admin/manager summaries validate the signature and response schema. Historical responses without a signature verifiable under the dedicated key remain in the audit store and are excluded from the score. Configure `MEDSHIELD_SURVEY_SIGNING_KEY` with at least 32 bytes of independently generated secret material and keep it stable across gateway instances and redeployments. Survey submission and summary return `503` without the dedicated key.
+
+## Detailed sales access and authenticator verification
+
+- Viewers can use aggregate analytics. Managers, analysts and administrators can read the itemized routes. Summary requests without a text search remain aggregate. Searching the ledger, including by delivery receipt, requires a records role.
+- Managers and administrators can export the financial ledger and itemized preview CSV after verifying an authenticator in **Settings → Account**. Supabase sessions also need verified MFA to read audit logs and survey summaries or start an administrator yearly sync. The gateway requires `aal2` from the validated Supabase bearer token. Allowed roles with a password-only session receive `403 MFA_REQUIRED`. Explicit local demo authentication uses its local role checks.
+- Both sales export routes commit a server-side `SALES_RECORDS_EXPORT` audit event before releasing a CSV. The event identifies the requester and output filename. Failed persistence returns `503 AUDIT_PERSISTENCE_FAILED` without sending the file.
+- Before external access, enroll named privileged users, establish recovery ownership, and verify allowed and denied actions with staging accounts. Account provisioning and role changes use the operator workflows and should run from MFA-protected provider accounts. The forced initial password change remains available for onboarding.
+- The production frontend sends a report-only Content Security Policy. Inspect policy violations in the browser during the hosted rehearsal. The runtime still compiles its dashboard script in the browser. Migrate that code and the inline handlers and verify framework-generated scripts before enforcing the policy.
+
 ## Production Requirements
 
 Before real SaaS deployment:

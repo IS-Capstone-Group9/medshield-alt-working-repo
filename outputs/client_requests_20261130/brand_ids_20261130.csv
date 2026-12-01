@@ -1,0 +1,18 @@
+product_label,action,proposed_generic,atc_code,confidence,evidence
+GENVAC-PEPIA,applied (generic and ATC),hepatitis b vaccine,J07BC01,high,GENVAC family: GENVAC-B 10MCG/0.5ML pediatric is hepatitis B vaccine
+XOPRAZOLE,applied (generic and ATC),omeprazole,A02BC01,high,XOPRAZOLE PLUS 40MG is omeprazole
+MULTI-GROW 120ML,applied (generic and ATC),multivitamins,A11BA,high,Same product as MULTI GROW 120ML (multivitamins)
+HYDRA ZL 20MG/ML,applied (generic and ATC),hydralazine,C02DB02,high,20MG/ML injection is the hydralazine ampoule strength; catalog has HYDRALAZINE 20MG
+CEPROTRON 500MG TAB,applied (generic and ATC),ciprofloxacin,J01MA02,high,CEPROTRON 500MG is ciprofloxacin
+OPTRYL EYE OINTMENT,applied (generic and ATC),erythromycin,S01AA17,high,OPTRYL 5MG/G (0.5%) 5G is erythromycin eye ointment
+DOPTREX 40MG/ML (200MG/5ML) 5ML,applied (generic and ATC),dopamine,C01CA04,high,"40MG/ML (200MG/5ML) is the dopamine ampoule signature, as MYOCARD (decision 046)"
+MULTIVIT PLUS,applied (generic and ATC),multivitamins,A11BA,medium,MULTIVIT stem; catalog MULTIVITA is multivitamins
+OSCIVIT,applied (generic and ATC),calcium carbonate + colecalciferol,A12AX,medium,OSCIVIT 1250MG/250IU labels: calcium carbonate with vitamin D
+SANOVIZ OB PLUS CAP,applied (generic and ATC),folic acid + iron + multivitamins,B03AE,medium,OB PLUS prenatal capsule: multivitamins with iron and folic acid
+SANOVIZ OB PLUS,applied (generic and ATC),folic acid + iron + multivitamins,B03AE,medium,Same product as SANOVIZ OB PLUS CAP
+DESTRIMOLE 10MG/G (1% W/W) 15G,applied (generic and ATC),clotrimazole,D01AC01,medium,-TRIMOLE stem with 1% topical strength
+KEEF - 250 250MG/5ML,applied (generic and ATC),cefalexin,J01DB01,medium,KEF stem as in Keflex; 250MG/5ML is the cefalexin suspension strength
+LOCAINE 50ML,applied (generic and ATC),lidocaine,N01BB02,medium,-LOCAINE stem; 50 mL multidose local-anaesthetic vial
+OMERLIFE,deferred: unclassified -> medicine needs a new classification release,omeprazole,A02BC01,medium,OMER stem
+SCILIN 30,deferred: unclassified -> medicine needs a new classification release,insulin human (biphasic 30/70),A10AD01,high,SCILIN R in the catalog is human insulin; 30 = 30/70 premix
+MARINE 3/4,deferred: unclassified -> non_medical needs a new classification release,,,medium,Reads as 3/4-inch marine plywood (construction material)

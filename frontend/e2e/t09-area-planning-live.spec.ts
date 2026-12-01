@@ -97,18 +97,9 @@ test('T09 live area ranking filters reconcile to pinned Gold; registry export sc
   await expect(page.locator('#areaRankingMethod')).toContainText('not an inventory allocation instruction')
   await expect(page.locator('[data-sector-analysis]')).toContainText('Candidate · review required')
   await page.locator('#areaMappingDetails > summary').click()
-  const registryIntro = await page.locator('#clientReferenceSection').innerText()
-  await page.locator('#clientRefSearch').fill('T09_NO_SUCH_ACCOUNT_83bf21')
-  await expect(page.locator('#clientRefShowingCount')).toHaveText('No accounts matching filter')
-  const downloadPromise = page.waitForEvent('download')
-  await page.locator('#clientReferenceSection button[onclick="exportClientReferenceCSV()"]').click()
-  const download = await downloadPromise
-  const csv = await readFile((await download.path())!, 'utf8')
-  const registryRecords = csv.trim().split(/\r?\n/).length - 1
-  const finding = { visible_rows: 0, downloaded_rows: registryRecords, download_sha256: sha(csv), contains_fact_or_dataset_provenance: /fact_delta_version|dataset_id/.test(csv), registry_claims_verified_model_anchors: /verified client accounts/.test(registryIntro) && /ML model anchors/.test(registryIntro) }
-  await writeFile(output + 'area-planning-area-final-live.json', JSON.stringify({ checked_at_utc: new Date().toISOString(), source: { file: source.file, checksum: source.checksum, release: source.release }, source_response_sha256: sha(JSON.stringify(reference.body)), observations, registry: finding, limitations: ['Ranking is historical commercial candidate evidence, not disease or clinical allocation.', 'Reference CSV is a separate bundled draft directory; Gold ranking CSV retains the same current API source identity and filters.'] }, null, 2))
-  expect.soft(registryRecords, 'Zero-match registry filter must not export all unrelated accounts').toBe(0)
-  expect.soft(finding.registry_claims_verified_model_anchors, 'Candidate mappings must not be described as verified ML anchors').toBe(false)
+  await expect(page.locator('#areaMappingDetails')).toContainText('Unassigned sales stay visible in coverage')
+  await expect(page.locator('#clientReferenceSection')).toHaveCount(0)
+  await writeFile(output + 'area-planning-area-final-live.json', JSON.stringify({ checked_at_utc: new Date().toISOString(), source: { file: source.file, checksum: source.checksum, release: source.release }, source_response_sha256: sha(JSON.stringify(reference.body)), observations, client_directory_present: false, limitations: ['Ranking is historical commercial candidate evidence. Gold ranking CSV retains the current API source identity and filters.'] }, null, 2))
   await page.locator('[data-sector-analysis]').screenshot({ path: testInfo.outputPath('area-module.png') })
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

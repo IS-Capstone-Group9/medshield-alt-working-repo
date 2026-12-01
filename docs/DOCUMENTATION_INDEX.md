@@ -72,6 +72,7 @@ The repository contains more than 100 Markdown files across product documentatio
 | [REQUIREMENTS.md](REQUIREMENTS.md) | Canonical | Scope, data rules, functional requirements, and definition of done |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Canonical | Runtime boundaries and failure behavior |
 | [API.md](API.md) | Canonical | Gateway endpoints and Databricks contracts |
+| [INSIGHT_CARDS.md](INSIGHT_CARDS.md) | Current implementation, 30 November 2026 | Plain-language business answer cards: catalog, live sources, wording rules and confidence thresholds |
 | [BUSINESS_DEFINITIONS.md](BUSINESS_DEFINITIONS.md) | Canonical pending named approvals | KPI and analytical definitions |
 | [SETUP.md](SETUP.md) | Canonical | Local environment and startup steps |
 | [WAREHOUSE_RELOAD_RUNBOOK.md](WAREHOUSE_RELOAD_RUNBOOK.md) | Canonical | Reload order for the analytical warehouse after new sales (frozen tag `defense-warehouse-20261129-verified`) |

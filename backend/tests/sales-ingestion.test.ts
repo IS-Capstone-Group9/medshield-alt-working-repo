@@ -130,6 +130,19 @@ finally {
             process.env[key] = before[key];
     }
 } });
+test('controlled ingestion rejects absent and reused dashboard credentials', () => {
+  const previous = process.env
+  process.env = {...previous, DATABRICKS_INGESTION_ENABLED: 'true', DATABRICKS_HOST: config.host,
+    DATABRICKS_INGESTION_VOLUME: config.volume, DATABRICKS_INGESTION_JOB_ID: '7', DATABRICKS_TOKEN: 'fixture-dashboard-token'}
+  delete process.env.DATABRICKS_INGESTION_TOKEN
+  try {
+    assert.throws(intakeConfig, code('INGESTION_NOT_CONFIGURED'))
+    process.env.DATABRICKS_INGESTION_TOKEN = process.env.DATABRICKS_TOKEN
+    assert.throws(intakeConfig, code('INGESTION_NOT_CONFIGURED'))
+    process.env.DATABRICKS_INGESTION_TOKEN = config.token
+    assert.equal(intakeConfig().token, config.token)
+  } finally { process.env = previous }
+})
 test('HTTP auth/role/audit failures and raw body errors fail closed', async (t) => { const before = { ...process.env }; const actualFetch = global.fetch; let remote = 0; let audits = 0; Object.assign(process.env, { DATABRICKS_INGESTION_ENABLED: 'true', DATABRICKS_HOST: config.host, DATABRICKS_INGESTION_TOKEN: config.token, DATABRICKS_INGESTION_VOLUME: config.volume, DATABRICKS_INGESTION_JOB_ID: '7' }); global.fetch = (async () => { remote++; throw Error(config.token); }) as typeof fetch; const app = express(); app.use('/intake', salesIngestionRouter((req: any, res, next) => { if (!req.headers.authorization) {
     res.sendStatus(401);
     return;

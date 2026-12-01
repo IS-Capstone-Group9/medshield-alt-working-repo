@@ -30,6 +30,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     env: { ...process.env, NODE_ENV: 'production', USE_SUPABASE: 'true', PORT: String(port), MEDSHIELD_ENV_FILE: emptyEnvironment,
       MEDSHIELD_AUDIT_LOG_PATH: path.join(temporary, 'audit.jsonl'), SUPABASE_URL: 'https://identity.fixture.invalid',
       SUPABASE_ANON_KEY: 'synthetic-publishable', SUPABASE_SECRET_KEY: 'sb_secret_synthetic_fixture', SUPABASE_SERVICE_ROLE_KEY: '',
+      MEDSHIELD_SURVEY_SIGNING_KEY: 'fixture-only-survey-key-not-used-outside-tests',
       DATABRICKS_HOST: '', DATABRICKS_TOKEN: '', DATABRICKS_SQL_WAREHOUSE_ID: '', DATABRICKS_INGESTION_ENABLED: 'false', CORS_ALLOWED_ORIGINS: 'https://allowed.fixture.invalid' },
   })
   t.after(async () => {
@@ -49,7 +50,9 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     await delay(30)
   }
   const request = async (actor: string, route: string, method = 'GET', body?: unknown) => {
-    const response = await fetch(base + route, { method, headers: { ...(actor === 'absent' ? {} : { Authorization: 'Bearer synthetic-role-' + actor }), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+    const payload = Buffer.from(JSON.stringify({ sub: actor, aal: actor.endsWith('_password_only') ? 'aal1' : 'aal2' })).toString('base64url')
+    const token = actor === 'expired' ? 'synthetic-role-expired' : 'fixture.' + payload + '.synthetic'
+    const response = await fetch(base + route, { method, headers: { ...(actor === 'absent' ? {} : { Authorization: 'Bearer ' + token }), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
     observations.push({ actor, method, route, status: response.status })
     return { status: response.status, body: await response.json() as Record<string, any> }
   }
@@ -74,6 +77,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
     ['POST', '/api/integrations/databricks/sync/yearly', {}], ['POST', '/api/weather/refresh', { provider: 'invalid-fixture-provider' }],
     ['POST', '/api/sales/upload', {}], ['GET', '/api/procurement_orders'], ['GET', '/api/sales/ingestions/configuration'],
+    ['GET', '/api/sales/transactions'], ['GET', '/api/sales/financial-export'], ['GET', '/api/sales/itemized-preview/export'],
   ]
   await t.test('identity outages fail closed with a distinct 503 code after bounded retries', async () => {
     for (const actor of ['auth_outage', 'account_outage']) {
@@ -161,6 +165,30 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     assert.equal((await request('metadata_admin', '/api/audit')).status, 403)
     assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
   })
+  await t.test('records require an approved role and exports additionally require MFA', async () => {
+    const before = await counts(child)
+    const exports = ['/api/sales/financial-export', '/api/sales/itemized-preview/export?view=records']
+    const privilegedReads = [...exports, '/api/audit', '/api/acceptance/survey/summary']
+    for (const actor of ['admin_password_only', 'manager_password_only']) {
+      for (const route of privilegedReads) {
+        const result = await request(actor, route)
+        assert.equal(result.status, 403, actor + ' ' + route)
+        assert.equal(result.body.code, 'MFA_REQUIRED')
+      }
+      const records = await request(actor, '/api/sales/transactions')
+      assert.equal(records.body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+    }
+    for (const route of exports) {
+      for (const actor of ['analyst', 'viewer']) assert.equal((await request(actor, route)).body.code, 'FORBIDDEN_ROLE')
+    }
+    assert.equal((await request('viewer', '/api/sales/transactions')).body.code, 'FORBIDDEN_ROLE')
+    assert.equal((await request('viewer', '/api/sales/summary?search=fixture')).body.code, 'FORBIDDEN_ROLE')
+    assert.equal((await request('viewer', '/api/sales/summary')).body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+    assert.equal((await request('analyst', '/api/sales/transactions')).body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+    assert.equal((await request('manager', '/api/sales/financial-export')).body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+    const after = await counts(child)
+    for (const key of ['auditRead', 'auditAppend', 'authWrite', 'external'] as const) assert.equal(after[key], before[key])
+  })
   await t.test('reset-exception endpoints still reject invalid and unlinked sessions', async () => {
     for (const actor of ['absent', 'invalid', 'expired', 'unlinked', 'inactive']) {
       assert.equal((await request(actor, '/api/auth/me')).status, 401)
@@ -176,6 +204,23 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     await delay(20)
     const after = await counts(child); assert.equal(after.authWrite, before.authWrite + 1)
     assert.equal(after.auditAppend, 0); assert.equal(after.external, 0)
+  })
+  await t.test('telemetry is namespaced and acceptance statistics require a privileged reader', async () => {
+    const audit = await request('viewer', '/api/audit', 'POST', { action: 'fixture_page_open', detail: 'Synthetic audit entry' })
+    assert.equal(audit.status, 200)
+    const saved = await request('viewer', '/api/acceptance/survey', 'POST', {
+      sus: Array(10).fill(3), usefulness: [4, 3, 5], role: 'sales',
+    })
+    assert.equal(saved.status, 201)
+    assert.equal(saved.body.sus_score, 50)
+    const logs = await request('admin', '/api/audit')
+    assert.ok(Array.isArray(logs.body) && logs.body.some(entry => entry.action === 'CLIENT_TELEMETRY:fixture_page_open'))
+    const report = await request('manager', '/api/acceptance/survey/summary')
+    assert.equal(report.status, 200)
+    assert.equal(report.body.responses, 1)
+    assert.equal(report.body.sus_mean, 50)
+    assert.equal(report.body.excluded_unverified_responses, 0)
+    assert.equal((await request('viewer', '/api/acceptance/survey/summary')).status, 403)
   })
   assert.equal((await counts(child)).external, 0)
   if (process.env.MEDSHIELD_ROLE_MATRIX_RECEIPT) {

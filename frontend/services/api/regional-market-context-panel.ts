@@ -1,5 +1,4 @@
 import { API_BASE_URL, authHeaders, getJson } from './api-client'
-import { createRegionalMarketMap, REGIONAL_MAP_STYLE } from './regional-market-map'
 
 /**
  * Sales by Area — Regional Health Market (2026 Minimalist v3).
@@ -195,7 +194,7 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
   panel.setAttribute('data-runtime-panel', '')
   panel.dataset.summaryLayout = 'done'
 
-  panel.innerHTML = `<style>${STYLE}${REGIONAL_MAP_STYLE}</style>
+  panel.innerHTML = `<style>${STYLE}</style>
     <header class="ms-rmc-head">
       <div>
         <h2 class="ms-rmc-title">Regional Health Market</h2>
@@ -280,18 +279,12 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
       })
   }
 
-  const regionalMap = createRegionalMarketMap((prov) => {
-    highlightTableRow(prov)
-  })
-  panel.querySelector('.ms-rmc-kpis')?.after(regionalMap.element)
-
   const clearBody = (msg: string) => {
     lastData = null
     q('rmcStatus').textContent = msg
     q('rmcStatus').hidden = false
     q('rmcBody').hidden = true
     q<HTMLButtonElement>('rmcExportCsv').disabled = true
-    regionalMap.clear()
     q('rmcCalendar').replaceChildren()
     q('rmcCpi').replaceChildren()
     q('rmcTable').replaceChildren()
@@ -418,7 +411,6 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
       return row
     }))
 
-    regionalMap.update(d.provinces)
     if (!d.provinces.some((p) => p.province === selectedProvince)) {
       selectedProvince = d.provinces.some((p) => p.province === 'Quezon')
         ? 'Quezon'
@@ -469,7 +461,6 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
     const tr = (e.target as HTMLElement)?.closest<HTMLTableRowElement>('#rmcTable tbody tr[data-province]')
     if (tr?.dataset.province) {
       highlightTableRow(tr.dataset.province)
-      regionalMap.selectProvince(tr.dataset.province)
       return
     }
     const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>('button')

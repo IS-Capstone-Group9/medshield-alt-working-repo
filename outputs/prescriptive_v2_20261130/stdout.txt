@@ -1,0 +1,149 @@
+{
+ "registration_sha256": "7fedd83468e0b5a687456aed6ba8cc9622b5fcd7dd791e49fcca462fd01a5fab",
+ "mapping_sha256": "df9050d7fd7745ea63a2ab4e9035a3f9a8a1b143f2f73a6ad306a1ddab3a823d",
+ "catalog_v2_sha256": "ba155928a1b281dc1135d8d5cdda78363694259e91493002a9117a45431a807d",
+ "non_medical_excluded_php": 31932342.36,
+ "T1_calibration": {
+  "L7": {
+   "cases": 6437,
+   "cycle_service": 0.9448500854435296,
+   "fill_rate": 0.7159710554082239,
+   "total_stock": 503807995.3985833,
+   "pooled_target": 0.9120086997048314,
+   "by_target": {
+    "0.95": {
+     "cases": 1546,
+     "cycle_service": 0.9320827943078913,
+     "fill_rate": 0.9205497307538291,
+     "total_stock": 133258212.63694441
+    },
+    "0.9": {
+     "cases": 4891,
+     "cycle_service": 0.9488857084440809,
+     "fill_rate": 0.6198417140439798,
+     "total_stock": 370549782.7616389
+    }
+   }
+  },
+  "L14": {
+   "cases": 6437,
+   "cycle_service": 0.9423644554916887,
+   "fill_rate": 0.7317673996589957,
+   "total_stock": 613858773.0750777,
+   "pooled_target": 0.9120086997048314,
+   "by_target": {
+    "0.95": {
+     "cases": 1546,
+     "cycle_service": 0.9301423027166882,
+     "fill_rate": 0.9264756329959046,
+     "total_stock": 154752407.28749996
+    },
+    "0.9": {
+     "cases": 4891,
+     "cycle_service": 0.9462277652831732,
+     "fill_rate": 0.6400369695409288,
+     "total_stock": 459106365.78757775
+    }
+   }
+  },
+  "L30": {
+   "cases": 6437,
+   "cycle_service": 0.9401895292838278,
+   "fill_rate": 0.7323449649841068,
+   "total_stock": 842873777.4888332,
+   "pooled_target": 0.9120086997048314,
+   "by_target": {
+    "0.95": {
+     "cases": 1546,
+     "cycle_service": 0.92496765847348,
+     "fill_rate": 0.9289973084578652,
+     "total_stock": 212961508.6151666
+    },
+    "0.9": {
+     "cases": 4891,
+     "cycle_service": 0.9450010222858312,
+     "fill_rate": 0.6393531800215462,
+     "total_stock": 629912268.8736666
+    }
+   }
+  },
+  "passes": true
+ },
+ "T2_value_vs_months_of_cover": {
+  "all": {
+   "policy_service": 0.9423644554916887,
+   "policy_stock": 613858773.0750777,
+   "cover_k": 5.990000000000005,
+   "cover_stock": 935807295.9690008,
+   "saving": 0.3440329267368609
+  },
+  "first_half": {
+   "policy_service": 0.952922077922078,
+   "policy_stock": 344569412.0013555,
+   "cover_k": null,
+   "cover_stock": null,
+   "saving": null
+  },
+  "second_half": {
+   "policy_service": 0.9326779862972893,
+   "policy_stock": 269289361.0737222,
+   "cover_k": 5.680000000000005,
+   "cover_stock": 435475120.182267,
+   "saving": 0.38161941154982215
+  },
+  "passes": false
+ },
+ "T3_robustness": {
+  "families": 64,
+  "share_stable": 0.546875,
+  "passes": false,
+  "frequency_counts": {
+   "weekly": 1,
+   "fortnightly": 0,
+   "monthly": 7,
+   "bi-monthly": 14,
+   "quarterly+": 42
+  }
+ },
+ "current_prescription_totals": {
+  "families": 64,
+  "monthly_demand_php": 6327002.34,
+  "order_up_to_php": 17080899.69,
+  "safety_stock_php": 7801296.26,
+  "negative_safety_stock_clipped": 0
+ },
+ "T2_supplementary_post_hoc": {
+  "all": {
+   "cover_k": 5.990000000000005,
+   "saving": 0.3440329267368609
+  },
+  "first_half": {
+   "cover_k": 6.670000000000005,
+   "saving": 0.3506848693647229
+  },
+  "second_half": {
+   "cover_k": 5.680000000000005,
+   "saving": 0.38161941154982215
+  }
+ },
+ "T1_peso_fill_rate_by_class_L14": {
+  "X": {
+   "cases": 514,
+   "cycle_service": 0.9163424124513618,
+   "fill_rate": 0.9723526116975382,
+   "total_stock": 36533978.21477778
+  },
+  "Y": {
+   "cases": 1032,
+   "cycle_service": 0.937015503875969,
+   "fill_rate": 0.9047644521086615,
+   "total_stock": 118218429.0727222
+  },
+  "Z": {
+   "cases": 4891,
+   "cycle_service": 0.9462277652831732,
+   "fill_rate": 0.6400369695409288,
+   "total_stock": 459106365.78757775
+  }
+ }
+}

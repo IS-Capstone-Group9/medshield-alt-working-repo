@@ -1,0 +1,11 @@
+[
+  {
+    "job": "category_disease_test_20261115__sensitivity_v0_1",
+    "exit_code": 0,
+    "source_sha256": "22ae6e03d0f7a01186b23333a80ff28630370f69dd503d32832e0aaf576419c2",
+    "prior_sha256": "4356da0d31ea1e21ba9fc64165a1854fb6bc760d3983eb647841dc7666c32849",
+    "fresh_sha256": "36cb44e00717a2edeee9c7a16e556b0cee1d7e9af2a6576277d215f5b9d271f9",
+    "exact": false,
+    "result": "replays/category_disease_test_20261115__sensitivity_v0_1/results_sensitivity_v0_1.json"
+  }
+]

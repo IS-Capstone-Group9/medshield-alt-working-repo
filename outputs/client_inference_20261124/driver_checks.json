@@ -1,0 +1,205 @@
+{
+  "serial": {
+    "MS 2022": {
+      "recorded_receipts": 297,
+      "numbers_spanned_p2_p98": 444,
+      "recorded_share_pct": 66.9
+    },
+    "MS 2023": {
+      "recorded_receipts": 295,
+      "numbers_spanned_p2_p98": 864,
+      "recorded_share_pct": 34.1
+    },
+    "MS 2024": {
+      "recorded_receipts": 291,
+      "numbers_spanned_p2_p98": 518,
+      "recorded_share_pct": 56.2
+    },
+    "MS 2025": {
+      "recorded_receipts": 441,
+      "numbers_spanned_p2_p98": 758,
+      "recorded_share_pct": 58.2
+    },
+    "MS 2026": {
+      "recorded_receipts": 532,
+      "numbers_spanned_p2_p98": 22720,
+      "recorded_share_pct": 2.3
+    },
+    "RT 2022": {
+      "recorded_receipts": 20,
+      "numbers_spanned_p2_p98": 107,
+      "recorded_share_pct": 18.7
+    },
+    "RT 2023": {
+      "recorded_receipts": 80,
+      "numbers_spanned_p2_p98": 149,
+      "recorded_share_pct": 53.7
+    },
+    "RT 2024": {
+      "recorded_receipts": 14,
+      "numbers_spanned_p2_p98": 226,
+      "recorded_share_pct": 6.2
+    },
+    "RT 2025": {
+      "recorded_receipts": 1,
+      "numbers_spanned_p2_p98": 1,
+      "recorded_share_pct": 100.0
+    },
+    "RT 2026": {
+      "recorded_receipts": 71,
+      "numbers_spanned_p2_p98": 779,
+      "recorded_share_pct": 9.1
+    }
+  },
+  "delivery_blocks": {
+    "government": {
+      "2022": {
+        "date_events": 44,
+        "blocks": 83
+      },
+      "2023": {
+        "date_events": 67,
+        "blocks": 115
+      },
+      "2024": {
+        "date_events": 19,
+        "blocks": 35
+      },
+      "2025": {
+        "date_events": 22,
+        "blocks": 101
+      },
+      "2026": {
+        "date_events": 83,
+        "blocks": 174
+      }
+    },
+    "hospital": {
+      "2022": {
+        "date_events": 38,
+        "blocks": 105
+      },
+      "2023": {
+        "date_events": 55,
+        "blocks": 117
+      },
+      "2024": {
+        "date_events": 128,
+        "blocks": 159
+      },
+      "2025": {
+        "date_events": 50,
+        "blocks": 198
+      },
+      "2026": {
+        "date_events": 104,
+        "blocks": 147
+      }
+    },
+    "private_accounts": {
+      "2022": {
+        "date_events": 81,
+        "blocks": 292
+      },
+      "2023": {
+        "date_events": 91,
+        "blocks": 209
+      },
+      "2024": {
+        "date_events": 188,
+        "blocks": 262
+      },
+      "2025": {
+        "date_events": 71,
+        "blocks": 152
+      },
+      "2026": {
+        "date_events": 148,
+        "blocks": 189
+      }
+    }
+  },
+  "new_products": {
+    "government": {
+      "2022": {
+        "net_m": 29.02,
+        "share_in_products_new_to_buyer_type_pct": 44.8,
+        "distinct_products": 542
+      },
+      "2023": {
+        "net_m": 43.08,
+        "share_in_products_new_to_buyer_type_pct": 61.5,
+        "distinct_products": 1335
+      },
+      "2024": {
+        "net_m": 5.44,
+        "share_in_products_new_to_buyer_type_pct": 91.7,
+        "distinct_products": 162
+      },
+      "2025": {
+        "net_m": 35.82,
+        "share_in_products_new_to_buyer_type_pct": 69.4,
+        "distinct_products": 581
+      },
+      "2026": {
+        "net_m": 74.27,
+        "share_in_products_new_to_buyer_type_pct": 60.8,
+        "distinct_products": 543
+      }
+    },
+    "hospital": {
+      "2022": {
+        "net_m": 14.97,
+        "share_in_products_new_to_buyer_type_pct": 18.2,
+        "distinct_products": 92
+      },
+      "2023": {
+        "net_m": 8.97,
+        "share_in_products_new_to_buyer_type_pct": 43.4,
+        "distinct_products": 299
+      },
+      "2024": {
+        "net_m": 13.32,
+        "share_in_products_new_to_buyer_type_pct": 66.8,
+        "distinct_products": 325
+      },
+      "2025": {
+        "net_m": 43.18,
+        "share_in_products_new_to_buyer_type_pct": 57.7,
+        "distinct_products": 404
+      },
+      "2026": {
+        "net_m": 59.05,
+        "share_in_products_new_to_buyer_type_pct": 94.3,
+        "distinct_products": 558
+      }
+    },
+    "private_accounts": {
+      "2022": {
+        "net_m": 15.1,
+        "share_in_products_new_to_buyer_type_pct": 37.9,
+        "distinct_products": 315
+      },
+      "2023": {
+        "net_m": 9.42,
+        "share_in_products_new_to_buyer_type_pct": 55.7,
+        "distinct_products": 347
+      },
+      "2024": {
+        "net_m": 7.41,
+        "share_in_products_new_to_buyer_type_pct": 19.3,
+        "distinct_products": 202
+      },
+      "2025": {
+        "net_m": 7.55,
+        "share_in_products_new_to_buyer_type_pct": 11.4,
+        "distinct_products": 150
+      },
+      "2026": {
+        "net_m": 5.78,
+        "share_in_products_new_to_buyer_type_pct": 58.9,
+        "distinct_products": 369
+      }
+    }
+  }
+}

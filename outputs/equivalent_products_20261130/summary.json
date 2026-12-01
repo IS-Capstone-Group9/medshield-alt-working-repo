@@ -1,0 +1,20 @@
+{
+ "rules_sha256": "989bab05c5cfb1202a31b7f80a809afc5b624ab1712805b0b39a8371e4ea294a",
+ "labels_grouped": 512,
+ "groups": 291,
+ "multi_label_groups": 103,
+ "labels_in_multi_label_groups": 324,
+ "largest": {
+  "clindamycin 150MG/ML injection": 9,
+  "dexamethasone 4MG/ML injection": 8,
+  "ketorolac 30MG/ML injection": 7,
+  "dopamine 40MG/ML injection": 7,
+  "furosemide 10MG/ML injection": 7,
+  "salbutamol 1MG/ML injection": 7,
+  "paracetamol 150MG/ML injection": 6,
+  "chlorhexidine 0.12% gargle": 6,
+  "sodium bicarbonate 84MG/ML injection": 6,
+  "ranitidine 25MG/ML injection": 6
+ },
+ "applied": true
+}

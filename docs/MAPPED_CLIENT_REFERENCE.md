@@ -1,8 +1,8 @@
-# MedShield Mapped Client List (Reference)
+# MedShield Mapped Client List (Internal Draft Reference)
 
-This document demonstrates how the unstructured raw client data (from the original PDF reference) is transformed into the structured geographic hierarchy required by the MedShield machine learning pipeline. 
+Restricted mapping workpaper. Keep this document, its source, and derived copies outside public application assets, demo packets, and client-facing exports.
 
-By applying the fallback logic, all generic individual accounts and hospitals are anchored to a valid **LGU (City/Municipality)** for model computations, while preserving their original names as UI sub-tags. **To support this fallback logic, the baseline Regional, Provincial, and City/Municipal Health Offices are explicitly instantiated below.**
+This historical draft illustrates possible geographic mappings from the source directory. It includes generated health offices and inferred municipal anchors. Production area reporting uses reviewed transaction mapping evidence. The directory itself supplies neither observed transaction locations nor model inputs.
 
 | **Client Code** | Original Raw Client Name (From PDF) | Client Type | Region | Province | **`lgu_city_muni`** (Model Anchor) | **Barangay** | **`ui_subtag`** / Context |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

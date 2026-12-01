@@ -226,8 +226,8 @@ async function query(statement: string, rowLimit = 1000, parameters?: Diagnostic
 
 function databricksSource(rows: unknown, extra: Record<string, unknown> = {}) {
   return {
-    file: activeRelease?.original_itemized ? financialScopeMetadata().source_tables.join('; ') : activeRelease?.source_table ?? SOURCE_NAME,
-    view: activeRelease?.original_itemized ? financialScopeMetadata().source_tables.join('; ') : activeRelease?.analytical_integrity?.serving_table ?? activeRelease?.financial_publication?.serving_table ?? activeRelease?.source_table ?? SOURCE_NAME,
+    file: activeRelease?.itemized_classification?.gold_table ?? activeRelease?.source_table ?? SOURCE_NAME,
+    view: activeRelease?.itemized_classification?.serving_table ?? activeRelease?.analytical_integrity?.serving_table ?? activeRelease?.financial_publication?.serving_table ?? activeRelease?.source_table ?? SOURCE_NAME,
     analytical_scope: activeRelease?.original_itemized || activeRelease?.analytical_integrity ? 'itemized_product_sales' : 'legacy_source_label_reporting',
     scope_note: activeRelease?.original_itemized ? financialScopeMetadata().note : activeRelease?.analytical_integrity ? 'Itemized product sales only. Contract details and unmatched product replacements are excluded; these are not complete company totals.' : undefined,
     checksum: checksum(rows),
@@ -471,11 +471,12 @@ export async function getDatabricksSalesStatus() {
     years: yearCounts,
     received_at: summary.received_at,
   }
+  const sourceFile = activeRelease?.itemized_classification?.gold_table ?? activeRelease?.source_table ?? SOURCE_NAME
   return {
     dataset_name: 'Databricks Gold sales fact',
     release: scopedFinancialRelease(await descriptiveRelease()),
-    source_file: activeRelease?.original_itemized ? financialScopeMetadata().source_tables.join('; ') : activeRelease?.source_table ?? SOURCE_NAME,
-    source_files: activeRelease?.original_itemized ? financialScopeMetadata().source_tables : [activeRelease?.source_table ?? SOURCE_NAME],
+    source_file: sourceFile,
+    source_files: [sourceFile],
     checksum: checksum(fingerprint),
     received_at: summary.received_at ?? new Date().toISOString(),
     cleaning_status: 'databricks_gold_candidate',
@@ -1094,7 +1095,7 @@ export async function getDatabricksHistoricalComparison() {
     alabat:weather.filter(r=>r.station_name==='Alabat%20Daily%20Data.csv'),nasa})
   const identities=(rows:Row[])=>[...new Set(rows.map(r=>r.external_dataset_id||r.source_dataset_version).filter(Boolean))]
   return {...view,release,loaded_at:new Date().toISOString(),sources:{
-    sales:{table:release.analytical_integrity?.serving_table??release.financial_publication?.serving_table??release.source_table,version:release.analytical_integrity?0:release.financial_publication?.serving_version??release.fact_delta_version,dataset_id:release.dataset_id,analytical_scope:release.analytical_integrity?'itemized_product_sales':'legacy_source_label_reporting'},
+    sales:{table:release.itemized_classification?.serving_table??release.analytical_integrity?.serving_table??release.financial_publication?.serving_table??release.source_table,version:release.itemized_classification?.delta_version??(release.analytical_integrity?0:release.financial_publication?.serving_version??release.fact_delta_version),dataset_id:release.dataset_id,analytical_scope:release.analytical_integrity||release.original_itemized?'itemized_product_sales':'legacy_source_label_reporting'},
     doh:{table:'workspace.medshield_gold.vw_external_doh_context_candidate',identities:identities(disease),checksum:checksum(disease),mapping_status:'unapproved_for_model_use'},
     pagasa:{table:weatherTable,version,identities:identities(weather),checksum:checksum(weather),station_keys:['Tayabas%20Daily%20Data.csv','Alabat%20Daily%20Data.csv']},
     nasa:{table:'workspace.medshield_gold.vw_weather_nasa_power_monthly_candidate',checksum:checksum(nasa),last_fetched_at:nasa.map(r=>r.fetched_at??'').sort().at(-1)||null}},

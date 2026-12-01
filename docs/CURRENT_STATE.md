@@ -1,5 +1,45 @@
 # MedShield Current State
 
+## Privileged-access hardening — 1 December 2026
+
+The local working tree now limits detailed sales records to administrators, managers and analysts. Financial and itemized CSV exports require an administrator or manager role, verified Supabase MFA (`aal2`), and a durable server-side export audit event before an attachment is released. Audit-log and acceptance-survey summaries, and administrator annual sync, also require MFA. Aggregate sales summaries remain available to viewers unless a text search requests detailed records.
+
+The frontend includes Settings → Account authenticator enrollment and verification, routes MFA-required responses to that screen, and applies a production report-only Content Security Policy. Controlled Databricks ingestion requires a distinct `DATABRICKS_INGESTION_TOKEN`; acceptance-survey signing requires a distinct server-only `MEDSHIELD_SURVEY_SIGNING_KEY` of at least 32 bytes. Focused gateway tests passed 95 of 95, frontend lint and production build passed, privileged Chromium tests passed 2 of 2, and a production-CSP assertion passed. These are local results only. Before release, the deployment owner must configure independent secrets and Databricks identities, enroll/recover named privileged users in staging, exercise allowed and denied actions with real Supabase accounts, review CSP reports, and capture durable audit records. Hosted deployment and external package distribution review remain open.
+
+## Business answer cards — 30 November 2026
+
+Plain-language answer cards are implemented ([INSIGHT_CARDS.md](INSIGHT_CARDS.md)). Overview has a fourth tab, **Business Answers**, with seven cards. Sales Analysis, Sales by Area, Product Sales, Sales Forecasts, Seasonal & Health and Inventory Planning each show their matching card at the top. `GET /api/insights` composes existing cached Gold readers, enforces the ten validation wording rules, and fails closed per card.
+
+Verification on 30 November 2026:
+- Backend: full gateway suite 812 of 812 passed, including the 14 new `insight-cards` tests. `tsc --noEmit` is clean.
+- Frontend: `npm run lint`, `npm run build` (no dev server running) and `node e2e/dashboard-script-bindings.cjs` passed. Playwright `insight-cards.spec.ts` passed 7 of 7 and `overview-workspace.spec.ts` passed 2 of 3, with the tab-order expectation updated. The remaining failure, "Where sales come from docked card …", also fails on the unchanged HEAD files, so it predates this work.
+- Not verified: live Databricks values in the cards, signed-in check against the live gateway, and client readability review (Adrian).
+
+## Senior QA remediation — 30 November 2026
+
+The remediation is in the local working tree based on `494eedc`. Sales by Area retains aggregate results and reviewed mapping explanations. The draft client directory and its export were removed from the browser application. The Automatic Baseline Plan and CSV now give the estimated acquisition cost of the stock target and the historical Government large-order net-sales range as separate amounts with their own time periods and coverage.
+
+The gateway distinguishes client telemetry from server-signed acceptance responses. The manager/admin summary counts only verified submissions and reports excluded unsigned or invalid records. The read-only Supabase login lookup retries transient errors within its existing bound. Quarterly forecasts preserve their pre-quarter origin as partial-quarter actuals arrive. The rolling monthly reference can use those actuals. The category forecast reader checks that its stored cutoff matches active sales.
+
+The production-mode standalone application authenticated against configured Supabase and used the pinned Gold v2 classification `catalog_ece3e324e4fadfef`. Observed itemized net sales reconciled to **₱638,015,351.53 across 107 months** from January 2017 through September 2026. Anonymous access was denied, the authenticated survey summary was served with `no-store`, and sign-out restored the login redirect. The production scan checked 46 browser and prerendered assets for client-directory markers. A read-only `warehouse_head` check reconciled the promoted Delta version to 39,286 eligible rows and the same total. Compose resolves the classification pin. Docker execution, a separate staged new-month promotion and rollback, and the client walkthrough remain open.
+
+Release owners should confirm the exact build in CI and review where earlier assets were served before approving public release. The warehouse owner needs an authorized new-month file and a separate staging target to capture ingest, duplicate handling, reconciliation, and rollback receipts. The business owner needs to validate the planning figures and obtain client acceptance. Prospective forecast scoring awaits October 2026 onward actuals. Operational procurement retains its separate input and approval gates. [Testing](TESTING.md#senior-qa-remediation--30-november-2026) · [Warehouse turnover runbook](WAREHOUSE_RELOAD_RUNBOOK.md) · [Objective evaluation](OBJECTIVE_EVALUATION_TABLE.md)
+
+## Gold v2 taxonomy & category forecasts wired across all 4 analytics layers — 30 November 2026
+
+Wired the Decisions 064–066 Databricks Gold v2 marts (`workspace.medshield_warehouse.mart_business_category_monthly_v1` and `forecast_business_category_v1`) through the Express gateway and across all four dashboard analytics layers without altering `mean_6`/`mean_2` references, Decision 017, or publication gates:
+- **Gateway (`backend/src/businessCategoryAnalytics.ts`, `backend/src/server.ts`):** Added authenticated, fail-closed `GET /api/sales/business-category-analytics` (cent-level yearly reconciliation to pinned Gold v2 `₱638,015,351.53`, `routine + large = net` check, zero-denominator margin `null` guard, matched-period YoY driver decomposition with `₱0.00 diff`, and last-12m prescriptive category posture) and `GET /api/sales/category-forecasts` (Decision 066 `mean_6` routine forecasts separating 4 forecastable series from 10 irregular series).
+- **Dashboard UI (`frontend/services/api/gold-v2-analytics-panels.ts`, `frontend/services/api/category-forecast-panel.ts`, `frontend/services/api/product-sales-workspace.ts`, `frontend/hooks/use-dashboard-runtime.ts`):**
+  1. **Descriptive (`#bizTaxonomyPanel` on Product Sales → Sales summary):** Gold v2 scope KPI strip (`Medical`, `Non-medical`, `Unclassified`, `Not a product`), period & scope filters, gross margin %, routine vs ≥₱500k order-mix bars, and CSV export.
+  2. **Diagnostic (`#bizCategoryDriversPanel` on Sales Analysis → Investigate changes):** Matched-period YoY drivers (`Jan–Sep 2026 vs Jan–Sep 2025`, `+₱75.70M`, `₱0.00 diff` across 23 categories) split into Routine Δ, Large-order Δ, and Margin Δ pts, with CSV export.
+  3. **Predictive (`#catForecastPanel` on Sales Forecasts → Quarterly outlook):** Decision 066 routine forecasts for the 4 forecastable series (Company total `₱7.45M` / Q4 `₱22.35M`, All medical `₱6.30M` / Q4 `₱18.91M`, Medicines `₱3.34M` / Q4 `₱10.01M`, Supplements `₱15.1k` / Q4 `₱45.2k`) with bias warning and collapsible disclosure for the 10 irregular categories (WAPE 62–184%), with CSV export.
+  4. **Prescriptive (`#bizCategoryPosturePanel` on Inventory Planning → Stock review):** Last-12m category stock posture (`Routine core`, `Tender / large-order reserve`, `Order on demand`, `Keep separate (non-medical)`) with non-binding guidance and CSV export.
+- **Verification:** Backend `tsc --noEmit` clean; `businessCategoryAnalytics.test.ts` 3/3 passed; live Databricks Gold v2 readback reconciled `₱638,015,351.53` (`Medical ₱603,455,719.33`, `Non-medical ₱31,932,342.36`, `Unclassified ₱2,566,697.52`, `Not a product ₱60,592.32`, matched YoY `₱0.00 diff`, 14 forecast series = 4 peso + 10 irregular); focused frontend ESLint clean; Playwright Chromium `frontend/e2e/gold-v2-four-analytics.spec.ts` 2/2 passed (all 4 panels, `390px` mobile zero overflow, `503` fail-closed). `npm run build` not run; signed-in live browser walkthrough and publication/procurement approvals remain open.
+
+## Ingredient segment reconciliation restored — 30 November 2026
+
+The Decision 060 catalog refresh changed the resolved-medicine scope for October 2024–September 2026. Regenerating the study under its registered rules and reloading its two derived Databricks tables restored the gateway reader. The live reader returned 256 candidate ingredients and reconciled ₱185,282,839.82 exactly. The dashboard retains its unavailable state when reconciliation fails. The shared GET client now cleans up handled request failures without creating an uncaught rejection. [Study refresh and evidence](../outputs/ingredient_segments_20261120/README.md#rerun-after-brand-identifications--30-november-2026)
+
 ## Signed-in accessibility audit passes on all ten pages — 29 November 2026
 
 The live audit (`frontend/e2e/step3-accessibility-live.spec.ts`) now covers the current **ten** pages (Seasonal & Health added) and the renamed Planning and Product tabs. It passes **7/7**: every page at 1440/824/390px with all sections expanded, plus expanded Planning fields and the Products/Forecast research regions. axe (WCAG 2.1 AA) found 7 real issues, all fixed:
@@ -467,6 +507,38 @@ After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (type
 ## SO4 third test: occurrence × size stock target — 22 November 2026
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
+
+## Forecast by business category — 30 November 2026
+
+[Decision 066](DECISIONS.md#066-routine-forecast-by-business-category-on-the-corrected-categories) and [report](../outputs/category_forecast_20261130/README.md): October 2026 routine forecast company ₱7.45M (Q4 ₱22.35M), all medical ₱6.30M (Q4 ₱18.91M), Medicines (Rx & OTC) ₱3.34M (Q4 ₱10.01M), each with a 2024–2026 backtest (31–34% WAPE, −13% to −20% bias) and an 80% range. Other categories are too irregular for a peso forecast. Medicine scope rerun: 74.3% of sales, October ₱5.42M.
+
+## Gold v2 served — 30 November 2026
+
+[Decision 065](DECISIONS.md#065-classification-release-v2-corrected-categories-stored-in-gold-and-served): corrected categories stored in Gold v2 (`…_catalog_ece3e324e4fadfef_itemized_v2`, PASS_CANDIDATE) and served by the gateway (`DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_ece3e324e4fadfef`). Dashboard split Medical ₱603.46M / Non-Medical ₱31.93M / Unclassified ₱2.63M. Warehouse job on Gold v2 passed; manifest re-approved (watchlist 301/320 vs 229/320); segments and planning refreshed. Gateway 787/787.
+
+## Business taxonomy v2 — 30 November 2026
+
+[Decision 064](DECISIONS.md#064-all-products-kept-with-business-taxonomy-v2-and-corrected-categories-supersedes-063s-removal) supersedes decision 063's removal: all products stay in the warehouse with corrected categories (219 corrections from an item-by-item review) and business taxonomy v2. Medical ₱603.46M (94.6%), non-medical ₱31.93M, unclassified ₱2.57M. [Scope and categories](../outputs/core_scope_20261130/README.md). Job run 685908114537921 passed.
+
+## Non-medical removed from the warehouse — 30 November 2026
+
+[Decision 063](DECISIONS.md#063-non-medical-items-removed-from-the-analytical-warehouse): warehouse marts and the analysis view now hold medical scope only: 4,797 names, ₱604.17M (94.7%). 896 non-medical names (₱33.85M, many company purchases) are in the audit table `excluded_non_medical_products_v1`; 18 medical items kept by override. [List](../outputs/core_scope_20261130/README.md). The gateway-read views and dashboard still include them until the backend hand-over.
+
+## Approved estimates and excluded-items list — 30 November 2026
+
+[Decision 062](DECISIONS.md#062-approved-estimates-for-unpriced-delivery-lines-separate-from-recorded-sales): 191 unpriced lines get approved estimates (₱2,928,434) in `adj_unpriced_estimates_v1`, visible only in `vw_itemized_generic_adjusted_v1`; recorded sales unchanged. [Excluded items](../outputs/core_scope_20261130/README.md): 914 non-medical names (₱38.69M) listed by subcategory; 18 of them (₱4.84M) are medical and await the next classification release.
+
+## Core medical view and brand round 2 — 30 November 2026
+
+[Decision 061](DECISIONS.md#061-non-medical-items-excluded-from-the-core-analytical-view): `vw_itemized_core_medical_v1` excludes non-medical items (914 labels, ₱38.69M) from analysis without deleting them; core = ₱599.33M (93.94%). [Decision 060](DECISIONS.md#060-second-round-of-brand-identifications-top-45-lookup): 14 more generics proposed (awaiting verification), 3 category changes deferred to the next classification release. Client request for 112 possibly unpriced receipts prepared in `outputs/client_requests_20261130/` (not yet sent).
+
+## Data-quality follow-ups — 30 November 2026
+
+[Decision 059](DECISIONS.md#059-data-quality-follow-up-tables-in-the-warehouse): job task `dq_followups` builds `dq_unpriced_receipts_v1` (112 receipts, 220 lines, ₱0.93M at cost to confirm with the client), `dq_uom_inconsistent_products_v1` (215 products) and `dq_brand_lookup_v1` (805 labels, ₱23.63M; 45 cover half). Job run 945885360563462 passed all seven tasks.
+
+## Equivalent-product groups — 30 November 2026
+
+[Decision 058](DECISIONS.md#058-equivalent-product-groups-in-the-catalog-and-warehouse) and [report](../outputs/equivalent_products_20261130/README.md): 509 medicine labels in 291 equivalent-product groups (same generic, strength, form; brands kept), 102 with several labels selling, ₱113.66M. Warehouse table `dim_equivalent_product_v1`; job run 232839798915835 passed.
 
 ## Warehouse refresh job — 30 November 2026
 

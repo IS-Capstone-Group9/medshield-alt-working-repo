@@ -1,0 +1,61 @@
+{
+  "status": "",
+  "apiStatuses": [
+    {
+      "path": "/api/sales/surge-preparedness",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/readiness",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/prescriptive-policy",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/diagnostic-breakdowns",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/sectors",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/family-abc-xyz",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/area-products",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/demand-profile",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/ingredient-segments",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/catalog-review",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/active-ingredients",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/abc-research",
+      "status": 200
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import {monthLabel} from './panel-kit'
 
 type TestQuarter = {quarter: string; actual: number; forecast: number; low: number; high: number; covered: boolean}
 type Series = {test_quarters: TestQuarter[]; coverage_pct: number; covered: number; wape_pct: number; mean_width_pct: number
-  next: {quarter: string; point_php: number; low_php: number; high_php: number; quarters_used: number}; monthly_reference_php: number}
+  next: {quarter: string; origin_period?: string; point_php: number; low_php: number; high_php: number; quarters_used: number}; monthly_reference_php: number}
 type QuarterlyRange = {latest_period: string; routine: Series; total: Series; notes: {method: string; evidence: string; limits: string}}
 
 const m = (v: number) => '₱' + (v / 1e6).toFixed(1) + 'M'
@@ -105,7 +105,7 @@ export function installQuarterlyRangePanel(root: HTMLElement) {
     const maxData = Math.max(high, ...recent.map(t => t.actual / 1e6), 1)
     const yMax = Math.ceil((maxData * 1.2) / 10) * 10
     const estimate = (value: number) => [...recent.map(() => null), value]
-    const cutoffLabel = `Cutoff · ${monthLabel(data.latest_period).replace(/ 20(\d{2})$/, ' ’$1')}`
+    const cutoffLabel = `Cutoff · ${monthLabel(s.next.origin_period ?? data.latest_period).replace(/ 20(\d{2})$/, ' ’$1')}`
     const range: Plugin<'bar' | 'line'> = {
       id: 'quarterCandidateRange',
       beforeDatasetsDraw({ctx, chartArea: area, scales: {x, y}}) {

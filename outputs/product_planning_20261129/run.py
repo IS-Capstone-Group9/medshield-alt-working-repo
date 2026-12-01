@@ -9,7 +9,7 @@ Latest month M = the last month in cells.csv (2026-09 at the first run); target 
    ABC on positive net in W across all labels (descending; A up to and including the label crossing 80%, B to 95%, C rest;
    labels with no positive net in W are 'none'). Months sold = months in W with net > 0.
    Review flag, first match wins:
-     non_core       business_category == 'Non-medical goods' or 'Other services'
+     non_core       reporting_category == 'non_medical' (corrected category, decisions 064 and 065)
      dormant        nothing sold in the last 21 months (last sale before 2025-01 for M = 2026-09)
      consolidate    medicine with the same generic_inn + strength_from_label + dosage_form_from_label (all non-empty) as
                     another label sold in W; every label in the group except the one with the highest positive net in W
@@ -97,7 +97,7 @@ for key, ls in groups.items():
 reduce_rows = []
 for l in sorted(labels):
     c = info(l); sold = sum(1 for p in W if cells.get((l, p), 0.0) > 0)
-    if c.get('business_category') in ('Non-medical goods', 'Other services'): flag, why = 'non_core', 'Non-medical item; outside the pharmacy and hospital lines'
+    if c.get('reporting_category') == 'non_medical': flag, why = 'non_core', f"Non-medical item ({c.get('business_category', '')}); outside the pharmacy and hospital lines"
     elif last[l] is None or last[l] < back(M, 20): flag, why = 'dormant', f"No sale since {last[l] or 'before 2017'}"
     elif l in consolidate: flag, why = 'consolidate', f'Same generic, strength and form as {consolidate[l]}'
     elif cls[l] in ('C', 'none') and sold <= 3: flag, why = 'slow_mover', f'Class {cls[l]}; sold in {sold} of 24 months'

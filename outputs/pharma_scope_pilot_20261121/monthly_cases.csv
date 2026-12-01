@@ -1,0 +1,463 @@
+scope,category,order_scope,product,month,status,actual,last_value,seasonal_naive_12,mean_3,mean_6,ses_0_30
+category,medicine,routine,,2024-01,matched,1570275.57,803571.5,5437442.0,1169441.6833333333,1159170.3416666666,1299053.1181937852
+category,medicine,routine,,2024-02,matched,962726.1,1570275.57,4618495.18,1266938.4066666665,1269694.02,1380419.8537356497
+category,medicine,routine,,2024-03,matched,1687220.55,962726.1,1587510.12,1112191.0566666666,1158709.5533333335,1255111.7276149546
+category,medicine,routine,,2024-04,matched,1275708.69,1687220.55,601182.95,1406740.74,1288091.2116666667,1384744.3743304682
+category,medicine,routine,,2024-05,matched,1612754.75,1275708.69,2413664.3,1308551.78,1287745.0933333333,1352033.6690313276
+category,medicine,routine,,2024-06,matched,1494814.37,1612754.75,3358972.86,1525227.9966666668,1318709.5266666666,1430249.9933219291
+category,medicine,routine,,2024-07,matched,1147049.44,1494814.37,907133.5,1461092.6033333335,1433916.6716666666,1449619.3063253504
+category,medicine,routine,,2024-08,matched,1500719.96,1147049.44,1628632.9,1418206.1866666668,1363378.9833333334,1358848.3464277452
+category,medicine,routine,,2024-09,matched,1680479.12,1500719.96,910930.6,1380861.2566666666,1453044.6266666667,1401409.8304994216
+category,medicine,routine,,2024-10,matched,1167849.45,1680479.12,1277785.4,1442749.5066666666,1451921.055,1485130.617349595
+category,medicine,routine,,2024-11,matched,941718.06,1167849.45,1426968.15,1449682.8433333335,1433944.515,1389946.2671447163
+category,medicine,routine,,2024-12,matched,1016174.96,941718.06,803571.5,1263348.8766666667,1322105.0666666667,1255477.8050013015
+category,medicine,routine,,2025-01,matched,1547381.08,1016174.96,1570275.57,1041914.1566666666,1242331.8316666668,1183686.951500911
+category,medicine,routine,,2025-02,matched,2899147.72,1547381.08,962726.1,1168424.7,1309053.7716666667,1292795.1900506378
+category,medicine,routine,,2025-03,matched,1561329.96,2899147.72,1687220.55,1820901.2533333332,1542125.0650000002,1774700.9490354464
+category,medicine,routine,,2025-04,matched,1820636.21,1561329.96,1275708.69,2002619.5866666667,1522266.8716666668,1710689.6523248123
+category,medicine,routine,,2025-05,matched,1870912.03,1820636.21,1612754.75,2093704.6300000001,1631064.665,1743673.6196273686
+category,medicine,routine,,2025-06,matched,3011259.38,1870912.03,1494814.37,1750959.4000000001,1785930.326666667,1781845.142739158
+category,medicine,routine,,2025-07,matched,2066579.64,3011259.38,1147049.44,2234269.2066666665,2118444.396666667,2150669.41391741
+category,medicine,routine,,2025-08,matched,2468655.59,2066579.64,1500719.96,2316250.35,2204977.4899999998,2125442.481742187
+category,medicine,routine,,2025-09,matched,6551608.68,2468655.59,1680479.12,2515498.203333333,2133228.8016666663,2228406.4142195308
+category,medicine,routine,,2025-10,matched,1774091.09,6551608.68,1167849.45,3695614.6366666667,2964941.921666667,3525367.093953671
+category,medicine,routine,,2025-11,matched,2163640.91,1774091.09,941718.06,3598118.453333333,2957184.401666667,2999984.2927675694
+category,medicine,routine,,2025-12,matched,5878908.17,2163640.91,1016174.96,3496446.893333333,3005972.5483333333,2749081.2779372986
+category,medicine,routine,,2026-01,matched,1117958.03,5878908.17,1547381.08,3272213.39,3483914.013333333,3688029.3455561087
+category,medicine,routine,,2026-02,matched,3977567.43,1117958.03,2899147.72,3053502.3699999996,3325810.4116666666,2917007.950889276
+category,medicine,routine,,2026-03,matched,3350007.0,3977567.43,1561329.96,3658144.5433333335,3577295.7183333333,3235175.794622493
+category,medicine,routine,,2026-04,matched,3277263.82,3350007.0,1820636.21,2815177.486666667,3043695.438333333,3269625.156235745
+category,medicine,routine,,2026-05,matched,3395099.83,3277263.82,1870912.03,3534946.0833333335,3294224.2266666666,3271916.7553650215
+category,medicine,routine,,2026-06,matched,4784014.21,3395099.83,3011259.38,3340790.216666667,3499467.3800000004,3308871.677755515
+category,medicine,routine,,2026-07,matched,7132860.69,4784014.21,2066579.64,3818792.6199999996,3316985.053333333,3751414.43742886
+category,medicine,routine,,2026-08,matched,5348640.55,7132860.69,2468655.59,5103991.576666667,4319468.83,4765848.313200202
+category,medicine,routine,,2026-09,matched,6289493.63,5348640.55,6551608.68,5755171.816666666,4547981.016666667,4940685.984240141
+category,medicine,all_itemized,,2024-01,matched,1570275.57,803571.5,5437442.0,1169441.6833333333,1688491.675,1900436.656982125
+category,medicine,all_itemized,,2024-02,matched,962726.1,1570275.57,9095218.18,1266938.4066666665,1799015.3533333333,1801388.3308874876
+category,medicine,all_itemized,,2024-03,matched,1687220.55,962726.1,1587510.12,1112191.0566666666,1688030.8866666667,1549789.6616212414
+category,medicine,all_itemized,,2024-04,matched,1275708.69,1687220.55,601182.95,1406740.74,1288091.2116666667,1591018.9281348689
+category,medicine,all_itemized,,2024-05,matched,1612754.75,1275708.69,9046787.3,1308551.78,1287745.0933333333,1496425.8566944082
+category,medicine,all_itemized,,2024-06,matched,5747704.37,1612754.75,5255284.86,1525227.9966666668,1318709.5266666666,1531324.5246860858
+category,medicine,all_itemized,,2024-07,matched,1147049.44,5747704.37,907133.5,2878722.6033333335,2142731.6716666664,2796238.47828026
+category,medicine,all_itemized,,2024-08,matched,2214479.96,1147049.44,1628632.9,2835836.186666667,2072193.9833333334,2301481.766796182
+category,medicine,all_itemized,,2024-09,matched,1680479.12,2214479.96,4086858.6,3036411.2566666664,2280819.6266666665,2275381.224757327
+category,medicine,all_itemized,,2024-10,matched,1167849.45,1680479.12,1277785.4,1680669.5066666666,2279696.055,2096910.593330129
+category,medicine,all_itemized,,2024-11,matched,941718.06,1167849.45,1426968.15,1687602.8433333335,2261719.515,1818192.2503310903
+category,medicine,all_itemized,,2024-12,matched,2036174.36,941718.06,803571.5,1263348.8766666667,2149880.066666667,1555249.9932317631
+category,medicine,all_itemized,,2025-01,matched,1580630.48,2036174.36,1570275.57,1381913.9566666668,1531291.7316666667,1699527.3032622342
+category,medicine,all_itemized,,2025-02,matched,7362168.04,1580630.48,962726.1,1519507.6333333335,1603555.2383333333,1663858.256283564
+category,medicine,all_itemized,,2025-03,matched,1561329.96,7362168.04,1687220.55,3659657.626666667,2461503.2516666665,3373351.191398495
+category,medicine,all_itemized,,2025-04,matched,4212865.71,1561329.96,1275708.69,3501376.16,2441645.058333333,2829744.821978946
+category,medicine,all_itemized,,2025-05,matched,6061812.03,4212865.71,1612754.75,4378787.903333333,2949147.768333333,3244681.0883852625
+category,medicine,all_itemized,,2025-06,matched,9776323.4,6061812.03,5747704.37,3945335.9,3802496.7633333337,4089820.370869683
+category,medicine,all_itemized,,2025-07,matched,3104503.64,9776323.4,1147049.44,6683667.046666667,5092521.6033333335,5795771.279608779
+category,medicine,all_itemized,,2025-08,matched,5907171.71,3104503.64,2214479.96,6314213.023333333,5346500.463333334,4988390.9877261445
+category,medicine,all_itemized,,2025-09,matched,12298665.38,5907171.71,1680479.12,6262666.25,5104001.075,5264025.204408301
+category,medicine,all_itemized,,2025-10,matched,4672091.09,12298665.38,1167849.45,7103446.91,6893556.978333334,7374417.25708581
+category,medicine,all_itemized,,2025-11,matched,4966571.05,4672091.09,941718.06,7625976.06,6970094.541666667,6563719.406960066
+category,medicine,all_itemized,,2025-12,matched,8894833.87,4966571.05,2036174.36,7312442.506666667,6787554.378333334,6084574.899872046
+category,medicine,all_itemized,,2026-01,matched,1497718.03,8894833.87,1580630.48,6177832.003333333,6640639.456666667,6927652.590910431
+category,medicine,all_itemized,,2026-02,matched,15555705.56,1497718.03,7362168.04,5119707.649999999,6372841.855,5298672.222637301
+category,medicine,all_itemized,,2026-03,matched,6281707.12,15555705.56,1561329.96,8649419.153333334,7980930.829999999,8375782.22384611
+category,medicine,all_itemized,,2026-04,matched,16908057.41,6281707.12,4212865.71,7778376.903333333,6978104.453333333,7747559.692692276
+category,medicine,all_itemized,,2026-05,matched,7990414.25,16908057.41,6061812.03,12915156.696666667,9017432.173333334,10495709.007884592
+category,medicine,all_itemized,,2026-06,matched,11161306.81,7990414.25,9776323.4,10393392.926666668,9521406.040000001,9744120.580519214
+category,medicine,all_itemized,,2026-07,matched,20910164.05,11161306.81,3104503.64,12019926.156666666,9899151.53,10169276.44936345
+category,medicine,all_itemized,,2026-08,matched,8532512.87,20910164.05,5907171.71,13353961.703333333,13134559.200000001,13391542.729554415
+category,medicine,all_itemized,,2026-09,matched,14007109.5,8532512.87,12298665.38,13534661.243333334,11964027.085,11933833.771688089
+category,medical_supply,routine,,2024-01,matched,86217.12,30418.0,500645.0,141274.5,321883.5833333333,281152.5333880102
+category,medical_supply,routine,,2024-02,matched,49688.4,86217.12,2710217.0,115794.87333333334,208173.27000000002,222671.90937160715
+category,medical_supply,routine,,2024-03,matched,91771.4,49688.4,578314.0,55441.17333333333,132060.00333333333,170776.856560125
+category,medical_supply,routine,,2024-04,matched,54980.9,91771.4,348550.0,75892.30666666666,108583.40333333334,147075.2195920875
+category,medical_supply,routine,,2024-05,matched,97139.7,54980.9,1498130.0,65480.23333333334,90637.55333333333,119446.92371446124
+category,medical_supply,routine,,2024-06,matched,181201.1,97139.7,610820.3,81297.33333333333,68369.25333333334,112754.75660012287
+category,medical_supply,routine,,2024-07,matched,226749.8,181201.1,768479.0,111107.23333333334,93499.77,133288.65962008602
+category,medical_supply,routine,,2024-08,matched,69446.74,226749.8,506368.0,168363.53333333333,116921.88333333335,161327.00173406018
+category,medical_supply,routine,,2024-09,matched,145182.0,69446.74,232631.0,159132.54666666666,120214.94,133762.92321384212
+category,medical_supply,routine,,2024-10,matched,86222.9,145182.0,162656.0,147126.18,129116.70666666667,137188.64624968948
+category,medical_supply,routine,,2024-11,matched,18125.0,86222.9,230749.5,100283.88,134323.70666666667,121898.92237478263
+category,medical_supply,routine,,2024-12,matched,324683.9,18125.0,30418.0,83176.63333333333,121154.59000000001,90766.74566234784
+category,medical_supply,routine,,2025-01,matched,204640.4,324683.9,86217.12,143010.6,145068.38999999998,160941.8919636435
+category,medical_supply,routine,,2025-02,matched,892280.34,204640.4,49688.4,182483.1,141383.49000000002,174051.44437455042
+category,medical_supply,routine,,2025-03,matched,277801.2,892280.34,91771.4,473868.2133333333,278522.42333333334,389520.11306218524
+category,medical_supply,routine,,2025-04,matched,35936.0,277801.2,54980.9,458240.64666666667,300625.62333333335,356004.4391435296
+category,medical_supply,routine,,2025-05,matched,93831.7,35936.0,97139.7,402005.8466666667,292244.4733333333,259983.90740047072
+category,medical_supply,routine,,2025-06,matched,180727.44,93831.7,181201.1,135856.30000000002,304862.25666666665,210138.2451803295
+category,medical_supply,routine,,2025-07,matched,82377.7,180727.44,226749.8,103498.38,280869.51333333337,201315.00362623064
+category,medical_supply,routine,,2025-08,matched,63433.2,82377.7,69446.74,118978.94666666666,260492.39666666664,165633.81253836144
+category,medical_supply,routine,,2025-09,matched,2278743.16,63433.2,145182.0,108846.11333333333,122351.20666666667,134973.628776853
+category,medical_supply,routine,,2025-10,matched,1108768.12,2278743.16,86222.9,808184.6866666666,455841.5333333334,778104.488143797
+category,medical_supply,routine,,2025-11,matched,783830.98,1108768.12,18125.0,1150314.826666667,634646.8866666667,877303.577700658
+category,medical_supply,routine,,2025-12,matched,974657.0,783830.98,324683.9,1390447.4200000002,749646.7666666667,849261.7983904605
+category,medical_supply,routine,,2026-01,matched,519187.2,974657.0,204640.4,955752.0333333333,881968.36,886880.3588733224
+category,medical_supply,routine,,2026-02,matched,412225.48,519187.2,892280.34,759225.06,954769.9433333334,776572.4112113257
+category,medical_supply,routine,,2026-03,matched,262737.0,412225.48,277801.2,635356.5599999999,1012901.9900000001,667268.3318479279
+category,medical_supply,routine,,2026-04,matched,705284.0,262737.0,35936.0,398049.8933333333,676900.9633333334,545908.9322935495
+category,medical_supply,routine,,2026-05,matched,274015.0,705284.0,93831.7,460082.16,609653.61,593721.4526054846
+category,medical_supply,routine,,2026-06,matched,181142.2,274015.0,180727.44,414012.0,524684.28,497809.5168238392
+category,medical_supply,routine,,2026-07,matched,519078.06,181142.2,82377.7,386813.73333333334,392431.8133333333,402809.3217766874
+category,medical_supply,routine,,2026-08,matched,684685.0,519078.06,63433.2,324745.08666666667,392413.62333333335,437689.94324368116
+category,medical_supply,routine,,2026-09,matched,684999.0,684685.0,2278743.16,461635.08666666667,437823.5433333333,511788.4602705768
+category,medical_supply,all_itemized,,2024-01,matched,86217.12,30418.0,1797367.0,227332.83333333334,364912.75,338954.2796232791
+category,medical_supply,all_itemized,,2024-02,matched,49688.4,86217.12,3709494.0,115794.87333333334,251202.43666666668,263133.13173629536
+category,medical_supply,all_itemized,,2024-03,matched,91771.4,49688.4,578314.0,55441.17333333333,175089.17,199099.71221540673
+category,medical_supply,all_itemized,,2024-04,matched,54980.9,91771.4,348550.0,75892.30666666666,151612.57,166901.2185507847
+category,medical_supply,all_itemized,,2024-05,matched,97139.7,54980.9,1498130.0,65480.23333333334,90637.55333333333,133325.12298554927
+category,medical_supply,all_itemized,,2024-06,matched,181201.1,97139.7,610820.3,81297.33333333333,68369.25333333334,122469.49608988449
+category,medical_supply,all_itemized,,2024-07,matched,226749.8,181201.1,768479.0,111107.23333333334,93499.77,140088.97726291913
+category,medical_supply,all_itemized,,2024-08,matched,69446.74,226749.8,506368.0,168363.53333333333,116921.88333333335,166087.22408404335
+category,medical_supply,all_itemized,,2024-09,matched,145182.0,69446.74,232631.0,159132.54666666666,120214.94,137095.07885883035
+category,medical_supply,all_itemized,,2024-10,matched,86222.9,145182.0,420831.0,147126.18,129116.70666666667,139521.15520118125
+category,medical_supply,all_itemized,,2024-11,matched,18125.0,86222.9,230749.5,100283.88,134323.70666666667,123531.67864082687
+category,medical_supply,all_itemized,,2024-12,matched,1095323.9,18125.0,30418.0,83176.63333333333,121154.59000000001,91909.6750485788
+category,medical_supply,all_itemized,,2025-01,matched,975280.4,1095323.9,86217.12,399890.5999999999,273508.38999999996,392933.94253400515
+category,medical_supply,all_itemized,,2025-02,matched,892280.34,975280.4,49688.4,696243.1,398263.49,567637.8797738035
+category,medical_supply,all_itemized,,2025-03,matched,277801.2,892280.34,91771.4,987628.2133333333,535402.4233333333,665030.6178416624
+category,medical_supply,all_itemized,,2025-04,matched,35936.0,277801.2,54980.9,715120.6466666666,557505.6233333333,548861.7924891637
+category,medical_supply,all_itemized,,2025-05,matched,93831.7,35936.0,97139.7,402005.8466666667,549124.4733333333,394984.05474241456
+category,medical_supply,all_itemized,,2025-06,matched,1421560.14,93831.7,181201.1,135856.30000000002,561742.2566666667,304638.3483196902
+category,medical_supply,all_itemized,,2025-07,matched,82377.7,1421560.14,226749.8,517109.27999999997,616114.9633333333,639714.8858237831
+category,medical_supply,all_itemized,,2025-08,matched,63433.2,82377.7,69446.74,532589.8466666666,467297.8466666667,472513.7300766482
+category,medical_supply,all_itemized,,2025-09,matched,3383295.56,63433.2,145182.0,522457.01333333325,329156.6566666667,349789.5710536537
+category,medical_supply,all_itemized,,2025-10,matched,1497198.12,3383295.56,86222.9,1176368.82,846739.0499999999,1259841.3677375575
+category,medical_supply,all_itemized,,2025-11,matched,909668.48,1497198.12,18125.0,1647975.6266666667,1090282.7366666666,1331048.3934162902
+category,medical_supply,all_itemized,,2025-12,matched,974657.0,909668.48,1095323.9,1930054.0533333335,1226255.5333333334,1204634.419391403
+category,medical_supply,all_itemized,,2026-01,matched,519187.2,974657.0,975280.4,1127174.5333333334,1151771.6766666668,1135641.193573982
+category,medical_supply,all_itemized,,2026-02,matched,739425.48,519187.2,892280.34,801170.8933333334,1224573.26,950704.9955017874
+category,medical_supply,all_itemized,,2026-03,matched,262737.0,739425.48,277801.2,744423.2266666667,1337238.64,887321.1408512511
+category,medical_supply,all_itemized,,2026-04,matched,900913.0,262737.0,35936.0,507116.56,817145.5466666667,699945.8985958757
+category,medical_supply,all_itemized,,2026-05,matched,274015.0,900913.0,93831.7,634358.4933333333,717764.6933333334,760236.0290171129
+category,medical_supply,all_itemized,,2026-06,matched,675752.2,274015.0,1421560.14,479221.6666666667,611822.4466666667,614369.7203119791
+category,medical_supply,all_itemized,,2026-07,matched,519078.06,675752.2,82377.7,616893.4,562004.98,632784.4642183853
+category,medical_supply,all_itemized,,2026-08,matched,1373845.0,519078.06,63433.2,489615.08666666667,561986.7899999999,598672.5429528697
+category,medical_supply,all_itemized,,2026-09,matched,687969.0,1373845.0,3383295.56,856225.0866666666,667723.3766666666,831224.2800670087
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-01,no_actual,,,307900.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-02,no_actual,,,211200.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-03,no_actual,,,118200.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-04,no_actual,,,19200.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-05,no_actual,,,19200.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-06,no_actual,,,42000.0,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,EVAPROST 250MCG/ML,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-01,no_actual,,,261262.5,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-02,no_actual,,,21100.0,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-03,no_actual,,,31000.0,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-04,no_actual,,,56075.0,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-05,no_actual,,,43400.0,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-06,no_actual,,,165500.0,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,BUPIRIGHT AMPULE,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-01,no_actual,,,265050.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-02,no_actual,,,33600.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-03,no_actual,,,216860.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-04,no_actual,,,21000.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-05,no_actual,,,46200.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-06,no_actual,,,35660.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-01,incomplete_history,6300.0,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-02,no_actual,,6300.0,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-01,no_actual,,,6300.0,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,ANTIZOAL 5MG/ML,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-01,no_actual,,,89455.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-02,no_actual,,,100725.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-03,no_actual,,,117450.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-04,no_actual,,,26325.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-05,no_actual,,,68850.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-06,no_actual,,,39825.0,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,TRIVASC 35MG MR,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-01,no_actual,,,58600.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-02,no_actual,,,33600.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-03,no_actual,,,62900.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-04,no_actual,,,26400.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-05,incomplete_history,14000.0,,98801.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-06,no_actual,,14000.0,30802.2,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-07,incomplete_history,5600.0,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-08,incomplete_history,14000.0,5600.0,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-09,incomplete_history,5600.0,14000.0,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-10,no_actual,,5600.0,,8400.0,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-05,no_actual,,,14000.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-07,no_actual,,,5600.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-08,no_actual,,,14000.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-09,no_actual,,,5600.0,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,LACTAMOX 500MG/125MG TAB,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-01,no_actual,,,58100.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-02,no_actual,,,48500.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-03,no_actual,,,30400.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-04,no_actual,,,43900.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-05,no_actual,,,39800.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-06,no_actual,,,27650.0,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,DOLO JAGA 500MG/50MG/100MG/100MCG,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-01,no_actual,,1078.0,13346.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-02,incomplete_history,1078.0,,18602.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-03,no_actual,,1078.0,20266.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-04,no_actual,,,16932.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-05,no_actual,,,29860.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-06,no_actual,,,10160.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2024-12,no_actual,,,1078.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-02,no_actual,,,1078.0,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,JAGA 300MG/100MG/100MCG,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-01,incomplete_history,4700.01,,1078.0,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-02,incomplete_history,18800.04,4700.01,8440.0,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-03,incomplete_history,4700.01,18800.04,4840.0,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-04,incomplete_history,9400.02,4700.01,,9400.02,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-05,incomplete_history,4700.01,9400.02,5250.0,10966.69,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-06,no_actual,,4700.01,1944.0,6266.68,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-08,incomplete_history,9400.02,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-09,no_actual,,9400.02,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-11,no_actual,,,7650.0,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-01,no_actual,,,4700.01,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-02,no_actual,,,18800.04,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-03,no_actual,,,4700.01,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-04,no_actual,,,9400.02,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-05,no_actual,,,4700.01,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-08,no_actual,,,9400.02,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-05,incomplete_history,9400.02,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-06,no_actual,,9400.02,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,SOLVAPRINE 10MG,2026-09,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-01,no_actual,,,9555.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-02,no_actual,,,3150.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-03,no_actual,,,4775.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-04,no_actual,,,5250.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-05,no_actual,,,7500.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-06,no_actual,,,7875.0,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-07,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-08,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-09,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-10,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-11,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2024-12,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-01,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-02,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-03,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-04,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-05,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-06,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-07,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-08,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-09,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-10,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-11,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2025-12,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-01,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-02,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-03,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-04,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-05,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-06,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-07,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-08,no_actual,,,,,,
+shortlist,medicine,routine,FERGLOBIN 250MG,2026-09,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-01,incomplete_history,4586.4,,29067.0,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-02,incomplete_history,4586.4,4586.4,60096.0,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-03,incomplete_history,4586.4,4586.4,38544.0,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-04,incomplete_history,4586.4,4586.4,46980.0,4586.4,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-05,no_actual,,4586.4,48276.0,4586.4,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-06,incomplete_history,4586.4,,51936.0,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-07,incomplete_history,9172.8,4586.4,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-08,incomplete_history,1605.24,9172.8,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-09,no_actual,,1605.24,,5121.48,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-10,incomplete_history,4586.4,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-11,no_actual,,4586.4,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2024-12,incomplete_history,4586.4,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-01,incomplete_history,4586.4,4586.4,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-02,no_actual,,4586.4,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-03,no_actual,,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-04,no_actual,,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-05,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-06,incomplete_history,14200.0,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-07,no_actual,,14200.0,9172.8,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-08,no_actual,,,1605.24,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-09,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-10,no_actual,,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-11,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2025-12,no_actual,,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-01,no_actual,,,4586.4,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-02,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-03,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-04,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-05,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-06,no_actual,,,14200.0,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-07,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-08,no_actual,,,,,,
+shortlist,medical_supply,routine,HYCLENS WOUND SPRAY (60ML),2026-09,no_actual,,,,,,

@@ -1,0 +1,8 @@
+{
+  "model_id": "prior_abc",
+  "best_baseline": "prior_abc",
+  "eligible_challengers": [],
+  "reason": "Frozen validation macro-F1 gain >=0.02 with A-recall guard; ties prefer baseline/smaller model",
+  "stage": "development_validation",
+  "test_used": false
+}

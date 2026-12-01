@@ -740,6 +740,14 @@ function renderSalesDiagnostics(opts) {
       }
     }
   });
+  const growthChartCanvas = document.getElementById('growthChart');
+  if (growthChartCanvas) {
+    const grainLabel = yearly ? 'year' : (daily ? 'day' : 'month');
+    growthChartCanvas.setAttribute(
+      'aria-label',
+      'Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by ' + grainLabel + ' across matched recorded periods.'
+    );
+  }
 
   renderSalesMovement(opts);
   const table = document.getElementById('salesGrowthTable');

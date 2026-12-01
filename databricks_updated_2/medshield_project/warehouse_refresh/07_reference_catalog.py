@@ -17,7 +17,7 @@ CATALOG_CSV = '/Workspace/medshield/medshield_project/warehouse_refresh/data/cat
 W = 'workspace.medshield_warehouse'
 T = f'{W}.reference_generic_v2'
 GOLD_V1 = ('workspace.medshield_original_gold_20261026.'
-           'original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1')
+           'original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2')
 VIEW_COLUMNS = ('generic_inn', 'atc_code', 'atc_level1', 'atc_level3', 'strength_from_label', 'dosage_form_from_label',
                 'generic_evidence_tier', 'billed_unit_estimate', 'items_per_billed_unit_latest', 'confidence_latest',
                 'standard_product_label', 'unit_status')
@@ -83,10 +83,12 @@ view = one(f"""SELECT COUNT(*) AS n, COUNT(DISTINCT source_record_id) AS u,
 checks = {
     'table_rows_equal_csv': table['n'] == len(catalog) == table['d'],
     'every_gold_label_in_catalog': missing['n'] == 0,
-    'view_rows_equal_gold_v1': view['n'] == gold['n'] == view['u'],
-    'view_net_equals_gold_v1': view['net'] == gold['net'],
+    'view_rows_equal_gold': view['n'] == gold['n'] == view['u'],
+    'view_net_equals_gold': view['net'] == gold['net'],
     'view_category_equals_catalog': view['category_mismatch'] == 0,
-    'pinned_catalog_version_readable': one(f'SELECT COUNT(*) AS n FROM {T} VERSION AS OF 272')['n'] == len(catalog),
+    # Gold v2 stores the categories of this frozen mapping (decision 065); the catalog must agree with it.
+    'catalog_matches_gold_v2_mapping': one(f"""SELECT COUNT(*) AS n FROM {T} g FULL JOIN {W}.reference_catalog_mapping_ece3e324e4fadfef m
+        ON m.product_label = g.product_label WHERE m.product_label IS NULL OR g.product_label IS NULL OR NOT (m.reporting_category <=> g.reporting_category)""")['n'] == 0,
 }
 receipt = {'notebook': '07_reference_catalog', 'catalog_sha256': hashlib.sha256(raw).hexdigest(), 'catalog_rows': table['n'],
            'gold_v1_rows': gold['n'], 'gold_v1_labels': gold['labels'], 'gold_v1_eligible_net': str(gold['net']),

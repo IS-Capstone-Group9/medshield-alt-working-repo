@@ -13,8 +13,9 @@ and the affected dashboard panel shows "unavailable"; it never shows old or subs
 | Layer | Objects | Changed by a refresh? |
 |---|---|---|
 | Bronze → Silver → Gold v0 | `medshield_original_*_20261026` schemas, `original_fd95b9e3abab028c8e41_*` | No. Frozen provenance for the frozen studies |
-| Gold v1 (reviewed categories) | `…_catalog_376bbbf1b147e4b2_classified` (Silver), `…_catalog_376bbbf1b147e4b2_itemized_v1` (Gold) | No. Created once ([decision 055](../databricks_updated_2/medshield_project/original_source_20261129/README.md#approved-dashboard-publication)); the job only verifies them |
-| Warehouse references and views | `reference_area_classification_v1/_v2`, `reference_generic_v2`, `vw_itemized_area_classified_v2`, `vw_itemized_generic_v2` | Yes, rebuilt on Gold v1 |
+| Gold v1 (first reviewed categories) | `…_catalog_376bbbf1b147e4b2_classified`, `…_catalog_376bbbf1b147e4b2_itemized_v1` | No. Kept as the decision-055 release; no longer served |
+| **Gold v2 (corrected categories, served)** | `…_catalog_ece3e324e4fadfef_classified` (Silver), `…_catalog_ece3e324e4fadfef_itemized_v2` (Gold), mapping `reference_catalog_mapping_ece3e324e4fadfef` | No. Created once (decision 065); the job only verifies them. Gateway setting `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_ece3e324e4fadfef` |
+| Warehouse references and views | `reference_area_classification_v1/_v2`, `reference_generic_v2`, `vw_itemized_area_classified_v2`, `vw_itemized_generic_v2` | Yes, rebuilt on Gold v2 |
 | Warehouse marts and checks | `dim_product_v1`, `mart_business_category_monthly_v1`, `data_quality_checks_v1` | Yes |
 
 ## The job: `medshield-warehouse-refresh`
@@ -25,12 +26,13 @@ Definition: [databricks_updated_2/jobs/medshield_warehouse_refresh.job.json](../
 
 | Task | Notebook | Does | Stops when |
 |---|---|---|---|
-| 1 `classify_silver_v1` | `original_source_20261129/classify_itemized_20261129` (`layer=silver`) | Verifies classified Silver v1 | Silver v1 drifted or the pinned catalog version is unreadable |
-| 2 `classify_gold_v1` | same (`layer=gold`) | Verifies Gold v1: 40,171 rows, ₱638,015,351.53, only `product_category` differs from v0 | Any of those differ |
-| 3 `reference_area` | `warehouse_refresh/08_reference_area` | Runs the six area SQL files in order (decisions 021, 022, 047, 049, 056); the area view reads Gold v1 | A Gold label is unclassified, a name is all capitals, or the view differs from Gold v1 |
-| 4 `reference_catalog` | `warehouse_refresh/07_reference_catalog` | Loads the reviewed catalog CSV into `reference_generic_v2`; rebuilds the generic view | Duplicate or missing labels, or the view differs from Gold v1 or the catalog |
-| 5 `product_marts` | `warehouse_refresh/10_product_marts` | Builds `dim_product_v1` and `mart_business_category_monthly_v1` | Totals differ from Gold v1 in any month |
-| 6 `data_quality` | `warehouse_refresh/09_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
+| 1 `classify_silver_v2` | `original_source_20261130/classify_itemized_20261130` (`layer=silver`) | Verifies classified Silver v2 against the frozen mapping | Silver v2 drifted or the mapping changed |
+| 2 `classify_gold_v2` | same (`layer=gold`) | Verifies Gold v2: 40,171 rows, ₱638,015,351.53, corrected category mix, only `product_category` differs from v0 | Any of those differ |
+| 3 `reference_area` | `warehouse_refresh/08_reference_area` | Runs the six area SQL files in order (decisions 021, 022, 047, 049, 056); the area view reads Gold v2 | A Gold label is unclassified, a name is all capitals, or the view differs from Gold v2 |
+| 4 `reference_catalog` | `warehouse_refresh/07_reference_catalog` | Loads the reviewed catalog CSV into `reference_generic_v2`; rebuilds the generic view | Duplicate or missing labels, the view differs from Gold v2, or the catalog differs from the Gold v2 mapping |
+| 5 `product_marts` | `warehouse_refresh/10_product_marts` | Builds `dim_product_v1`, `dim_equivalent_product_v1`, `mart_business_category_monthly_v1` and the medical-scope view | Totals differ from Gold v2 in any month |
+| 6 `dq_followups` | `warehouse_refresh/11_dq_followups` | Builds the unpriced-receipt, unit-of-measure and brand-lookup tables (decision 059) | Unpriced lines differ from Gold v2 |
+| 7 `data_quality` | `warehouse_refresh/09_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
 
 Each notebook ends with a JSON receipt (Workflows → the run → task output).
 
@@ -43,23 +45,37 @@ Each notebook ends with a JSON receipt (Workflows → the run → task output).
      (decision 052).
    - **Area labels:** add a new label to the CASE lists in `area_classification_20261118.sql`,
      `area_classification_v2_20261119.sql` and `area_names_20261129.sql` with its province, region and proper name.
-2. From `backend/`, upload the notebooks and inputs: `npx tsx ../outputs/warehouse_refresh_20261130/deploy.ts --upload`.
+2. From `backend/`, upload the notebooks and inputs: `npx tsx ../scripts/ops/warehouse-deploy.ts --upload`.
 3. Run the job: Databricks → Workflows → `medshield-warehouse-refresh` → Run now, or
-   `npx tsx ../outputs/warehouse_refresh_20261130/create_job.ts` (updates the job definition and runs it).
+   `npx tsx ../scripts/ops/warehouse-create-job.ts` (updates the job definition and runs it).
 4. Read the `data_quality` task output. Every `warn` needs a reason before publishing; see
    [the check list](../outputs/data_quality_20261129/README.md).
 
-A catalog **category** change also changes what Gold v1 should contain. Gold v1 is create-only, so a category change
-needs a new classification release (a new mapping hash and Gold table) following the decision-055 runbook, not an edit
-of Gold v1.
+A catalog **category** change also changes what Gold should contain. Gold releases are create-only, so a category change
+needs a new classification release: freeze a new mapping table, copy `original_source_20261130/classify_itemized_20261130.py`
+with the new mapping hash and control totals, run it, publish the warehouse copy (`publish_classification_v2.sql` pattern)
+and register the release in `backend/src/itemizedPreviewBinding.ts` (decision 065).
 
-## Load a new dataset (new months of sales)
+## Load a new dataset (new months of sales — post-turnover `warehouse_head` mode)
 
-1. Load the files through Bronze → Silver → Gold ([databricks_updated_2/README.md](../databricks_updated_2/README.md)).
-   `POST /api/sales/upload` deliberately refuses uploads (409); new data only enters through this pipeline.
-2. Create a classification release for the new Gold following the decision-055 runbook, then update the Gold v1 table
-   name and expected totals in `classify_itemized_20261129`, the warehouse-refresh notebooks and `area_names_20261129.sql`.
-3. Run the job as above.
+1. Run the clean-clone preflight check from `backend/`: `npx tsx ../scripts/ops/turnover-preflight.ts`.
+2. Upload the new monthly CSV (e.g., October–November 2026) through **Data Sources** (`POST /api/sales/ingestions`,
+   which triggers `medshield-upload-pipeline` Bronze → Silver → Gold). `POST /api/sales/upload` deliberately refuses
+   uploads (`409`).
+3. Promote the reviewed candidate via `medshield-promote-release` (`mode=plan`, then `mode=apply` with the exact
+   `approved_plan_sha256`). This atomically writes `release_<release_id>_fact_sales_line` and advances
+   `workspace.medshield_warehouse.release_pointer`.
+4. To serve newly promoted releases automatically **without editing source code pins**, set
+   `DATABRICKS_ITEMIZED_SOURCE=warehouse_head` in `backend/.env` and restart the gateway. In this mode:
+   - The gateway resolves the unique head of `workspace.medshield_warehouse.release_pointer`, verifies exact row count
+     and `net_sales` parity against `release_<release_id>_fact_sales_line` (failing closed on any mismatch), and serves
+     the new months across Overview, Sales Analysis, Sales Records, Monthly Estimates, Quarterly Range, and Receipt Forecast.
+   - Registered historical backtests (`2024Q1–2026Q3` and `2024-01–2026-09`) continue to verify on their registered
+     window. A partial quarter's actuals may update the monthly estimate while the pre-quarter peso range keeps its original input months.
+   - Compose forwards `DATABRICKS_ITEMIZED_CLASSIFICATION` for the frozen Gold or pinned warehouse modes. In dynamic mode the promoted fact and its release pointer identify the serving source. The gateway reads the promoted fact at Delta version 0.
+   - Leave `DATABRICKS_ITEMIZED_SOURCE=gold` (or `warehouse`) whenever you need the frozen September 2026 defense baseline.
+5. Run `python -X utf8 scripts/score_frozen_forecasts.py` once October–December 2026 actuals are exported to score the
+   29 frozen defense-cutoff targets prospectively.
 
 ## After the job: hand-over to the gateway team
 
@@ -70,8 +86,8 @@ These tables are built by local scripts that use gateway code, so they are outsi
 | Ingredient segments | `python -B -X utf8 outputs/ingredient_segments_20261120/run.py` (repo root), then `npx tsx ../outputs/ingredient_segments_20261120/load_warehouse.ts` | Receipt `table_w2_net` = `live_view_w2_net`; windows are pre-registered (October 2022 – September 2026) |
 | Product planning | `npx tsx ../outputs/forecast_second_chance_20261118/extract.ts`, `python -B -X utf8 outputs/product_planning_20261129/run.py` (repo root), `npx tsx ../outputs/product_planning_20261129/load_warehouse.ts` | Receipt `pass: true` |
 | Release manifest (decision 054) | `npx tsx ../outputs/release_manifest_20261129/build.ts` (dry run), then `--approve "Your Name"` | Approve only expected differences |
-| Gateway release pin | Update `backend/src/itemizedPreviewBinding.ts` for a new dataset | Deliberate, reviewed change (rule 10) |
-| Verify | `npx tsx ../outputs/area_quality_20261129/smoke_readers.ts` and the gateway tests | Every reader prints OK |
+| Gateway release pin | Use `DATABRICKS_ITEMIZED_SOURCE=warehouse_head` (automatic) or update `backend/src/itemizedPreviewBinding.ts` (frozen pin) | Deliberate, reviewed change |
+| Verify | `npx tsx ../scripts/ops/smoke-readers.ts` and the gateway tests | Every reader prints OK (exits 0) |
 
 ## What not to do
 
@@ -80,6 +96,6 @@ These tables are built by local scripts that use gateway code, so they are outsi
 - Do not edit Gold v0 or Gold v1 in place; create a new release and re-pin it.
 - Do not run the old local loaders (`outputs/area_*` runners, `outputs/catalog_standardization_20261119/load_warehouse.ts`,
   `outputs/data_quality_20261129/run.ts`); the job replaces them.
-- Do not lower the retention on `reference_generic_v2`: Gold v1 verification reads its Delta version 272.
+- Do not lower the retention on `reference_generic_v2`: the Gold v1 notebook reads its Delta version 272. Gold v2 reads its own frozen mapping table instead.
 - Do not treat planning outputs (decision 048) as approvals.
 - Do not run `npm run build` in `frontend/` while `next dev` is running.

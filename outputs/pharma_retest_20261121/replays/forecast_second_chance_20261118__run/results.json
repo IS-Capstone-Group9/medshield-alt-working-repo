@@ -1,0 +1,239 @@
+{
+  "rules_sha256": "1ff17d094245ece44c799f815d3c33f61f03801cc36cd7825384d10fd85ff92b",
+  "input_manifest": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "recorded_months": 104,
+  "missing_months": [
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2019-10",
+    "2019-11",
+    "2019-12"
+  ],
+  "A_company_routine_php": {
+    "test_months": 33,
+    "test_cases": 33,
+    "series": 1,
+    "REF": {
+      "development": {
+        "wape_pct": 46.83368771499703,
+        "bias_pct": 13.61680584145709
+      },
+      "test": {
+        "wape_pct": 32.67322154460353,
+        "bias_pct": -20.026822266680977
+      }
+    },
+    "SN": {
+      "development": {
+        "wape_pct": 51.164932635121616,
+        "bias_pct": 8.042005181462171
+      },
+      "test": {
+        "wape_pct": 57.44941813729344,
+        "bias_pct": -24.954819775398104
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        475281.57272727264,
+        1304282.9705050504
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "SAR": {
+      "development": {
+        "wape_pct": 3157497364196.319,
+        "bias_pct": -389459297951.1591
+      },
+      "test": {
+        "wape_pct": 35.929587393785255,
+        "bias_pct": -6.337340190898528
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        -67000.35319497413,
+        347084.51456896204
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "RID": {
+      "development": {
+        "wape_pct": 60.737643393649655,
+        "bias_pct": 20.874619616253394
+      },
+      "test": {
+        "wape_pct": 41.97980923071294,
+        "bias_pct": -5.576163901652677
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        158202.62004587948,
+        500040.22647016693
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "HGB": {
+      "development": {
+        "wape_pct": 54.04686072566663,
+        "bias_pct": 13.210658447188521
+      },
+      "test": {
+        "wape_pct": 45.25579706506635,
+        "bias_pct": -15.930532731496843
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        249011.25801062182,
+        672433.7739443983
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    }
+  },
+  "B_units_per_product": {
+    "test_months": 33,
+    "test_cases": 330,
+    "series": 10,
+    "REF": {
+      "development": {
+        "wape_pct": 89.09628655931647,
+        "bias_pct": 19.537736882462482
+      },
+      "test": {
+        "wape_pct": 136.04651162790697,
+        "bias_pct": 1.4534883720930227
+      }
+    },
+    "SN": {
+      "development": {
+        "wape_pct": 123.49648373315809,
+        "bias_pct": 25.49451199474203
+      },
+      "test": {
+        "wape_pct": 3773.2558139534885,
+        "bias_pct": 3658.139534883721
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        4.606060606060606,
+        672.8131313131314
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "SAR": {
+      "development": {
+        "wape_pct": 142.90876022596123,
+        "bias_pct": 66.30487983522235
+      },
+      "test": {
+        "wape_pct": 1989.8189712149413,
+        "bias_pct": 1911.1679823007094
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        100.61463947393214,
+        254.80403529484624
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "RID": {
+      "development": {
+        "wape_pct": 109.02686043817364,
+        "bias_pct": 9.516792611452475
+      },
+      "test": {
+        "wape_pct": 5251.284497196191,
+        "bias_pct": 5198.219169556114
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        384.2231001655898,
+        665.8417400171435
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "HGB": {
+      "development": {
+        "wape_pct": 87.867252366293,
+        "bias_pct": 1.8635648396364741
+      },
+      "test": {
+        "wape_pct": 1616.1685878866451,
+        "bias_pct": 1515.712484512575
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        73.19695502291647,
+        199.40067491198317
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    }
+  },
+  "B_products": [
+    "EVAPROST 250MCG/ML",
+    "BUPIRIGHT AMPULE",
+    "EUROXONE 1G",
+    "TRIVASC 35MG MR",
+    "ANTIZOAL 5MG/ML",
+    "DOLO JAGA 500MG/50MG/100MG/100MCG",
+    "LACTAMOX 500MG/125MG TAB",
+    "EVAPROST 125MCG/ML",
+    "HYCLENS WOUND SPRAY (60ML)",
+    "MICROPORE 1\" - 1530-1 - 3M"
+  ],
+  "forecast_approved": false,
+  "procurement_approved": false
+}

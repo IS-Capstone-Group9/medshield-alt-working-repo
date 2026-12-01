@@ -822,3 +822,131 @@ are unchanged. `reference_generic_v2` keeps 10 years of Delta history because Go
 **Evidence:** job run 758035642541790 passed all six tasks; Gold v1 still has only Delta version 0; views and marts equal
 Gold v1 (40,171 rows, ₱638,015,351.53) in total and in every month; data quality 7 pass, 3 accepted warnings, 5 info.
 Bronze, Silver v0, Gold v0 and Gold v1 are not modified.
+
+## 058. Equivalent-product groups in the catalog and warehouse
+
+**Decision (30 November 2026, Adrian):** medicine labels with the same generic, strength and dosage form form an
+equivalent-product group (`equivalent_group_key`, `_name`, `_size` in `catalog_standardized_v2.csv`;
+`outputs/equivalent_products_20261130/build.py`). Every label and brand is kept; nothing is merged away. Labels missing
+any of the three fields get no group, and forms are not guessed. The warehouse job builds `dim_equivalent_product_v1` and
+adds the group to `dim_product_v1`.
+
+**Result:** 509 labels in 291 groups (102 with several labels selling, 320 labels), ₱113.66M of net sales. Labels in a
+top-50 group rank a median of 256 places lower on their own, so label rankings understate brand-split products. Job run
+232839798915835 passed. Limits: 2,215 medicines lack a dosage form; salbutamol 1MG/ML is recorded as "injection" (should
+be nebule). Categories are unchanged, so Gold v1 is unaffected.
+
+## 059. Data-quality follow-up tables in the warehouse
+
+**Decision (30 November 2026, Adrian):** the warehouse job (task `dq_followups`, notebook `11_dq_followups`) rebuilds three
+follow-up tables on Gold v1, with nothing imputed: `dq_unpriced_receipts_v1` (lines without net sales by receipt, read as
+relabel/transfer when a receipt has negative-quantity lines, otherwise possible unpriced delivery),
+`dq_uom_inconsistent_products_v1` (unit prices over 10× from the product median: pack-size mixes to exclude from quantity
+work) and `dq_brand_lookup_v1` (medicine and unclassified labels without a generic, ranked by sales).
+
+**Result (run 945885360563462):** 884 unpriced lines on 122 receipts; 112 receipts (220 lines, ₱0.93M at cost) are possible
+unpriced deliveries for the client to confirm. 215 products show unit-of-measure mixes (370 lines, ₱6.11M). 805 labels
+lack a generic (₱23.63M); 45 cover half the value and 181 cover 80%. These Gold-based figures supersede the raw-file
+lookup sheet (812 labels, ₱16.5M).
+
+## 060. Second round of brand identifications (top-45 lookup)
+
+**Decision (30 November 2026, Adrian):** of the 45 highest-value labels without a generic (`dq_brand_lookup_v1`), 14
+medicine labels get a researcher-proposed generic and ATC from internal evidence (8 high confidence, e.g. XOPRAZOLE =
+omeprazole, CEPROTRON 500MG TAB = ciprofloxacin, GENVAC-PEPIA = hepatitis B vaccine; 6 medium, e.g. OSCIVIT = calcium +
+vitamin D). Status reads "awaiting owner verification" until verified as in decision 052. Three category changes
+(OMERLIFE and SCILIN 30 to medicine, MARINE 3/4 to non-medical) are deferred to the next classification release because
+Gold v1 is create-only; 28 labels stay unresolved for the client
+(`outputs/client_requests_20261130/brand_ids_20261130.csv`). No category changed, so Gold v1 stays valid; generic
+coverage rises to 76.4% of net sales.
+
+## 061. Non-medical items excluded from the core analytical view
+
+**Decision (30 November 2026, Adrian):** non-medical items (rice, groceries, coffee, jackets, tarpaulins, office supplies
+and similar; `reporting_category = non_medical`) are excluded from product, medicine and planning analysis through
+`workspace.medshield_warehouse.vw_itemized_core_medical_v1` and the `analysis_scope` column of `dim_product_v1`. They
+are **not deleted**: Gold keeps them, and company revenue totals still include them, because they are real sales and
+removing them would break reconciliation to the source workbooks. Unclassified items stay in the core view because some
+may be medicines.
+
+**Result (job run 383807994389830):** core view 4,779 labels, ₱599.33M (93.94% of eligible net sales); excluded 914
+labels, ₱38.69M. Core plus excluded equals Gold v1. The dashboard gateway does not read the core view yet (no backend
+change in this step).
+
+## 062. Approved estimates for unpriced delivery lines (separate from recorded sales)
+
+**Decision (30 November 2026, Adrian):** the cost-based suggestions for lines without a selling price are approved: 158
+lines priced at cost × the product's median price/cost ratio and 33 at cost × the company-wide ratio (2.86), ₱2,928,434 in
+total. They are stored in the create-only table `adj_unpriced_estimates_v1` with their basis and approver, and shown in
+`vw_itemized_generic_adjusted_v1`, where `net_sales_basis` separates `recorded`, `approved_estimate` and `missing`
+(`databricks_updated_2/medshield_project/approved_unpriced_estimates_20261130.sql`). Recorded sales stay ₱638,015,351.53;
+recorded plus approved estimates is ₱640,943,785.74. Gold v1 and the default views are unchanged, so estimates never mix
+into recorded figures unless an analysis chooses the adjusted view. The 27 lines without cost and 13 without a basis
+remain missing until the client answers.
+
+**Also recorded (decision 061 follow-up):** 18 excluded items (₱4.84M) are medical-related but carry a non-medical
+category (vitamins, ECG paper, disinfectants, BP devices; `outputs/core_scope_20261130/proposed_category_corrections.csv`).
+They need the next classification release, with the three deferred changes from decision 060.
+
+## 063. Non-medical items removed from the analytical warehouse
+
+**Decision (30 November 2026, Adrian):** non-medical items are removed from the analytical warehouse, not only from one
+view: many are company purchases (TVs, tents, air conditioners, meals, printed shirts) rather than pharma sales. The
+product-marts task now builds `dim_product_v1`, `dim_equivalent_product_v1`, `mart_business_category_monthly_v1` and
+`vw_itemized_core_medical_v1` from medical-scope lines only. Removed items live only in the audit table
+`excluded_non_medical_products_v1`. The 18 medical items wrongly categorised non-medical stay in through
+`ref_scope_medical_overrides_v1` (`warehouse_refresh/scope_medical_overrides.csv`). Supersedes the "excluded only from one
+view" part of decision 061.
+
+**Result (job run 253965718958559):** in scope 4,797 product names, ₱604,168,693.59 (94.7%); removed 896 names,
+₱33,846,657.94; in scope + removed equals Gold v1 in labels, in total and in every month. Gold v0/v1 are not modified.
+**Not yet changed:** `vw_itemized_area_classified_v2`, `vw_itemized_generic_v2` and the gateway's Gold copy keep every
+line because the gateway reconciles them to Gold; the dashboard includes non-medical items until the gateway moves to the
+medical scope (backend hand-over).
+
+## 064. All products kept with business taxonomy v2 and corrected categories (supersedes 063's removal)
+
+**Decision (30 November 2026, Adrian):** the corporation sells non-medical goods too, so they are revenue and stay in the
+analytical warehouse; decision 063's removal is reversed. Every product gets a proper business category (taxonomy v2:
+medicines, vitamins & minerals, supplements & nutrition, vaccines & biologics, IV fluids, antiseptics & disinfectants,
+medical & surgical supplies, laboratory & diagnostic supplies, patient care & hygiene, medical equipment, repairs; and for
+non-medical goods office, food & beverages, household, furniture/appliances/IT, clothing, signage, personal care,
+construction & hardware, events & gifts, pest & vector control, vehicle parts, services). An item-by-item review of the 929
+non-medical and 250 unclassified labels corrected 219 categories (41 non-medical → medical, 98 unclassified → medical,
+80 unclassified → non-medical), recorded in the catalog's new `corrected_category` and `category_correction_reason`
+columns (`outputs/business_taxonomy_20261130/`). `reporting_category` stays equal to Gold v1 for the gateway's checks.
+
+**Warehouse (job run 685908114537921):** `dim_product_v1` and `mart_business_category_monthly_v1` hold every Gold v1 line
+with `analysis_scope` and taxonomy v2; `vw_itemized_core_medical_v1` is the medical-scope view. Medical 4,673 names,
+₱603.46M (94.6%); non-medical 948, ₱31.93M; unclassified 63, ₱2.57M; not a product 9, ₱0.06M; all equal Gold v1 in
+total and every month. The decision-063 tables are dropped. The dashboard keeps Gold's October categories until the
+gateway reads the corrected ones, and Gold's stored category is updated in the next classification release.
+
+## 065. Classification release v2: corrected categories stored in Gold and served
+
+**Decision (30 November 2026, Adrian):** the decision-064 corrected categories are stored in Gold through classification
+release v2 and served by the dashboard. Frozen mapping `reference_catalog_mapping_ece3e324e4fadfef` (5,717 labels,
+mapping SHA `ece3e324e4fadfef…`); notebook `original_source_20261130/classify_itemized_20261130.py` (decision-055 logic,
+new pins); Databricks run 11808730190301 returned `PASS_CANDIDATE`: 40,171 rows, ₱638,015,351.53, 4,555 category values
+differ from Gold v0 and all 34 other columns are identical. Warehouse copy
+`release_5df98130b9ec13ef_gold_itemized_catalog_ece3e324e4fadfef_v2` matches Gold v2 (row fingerprint
+-632982972307589425830, zero `EXCEPT ALL` differences). The gateway accepts approved classification releases by ID
+(`ITEMIZED_CLASSIFICATION_BINDINGS`) and serves v2 with `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_ece3e324e4fadfef`.
+
+**Consequences:** dashboard split Medical ₱603,455,719.33 / Non-Medical ₱31,932,342.36 / Unclassified ₱2,627,289.84. The
+catalog's `reporting_category` now equals the corrected category; the warehouse job verifies Gold v2 (run 507721704431081
+passed). Release manifest re-approved: category hash `e73579ff…`, watchlist 301/320 vs 229/320, 1,182 eligible sellers.
+Ingredient segments reran (outcomes unchanged) and product planning reloaded (its non-core rule now uses the corrected
+category). Gold v0 and v1 are kept and unchanged. Gateway 787/787 tests and build pass.
+
+## 066. Routine forecast by business category on the corrected categories
+
+**Decision (30 November 2026, Adrian):** forecasts are re-run on Gold v2's corrected categories with the reference method
+(mean_6 on routine sales; decisions 017 and 027). A new series-by-category forecast
+(`outputs/category_forecast_20261130/`, rules fixed before the run; table `forecast_business_category_v1`) gives a peso
+forecast only where the 2024–2026 one-month-ahead backtest error is 50% or less. October 2026: company routine ₱7.45M
+(Q4 ₱22.35M; WAPE 32.7%, bias −20.0%; equal to the forecast pipeline), all medical ₱6.30M (Q4 ₱18.91M; 31.1%, −17.1%),
+Medicines (Rx & OTC) ₱3.34M (Q4 ₱10.01M; 34.3%, −13.1%). Vaccines, vitamins, supplies, equipment, IV fluids,
+antiseptics, laboratory, patient care and non-medical goods are too irregular for a peso forecast (WAPE 62–184%). The
+medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.1%) and the pipeline watchlist now draws on
+65 eligible families. Candidate planning figures; no forecast, purchase or stock-level approval.

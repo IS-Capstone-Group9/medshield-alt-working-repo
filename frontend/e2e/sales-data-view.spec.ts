@@ -91,7 +91,7 @@ test.beforeEach(async ({ page }) => {
       throw new Error('Capability outside the isolated sales-view fixture: ' + url.pathname)
     }
     const modules: Record<string, any> = {
-      './api-client': { getJson }, 'chart.js/auto': { default: class {} }, './dashboard-markup': markup,
+      './api-client': { getJson, ApiRequestError: class extends Error {} }, 'chart.js/auto': { default: class {} }, './dashboard-markup': markup,
       './dashboard-filter-panel': { installDashboardFilterPanel: new Function(`return (${filter})`)() },
       './dashboard-decision-charts': { renderDecisionSupportCharts: () => {}, setDecisionSupportChartData: () => {} },
       './dashboard-mcda': { installMcdaSensitivity: () => {}, renderMcdaSensitivity: () => {} },

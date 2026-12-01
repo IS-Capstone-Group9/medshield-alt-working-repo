@@ -1,0 +1,3400 @@
+{
+  "schema_version": "sarima_comparison_v1",
+  "status": "exploratory_evaluated_unpublished",
+  "forecast_approved": false,
+  "procurement_approved": false,
+  "activation_allowed": false,
+  "scope": "company_routine_itemized_net_sales_php_lead1_fixed_all_buyers",
+  "identity": {
+    "script_sha256": "9189203b4581f9080a3559f447f4a49466a659640c81c7e6b030edf9863f57a6",
+    "protocol_sha256": "af45c3bbaed2389c701032713447484ef5b3dca2ed0e8df660be27f3bca9292f",
+    "loader_sha256": "6af167d039fab3d151b02339dfab85ff7f26debd0d17763d361b5f4eb7411547",
+    "input_manifest": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_version": 0,
+      "rows": 21688,
+      "total_net_php": 638015351.53,
+      "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+      "extracted_at": "2026-11-18T03:59:39.753Z"
+    },
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "statsmodels": "0.14.6"
+  },
+  "generated_at": "2026-11-21T15:39:17.373620+00:00",
+  "revision": "eee428121b16d5cb7cb7ba0787977820118c81a2",
+  "history": [
+    {
+      "period": "2017-01",
+      "actual": 2288688.8800000004,
+      "recorded": true
+    },
+    {
+      "period": "2017-02",
+      "actual": 2478761.2,
+      "recorded": true
+    },
+    {
+      "period": "2017-03",
+      "actual": 2697198.4700000007,
+      "recorded": true
+    },
+    {
+      "period": "2017-04",
+      "actual": 2655938.8,
+      "recorded": true
+    },
+    {
+      "period": "2017-05",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-06",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-07",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-08",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-09",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-10",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-11",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2017-12",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2018-01",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2018-02",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2018-03",
+      "actual": 3457920.7,
+      "recorded": true
+    },
+    {
+      "period": "2018-04",
+      "actual": 4154436.2800000003,
+      "recorded": true
+    },
+    {
+      "period": "2018-05",
+      "actual": 4591195.170000001,
+      "recorded": true
+    },
+    {
+      "period": "2018-06",
+      "actual": 4034606.64,
+      "recorded": true
+    },
+    {
+      "period": "2018-07",
+      "actual": 3854175.3800000004,
+      "recorded": true
+    },
+    {
+      "period": "2018-08",
+      "actual": 3480811.8200000003,
+      "recorded": true
+    },
+    {
+      "period": "2018-09",
+      "actual": 4066997.22,
+      "recorded": true
+    },
+    {
+      "period": "2018-10",
+      "actual": 6064726.83,
+      "recorded": true
+    },
+    {
+      "period": "2018-11",
+      "actual": 6312443.89,
+      "recorded": true
+    },
+    {
+      "period": "2018-12",
+      "actual": 3269057.3399999994,
+      "recorded": true
+    },
+    {
+      "period": "2019-01",
+      "actual": 3365781.47,
+      "recorded": true
+    },
+    {
+      "period": "2019-02",
+      "actual": 2810584.67,
+      "recorded": true
+    },
+    {
+      "period": "2019-03",
+      "actual": 4839088.139999998,
+      "recorded": true
+    },
+    {
+      "period": "2019-04",
+      "actual": 6759447.289999998,
+      "recorded": true
+    },
+    {
+      "period": "2019-05",
+      "actual": 8290042.120000002,
+      "recorded": true
+    },
+    {
+      "period": "2019-06",
+      "actual": 5017446.480000001,
+      "recorded": true
+    },
+    {
+      "period": "2019-07",
+      "actual": 5197311.69,
+      "recorded": true
+    },
+    {
+      "period": "2019-08",
+      "actual": 4529183.58,
+      "recorded": true
+    },
+    {
+      "period": "2019-09",
+      "actual": 4131670.6100000003,
+      "recorded": true
+    },
+    {
+      "period": "2019-10",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2019-11",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2019-12",
+      "actual": null,
+      "recorded": false
+    },
+    {
+      "period": "2020-01",
+      "actual": 5641887.05,
+      "recorded": true
+    },
+    {
+      "period": "2020-02",
+      "actual": 2943241.0,
+      "recorded": true
+    },
+    {
+      "period": "2020-03",
+      "actual": 3885035.36,
+      "recorded": true
+    },
+    {
+      "period": "2020-04",
+      "actual": 1525751.32,
+      "recorded": true
+    },
+    {
+      "period": "2020-05",
+      "actual": 2720762.23,
+      "recorded": true
+    },
+    {
+      "period": "2020-06",
+      "actual": 2303709.7499999995,
+      "recorded": true
+    },
+    {
+      "period": "2020-07",
+      "actual": 1553987.8100000003,
+      "recorded": true
+    },
+    {
+      "period": "2020-08",
+      "actual": 2983110.7900000005,
+      "recorded": true
+    },
+    {
+      "period": "2020-09",
+      "actual": 2102633.27,
+      "recorded": true
+    },
+    {
+      "period": "2020-10",
+      "actual": 1780954.1199999999,
+      "recorded": true
+    },
+    {
+      "period": "2020-11",
+      "actual": 3200201.12,
+      "recorded": true
+    },
+    {
+      "period": "2020-12",
+      "actual": 1691365.02,
+      "recorded": true
+    },
+    {
+      "period": "2021-01",
+      "actual": 3995259.2499999995,
+      "recorded": true
+    },
+    {
+      "period": "2021-02",
+      "actual": 1783119.6400000001,
+      "recorded": true
+    },
+    {
+      "period": "2021-03",
+      "actual": 2318360.7199999997,
+      "recorded": true
+    },
+    {
+      "period": "2021-04",
+      "actual": 2667049.49,
+      "recorded": true
+    },
+    {
+      "period": "2021-05",
+      "actual": 2012916.83,
+      "recorded": true
+    },
+    {
+      "period": "2021-06",
+      "actual": 3001203.29,
+      "recorded": true
+    },
+    {
+      "period": "2021-07",
+      "actual": 5171080.819999999,
+      "recorded": true
+    },
+    {
+      "period": "2021-08",
+      "actual": 5374804.8,
+      "recorded": true
+    },
+    {
+      "period": "2021-09",
+      "actual": 4676959.699999999,
+      "recorded": true
+    },
+    {
+      "period": "2021-10",
+      "actual": 6761054.720000001,
+      "recorded": true
+    },
+    {
+      "period": "2021-11",
+      "actual": 4234956.33,
+      "recorded": true
+    },
+    {
+      "period": "2021-12",
+      "actual": 3939801.18,
+      "recorded": true
+    },
+    {
+      "period": "2022-01",
+      "actual": 2721855.0599999996,
+      "recorded": true
+    },
+    {
+      "period": "2022-02",
+      "actual": 6527598.63,
+      "recorded": true
+    },
+    {
+      "period": "2022-03",
+      "actual": 4134253.63,
+      "recorded": true
+    },
+    {
+      "period": "2022-04",
+      "actual": 2606877.78,
+      "recorded": true
+    },
+    {
+      "period": "2022-05",
+      "actual": 3871579.0199999996,
+      "recorded": true
+    },
+    {
+      "period": "2022-06",
+      "actual": 5693696.83,
+      "recorded": true
+    },
+    {
+      "period": "2022-07",
+      "actual": 3049922.4299999997,
+      "recorded": true
+    },
+    {
+      "period": "2022-08",
+      "actual": 2138525.12,
+      "recorded": true
+    },
+    {
+      "period": "2022-09",
+      "actual": 4709920.54,
+      "recorded": true
+    },
+    {
+      "period": "2022-10",
+      "actual": 2788157.4799999995,
+      "recorded": true
+    },
+    {
+      "period": "2022-11",
+      "actual": 3048239.63,
+      "recorded": true
+    },
+    {
+      "period": "2022-12",
+      "actual": 3089697.61,
+      "recorded": true
+    },
+    {
+      "period": "2023-01",
+      "actual": 6498429.2,
+      "recorded": true
+    },
+    {
+      "period": "2023-02",
+      "actual": 7904529.18,
+      "recorded": true
+    },
+    {
+      "period": "2023-03",
+      "actual": 2344746.44,
+      "recorded": true
+    },
+    {
+      "period": "2023-04",
+      "actual": 1559602.95,
+      "recorded": true
+    },
+    {
+      "period": "2023-05",
+      "actual": 5148225.3,
+      "recorded": true
+    },
+    {
+      "period": "2023-06",
+      "actual": 4916993.23,
+      "recorded": true
+    },
+    {
+      "period": "2023-07",
+      "actual": 2337078.5,
+      "recorded": true
+    },
+    {
+      "period": "2023-08",
+      "actual": 2588026.9,
+      "recorded": true
+    },
+    {
+      "period": "2023-09",
+      "actual": 1432982.6,
+      "recorded": true
+    },
+    {
+      "period": "2023-10",
+      "actual": 1612141.4,
+      "recorded": true
+    },
+    {
+      "period": "2023-11",
+      "actual": 1975407.65,
+      "recorded": true
+    },
+    {
+      "period": "2023-12",
+      "actual": 895750.5,
+      "recorded": true
+    },
+    {
+      "period": "2024-01",
+      "actual": 2124201.87,
+      "recorded": true
+    },
+    {
+      "period": "2024-02",
+      "actual": 1079764.4100000001,
+      "recorded": true
+    },
+    {
+      "period": "2024-03",
+      "actual": 2060009.79,
+      "recorded": true
+    },
+    {
+      "period": "2024-04",
+      "actual": 1929517.02,
+      "recorded": true
+    },
+    {
+      "period": "2024-05",
+      "actual": 1848212.3199999998,
+      "recorded": true
+    },
+    {
+      "period": "2024-06",
+      "actual": 1919318.1600000001,
+      "recorded": true
+    },
+    {
+      "period": "2024-07",
+      "actual": 2519509.1100000003,
+      "recorded": true
+    },
+    {
+      "period": "2024-08",
+      "actual": 2021858.0799999998,
+      "recorded": true
+    },
+    {
+      "period": "2024-09",
+      "actual": 1935311.57,
+      "recorded": true
+    },
+    {
+      "period": "2024-10",
+      "actual": 1405131.23,
+      "recorded": true
+    },
+    {
+      "period": "2024-11",
+      "actual": 1088480.0,
+      "recorded": true
+    },
+    {
+      "period": "2024-12",
+      "actual": 1780098.76,
+      "recorded": true
+    },
+    {
+      "period": "2025-01",
+      "actual": 1933622.7800000003,
+      "recorded": true
+    },
+    {
+      "period": "2025-02",
+      "actual": 4371550.0,
+      "recorded": true
+    },
+    {
+      "period": "2025-03",
+      "actual": 1982968.5,
+      "recorded": true
+    },
+    {
+      "period": "2025-04",
+      "actual": 2046629.37,
+      "recorded": true
+    },
+    {
+      "period": "2025-05",
+      "actual": 2963818.65,
+      "recorded": true
+    },
+    {
+      "period": "2025-06",
+      "actual": 3708155.51,
+      "recorded": true
+    },
+    {
+      "period": "2025-07",
+      "actual": 2328137.81,
+      "recorded": true
+    },
+    {
+      "period": "2025-08",
+      "actual": 2821956.6899999995,
+      "recorded": true
+    },
+    {
+      "period": "2025-09",
+      "actual": 8963670.670000004,
+      "recorded": true
+    },
+    {
+      "period": "2025-10",
+      "actual": 3466033.91,
+      "recorded": true
+    },
+    {
+      "period": "2025-11",
+      "actual": 3168364.81,
+      "recorded": true
+    },
+    {
+      "period": "2025-12",
+      "actual": 7357947.05,
+      "recorded": true
+    },
+    {
+      "period": "2026-01",
+      "actual": 1906192.71,
+      "recorded": true
+    },
+    {
+      "period": "2026-02",
+      "actual": 4868271.52,
+      "recorded": true
+    },
+    {
+      "period": "2026-03",
+      "actual": 4362032.64,
+      "recorded": true
+    },
+    {
+      "period": "2026-04",
+      "actual": 4853985.449999999,
+      "recorded": true
+    },
+    {
+      "period": "2026-05",
+      "actual": 4300111.69,
+      "recorded": true
+    },
+    {
+      "period": "2026-06",
+      "actual": 6043736.3,
+      "recorded": true
+    },
+    {
+      "period": "2026-07",
+      "actual": 9515099.620000001,
+      "recorded": true
+    },
+    {
+      "period": "2026-08",
+      "actual": 8632743.34,
+      "recorded": true
+    },
+    {
+      "period": "2026-09",
+      "actual": 11347453.120000001,
+      "recorded": true
+    }
+  ],
+  "points": [
+    {
+      "period": "2022-01",
+      "origin_period": "2021-12",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2721855.0599999996,
+      "mean_6": 5026442.925,
+      "sarima": 4941494.7194571905,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4941494.7194571905,
+        "raw_prediction": 4941494.7194571905,
+        "converged": true,
+        "scale": 1531539.0203075951,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.3011174700236363,
+          -0.9716376516645999,
+          0.7100583765556923
+        ],
+        "log_likelihood": -121.43279509814792,
+        "training_calendar_months": 60,
+        "training_recorded_months": 47,
+        "training_sha256": "50b19ae4b1da708f042ae1f2e98638962c6c1156e56abd36a97baa0f76fff721",
+        "elapsed_seconds": 0.7437
+      },
+      "legacy_fit": {
+        "prediction": 5760592.613374795,
+        "raw_prediction": 5760592.613374795,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.3625621209349075,
+          -0.9677507722965242,
+          3698152416798.048
+        ],
+        "log_likelihood": -469.95794662206885,
+        "training_calendar_months": 60,
+        "training_recorded_months": 47,
+        "training_sha256": "50b19ae4b1da708f042ae1f2e98638962c6c1156e56abd36a97baa0f76fff721",
+        "elapsed_seconds": 0.3341
+      }
+    },
+    {
+      "period": "2022-02",
+      "origin_period": "2022-01",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 6527598.63,
+      "mean_6": 4618238.631666666,
+      "sarima": 2028158.081664695,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2028158.081664695,
+        "raw_prediction": 2028158.081664695,
+        "converged": true,
+        "scale": 1522707.1723985549,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.30734491504007616,
+          -0.9955228064915803,
+          0.7252280809145918
+        ],
+        "log_likelihood": -123.61030484398532,
+        "training_calendar_months": 61,
+        "training_recorded_months": 48,
+        "training_sha256": "e8e80221452d5147e99f90faa3c4d7ee3bac5518108bbd5cabd2460ee91b886d",
+        "elapsed_seconds": 0.5282
+      },
+      "legacy_fit": {
+        "prediction": 3254011.452326678,
+        "raw_prediction": 3254011.452326678,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.293357765740648,
+          -0.9395771344191377,
+          4021920699317.9727
+        ],
+        "log_likelihood": -487.11513810011235,
+        "training_calendar_months": 61,
+        "training_recorded_months": 48,
+        "training_sha256": "e8e80221452d5147e99f90faa3c4d7ee3bac5518108bbd5cabd2460ee91b886d",
+        "elapsed_seconds": 0.3651
+      }
+    },
+    {
+      "period": "2022-03",
+      "origin_period": "2022-02",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4134253.63,
+      "mean_6": 4810370.9366666665,
+      "sarima": 5330591.2513244515,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5330591.2513244515,
+        "raw_prediction": 5330591.2513244515,
+        "converged": true,
+        "scale": 1557911.730678893,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5304362744575658,
+          -0.9961365809017284,
+          0.846590726096861
+        ],
+        "log_likelihood": -127.53501804600742,
+        "training_calendar_months": 62,
+        "training_recorded_months": 49,
+        "training_sha256": "6e08b47707400472f4988b083c187d3301566b0a3a2c93424c2710eb13967d14",
+        "elapsed_seconds": 0.4038
+      },
+      "legacy_fit": {
+        "prediction": 5442104.029010487,
+        "raw_prediction": 5442104.029010487,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.47515788988749885,
+          -1.0181514404643106,
+          5116234827750.019
+        ],
+        "log_likelihood": -505.31186271251903,
+        "training_calendar_months": 62,
+        "training_recorded_months": 49,
+        "training_sha256": "6e08b47707400472f4988b083c187d3301566b0a3a2c93424c2710eb13967d14",
+        "elapsed_seconds": 0.1103
+      }
+    },
+    {
+      "period": "2022-04",
+      "origin_period": "2022-03",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2606877.78,
+      "mean_6": 4719919.925,
+      "sarima": 4855263.752329148,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4855263.752329148,
+        "raw_prediction": 4855263.752329148,
+        "converged": true,
+        "scale": 1542992.9282811107,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5655833128978823,
+          -0.9985323007447394,
+          0.8509928324045662
+        ],
+        "log_likelihood": -129.08837125584978,
+        "training_calendar_months": 63,
+        "training_recorded_months": 50,
+        "training_sha256": "694054582918d5b6ea581a9f4c28c1f206375412eebeea2201114914bf27b0b0",
+        "elapsed_seconds": 0.3136
+      },
+      "legacy_fit": {
+        "prediction": 4746888.810250507,
+        "raw_prediction": 4746888.810250507,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.478914493282133,
+          -1.0199697073597034,
+          4979293488759.868
+        ],
+        "log_likelihood": -520.7878438455715,
+        "training_calendar_months": 63,
+        "training_recorded_months": 50,
+        "training_sha256": "694054582918d5b6ea581a9f4c28c1f206375412eebeea2201114914bf27b0b0",
+        "elapsed_seconds": 0.1082
+      }
+    },
+    {
+      "period": "2022-05",
+      "origin_period": "2022-04",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3871579.0199999996,
+      "mean_6": 4027557.1016666666,
+      "sarima": 4570211.188137004,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4570211.188137004,
+        "raw_prediction": 4570211.188137004,
+        "converged": true,
+        "scale": 1536720.5144354105,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5740471609301482,
+          -0.9858800224318796,
+          0.8935528905284861
+        ],
+        "log_likelihood": -131.19942773538958,
+        "training_calendar_months": 64,
+        "training_recorded_months": 51,
+        "training_sha256": "3f08465ae7f61d9df0477239ba25b75163f3693550824ee8c8e09ae6eca20b04",
+        "elapsed_seconds": 0.3168
+      },
+      "legacy_fit": {
+        "prediction": 3444381.6313249883,
+        "raw_prediction": 3444381.6313249883,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.4414217489314873,
+          -1.0335914351897502,
+          4907910619674.776
+        ],
+        "log_likelihood": -536.6455385909541,
+        "training_calendar_months": 64,
+        "training_recorded_months": 51,
+        "training_sha256": "3f08465ae7f61d9df0477239ba25b75163f3693550824ee8c8e09ae6eca20b04",
+        "elapsed_seconds": 0.0996
+      }
+    },
+    {
+      "period": "2022-06",
+      "origin_period": "2022-05",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 5693696.83,
+      "mean_6": 3966994.216666667,
+      "sarima": 3449819.0637441785,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3449819.0637441785,
+        "raw_prediction": 3449819.0637441785,
+        "converged": true,
+        "scale": 1521928.5075598997,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.55888036444116,
+          -0.9615622824633636,
+          0.9129356328984595
+        ],
+        "log_likelihood": -132.62816843988418,
+        "training_calendar_months": 65,
+        "training_recorded_months": 52,
+        "training_sha256": "0a88e16b721ff5c6e3951f990bb3ee2a2a7dcdcaf0cfc3ed340dd9d7d2ee93b6",
+        "elapsed_seconds": 0.3215
+      },
+      "legacy_fit": {
+        "prediction": 3795164.117344205,
+        "raw_prediction": 3795164.117344205,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.4553753164782039,
+          -1.027072061892041,
+          4768682878780.741
+        ],
+        "log_likelihood": -551.9293103671954,
+        "training_calendar_months": 65,
+        "training_recorded_months": 52,
+        "training_sha256": "0a88e16b721ff5c6e3951f990bb3ee2a2a7dcdcaf0cfc3ed340dd9d7d2ee93b6",
+        "elapsed_seconds": 0.1086
+      }
+    },
+    {
+      "period": "2022-07",
+      "origin_period": "2022-06",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3049922.4299999997,
+      "mean_6": 4259310.158333332,
+      "sarima": 4916864.413720403,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4916864.413720403,
+        "raw_prediction": 4916864.413720403,
+        "converged": true,
+        "scale": 1529859.0932273036,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5916764207567823,
+          -0.7697604812282255,
+          1.0819386325162057
+        ],
+        "log_likelihood": -134.3089804668794,
+        "training_calendar_months": 66,
+        "training_recorded_months": 53,
+        "training_sha256": "0487add5119da3c53903cbb8b8a82996e9feb259f7b1177aa684b02f6b3c03de",
+        "elapsed_seconds": 0.1364
+      },
+      "legacy_fit": {
+        "prediction": 4772739.037768242,
+        "raw_prediction": 4772739.037768242,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.46829402639275614,
+          -1.0433661428720882,
+          4648551272339.766
+        ],
+        "log_likelihood": -567.5832201613913,
+        "training_calendar_months": 66,
+        "training_recorded_months": 53,
+        "training_sha256": "0487add5119da3c53903cbb8b8a82996e9feb259f7b1177aa684b02f6b3c03de",
+        "elapsed_seconds": 0.1152
+      }
+    },
+    {
+      "period": "2022-08",
+      "origin_period": "2022-07",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2138525.12,
+      "mean_6": 4313988.053333334,
+      "sarima": 4253913.8559096735,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4253913.8559096735,
+        "raw_prediction": 4253913.8559096735,
+        "converged": true,
+        "scale": 1519129.3662441766,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6115148833159477,
+          -0.988579347704392,
+          0.9159891743433936
+        ],
+        "log_likelihood": -136.1546528933012,
+        "training_calendar_months": 67,
+        "training_recorded_months": 54,
+        "training_sha256": "489f7b604d89b09c5353fb4a02e6f2cafbf7c9a37f8d77a2f15f2aa5712d268a",
+        "elapsed_seconds": 0.3449
+      },
+      "legacy_fit": {
+        "prediction": 3874819.5632950156,
+        "raw_prediction": 3874819.5632950156,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5020536022307759,
+          -1.0357820415869383,
+          5138352744240.103
+        ],
+        "log_likelihood": -584.3528492954371,
+        "training_calendar_months": 67,
+        "training_recorded_months": 54,
+        "training_sha256": "489f7b604d89b09c5353fb4a02e6f2cafbf7c9a37f8d77a2f15f2aa5712d268a",
+        "elapsed_seconds": 0.1057
+      }
+    },
+    {
+      "period": "2022-09",
+      "origin_period": "2022-08",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4709920.54,
+      "mean_6": 3582475.8016666663,
+      "sarima": 3061028.01987295,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3061028.01987295,
+        "raw_prediction": 3061028.01987295,
+        "converged": true,
+        "scale": 1521544.582234583,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5948589320601553,
+          -0.9921452625281544,
+          0.9263550614514425
+        ],
+        "log_likelihood": -137.91568692774675,
+        "training_calendar_months": 68,
+        "training_recorded_months": 55,
+        "training_sha256": "95fda20087dee4c58d4987d5b0b072792827255c0589565d82d4641d01da6c25",
+        "elapsed_seconds": 0.4563
+      },
+      "legacy_fit": {
+        "prediction": 3019098.1793928146,
+        "raw_prediction": 3019098.1793928146,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.48213055312135455,
+          -1.0395187589286883,
+          5199079856183.98
+        ],
+        "log_likelihood": -600.3160340077799,
+        "training_calendar_months": 68,
+        "training_recorded_months": 55,
+        "training_sha256": "95fda20087dee4c58d4987d5b0b072792827255c0589565d82d4641d01da6c25",
+        "elapsed_seconds": 0.0991
+      }
+    },
+    {
+      "period": "2022-10",
+      "origin_period": "2022-09",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2788157.4799999995,
+      "mean_6": 3678420.2866666666,
+      "sarima": 5077646.20174689,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5077646.20174689,
+        "raw_prediction": 5077646.20174689,
+        "converged": true,
+        "scale": 1513024.937840085,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6251568284455035,
+          -0.9908190574568846,
+          0.9381935108566604
+        ],
+        "log_likelihood": -139.62950877606914,
+        "training_calendar_months": 69,
+        "training_recorded_months": 56,
+        "training_sha256": "9264b3635ea424cf6deca76a0084d23885ce0e83bbf498836ff87bb5c838e18e",
+        "elapsed_seconds": 0.339
+      },
+      "legacy_fit": {
+        "prediction": 3739234.6470540534,
+        "raw_prediction": 3739234.6470540534,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5190868945433607,
+          -1.0404934682062532,
+          5216449144230.254
+        ],
+        "log_likelihood": -616.1715180950075,
+        "training_calendar_months": 69,
+        "training_recorded_months": 56,
+        "training_sha256": "9264b3635ea424cf6deca76a0084d23885ce0e83bbf498836ff87bb5c838e18e",
+        "elapsed_seconds": 0.113
+      }
+    },
+    {
+      "period": "2022-11",
+      "origin_period": "2022-10",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3048239.63,
+      "mean_6": 3708633.57,
+      "sarima": 3939468.766106439,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3939468.766106439,
+        "raw_prediction": 3939468.766106439,
+        "converged": true,
+        "scale": 1505416.1643437687,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6252054076054622,
+          -0.9930975030496576,
+          0.9643810200963172
+        ],
+        "log_likelihood": -141.80218647694355,
+        "training_calendar_months": 70,
+        "training_recorded_months": 57,
+        "training_sha256": "f93f8467ac61cce18db9eac452dc64b048a98b20659552e463c768a46a473c39",
+        "elapsed_seconds": 0.54
+      },
+      "legacy_fit": {
+        "prediction": 3326934.930598989,
+        "raw_prediction": 3326934.930598989,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [
+          "UserWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.521730850934955,
+          -1.0446769442371182,
+          5372078179858.119
+        ],
+        "log_likelihood": -632.1454778909228,
+        "training_calendar_months": 70,
+        "training_recorded_months": 57,
+        "training_sha256": "f93f8467ac61cce18db9eac452dc64b048a98b20659552e463c768a46a473c39",
+        "elapsed_seconds": 0.0974
+      }
+    },
+    {
+      "period": "2022-12",
+      "origin_period": "2022-11",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3089697.61,
+      "mean_6": 3571410.338333333,
+      "sarima": 1968426.9727572359,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1968426.9727572359,
+        "raw_prediction": 1968426.9727572359,
+        "converged": true,
+        "scale": 1495331.9544949546,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6148620201831031,
+          -0.99533073699887,
+          0.959111188592712
+        ],
+        "log_likelihood": -143.2721879121555,
+        "training_calendar_months": 71,
+        "training_recorded_months": 58,
+        "training_sha256": "9eb60b9e0cda3c32123d077ad12ffc4364865f80e682f2d57408383c26c02335",
+        "elapsed_seconds": 0.4816
+      },
+      "legacy_fit": {
+        "prediction": -1.0182877920945482e+18,
+        "raw_prediction": -1.0182877920945482e+18,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.033800384056486,
+          -997212858337635.2,
+          5277030563071.487
+        ],
+        "log_likelihood": -2055.1796809852044,
+        "training_calendar_months": 71,
+        "training_recorded_months": 58,
+        "training_sha256": "9eb60b9e0cda3c32123d077ad12ffc4364865f80e682f2d57408383c26c02335",
+        "elapsed_seconds": 0.2527
+      }
+    },
+    {
+      "period": "2023-01",
+      "origin_period": "2022-12",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 6498429.2,
+      "mean_6": 3137410.4683333333,
+      "sarima": 3173175.903373524,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3173175.903373524,
+        "raw_prediction": 3173175.903373524,
+        "converged": true,
+        "scale": 1485105.7118490392,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6266805956104062,
+          -0.994247252935229,
+          0.9617946243854733
+        ],
+        "log_likelihood": -144.83868474429926,
+        "training_calendar_months": 72,
+        "training_recorded_months": 59,
+        "training_sha256": "0722510ca6ac69166d3850000ebd0509eee5296b0378fa9d3895cb2c3ac033dc",
+        "elapsed_seconds": 0.4897
+      },
+      "legacy_fit": {
+        "prediction": 2.840556538575729e+17,
+        "raw_prediction": 2.840556538575729e+17,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0331368275576134,
+          289226262474250.6,
+          5162487064863.605
+        ],
+        "log_likelihood": -2052.836224237205,
+        "training_calendar_months": 72,
+        "training_recorded_months": 59,
+        "training_sha256": "0722510ca6ac69166d3850000ebd0509eee5296b0378fa9d3895cb2c3ac033dc",
+        "elapsed_seconds": 0.2914
+      }
+    },
+    {
+      "period": "2023-02",
+      "origin_period": "2023-01",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 7904529.18,
+      "mean_6": 3712161.596666666,
+      "sarima": 4191029.6129651093,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4191029.6129651093,
+        "raw_prediction": 4191029.6129651093,
+        "converged": true,
+        "scale": 1514254.257362849,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6338540021406546,
+          -0.993370628591048,
+          0.9892557542319352
+        ],
+        "log_likelihood": -146.97913368831274,
+        "training_calendar_months": 73,
+        "training_recorded_months": 60,
+        "training_sha256": "917d532ad2cfa7052841471b7449f20a8da6e36772c67a6e19d1bb34df0f753f",
+        "elapsed_seconds": 1.2356
+      },
+      "legacy_fit": {
+        "prediction": -3.516539685326224e+16,
+        "raw_prediction": -3.516539685326224e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0325008753357778,
+          -37191215317320.91,
+          5700943804279.387
+        ],
+        "log_likelihood": -2015.6247519622018,
+        "training_calendar_months": 73,
+        "training_recorded_months": 60,
+        "training_sha256": "917d532ad2cfa7052841471b7449f20a8da6e36772c67a6e19d1bb34df0f753f",
+        "elapsed_seconds": 0.2922
+      }
+    },
+    {
+      "period": "2023-03",
+      "origin_period": "2023-02",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2344746.44,
+      "mean_6": 4673162.2733333325,
+      "sarima": 6073811.5943249315,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 6073811.5943249315,
+        "raw_prediction": 6073811.5943249315,
+        "converged": true,
+        "scale": 1590014.4359491179,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.5409360578695288,
+          -0.6965054418899379,
+          1.1981417394238547
+        ],
+        "log_likelihood": -147.73584657104462,
+        "training_calendar_months": 74,
+        "training_recorded_months": 61,
+        "training_sha256": "94c1b48c97096e03b04b0040555ad6ae2095bd37cf5430e698cd4eb810b03ad0",
+        "elapsed_seconds": 0.5054
+      },
+      "legacy_fit": {
+        "prediction": 2.1368039603842576e+16,
+        "raw_prediction": 2.1368039603842576e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0319052264906454,
+          23414321900199.094,
+          5548897299631.54
+        ],
+        "log_likelihood": -2041.5228944757428,
+        "training_calendar_months": 74,
+        "training_recorded_months": 61,
+        "training_sha256": "94c1b48c97096e03b04b0040555ad6ae2095bd37cf5430e698cd4eb810b03ad0",
+        "elapsed_seconds": 0.466
+      }
+    },
+    {
+      "period": "2023-04",
+      "origin_period": "2023-03",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1559602.95,
+      "mean_6": 4278966.59,
+      "sarima": 3742662.853956154,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3742662.853956154,
+        "raw_prediction": 3742662.853956154,
+        "converged": true,
+        "scale": 1588633.6684632637,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6500929393781991,
+          -0.6313370901263546,
+          1.3076090284983184
+        ],
+        "log_likelihood": -150.57973852412275,
+        "training_calendar_months": 75,
+        "training_recorded_months": 62,
+        "training_sha256": "f5254304fd0dd6832318ab08f72ee7e041e38f097da4109ac30125400c93b296",
+        "elapsed_seconds": 0.1466
+      },
+      "legacy_fit": {
+        "prediction": 4.914610457660191e+17,
+        "raw_prediction": 4.914610457660191e+17,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0313135109178135,
+          558706469282311.5,
+          5709289674979.135
+        ],
+        "log_likelihood": -2231.292938211483,
+        "training_calendar_months": 75,
+        "training_recorded_months": 62,
+        "training_sha256": "f5254304fd0dd6832318ab08f72ee7e041e38f097da4109ac30125400c93b296",
+        "elapsed_seconds": 0.5116
+      }
+    },
+    {
+      "period": "2023-05",
+      "origin_period": "2023-04",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 5148225.3,
+      "mean_6": 4074207.501666667,
+      "sarima": 3632342.881718631,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3632342.881718631,
+        "raw_prediction": 3632342.881718631,
+        "converged": true,
+        "scale": 1601419.7879709012,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6434383680208136,
+          -0.5756017226055826,
+          1.321509341210627
+        ],
+        "log_likelihood": -151.90353641523936,
+        "training_calendar_months": 76,
+        "training_recorded_months": 63,
+        "training_sha256": "1d3dffc3a7be8c497f4cf7fcc7dd2acd97ee752bc89749b3a9f81e123cd5b2c4",
+        "elapsed_seconds": 0.8554
+      },
+      "legacy_fit": {
+        "prediction": -2.3837093142755348e+16,
+        "raw_prediction": -2.3837093142755348e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0307519394016929,
+          -28067469884185.336,
+          5568005714179.239
+        ],
+        "log_likelihood": -2142.692961094401,
+        "training_calendar_months": 76,
+        "training_recorded_months": 63,
+        "training_sha256": "1d3dffc3a7be8c497f4cf7fcc7dd2acd97ee752bc89749b3a9f81e123cd5b2c4",
+        "elapsed_seconds": 0.633
+      }
+    },
+    {
+      "period": "2023-06",
+      "origin_period": "2023-05",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4916993.23,
+      "mean_6": 4424205.113333334,
+      "sarima": 4717522.63148166,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4717522.63148166,
+        "raw_prediction": 4717522.63148166,
+        "converged": true,
+        "scale": 1597653.0545353063,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6611933928062176,
+          -0.6036072961767708,
+          1.3066945953614826
+        ],
+        "log_likelihood": -153.40297844392867,
+        "training_calendar_months": 77,
+        "training_recorded_months": 64,
+        "training_sha256": "7a299daee97197cf2f9b56c9692800f6701f62d8c02f4bf8a5879d8c50c31892",
+        "elapsed_seconds": 0.321
+      },
+      "legacy_fit": {
+        "prediction": -1.798617804717461e+17,
+        "raw_prediction": -1.798617804717461e+17,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0302353804751885,
+          -218570211877772.2,
+          5525312635415.622
+        ],
+        "log_likelihood": -2285.5387614965703,
+        "training_calendar_months": 77,
+        "training_recorded_months": 64,
+        "training_sha256": "7a299daee97197cf2f9b56c9692800f6701f62d8c02f4bf8a5879d8c50c31892",
+        "elapsed_seconds": 1.1122
+      }
+    },
+    {
+      "period": "2023-07",
+      "origin_period": "2023-06",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2337078.5,
+      "mean_6": 4728754.383333334,
+      "sarima": 4146699.7360554812,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4146699.7360554812,
+        "raw_prediction": 4146699.7360554812,
+        "converged": true,
+        "scale": 1591059.1744749423,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6608885000077583,
+          -0.6038122758805177,
+          1.2924299859941966
+        ],
+        "log_likelihood": -154.67388431466648,
+        "training_calendar_months": 78,
+        "training_recorded_months": 65,
+        "training_sha256": "80b829f61af9b48e9353cd842d3f014c1f2b9e7946883a5b10274c2f81aad033",
+        "elapsed_seconds": 0.7638
+      },
+      "legacy_fit": {
+        "prediction": 2.998586407657518e+17,
+        "raw_prediction": 2.998586407657518e+17,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0297253497583911,
+          376358366654160.6,
+          5421712583380.431
+        ],
+        "log_likelihood": -2359.7773252312254,
+        "training_calendar_months": 78,
+        "training_recorded_months": 65,
+        "training_sha256": "80b829f61af9b48e9353cd842d3f014c1f2b9e7946883a5b10274c2f81aad033",
+        "elapsed_seconds": 2.1345
+      }
+    },
+    {
+      "period": "2023-08",
+      "origin_period": "2023-07",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2588026.9,
+      "mean_6": 4035195.933333333,
+      "sarima": 3332373.0155742355,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3332373.0155742355,
+        "raw_prediction": 3332373.0155742355,
+        "converged": true,
+        "scale": 1589547.1595814477,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6618762710394177,
+          -0.5949328968177791,
+          1.2986309303028203
+        ],
+        "log_likelihood": -156.27048299362292,
+        "training_calendar_months": 79,
+        "training_recorded_months": 66,
+        "training_sha256": "118cc84bc0ee5bd011dde41796ea36dab283022a59c06a88b79a3bc0c68adc08",
+        "elapsed_seconds": 0.8371
+      },
+      "legacy_fit": {
+        "prediction": -3.719740566237027e+16,
+        "raw_prediction": -3.719740566237027e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0292410330037234,
+          -48143936062581.84,
+          5293078935352.609
+        ],
+        "log_likelihood": -2307.5699780896357,
+        "training_calendar_months": 79,
+        "training_recorded_months": 66,
+        "training_sha256": "118cc84bc0ee5bd011dde41796ea36dab283022a59c06a88b79a3bc0c68adc08",
+        "elapsed_seconds": 3.4062
+      }
+    },
+    {
+      "period": "2023-09",
+      "origin_period": "2023-08",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1432982.6,
+      "mean_6": 3149112.22,
+      "sarima": 3837685.961142092,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3837685.961142092,
+        "raw_prediction": 3837685.961142092,
+        "converged": true,
+        "scale": 1584625.354869503,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6556024118228952,
+          -0.5880560189724506,
+          1.2891533089479648
+        ],
+        "log_likelihood": -157.56843610886685,
+        "training_calendar_months": 80,
+        "training_recorded_months": 67,
+        "training_sha256": "579987c2ddd2e13a38616e167c351e85a47e5b97fa00ed78d05551ef35924f57",
+        "elapsed_seconds": 0.1798
+      },
+      "legacy_fit": {
+        "prediction": -1.8817622178259088e+17,
+        "raw_prediction": -1.8817622178259088e+17,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0287811767958215,
+          -250756006172832.88,
+          5192497813414.326
+        ],
+        "log_likelihood": -2436.6781458695373,
+        "training_calendar_months": 80,
+        "training_recorded_months": 67,
+        "training_sha256": "579987c2ddd2e13a38616e167c351e85a47e5b97fa00ed78d05551ef35924f57",
+        "elapsed_seconds": 1.3595
+      }
+    },
+    {
+      "period": "2023-10",
+      "origin_period": "2023-09",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1612141.4,
+      "mean_6": 2997151.58,
+      "sarima": 2940799.2863257322,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2940799.2863257322,
+        "raw_prediction": 2940799.2863257322,
+        "converged": true,
+        "scale": 1598430.5517158387,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6411783363399748,
+          -0.616141973625161,
+          1.2715788417136888
+        ],
+        "log_likelihood": -159.00243328596525,
+        "training_calendar_months": 81,
+        "training_recorded_months": 68,
+        "training_sha256": "f3a55bb417e0d2e58421d3e5f57ba86044c3651e536ff6c5f446eb626a389718",
+        "elapsed_seconds": 0.1882
+      },
+      "legacy_fit": {
+        "prediction": 2.4816162165632556e+16,
+        "raw_prediction": 2.4816162165632556e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0283348365475329,
+          34035827612701.117,
+          5337186071818.427
+        ],
+        "log_likelihood": -2384.2427857461926,
+        "training_calendar_months": 81,
+        "training_recorded_months": 68,
+        "training_sha256": "f3a55bb417e0d2e58421d3e5f57ba86044c3651e536ff6c5f446eb626a389718",
+        "elapsed_seconds": 0.319
+      }
+    },
+    {
+      "period": "2023-11",
+      "origin_period": "2023-10",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1975407.65,
+      "mean_6": 3005907.9883333333,
+      "sarima": 2070897.5250177037,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2070897.5250177037,
+        "raw_prediction": 2070897.5250177037,
+        "converged": true,
+        "scale": 1607446.7119091775,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6175952854704685,
+          -0.5929445715083858,
+          1.2546811391129884
+        ],
+        "log_likelihood": -159.97765157410586,
+        "training_calendar_months": 82,
+        "training_recorded_months": 69,
+        "training_sha256": "f7791ba58ab2fed72568a10dc39b160c5c9eed1b5ac7daf5cd6ee83002b0b4c6",
+        "elapsed_seconds": 0.1433
+      },
+      "legacy_fit": {
+        "prediction": 3.5400616961151496e+16,
+        "raw_prediction": 3.5400616961151496e+16,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -1.0278954732359973,
+          49993501702849.96,
+          5225052081348.788
+        ],
+        "log_likelihood": -2450.4144855699174,
+        "training_calendar_months": 82,
+        "training_recorded_months": 69,
+        "training_sha256": "f7791ba58ab2fed72568a10dc39b160c5c9eed1b5ac7daf5cd6ee83002b0b4c6",
+        "elapsed_seconds": 0.2824
+      }
+    },
+    {
+      "period": "2023-12",
+      "origin_period": "2023-11",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 895750.5,
+      "mean_6": 2477105.046666667,
+      "sarima": 1315460.6841314791,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1315460.6841314791,
+        "raw_prediction": 1315460.6841314791,
+        "converged": true,
+        "scale": 1609441.6107611398,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6161146498602165,
+          -0.5943956894630523,
+          1.2290726195369908
+        ],
+        "log_likelihood": -160.9417760726288,
+        "training_calendar_months": 83,
+        "training_recorded_months": 70,
+        "training_sha256": "b72efeca371ba5f209e170acaa5069c3ac59e324e71faa4178f2d1fe9453e519",
+        "elapsed_seconds": 0.1487
+      },
+      "legacy_fit": {
+        "prediction": 2191153.64534791,
+        "raw_prediction": 2191153.64534791,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5608095144816474,
+          -1.033760462831309,
+          5114145075586.119
+        ],
+        "log_likelihood": -838.6370299117042,
+        "training_calendar_months": 83,
+        "training_recorded_months": 70,
+        "training_sha256": "b72efeca371ba5f209e170acaa5069c3ac59e324e71faa4178f2d1fe9453e519",
+        "elapsed_seconds": 0.1448
+      }
+    },
+    {
+      "period": "2024-01",
+      "origin_period": "2023-12",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2124201.87,
+      "mean_6": 1806897.925,
+      "sarima": 2826002.4022427225,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2826002.4022427225,
+        "raw_prediction": 2826002.4022427225,
+        "converged": true,
+        "scale": 1631982.8833463225,
+        "warnings": [
+          "UserWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters."
+        ],
+        "reason": null,
+        "parameters": [
+          -0.6127271756240702,
+          -0.6009253824328135,
+          1.173297634515344
+        ],
+        "log_likelihood": -161.1849853447847,
+        "training_calendar_months": 84,
+        "training_recorded_months": 71,
+        "training_sha256": "2429ab75770a7c2a782cc9a3f8e530de5c6cb21accd8850ed83cb79e387fe745",
+        "elapsed_seconds": 0.2146
+      },
+      "legacy_fit": {
+        "prediction": 3116118.6537119104,
+        "raw_prediction": 3116118.6537119104,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5566038217415894,
+          -1.0203894733174979,
+          5026606780967.036
+        ],
+        "log_likelihood": -854.1248503395146,
+        "training_calendar_months": 84,
+        "training_recorded_months": 71,
+        "training_sha256": "2429ab75770a7c2a782cc9a3f8e530de5c6cb21accd8850ed83cb79e387fe745",
+        "elapsed_seconds": 0.1809
+      }
+    },
+    {
+      "period": "2024-02",
+      "origin_period": "2024-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1079764.4100000001,
+      "mean_6": 1771418.486666667,
+      "sarima": 3346059.318370778,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3346059.318370778,
+        "raw_prediction": 3346059.318370778,
+        "converged": true,
+        "scale": 1630610.1881809172,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.609025002638842,
+          -0.61757829456587,
+          1.1518855401608519
+        ],
+        "log_likelihood": -162.3054943414528,
+        "training_calendar_months": 85,
+        "training_recorded_months": 72,
+        "training_sha256": "530a9fe8ef391412eb2f9b7e2a70c9bbcd93946c0fb6deb94dbefb5f1b4426f2",
+        "elapsed_seconds": 0.1803
+      },
+      "legacy_fit": {
+        "prediction": 2651443.31108278,
+        "raw_prediction": 2651443.31108278,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5499152280984806,
+          -1.0136036159645154,
+          5050204543262.311
+        ],
+        "log_likelihood": -869.8212204755966,
+        "training_calendar_months": 85,
+        "training_recorded_months": 72,
+        "training_sha256": "530a9fe8ef391412eb2f9b7e2a70c9bbcd93946c0fb6deb94dbefb5f1b4426f2",
+        "elapsed_seconds": 0.2048
+      }
+    },
+    {
+      "period": "2024-03",
+      "origin_period": "2024-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2060009.79,
+      "mean_6": 1520041.405,
+      "sarima": 400808.6695055323,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 400808.6695055323,
+        "raw_prediction": 400808.6695055323,
+        "converged": true,
+        "scale": 1646594.5544721638,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6053140631702866,
+          -0.707197289483518,
+          1.097303969487327
+        ],
+        "log_likelihood": -163.40197109187056,
+        "training_calendar_months": 86,
+        "training_recorded_months": 73,
+        "training_sha256": "240d01568438d1c055eb6ea0306d670cbf6c6e598b08bccdf3891344140aff0f",
+        "elapsed_seconds": 0.2113
+      },
+      "legacy_fit": {
+        "prediction": 1943624.893951526,
+        "raw_prediction": 1943624.893951526,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5376666831434113,
+          -1.0082944616271459,
+          5206826444306.861
+        ],
+        "log_likelihood": -886.0139391755248,
+        "training_calendar_months": 86,
+        "training_recorded_months": 73,
+        "training_sha256": "240d01568438d1c055eb6ea0306d670cbf6c6e598b08bccdf3891344140aff0f",
+        "elapsed_seconds": 0.159
+      }
+    },
+    {
+      "period": "2024-04",
+      "origin_period": "2024-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1929517.02,
+      "mean_6": 1624545.9366666668,
+      "sarima": 793439.4650250274,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 793439.4650250274,
+        "raw_prediction": 793439.4650250274,
+        "converged": true,
+        "scale": 1645173.778466943,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6286324105426716,
+          -0.7852144522412641,
+          1.0511021599091823
+        ],
+        "log_likelihood": -164.78990068050794,
+        "training_calendar_months": 87,
+        "training_recorded_months": 74,
+        "training_sha256": "6b876ef963780169fea1c6d791f8d532bb0bd3622bbc6237ab0819b4531de3cb",
+        "elapsed_seconds": 0.1754
+      },
+      "legacy_fit": {
+        "prediction": 2016409.0248486775,
+        "raw_prediction": 2016409.0248486775,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.540222990504047,
+          -1.0086039695669944,
+          5604562436405.391
+        ],
+        "log_likelihood": -902.6531355180413,
+        "training_calendar_months": 87,
+        "training_recorded_months": 74,
+        "training_sha256": "6b876ef963780169fea1c6d791f8d532bb0bd3622bbc6237ab0819b4531de3cb",
+        "elapsed_seconds": 0.1491
+      }
+    },
+    {
+      "period": "2024-05",
+      "origin_period": "2024-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1848212.3199999998,
+      "mean_6": 1677441.8733333333,
+      "sarima": 2662093.6959959464,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2662093.6959959464,
+        "raw_prediction": 2662093.6959959464,
+        "converged": true,
+        "scale": 1645196.6969802743,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6322244682453715,
+          -0.870854693253129,
+          0.9816026379842497
+        ],
+        "log_likelihood": -165.90920583124702,
+        "training_calendar_months": 88,
+        "training_recorded_months": 75,
+        "training_sha256": "64631ea811bb4129c6bc82e342e001c6364edacc9c0cea85e12b303aaa7df395",
+        "elapsed_seconds": 0.3418
+      },
+      "legacy_fit": {
+        "prediction": 1917313.9702131543,
+        "raw_prediction": 1917313.9702131543,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5403019758179827,
+          -1.0078667507093142,
+          5680709809219.55
+        ],
+        "log_likelihood": -918.4624870769745,
+        "training_calendar_months": 88,
+        "training_recorded_months": 75,
+        "training_sha256": "64631ea811bb4129c6bc82e342e001c6364edacc9c0cea85e12b303aaa7df395",
+        "elapsed_seconds": 0.1886
+      }
+    },
+    {
+      "period": "2024-06",
+      "origin_period": "2024-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1919318.1600000001,
+      "mean_6": 1656242.6516666666,
+      "sarima": 2171324.647089937,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2171324.647089937,
+        "raw_prediction": 2171324.647089937,
+        "converged": true,
+        "scale": 1646009.218793679,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6345819401671753,
+          -0.8758149051125876,
+          0.9651454585077064
+        ],
+        "log_likelihood": -166.9302621690388,
+        "training_calendar_months": 89,
+        "training_recorded_months": 76,
+        "training_sha256": "ad40a454a1aae366de7d3ce1aae325ed8aa226532477c33fdbcd3160ad3f151d",
+        "elapsed_seconds": 0.4264
+      },
+      "legacy_fit": {
+        "prediction": 1899077.0860434338,
+        "raw_prediction": 1899077.0860434338,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5398823699491745,
+          -1.0083326433539446,
+          5695733592412.521
+        ],
+        "log_likelihood": -934.1090948756056,
+        "training_calendar_months": 89,
+        "training_recorded_months": 76,
+        "training_sha256": "ad40a454a1aae366de7d3ce1aae325ed8aa226532477c33fdbcd3160ad3f151d",
+        "elapsed_seconds": 0.2945
+      }
+    },
+    {
+      "period": "2024-07",
+      "origin_period": "2024-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2519509.1100000003,
+      "mean_6": 1826837.2616666667,
+      "sarima": 1390795.6952299965,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1390795.6952299965,
+        "raw_prediction": 1390795.6952299965,
+        "converged": true,
+        "scale": 1645583.5431734214,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.634208284388592,
+          -0.902025159596926,
+          0.9313152013632364
+        ],
+        "log_likelihood": -167.88154785130968,
+        "training_calendar_months": 90,
+        "training_recorded_months": 77,
+        "training_sha256": "d1a2d8c87771cc33afa4aedbbb025c466d83d80b5a5be559d59f18b0b4b57b98",
+        "elapsed_seconds": 0.2545
+      },
+      "legacy_fit": {
+        "prediction": 1940062.6039281003,
+        "raw_prediction": 1940062.6039281003,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5396239909365131,
+          -1.008348693336868,
+          5597643818853.215
+        ],
+        "log_likelihood": -949.4224549616133,
+        "training_calendar_months": 90,
+        "training_recorded_months": 77,
+        "training_sha256": "d1a2d8c87771cc33afa4aedbbb025c466d83d80b5a5be559d59f18b0b4b57b98",
+        "elapsed_seconds": 0.1635
+      }
+    },
+    {
+      "period": "2024-08",
+      "origin_period": "2024-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2021858.0799999998,
+      "mean_6": 1892721.801666667,
+      "sarima": 1825256.2121113967,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1825256.2121113967,
+        "raw_prediction": 1825256.2121113967,
+        "converged": true,
+        "scale": 1638883.7579906383,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6370866360220807,
+          -0.9892926146472615,
+          0.8607081870553251
+        ],
+        "log_likelihood": -169.28967702009146,
+        "training_calendar_months": 91,
+        "training_recorded_months": 78,
+        "training_sha256": "3bf9bcb126a10e712ed7df7e926ced75883bfcbf94f21ea9642946b50fbcc2a7",
+        "elapsed_seconds": 1.0479
+      },
+      "legacy_fit": {
+        "prediction": 2213484.916029186,
+        "raw_prediction": 2213484.916029186,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5390677329961904,
+          -1.0111738613783183,
+          5638142092219.309
+        ],
+        "log_likelihood": -965.1712987263651,
+        "training_calendar_months": 91,
+        "training_recorded_months": 78,
+        "training_sha256": "3bf9bcb126a10e712ed7df7e926ced75883bfcbf94f21ea9642946b50fbcc2a7",
+        "elapsed_seconds": 0.1653
+      }
+    },
+    {
+      "period": "2024-09",
+      "origin_period": "2024-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1935311.57,
+      "mean_6": 2049737.4133333333,
+      "sarima": 1917232.1234953045,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1917232.1234953045,
+        "raw_prediction": 1917232.1234953045,
+        "converged": true,
+        "scale": 1636941.1054916529,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6362790513328557,
+          -0.9894784734828524,
+          0.8496675562789096
+        ],
+        "log_likelihood": -170.28630799014215,
+        "training_calendar_months": 92,
+        "training_recorded_months": 79,
+        "training_sha256": "7deef78781e2dfc46898701b0c274cd69ffea70cf3fdfda2c72b27b1f073cb77",
+        "elapsed_seconds": 1.7009
+      },
+      "legacy_fit": {
+        "prediction": 2124566.6349168015,
+        "raw_prediction": 2124566.6349168015,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5394231891480253,
+          -1.0105977536599526,
+          5539883390827.572
+        ],
+        "log_likelihood": -980.4646574113061,
+        "training_calendar_months": 92,
+        "training_recorded_months": 79,
+        "training_sha256": "7deef78781e2dfc46898701b0c274cd69ffea70cf3fdfda2c72b27b1f073cb77",
+        "elapsed_seconds": 0.5628
+      }
+    },
+    {
+      "period": "2024-10",
+      "origin_period": "2024-09",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1405131.23,
+      "mean_6": 2028954.3766666667,
+      "sarima": 2378001.9413594436,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2378001.9413594436,
+        "raw_prediction": 2378001.9413594436,
+        "converged": true,
+        "scale": 1635823.5369089185,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6360698617811276,
+          -0.9965265783890256,
+          0.832387399921949
+        ],
+        "log_likelihood": -171.23677592687795,
+        "training_calendar_months": 93,
+        "training_recorded_months": 80,
+        "training_sha256": "ebba8637cc1b5703bef9129eeb7b3cb7e01d556c007b25af1148fe5fa292919b",
+        "elapsed_seconds": 1.7165
+      },
+      "legacy_fit": {
+        "prediction": 2017947.369664614,
+        "raw_prediction": 2017947.369664614,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.539377717058794,
+          -1.0102968848312721,
+          5467080549432.044
+        ],
+        "log_likelihood": -995.8219391426379,
+        "training_calendar_months": 93,
+        "training_recorded_months": 80,
+        "training_sha256": "ebba8637cc1b5703bef9129eeb7b3cb7e01d556c007b25af1148fe5fa292919b",
+        "elapsed_seconds": 0.5075
+      }
+    },
+    {
+      "period": "2024-11",
+      "origin_period": "2024-10",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1088480.0,
+      "mean_6": 1941556.745,
+      "sarima": 1970745.3387710839,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1970745.3387710839,
+        "raw_prediction": 1970745.3387710839,
+        "converged": true,
+        "scale": 1641615.501235976,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.638446035473107,
+          -0.9793346571708191,
+          0.8324805050718724
+        ],
+        "log_likelihood": -172.08723935536398,
+        "training_calendar_months": 94,
+        "training_recorded_months": 81,
+        "training_sha256": "300464258f84264d4805b3ce8442e5e836fe2a32d6d6132295be57bf98cfc9c4",
+        "elapsed_seconds": 2.3297
+      },
+      "legacy_fit": {
+        "prediction": 1740629.6077713137,
+        "raw_prediction": 1740629.6077713137,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5379573506636506,
+          -1.0115749361230613,
+          5368144128930.101
+        ],
+        "log_likelihood": -1011.1091353685197,
+        "training_calendar_months": 94,
+        "training_recorded_months": 81,
+        "training_sha256": "300464258f84264d4805b3ce8442e5e836fe2a32d6d6132295be57bf98cfc9c4",
+        "elapsed_seconds": 0.5288
+      }
+    },
+    {
+      "period": "2024-12",
+      "origin_period": "2024-11",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1780098.76,
+      "mean_6": 1814934.6916666667,
+      "sarima": 470232.4204249443,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 470232.4204249443,
+        "raw_prediction": 470232.4204249443,
+        "converged": true,
+        "scale": 1651950.0221258097,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6361884908106462,
+          -0.9387683544338413,
+          0.8448086477244946
+        ],
+        "log_likelihood": -172.70542735090285,
+        "training_calendar_months": 95,
+        "training_recorded_months": 82,
+        "training_sha256": "6bf1cf75dadadaffce1521e8adcaadf4230bfe65c4f4502dfe06fd5b4760536a",
+        "elapsed_seconds": 0.3422
+      },
+      "legacy_fit": {
+        "prediction": 1512541.1255437587,
+        "raw_prediction": 1512541.1255437587,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5352929412549395,
+          -1.0119643099715212,
+          5289233530216.401
+        ],
+        "log_likelihood": -1026.4516449612497,
+        "training_calendar_months": 95,
+        "training_recorded_months": 82,
+        "training_sha256": "6bf1cf75dadadaffce1521e8adcaadf4230bfe65c4f4502dfe06fd5b4760536a",
+        "elapsed_seconds": 0.3259
+      }
+    },
+    {
+      "period": "2025-01",
+      "origin_period": "2024-12",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1933622.7800000003,
+      "mean_6": 1791731.4583333333,
+      "sarima": 2253252.5010216925,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2253252.5010216925,
+        "raw_prediction": 2253252.5010216925,
+        "converged": true,
+        "scale": 1651644.346886523,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6426099957371757,
+          -0.9280683343833265,
+          0.8489332562198274
+        ],
+        "log_likelihood": -173.94080947345478,
+        "training_calendar_months": 96,
+        "training_recorded_months": 83,
+        "training_sha256": "84b8c5308729acf9186dfa9245327e02591b01a26a7a8441f6ab2f5a33fe4bba",
+        "elapsed_seconds": 0.295
+      },
+      "legacy_fit": {
+        "prediction": 3185724.1126498873,
+        "raw_prediction": 3185724.1126498873,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5353499563391904,
+          -1.0140523705348217,
+          5234330759789.105
+        ],
+        "log_likelihood": -1041.8307140080383,
+        "training_calendar_months": 96,
+        "training_recorded_months": 83,
+        "training_sha256": "84b8c5308729acf9186dfa9245327e02591b01a26a7a8441f6ab2f5a33fe4bba",
+        "elapsed_seconds": 0.1704
+      }
+    },
+    {
+      "period": "2025-02",
+      "origin_period": "2025-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4371550.0,
+      "mean_6": 1694083.7366666666,
+      "sarima": 1988235.9511733733,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1988235.9511733733,
+        "raw_prediction": 1988235.9511733733,
+        "converged": true,
+        "scale": 1649433.859535676,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6438345235057241,
+          -0.9681315264908316,
+          0.8099682240526346
+        ],
+        "log_likelihood": -174.93277770431416,
+        "training_calendar_months": 97,
+        "training_recorded_months": 84,
+        "training_sha256": "91a1f4df7a9b22d9ce37abd81505923d54e7b2f5fec6acedd5685ce316faf73d",
+        "elapsed_seconds": 0.3267
+      },
+      "legacy_fit": {
+        "prediction": 2596302.9476263714,
+        "raw_prediction": 2596302.9476263714,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.537508235379972,
+          -1.0065710063883084,
+          5147747273073.69
+        ],
+        "log_likelihood": -1057.224541748611,
+        "training_calendar_months": 97,
+        "training_recorded_months": 84,
+        "training_sha256": "91a1f4df7a9b22d9ce37abd81505923d54e7b2f5fec6acedd5685ce316faf73d",
+        "elapsed_seconds": 0.1633
+      }
+    },
+    {
+      "period": "2025-03",
+      "origin_period": "2025-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1982968.5,
+      "mean_6": 2085699.0566666666,
+      "sarima": 2245045.7246313198,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2245045.7246313198,
+        "raw_prediction": 2245045.7246313198,
+        "converged": true,
+        "scale": 1643189.836734918,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6418767270590534,
+          -0.8346647484484817,
+          0.9222727774762488
+        ],
+        "log_likelihood": -177.15233077073,
+        "training_calendar_months": 98,
+        "training_recorded_months": 85,
+        "training_sha256": "c7fb951e10ebce0bdd56bbc2b3a35ba4e3dca74804f06ba1af0d1beab98826af",
+        "elapsed_seconds": 0.2006
+      },
+      "legacy_fit": {
+        "prediction": 3474423.2369753793,
+        "raw_prediction": 3474423.2369753793,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5451876022686135,
+          -1.0137714109262062,
+          5227652218717.294
+        ],
+        "log_likelihood": -1073.3708359787029,
+        "training_calendar_months": 98,
+        "training_recorded_months": 85,
+        "training_sha256": "c7fb951e10ebce0bdd56bbc2b3a35ba4e3dca74804f06ba1af0d1beab98826af",
+        "elapsed_seconds": 0.1664
+      }
+    },
+    {
+      "period": "2025-04",
+      "origin_period": "2025-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2046629.37,
+      "mean_6": 2093641.8783333332,
+      "sarima": 1826800.949058642,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 1826800.949058642,
+        "raw_prediction": 1826800.949058642,
+        "converged": true,
+        "scale": 1640566.574553545,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6442915816283664,
+          -0.8363156344472067,
+          0.9119649111084778
+        ],
+        "log_likelihood": -178.16884743291425,
+        "training_calendar_months": 99,
+        "training_recorded_months": 86,
+        "training_sha256": "4011e90f594d51591ade385237284970990c739ad3a61a3eefdeba41ea53690e",
+        "elapsed_seconds": 0.1883
+      },
+      "legacy_fit": {
+        "prediction": 2771174.9307844574,
+        "raw_prediction": 2771174.9307844574,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5572920677032576,
+          -1.0014952696121915,
+          5178138953852.549
+        ],
+        "log_likelihood": -1088.9494207392931,
+        "training_calendar_months": 99,
+        "training_recorded_months": 86,
+        "training_sha256": "4011e90f594d51591ade385237284970990c739ad3a61a3eefdeba41ea53690e",
+        "elapsed_seconds": 0.1476
+      }
+    },
+    {
+      "period": "2025-05",
+      "origin_period": "2025-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2963818.65,
+      "mean_6": 2200558.235,
+      "sarima": 2978963.282438186,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2978963.282438186,
+        "raw_prediction": 2978963.282438186,
+        "converged": true,
+        "scale": 1637240.9066870615,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6437268118784889,
+          -0.8516469140110835,
+          0.8943663994310534
+        ],
+        "log_likelihood": -179.20586641712077,
+        "training_calendar_months": 100,
+        "training_recorded_months": 87,
+        "training_sha256": "0c4e045385e63b6fa012b97ca9ebc19b7245232b4dd188024589795c08d0e86c",
+        "elapsed_seconds": 0.2189
+      },
+      "legacy_fit": {
+        "prediction": 2459654.2573378207,
+        "raw_prediction": 2459654.2573378207,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5570356629135353,
+          -0.9968037181905021,
+          5107225657340.562
+        ],
+        "log_likelihood": -1104.284642746859,
+        "training_calendar_months": 100,
+        "training_recorded_months": 87,
+        "training_sha256": "0c4e045385e63b6fa012b97ca9ebc19b7245232b4dd188024589795c08d0e86c",
+        "elapsed_seconds": 0.1966
+      }
+    },
+    {
+      "period": "2025-06",
+      "origin_period": "2025-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3708155.51,
+      "mean_6": 2513114.6766666668,
+      "sarima": 2846002.290496017,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2846002.290496017,
+        "raw_prediction": 2846002.290496017,
+        "converged": true,
+        "scale": 1628451.3627090538,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6440015861690341,
+          -0.8593654335598079,
+          0.8872908554268438
+        ],
+        "log_likelihood": -180.48447466352695,
+        "training_calendar_months": 101,
+        "training_recorded_months": 88,
+        "training_sha256": "cb0896d33c6c56cafcd84e670a235192b90b09f7a6c80788b884e0afc5725dd0",
+        "elapsed_seconds": 0.2223
+      },
+      "legacy_fit": {
+        "prediction": 2681398.7456933586,
+        "raw_prediction": 2681398.7456933586,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5607752539034798,
+          -0.9934788475619099,
+          5037957703604.933
+        ],
+        "log_likelihood": -1119.5869656586908,
+        "training_calendar_months": 101,
+        "training_recorded_months": 88,
+        "training_sha256": "cb0896d33c6c56cafcd84e670a235192b90b09f7a6c80788b884e0afc5725dd0",
+        "elapsed_seconds": 0.1513
+      }
+    },
+    {
+      "period": "2025-07",
+      "origin_period": "2025-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2328137.81,
+      "mean_6": 2834457.4683333337,
+      "sarima": 2660844.2237271904,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2660844.2237271904,
+        "raw_prediction": 2660844.2237271904,
+        "converged": true,
+        "scale": 1619705.225694907,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6415132294495189,
+          -0.850157327533496,
+          0.8941897654540627
+        ],
+        "log_likelihood": -181.91995824715465,
+        "training_calendar_months": 102,
+        "training_recorded_months": 89,
+        "training_sha256": "50f85d5b3bc8751bbf72e938120885d07eab6562cc2d754325de4b448bedceb0",
+        "elapsed_seconds": 0.2233
+      },
+      "legacy_fit": {
+        "prediction": 3106720.4958098684,
+        "raw_prediction": 3106720.4958098684,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5618322733971249,
+          -0.9920736562610548,
+          4969893707612.756
+        ],
+        "log_likelihood": -1134.9615913425753,
+        "training_calendar_months": 102,
+        "training_recorded_months": 89,
+        "training_sha256": "50f85d5b3bc8751bbf72e938120885d07eab6562cc2d754325de4b448bedceb0",
+        "elapsed_seconds": 0.1555
+      }
+    },
+    {
+      "period": "2025-08",
+      "origin_period": "2025-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2821956.6899999995,
+      "mean_6": 2900209.973333333,
+      "sarima": 2449969.8371194946,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2449969.8371194946,
+        "raw_prediction": 2449969.8371194946,
+        "converged": true,
+        "scale": 1614300.5869984964,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6433585198720628,
+          -0.8563401534785657,
+          0.8853767961866282
+        ],
+        "log_likelihood": -183.07497550918526,
+        "training_calendar_months": 103,
+        "training_recorded_months": 90,
+        "training_sha256": "e2735cac53210fb49ab6f7b327906723b95671adca64658be290803c3962d9af",
+        "elapsed_seconds": 0.4692
+      },
+      "legacy_fit": {
+        "prediction": 2755102.3974543544,
+        "raw_prediction": 2755102.3974543544,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5661392534650429,
+          -0.988676927711963,
+          4923593198385.498
+        ],
+        "log_likelihood": -1150.3676100446155,
+        "training_calendar_months": 103,
+        "training_recorded_months": 90,
+        "training_sha256": "e2735cac53210fb49ab6f7b327906723b95671adca64658be290803c3962d9af",
+        "elapsed_seconds": 0.158
+      }
+    },
+    {
+      "period": "2025-09",
+      "origin_period": "2025-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 8963670.670000004,
+      "mean_6": 2641944.4216666664,
+      "sarima": 2585855.0096855704,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 2585855.0096855704,
+        "raw_prediction": 2585855.0096855704,
+        "converged": true,
+        "scale": 1606340.2208650552,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6430466878181207,
+          -0.8669405894501,
+          0.8769800870138601
+        ],
+        "log_likelihood": -184.36017662345668,
+        "training_calendar_months": 104,
+        "training_recorded_months": 91,
+        "training_sha256": "b46f119a915707e92d0fa91bafd20ce1d4eb84b8b168ba120737b4e189d23460",
+        "elapsed_seconds": 0.545
+      },
+      "legacy_fit": {
+        "prediction": 2783597.106232155,
+        "raw_prediction": 2783597.106232155,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5659180799715772,
+          -0.9888761988674951,
+          4849464532155.987
+        ],
+        "log_likelihood": -1165.5868886790802,
+        "training_calendar_months": 104,
+        "training_recorded_months": 91,
+        "training_sha256": "b46f119a915707e92d0fa91bafd20ce1d4eb84b8b168ba120737b4e189d23460",
+        "elapsed_seconds": 0.3901
+      }
+    },
+    {
+      "period": "2025-10",
+      "origin_period": "2025-09",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3466033.91,
+      "mean_6": 3805394.7833333337,
+      "sarima": 5105981.6579188965,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5105981.6579188965,
+        "raw_prediction": 5105981.6579188965,
+        "converged": true,
+        "scale": 1700622.7385847298,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6250333419536527,
+          -0.8092374829588198,
+          0.9773231884545608
+        ],
+        "log_likelihood": -188.59482426287457,
+        "training_calendar_months": 105,
+        "training_recorded_months": 92,
+        "training_sha256": "ee0679f6836242e5d76ca5ad753a5c3f8cb4a4a8569468b1e65ddb310efc7360",
+        "elapsed_seconds": 0.4231
+      },
+      "legacy_fit": {
+        "prediction": 5478215.820687507,
+        "raw_prediction": 5478215.820687507,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.5653280011611077,
+          -0.9991443715838647,
+          5399539635893.618
+        ],
+        "log_likelihood": -1186.9868769935222,
+        "training_calendar_months": 105,
+        "training_recorded_months": 92,
+        "training_sha256": "ee0679f6836242e5d76ca5ad753a5c3f8cb4a4a8569468b1e65ddb310efc7360",
+        "elapsed_seconds": 0.4982
+      }
+    },
+    {
+      "period": "2025-11",
+      "origin_period": "2025-10",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3168364.81,
+      "mean_6": 4041962.2066666675,
+      "sarima": 4255252.411211416,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4255252.411211416,
+        "raw_prediction": 4255252.411211416,
+        "converged": true,
+        "scale": 1691467.5306766566,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6574358649721838,
+          -0.7919278443145157,
+          0.99507163843285
+        ],
+        "log_likelihood": -190.33736180670311,
+        "training_calendar_months": 106,
+        "training_recorded_months": 93,
+        "training_sha256": "f85134b055592628e89bbb8a1008c6b6d3566e4230c0f3ddd552c1db65224f00",
+        "elapsed_seconds": 0.1878
+      },
+      "legacy_fit": {
+        "prediction": 4535834.731507171,
+        "raw_prediction": 4535834.731507171,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6037004752827727,
+          -0.9948146112381911,
+          5358547935875.735
+        ],
+        "log_likelihood": -1202.7479016511427,
+        "training_calendar_months": 106,
+        "training_recorded_months": 93,
+        "training_sha256": "f85134b055592628e89bbb8a1008c6b6d3566e4230c0f3ddd552c1db65224f00",
+        "elapsed_seconds": 0.3235
+      }
+    },
+    {
+      "period": "2025-12",
+      "origin_period": "2025-11",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 7357947.05,
+      "mean_6": 4076053.233333334,
+      "sarima": 3227280.4144874765,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3227280.4144874765,
+        "raw_prediction": 3227280.4144874765,
+        "converged": true,
+        "scale": 1682618.9734347872,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6661675402361606,
+          -0.7842159325913662,
+          1.0020978037767978
+        ],
+        "log_likelihood": -191.88472145702949,
+        "training_calendar_months": 107,
+        "training_recorded_months": 94,
+        "training_sha256": "f48c1e4e6796aa489802db0ee4d7fe44c12e0a7fbcea2e00805a97b89c54f855",
+        "elapsed_seconds": 0.1869
+      },
+      "legacy_fit": {
+        "prediction": 3952869.1628193245,
+        "raw_prediction": 3952869.1628193245,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6114098752008603,
+          -0.9923340019349908,
+          5294856420614.629
+        ],
+        "log_likelihood": -1218.2627263424708,
+        "training_calendar_months": 107,
+        "training_recorded_months": 94,
+        "training_sha256": "f48c1e4e6796aa489802db0ee4d7fe44c12e0a7fbcea2e00805a97b89c54f855",
+        "elapsed_seconds": 0.22
+      }
+    },
+    {
+      "period": "2026-01",
+      "origin_period": "2025-12",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1906192.71,
+      "mean_6": 4684351.823333334,
+      "sarima": 5800801.448467451,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5800801.448467451,
+        "raw_prediction": 5800801.448467451,
+        "converged": true,
+        "scale": 1721772.1262194705,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6483206801334652,
+          -0.7298123263941358,
+          1.0370716007162002
+        ],
+        "log_likelihood": -193.7276334479523,
+        "training_calendar_months": 108,
+        "training_recorded_months": 95,
+        "training_sha256": "50f172c708a96ea86945e422530490f062c77ff13f1069df4e76a3a1252972bb",
+        "elapsed_seconds": 0.1627
+      },
+      "legacy_fit": {
+        "prediction": 6969090.970038933,
+        "raw_prediction": 6969090.970038933,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6038444158057409,
+          -1.0186064495488314,
+          5391850925068.894
+        ],
+        "log_likelihood": -1235.2182942743439,
+        "training_calendar_months": 108,
+        "training_recorded_months": 95,
+        "training_sha256": "50f172c708a96ea86945e422530490f062c77ff13f1069df4e76a3a1252972bb",
+        "elapsed_seconds": 0.2354
+      }
+    },
+    {
+      "period": "2026-02",
+      "origin_period": "2026-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4868271.52,
+      "mean_6": 4614027.640000001,
+      "sarima": 5114665.289236857,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5114665.289236857,
+        "raw_prediction": 5114665.289236857,
+        "converged": true,
+        "scale": 1719868.6076911772,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6898726940631499,
+          -0.7390441892668401,
+          1.0816511051893112
+        ],
+        "log_likelihood": -197.04509906321059,
+        "training_calendar_months": 109,
+        "training_recorded_months": 96,
+        "training_sha256": "1147429bff676509e508ba0dc3d8dc5ad826960f9987394ad5b6f3f29ee9c708",
+        "elapsed_seconds": 0.178
+      },
+      "legacy_fit": {
+        "prediction": 4970827.636994527,
+        "raw_prediction": 4970827.636994527,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6526609775023604,
+          -0.9743944475529346,
+          5601773120840.317
+        ],
+        "log_likelihood": -1253.6481540886032,
+        "training_calendar_months": 109,
+        "training_recorded_months": 96,
+        "training_sha256": "1147429bff676509e508ba0dc3d8dc5ad826960f9987394ad5b6f3f29ee9c708",
+        "elapsed_seconds": 0.1868
+      }
+    },
+    {
+      "period": "2026-03",
+      "origin_period": "2026-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4362032.64,
+      "mean_6": 4955080.111666667,
+      "sarima": 3748379.778145685,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3748379.778145685,
+        "raw_prediction": 3748379.778145685,
+        "converged": true,
+        "scale": 1717167.2986602797,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6908747091234061,
+          -0.7477981870436374,
+          1.0684468868761876
+        ],
+        "log_likelihood": -198.14265207823084,
+        "training_calendar_months": 110,
+        "training_recorded_months": 97,
+        "training_sha256": "e847099fadf7665c32e302061d73e75af18b312fe57f6ac61509dede79f2bd93",
+        "elapsed_seconds": 0.3557
+      },
+      "legacy_fit": {
+        "prediction": 4775750.619083634,
+        "raw_prediction": 4775750.619083634,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6522371066288024,
+          -0.9742955361396785,
+          5570536647960.022
+        ],
+        "log_likelihood": -1269.1410701466832,
+        "training_calendar_months": 110,
+        "training_recorded_months": 97,
+        "training_sha256": "e847099fadf7665c32e302061d73e75af18b312fe57f6ac61509dede79f2bd93",
+        "elapsed_seconds": 0.1786
+      }
+    },
+    {
+      "period": "2026-04",
+      "origin_period": "2026-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4853985.449999999,
+      "mean_6": 4188140.44,
+      "sarima": 3660662.4197389483,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 3660662.4197389483,
+        "raw_prediction": 3660662.4197389483,
+        "converged": true,
+        "scale": 1710887.6834358592,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.691918430556496,
+          -0.755361076766522,
+          1.0616974469606795
+        ],
+        "log_likelihood": -199.46396011362776,
+        "training_calendar_months": 111,
+        "training_recorded_months": 98,
+        "training_sha256": "4581c3f1cbc2f5d9d81859487b790e9f2441346141d198cd5ff359f7493e8399",
+        "elapsed_seconds": 0.4794
+      },
+      "legacy_fit": {
+        "prediction": 4561825.358621387,
+        "raw_prediction": 4561825.358621387,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6521112529762016,
+          -0.9705919203611646,
+          5521774188888.796
+        ],
+        "log_likelihood": -1284.581896868531,
+        "training_calendar_months": 111,
+        "training_recorded_months": 98,
+        "training_sha256": "4581c3f1cbc2f5d9d81859487b790e9f2441346141d198cd5ff359f7493e8399",
+        "elapsed_seconds": 0.4746
+      }
+    },
+    {
+      "period": "2026-05",
+      "origin_period": "2026-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4300111.69,
+      "mean_6": 4419465.696666666,
+      "sarima": 5087170.157334895,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5087170.157334895,
+        "raw_prediction": 5087170.157334895,
+        "converged": true,
+        "scale": 1707998.4851949324,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6919044889976147,
+          -0.7658528165775194,
+          1.0536316901259346
+        ],
+        "log_likelihood": -200.78515348573572,
+        "training_calendar_months": 112,
+        "training_recorded_months": 99,
+        "training_sha256": "c3a0b178545f78623c047210e1354e9147cc77282c6645bd37b54ebacf9f4d5c",
+        "elapsed_seconds": 0.6822
+      },
+      "legacy_fit": {
+        "prediction": 4877188.023515693,
+        "raw_prediction": 4877188.023515693,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6521310569076144,
+          -0.9726917945446488,
+          5454570134529.836
+        ],
+        "log_likelihood": -1299.9424831626955,
+        "training_calendar_months": 112,
+        "training_recorded_months": 99,
+        "training_sha256": "c3a0b178545f78623c047210e1354e9147cc77282c6645bd37b54ebacf9f4d5c",
+        "elapsed_seconds": 0.6221
+      }
+    },
+    {
+      "period": "2026-06",
+      "origin_period": "2026-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 6043736.3,
+      "mean_6": 4608090.176666667,
+      "sarima": 5014789.956471734,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 5014789.956471734,
+        "raw_prediction": 5014789.956471734,
+        "converged": true,
+        "scale": 1701467.6498188786,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6941998252364022,
+          -0.76701924291492,
+          1.0514490807855843
+        ],
+        "log_likelihood": -202.16428862086178,
+        "training_calendar_months": 113,
+        "training_recorded_months": 100,
+        "training_sha256": "e85389c57c2393d29dbe75b836f19e98fdebf433d4f3b00415bfbe9ebd184eb0",
+        "elapsed_seconds": 0.1879
+      },
+      "legacy_fit": {
+        "prediction": 4659382.045254267,
+        "raw_prediction": 4659382.045254267,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6507410004207437,
+          -0.9747843487814363,
+          5389357086977.468
+        ],
+        "log_likelihood": -1315.3216689672379,
+        "training_calendar_months": 113,
+        "training_recorded_months": 100,
+        "training_sha256": "e85389c57c2393d29dbe75b836f19e98fdebf433d4f3b00415bfbe9ebd184eb0",
+        "elapsed_seconds": 0.6661
+      }
+    },
+    {
+      "period": "2026-07",
+      "origin_period": "2026-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 9515099.620000001,
+      "mean_6": 4389055.051666667,
+      "sarima": 4572741.935100193,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 4572741.935100193,
+        "raw_prediction": 4572741.935100193,
+        "converged": true,
+        "scale": 1712045.7180768894,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6927641548651916,
+          -0.7584788631118218,
+          1.0345598890378012
+        ],
+        "log_likelihood": -202.73595712218875,
+        "training_calendar_months": 114,
+        "training_recorded_months": 101,
+        "training_sha256": "6719579bbde054da04628ac0d21c63fbc834f0bc91e8f8aa0c655636ec24a9db",
+        "elapsed_seconds": 0.1923
+      },
+      "legacy_fit": {
+        "prediction": 5016314.227452616,
+        "raw_prediction": 5016314.227452616,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6542523398578619,
+          -0.9711896610567704,
+          5323401162303.738
+        ],
+        "log_likelihood": -1330.834956796059,
+        "training_calendar_months": 114,
+        "training_recorded_months": 101,
+        "training_sha256": "6719579bbde054da04628ac0d21c63fbc834f0bc91e8f8aa0c655636ec24a9db",
+        "elapsed_seconds": 0.2219
+      }
+    },
+    {
+      "period": "2026-08",
+      "origin_period": "2026-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 8632743.34,
+      "mean_6": 5657206.203333333,
+      "sarima": 6185212.956820432,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 6185212.956820432,
+        "raw_prediction": 6185212.956820432,
+        "converged": true,
+        "scale": 1803817.424822934,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6804831152194402,
+          -0.7390473456940994,
+          1.0128643813081297
+        ],
+        "log_likelihood": -202.88630916114374,
+        "training_calendar_months": 115,
+        "training_recorded_months": 102,
+        "training_sha256": "9ef65939ec61164297d71a3045c53f5a7a090d8063ec5e1136e0b304e6b989ca",
+        "elapsed_seconds": 0.6177
+      },
+      "legacy_fit": {
+        "prediction": 6672146.483810754,
+        "raw_prediction": 6672146.483810754,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6422524310499353,
+          -0.990671700578987,
+          5610313138601.272
+        ],
+        "log_likelihood": -1349.2526492400575,
+        "training_calendar_months": 115,
+        "training_recorded_months": 102,
+        "training_sha256": "9ef65939ec61164297d71a3045c53f5a7a090d8063ec5e1136e0b304e6b989ca",
+        "elapsed_seconds": 0.4623
+      }
+    },
+    {
+      "period": "2026-09",
+      "origin_period": "2026-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 11347453.120000001,
+      "mean_6": 6284618.173333335,
+      "sarima": 8821412.859819695,
+      "missing_reason": null,
+      "safe_fit": {
+        "prediction": 8821412.859819695,
+        "raw_prediction": 8821412.859819695,
+        "converged": true,
+        "scale": 1862739.7197968818,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6530667657070536,
+          -0.727537799675665,
+          0.9609665512858375
+        ],
+        "log_likelihood": -201.76803771786368,
+        "training_calendar_months": 116,
+        "training_recorded_months": 103,
+        "training_sha256": "9c2163a7855f1e1ff473b540416491cd57f49df189d53df1d30c6f7105bb14d3",
+        "elapsed_seconds": 0.5317
+      },
+      "legacy_fit": {
+        "prediction": 7504137.40262944,
+        "raw_prediction": 7504137.40262944,
+        "converged": true,
+        "scale": 1.0,
+        "warnings": [],
+        "reason": null,
+        "parameters": [
+          -0.6194113970876381,
+          -0.9992819888208235,
+          5562151764861.411
+        ],
+        "log_likelihood": -1365.0030910823318,
+        "training_calendar_months": 116,
+        "training_recorded_months": 103,
+        "training_sha256": "9c2163a7855f1e1ff473b540416491cd57f49df189d53df1d30c6f7105bb14d3",
+        "elapsed_seconds": 0.6923
+      }
+    }
+  ],
+  "summaries": {
+    "development": {
+      "sarima": {
+        "n": 24,
+        "expected": 24,
+        "wape_pct": 53.24324539608781,
+        "mae_php": 1854511.877820043,
+        "rmse_php": 2165761.2825255943,
+        "mean_error_php": 332212.9317848748,
+        "bias_pct": 9.537870780082583
+      },
+      "mean_6_common": {
+        "n": 24,
+        "expected": 24,
+        "wape_pct": 46.83368771499703,
+        "mae_php": 1631261.0079166666,
+        "rmse_php": 1883452.0963250115,
+        "mean_error_php": 474286.04291666666,
+        "bias_pct": 13.61680584145709
+      },
+      "mean_6_all": {
+        "n": 24,
+        "expected": 24,
+        "wape_pct": 46.83368771499703,
+        "mae_php": 1631261.0079166666,
+        "rmse_php": 1883452.0963250115,
+        "mean_error_php": 474286.04291666666,
+        "bias_pct": 13.61680584145709
+      },
+      "bootstrap_90pct_mean_abs_diff_php": [
+        -4383.554078545897,
+        509749.01163947117
+      ],
+      "checks": {
+        "complete_coverage": true,
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false,
+      "months_sarima_better": 11,
+      "unavailable_months": []
+    },
+    "retrospective": {
+      "sarima": {
+        "n": 33,
+        "expected": 33,
+        "wape_pct": 38.33529218368396,
+        "mae_php": 1424840.267148738,
+        "rmse_php": 2053519.1388395224,
+        "mean_error_php": -547653.9841294765,
+        "bias_pct": -14.734616911953472
+      },
+      "mean_6_common": {
+        "n": 33,
+        "expected": 33,
+        "wape_pct": 32.67322154460353,
+        "mae_php": 1214393.293030303,
+        "rmse_php": 2024049.3975944011,
+        "mean_error_php": -744353.862020202,
+        "bias_pct": -20.026822266680977
+      },
+      "mean_6_all": {
+        "n": 33,
+        "expected": 33,
+        "wape_pct": 32.67322154460353,
+        "mae_php": 1214393.293030303,
+        "rmse_php": 2024049.3975944011,
+        "mean_error_php": -744353.862020202,
+        "bias_pct": -20.026822266680977
+      },
+      "bootstrap_90pct_mean_abs_diff_php": [
+        32396.678785650765,
+        482632.51049049996
+      ],
+      "checks": {
+        "complete_coverage": true,
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false,
+      "months_sarima_better": 11,
+      "unavailable_months": []
+    }
+  },
+  "limitations": [
+    "Previously inspected historical months; no untouched holdout or prospective accuracy.",
+    "Routine itemized PHP sales exclude large documents; these are not physical medicine quantities or complete company demand.",
+    "Safer constraints and scaling change the numerical specification; no tuning search was performed.",
+    "Warnings are retained. Unconverged/nonfinite fits are unavailable, never replaced with the reference.",
+    "No forecast interval, model activation or procurement approval."
+  ]
+}

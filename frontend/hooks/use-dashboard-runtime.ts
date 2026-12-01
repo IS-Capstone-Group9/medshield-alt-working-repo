@@ -22,6 +22,12 @@ import { installDescriptiveProfilePanels } from '@/services/api/descriptive-prof
 import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
 import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
 import { installProductCategoryPanel } from '@/services/api/product-category-panel'
+import {
+  installGoldV2TaxonomyPanel,
+  installGoldV2CategoryDriversPanel,
+  installGoldV2CategoryPosturePanel,
+} from '@/services/api/gold-v2-analytics-panels'
+import { installCategoryForecastPanel } from '@/services/api/category-forecast-panel'
 import { installProductPlanningPanel } from '@/services/api/product-planning-panel'
 import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
@@ -45,6 +51,7 @@ import { installSalesAnalysisLayout } from '@/services/api/sales-analysis-layout
 import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
 import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
 import { installOverviewWorkspace } from '@/services/api/overview-workspace'
+import { installInsightCards } from '@/services/api/insight-cards-panel'
 import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
@@ -303,14 +310,19 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
-        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
+        const disposeGoldV2Taxonomy = installGoldV2TaxonomyPanel(root)
+        const disposeGoldV2Drivers = installGoldV2CategoryDriversPanel(root)
+        const disposeCategoryForecast = installCategoryForecastPanel(root)
+        const disposeGoldV2Posture = installGoldV2CategoryPosturePanel(root)
+        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub(); disposeGoldV2Posture(); disposeCategoryForecast(); disposeGoldV2Drivers(); disposeGoldV2Taxonomy() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
         disposeSeasonalOutlook = installSeasonalOutlookWorkspace(root)
         const disposeSettings = installSettings(root)
         const disposeAuditLogs = installAuditLogsPanel(root)
         const disposeOverviewWorkspace = installOverviewWorkspace(root)
+        const disposeInsightCards = installInsightCards(root)
         const prevDisposeAnalyticsOutputs = disposeAnalyticsOutputs
-        disposeAnalyticsOutputs = () => { disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
+        disposeAnalyticsOutputs = () => { disposeInsightCards(); disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
 
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.

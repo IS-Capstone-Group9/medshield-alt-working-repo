@@ -40,3 +40,23 @@ export const ITEMIZED_PREVIEW_BINDING = {
     "business_financial_release_approved": false
   }
 } as const
+
+// Dashboard category publication for the same frozen itemized population (decision 055).
+export const ITEMIZED_CLASSIFICATION_BINDING = {
+  id: 'catalog_376bbbf1b147e4b2',
+  goldTable: 'workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_376bbbf1b147e4b2_itemized_v1',
+  warehouseReleaseId: '5df98130b9ec13ef',
+  warehouseTable: 'workspace.medshield_warehouse.release_5df98130b9ec13ef_gold_itemized_catalog_376bbbf1b147e4b2_v1',
+  rowHashSum: '-249662016324025672296',
+} as const
+// Classification release v2: corrected categories from decision 064 (decision 065).
+export const ITEMIZED_CLASSIFICATION_BINDING_V2 = {
+  id: 'catalog_ece3e324e4fadfef',
+  goldTable: 'workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_catalog_ece3e324e4fadfef_itemized_v2',
+  warehouseReleaseId: '5df98130b9ec13ef',
+  warehouseTable: 'workspace.medshield_warehouse.release_5df98130b9ec13ef_gold_itemized_catalog_ece3e324e4fadfef_v2',
+  rowHashSum: '-632982972307589425830',
+} as const
+
+export const ITEMIZED_CLASSIFICATION_BINDINGS = [ITEMIZED_CLASSIFICATION_BINDING, ITEMIZED_CLASSIFICATION_BINDING_V2] as const
+export const itemizedClassificationBinding = (id: string) => ITEMIZED_CLASSIFICATION_BINDINGS.find(binding => binding.id === id)

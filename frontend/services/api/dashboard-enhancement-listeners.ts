@@ -21,6 +21,7 @@ import type { User } from '@/lib/auth-tokens'
 import { installSalesScopeControl, updateSalesScopeStatus } from './sales-scope-control'
 import { installSourceRecheck } from './source-recheck'
 import { installDashboardNavigation } from './dashboard-navigation'
+import { ApiRequestError } from './api-client'
 
 const DASHBOARD_PAGE_META = {
   overview: ['Overview', 'Sales, profit, and coverage summary'],
@@ -30,7 +31,7 @@ const DASHBOARD_PAGE_META = {
   forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
   inventory: ['Inventory Planning', 'Stock review, medicine watchlist, and scenario planner'],
   'seasonal-outlook': [
-    'Seasonal & Health Outlook',
+    'Seasonal & Health',
     'Disease- and weather-informed planning context (not sales forecasts)',
   ],
   data: ['Data Sources', 'Live Gold provenance, release status, and intake policy'],
@@ -201,7 +202,11 @@ export function installDashboardEnhancements(
     if (refresh) { refresh.disabled = true; refresh.textContent = 'Refreshing…' }
     const status = root.querySelector('#salesDataStatus'); if (status) status.textContent = 'Loading selected transaction evidence…'
     return loadSalesDataView(root, salesState).catch((error: unknown) => {
-      if (revision === salesState.requestRevision) setSalesViewError(root, error instanceof Error ? error.message : 'Sales data could not be loaded.')
+      if (revision !== salesState.requestRevision) return
+      const message = error instanceof ApiRequestError && error.code === 'FORBIDDEN_ROLE'
+        ? 'Detailed sales records require an Administrator, Manager, or Analyst account. Sales summaries are available in Sales Analysis.'
+        : error instanceof Error ? error.message : 'Sales data could not be loaded.'
+      setSalesViewError(root, message)
     }).finally(() => {
       if (revision === salesState.requestRevision && refresh) { refresh.disabled = false; refresh.textContent = 'Refresh' }
     })
@@ -231,7 +236,7 @@ export function installDashboardEnhancements(
   activeListeners.push({target:window,type:'medshield:financial-scope-change',listener:financialScopeChanged})
 
   const ledgerRefresh=root.querySelector('#salesDataRefresh')
-  if(ledgerRefresh && !root.querySelector('#salesFinancialExport')) {
+  if(ledgerRefresh && (!user || ['admin', 'manager'].includes(user.role.toLowerCase())) && !root.querySelector('#salesFinancialExport')) {
     const button=document.createElement('button');button.id='salesFinancialExport'
     button.className='btn btn-secondary';button.textContent='Export filtered financial ledger'
     const download=async()=>{
@@ -248,7 +253,14 @@ export function installDashboardEnhancements(
       } catch(error) {
         if(root.isConnected&&financialSelectionIsCurrent(selection)&&JSON.stringify(salesState)===fingerprint) {
           const status=root.querySelector('#salesDataStatus')
-          if(status) status.textContent=error instanceof Error?error.message:'Financial export unavailable.'
+          if (status && error instanceof ApiRequestError && error.code === 'MFA_REQUIRED') {
+            const link = document.createElement('a')
+            link.href = '/security/mfa'
+            link.textContent = 'Verify your authenticator'
+            status.replaceChildren(link, ' and retry the export.')
+          } else if (status) {
+            status.textContent = error instanceof Error ? error.message : 'Financial export unavailable.'
+          }
         }
       } finally {button.disabled=false}
     }

@@ -1,0 +1,14 @@
+Create one full-page desktop UI mockup PNG for MedShield → Sales Analysis → Investigate changes. The attached mockup is the previous version. Make a visibly simpler third design with much less copy, using one main white panel. Keep the branded dark navy left navigation rail with the same recognizable menu items, amber active mark for Sales Analysis, Help and Sign out at the bottom, and the white Sales Diagnostics top bar with Source details, Filters and Export. Keep the six analysis tabs and underline Investigate changes. Do not redraw the previous stacked cards.
+
+Visual direction: real 2026 enterprise dashboard, flat, calm, precisely aligned. Wide 1.6:1 landscape canvas, cool near-white workspace, white panel with thin neutral edge, navy typography, discrete green for increases and muted red for decreases. Generous practical margins and a high-contrast, very clear reading order. Show the entire app page edge to edge, no browser chrome or devices. Use exact short labels below with no added prose.
+
+The main page title is “Investigate changes” with one tiny outlined “Example data” label beside it. To the right is a single compact calendar button “Change dates”. The normal tabs remain below the title.
+
+One main results panel below, divided into two balanced sections by a light vertical rule. Left is slightly wider and leads:
+• Large headline “Sales up ₱2.4M”, immediately followed by a small green “+24%” pill. No subtitle.
+• Below that, two aligned simple rows with dates on the left and dark bold totals on the right: “1 Jan – 30 Sep 2026” with “₱12.4M”, and “1 Jan – 30 Sep 2025” with “₱10.0M”. A thin separator between the rows. Below them only “9 months compared · Itemized sales”.
+Right side:
+• One compact heading “Biggest changes” and small dropdown “Buyer group” to the right.
+• Three short, spacious aligned rows. “Government” paired with “+₱1.8M”, “Private” with “+₱900k”, “Internal” with “−₱300k”. Show the plus and minus explicitly, font large enough for easy scanning. Use green and muted red for the respective text. No charts or additional explanation.
+• Two small links along the bottom of the same section “All groups” and “Sales records”.
+Below the results panel show one full-width slim collapsed row with chevron labeled “More details”. All additional sections are collapsed behind this row. No other focal components, panels, captions, text, or visual widgets. Present the result area in a well-proportioned frame with good legible text and comfortable row spacing, aligned with page heading and tabs. Render the peso sign accurately and use no other currency symbols.

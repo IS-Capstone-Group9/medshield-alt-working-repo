@@ -1,0 +1,10 @@
+{
+  "region": "CALABARZON",
+  "year": 2026,
+  "source_through": "2026-09",
+  "confirmed_sale_share_pct": 4.122085686486756,
+  "ranked_areas": 5,
+  "unallocated_labels": 3,
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "csv_sha256": "0712b4eab7b968fc4d2b46138832ec1bff4f55e1117e37d3d2f95043009cf983"
+}

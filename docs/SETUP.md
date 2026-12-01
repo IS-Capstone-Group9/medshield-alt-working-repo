@@ -169,6 +169,7 @@ Copy `.env.example` to an ignored `.env`, or use `backend/.env` for backend-only
 | `SUPABASE_ANON_KEY` | Gateway Auth | Publishable/anon key used for token validation |
 | `SUPABASE_SECRET_KEY` | Account administration/audit | Preferred modern server secret; never expose to the browser |
 | `SUPABASE_SERVICE_ROLE_KEY` | Legacy server operations | Optional alternative; server-only |
+| `MEDSHIELD_SURVEY_SIGNING_KEY` | Client acceptance audit | Dedicated, stable server-only key required by survey submission and summary. Generate at least 32 bytes of independent secret material. |
 | `DATABRICKS_HOST` | Analytics | Workspace origin such as `https://dbc-...cloud.databricks.com`; remove `/browse/...` and `?o=...` |
 | `DATABRICKS_TOKEN` | Analytics | Server-only scoped token |
 | `DATABRICKS_SQL_WAREHOUSE_ID` | Analytics | SQL warehouse ID, not the warehouse display name |

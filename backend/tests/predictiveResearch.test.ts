@@ -253,7 +253,8 @@ test('finite but overflowing individual errors fail even in an incomplete model 
 
 test('HTTP route uses authentication and fixed masked failure response', () => {
   const source = readFileSync(new URL('../src/server.ts', import.meta.url), 'utf8')
-  const route = source.slice(source.indexOf("app.get('/api/sales/predictive-research'"), source.indexOf("app.get('/api/sales/forecast-validation'"))
+  const start = source.indexOf("app.get('/api/sales/predictive-research'")
+  const route = source.slice(start, source.indexOf('\napp.get(', start + 1))
   assert.ok(route.includes("app.get('/api/sales/predictive-research', requireAuth"))
   assert.ok(route.includes('invalid ? 400 : 503')); assert.ok(route.includes('PREDICTIVE_RESEARCH_UNAVAILABLE'))
   assert.equal(route.includes('console.'), false)

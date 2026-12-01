@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
 const SAMPLE_CPI = {
@@ -132,10 +133,19 @@ test('Automatic Baseline Plan synthesizes forecast, v2 policy, and readiness wit
   await expect(plan.locator('#abpDemand')).toContainText('329 orders')
   await expect(plan.locator('#abpDemand')).toContainText('−10.3% bias'.replace('−', '-'))
   await expect(plan.locator('#abpStock')).toContainText('₱11.0M')
+  await expect(plan.locator('#abpStock')).toContainText('Estimated acquisition cost ₱4.8M')
   await expect(plan.locator('#abpStock')).toContainText('Matched v2 replay: 93.9% service')
-  await expect(plan.locator('#abpReserve')).toContainText('Up to ₱6.6M')
-  await expect(plan.locator('#abpSummary')).toContainText('₱11.4M working-capital reference')
+  await expect(plan.locator('#abpReserve')).toContainText('Historical monthly Government large-order net sales')
+  await expect(plan.locator('#abpReserve')).toContainText('₱0.0M – ₱6.6M')
+  await expect(plan).not.toContainText('₱11.4M')
   await expect(plan.locator('#abpExport')).toBeEnabled()
+  const download = page.waitForEvent('download')
+  await plan.locator('#abpExport').click()
+  const csv = await readFile((await (await download).path())!, 'utf8')
+  expect(csv).toContain('stock_policy_so4,order_up_to_tp_cost_php,"₱4,800,000.00"')
+  expect(csv).toContain('large_order_sales_exposure,monthly_reference_period,2026-10')
+  expect(csv).toContain('large_order_sales_exposure,government_monthly_net_sales_p90_php,"₱6,600,000.00"')
+  expect(csv).not.toContain('11,400,000')
 
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)

@@ -1,0 +1,91 @@
+{
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "catalog_sha": "af7ec7969dcd6b5975957b5e8129ee73dd070af12f8c2f304c6fec80df118c61",
+  "protocol_sha": "d8ebce6698a61a3ee7bd353b1b941011d92ae7aa5b0670897118c5f436bbd16f",
+  "groups": 13,
+  "candidate_groups": 21,
+  "labels": 29,
+  "summaries": {
+    "routine_6": {
+      "planned": 429,
+      "actual": 101,
+      "dominant_available": 0,
+      "pooled_available": 18,
+      "paired": 0,
+      "strict_available": 0,
+      "dominant": {
+        "wape": null,
+        "bias": null,
+        "mae": null
+      },
+      "pooled": {
+        "wape": null,
+        "bias": null,
+        "mae": null
+      }
+    },
+    "routine_3": {
+      "planned": 429,
+      "actual": 101,
+      "dominant_available": 4,
+      "pooled_available": 26,
+      "paired": 4,
+      "strict_available": 1,
+      "dominant": {
+        "wape": 51.88510484392104,
+        "bias": -12.356343544221005,
+        "mae": 674890.65
+      },
+      "pooled": {
+        "wape": 50.53493561533577,
+        "bias": -10.840353404295724,
+        "mae": 657328.45
+      }
+    },
+    "all_6": {
+      "planned": 429,
+      "actual": 110,
+      "dominant_available": 0,
+      "pooled_available": 18,
+      "paired": 0,
+      "strict_available": 0,
+      "dominant": {
+        "wape": null,
+        "bias": null,
+        "mae": null
+      },
+      "pooled": {
+        "wape": null,
+        "bias": null,
+        "mae": null
+      }
+    },
+    "all_3": {
+      "planned": 429,
+      "actual": 110,
+      "dominant_available": 4,
+      "pooled_available": 27,
+      "paired": 4,
+      "strict_available": 1,
+      "dominant": {
+        "wape": 69.90263885146756,
+        "bias": 63.475947692894174,
+        "mae": 1049057.3166666667
+      },
+      "pooled": {
+        "wape": 68.73240334142123,
+        "bias": 64.78990557095925,
+        "mae": 1031495.1166666667
+      }
+    }
+  },
+  "sales_only": true,
+  "forecast_approved": false
+}

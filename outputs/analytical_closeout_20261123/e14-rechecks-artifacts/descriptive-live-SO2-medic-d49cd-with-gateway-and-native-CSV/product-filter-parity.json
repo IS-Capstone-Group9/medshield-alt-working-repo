@@ -1,0 +1,9 @@
+{
+  "category": "Medical",
+  "start": "2026-01-01",
+  "end": "2026-09-30",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "rows": 668,
+  "observed_months": 9,
+  "csv_sha256": "edeb443f5d25ae48b11d432d907f0b90e3033783f617e24dc5a8a663390a9ecd"
+}

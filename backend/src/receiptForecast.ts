@@ -1,4 +1,5 @@
 import {executeDatabricksStatement} from './databricks'
+import {itemizedFactSource, originalItemizedFactSql, readOriginalItemizedRelease} from './originalItemizedSource'
 import {percentile} from './quarterlyRange'
 
 /**
@@ -14,6 +15,7 @@ type Row = Record<string, string | null>
 export const RECEIPT_FORECAST = {study: 'outputs/receipt_forecast_20261123', decision: '031',
   rules_sha256: '272081b0267f4e195dd32aebecb1e478d7e4d85867fb26fb9c89b6793daa75d7',
   view: 'workspace.medshield_warehouse.sales_routine_activity_v1',
+  registered_cutoff: {month: '2026-09', quarter: '2026Q3'},
   registered: {month: {wape_pct: 14.0167, coverage_pct: 81.8}, quarter: {wape_pct: 9.9936, coverage_pct: 81.8}}} as const
 
 export const receiptForecastSql = () => `SELECT DATE_FORMAT(month_start,'yyyy-MM') AS period, CAST(routine_receipts AS STRING) AS receipts
@@ -50,13 +52,13 @@ export function reliabilityWindows(points: Point[]) {
     note: 'Historical windows of the registered backtest. They show where error, bias and range coverage changed over time; they do not measure future performance.'}
 }
 
-/** Forecasts for every period, ranges from ratio errors of earlier periods >= firstErr; returns backtest and next. */
-function series(periods: string[], y: number[], fc: (t: number) => number, history: number, firstErr: string, testFrom: string, next: string) {
+/** Forecasts for every period, ranges from ratio errors of earlier periods >= firstErr; returns backtest (bounded to registered cutoff) and next (from full latest history). */
+function series(periods: string[], y: number[], fc: (t: number) => number, history: number, firstErr: string, testFrom: string, testTo: string, next: string) {
   const f: number[] = []; for (let t = history; t <= y.length; t++) f[t] = fc(t)
   const errsBefore = (t: number) => { const e: number[] = []; for (let s = history; s < t; s++) if (periods[s] >= firstErr) e.push(y[s] / f[s] - 1); return e }
   const range = (t: number) => { const e = errsBefore(t); if (e.length < 8) throw new Error('Too few past errors'); return [f[t] * (1 + percentile(e, 10)), f[t] * (1 + percentile(e, 90))] }
   const test: Point[] = []
-  for (let t = history; t < y.length; t++) if (periods[t] >= testFrom) { const [low, high] = range(t); test.push({period: periods[t], actual: y[t], forecast: f[t], low, high, covered: low <= y[t] && y[t] <= high}) }
+  for (let t = history; t < y.length; t++) if (periods[t] >= testFrom && periods[t] <= testTo) { const [low, high] = range(t); test.push({period: periods[t], actual: y[t], forecast: f[t], low, high, covered: low <= y[t] && y[t] <= high}) }
   const [low, high] = range(y.length)
   return {test, backtest: score(test), reliability: reliabilityWindows(test), next: {period: next, forecast: f[y.length], low, high}}
 }
@@ -67,10 +69,10 @@ export function buildReceiptForecast(rows: Row[]) {
   const latest = [...by.keys()].sort().at(-1)!
   const months = monthsBetween('2020-01', latest); if (months.some(m => !by.has(m))) throw new Error('Missing months')
   const R = months.map(m => by.get(m)!)
-  const month = series(months, R, t => R.slice(t - 6, t).reduce((a, b) => a + b, 0) / 6, 6, '2021-01', '2024-01', nextMonth(latest))
+  const month = series(months, R, t => R.slice(t - 6, t).reduce((a, b) => a + b, 0) / 6, 6, '2021-01', '2024-01', RECEIPT_FORECAST.registered_cutoff.month, nextMonth(latest))
   const quarters = [...new Set(months.map(quarterOf))].filter(q => months.filter(m => quarterOf(m) === q).length === 3)
   const RQ = quarters.map(q => months.reduce((n, m, i) => n + (quarterOf(m) === q ? R[i] : 0), 0))
-  const quarter = series(quarters, RQ, t => (RQ[t - 1] + RQ[t - 2]) / 2, 2, '2021Q1', '2024Q1', nextQuarter(quarters.at(-1)!))
+  const quarter = series(quarters, RQ, t => (RQ[t - 1] + RQ[t - 2]) / 2, 2, '2021Q1', '2024Q1', RECEIPT_FORECAST.registered_cutoff.quarter, nextQuarter(quarters.at(-1)!))
   for (const [k, s] of [['month', month], ['quarter', quarter]] as const) {
     const reg = RECEIPT_FORECAST.registered[k]
     if (Math.abs(s.backtest.wape_pct - reg.wape_pct) > 0.01 || Math.abs(s.backtest.coverage_pct - reg.coverage_pct) > 0.1) throw new Error('Receipt forecast does not reproduce the registered result')
@@ -84,6 +86,15 @@ export function buildReceiptForecast(rows: Row[]) {
 }
 
 export async function readReceiptForecast(execute = executeDatabricksStatement) {
+  if (itemizedFactSource().mode === 'warehouse_head') {
+    const release = await readOriginalItemizedRelease(execute)
+    const f = `(SELECT month_start, dr_number, net_sales FROM ${originalItemizedFactSql(release, 'itemized')} WHERE is_net_sales_eligible AND month_start >= DATE'2020-01-01' AND dr_number IS NOT NULL)`
+    const sql = `WITH docs AS (SELECT month_start, dr_number, SUM(net_sales) AS doc_net FROM ${f} GROUP BY month_start, dr_number)
+      SELECT DATE_FORMAT(month_start,'yyyy-MM') AS period, CAST(COUNT(*) AS STRING) AS receipts
+      FROM docs WHERE doc_net < 500000 GROUP BY month_start ORDER BY month_start`
+    const r = await execute(sql, {rowLimit: 500, timeoutMs: 90_000})
+    return {...buildReceiptForecast(r.rows), source_view: release.source_table ?? RECEIPT_FORECAST.view}
+  }
   const r = await execute(receiptForecastSql(), {rowLimit: 500, timeoutMs: 90_000})
   return buildReceiptForecast(r.rows)
 }

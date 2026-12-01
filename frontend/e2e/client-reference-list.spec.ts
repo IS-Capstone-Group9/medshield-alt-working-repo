@@ -1,44 +1,13 @@
-import { test, expect } from '@playwright/test';
-import { signInToReadyDashboard } from './helpers/dashboard'
+import { test, expect } from '@playwright/test'
+import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+import { mountDashboardHarness } from './helpers/dashboard-harness'
 
-test.describe('Mapped Client Reference Directory E2E Suite', () => {
-  test.setTimeout(150000);
-  test.beforeEach(async ({ page }) => {
-    await signInToReadyDashboard(page)
-  });
-
-  test('Client Reference Registry renders in Area Prioritization with search, filtering, and pagination', async ({ page }) => {
-    // 1. Navigate to Area Prioritization
-    await page.locator('.nav-item', { hasText: 'Sales by Area' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Sales by Area');
-
-    // 2. Verify Client Reference Section exists below Area Prioritization
-    await expect(page.locator('#areaMappingDetails')).not.toHaveAttribute('open', '');
-    await page.locator('#areaMappingDetails > summary').click();
-    const clientSection = page.locator('#clientReferenceSection');
-    await expect(clientSection).toBeVisible();
-    await expect(page.locator('#clientRefCountBadge')).toContainText('782 Mapped Accounts');
-
-    // 3. Verify Table Rows Rendered
-    const rows = page.locator('#clientReferenceTableBody tr');
-    await expect(rows).toHaveCount(25);
-
-    // 4. Test Search by Client Code
-    await page.fill('#clientRefSearch', 'CLI-0002');
-    await expect(page.locator('#clientReferenceTableBody')).toContainText('DOH Central');
-    await expect(page.locator('#clientRefCountBadge')).toContainText('1 Mapped Accounts');
-
-    // 5. Clear Search & Filter by Province
-    await page.fill('#clientRefSearch', '');
-    await page.selectOption('#clientRefProvince', 'Batangas');
-    await expect(page.locator('#clientReferenceTableBody')).toContainText('Batangas');
-    await expect(page.locator('#clientRefCountBadge')).toContainText('Mapped Accounts');
-
-    // 6. Test Pagination
-    await page.selectOption('#clientRefProvince', '');
-    await page.click('#clientRefNextBtn');
-    await expect(page.locator('#clientRefPageLabel')).toHaveText('Page 2 of 32');
-    await page.click('#clientRefPrevBtn');
-    await expect(page.locator('#clientRefPageLabel')).toHaveText('Page 1 of 32');
-  });
-});
+test('Sales by Area initializes without bundled client reference data or download controls', async ({ page }) => {
+  expect(getExecutableDashboardScript()).not.toMatch(/MAPPED_CLIENT_CATALOG|\bCLI-\d{4}\b/)
+  await mountDashboardHarness(page)
+  await page.locator('[data-dashboard-page="territory"]').click()
+  await expect(page.locator('#topbar-title')).toHaveText('Sales by Area')
+  await expect(page.locator('#areaMappingDetails')).toContainText('Delivery areas use the reviewed warehouse mapping.')
+  await expect(page.locator('#clientReferenceSection')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Download mapped client reference directory as CSV' })).toHaveCount(0)
+})
