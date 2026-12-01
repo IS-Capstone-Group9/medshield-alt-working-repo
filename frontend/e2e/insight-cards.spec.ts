@@ -128,6 +128,98 @@ test('gateway outage shows the explicit unavailable state with no figures, and R
   await expect(panel.locator('[data-insight-status="ok"]')).toHaveCount(7)
 })
 
+const MISS_MATRIX_FIXTURE = {
+  kind: 'miss-matrix',
+  title: 'Which category misses cost the most?',
+  wapeLimit: 50,
+  missMedianPhp: 472_500,
+  points: [
+    { label: 'Vaccines', wapePct: 64, missPhp: 980_000, forecastable: false },
+    { label: 'Medicines', wapePct: 32, missPhp: 735_000, forecastable: true },
+    { label: 'Vitamins', wapePct: 24, missPhp: 210_000, forecastable: true },
+    { label: 'Topicals', wapePct: 88, missPhp: 95_000, forecastable: false },
+  ],
+}
+
+const LEAD_COMPARE_FIXTURE = {
+  kind: 'lead-time-compare',
+  title: 'Supplier delivery lead time vs 95% target',
+  defaultDays: 14,
+  targetPct: 95,
+  rows: [
+    { days: 7, stockPhp: 9_400_000, coveredPct: 82.0, fullyCoveredPct: 76.0 },
+    { days: 14, stockPhp: 12_580_000, coveredPct: 87.0, fullyCoveredPct: 81.0 },
+    { days: 30, stockPhp: 18_200_000, coveredPct: 93.0, fullyCoveredPct: 90.0 },
+  ],
+}
+
+test('miss-matrix renders with quadrant labels on Business Answers and on Sales Forecasts', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await mountDashboardHarness(page)
+  await page.route('http://fixture.gateway/api/insights**', (route: Route) => {
+    const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    const url = new URL(route.request().url())
+    const p = url.searchParams.get('page') ?? 'all'
+    const make = (name: string, i: number) => ({ ...card(name, i, null), ...(name === 'forecast' ? { visual: MISS_MATRIX_FIXTURE } : {}) })
+    const list = p === 'all' ? PAGES.map((x, i) => make(x, i)) : [make(p, PAGES.indexOf(p as typeof PAGES[number]))]
+    return route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify({ cards: list }) })
+  })
+  await page.evaluate(() => (window as any).showPage('overview'))
+  await answersTab(page).click()
+  const boardMatrix = page.locator('#overviewAnswersPanel [data-miss-matrix]')
+  await expect(boardMatrix).toHaveCount(1)
+  await expect(boardMatrix).toContainText('Costly and unpredictable — hold cash buffer')
+  await expect(boardMatrix).toContainText('Costly but predictable — forecast')
+  await expect(boardMatrix).toContainText('Unpredictable but cheap — low priority')
+  await expect(boardMatrix).toContainText('Predictable and cheap')
+  await expect(boardMatrix).toContainText('Average miss (%)')
+  await expect(boardMatrix).toContainText('Average miss per month (₱)')
+  await expect(boardMatrix).not.toContainText('WAPE')
+
+  // Also renders on Sales Forecasts deep-dive page
+  await page.evaluate(() => (window as any).showPage('forecast'))
+  await page.locator('.nav-item[data-dashboard-page="forecast"]').first().click().catch(() => {})
+  const forecastMatrix = page.locator('#page-forecast > [data-insight-page="forecast"] [data-miss-matrix]')
+  await expect(forecastMatrix).toHaveCount(1)
+  await expect(forecastMatrix).toContainText('Costly and unpredictable — hold cash buffer')
+})
+
+test('lead-time toggle changes displayed stock value without refetching, and missing visual leaves card intact', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await mountDashboardHarness(page)
+  const calls: string[] = []
+  await page.route('http://fixture.gateway/api/insights**', (route: Route) => {
+    const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    calls.push(route.request().url())
+    const list = PAGES.map((x, i) => {
+      if (x === 'planning') return { ...card(x, i, null), visual: LEAD_COMPARE_FIXTURE }
+      if (x === 'forecast') return { ...card(x, i, null), visual: undefined }
+      return card(x, i, null)
+    })
+    return route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify({ cards: list }) })
+  })
+  await page.evaluate(() => (window as any).showPage('overview'))
+  await answersTab(page).click()
+  const compare = page.locator('#overviewAnswersPanel [data-lead-compare]')
+  await expect(compare).toHaveCount(1)
+  await expect(compare.locator('[data-lead-stock]')).toHaveText('₱12.6M')
+  await expect(compare).toContainText('Lead time to be confirmed with the client.')
+  const beforeClicks = calls.length
+  await compare.locator('[data-lead-btn="7"]').click()
+  await expect(compare.locator('[data-lead-stock]')).toHaveText('₱9.4M')
+  await compare.locator('[data-lead-btn="30"]').click()
+  await expect(compare.locator('[data-lead-stock]')).toHaveText('₱18.2M')
+  expect(calls.length).toBe(beforeClicks)
+
+  // Missing visual on forecast card leaves the rest of the card intact
+  const forecastCard = page.locator('#overviewAnswersPanel [data-insight-card="forecast-card"]')
+  await expect(forecastCard).toHaveAttribute('data-insight-status', 'ok')
+  await expect(forecastCard).toContainText('Fixture answer for forecast')
+  await expect(forecastCard.locator('[data-miss-matrix]')).toHaveCount(0)
+})
+
 for (const width of [1440, 390, 320]) {
   test(`Business Answers has no horizontal overflow at ${width}px`, async ({ page }) => {
     await open(page, width)

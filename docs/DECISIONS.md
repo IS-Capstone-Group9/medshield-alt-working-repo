@@ -950,3 +950,18 @@ Medicines (Rx & OTC) ₱3.34M (Q4 ₱10.01M; 34.3%, −13.1%). Vaccines, vitamin
 antiseptics, laboratory, patient care and non-medical goods are too irregular for a peso forecast (WAPE 62–184%). The
 medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.1%) and the pipeline watchlist now draws on
 65 eligible families. Candidate planning figures; no forecast, purchase or stock-level approval.
+
+## 067. Two-track disease & weather architecture and literature-validated Track 2
+
+**Decision (1 December 2026, Adrian):** MedShield formalizes a strict two-track architecture from Databricks Gold onward (`DOH / PAGASA / NASA POWER / PSA → Bronze → Silver → Gold → bridge views → Express gateway → Next.js dashboard`):
+- **Track 1 — Sales forecast:** client sales only; `mean_6` remains the reference forecast (Decision 017) and `Inventory Planning` remains sales-led. Disease and weather variables never enter or adjust sales forecasts without a separate pre-registered Decision 017 + 038 challenger beating `mean_6` on held-out months.
+- **Track 2 — Seasonal preparedness:** DOH, PAGASA, NASA POWER, PSA, and cited clinical protocols (`protocol_map_v0_1`, pending clinical review gate G04). Track 2 targets territory disease burden and medicine need (Decision 033) and is validated externally against territory epidemiological data and peer-reviewed Philippine/Southeast Asian literature rather than against MedShield's sales.
+
+**Basis:**
+- **Literature & benchmark (`outputs/disease_weather_program_20261201/`):** 17 verified sources (DOIs/PMC IDs) confirm 2-week to 2-month rain/temperature → dengue, leptospirosis, ILI, and enteric lags in the Philippines, retail-OTC-only drug-sales co-movement, localized landfall supply disruption, and order-batching / RA 9184 institutional attenuation. Benchmarking 10 local Track 2 patterns yields **5 Consistent, 5 Partly Consistent, 0 Inconsistent**.
+- **Phase 3 pre-registered sales-link test (`outputs/disease_weather_program_20261201/sales_link_test/`, registration SHA-256 `1a17c6c46d9e…`, runner SHA-256 `deac0e17404d…`):** Isolating routine orders (`< ₱500k`) in private and office/drugstore accounts (`private_accounts` + `house_accounts`, 21,888 rows, ₱120.33M) on directly indicated outpatient generics (`paracetamol`+ORS, `doxycycline`, `azithromycin`+`cefixime`) yielded **FAIL (0 of 6)** after Holm correction (Dengue lag 0 ρ = −0.1146, lag 1 −0.1094, Holm 1.00; Leptospirosis `INSUFFICIENT_SAMPLE`, 1 positive month / ₱225; Typhoid lag 0 −0.0684, lag 1 +0.0994, Holm 1.00).
+
+**Consequences:**
+- Hash-pinned Gold reference table `workspace.medshield_warehouse.reference_disease_literature_benchmarks_v1_candidate` (`5` rows, SHA-256 `d3e7a0d7848e…`) is loaded and verified via `databricks_updated_2/medshield_project/load_disease_literature_benchmarks_20261201.ts`.
+- Gateway serves authenticated, fail-closed `GET /api/planning/disease-evidence` (`503` on outage/drift) and enriches `GET /api/planning/disease-medicine-outlook` with `literature_consistency` per disease.
+- Dashboard navigation separates **Sales forecast** (`Sales Forecasts`, `Inventory Planning`) from **Seasonal preparedness** (`Seasonal & Health`), and displays one concise evidence line on Track 2 pages while keeping methodology detail in the paper. Candidate planning evidence; authorizes no purchase.

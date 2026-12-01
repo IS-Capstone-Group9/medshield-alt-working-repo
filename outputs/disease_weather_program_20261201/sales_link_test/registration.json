@@ -1,0 +1,66 @@
+{
+  "study_id": "private_channel_protocol_sales_link_20261201",
+  "registered_at": "2026-12-01T19:22:00+08:00",
+  "timezone": "Asia/Manila",
+  "governance": [
+    "Decision 017 (disease/weather inform planning; mean_6 remains sales forecast reference)",
+    "Decision 020 (7-territory region-matched DOH mapping)",
+    "Decision 021 & 022 (area classification v2: private_accounts + house_accounts)",
+    "Decision 033 (protocol_map_v0_1 candidate generics; Track 2 targets territory need)",
+    "Decision 038 (sales forecast challenger requires separate held-out test beating mean_6)"
+  ],
+  "hypothesis": "Earlier MedShield disease-to-sales tests mixed Government and Hospital routine orders with Private accounts and used broad therapeutic categories. Isolating MedShield's retail-like/private channels (private_accounts + house_accounts, routine DRs < PHP 500,000) for directly indicated outpatient protocol generics may reveal a positive monthly association with territory DOH disease cases at lag 0 or lag 1.",
+  "channel_filter": {
+    "included_buyer_types": ["private_accounts", "house_accounts"],
+    "included_area_labels_upper": [
+      "QUEZON", "BATANGAS", "LAGUNA", "CAVITE", "LOWER CAVITE",
+      "CAM NORTE", "CAM SUR", "ALBAY", "MARINDUQUE", "MINDORO",
+      "BICOL", "EAST", "EASTERN", "ADMIN"
+    ],
+    "excluded_buyer_types": ["government", "hospital", "hospital_pharmacy", "business_line_ppe", "business_line_supplies", "unresolved"],
+    "routine_order_rule": "delivery receipt (year_month, dr_number) total eligible net_sales < 500000 PHP"
+  },
+  "product_pairs": [
+    {
+      "pair_id": "dengue_outpatient",
+      "disease": "Dengue",
+      "generics": ["paracetamol", "oral rehydration salts"],
+      "source_basis": "protocol_map_v0_1.csv (WHO 2025 arboviral fever/oral hydration; sodium chloride excluded due to known alcohol-swab catalog defect)"
+    },
+    {
+      "pair_id": "leptospirosis_outpatient",
+      "disease": "Leptospirosis",
+      "generics": ["doxycycline"],
+      "source_basis": "protocol_map_v0_1.csv (PSMID/DOH 2010 first-line mild/outpatient oral treatment)"
+    },
+    {
+      "pair_id": "typhoid_outpatient",
+      "disease": "Typhoid Fever",
+      "generics": ["azithromycin", "cefixime"],
+      "source_basis": "protocol_map_v0_1.csv (PSMID 2017 uncomplicated outpatient oral treatment)"
+    }
+  ],
+  "disease_series": {
+    "source_path": "outputs/rain_disease_test_20261118/doh_cases.csv",
+    "aggregation": "monthly sum of reported cases across all 7 Decision-020 territories",
+    "window": "2018-01 to 2026-09 (recorded months only; no zero-filling of missing months)"
+  },
+  "lags_months": [0, 1],
+  "detrending": "Within-year rank centering (rank each variable within each calendar year, subtract year mean rank) to remove multi-year company growth and reporting trends; secondary calendar-month anomaly reported for transparency.",
+  "statistic": "Pearson correlation on within-year centered ranks (equivalent to pooled within-year Spearman rho); one-sided permutation p-value from 10,000 within-year month shuffles (seed=20261201).",
+  "holm_family_size": 6,
+  "minimum_sample_rule": {
+    "min_paired_months": 24,
+    "min_positive_sales_months": 12
+  },
+  "pass_threshold": {
+    "testable": true,
+    "rho_positive": true,
+    "holm_p_lt": 0.05,
+    "both_halves_positive": ["2018-2021", "2022-2026"]
+  },
+  "prewritten_result_paragraphs": {
+    "pass": "In the pre-registered private-channel test isolating routine orders from private and office/drugstore accounts (private_accounts + house_accounts) on directly indicated outpatient generics from protocol_map_v0_1, at least one disease-product pair met all pre-registered criteria (minimum sample, positive within-year rank correlation, Holm-adjusted one-sided permutation p < 0.05 across the 6-test family, and positive correlation in both 2018-2021 and 2022-2026). Under Decision 017, this result qualifies strictly as Track 2 planning context for private-channel preparedness and authorizes no purchase. It does not change mean_6 or admit disease variables into sales forecasts; any forecast use would require a separate pre-registered Decision 017/038 challenger study beating mean_6 on held-out months.",
+    "fail": "In the pre-registered private-channel test isolating routine orders from private and office/drugstore accounts (private_accounts + house_accounts) on directly indicated outpatient generics from protocol_map_v0_1, 0 of 6 disease-product-lag pairs passed the pre-registered rules (minimum sample, positive within-year rank correlation, Holm-adjusted p < 0.05, and both-halves consistency). Even after removing Government and Hospital institutional channels and restricting to directly indicated outpatient generics, MedShield's monthly distributor sales ledger shows no statistically reliable disease-driven demand signal. This adds a channel-isolated negative result to the evidence base, leaves Decision 017 and mean_6 unchanged, and reinforces the two-track DSS architecture."
+  }
+}

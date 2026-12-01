@@ -1,5 +1,5 @@
 import type { User } from '@/lib/auth-tokens'
-import { isSupabaseBrowserConfigured } from '@/lib/supabase/client'
+import { formatWorkspaceRole } from '@/lib/sidebar-account-card'
 import { authenticatedJson } from './api-client'
 
 export type NumberFormatMode = 'compact' | 'exact'
@@ -91,12 +91,6 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;')
 }
 
-function formatRoleLabel(role?: string | null): string {
-  const cleaned = (role ?? '').trim()
-  if (!cleaned) return 'Authenticated user'
-  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1).toLowerCase()
-}
-
 function accountInitials(name: string): string {
   const parts = name
     .replace(/@.*/, '')
@@ -106,12 +100,23 @@ function accountInitials(name: string): string {
   return name.slice(0, 2).toUpperCase() || 'MS'
 }
 
+function isTechnicalAdmin(role?: string | null): boolean {
+  const normalized = (role ?? '').trim().toLowerCase()
+  return !normalized || normalized === 'admin'
+}
+
 function buildSettingsMarkup(user: User | null): string {
   const rawName = user?.username || user?.email || 'MedShield Account'
   const displayName = escapeHtml(rawName)
   const initials = escapeHtml(accountInitials(rawName))
-  const emailText = escapeHtml(user?.email || 'Managed by Supabase Auth')
-  const roleLabel = escapeHtml(formatRoleLabel(user?.role))
+  const rawEmail = user?.email?.trim() ?? ''
+  const emailText = escapeHtml(
+    !rawEmail || rawEmail.toLowerCase().endsWith('@internal.medshield.local')
+      ? 'No email set yet'
+      : rawEmail,
+  )
+  const roleLabel = escapeHtml(formatWorkspaceRole(user?.role))
+  const showTechnicalTab = isTechnicalAdmin(user?.role)
 
   return `
     <div class="ms-settings-shell" id="settingsWorkspace">
@@ -124,10 +129,12 @@ function buildSettingsMarkup(user: User | null): string {
           <svg class="ms-settings-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>Account</span>
         </button>
+        ${showTechnicalTab ? `
         <button type="button" id="settingsTab-system" data-settings-tab="system" role="tab" aria-selected="false" aria-controls="settingsPanel-system" tabindex="-1">
           <svg class="ms-settings-tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>System</span>
         </button>
+        ` : ''}
       </div>
 
       <section id="settingsPanel-preferences" data-settings-panel="preferences" role="tabpanel" aria-labelledby="settingsTab-preferences" tabindex="0">
@@ -249,15 +256,14 @@ function buildSettingsMarkup(user: User | null): string {
               <div class="ms-settings-value">Administrator-managed</div>
             </div>
 
-            ${isSupabaseBrowserConfigured() ? `
             <div class="ms-settings-row">
               <div class="ms-settings-row-info">
-                <div class="ms-settings-row-label">Authenticator</div>
-                <div class="ms-settings-row-desc">Verify your session for restricted exports and audit access</div>
+                <div class="ms-settings-row-label">Workspace Scope</div>
+                <div class="ms-settings-row-desc">${showTechnicalTab ? 'Full technical operations, data pipelines, and DSS oversight' : 'Full executive DSS analytics, planning, sales records, and audit logs'}</div>
               </div>
-              <a class="ms-settings-reset-btn" href="/security/mfa">Set up or verify</a>
+              <div class="ms-settings-value">${showTechnicalTab ? 'Technical Admin' : 'Executive DSS'}</div>
             </div>
-            ` : ''}
+
             <div class="ms-settings-row">
               <div class="ms-settings-row-info">
                 <div class="ms-settings-row-label">Sign Out</div>

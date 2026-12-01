@@ -29,6 +29,7 @@ import { readProductCategories } from './productCategories'
 import { readBusinessCategoryAnalytics, readCategoryForecasts } from './businessCategoryAnalytics'
 import { readProductPlanning } from './productPlanning'
 import { readDiseaseSales } from './diseaseSales'
+import { readDiseaseEvidence } from './diseaseEvidence'
 import { readEarlyWarning } from './earlyWarning'
 import {
   readRegionalMarketContext,
@@ -414,27 +415,8 @@ function requireRole(allowedRoles: string[]) {
   }
 }
 
-function requireMfa(req: AuthenticatedRequest, res: Response, next: NextFunction) {
-  // requireAuth validates this same bearer token with Supabase before this runs.
-  if (req.authSource === 'supabase' && !hasVerifiedMfaClaim(req.accessToken)) {
-    return res.status(403).json({ code: 'MFA_REQUIRED', error: 'Verify your authenticator in Settings → Account to continue.' })
-  }
-  next()
-}
-
-function hasVerifiedMfaClaim(token: string | undefined): boolean {
-  if (!token) return false
-  const parts = token.split('.')
-  if (parts.length !== 3 || parts.some(part => !part)) return false
-  try {
-    return JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'))?.aal === 'aal2'
-  } catch {
-    return false
-  }
-}
-
-const requireSalesRecordsRole = requireRole(['manager', 'analyst'])
-const requireSalesExportRole = requireRole(['manager'])
+const requireSalesRecordsRole = requireRole(['coo', 'manager', 'analyst'])
+const requireSalesExportRole = requireRole(['coo', 'manager'])
 
 async function auditSalesExport(req: AuthenticatedRequest, filename: string) {
   await persistAuditLog({
@@ -547,7 +529,6 @@ app.post(
   '/api/integrations/databricks/sync/yearly',
   requireAuth,
   requireRole(['admin']),
-  requireMfa,
   databricksYearlySyncLimiter,
   async (req: AuthenticatedRequest, res: Response) => {
     const username = req.user?.username ?? 'unknown-admin'
@@ -771,7 +752,7 @@ app.use('/api/sales/ingestions', salesIngestionRouter(requireAuth, requireRole([
   ip_address: '', user_agent: '', created_at: new Date().toISOString(),
 })))
 app.use('/api/sales/itemized-preview', itemizedPreviewRouter(
-  requireAuth, requireSalesRecordsRole, [requireSalesExportRole, requireMfa], auditSalesExport,
+  requireAuth, requireSalesRecordsRole, [requireSalesExportRole], auditSalesExport,
 ))
 
 app.get('/api/sales/status', requireAuth, async (req: Request, res: Response) => {
@@ -1045,8 +1026,10 @@ app.get('/api/insights', requireAuth, async (req: Request, res: Response) => {
       medicineWatchlist: () => cachedRead('medicine-watchlist', () => readMedicineWatchlist()),
       receiptForecast: () => cachedRead('receipt-forecast', () => readReceiptForecast()),
       quarterlyRange: () => cachedRead('quarterly-range', () => readQuarterlyRange()),
+      categoryForecasts: () => cachedRead('category-forecasts', () => readCategoryForecasts()),
       surgePreparedness: () => cachedRead('surge-preparedness', () => readSurgePreparedness()),
       prescriptivePolicy: () => cachedRead(`prescriptive-policy:${POLICY.defaultLeadDays}`, () => readPrescriptivePolicy(POLICY.defaultLeadDays)),
+      prescriptivePolicyByLead: (days: number) => cachedRead(`prescriptive-policy:${days}`, () => readPrescriptivePolicy(days)),
     }, msg => console.warn(msg))
     if (result.cards.every(c => c.status === 'unavailable')) return res.status(503).json({code: 'INSIGHTS_UNAVAILABLE', error: 'Live Gold sources unavailable. No substitute figures were used.', cards: result.cards})
     return res.json({page: req.query.page ?? 'all', ...result})
@@ -1093,6 +1076,12 @@ app.get('/api/planning/disease-medicine-outlook', requireAuth, async (req: Reque
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_MEDICINE_OUTLOOK_SCOPE',error:'The outlook month, provinces and medicines are fixed.'})
   try { return res.json(await cachedRead('disease-medicine-outlook', () => readDiseaseMedicineOutlook())) }
   catch { return res.status(503).json({code:'DISEASE_MEDICINE_OUTLOOK_UNAVAILABLE',error:'Medicine outlook table unavailable or inconsistent. No substitute cases or medicine needs were used.'}) }
+})
+
+app.get('/api/planning/disease-evidence', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_EVIDENCE_SCOPE',error:'Disease literature benchmarks are fixed.'})
+  try { return res.json(await cachedRead('disease-evidence', () => readDiseaseEvidence())) }
+  catch { return res.status(503).json({code:'DISEASE_EVIDENCE_UNAVAILABLE',error:'Disease literature benchmark table unavailable or inconsistent. No substitute benchmarks were used.'}) }
 })
 
 app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res: Response) => {
@@ -1336,7 +1325,7 @@ app.get('/api/sales/summary', requireAuth, (req, res, next) => {
   }
 })
 
-app.get('/api/sales/financial-export', requireAuth, requireSalesExportRole, requireMfa, async (req:AuthenticatedRequest,res:Response)=>{
+app.get('/api/sales/financial-export', requireAuth, requireSalesExportRole, async (req:AuthenticatedRequest,res:Response)=>{
   try {
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
     const file=await withFinancialScope(scope,()=>getDatabricksFinancialLedgerCsv({
@@ -1619,7 +1608,7 @@ app.post('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respo
   }
 })
 
-app.get('/api/audit', requireAuth, requireRole(['manager']), requireMfa, async (_req: AuthenticatedRequest, res: Response) => {
+app.get('/api/audit', requireAuth, requireRole(['coo', 'manager']), async (_req: AuthenticatedRequest, res: Response) => {
   try {
     const result = await auditStore.read()
     res.setHeader('X-MedShield-Audit-Read-Degraded', String(result.remoteUnavailable))
@@ -1649,7 +1638,7 @@ app.post('/api/acceptance/survey', requireAuth, async (req: AuthenticatedRequest
   } catch { return res.status(503).json({code:'SURVEY_NOT_SAVED', error:'The survey could not be saved. Please try again.'}) }
 })
 
-app.get('/api/acceptance/survey/summary', requireAuth, requireRole(['manager']), requireMfa, async (_req: AuthenticatedRequest, res: Response) => {
+app.get('/api/acceptance/survey/summary', requireAuth, requireRole(['coo', 'manager']), async (_req: AuthenticatedRequest, res: Response) => {
   try {
     const secret = surveySigningKey()
     if (!secret) return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey verification is unavailable.'})

@@ -16,9 +16,9 @@ Every value is read live through the cached reader named below. Each reader alre
 | 02 | `diagnostics-drivers` | Sales Analysis (`#page-revenue`) | Diagnostic | Why did sales and margin change? | margin drivers, sales streams, `readDescriptiveExtensions` | Derived | 4 · exact count |
 | 03 | `areas-coverage` | Sales by Area (`#page-territory`) | Descriptive | Where are sales coming from? | `readAreaClassification` (`/api/sales/area-classification`) | Observed | 4 · exact count |
 | 04 | `products-watchlist` | Product Sales (`#page-products`) | Predictive | Which products should we watch next month? | `readMedicineWatchlist` (`/api/sales/medicine-watchlist`) | Forecast, tested on past data | by hit rate |
-| 05 | `forecast-outlook` | Sales Forecasts (`#page-forecast`) | Predictive | What workload and sales should we expect next quarter? | `readReceiptForecast`, `readQuarterlyRange` | Forecast | by average miss |
+| 05 | `forecast-outlook` | Sales Forecasts (`#page-forecast`) | Predictive | What workload and sales should we expect next quarter? | `readReceiptForecast`, `readQuarterlyRange`, optional `readCategoryForecasts` | Forecast | by average miss |
 | 06 | `seasonal-readiness` | Seasonal & Health (`#page-seasonal-outlook`) | Descriptive | Is there a seasonal or health surge to prepare for? | `readSurgePreparedness` (`/api/sales/surge-preparedness`) | Observed (preparedness) | 3 |
-| 07 | `planning-stock` | Inventory Planning (`#page-inventory`) | Prescriptive | What stock level should we plan for? | `readPrescriptivePolicy` at the default 14-day lead time | Scenario, tested on past data | 2 |
+| 07 | `planning-stock` | Inventory Planning (`#page-inventory`) | Prescriptive | What stock level should we plan for? | `readPrescriptivePolicy` at 14 days (main) + 7 and 30 days (`POLICY.leadDays`) | Scenario, tested on past data | 2 |
 
 ### What each card says
 
@@ -28,9 +28,9 @@ Every value is read live through the cached reader named below. Each reader alre
 | 02 | Same-month net-sales change; margin change; order count and average size | "Net sales were {x}% in {target} versus {base} for the same months ({window}); gross margin moved {pts}." Meaning: product-mix part and price/cost part, which add up to the total (back-to-back years only) | Recording caveat when either year is 2024 or 2025 (decision 029) or margin coverage shifts by more than 5 points |
 | 03 | Province-known share **of itemized sales**; largest province | "The province is known for {x}% of itemized sales ({period}) …" | Buyer labels are channels, not customers |
 | 04 | Watchlist hits vs the "sold last month" rule | "Over {window}, the {k}-product watchlist picked items that sold the next month {hits} of {slots} times …" | Tested on past data |
-| 05 | Routine deliveries with range; routine-sales peso range | "Expect about {n} routine deliveries in {quarter} (likely {low}–{high}) and routine sales between {p10} and {p90}." Meaning: plan against the range, not the midpoint | Large orders excluded; not a procurement quantity |
+| 05 | Routine deliveries with range; routine-sales peso range | "Expect about {n} routine deliveries in {quarter} (likely {low}–{high}) and routine sales between {p10} and {p90}." Meaning: plan against the range, not the midpoint; plus the costliest category to get wrong in monthly pesos (when category forecasts reproduce) | Large orders excluded; not a procurement quantity |
 | 06 | Readiness months; typical peak vs other-month ratio | "Disease and rain peak in {months}. In tests, sales showed no reliable rise in those months …" | Decision 017; coverage note from the surge reader |
-| 07 | Order-up-to stock (sales value); demand covered on past months | "Hold about {stock} of stock at sales value …" with the months-covered meter against the 95% service target | Planning scenario, not a purchase order; tested on past data; assumed lead time |
+| 07 | Order-up-to stock (sales value); demand covered on past months | "Hold about {stock} of stock at sales value …" with the lead-time what-if toggle (7 / 14 / 30 days, default 14) and months-covered meter against the 95% service target; meaning adds how stock moves across the supported lead-time range | Planning scenario, not a purchase order; tested on past data; assumed lead time (to be confirmed with the client) |
 
 ## Wording rules (validation review, 30 November 2026)
 
@@ -59,11 +59,11 @@ Every card opens with one bold decision line and a light: green = on track, ambe
 | 02 | Red if margin fell more than 5 points, amber if more than 1 | Review low-margin product families (mix-led fall) or supplier costs and discounts (price/cost-led fall) |
 | 03 | Amber if more than 10% of itemized sales has no known province | Protect the largest province's deliveries first |
 | 04 | Green if the watchlist beat the "sold last month" rule on past data | Review these product families before ordering |
-| 05 | Green if the receipts forecast missed by 12% or less in its test | Staff and schedule for the expected deliveries, with room up to the high end |
+| 05 | Green if the receipts forecast missed by 12% or less in its test | Staff and schedule for the expected deliveries, with room up to the high end (and hold a cash buffer instead of a forecast when the costliest category is not forecastable) |
 | 06 | Amber if this month or next is a readiness month | Check supplier contacts, cash and delivery capacity; not a reason to add stock |
 | 07 | Green if past product-months were fully covered ≥ 95%; amber within 10 points; red otherwise | Plan around the stock level, then confirm lead time, ordering cost and shelf life with the client before any order |
 
-Charts: card 02 shows a margin bridge (start margin → product mix → price/cost → end margin), card 05 shows the last four quarters of routine deliveries plus the next quarter's range, and card 06 shows a 12-month strip with the readiness months highlighted.
+Charts: card 02 shows a margin bridge (start margin → product mix → price/cost → end margin), card 05 shows the category peso-miss matrix (`miss-matrix`, split at the 50% decision-066 gate and the live median monthly peso miss, excluding rollups; falls back to the four-quarter routine-delivery history if category forecasts fail or fewer than 3 finite points remain), card 06 shows a 12-month strip with the readiness months highlighted, and card 07 shows a client-side lead-time what-if toggle (`lead-time-compare`) across the supported `POLICY.leadDays` values (7, 14 and 30 days, defaulting to 14 days and staying capped at confidence 2; failed lead times are omitted and the visual falls back to `target-meter` if fewer than 2 rows remain).
 
 ## Model explanations (how to defend each number)
 

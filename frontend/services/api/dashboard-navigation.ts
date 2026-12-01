@@ -51,10 +51,21 @@ type NavGroup = { heading: string | null; pages: DashboardPageName[]; utility?: 
 const NAV_GROUPS: NavGroup[] = [
   { heading: null, pages: ['overview'] },
   { heading: 'Sales', pages: ['revenue', 'products', 'territory'] },
-  { heading: 'Planning', pages: ['forecast', 'inventory', 'seasonal-outlook'] },
+  { heading: 'Sales forecast', pages: ['forecast', 'inventory'] },
+  { heading: 'Seasonal preparedness', pages: ['seasonal-outlook'] },
   { heading: 'Data & checks', pages: ['data', 'sales-data', 'weather-validation'] },
   { heading: 'System', pages: ['settings', 'audit-logs'] },
 ]
+
+const TECHNICAL_ONLY_PAGES = new Set<DashboardPageName>(['data', 'weather-validation'])
+
+function isPageAllowedForRole(page: DashboardPageName, role?: string | null): boolean {
+  const normalized = (role ?? '').trim().toLowerCase()
+  if (!normalized || normalized === 'admin') return true
+  if (TECHNICAL_ONLY_PAGES.has(page)) return false
+  if (page === 'audit-logs') return normalized === 'coo' || normalized === 'manager'
+  return true
+}
 
 const FOCUSABLE = 'a[href],button:not(:disabled),[tabindex]:not([tabindex="-1"])'
 
@@ -134,12 +145,17 @@ export function installDashboardNavigation(root: HTMLElement, activeListeners: a
       const label = DASHBOARD_PAGE_LABELS[page]
       const item = byPage.get(page)
       if (!item) continue
-      relabelItem(item, page, label)
       used.add(item)
+      if (!isPageAllowedForRole(page, user?.role)) {
+        item.hidden = true
+        continue
+      }
+      item.hidden = false
+      relabelItem(item, page, label)
       section.append(item)
     }
     return section
-  })
+  }).filter((section) => section.querySelector('.nav-item') !== null)
   // Any item added by a later feature stays reachable, in the last group.
   nav.querySelectorAll<HTMLElement>('.nav-item').forEach((item) => {
     if (!used.has(item)) groups[groups.length - 1].append(item)

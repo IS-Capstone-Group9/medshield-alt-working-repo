@@ -1,0 +1,144 @@
+{
+  "study_id": "private_channel_protocol_sales_link_20261201",
+  "executed_at": "2026-12-01T19:23:32+08:00",
+  "registration_sha256": "1a17c6c46d9e348a209d16fca88dacdef3c8ab7e865fca8bb7379a787fe9625a",
+  "run_py_sha256": "deac0e17404dd1e6413b8a291a79396278a8dbd508f8ce4487dc8fe86afe12e6",
+  "inputs": {
+    "gold_control_total_php": "638015351.530000",
+    "catalog_v2_sha256": "ba155928a1b281dc1135d8d5cdda78363694259e91493002a9117a45431a807d",
+    "doh_cases_sha256": "589825384b2a63998c25c27d87dbe8db62132bcb4b0aa2e5da179d91aa8f260c",
+    "recorded_months_2018_2026": 100,
+    "private_routine_rows": 21888,
+    "private_routine_total_php": 120333142.19
+  },
+  "overall_verdict": "FAIL",
+  "passed_count": 0,
+  "holm_family_size": 6,
+  "tests": [
+    {
+      "pair_id": "dengue_outpatient",
+      "disease": "Dengue",
+      "generics": [
+        "paracetamol",
+        "oral rehydration salts"
+      ],
+      "lag_months": 0,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 72,
+      "total_private_routine_sales_php": 774884.0,
+      "testable": true,
+      "within_year_rho": -0.1146,
+      "calendar_anomaly_rho": 0.2116,
+      "perm_p_one_sided": 0.8554,
+      "rho_first_half_2018_2021": 0.0552,
+      "rho_second_half_2022_2026": -0.2319,
+      "holm_p": 1.0,
+      "both_halves_positive": false,
+      "status": "FAIL"
+    },
+    {
+      "pair_id": "dengue_outpatient",
+      "disease": "Dengue",
+      "generics": [
+        "paracetamol",
+        "oral rehydration salts"
+      ],
+      "lag_months": 1,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 72,
+      "total_private_routine_sales_php": 774884.0,
+      "testable": true,
+      "within_year_rho": -0.1094,
+      "calendar_anomaly_rho": 0.2048,
+      "perm_p_one_sided": 0.8401,
+      "rho_first_half_2018_2021": 0.0364,
+      "rho_second_half_2022_2026": -0.21,
+      "holm_p": 1.0,
+      "both_halves_positive": false,
+      "status": "FAIL"
+    },
+    {
+      "pair_id": "leptospirosis_outpatient",
+      "disease": "Leptospirosis",
+      "generics": [
+        "doxycycline"
+      ],
+      "lag_months": 0,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 1,
+      "total_private_routine_sales_php": 225.0,
+      "testable": false,
+      "within_year_rho": null,
+      "calendar_anomaly_rho": null,
+      "perm_p_one_sided": null,
+      "rho_first_half_2018_2021": null,
+      "rho_second_half_2022_2026": null,
+      "holm_p": null,
+      "both_halves_positive": false,
+      "status": "INSUFFICIENT_SAMPLE"
+    },
+    {
+      "pair_id": "leptospirosis_outpatient",
+      "disease": "Leptospirosis",
+      "generics": [
+        "doxycycline"
+      ],
+      "lag_months": 1,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 1,
+      "total_private_routine_sales_php": 225.0,
+      "testable": false,
+      "within_year_rho": null,
+      "calendar_anomaly_rho": null,
+      "perm_p_one_sided": null,
+      "rho_first_half_2018_2021": null,
+      "rho_second_half_2022_2026": null,
+      "holm_p": null,
+      "both_halves_positive": false,
+      "status": "INSUFFICIENT_SAMPLE"
+    },
+    {
+      "pair_id": "typhoid_outpatient",
+      "disease": "Typhoid Fever",
+      "generics": [
+        "azithromycin",
+        "cefixime"
+      ],
+      "lag_months": 0,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 38,
+      "total_private_routine_sales_php": 284133.16,
+      "testable": true,
+      "within_year_rho": -0.0684,
+      "calendar_anomaly_rho": 0.0233,
+      "perm_p_one_sided": 0.7404,
+      "rho_first_half_2018_2021": -0.3364,
+      "rho_second_half_2022_2026": 0.1537,
+      "holm_p": 1.0,
+      "both_halves_positive": false,
+      "status": "FAIL"
+    },
+    {
+      "pair_id": "typhoid_outpatient",
+      "disease": "Typhoid Fever",
+      "generics": [
+        "azithromycin",
+        "cefixime"
+      ],
+      "lag_months": 1,
+      "n_paired_months": 100,
+      "n_positive_sales_months": 38,
+      "total_private_routine_sales_php": 284133.16,
+      "testable": true,
+      "within_year_rho": 0.0994,
+      "calendar_anomaly_rho": 0.0562,
+      "perm_p_one_sided": 0.1801,
+      "rho_first_half_2018_2021": -0.103,
+      "rho_second_half_2022_2026": 0.2686,
+      "holm_p": 1.0,
+      "both_halves_positive": false,
+      "status": "FAIL"
+    }
+  ],
+  "selected_result_paragraph": "In the pre-registered private-channel test isolating routine orders from private and office/drugstore accounts (private_accounts + house_accounts) on directly indicated outpatient generics from protocol_map_v0_1, 0 of 6 disease-product-lag pairs passed the pre-registered rules (minimum sample, positive within-year rank correlation, Holm-adjusted p < 0.05, and both-halves consistency). Even after removing Government and Hospital institutional channels and restricting to directly indicated outpatient generics, MedShield's monthly distributor sales ledger shows no statistically reliable disease-driven demand signal. This adds a channel-isolated negative result to the evidence base, leaves Decision 017 and mean_6 unchanged, and reinforces the two-track DSS architecture."
+}
