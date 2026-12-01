@@ -3,7 +3,10 @@ import test from 'node:test'
 import {
   buildBusinessCategoryAnalytics,
   buildCategoryForecasts,
+  buildCategoryPesoMiss,
+  readCategoryForecasts,
 } from '../src/businessCategoryAnalytics'
+import type { DatabricksStatementResult } from '../src/databricks'
 import type { DescriptiveRelease } from '../src/descriptiveSource'
 
 const RELEASE: DescriptiveRelease = {
@@ -219,4 +222,57 @@ test('buildCategoryForecasts separates forecastable and irregular series and enf
   )
   // Fail closed on empty table
   assert.throws(() => buildCategoryForecasts([]), /empty/i)
+})
+
+test('category forecast reader withholds a stored forecast after the active warehouse cutoff advances', async () => {
+  const previousMode = process.env.DATABRICKS_ITEMIZED_SOURCE
+  process.env.DATABRICKS_ITEMIZED_SOURCE = 'warehouse_head'
+  let cutoff = '2026-09'
+  const forecast = {
+    series: 'Company total', routine_last_12m_php: '12000', large_orders_last_12m_php: '0',
+    test_wape_pct: '20', test_bias_pct: '1', test_months: '33', range_inside_pct: '85',
+    status: 'peso forecast', forecast_next_month_php: '1000', range_low_php: '800',
+    range_high_php: '1200', forecast_quarter_php: '3000', latest_month: '2026-09',
+    next_month: '2026-10', rules_sha256: '597aee74f938e99f',
+  }
+  const execute = async (sql: string): Promise<DatabricksStatementResult> => {
+    let row: Record<string, string>
+    if (sql.includes('release_pointer')) {
+      row = {release_id: 'abcdef0123456789', records: '100', net_sales: '12000'}
+    } else if (sql.includes('forecast_business_category_v1')) {
+      row = forecast
+    } else if (sql.includes('MAX(month_start)')) {
+      assert.match(sql, /release_abcdef0123456789_fact_sales_line/)
+      row = {latest_month: cutoff}
+    } else if (sql.includes('COUNT(DISTINCT sales_line_id)')) {
+      row = {records: '100', unique_records: '100', net_sales: '12000'}
+    } else {
+      throw new Error('Unexpected category forecast query')
+    }
+    return {rows: [row], columns: Object.keys(row)}
+  }
+  try {
+    assert.equal((await readCategoryForecasts(execute)).source.latest_month, '2026-09')
+    cutoff = '2026-10'
+    await assert.rejects(readCategoryForecasts(execute), /do not match the active sales cutoff/)
+  } finally {
+    if (previousMode === undefined) delete process.env.DATABRICKS_ITEMIZED_SOURCE
+    else process.env.DATABRICKS_ITEMIZED_SOURCE = previousMode
+  }
+})
+
+test('peso miss reproduces the stored WAPE before it is shown, and rolls categories into their series', () => {
+  const rows: Record<string, string>[] = []
+  for (let y = 2023; y <= 2024; y++) for (let m = 1; m <= 12; m++) {
+    const p = `${y}-${String(m).padStart(2, '0')}`
+    rows.push({period: p, analysis_scope: 'medical', business_category: 'Medicines (Rx & OTC)', routine_php: String(1000 + (m % 2) * 600)})
+    rows.push({period: p, analysis_scope: 'non_medical', business_category: 'Office', routine_php: '100'})
+  }
+  // mean_6 of an alternating 1000/1600 series is 1300, so every month misses by 300; WAPE = 300 / 1300 = 23.08%.
+  const ok = buildCategoryPesoMiss(rows, '2024-12', new Map([['Medicines (Rx & OTC)', 23.1], ['All non-medical', 0], ['Company total', 99]]))
+  assert.equal(Math.round(ok.get('Medicines (Rx & OTC)')!.avg_monthly_miss_php), 300)
+  assert.equal(ok.get('All non-medical')!.avg_monthly_miss_php, 0)
+  assert.equal(ok.has('Company total'), false, 'a series that does not reproduce its stored WAPE stays unavailable')
+  assert.equal(ok.has('All medical'), false, 'no stored WAPE, no peso miss')
+  assert.throws(() => buildCategoryPesoMiss([{period: 'bad', analysis_scope: 'medical', business_category: 'x', routine_php: '1'}], '2024-12', new Map()))
 })

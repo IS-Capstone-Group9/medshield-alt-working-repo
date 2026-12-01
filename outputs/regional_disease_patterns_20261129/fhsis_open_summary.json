@@ -1,0 +1,57 @@
+{
+  "source": "HDX Project CCHAIN \u2014 disease_fhsis_totals.csv",
+  "total_rows_phl": 2112,
+  "regions_4a_4b_5_rows": 0,
+  "all_diseases": [
+    [
+      "HYPERTENSIVE HEART DISEASE",
+      336
+    ],
+    [
+      "DIABETES",
+      312
+    ],
+    [
+      "ASTHMA",
+      312
+    ],
+    [
+      "ISCHEMIC HEART DISEASE",
+      264
+    ],
+    [
+      "DENGUE FEVER",
+      228
+    ],
+    [
+      "LEPTOSPIROSIS",
+      180
+    ],
+    [
+      "ISCHEMIC STROKE",
+      132
+    ],
+    [
+      "CHOLERA",
+      84
+    ],
+    [
+      "RABIES",
+      84
+    ],
+    [
+      "TYPHOID FEVER",
+      72
+    ],
+    [
+      "ACUTE BLOODY DIARRHEA",
+      72
+    ],
+    [
+      "ANGINA",
+      36
+    ]
+  ],
+  "regions_4a_4b_5_diseases": [],
+  "years_in_4a_4b_5": {}
+}

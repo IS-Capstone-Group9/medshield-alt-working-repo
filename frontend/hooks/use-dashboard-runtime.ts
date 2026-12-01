@@ -51,6 +51,7 @@ import { installSalesAnalysisLayout } from '@/services/api/sales-analysis-layout
 import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
 import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
 import { installOverviewWorkspace } from '@/services/api/overview-workspace'
+import { installInsightCards } from '@/services/api/insight-cards-panel'
 import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
@@ -319,8 +320,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         const disposeSettings = installSettings(root)
         const disposeAuditLogs = installAuditLogsPanel(root)
         const disposeOverviewWorkspace = installOverviewWorkspace(root)
+        const disposeInsightCards = installInsightCards(root)
         const prevDisposeAnalyticsOutputs = disposeAnalyticsOutputs
-        disposeAnalyticsOutputs = () => { disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
+        disposeAnalyticsOutputs = () => { disposeInsightCards(); disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
 
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.

@@ -533,6 +533,50 @@ export interface CategoryForecastRow {
   range_low_php: number | null
   range_high_php: number | null
   forecast_quarter_php: number | null
+  /** Average monthly miss in pesos over the backtest months; null when it could not be recomputed or did not reproduce test_wape_pct. */
+  avg_monthly_miss_php?: number | null
+  worst_month_miss_php?: number | null
+  avg_monthly_routine_php?: number | null
+}
+
+export const categoryRoutineMonthlySql = `SELECT DATE_FORMAT(calendar_month, 'yyyy-MM') AS period, analysis_scope, business_category,
+    CAST(SUM(routine_net_sales) AS STRING) AS routine_php
+  FROM ${BUSINESS_CATEGORY_MART_TABLE}
+  GROUP BY 1, 2, 3`
+
+const shiftMonth = (mo: string, k: number) => { const [y, m] = mo.split('-').map(Number); const i = y * 12 + m - 1 + k; return `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}` }
+
+/**
+ * Peso miss per series, recomputed with the decision-066 rules (mean_6 one month ahead, targets 2024-01 .. latest month;
+ * months without records count as zero, as in outputs/category_forecast_20261130/run.py). Series: Company total,
+ * All medical, All non-medical and each medical category. A series is returned only when its recomputed WAPE matches the
+ * stored test_wape_pct within 0.1 point; otherwise its peso miss stays unavailable.
+ */
+export function buildCategoryPesoMiss(rows: Row[], latestMonth: string, storedWape: Map<string, number | null>) {
+  const series = new Map<string, Map<string, number>>()
+  const add = (k: string, p: string, v: number) => { const s = series.get(k) ?? new Map<string, number>(); s.set(p, (s.get(p) ?? 0) + v); series.set(k, s) }
+  for (const r of rows) {
+    const p = String(r.period ?? ''); if (!/^\d{4}-\d{2}$/.test(p)) throw new Error('Invalid category month')
+    const v = reqNum(r.routine_php, 'routine_php')
+    add('Company total', p, v)
+    if (r.analysis_scope === 'medical') { add('All medical', p, v); add(String(r.business_category ?? ''), p, v) }
+    else if (r.analysis_scope === 'non_medical') add('All non-medical', p, v)
+  }
+  const out = new Map<string, {avg_monthly_miss_php: number; worst_month_miss_php: number; avg_monthly_routine_php: number}>()
+  for (const [name, s] of series) {
+    const errs: number[] = []; let den = 0
+    for (let o = '2023-12'; o < latestMonth; o = shiftMonth(o, 1)) {
+      let f = 0; for (let k = -5; k <= 0; k++) f += s.get(shiftMonth(o, k)) ?? 0
+      const a = s.get(shiftMonth(o, 1)) ?? 0
+      errs.push(Math.abs(f / 6 - a)); den += Math.abs(a)
+    }
+    const stored = storedWape.get(name)
+    if (!errs.length || den === 0 || stored === undefined || stored === null) continue
+    const wape = 100 * errs.reduce((x, y) => x + y, 0) / den
+    if (Math.abs(wape - stored) > 0.1) continue
+    out.set(name, {avg_monthly_miss_php: errs.reduce((x, y) => x + y, 0) / errs.length, worst_month_miss_php: Math.max(...errs), avg_monthly_routine_php: den / errs.length})
+  }
+  return out
 }
 
 export function buildCategoryForecasts(rows: Row[]) {
@@ -618,6 +662,26 @@ export function buildCategoryForecasts(rows: Row[]) {
 }
 
 export async function readCategoryForecasts(execute = executeDatabricksStatement) {
-  const result = await execute(categoryForecastSql, { rowLimit: 100 })
-  return buildCategoryForecasts(result.rows)
+  const release = await readOriginalItemizedRelease(execute)
+  const [forecast, controls] = await Promise.all([
+    execute(categoryForecastSql, { rowLimit: 100 }),
+    execute(`SELECT DATE_FORMAT(MAX(month_start), 'yyyy-MM') AS latest_month
+      FROM ${originalItemizedFactSql(release, 'itemized')} WHERE is_net_sales_eligible`, { rowLimit: 1 }),
+  ])
+  const result = buildCategoryForecasts(forecast.rows)
+  if (controls.rows.length !== 1 || controls.rows[0].latest_month !== result.source.latest_month) {
+    throw new Error('Category forecasts do not match the active sales cutoff')
+  }
+  // Peso miss is an added column: if its query fails or a series does not reproduce, that cell is unavailable (null);
+  // the forecasts themselves are unaffected and no substitute value is shown.
+  let miss = new Map<string, {avg_monthly_miss_php: number; worst_month_miss_php: number; avg_monthly_routine_php: number}>()
+  try {
+    const monthly = await execute(categoryRoutineMonthlySql, { rowLimit: 5000 })
+    const stored = new Map([...result.with_peso_forecast, ...result.irregular_series].map(r => [r.series, r.test_wape_pct]))
+    miss = buildCategoryPesoMiss(monthly.rows, result.source.latest_month, stored)
+  } catch { /* column shows unavailable */ }
+  const withMiss = (r: CategoryForecastRow): CategoryForecastRow => ({...r, avg_monthly_miss_php: miss.get(r.series)?.avg_monthly_miss_php ?? null,
+    worst_month_miss_php: miss.get(r.series)?.worst_month_miss_php ?? null, avg_monthly_routine_php: miss.get(r.series)?.avg_monthly_routine_php ?? null})
+  return {...result, with_peso_forecast: result.with_peso_forecast.map(withMiss), irregular_series: result.irregular_series.map(withMiss),
+    peso_miss_note: 'Average monthly miss in pesos over the same backtest months as the % miss (Jan 2024 onward). A large % miss on a small category can cost little; rank by pesos to see where forecast error costs money.'}
 }

@@ -1,0 +1,67 @@
+{
+  "generated_at_manila": "2026-11-28T23:50:00+08:00",
+  "quantity_column_used": "recorded_quantity",
+  "method": "Median product-level net_sales/qty YoY on sales_v1 joined to sales_generic_v1 on source_record_id (stable billed_unit_estimate, >=2 lines in both years; clean subset excludes >2x unit-ratio jumps). Descriptive diagnostic only; not an official pricelist.",
+  "comparison": [
+    {
+      "year": 2022,
+      "paired_products_all": 125,
+      "paired_products_clean": 114,
+      "medshield_median_yoy_all_pct": 0,
+      "medshield_median_yoy_clean_pct": 0,
+      "medshield_iqr_clean_pct": [
+        -4.67,
+        0.33
+      ],
+      "psa_calabarzon_medicines_cpi_yoy_pct": 4.18
+    },
+    {
+      "year": 2023,
+      "paired_products_all": 122,
+      "paired_products_clean": 102,
+      "medshield_median_yoy_all_pct": -12.12,
+      "medshield_median_yoy_clean_pct": -8.57,
+      "medshield_iqr_clean_pct": [
+        -23.24,
+        0
+      ],
+      "psa_calabarzon_medicines_cpi_yoy_pct": 4.06
+    },
+    {
+      "year": 2024,
+      "paired_products_all": 78,
+      "paired_products_clean": 69,
+      "medshield_median_yoy_all_pct": 0,
+      "medshield_median_yoy_clean_pct": 0,
+      "medshield_iqr_clean_pct": [
+        -1.36,
+        15
+      ],
+      "psa_calabarzon_medicines_cpi_yoy_pct": 2.36
+    },
+    {
+      "year": 2025,
+      "paired_products_all": 88,
+      "paired_products_clean": 81,
+      "medshield_median_yoy_all_pct": 0,
+      "medshield_median_yoy_clean_pct": 0,
+      "medshield_iqr_clean_pct": [
+        0,
+        0
+      ],
+      "psa_calabarzon_medicines_cpi_yoy_pct": 2.48
+    },
+    {
+      "year": 2026,
+      "paired_products_all": 38,
+      "paired_products_clean": 34,
+      "medshield_median_yoy_all_pct": 0,
+      "medshield_median_yoy_clean_pct": 0,
+      "medshield_iqr_clean_pct": [
+        0,
+        0
+      ],
+      "psa_calabarzon_medicines_cpi_yoy_pct": 3.58
+    }
+  ]
+}

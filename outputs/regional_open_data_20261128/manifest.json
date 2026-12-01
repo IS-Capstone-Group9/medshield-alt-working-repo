@@ -1,0 +1,42 @@
+{
+  "generated_at_manila": "2026-11-28T17:33:58+08:00",
+  "evidence_type": "external_public_proxy",
+  "approval_status": "candidate_planning_context",
+  "scope": "Region IV-A (CALABARZON), Region IV-B (MIMAROPA), Region V (Bicol) \u2014 16 provinces",
+  "privacy_controls": {
+    "supplier_names_included": false,
+    "raw_pe_names_included": false,
+    "buyer_matching_performed": false
+  },
+  "reconciliation": {
+    "provinces_count": 16,
+    "broad_total_item_budget_php": 47796715334.12,
+    "philgeps_extract_summary_total_php": 47796715334.12,
+    "reconciliation_diff_php": 0.0,
+    "strict_medical_total_item_budget_php": 37484816124.67,
+    "strict_share_of_broad_pct": 78.43
+  },
+  "tables": {
+    "province_market_scorecard_v1.csv": {
+      "rows": 16,
+      "sha256": "e4701dbb0427bca9e3e757e59630ded2bbddb36e1aa894e1f67a5c38b798e7e4",
+      "target_databricks_table": "workspace.medshield_warehouse.reference_regional_market_scorecard_v1_candidate"
+    },
+    "procurement_fiscal_calendar_v1.csv": {
+      "rows": 48,
+      "sha256": "c45cf6ce873e4a7ebb2bb407399da7b04ed56795ba0f47fcc6507e945f22d0e1",
+      "target_databricks_table": "workspace.medshield_warehouse.reference_regional_procurement_calendar_v1_candidate"
+    },
+    "regional_medicines_cpi_v1.csv": {
+      "rows": 210,
+      "sha256": "090da70a095ac09cff6ee7d8c14dabf0f903b8a20ad9ae51cdf626db620b6cbb",
+      "target_databricks_table": "workspace.medshield_warehouse.reference_regional_medicines_cpi_v1_candidate"
+    }
+  },
+  "known_caveats": [
+    "PhilGEPS 2021 Q1-Q4 official Google Drive links currently serve 2024 Q4 data (deduplicated); verified procurement coverage is 2022 Q1-2026 Q3.",
+    "PhilGEPS 2026 modernized exports have incomplete award-date fields; fiscal calendar uses complete full years 2022-2025 only.",
+    "DOH DPRI portal (dpri.doh.gov.ph) returned HTTP 521 (Web server is down) on 28 November 2026.",
+    "Public procurement totals reflect all suppliers, not MedShield share, and do not authorize forecast or procurement changes (decisions 017, 019, 032)."
+  ]
+}

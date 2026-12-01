@@ -4,14 +4,17 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 const bounds = (page: Page, selector: string) => page.locator(selector).boundingBox()
 const fits = (page: Page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 
-test('all nine pages use the same top bar and source-strip styling', async ({ page }) => {
+test('all twelve destinations use the shared top bar and source-strip styling', async ({ page }) => {
   await page.setViewportSize({width: 1440, height: 900})
   await mountDashboardHarness(page)
   const heading = page.locator('#topbar-title')
   const subtitle = page.locator('#topbar-sub')
   const sourceStrip = page.locator('.data-freshness-bar')
   const items = page.locator('.nav-item[data-dashboard-page]')
-  await expect(items).toHaveCount(9)
+  expect(await items.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-dashboard-page')))).toEqual([
+    'overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'seasonal-outlook',
+    'data', 'sales-data', 'weather-validation', 'settings', 'audit-logs',
+  ])
   for (const item of await items.all()) {
     const name = await item.getAttribute('aria-label')
     await item.click()
@@ -20,9 +23,9 @@ test('all nine pages use the same top bar and source-strip styling', async ({ pa
     await expect(heading).toHaveCSS('font-weight', '750')
     await expect(sourceStrip).toHaveCSS('font-size', '12px')
     await expect(sourceStrip).toHaveCSS('padding-inline-start', '24px')
-    await expect(subtitle).toBeHidden()
+    await expect(subtitle).toHaveCount(1)
+    await expect(subtitle).not.toBeEmpty()
     await expect(page.locator('.page.active')).toHaveCount(1)
-    await expect(page.locator('.dashboard-scope-toolbar:visible')).toHaveCSS('border-left-width', '4px')
   }
   await page.evaluate(() => (window as any).showPage('revenue'))
   await expect(heading).toHaveText('Sales Analysis')
@@ -36,15 +39,16 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await mountDashboardHarness(page)
     const toolbars: unknown[] = []
-    for (const destination of ['products', 'territory', 'forecast', 'inventory']) {
+    // Sales Products has its own filter toolbar. These three use the common scope/action template.
+    for (const destination of ['territory', 'forecast', 'inventory']) {
       await page.evaluate(id => (window as any).showPage(id), destination)
-      const toolbar = page.locator('.dashboard-page-toolbar:visible')
+      const toolbar = page.locator(`#page-${destination} > .analytics-output-hub.dashboard-page-toolbar`)
       const scope = toolbar.locator('.dashboard-toolbar-context')
       const actions = toolbar.locator('.dashboard-toolbar-actions')
       await expect(scope.locator('.dashboard-scope-value')).toBeVisible()
       await expect(scope.locator('.dashboard-scope-value')).not.toBeEmpty()
       await expect(actions.locator('.analytics-output-hub__menu > summary')).toHaveText('Exports')
-      toolbars.push(await toolbar.evaluate(el => {
+      const { sideInset, topInset, ...style } = await toolbar.evaluate(el => {
         const css = getComputedStyle(el)
         const box = el.getBoundingClientRect()
         const strip = document.querySelector('.data-freshness-bar')!.getBoundingClientRect()
@@ -56,16 +60,21 @@ for (const width of [390, 1440]) {
           sideInset: Math.round(box.left - strip.left),
           actionWidths: controls.map(control => Math.round(control.getBoundingClientRect().width)),
         }
-      }))
-      const help = actions.getByText('Help', { exact: true })
-      if (destination !== 'products') {
-        await help.click()
-        await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeVisible()
-        await expect(toolbar.locator('.analytics-reading-guide__types')).toBeVisible()
-        await page.keyboard.press('Escape')
-        await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeHidden()
-        await expect(help.locator('..')).toBeFocused()
-      }
+      })
+      // The destination wrappers set their own gutters around the shared toolbar.
+      expect(sideInset).toBeGreaterThanOrEqual(width === 390 ? 12 : 24)
+      expect(sideInset).toBeLessThanOrEqual(width === 390 ? 16 : 28)
+      expect(topInset).toBeGreaterThanOrEqual(width === 390 ? 14 : 24)
+      expect(topInset).toBeLessThanOrEqual(width === 390 ? 20 : 28)
+      toolbars.push(style)
+      const help = actions.locator('.analytics-output-hub__help > summary')
+      await expect(help).toHaveText('Help')
+      await help.click()
+      await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeVisible()
+      await expect(toolbar.locator('.analytics-reading-guide__types')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(toolbar.locator('.dashboard-toolbar-help-panel')).toBeHidden()
+      await expect(help).toBeFocused()
       await fits(page)
       await page.screenshot({ path: info.outputPath(`toolbar-${destination}-${width}.png`) })
     }

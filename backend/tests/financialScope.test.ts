@@ -59,11 +59,16 @@ test('actual financial route handlers enforce auth, reject retired contract scop
   const routes=source.statements.filter(node=>ts.isExpressionStatement(node)&&ts.isCallExpression(node.expression)
     &&node.expression.expression.getText(source)==='app.get'&&paths.includes((node.expression.arguments[0] as ts.StringLiteral).text)).map(node=>node.getText(source))
   assert.equal(routes.length,5)
-  let reads=0,outage=false
+  let reads=0,outage=false,auditOutage=false
+  const auditEvents:string[]=[]
   const app=express()
   const read=async(input?:unknown)=>{reads++;await Promise.resolve();if(outage)throw new Error('offline');return {scope:currentFinancialScope(),input}}
   const context=vm.createContext({app,authorizeFinancialScope,withFinancialScope,FinancialScopeError,
     requireAuth:(req:any,res:any,next:any)=>{const role=req.headers.authorization;if(!role)return res.sendStatus(401);req.user={role};next()},
+    requireSalesRecordsRole:(req:any,res:any,next:any)=>['admin','manager','analyst'].includes(req.user.role)?next():res.sendStatus(403),
+    requireSalesExportRole:(req:any,res:any,next:any)=>['admin','manager'].includes(req.user.role)?next():res.sendStatus(403),
+    requireMfa:(_req:any,_res:any,next:any)=>next(),
+    auditSalesExport:async(_req:unknown, filename:string)=>{if(auditOutage)throw new Error('offline');auditEvents.push(filename)},
     loadSnapshot:read,getDatabricksSectorTrend:read,getDatabricksSalesStatus:read,getDatabricksSalesSummary:read,getDatabricksSalesTransactions:read,
     getDatabricksFinancialLedgerCsv:async(input:unknown)=>({filename:'ledger.csv',csv:JSON.stringify(await read(input))}),
     salesEvidenceQuery:(req:any)=>({startDate:req.query.start_date,endDate:req.query.end_date}),
@@ -78,14 +83,19 @@ test('actual financial route handlers enforce auth, reject retired contract scop
         const response=await fetch(base+path+'?financial_scope='+scope,{headers:{authorization:'admin'}})
         assert.equal(response.status,410);assert.equal((await response.json() as any).code,'CONTRACTS_EXCLUDED')
       }
-      assert.equal((await fetch(base+path+'?financial_scope=combined',{headers:{authorization:'analyst'}})).status,400)
+      assert.equal((await fetch(base+path+'?financial_scope=combined',{headers:{authorization:'admin'}})).status,400)
     }
     assert.equal(reads,0)
     const response=await fetch(base+'/api/financial/dashboard?financial_scope=itemized',{headers:{authorization:'viewer'}})
     assert.equal(response.status,200);const data:any=await response.json();assert.equal(data.snapshot.scope,'itemized')
     const csv=await fetch(base+'/api/sales/financial-export?year=2025&start_date=2025-01-01',{headers:{authorization:'admin'}})
     assert.equal(csv.status,200);assert.equal(csv.headers.get('cache-control'),'no-store')
+    assert.deepEqual(auditEvents,['ledger.csv'])
     const value=JSON.parse(await csv.text());assert.equal(value.scope,'itemized');assert.equal(value.input.year,'2025');assert.equal(value.input.startDate,'2025-01-01')
+    auditOutage=true
+    const unaudited=await fetch(base+'/api/sales/financial-export',{headers:{authorization:'manager'}})
+    assert.equal(unaudited.status,503);assert.equal(unaudited.headers.get('content-disposition'),null)
+    assert.equal((await unaudited.json() as any).code,'AUDIT_PERSISTENCE_FAILED')
     outage=true
     const unavailable=await fetch(base+'/api/financial/dashboard',{headers:{authorization:'analyst'}})
     assert.equal(unavailable.status,503);assert.ok(!JSON.stringify(await unavailable.json()).includes('snapshot'))

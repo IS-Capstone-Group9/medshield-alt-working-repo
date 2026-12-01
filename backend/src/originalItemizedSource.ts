@@ -58,7 +58,7 @@ function ensureWarehouseCopy(releaseId:string,execute:typeof executeDatabricksSt
 export const ORIGINAL_ITEMIZED_ADAPTER='original_itemized_v1'
 export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate'|'warehouse_head_live';sales_approval?:ReturnType<typeof salesApprovalFor>}
 
-const WAREHOUSE_HEAD_TABLE=/^workspace\.medshield_warehouse\.release_([a-f0-9]{16})_fact_sales_lines$/
+const WAREHOUSE_HEAD_TABLE=/^workspace\.medshield_warehouse\.release_([a-f0-9]{16})_fact_sales_line$/
 
 /** Dynamically resolves the current promoted head of workspace.medshield_warehouse.release_pointer and reconciles row count + net sales fail-closed. */
 async function validateWarehouseHeadRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
@@ -73,9 +73,9 @@ async function validateWarehouseHeadRelease(execute: typeof executeDatabricksSta
   const expectedRecords=head.records?.trim()??''
   const expectedNet=head.net_sales?.trim()??''
   if(!/^\d+$/.test(expectedRecords)||!expectedNet) throw new Error('Incomplete warehouse release_pointer controls')
-  const servingTable=`workspace.medshield_warehouse.release_${releaseId}_fact_sales_lines`
+  const servingTable=`workspace.medshield_warehouse.release_${releaseId}_fact_sales_line`
   const check=(await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT sales_line_id) AS unique_records,
-    CAST(SUM(net_sales) AS STRING) AS net_sales FROM ${quote(servingTable)}`,{rowLimit:1})).rows
+    CAST(SUM(net_sales) AS STRING) AS net_sales FROM ${quote(servingTable)} VERSION AS OF 0`,{rowLimit:1})).rows
   if(check.length!==1||check[0].records!==expectedRecords||check[0].unique_records!==expectedRecords||
     decimalMicros(check[0].net_sales??'')!==decimalMicros(expectedNet))
     throw new Error('Warehouse head fact table does not reconcile to release_pointer')
@@ -193,6 +193,9 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
       throw new Error('Warehouse head adapter requires a validated release_pointer binding')
     const table=quote(wh.serving_table)
     return `(SELECT f.sales_line_id, f.ingestion_id, f.source_record_id, f.delivery_date AS date_delivered,
+      'itemized_sale' AS record_kind, f.product_key, 'ORIGINAL_SOURCE_EXPORT' AS source_data_status,
+      CAST(NULL AS STRING) AS source_workbook, CAST(NULL AS STRING) AS source_file_sha256,
+      CAST(NULL AS BIGINT) AS source_row_number,
       f.area, f.product AS normalized_product, f.dr_number, f.quantity AS recorded_quantity,
       f.gross_sales, f.discount_amount, f.net_sales, f.total_acquisition_cost AS acquisition_cost,
       f.gross_margin_amount, f.category_status, f.candidate_only, f.forecast_eligible,
@@ -207,8 +210,8 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
         THEN 100*f.gross_margin_amount/f.net_sales END AS margin_pct,
       ARRAY() AS quality_rule_codes,
       TRUE AS is_analysis_candidate, FALSE AS is_contract_label, FALSE AS is_adjusted_source,
-      TRUE AS is_net_sales_eligible, TRUE AS is_net_sales_technically_eligible,
-      TRUE AS is_gross_sales_eligible, TRUE AS is_gross_sales_technically_eligible,
+      f.net_sales IS NOT NULL AS is_net_sales_eligible, f.net_sales IS NOT NULL AS is_net_sales_technically_eligible,
+      f.gross_sales IS NOT NULL AS is_gross_sales_eligible, f.gross_sales IS NOT NULL AS is_gross_sales_technically_eligible,
       f.is_margin_eligible AS is_acquisition_cost_eligible, f.is_margin_eligible AS is_acquisition_cost_technically_eligible,
       f.is_margin_eligible AS is_gross_margin_eligible, f.is_margin_eligible AS is_gross_margin_technically_eligible,
       FALSE AS is_quantity_observation_eligible, FALSE AS is_quantity_eligible,
@@ -220,7 +223,7 @@ export function originalItemizedFactSql(release:DescriptiveRelease,_scope:Financ
       CAST(NULL AS STRING) AS mapped_province, CAST(NULL AS STRING) AS territory,
       'unknown' AS proposed_area_type, 'unapproved' AS area_mapping_status,
       'recorded_label_only' AS area_evidence_status
-      FROM ${table} AS f LEFT JOIN ${CATALOG_V2_TABLE} AS cat ON cat.product_label = f.product)`
+      FROM ${table} VERSION AS OF 0 AS f LEFT JOIN ${CATALOG_V2_TABLE} AS cat ON cat.product_label = f.product)`
   }
   if(!release.original_itemized||release.source_table!==ITEMIZED_PREVIEW_BINDING.itemizedTable||release.fact_delta_version!==0)
     throw new Error('Original itemized adapter requires the checked source binding')

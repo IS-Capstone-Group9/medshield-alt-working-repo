@@ -1,6 +1,6 @@
 # Frozen forecasts from the September 2026 cutoff
 
-Frozen 27 November 2026 (Asia/Manila), before any October–December 2026 outcome exists. Read live and read-only from the gateway readers on Gold, sales through September 2026.
+Frozen 27 November 2026 (Asia/Manila) from the gateway’s September 2026 Gold cutoff. The freeze was recorded after October ended. Scoring against later-loaded actuals tests the fixed September-cutoff predictions and preserves the original forecast vintage.
 
 [forecasts.json](forecasts.json) · SHA-256 in [forecasts.sha256](forecasts.sha256). Committing both timestamps the freeze in git history. **Do not edit `forecasts.json`**: any change breaks the hash and voids the prospective test.
 

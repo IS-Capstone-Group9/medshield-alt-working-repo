@@ -1,0 +1,69 @@
+{
+  "schema_version": "so2_frozen_recipe_comparator_v1",
+  "status": "DECLARED_BEFORE_EXTENSION_FITS",
+  "protocol_sha256": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "runner_sha256": "30ca1abc0e99b84dccc1d4e0f3125d48aa2b7cb5f6af99e22d8b76d684ef92ea",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "scipy": "1.17.1"
+  },
+  "inherited_selection_sha256": "a296f8af9fbb00968eefef17f9bd2c3dbb552ea9dc5003da4706c0dc538fba08",
+  "inherited_predictions_sha256": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+  "training_stages": [
+    "development_train",
+    "frozen_refit_train"
+  ],
+  "training_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "evaluation_stages": [
+    "retrospective_test_2025",
+    "partial_2026_extension"
+  ],
+  "model_order": [
+    "majority",
+    "prior_abc",
+    "xgb_depth_2",
+    "xgb_depth_3"
+  ],
+  "configs": [
+    {
+      "n_estimators": 100,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "subsample": 1,
+      "colsample_bytree": 1,
+      "random_state": 20261027,
+      "n_jobs": 1,
+      "tree_method": "hist"
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "subsample": 1,
+      "colsample_bytree": 1,
+      "random_state": 20261027,
+      "n_jobs": 1,
+      "tree_method": "hist"
+    }
+  ],
+  "preprocessing": "Training-label partition only: medians plus all missing indicators; six original prior-year features",
+  "selection_policy": "No selection, retuning, early stopping, threshold change or activation; original prior_abc selection retained",
+  "comparison": "Same eligible exact-label/year cases for all four methods; report all cohorts, null empty support, confusion and A recall",
+  "partial_year": "2026 January-September separately; do not annualize or pool with 2025",
+  "interpretation": "Inspected retrospective outcomes, not a blind or untouched final test",
+  "warehouse_writes": 0,
+  "activation_allowed": false,
+  "model_publication_approved": false
+}

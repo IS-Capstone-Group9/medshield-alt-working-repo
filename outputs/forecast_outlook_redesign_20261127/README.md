@@ -1,0 +1,24 @@
+# Sales Forecasts → Outlook Minimalist v3 Implementation — 27 November 2026
+
+Implemented the user-approved minimalist v3 redesign across all three **Sales Forecasts → Outlook** sub-views (`Quarterly outlook`, `Monthly estimates`, and `Routine & large orders`) on base revision `8813867` (with existing uncommitted local workspace changes preserved).
+
+## Modified & Added Files
+- [forecast-workspace.ts](../../frontend/services/api/forecast-workspace.ts) — Added `.forecast-outlook-bar` (segmented view switcher + single-line revenue-planning guardrail), placed `#rfReceipts` beside the vertically split `#qrReference` / Day-20 side stack in `.forecast-quarter-lower`, and styled the Monthly Day-20 link as a compact footer strip.
+- [quarterly-range-panel.ts](../../frontend/services/api/quarterly-range-panel.ts) — Converted `#qrMetrics` into a 3-zone hairline-divided ledger strip with dynamic shared-scale range tracks (`#qrTotalScale`, `#qrRoutineScale`) and quarter coverage ticks (`#qrCovTicks`), added minimalist `[All sales | Routine sales]` segmented buttons synced with `#qrSeries`, upgraded `#qrChart` with direct bar/range labels and collision-safe narrow-screen placement, and added the `Open routine & large orders →` shortcut.
+- [receipt-forecast-panel.ts](../../frontend/services/api/receipt-forecast-panel.ts) — Added `data-summary-keep` on `.forecast-activity-card` so Order Activity Outlook stays visible in the Quarterly lower split (retaining collapsed `#rfDetails` and `#rfReliability` disclosures), and aligned `#rfMetrics` and `#rfSegments` into minimalist hairline strips.
+- [forecast-validation-runtime.ts](../../frontend/services/api/forecast-validation-runtime.ts) — Rendered `#forecastMonthlyMetrics` as a chronological hairline timeline ribbon (`Recorded` → `Missing` gap when present → 3 `Candidate` months), unified the `Sales by month` and `Past forecast error` split card, added proportional error/example comparison bars, and updated `#forecastChart` to minimalist slate/steel-blue styling.
+- [forecast-glance-panel.ts](../../frontend/services/api/forecast-glance-panel.ts) — Removed nested double card borders, converted `#fgMetrics` to a 3-zone hairline strip with a dynamic 12-tick large-order frequency bar, fixed the stacked bar width mismatch (`maxBarThickness: 78` on both series) in muted slate-navy and warm stone (`#9a7b4f`), synced `[Quarter | Month]` segmented buttons with `#fgGroup`, and added the open-ended government range hairline (`#fgRangeTrack`) and frequency bar (`#fgFreqWrap`).
+- [overrides.css](../../frontend/app/overrides.css) — Replaced `#page-forecast` Outlook styles with full-width 3-column navy segmented primary tabs, white-framed sub-tabs with soft-blue active pill, rounded guardrail pill, minimalist v3 hairline ledger strips, unified split panels, responsive stacking (`960px` / `700px` / `600px`), and WCAG AA contrast on `Exports and links`.
+- [forecast-outlook-redesign.spec.ts](../../frontend/e2e/forecast-outlook-redesign.spec.ts) — Added focused regression spec covering all three views, synchronized controls, shortcuts, responsive overflow, and WCAG 2.1 AA `axe-core` checks at `1440px` and `390px`.
+
+## Verification (27 November 2026, Asia/Manila)
+- `npx tsc --noEmit` (in `frontend/`): **PASS** (0 errors).
+- `npx eslint services/api/forecast-workspace.ts services/api/quarterly-range-panel.ts services/api/receipt-forecast-panel.ts services/api/forecast-glance-panel.ts services/api/forecast-validation-runtime.ts e2e/forecast-outlook-redesign.spec.ts`: **PASS** (0 errors, 0 warnings).
+- `npx playwright test e2e/forecast-outlook-redesign.spec.ts e2e/forecast-workspace.spec.ts e2e/forecast-glance.spec.ts e2e/analytics-output-hub.spec.ts --reporter=list`: **28/28 PASS**.
+- `npx playwright test e2e/ui-simplification-structure.spec.ts -g "Forecast" --reporter=list`: **2/2 PASS**.
+- **Visual self-review captures:** [real-quarterly-1440.png](real-quarterly-1440.png), [real-monthly-1440.png](real-monthly-1440.png), [real-routine-1440.png](real-routine-1440.png), [real-quarterly-390.png](real-quarterly-390.png). First-run fixes retained: `BarElement` typing in `forecast-glance-panel.ts`, `page.querySelector` fallback for moved `#qrReference`, `Exports and links` white text contrast, `data-summary-keep` on `.forecast-activity-card`, Routine KPI top baseline alignment, and `390px` `Est.` label collision guard.
+
+## Boundaries & Open Gates
+- No analytical calculation, model (`mean_6` reference), API contract, warehouse object, or publication gate changed.
+- `npm run build` was intentionally skipped because `next dev` is running locally (`AGENTS.md` Rule 4).
+- Verification used synthetic dashboard-harness fixtures; signed-in live Databricks Gold walkthrough, production build, and client usability acceptance remain open.

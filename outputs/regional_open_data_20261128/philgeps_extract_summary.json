@@ -1,0 +1,343 @@
+{
+  "files_processed": 23,
+  "files": {
+    "2021_Jan-Mar.csv": {
+      "total_rows": 456114,
+      "regional_medical_rows": 8929,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-10-01",
+        "2024-11-10"
+      ]
+    },
+    "2021_Aprl-Jun.csv": {
+      "total_rows": 468622,
+      "regional_medical_rows": 9190,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-10-01",
+        "2024-11-10"
+      ]
+    },
+    "2021_Jul-Sep.csv": {
+      "total_rows": 478311,
+      "regional_medical_rows": 9427,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-10-01",
+        "2024-11-05"
+      ]
+    },
+    "2021_Oct-Dec.csv": {
+      "total_rows": 501645,
+      "regional_medical_rows": 9443,
+      "has_header": false,
+      "sample_pub_date_range": [
+        "2024-10-02",
+        "2024-11-19"
+      ]
+    },
+    "2022_Jan-Mar.csv": {
+      "total_rows": 400569,
+      "regional_medical_rows": 6843,
+      "has_header": false,
+      "sample_pub_date_range": [
+        "2022-01-03",
+        "2022-03-16"
+      ]
+    },
+    "2022_Apr-Jun.csv": {
+      "total_rows": 369554,
+      "regional_medical_rows": 5728,
+      "has_header": false,
+      "sample_pub_date_range": [
+        "2022-04-01",
+        "2022-06-27"
+      ]
+    },
+    "2022__Jul-Sep.csv": {
+      "total_rows": 428358,
+      "regional_medical_rows": 8596,
+      "has_header": false,
+      "sample_pub_date_range": [
+        "2022-07-04",
+        "2022-08-04"
+      ]
+    },
+    "2022__Oct-Dec.csv": {
+      "total_rows": 504833,
+      "regional_medical_rows": 16495,
+      "has_header": false,
+      "sample_pub_date_range": [
+        "2022-10-03",
+        "2022-12-27"
+      ]
+    },
+    "2023_(JAN-MAR).csv": {
+      "total_rows": 405796,
+      "regional_medical_rows": 6992,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2023-01-03",
+        "2023-03-29"
+      ]
+    },
+    "2023_(APR-JUN).csv": {
+      "total_rows": 436736,
+      "regional_medical_rows": 8100,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2023-04-03",
+        "2023-06-22"
+      ]
+    },
+    "2023_(JUL-SEPT).csv": {
+      "total_rows": 450701,
+      "regional_medical_rows": 11675,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2023-08-02",
+        "2023-09-17"
+      ]
+    },
+    "2023_(OCT-DEC).csv": {
+      "total_rows": 450311,
+      "regional_medical_rows": 13090,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2023-10-02",
+        "2023-11-28"
+      ]
+    },
+    "2024_Jan-Mar.csv": {
+      "total_rows": 440342,
+      "regional_medical_rows": 7363,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-01-04",
+        "2024-02-02"
+      ]
+    },
+    "2024_Apr-Jun.csv": {
+      "total_rows": 474381,
+      "regional_medical_rows": 11374,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-04-01",
+        "2024-05-27"
+      ]
+    },
+    "2024_Jul-Sep.csv": {
+      "total_rows": 469108,
+      "regional_medical_rows": 6411,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-07-03",
+        "2024-09-12"
+      ]
+    },
+    "2024_Oct-Dec.csv": {
+      "total_rows": 512719,
+      "regional_medical_rows": 9221,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2024-10-02",
+        "2024-11-13"
+      ]
+    },
+    "2025_(JAN-MAR).csv": {
+      "total_rows": 469569,
+      "regional_medical_rows": 7706,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2025-01-03",
+        "2025-03-28"
+      ]
+    },
+    "2025_(APR-JUN).csv": {
+      "total_rows": 372122,
+      "regional_medical_rows": 5567,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2025-04-02",
+        "2025-05-16"
+      ]
+    },
+    "2025_(JUL-SEPT).csv": {
+      "total_rows": 361502,
+      "regional_medical_rows": 4418,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2025-07-04",
+        "2025-09-19"
+      ]
+    },
+    "2025_Oct-Dec.csv": {
+      "total_rows": 352091,
+      "regional_medical_rows": 7030,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2025-10-03",
+        "2025-12-29"
+      ]
+    },
+    "DATASETS_PHILGEPS_2026_JAN-MARCH.csv": {
+      "total_rows": 246698,
+      "regional_medical_rows": 4055,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2026-01-05",
+        "2026-03-31"
+      ]
+    },
+    "DATASETS_PHILGEPS_2026_APRIL-JUNE.csv": {
+      "total_rows": 272856,
+      "regional_medical_rows": 3878,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2026-04-01",
+        "2026-06-30"
+      ]
+    },
+    "DATASETS_PHILGEPS_2026_JULY-SEPTEMBER.csv": {
+      "total_rows": 196202,
+      "regional_medical_rows": 2529,
+      "has_header": true,
+      "sample_pub_date_range": [
+        "2026-08-13",
+        "2026-09-11"
+      ]
+    }
+  },
+  "line_items": 79581,
+  "duplicates_dropped": 104479,
+  "unique_awards": 44374,
+  "procuring_entities": 1084,
+  "award_date_range": [
+    "2020-03-18",
+    "2029-12-28"
+  ],
+  "bid_published_date_range": [
+    "2022-01-01",
+    "2026-09-27"
+  ],
+  "total_item_budget_php": 47796715334.12,
+  "by_province": [
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas",
+      "line_items": 5587,
+      "unique_awards": 4063,
+      "item_budget_php": 7271466781.44
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite",
+      "line_items": 5044,
+      "unique_awards": 3384,
+      "item_budget_php": 2749234645.55
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna",
+      "line_items": 3849,
+      "unique_awards": 2829,
+      "item_budget_php": 5497537957.85
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Quezon",
+      "line_items": 3299,
+      "unique_awards": 2524,
+      "item_budget_php": 2422053533.28
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Rizal",
+      "line_items": 4328,
+      "unique_awards": 3748,
+      "item_budget_php": 3452299164.15
+    },
+    {
+      "region": "Region IV-B (MIMAROPA)",
+      "province": "Marinduque",
+      "line_items": 858,
+      "unique_awards": 679,
+      "item_budget_php": 657422022.35
+    },
+    {
+      "region": "Region IV-B (MIMAROPA)",
+      "province": "Occidental Mindoro",
+      "line_items": 1439,
+      "unique_awards": 1186,
+      "item_budget_php": 1281108635.01
+    },
+    {
+      "region": "Region IV-B (MIMAROPA)",
+      "province": "Oriental Mindoro",
+      "line_items": 1961,
+      "unique_awards": 1745,
+      "item_budget_php": 991457271.95
+    },
+    {
+      "region": "Region IV-B (MIMAROPA)",
+      "province": "Palawan",
+      "line_items": 3215,
+      "unique_awards": 2603,
+      "item_budget_php": 3519893467.32
+    },
+    {
+      "region": "Region IV-B (MIMAROPA)",
+      "province": "Romblon",
+      "line_items": 3366,
+      "unique_awards": 836,
+      "item_budget_php": 769574287.03
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Albay",
+      "line_items": 24238,
+      "unique_awards": 8979,
+      "item_budget_php": 6539532386.02
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Camarines Norte",
+      "line_items": 1348,
+      "unique_awards": 1174,
+      "item_budget_php": 773519708.57
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Camarines Sur",
+      "line_items": 18855,
+      "unique_awards": 9227,
+      "item_budget_php": 8844682530.27
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Catanduanes",
+      "line_items": 654,
+      "unique_awards": 456,
+      "item_budget_php": 514291838.41
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Masbate",
+      "line_items": 655,
+      "unique_awards": 245,
+      "item_budget_php": 1036552660.25
+    },
+    {
+      "region": "Region V (Bicol)",
+      "province": "Sorsogon",
+      "line_items": 885,
+      "unique_awards": 711,
+      "item_budget_php": 1476088444.67
+    }
+  ],
+  "unmatched_related_provinces": {
+    "Dinagat Islands": 15875
+  },
+  "name_key": "local only (git-ignored): data\\medshield\\raw\\philgeps\\regional_pe_code_key.local.json"
+}

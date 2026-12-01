@@ -63,15 +63,16 @@ and register the release in `backend/src/itemizedPreviewBinding.ts` (decision 06
    which triggers `medshield-upload-pipeline` Bronze → Silver → Gold). `POST /api/sales/upload` deliberately refuses
    uploads (`409`).
 3. Promote the reviewed candidate via `medshield-promote-release` (`mode=plan`, then `mode=apply` with the exact
-   `approved_plan_sha256`). This atomically writes `release_<release_id>_fact_sales_lines` and advances
+   `approved_plan_sha256`). This atomically writes `release_<release_id>_fact_sales_line` and advances
    `workspace.medshield_warehouse.release_pointer`.
 4. To serve newly promoted releases automatically **without editing source code pins**, set
    `DATABRICKS_ITEMIZED_SOURCE=warehouse_head` in `backend/.env` and restart the gateway. In this mode:
    - The gateway resolves the unique head of `workspace.medshield_warehouse.release_pointer`, verifies exact row count
-     and `net_sales` parity against `release_<release_id>_fact_sales_lines` (failing closed on any mismatch), and serves
+     and `net_sales` parity against `release_<release_id>_fact_sales_line` (failing closed on any mismatch), and serves
      the new months across Overview, Sales Analysis, Sales Records, Monthly Estimates, Quarterly Range, and Receipt Forecast.
    - Registered historical backtests (`2024Q1–2026Q3` and `2024-01–2026-09`) continue to verify on their registered
-     window while `next` automatically rolls forward to the new months/quarters.
+     window. A partial quarter's actuals may update the monthly estimate while the pre-quarter peso range keeps its original input months.
+   - Compose forwards `DATABRICKS_ITEMIZED_CLASSIFICATION` for the frozen Gold or pinned warehouse modes. In dynamic mode the promoted fact and its release pointer identify the serving source. The gateway reads the promoted fact at Delta version 0.
    - Leave `DATABRICKS_ITEMIZED_SOURCE=gold` (or `warehouse`) whenever you need the frozen September 2026 defense baseline.
 5. Run `python -X utf8 scripts/score_frozen_forecasts.py` once October–December 2026 actuals are exported to score the
    29 frozen defense-cutoff targets prospectively.

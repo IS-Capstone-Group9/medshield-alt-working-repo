@@ -1,0 +1,547 @@
+{
+  "events_total": 905,
+  "by_buyer": {
+    "government": {
+      "years": {
+        "2017": {
+          "events": 5,
+          "receipts": 6,
+          "net": 1477829.6,
+          "receipts_per_event": 1.2,
+          "net_per_event": 295565.92
+        },
+        "2018": {
+          "events": 1,
+          "receipts": 1,
+          "net": 250000.0,
+          "receipts_per_event": 1.0,
+          "net_per_event": 250000.0
+        },
+        "2019": {
+          "events": 33,
+          "receipts": 86,
+          "net": 21057245.82,
+          "receipts_per_event": 2.61,
+          "net_per_event": 638098.36
+        },
+        "2020": {
+          "events": 33,
+          "receipts": 98,
+          "net": 28243176.47,
+          "receipts_per_event": 2.97,
+          "net_per_event": 855853.83
+        },
+        "2021": {
+          "events": 38,
+          "receipts": 105,
+          "net": 31979349.33,
+          "receipts_per_event": 2.76,
+          "net_per_event": 841561.82
+        },
+        "2022": {
+          "events": 37,
+          "receipts": 106,
+          "net": 29016811.61,
+          "receipts_per_event": 2.86,
+          "net_per_event": 784238.15
+        },
+        "2023": {
+          "events": 58,
+          "receipts": 204,
+          "net": 43084157.67,
+          "receipts_per_event": 3.52,
+          "net_per_event": 742830.3
+        },
+        "2024": {
+          "events": 21,
+          "receipts": 55,
+          "net": 5438327.9,
+          "receipts_per_event": 2.62,
+          "net_per_event": 258968.0
+        },
+        "2025": {
+          "events": 22,
+          "receipts": 141,
+          "net": 35820764.15,
+          "receipts_per_event": 6.41,
+          "net_per_event": 1628216.55
+        },
+        "2026": {
+          "events": 70,
+          "receipts": 280,
+          "net": 74267956.14,
+          "receipts_per_event": 4.0,
+          "net_per_event": 1060970.8
+        }
+      },
+      "thresholds": {
+        "0.3": {
+          "estimated_clients_total": 304,
+          "years": {
+            "2017": {
+              "active_clients": 5,
+              "new_clients": 5,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 1,
+              "new_clients": 1,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 32,
+              "new_clients": 31,
+              "net_from_new_pct": 97.6,
+              "net_from_clients_first_seen_this_year_pct": 98.7
+            },
+            "2020": {
+              "active_clients": 32,
+              "new_clients": 32,
+              "net_from_new_pct": 98.2,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2021": {
+              "active_clients": 37,
+              "new_clients": 37,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2022": {
+              "active_clients": 37,
+              "new_clients": 37,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2023": {
+              "active_clients": 55,
+              "new_clients": 55,
+              "net_from_new_pct": 97.6,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2024": {
+              "active_clients": 21,
+              "new_clients": 21,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2025": {
+              "active_clients": 22,
+              "new_clients": 22,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2026": {
+              "active_clients": 64,
+              "new_clients": 63,
+              "net_from_new_pct": 90.3,
+              "net_from_clients_first_seen_this_year_pct": 97.9
+            }
+          }
+        },
+        "0.5": {
+          "estimated_clients_total": 309,
+          "years": {
+            "2017": {
+              "active_clients": 5,
+              "new_clients": 5,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 1,
+              "new_clients": 1,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 32,
+              "new_clients": 31,
+              "net_from_new_pct": 97.6,
+              "net_from_clients_first_seen_this_year_pct": 98.7
+            },
+            "2020": {
+              "active_clients": 33,
+              "new_clients": 33,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2021": {
+              "active_clients": 37,
+              "new_clients": 37,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2022": {
+              "active_clients": 37,
+              "new_clients": 37,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2023": {
+              "active_clients": 56,
+              "new_clients": 56,
+              "net_from_new_pct": 99.4,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2024": {
+              "active_clients": 21,
+              "new_clients": 21,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2025": {
+              "active_clients": 22,
+              "new_clients": 22,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2026": {
+              "active_clients": 67,
+              "new_clients": 66,
+              "net_from_new_pct": 97.7,
+              "net_from_clients_first_seen_this_year_pct": 97.9
+            }
+          }
+        },
+        "0.7": {
+          "estimated_clients_total": 314,
+          "years": {
+            "2017": {
+              "active_clients": 5,
+              "new_clients": 5,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 1,
+              "new_clients": 1,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 33,
+              "new_clients": 32,
+              "net_from_new_pct": 98.7,
+              "net_from_clients_first_seen_this_year_pct": 98.7
+            },
+            "2020": {
+              "active_clients": 33,
+              "new_clients": 33,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2021": {
+              "active_clients": 38,
+              "new_clients": 38,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2022": {
+              "active_clients": 37,
+              "new_clients": 37,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2023": {
+              "active_clients": 57,
+              "new_clients": 57,
+              "net_from_new_pct": 99.6,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2024": {
+              "active_clients": 21,
+              "new_clients": 21,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2025": {
+              "active_clients": 22,
+              "new_clients": 22,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2026": {
+              "active_clients": 69,
+              "new_clients": 68,
+              "net_from_new_pct": 98.4,
+              "net_from_clients_first_seen_this_year_pct": 98.4
+            }
+          }
+        }
+      }
+    },
+    "hospital": {
+      "years": {
+        "2017": {
+          "events": 16,
+          "receipts": 24,
+          "net": 933356.0,
+          "receipts_per_event": 1.5,
+          "net_per_event": 58334.75
+        },
+        "2018": {
+          "events": 81,
+          "receipts": 125,
+          "net": 19411637.0,
+          "receipts_per_event": 1.54,
+          "net_per_event": 239649.84
+        },
+        "2019": {
+          "events": 67,
+          "receipts": 94,
+          "net": 18631545.0,
+          "receipts_per_event": 1.4,
+          "net_per_event": 278082.76
+        },
+        "2020": {
+          "events": 27,
+          "receipts": 112,
+          "net": 12369166.48,
+          "receipts_per_event": 4.15,
+          "net_per_event": 458117.28
+        },
+        "2021": {
+          "events": 37,
+          "receipts": 131,
+          "net": 19906241.7,
+          "receipts_per_event": 3.54,
+          "net_per_event": 538006.53
+        },
+        "2022": {
+          "events": 35,
+          "receipts": 194,
+          "net": 14967444.5,
+          "receipts_per_event": 5.54,
+          "net_per_event": 427641.27
+        },
+        "2023": {
+          "events": 51,
+          "receipts": 153,
+          "net": 8967998.58,
+          "receipts_per_event": 3.0,
+          "net_per_event": 175843.11
+        },
+        "2024": {
+          "events": 129,
+          "receipts": 252,
+          "net": 13315591.22,
+          "receipts_per_event": 1.95,
+          "net_per_event": 103221.64
+        },
+        "2025": {
+          "events": 47,
+          "receipts": 304,
+          "net": 43184702.13,
+          "receipts_per_event": 6.47,
+          "net_per_event": 918823.45
+        },
+        "2026": {
+          "events": 97,
+          "receipts": 263,
+          "net": 59050454.97,
+          "receipts_per_event": 2.71,
+          "net_per_event": 608767.58
+        }
+      },
+      "thresholds": {
+        "0.3": {
+          "estimated_clients_total": 262,
+          "years": {
+            "2017": {
+              "active_clients": 7,
+              "new_clients": 7,
+              "net_from_new_pct": 26.7,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 20,
+              "new_clients": 20,
+              "net_from_new_pct": 18.4,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 29,
+              "new_clients": 17,
+              "net_from_new_pct": 11.8,
+              "net_from_clients_first_seen_this_year_pct": 26.1
+            },
+            "2020": {
+              "active_clients": 14,
+              "new_clients": 8,
+              "net_from_new_pct": 17.0,
+              "net_from_clients_first_seen_this_year_pct": 17.0
+            },
+            "2021": {
+              "active_clients": 18,
+              "new_clients": 8,
+              "net_from_new_pct": 9.9,
+              "net_from_clients_first_seen_this_year_pct": 19.8
+            },
+            "2022": {
+              "active_clients": 19,
+              "new_clients": 11,
+              "net_from_new_pct": 27.6,
+              "net_from_clients_first_seen_this_year_pct": 39.9
+            },
+            "2023": {
+              "active_clients": 37,
+              "new_clients": 33,
+              "net_from_new_pct": 67.0,
+              "net_from_clients_first_seen_this_year_pct": 83.6
+            },
+            "2024": {
+              "active_clients": 72,
+              "new_clients": 66,
+              "net_from_new_pct": 71.6,
+              "net_from_clients_first_seen_this_year_pct": 95.0
+            },
+            "2025": {
+              "active_clients": 35,
+              "new_clients": 24,
+              "net_from_new_pct": 90.6,
+              "net_from_clients_first_seen_this_year_pct": 97.7
+            },
+            "2026": {
+              "active_clients": 74,
+              "new_clients": 68,
+              "net_from_new_pct": 85.0,
+              "net_from_clients_first_seen_this_year_pct": 97.6
+            }
+          }
+        },
+        "0.5": {
+          "estimated_clients_total": 393,
+          "years": {
+            "2017": {
+              "active_clients": 10,
+              "new_clients": 10,
+              "net_from_new_pct": 45.1,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 34,
+              "new_clients": 34,
+              "net_from_new_pct": 36.6,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 43,
+              "new_clients": 33,
+              "net_from_new_pct": 54.4,
+              "net_from_clients_first_seen_this_year_pct": 64.6
+            },
+            "2020": {
+              "active_clients": 21,
+              "new_clients": 20,
+              "net_from_new_pct": 84.6,
+              "net_from_clients_first_seen_this_year_pct": 99.2
+            },
+            "2021": {
+              "active_clients": 24,
+              "new_clients": 20,
+              "net_from_new_pct": 49.9,
+              "net_from_clients_first_seen_this_year_pct": 70.3
+            },
+            "2022": {
+              "active_clients": 30,
+              "new_clients": 25,
+              "net_from_new_pct": 65.6,
+              "net_from_clients_first_seen_this_year_pct": 76.6
+            },
+            "2023": {
+              "active_clients": 48,
+              "new_clients": 45,
+              "net_from_new_pct": 94.6,
+              "net_from_clients_first_seen_this_year_pct": 99.5
+            },
+            "2024": {
+              "active_clients": 88,
+              "new_clients": 82,
+              "net_from_new_pct": 78.8,
+              "net_from_clients_first_seen_this_year_pct": 96.7
+            },
+            "2025": {
+              "active_clients": 45,
+              "new_clients": 40,
+              "net_from_new_pct": 99.4,
+              "net_from_clients_first_seen_this_year_pct": 99.8
+            },
+            "2026": {
+              "active_clients": 87,
+              "new_clients": 84,
+              "net_from_new_pct": 98.2,
+              "net_from_clients_first_seen_this_year_pct": 99.4
+            }
+          }
+        },
+        "0.7": {
+          "estimated_clients_total": 507,
+          "years": {
+            "2017": {
+              "active_clients": 13,
+              "new_clients": 13,
+              "net_from_new_pct": 54.3,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2018": {
+              "active_clients": 64,
+              "new_clients": 64,
+              "net_from_new_pct": 81.8,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            },
+            "2019": {
+              "active_clients": 53,
+              "new_clients": 48,
+              "net_from_new_pct": 84.0,
+              "net_from_clients_first_seen_this_year_pct": 89.2
+            },
+            "2020": {
+              "active_clients": 26,
+              "new_clients": 25,
+              "net_from_new_pct": 95.5,
+              "net_from_clients_first_seen_this_year_pct": 98.8
+            },
+            "2021": {
+              "active_clients": 36,
+              "new_clients": 34,
+              "net_from_new_pct": 99.7,
+              "net_from_clients_first_seen_this_year_pct": 99.8
+            },
+            "2022": {
+              "active_clients": 35,
+              "new_clients": 33,
+              "net_from_new_pct": 98.9,
+              "net_from_clients_first_seen_this_year_pct": 98.9
+            },
+            "2023": {
+              "active_clients": 50,
+              "new_clients": 47,
+              "net_from_new_pct": 97.7,
+              "net_from_clients_first_seen_this_year_pct": 99.5
+            },
+            "2024": {
+              "active_clients": 106,
+              "new_clients": 103,
+              "net_from_new_pct": 90.9,
+              "net_from_clients_first_seen_this_year_pct": 98.8
+            },
+            "2025": {
+              "active_clients": 47,
+              "new_clients": 44,
+              "net_from_new_pct": 99.9,
+              "net_from_clients_first_seen_this_year_pct": 99.9
+            },
+            "2026": {
+              "active_clients": 97,
+              "new_clients": 96,
+              "net_from_new_pct": 100.0,
+              "net_from_clients_first_seen_this_year_pct": 100.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

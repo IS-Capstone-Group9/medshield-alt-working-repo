@@ -82,8 +82,8 @@ async function responseJson(response: Response): Promise<Record<string, unknown>
 }
 
 class IdentityReadHttpError extends Error {
-  constructor(readonly status: number) {
-    super(`Supabase identity read failed with status ${status}`)
+  constructor(readonly status: number, readonly stage: 'login_lookup' | 'linked_account' | 'token_validation' | 'password_exchange') {
+    super(`Supabase ${stage} failed with status ${status}`)
   }
 }
 
@@ -96,8 +96,13 @@ function retryableIdentityRead(error: unknown): boolean {
   return ['ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_SOCKET', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code ?? '')
 }
 
-// Only token/account GETs use this policy. Never replay a password or other write.
-async function readIdentityJson<T>(request: (signal: AbortSignal) => Promise<Response>, allowInvalidSession = false): Promise<T | null> {
+// The login identifier RPC is a stable SELECT. Password exchange and writes
+// stay outside this retry policy.
+async function readIdentityJson<T>(
+  request: (signal: AbortSignal) => Promise<Response>,
+  stage: IdentityReadHttpError['stage'],
+  allowInvalidSession = false,
+): Promise<T | null> {
   for (let attempt = 0; ; attempt++) {
     try {
       const response = await request(AbortSignal.timeout(5000))
@@ -107,7 +112,7 @@ async function readIdentityJson<T>(request: (signal: AbortSignal) => Promise<Res
       }
       if (!response.ok) {
         await response.body?.cancel()
-        throw new IdentityReadHttpError(response.status)
+        throw new IdentityReadHttpError(response.status, stage)
       }
       return await response.json() as T
     } catch (error) {
@@ -118,13 +123,12 @@ async function readIdentityJson<T>(request: (signal: AbortSignal) => Promise<Res
 }
 
 async function resolveIdentifier(identifier: string): Promise<MedShieldAccount | null> {
-  const response = await identityDbFetch('/rpc/resolve_login_identifier', {
+  const rows = await readIdentityJson<MedShieldAccount[]>(signal => identityDbFetch('/rpc/resolve_login_identifier', {
     method: 'POST',
     body: JSON.stringify({ p_identifier: identifier }),
-  })
-  if (!response.ok) throw new Error(`Identity lookup failed with status ${response.status}`)
-  const rows = (await response.json()) as MedShieldAccount[]
-  return rows[0] ?? null
+    signal,
+  }), 'login_lookup')
+  return rows?.[0] ?? null
 }
 
 async function resolveAuthUser(authUserId: string): Promise<MedShieldAccount | null> {
@@ -133,7 +137,7 @@ async function resolveAuthUser(authUserId: string): Promise<MedShieldAccount | n
     auth_user_id: `eq.${authUserId}`,
     limit: '1',
   })
-  const rows = await readIdentityJson<MedShieldAccount[]>(signal => identityDbFetch(`/accounts?${query.toString()}`, { method: 'GET', signal }))
+  const rows = await readIdentityJson<MedShieldAccount[]>(signal => identityDbFetch(`/accounts?${query.toString()}`, { method: 'GET', signal }), 'linked_account')
   return rows?.[0] ?? null
 }
 
@@ -142,7 +146,7 @@ async function getAuthUser(accessToken: string): Promise<SupabaseIdentityUser | 
     method: 'GET',
     signal,
     headers: { Authorization: `Bearer ${accessToken}` },
-  }), true)
+  }), 'token_validation', true)
   return user?.id ? user : null
 }
 
@@ -164,7 +168,7 @@ export async function signInWithIdentifier(
   const { response, body } = await passwordSignIn(account.email, password)
   if (!response.ok) {
     if (response.status >= 500 || response.status === 429) {
-      throw new Error(`Supabase Auth sign-in failed with status ${response.status}`)
+      throw new IdentityReadHttpError(response.status, 'password_exchange')
     }
     return null
   }

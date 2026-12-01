@@ -45,7 +45,8 @@ for (const interval of ['monthly', 'yearly']) for (const width of [1440, 390, 32
       await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveAttribute('data-m', measure)
       const sales = await chart(page, 'salesMonthlyChart')
       expect(sales.type).toBe('bar')
-      expect(sales.datasets[0].type).toBe(interval === 'yearly' ? 'line' : 'bar')
+      // The yearly and 33-month views both use a line for the recorded trend.
+      expect(sales.datasets[0].type).toBe('line')
       expect(sales.datasets[0].data).toHaveLength(interval === 'yearly' ? 3 : 33)
       expect(sales.ticks.filter(Boolean).every((label: string) => /^\d{4}( YTD)?$/.test(label))).toBe(true)
       if (interval === 'yearly') expect(sales.datasets[0].data).toEqual(
@@ -53,6 +54,7 @@ for (const interval of ['monthly', 'yearly']) for (const width of [1440, 390, 32
       await page.evaluate(() => (window as any).showPage('overview'))
       await expect(page.locator('#ovmMeasure button')).toHaveText(['Net sales', 'Gross profit', 'Gross margin'])
       expect(await page.locator('#ovmMeasure').evaluate(group => getComputedStyle(group).gridTemplateColumns.split(' ').length)).toBe(3)
+      await page.locator(`#ovmInterval button[data-g="${interval}"]`).click()
       await page.locator(`#ovmMeasure button[data-m="${measure}"]`).click()
       expect(await chart(page, 'ovmChart')).toEqual(sales)
       await page.evaluate(() => (window as any).showPage('revenue'))

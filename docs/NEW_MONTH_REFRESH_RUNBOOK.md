@@ -1,22 +1,22 @@
 # New-month refresh runbook and analytical lineage
 
-Last reviewed 21 November 2026. Applies to the analytical outputs added 17–21 November 2026 (area classification v2,
-catalog v2 and units, ingredient segments, decompositions, quarterly range, early warning, external sources). Older
-research candidates keep their own pinned evidence and are not rebuilt by this runbook.
+Last reviewed 30 November 2026. Covers area classification, catalog and category forecasts, ingredient segments,
+decompositions, quarterly sales ranges, early warning, and external sources. Older research candidates retain their
+own pinned evidence and refresh schedules.
 
 ## Why a refresh is needed
 
-Every output below reads the **pinned itemized Gold release** (`original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0`,
-sales through September 2026). When a new month is published as a new Gold release, outputs that store derived tables or
-payloads keep describing the old release. They do not show wrong numbers: each gateway route checks its stored totals
-against Gold and returns an explicit unavailable state when they no longer match (no substitute values). The steps below
-rebuild them so they reconcile again.
+Sales-derived outputs are bound to the applicable itemized release. The pinned demonstration facts end in September
+2026. Some outputs compute directly from the active release, while stored derivations require a refreshed table or
+payload. Use the checks for each output below to identify stale results after promotion. External planning sources
+have their own refresh schedules.
 
 ## Lineage: from dashboard card to source
 
 | Dashboard card (page) | Gateway route | Warehouse objects read | Built by | On a new Gold release |
 |---|---|---|---|---|
-| Next quarter's sales: a planning range (Forecast) | `GET /api/sales/quarterly-range` | Pinned itemized Gold fact (or active `warehouse_head` release) | Computed live in `backend/src/quarterlyRange.ts` | Recomputes automatically; registered backtest stays bounded to `2024Q1–2026Q3` while `next` rolls forward to new quarters |
+| Next quarter's sales: a planning range (Forecast) | `GET /api/sales/quarterly-range` | Pinned itemized Gold fact (or active `warehouse_head` release) | Computed live in `backend/src/quarterlyRange.ts` | Registered backtest stays bounded to `2024Q1–2026Q3`. The pre-quarter range rolls when a quarter closes. In-quarter actuals can update the monthly reference. |
+| Routine category forecasts (Forecast) | `GET /api/sales/category-forecasts` | `forecast_business_category_v1` and the active itemized fact | [Category forecast build and warehouse load](../outputs/category_forecast_20261130/README.md) | A changed recorded cutoff makes the route unavailable until the category forecast is rebuilt and reconciled for the active source. |
 | Where sales are delivered (Area) | `GET /api/sales/area-classification` | `vw_itemized_area_classified_v2`, `reference_area_classification_v2`, Gold | SQL `databricks_updated_2/medshield_project/area_classification_v2_20261119.sql` (via `outputs/area_classification_20261118/run_v2.ts`); estimated-province columns by `outputs/business_line_location_20261120/load_warehouse.ts` | View follows Gold automatically once repointed; new area labels make the route fail closed until classified |
 | Demand by active ingredient (Products) | `GET /api/sales/active-ingredients` | `vw_itemized_generic_v2`, Gold | Catalog chain (step 2) | New product labels appear as "no generic" until the catalog is rebuilt; totals still reconcile |
 | How to plan each active ingredient (Products) | `GET /api/sales/ingredient-segments` | `reference_ingredient_segment_v1`, `_checks_v1`, `vw_itemized_generic_v2` | `outputs/ingredient_segments_20261120/` (pre-registered study; rules SHA `769d5506…`) | Fails closed (W2 total no longer matches). Re-running is a new period's segmentation (decision 024) |

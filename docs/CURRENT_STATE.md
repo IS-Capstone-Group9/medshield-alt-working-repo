@@ -1,5 +1,30 @@
 # MedShield Current State
 
+## Privileged-access hardening — 1 December 2026
+
+The local working tree now limits detailed sales records to administrators, managers and analysts. Financial and itemized CSV exports require an administrator or manager role, verified Supabase MFA (`aal2`), and a durable server-side export audit event before an attachment is released. Audit-log and acceptance-survey summaries, and administrator annual sync, also require MFA. Aggregate sales summaries remain available to viewers unless a text search requests detailed records.
+
+The frontend includes Settings → Account authenticator enrollment and verification, routes MFA-required responses to that screen, and applies a production report-only Content Security Policy. Controlled Databricks ingestion requires a distinct `DATABRICKS_INGESTION_TOKEN`; acceptance-survey signing requires a distinct server-only `MEDSHIELD_SURVEY_SIGNING_KEY` of at least 32 bytes. Focused gateway tests passed 95 of 95, frontend lint and production build passed, privileged Chromium tests passed 2 of 2, and a production-CSP assertion passed. These are local results only. Before release, the deployment owner must configure independent secrets and Databricks identities, enroll/recover named privileged users in staging, exercise allowed and denied actions with real Supabase accounts, review CSP reports, and capture durable audit records. Hosted deployment and external package distribution review remain open.
+
+## Business answer cards — 30 November 2026
+
+Plain-language answer cards are implemented ([INSIGHT_CARDS.md](INSIGHT_CARDS.md)). Overview has a fourth tab, **Business Answers**, with seven cards. Sales Analysis, Sales by Area, Product Sales, Sales Forecasts, Seasonal & Health and Inventory Planning each show their matching card at the top. `GET /api/insights` composes existing cached Gold readers, enforces the ten validation wording rules, and fails closed per card.
+
+Verification on 30 November 2026:
+- Backend: full gateway suite 812 of 812 passed, including the 14 new `insight-cards` tests. `tsc --noEmit` is clean.
+- Frontend: `npm run lint`, `npm run build` (no dev server running) and `node e2e/dashboard-script-bindings.cjs` passed. Playwright `insight-cards.spec.ts` passed 7 of 7 and `overview-workspace.spec.ts` passed 2 of 3, with the tab-order expectation updated. The remaining failure, "Where sales come from docked card …", also fails on the unchanged HEAD files, so it predates this work.
+- Not verified: live Databricks values in the cards, signed-in check against the live gateway, and client readability review (Adrian).
+
+## Senior QA remediation — 30 November 2026
+
+The remediation is in the local working tree based on `494eedc`. Sales by Area retains aggregate results and reviewed mapping explanations. The draft client directory and its export were removed from the browser application. The Automatic Baseline Plan and CSV now give the estimated acquisition cost of the stock target and the historical Government large-order net-sales range as separate amounts with their own time periods and coverage.
+
+The gateway distinguishes client telemetry from server-signed acceptance responses. The manager/admin summary counts only verified submissions and reports excluded unsigned or invalid records. The read-only Supabase login lookup retries transient errors within its existing bound. Quarterly forecasts preserve their pre-quarter origin as partial-quarter actuals arrive. The rolling monthly reference can use those actuals. The category forecast reader checks that its stored cutoff matches active sales.
+
+The production-mode standalone application authenticated against configured Supabase and used the pinned Gold v2 classification `catalog_ece3e324e4fadfef`. Observed itemized net sales reconciled to **₱638,015,351.53 across 107 months** from January 2017 through September 2026. Anonymous access was denied, the authenticated survey summary was served with `no-store`, and sign-out restored the login redirect. The production scan checked 46 browser and prerendered assets for client-directory markers. A read-only `warehouse_head` check reconciled the promoted Delta version to 39,286 eligible rows and the same total. Compose resolves the classification pin. Docker execution, a separate staged new-month promotion and rollback, and the client walkthrough remain open.
+
+Release owners should confirm the exact build in CI and review where earlier assets were served before approving public release. The warehouse owner needs an authorized new-month file and a separate staging target to capture ingest, duplicate handling, reconciliation, and rollback receipts. The business owner needs to validate the planning figures and obtain client acceptance. Prospective forecast scoring awaits October 2026 onward actuals. Operational procurement retains its separate input and approval gates. [Testing](TESTING.md#senior-qa-remediation--30-november-2026) · [Warehouse turnover runbook](WAREHOUSE_RELOAD_RUNBOOK.md) · [Objective evaluation](OBJECTIVE_EVALUATION_TABLE.md)
+
 ## Gold v2 taxonomy & category forecasts wired across all 4 analytics layers — 30 November 2026
 
 Wired the Decisions 064–066 Databricks Gold v2 marts (`workspace.medshield_warehouse.mart_business_category_monthly_v1` and `forecast_business_category_v1`) through the Express gateway and across all four dashboard analytics layers without altering `mean_6`/`mean_2` references, Decision 017, or publication gates:

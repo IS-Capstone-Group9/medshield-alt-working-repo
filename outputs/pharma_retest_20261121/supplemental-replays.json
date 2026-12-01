@@ -1,0 +1,29 @@
+[
+  {
+    "job": "forecast_untested_models_20261120__run",
+    "exit_code": 0,
+    "source_sha256": "7030546e5b17c7a6a2cb74cfd23b3798c4ba45ccc3f99ebd4007029d708b2793",
+    "prior_sha256": "d53d6a985e9b1f629e3404b23e202bb431da5cb80e0796bf05496192e828dd16",
+    "fresh_sha256": "5cedd6eb979c58bbf87a994d862274854541868d65cd5a05355ca6318f47554d",
+    "exact": false,
+    "result": "replays/forecast_untested_models_20261120__run/results.json"
+  },
+  {
+    "job": "so4_segment_policy_20261121__run",
+    "exit_code": 0,
+    "source_sha256": "9dbe8ea508956de6ad7b6ec4e43e05ce02f7c2df8c2c0f1e5f084660907f54c9",
+    "prior_sha256": "fe3828ac1ef39e4d17e885a10ddd72c8a1a910b424b1f15ae34ba2f4c5cbe739",
+    "fresh_sha256": "fe3828ac1ef39e4d17e885a10ddd72c8a1a910b424b1f15ae34ba2f4c5cbe739",
+    "exact": true,
+    "result": "replays/so4_segment_policy_20261121__run/results.json"
+  },
+  {
+    "job": "so4_hybrid_xgb_20261121__run",
+    "exit_code": 0,
+    "source_sha256": "3fd4da954d9b1b2019eae7cfb7dcc71eee0028f6c080b153df229eef7d96b40a",
+    "prior_sha256": "c36d81bd71308bb85181b0a899d9403d30ad0843d15707e50a8e4c9ed34fa568",
+    "fresh_sha256": "c36d81bd71308bb85181b0a899d9403d30ad0843d15707e50a8e4c9ed34fa568",
+    "exact": true,
+    "result": "replays/so4_hybrid_xgb_20261121__run/results.json"
+  }
+]

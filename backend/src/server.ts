@@ -56,16 +56,18 @@ import { readReadiness } from './readiness'
 import { readLargeOrderProducts } from './largeOrderProducts'
 import { readBaselinePlan, baselinePlanEnabled } from './baselinePlan'
 import { modelRegister } from './modelRegister'
+import { readInsightCards, parseInsightQuery, InsightInputError } from './insightCards'
 import { readSarimaComparison } from './sarimaComparison'
 import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
 import { readFullModelReview } from './fullModelReview'
 import { readHistoricalModelReview } from './historicalModelReview'
-import { parseSurvey, summarizeSurveys, susScore, SurveyInputError, SURVEY_ACTION, SUS_ITEMS, USEFULNESS_ITEMS, ROLES } from './acceptanceSurvey'
+import { parseSurvey, signedSurveyDetail, summarizeSurveyAuditEntries, surveySigningKey, susScore, SurveyInputError, SURVEY_ACTION, SUS_ITEMS, USEFULNESS_ITEMS, ROLES } from './acceptanceSurvey'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
 import { createPlanningReceipt, parsePlanningDecision, planningDecisionListPath, planningReviewerRoles, PlanningDecisionInputError } from './planningDecisions'
 import path from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { config as loadDotenv } from 'dotenv'
 import cors from 'cors'
@@ -412,6 +414,39 @@ function requireRole(allowedRoles: string[]) {
   }
 }
 
+function requireMfa(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  // requireAuth validates this same bearer token with Supabase before this runs.
+  if (req.authSource === 'supabase' && !hasVerifiedMfaClaim(req.accessToken)) {
+    return res.status(403).json({ code: 'MFA_REQUIRED', error: 'Verify your authenticator in Settings → Account to continue.' })
+  }
+  next()
+}
+
+function hasVerifiedMfaClaim(token: string | undefined): boolean {
+  if (!token) return false
+  const parts = token.split('.')
+  if (parts.length !== 3 || parts.some(part => !part)) return false
+  try {
+    return JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'))?.aal === 'aal2'
+  } catch {
+    return false
+  }
+}
+
+const requireSalesRecordsRole = requireRole(['manager', 'analyst'])
+const requireSalesExportRole = requireRole(['manager'])
+
+async function auditSalesExport(req: AuthenticatedRequest, filename: string) {
+  await persistAuditLog({
+    username: req.user!.username,
+    action: 'SALES_RECORDS_EXPORT',
+    detail: filename,
+    ip_address: req.ip || req.socket.remoteAddress || '',
+    user_agent: String(req.headers['user-agent'] || ''),
+    created_at: new Date().toISOString(),
+  })
+}
+
 function databricksDashboardFailure(res: Response, error: unknown): Response {
   if (error instanceof DatabricksDashboardInputError || error instanceof CatalogInputError || error instanceof SalesDiagnosticInputError) {
     return res.status(400).json({ error: error.message, code: 'INVALID_DATABRICKS_QUERY' })
@@ -512,6 +547,7 @@ app.post(
   '/api/integrations/databricks/sync/yearly',
   requireAuth,
   requireRole(['admin']),
+  requireMfa,
   databricksYearlySyncLimiter,
   async (req: AuthenticatedRequest, res: Response) => {
     const username = req.user?.username ?? 'unknown-admin'
@@ -734,7 +770,9 @@ app.use('/api/sales/ingestions', salesIngestionRouter(requireAuth, requireRole([
   username: `account:${actor.account_id}`, action: 'sales_ingestion_requested', detail: id,
   ip_address: '', user_agent: '', created_at: new Date().toISOString(),
 })))
-app.use('/api/sales/itemized-preview', itemizedPreviewRouter(requireAuth, requireRole(['analyst'])))
+app.use('/api/sales/itemized-preview', itemizedPreviewRouter(
+  requireAuth, requireSalesRecordsRole, [requireSalesExportRole, requireMfa], auditSalesExport,
+))
 
 app.get('/api/sales/status', requireAuth, async (req: Request, res: Response) => {
   try {
@@ -993,6 +1031,28 @@ app.get('/api/sales/readiness', requireAuth, async (req: Request, res: Response)
   catch { return res.status(503).json({code:'READINESS_UNAVAILABLE',error:'Gold sales unavailable or inconsistent. No substitute estimate or range was used.'}) }
 })
 
+// Plain-language answer cards (docs/INSIGHT_CARDS.md). Composes the cached readers above; each card fails closed on its own.
+app.get('/api/insights', requireAuth, async (req: Request, res: Response) => {
+  let parsed: ReturnType<typeof parseInsightQuery>
+  try { parsed = parseInsightQuery(req.query as Record<string, unknown>) }
+  catch (error) { return res.status(400).json({code: 'INVALID_INSIGHTS_SCOPE', error: error instanceof InsightInputError ? error.message : 'Invalid insight request'}) }
+  try {
+    const result = await readInsightCards(parsed.pages, parsed.filters, {
+      marginDrivers: () => cachedRead('margin-drivers', () => readMarginDrivers()),
+      salesStreams: () => cachedRead('sales-streams', () => readSalesStreams()),
+      descriptiveExtensions: () => cachedRead('descriptive-extensions', () => readDescriptiveExtensions()),
+      areaClassification: () => cachedRead('area-classification', () => readAreaClassification()),
+      medicineWatchlist: () => cachedRead('medicine-watchlist', () => readMedicineWatchlist()),
+      receiptForecast: () => cachedRead('receipt-forecast', () => readReceiptForecast()),
+      quarterlyRange: () => cachedRead('quarterly-range', () => readQuarterlyRange()),
+      surgePreparedness: () => cachedRead('surge-preparedness', () => readSurgePreparedness()),
+      prescriptivePolicy: () => cachedRead(`prescriptive-policy:${POLICY.defaultLeadDays}`, () => readPrescriptivePolicy(POLICY.defaultLeadDays)),
+    }, msg => console.warn(msg))
+    if (result.cards.every(c => c.status === 'unavailable')) return res.status(503).json({code: 'INSIGHTS_UNAVAILABLE', error: 'Live Gold sources unavailable. No substitute figures were used.', cards: result.cards})
+    return res.json({page: req.query.page ?? 'all', ...result})
+  } catch { return res.status(503).json({code: 'INSIGHTS_UNAVAILABLE', error: 'Live Gold sources unavailable. No substitute figures were used.'}) }
+})
+
 app.get('/api/models/register', requireAuth, (_req: Request, res: Response) => res.json(modelRegister()))
 
 app.get('/api/sales/sarima-comparison', requireAuth, async (req: Request, res: Response) => {
@@ -1241,10 +1301,10 @@ app.get('/api/sales/diagnostics', requireAuth, async (req: Request, res: Respons
   } catch (error) { return databricksDashboardFailure(res, error) }
 })
 
-app.get('/api/sales/transactions', requireAuth, async (req: Request, res: Response) => {
+app.get('/api/sales/transactions', requireAuth, requireSalesRecordsRole, async (req: Request, res: Response) => {
   try {
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
-    return res.json(await withFinancialScope(scope,()=>getDatabricksSalesTransactions({
+    return res.set('Cache-Control', 'no-store').json(await withFinancialScope(scope,()=>getDatabricksSalesTransactions({
       ...salesEvidenceQuery(req),
       year: typeof req.query.year === 'string' ? req.query.year : undefined,
       page: typeof req.query.page === 'string' ? req.query.page : undefined,
@@ -1258,7 +1318,10 @@ app.get('/api/sales/transactions', requireAuth, async (req: Request, res: Respon
   }
 })
 
-app.get('/api/sales/summary', requireAuth, async (req: Request, res: Response) => {
+app.get('/api/sales/summary', requireAuth, (req, res, next) => {
+  if (typeof req.query.search === 'string' && req.query.search.trim()) return requireSalesRecordsRole(req, res, next)
+  next()
+}, async (req: Request, res: Response) => {
   try {
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
     return res.json(await withFinancialScope(scope,()=>getDatabricksSalesSummary({
@@ -1273,7 +1336,7 @@ app.get('/api/sales/summary', requireAuth, async (req: Request, res: Response) =
   }
 })
 
-app.get('/api/sales/financial-export', requireAuth, async (req:Request,res:Response)=>{
+app.get('/api/sales/financial-export', requireAuth, requireSalesExportRole, requireMfa, async (req:AuthenticatedRequest,res:Response)=>{
   try {
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
     const file=await withFinancialScope(scope,()=>getDatabricksFinancialLedgerCsv({
@@ -1282,6 +1345,8 @@ app.get('/api/sales/financial-export', requireAuth, async (req:Request,res:Respo
       search:typeof req.query.search==='string'?req.query.search:undefined,
       qualityStatus:typeof req.query.quality_status==='string'?req.query.quality_status:undefined,
     }))
+    try { await auditSalesExport(req, file.filename) }
+    catch { return res.status(503).json({ code: 'AUDIT_PERSISTENCE_FAILED', error: 'The export could not be logged. Please retry.' }) }
     return res.set('Cache-Control','no-store').set('Content-Type','text/csv; charset=utf-8')
       .set('Content-Disposition',`attachment; filename="${file.filename}"`).send(file.csv)
   } catch(error) {
@@ -1439,7 +1504,7 @@ app.post('/api/auth/login', validateScalarQuery, authLoginLimiter, async (req: R
         })
       }
       console.error('Login error:', error)
-      return res.status(503).json({ error: 'Authentication service is unavailable' })
+      return res.status(503).json({ error: 'Authentication service is unavailable', code: 'AUTHENTICATION_UNAVAILABLE' })
     }
   }
 
@@ -1526,8 +1591,8 @@ app.all(
 )
 
 app.post('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
-  const action = String(req.body?.action ?? '').trim()
-  const detail = String(req.body?.detail ?? '').trim()
+  const action = typeof req.body?.action === 'string' ? req.body.action.trim() : ''
+  const detail = typeof req.body?.detail === 'string' ? req.body.detail.trim() : ''
 
   if (!action || !detail) {
     return res.status(400).json({ error: 'Action and detail are required' })
@@ -1538,7 +1603,7 @@ app.post('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respo
 
   const entry = {
     username: req.user?.username ?? 'unknown',
-    action,
+    action: `CLIENT_TELEMETRY:${action}`,
     detail,
     ip_address: ipAddress,
     user_agent: userAgent,
@@ -1554,17 +1619,12 @@ app.post('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respo
   }
 })
 
-app.get('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
-  const role = req.user?.role ?? 'viewer'
-  if (role !== 'admin' && role !== 'manager') {
-    return res.status(403).json({ error: 'Access denied: compliance auditor role required' })
-  }
-
+app.get('/api/audit', requireAuth, requireRole(['manager']), requireMfa, async (_req: AuthenticatedRequest, res: Response) => {
   try {
     const result = await auditStore.read()
     res.setHeader('X-MedShield-Audit-Read-Degraded', String(result.remoteUnavailable))
     res.setHeader('Access-Control-Expose-Headers', 'X-Request-ID, Server-Timing, X-MedShield-Audit-Read-Degraded')
-    return res.json(result.entries)
+    return res.set('Cache-Control', 'no-store').json(result.entries)
   } catch (error) {
     console.error('Audit retrieval failed:', error instanceof Error ? error.message : 'Unknown error')
     return res.status(503).json({ error: 'The audit record view is unavailable.', code: 'AUDIT_READ_FAILED' })
@@ -1580,18 +1640,25 @@ app.post('/api/acceptance/survey', requireAuth, async (req: AuthenticatedRequest
     return res.status(500).json({code:'SURVEY_PARSE_FAILED', error:'Survey submission could not be processed.'})
   }
   try {
-    await persistAuditLog({username: req.user?.username ?? 'unknown', action: SURVEY_ACTION, detail: JSON.stringify(survey),
-      ip_address: String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || ''), user_agent: String(req.headers['user-agent'] || ''), created_at: new Date().toISOString()})
+    const secret = surveySigningKey()
+    if (!secret || !req.user) return res.status(503).json({code:'SURVEY_NOT_SAVED', error:'Survey signing is unavailable.'})
+    const identity = { event_id: randomUUID(), username: req.user.username, created_at: new Date().toISOString() }
+    await persistAuditLog({username: identity.username, action: SURVEY_ACTION, detail: signedSurveyDetail(secret, identity, survey),
+      ip_address: req.ip || req.socket.remoteAddress || '', user_agent: String(req.headers['user-agent'] || ''), created_at: identity.created_at}, identity.event_id)
     return res.status(201).json({saved: true, sus_score: susScore(survey.sus)})
   } catch { return res.status(503).json({code:'SURVEY_NOT_SAVED', error:'The survey could not be saved. Please try again.'}) }
 })
 
-app.get('/api/acceptance/survey/summary', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
-  const role = req.user?.role ?? 'viewer'
-  if (role !== 'admin' && role !== 'manager') return res.status(403).json({error:'Access denied: manager or admin role required'})
+app.get('/api/acceptance/survey/summary', requireAuth, requireRole(['manager']), requireMfa, async (_req: AuthenticatedRequest, res: Response) => {
   try {
-    const result = await auditStore.read()
-    return res.json(summarizeSurveys(result.entries.filter(e => e.action === SURVEY_ACTION).map(e => String(e.detail ?? ''))))
+    const secret = surveySigningKey()
+    if (!secret) return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey verification is unavailable.'})
+    const result = await auditStore.read(100, SURVEY_ACTION)
+    if (result.remoteUnavailable) return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey responses are temporarily incomplete.'})
+    return res.set('Cache-Control', 'no-store').json({
+      ...summarizeSurveyAuditEntries(secret, result.entries),
+      response_window_limit: 100,
+    })
   } catch { return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey responses are unavailable.'}) }
 })
 

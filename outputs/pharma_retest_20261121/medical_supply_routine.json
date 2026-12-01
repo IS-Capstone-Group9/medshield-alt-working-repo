@@ -1,0 +1,5577 @@
+{
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "category": "medical_supply",
+  "order": "routine",
+  "models": {
+    "NAIVE": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 71.28834965708256,
+        "bias": -5.17382160543975,
+        "mae_php": 273310.656969697
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 102.94010173961475,
+        "bias": -0.0701906018813249,
+        "mae_php": 592302.5966666667
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 51.4325730350396,
+        "bias": 6.82615856130035,
+        "mae_php": 242496.17777777778
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -101639.62101010104,
+        120727.39777777778
+      ],
+      "half_difference_php": [
+        422082.0433333331,
+        -585159.4466666667
+      ]
+    },
+    "SNAIVE": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 138.62427966452816,
+        "bias": 8.436504498999255,
+        "mae_php": 531468.2290909091
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 95.8245123839089,
+        "bias": 0.024852605855136017,
+        "mae_php": 551360.515
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 101.60145293028584,
+        "bias": -3.148024731593504,
+        "mae_php": 479034.2488888889
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -57112.666767676754,
+        570046.5022222222
+      ],
+      "half_difference_php": [
+        6249620.363333332,
+        2106502.1133333333
+      ]
+    },
+    "MEAN3": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 67.92111622772956,
+        "bias": -8.504821002731317,
+        "mae_php": 260401.10323232328
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 75.75074998451967,
+        "bias": 4.158146348931436,
+        "mae_php": 435858.96222222224
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 61.2233587464288,
+        "bias": 13.016090840026454,
+        "mae_php": 288658.1325925926
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -85388.04383838383,
+        48487.75919191922
+      ],
+      "half_difference_php": [
+        61276.55666666676,
+        -650369.2333333329
+      ]
+    },
+    "MEAN6": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 88.06236880813384,
+        "bias": 13.352985391145042,
+        "mae_php": 506698.25298611104
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 71.38570519189479,
+        "bias": 38.6532822006238,
+        "mae_php": 336571.93555555557
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": null
+    },
+    "MEAN12": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 74.66731630179541,
+        "bias": -3.133154612470883,
+        "mae_php": 286265.19439393934
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 85.60045567861171,
+        "bias": 12.612664631188453,
+        "mae_php": 492532.7575694444
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 39.47768149432636,
+        "bias": 32.407519268634466,
+        "mae_php": 186130.8175925926
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -116554.93040404038,
+        134628.14176767675
+      ],
+      "half_difference_php": [
+        1523545.8166666671,
+        -1259123.485
+      ]
+    },
+    "MEDIAN6": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 78.24054353469884,
+        "bias": -27.878725854262857,
+        "mae_php": 299964.5027272728
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 76.35918653472093,
+        "bias": -15.353591992971753,
+        "mae_php": 439359.8189583334
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 68.95766228674819,
+        "bias": 28.435463348471785,
+        "mae_php": 325124.11000000004
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -39948.85424242424,
+        137973.24666666664
+      ],
+      "half_difference_php": [
+        -21124.726666666626,
+        737624.2333333329
+      ]
+    },
+    "WMEAN6": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 65.70922073066538,
+        "bias": -8.675703997628247,
+        "mae_php": 251920.9712842713
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 83.96423491724937,
+        "bias": 8.166783255098908,
+        "mae_php": 483118.17773809517
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 67.45805629917969,
+        "bias": 27.82824349679074,
+        "mae_php": 318053.71280423284
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -64227.94741702742,
+        14711.355468975467
+      ],
+      "half_difference_php": [
+        -27297.53571428577,
+        -841639.4952380953
+      ]
+    },
+    "SES": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 93.78968039391644,
+        "bias": 9.690781318246621,
+        "mae_php": 359577.95753085543
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 76.3425875264761,
+        "bias": -5.391358332523295,
+        "mae_php": 439264.3106431157
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 36.314809505793015,
+        "bias": -2.4673541205180047,
+        "mae_php": 171218.39297994084
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -96351.794587554,
+        230886.32029840938
+      ],
+      "half_difference_php": [
+        3581492.803297833,
+        -897749.2881129351
+      ]
+    },
+    "HOLT_DAMPED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 88.9514797464415,
+        "bias": 10.10280601623834,
+        "mae_php": 341028.8986190784
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 87.68770406043723,
+        "bias": 12.820358340510422,
+        "mae_php": 504542.4857079564
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 48.05573820117616,
+        "bias": 17.57699303022998,
+        "mae_php": 226574.95331092353
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -67918.08045737243,
+        199717.20498640728
+      ],
+      "half_difference_php": [
+        2671627.334186929,
+        -600002.7630906745
+      ]
+    },
+    "HW_DAMPED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 115.52988325837852,
+        "bias": 9.94374177433041,
+        "mae_php": 442927.188592067
+      },
+      "development": {
+        "cases": 22,
+        "expected": 24,
+        "wape": 93.2688504427686,
+        "bias": 31.804223493539588,
+        "mae_php": 477556.7578470146
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 95.1303465565436,
+        "bias": 49.15189099750099,
+        "mae_php": 448524.0397154757
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        12480.149292050777,
+        317011.0529493566
+      ],
+      "half_difference_php": [
+        3289265.374432233,
+        2145002.7657726463
+      ]
+    },
+    "THETA": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 64.32836504383806,
+        "bias": -7.651074478963736,
+        "mae_php": 246626.94250169268
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 86.93172060785274,
+        "bias": 10.170968643731275,
+        "mae_php": 500192.66523531475
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 57.021436072259995,
+        "bias": 26.479764221123986,
+        "mae_php": 268846.75377805164
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -83578.17041352062,
+        16610.541025518643
+      ],
+      "half_difference_php": [
+        282022.05080888176,
+        -1325662.031586357
+      ]
+    },
+    "ARIMA111": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 71.02095740502656,
+        "bias": -1.19006532685012,
+        "mae_php": 272285.5083664599
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 83.93840893982359,
+        "bias": 5.472545887879818,
+        "mae_php": 482969.5787642042
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 38.50165825543368,
+        "bias": -0.9870721572223639,
+        "mae_php": 181529.02750341085
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -142861.88129106612,
+        111025.1835786036
+      ],
+      "half_difference_php": [
+        1698486.6020179559,
+        -1895393.9092581137
+      ]
+    },
+    "SARIMA": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 99.39349171172873,
+        "bias": 4.124805901825649,
+        "mae_php": 381062.27243185736
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 104.85208293281846,
+        "bias": 18.991390590114538,
+        "mae_php": 603303.8625132552
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 85.49229447401468,
+        "bias": 48.96275345700262,
+        "mae_php": 403082.19900406216
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -66180.03819423186,
+        314790.87757355627
+      ],
+      "half_difference_php": [
+        2777055.488154218,
+        615670.4187637425
+      ]
+    },
+    "CROSTON": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 76.16686961184985,
+        "bias": -0.965631337712141,
+        "mae_php": 292014.295085757
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 80.7269061950448,
+        "bias": 8.73653747102738,
+        "mae_php": 464491.05209880293
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 39.657688732092566,
+        "bias": 10.478063709885548,
+        "mae_php": 186979.52230547759
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -124378.55214609005,
+        125131.75791697843
+      ],
+      "half_difference_php": [
+        1614968.6844566162,
+        -1160826.0299599716
+      ]
+    },
+    "SBA": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 74.43816479807755,
+        "bias": -5.917349770826541,
+        "mae_php": 285386.6560587418
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 77.83336952833402,
+        "bias": 3.2997105974760066,
+        "mae_php": 447842.0566900149
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 38.78800321313441,
+        "bias": 4.954160524391267,
+        "mae_php": 182879.09719020373
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -130913.19877821156,
+        113192.11157550728
+      ],
+      "half_difference_php": [
+        1401234.819400452,
+        -1165804.2527953065
+      ]
+    },
+    "TSB": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 76.16686961184985,
+        "bias": -0.965631337712141,
+        "mae_php": 292014.295085757
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 80.7269061950448,
+        "bias": 8.73653747102738,
+        "mae_php": 464491.05209880293
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 39.657688732092566,
+        "bias": 10.478063709885548,
+        "mae_php": 186979.52230547759
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -124378.55214609005,
+        125131.75791697843
+      ],
+      "half_difference_php": [
+        1614968.6844566162,
+        -1160826.0299599716
+      ]
+    },
+    "PROPHET": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 119.61392201489028,
+        "bias": 22.39582762461714,
+        "mae_php": 458584.88470933214
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 149.9935850105357,
+        "bias": 83.83454062097935,
+        "mae_php": 863041.59781973
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 56.000864637684124,
+        "bias": 7.271833611514175,
+        "mae_php": 264034.92622539884
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -24848.29730643717,
+        378148.02849576296
+      ],
+      "half_difference_php": [
+        4857937.303739776,
+        1093034.808334849
+      ]
+    },
+    "RIDGE": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 127.29150041883966,
+        "bias": 37.015767671763406,
+        "mae_php": 488019.76442829723
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 193.33631879173444,
+        "bias": 88.77793835631617,
+        "mae_php": 1112429.4780665648
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 117.24525252631041,
+        "bias": 76.06241272271062,
+        "mae_php": 552792.2077872907
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        3284.2016369432977,
+        434616.5878862539
+      ],
+      "half_difference_php": [
+        4110845.6921570986,
+        2811477.450643377
+      ]
+    },
+    "COMBO": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 77.15976712160308,
+        "bias": 0.7498894594641017,
+        "mae_php": 295820.9405194022
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 83.30901287671873,
+        "bias": 7.738238510715858,
+        "mae_php": 479348.12399381975
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 52.52135121528507,
+        "bias": 20.060671332864935,
+        "mae_php": 247629.5889912805
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -65507.826176711475,
+        94191.32131953399
+      ],
+      "half_difference_php": [
+        1342595.9757182815,
+        -762834.0219113433
+      ]
+    },
+    "RF": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 110.60905996037276,
+        "bias": 35.48507568329862,
+        "mae_php": 424061.36472492514
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 136.13951258668794,
+        "bias": 74.30205536393623,
+        "mae_php": 783327.2500351369
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 121.57208426250519,
+        "bias": 86.26756272554601,
+        "mae_php": 573192.5124191433
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -7613.302664964481,
+        308955.63248243206
+      ],
+      "half_difference_php": [
+        2652983.4386765743,
+        2158712.5139126205
+      ]
+    },
+    "HGB": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 117.68363794305247,
+        "bias": 19.164253382938835,
+        "mae_php": 451184.4159041222
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 139.59501786259017,
+        "bias": 85.67945562357424,
+        "mae_php": 803209.7323051598
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 130.21291328663483,
+        "bias": 54.38798180206962,
+        "mae_php": 613932.6093564521
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -2673.4231085389692,
+        390997.08385925676
+      ],
+      "half_difference_php": [
+        2699367.7521937923,
+        3007388.889308907
+      ]
+    },
+    "XGB": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 79.64293776575514,
+        "bias": -4.150053054447252,
+        "mae_php": 305341.10760681104
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 189.36537229095,
+        "bias": 127.63827725709247,
+        "mae_php": 1089581.2208384115
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 59.63883782909739,
+        "bias": 33.53548350274985,
+        "mae_php": 281187.375378093
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -130084.77803406889,
+        189851.1883044859
+      ],
+      "half_difference_php": [
+        1742281.2451700908,
+        -848353.7774786593
+      ]
+    },
+    "LGBM": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 122.02926723408491,
+        "bias": 8.930829311697194,
+        "mae_php": 467845.0175619252
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 215.1727153565541,
+        "bias": 68.73834434748855,
+        "mae_php": 1238072.9752908198
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 106.94647926189526,
+        "bias": 45.28125607031163,
+        "mae_php": 504235.1746651248
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        32453.96424162737,
+        374169.2774062139
+      ],
+      "half_difference_php": [
+        2860312.92053316,
+        3396243.57567704
+      ]
+    },
+    "SES_FIXED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 63.134950482333835,
+        "bias": -7.445563249968244,
+        "mae_php": 242051.53965661486
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 83.97088166933295,
+        "bias": 8.514929489242377,
+        "mae_php": 483156.4221972707
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 58.180279337721196,
+        "bias": 25.38312990166674,
+        "mae_php": 274310.5104197117
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -87986.33559031234,
+        9713.200727580885
+      ],
+      "half_difference_php": [
+        157334.1270892788,
+        -1351962.401754322
+      ]
+    },
+    "CALENDAR_SARIMAX": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 111.11422731843167,
+        "bias": 7.168344816079899,
+        "mae_php": 425998.1134808562
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 109.56185011470491,
+        "bias": 15.284887416598055,
+        "mae_php": 630403.1880859368
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 86.28472601036447,
+        "bias": 47.26767095812314,
+        "mae_php": 406818.3842146383
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -25050.3728790358,
+        384508.11114285607
+      ],
+      "half_difference_php": [
+        3909164.7006645408,
+        966443.9608703805
+      ]
+    },
+    "CALENDAR_SARIMA_CONTROL": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 107.76537323107675,
+        "bias": 6.248852772085782,
+        "mae_php": 413159.0238524192
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 101.71675537483675,
+        "bias": 10.657515776687669,
+        "mae_php": 585263.6369586844
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 84.06924680580879,
+        "bias": 47.05788376265272,
+        "mae_php": 396372.7617744603
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -34205.16151033211,
+        362519.3023995333
+      ],
+      "half_difference_php": [
+        3575111.8350087847,
+        876806.868787715
+      ]
+    },
+    "STL_MEAN6": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 143.20393121313853,
+        "bias": 26.1787096677988,
+        "mae_php": 549026.0429477857
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 98.63576773812584,
+        "bias": 40.761604546604524,
+        "mae_php": 567536.0755255534
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 105.17615522243725,
+        "bias": 62.14285555077134,
+        "mae_php": 495888.3860900282
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -14333.254226230341,
+        499475.24453522963
+      ],
+      "half_difference_php": [
+        6544001.190901365,
+        2391529.1430422305
+      ]
+    },
+    "BOX_0.25": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 71.86473608605156,
+        "bias": -30.21808057628844,
+        "mae_php": 275520.4507765071
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 76.5152362913466,
+        "bias": -16.24867063781634,
+        "mae_php": 440257.7068999287
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 57.78718305017886,
+        "bias": 17.82964061115548,
+        "mae_php": 272457.1256558828
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -68585.78320379724,
+        86295.43095432066
+      ],
+      "half_difference_php": [
+        -76730.92264522809,
+        -13423.285063372809
+      ]
+    },
+    "BOX_0.50": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.54976475647369,
+        "bias": -23.418863240851707,
+        "mae_php": 278146.7654107602
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 78.35641164189451,
+        "bias": -6.263994772304298,
+        "mae_php": 450851.56607258297
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 62.70814996850612,
+        "bias": 25.171488328602763,
+        "mae_php": 295658.6805898015
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -44359.10295737451,
+        63464.15287978499
+      ],
+      "half_difference_php": [
+        -49126.22093918426,
+        45640.396160935925
+      ]
+    },
+    "BOX_0.75": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.73621966504741,
+        "bias": -16.31367087464931,
+        "mae_php": 278861.61031603074
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 82.53774709729873,
+        "bias": 3.607544277098157,
+        "mae_php": 474910.37120214157
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 67.2540881466837,
+        "bias": 32.133510884774346,
+        "mae_php": 317092.0362936105
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -21435.116192813715,
+        33858.51607501192
+      ],
+      "half_difference_php": [
+        -24011.63403170355,
+        44115.69112738519
+      ]
+    },
+    "MEAN6_LOG": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 119.79577220005339,
+        "bias": 53.74263329526016,
+        "mae_php": 459282.0756783483
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 145.325254188544,
+        "bias": 92.68106413219887,
+        "mae_php": 836180.6911250885
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 212.19635685364764,
+        "bias": 212.19635685364764,
+        "mae_php": 1000471.1496802387
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -17533.859038389433,
+        545205.6073596926
+      ],
+      "half_difference_php": [
+        290050.25535650074,
+        5683929.1586956605
+      ]
+    },
+    "MEAN6_DEFL": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.59508045355389,
+        "bias": -9.098301801082874,
+        "mae_php": 278320.5001514241
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 88.32534988575392,
+        "bias": 13.990292529818703,
+        "mae_php": 508211.4084281232
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 71.4349359402001,
+        "bias": 38.71081836866499,
+        "mae_php": 336804.0504895108
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -399.7088547022118,
+        618.8114380515573
+      ],
+      "half_difference_php": [
+        -2857.8697932205105,
+        5105.291456882085
+      ]
+    },
+    "MEAN6_CAP": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 73.31718426935728,
+        "bias": -33.670268667342555,
+        "mae_php": 281088.95627710107
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 82.30630106025151,
+        "bias": -0.4991690097677782,
+        "mae_php": 473578.6638654028
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 49.83848961915481,
+        "bias": 2.487293478271612,
+        "mae_php": 234980.33494511113
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -105347.92450366663,
+        120747.29445383843
+      ],
+      "half_difference_php": [
+        -10730.757754666702,
+        104337.23156566708
+      ]
+    },
+    "MEAN6_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.23613278924235,
+        "bias": -9.142418710217633,
+        "mae_php": 276944.3394965256
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 89.4879776321125,
+        "bias": 15.359474063121556,
+        "mae_php": 514901.0019051801
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 68.50812924893444,
+        "bias": 36.86847161707958,
+        "mae_php": 323004.63518040656
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -15235.083906547088,
+        7406.973564509238
+      ],
+      "half_difference_php": [
+        28970.342488330643,
+        -72136.2224363191
+      ]
+    },
+    "MEAN6_DEFL_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.25406420779088,
+        "bias": -9.09776726036638,
+        "mae_php": 277013.0863227247
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 89.76270092156136,
+        "bias": 15.994308347179459,
+        "mae_php": 516481.72035168955
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 68.55540550092988,
+        "bias": 36.92369218360498,
+        "mae_php": 323227.53498362546
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -14978.125580563159,
+        8043.773904697284
+      ],
+      "half_difference_php": [
+        26062.009157600245,
+        -66959.24384101911
+      ]
+    },
+    "THETA_LOG": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 112.91385092342705,
+        "bias": 54.56353721403053,
+        "mae_php": 432897.6463238162
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 144.99608538772515,
+        "bias": 90.19259462326285,
+        "mae_php": 834286.7010068367
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 186.56409084656303,
+        "bias": 186.56409084656303,
+        "mae_php": 879619.2037691004
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -23622.001792348023,
+        414134.75776322297
+      ],
+      "half_difference_php": [
+        246496.1090241979,
+        4856797.136328404
+      ]
+    },
+    "THETA_DEFL": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 64.05043521561795,
+        "bias": -8.373789061340702,
+        "mae_php": 245561.39414340263
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 87.03899598256648,
+        "bias": 10.504513570575602,
+        "mae_php": 500809.91237153794
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 57.55279329280149,
+        "bias": 25.879983203736945,
+        "mae_php": 271352.0162491349
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -82221.97874931518,
+        13864.819392211855
+      ],
+      "half_difference_php": [
+        228629.68663930768,
+        -1307432.763240355
+      ]
+    },
+    "THETA_CAP": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 69.20341885634869,
+        "bias": -35.622804004401274,
+        "mae_php": 265317.29185988597
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 77.23826780721993,
+        "bias": -8.524516351967744,
+        "mae_php": 444417.92664992344
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 46.90894254374545,
+        "bias": -5.450458919682027,
+        "mae_php": 221167.99917254812
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -125508.42958633581,
+        100045.77418287152
+      ],
+      "half_difference_php": [
+        -27584.25460905343,
+        -399274.19734804326
+      ]
+    },
+    "THETA_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 65.31806387244717,
+        "bias": -6.961441064633044,
+        "mae_php": 250421.32459007678
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 88.38905993719892,
+        "bias": 13.038953336324926,
+        "mae_php": 508577.98693608027
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 52.6163109587897,
+        "bias": 25.36280370358289,
+        "mae_php": 248077.30866548268
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -89229.9094253958,
+        30590.28663030012
+      ],
+      "half_difference_php": [
+        479463.07118307444,
+        -1397888.4430438739
+      ]
+    },
+    "THETA_DEFL_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 64.71050727920947,
+        "bias": -7.592766588445211,
+        "mae_php": 248092.02825424037
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 88.61561371648246,
+        "bias": 13.566404036580199,
+        "mae_php": 509881.5449225851
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 53.30837695589383,
+        "bias": 25.161434290263383,
+        "mae_php": 251340.28675824477
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -90313.063121183,
+        25317.91257315143
+      ],
+      "half_difference_php": [
+        423420.095561653,
+        -1418712.2465050544
+      ]
+    },
+    "RIDGE_LOG": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 132.52669725859158,
+        "bias": 71.99779580833219,
+        "mae_php": 508090.8573140354
+      },
+      "development": {
+        "cases": 23,
+        "expected": 24,
+        "wape": 154.8978280611803,
+        "bias": 76.20891526130012,
+        "mae_php": 904571.3867206477
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 132.63839639809248,
+        "bias": 119.10275176410913,
+        "mae_php": 625368.3659030345
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -2216.656686233471,
+        496116.5615200286
+      ],
+      "half_difference_php": [
+        5266290.273270133,
+        2318378.934759702
+      ]
+    },
+    "RIDGE_DEFL": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 124.95386812112854,
+        "bias": 34.55467849326095,
+        "mae_php": 479057.5732411777
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 194.72146043488934,
+        "bias": 90.41030860479432,
+        "mae_php": 1120399.3846251091
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 115.81633036711504,
+        "bias": 74.70682430430323,
+        "mae_php": 546055.0732925653
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        1431.6230654587298,
+        419317.4646332869
+      ],
+      "half_difference_php": [
+        3875376.4047284825,
+        2751194.428897049
+      ]
+    },
+    "RIDGE_CAP": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 90.31966304026221,
+        "bias": -12.98631431589627,
+        "mae_php": 346274.3430246208
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 134.31385749327816,
+        "bias": 40.38050437765534,
+        "mae_php": 772822.6921983901
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 54.750042623821194,
+        "bias": 10.811502868979446,
+        "mae_php": 258137.50481435217
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -80428.01752301065,
+        205575.0049961116
+      ],
+      "half_difference_php": [
+        1978398.887507858,
+        266325.3489712956
+      ]
+    },
+    "RIDGE_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 130.92250423323253,
+        "bias": 39.730433954129886,
+        "mae_php": 501940.5809817018
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 203.94143405965093,
+        "bias": 102.67448985346732,
+        "mae_php": 1173449.7918702667
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 120.85612312270717,
+        "bias": 76.4414872925397,
+        "mae_php": 569816.8726330458
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        16023.991523970377,
+        461312.17581642605
+      ],
+      "half_difference_php": [
+        4354930.560697342,
+        3026779.528365483
+      ]
+    },
+    "RIDGE_DEFL_WDAY": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 128.44938575943087,
+        "bias": 37.15707512828244,
+        "mae_php": 492458.9526638903
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 205.19786732675522,
+        "bias": 104.45036528386429,
+        "mae_php": 1180679.1288737087
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 119.32843161528349,
+        "bias": 75.09144333693187,
+        "mae_php": 562614.0568003356
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        13663.678513448493,
+        442495.80252983817
+      ],
+      "half_difference_php": [
+        4106024.2689114823,
+        2962792.0856635645
+      ]
+    },
+    "RF_POOLED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 82.02873098191955,
+        "bias": 3.4136027890082126,
+        "mae_php": 314487.9417591005
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 156.09101265154112,
+        "bias": 98.350935615743,
+        "mae_php": 898125.32285713
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 56.06794754381384,
+        "bias": 11.46767135315218,
+        "mae_php": 264351.2111664535
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -97318.76126493877,
+        219483.05496327105
+      ],
+      "half_difference_php": [
+        2389081.110146885,
+        -1193308.1154299038
+      ]
+    },
+    "HGB_POOLED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 86.64725494640835,
+        "bias": -4.452396121669243,
+        "mae_php": 332194.7876187215
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 125.42697997141354,
+        "bias": 47.12731032787561,
+        "mae_php": 721688.8722049581
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 46.721429237102484,
+        "bias": 8.306196898795445,
+        "mae_php": 220283.90457140084
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -120155.40445090008,
+        250342.07639316353
+      ],
+      "half_difference_php": [
+        2912320.4651147504,
+        -1132221.5570302757
+      ]
+    },
+    "XGB_POOLED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 82.59849290525341,
+        "bias": -11.904595333914182,
+        "mae_php": 316672.3380360764
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 274.42376482702565,
+        "bias": 176.97078285600494,
+        "mae_php": 1578995.0247497996
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 45.32798401894017,
+        "bias": -4.48487723848168,
+        "mae_php": 213714.0380567141
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -92294.72748941607,
+        210139.38922567095
+      ],
+      "half_difference_php": [
+        2101118.759560658,
+        -833260.6877034686
+      ]
+    },
+    "LGBM_POOLED": {
+      "assessment": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 102.74480363306009,
+        "bias": -1.8433421299470931,
+        "mae_php": 393910.78508975205
+      },
+      "development": {
+        "cases": 24,
+        "expected": 24,
+        "wape": 285.20870373809595,
+        "bias": 212.35585218189155,
+        "mae_php": 1641050.018031976
+      },
+      "recent_2026": {
+        "cases": 9,
+        "expected": 9,
+        "wape": 42.375833577311525,
+        "bias": 14.000763064306968,
+        "mae_php": 199795.13110581724
+      },
+      "paired_reference": {
+        "cases": 33,
+        "expected": 33,
+        "wape": 72.57731678678084,
+        "bias": -9.1429550176648,
+        "mae_php": 278252.39646464644
+      },
+      "historical_pass": false,
+      "interval_php": [
+        -67453.3547204876,
+        316449.672241679
+      ],
+      "half_difference_php": [
+        3513225.6727672615,
+        303501.1518612226
+      ]
+    }
+  },
+  "failed_fits": {
+    "HW_DAMPED": {
+      "2022-01": "ValueError: short",
+      "2022-02": "ValueError: short"
+    },
+    "RIDGE_LOG": {
+      "2022-01": "ValueError: nonfinite or exceeds benchmark plausibility guard"
+    }
+  },
+  "warnings": {
+    "SARIMA": {
+      "2022-01": [
+        "EstimationWarning"
+      ],
+      "2022-02": [
+        "EstimationWarning"
+      ],
+      "2022-03": [
+        "EstimationWarning"
+      ],
+      "2022-04": [
+        "EstimationWarning"
+      ],
+      "2022-05": [
+        "EstimationWarning"
+      ],
+      "2022-06": [
+        "EstimationWarning"
+      ],
+      "2022-07": [
+        "EstimationWarning"
+      ],
+      "2022-08": [
+        "EstimationWarning"
+      ],
+      "2022-09": [
+        "EstimationWarning"
+      ],
+      "2022-10": [
+        "EstimationWarning"
+      ],
+      "2022-11": [
+        "EstimationWarning"
+      ],
+      "2022-12": [
+        "EstimationWarning"
+      ],
+      "2023-01": [
+        "EstimationWarning"
+      ],
+      "2023-02": [
+        "EstimationWarning"
+      ],
+      "2023-03": [
+        "EstimationWarning"
+      ],
+      "2023-04": [
+        "EstimationWarning"
+      ],
+      "2023-05": [
+        "EstimationWarning"
+      ],
+      "2023-06": [
+        "EstimationWarning"
+      ],
+      "2023-07": [
+        "EstimationWarning"
+      ],
+      "2023-08": [
+        "EstimationWarning"
+      ],
+      "2023-09": [
+        "EstimationWarning"
+      ],
+      "2023-10": [
+        "EstimationWarning"
+      ],
+      "2023-11": [
+        "EstimationWarning"
+      ],
+      "2023-12": [
+        "EstimationWarning"
+      ],
+      "2024-01": [
+        "EstimationWarning"
+      ],
+      "2024-02": [
+        "EstimationWarning"
+      ],
+      "2024-03": [
+        "EstimationWarning"
+      ],
+      "2024-04": [
+        "EstimationWarning"
+      ],
+      "2024-05": [
+        "EstimationWarning"
+      ],
+      "2024-06": [
+        "EstimationWarning"
+      ],
+      "2024-07": [
+        "EstimationWarning"
+      ],
+      "2024-08": [
+        "EstimationWarning"
+      ],
+      "2024-09": [
+        "EstimationWarning"
+      ],
+      "2024-10": [
+        "EstimationWarning"
+      ],
+      "2024-11": [
+        "EstimationWarning"
+      ],
+      "2024-12": [
+        "EstimationWarning"
+      ],
+      "2025-01": [
+        "EstimationWarning"
+      ],
+      "2025-02": [
+        "EstimationWarning"
+      ],
+      "2025-03": [
+        "EstimationWarning"
+      ],
+      "2025-04": [
+        "EstimationWarning"
+      ],
+      "2025-05": [
+        "EstimationWarning"
+      ],
+      "2025-06": [
+        "EstimationWarning"
+      ],
+      "2025-07": [
+        "EstimationWarning"
+      ],
+      "2025-08": [
+        "EstimationWarning"
+      ],
+      "2025-09": [
+        "EstimationWarning"
+      ],
+      "2025-10": [
+        "EstimationWarning"
+      ],
+      "2025-11": [
+        "EstimationWarning"
+      ],
+      "2025-12": [
+        "EstimationWarning"
+      ],
+      "2026-01": [
+        "EstimationWarning"
+      ],
+      "2026-02": [
+        "EstimationWarning"
+      ]
+    },
+    "PROPHET": {
+      "2022-01": [
+        "Pandas4Warning"
+      ],
+      "2022-02": [
+        "Pandas4Warning"
+      ],
+      "2022-03": [
+        "Pandas4Warning"
+      ],
+      "2022-04": [
+        "Pandas4Warning"
+      ],
+      "2022-05": [
+        "Pandas4Warning"
+      ],
+      "2022-06": [
+        "Pandas4Warning"
+      ],
+      "2022-07": [
+        "Pandas4Warning"
+      ],
+      "2022-08": [
+        "Pandas4Warning"
+      ],
+      "2022-09": [
+        "Pandas4Warning"
+      ],
+      "2022-10": [
+        "Pandas4Warning"
+      ],
+      "2022-11": [
+        "Pandas4Warning"
+      ],
+      "2022-12": [
+        "Pandas4Warning"
+      ],
+      "2023-01": [
+        "Pandas4Warning"
+      ],
+      "2023-02": [
+        "Pandas4Warning"
+      ],
+      "2023-03": [
+        "Pandas4Warning"
+      ],
+      "2023-04": [
+        "Pandas4Warning"
+      ],
+      "2023-05": [
+        "Pandas4Warning"
+      ],
+      "2023-06": [
+        "Pandas4Warning"
+      ],
+      "2023-07": [
+        "Pandas4Warning"
+      ],
+      "2023-08": [
+        "Pandas4Warning"
+      ],
+      "2023-09": [
+        "Pandas4Warning"
+      ],
+      "2023-10": [
+        "Pandas4Warning"
+      ],
+      "2023-11": [
+        "Pandas4Warning"
+      ],
+      "2023-12": [
+        "Pandas4Warning"
+      ],
+      "2024-01": [
+        "Pandas4Warning"
+      ],
+      "2024-02": [
+        "Pandas4Warning"
+      ],
+      "2024-03": [
+        "Pandas4Warning"
+      ],
+      "2024-04": [
+        "Pandas4Warning"
+      ],
+      "2024-05": [
+        "Pandas4Warning"
+      ],
+      "2024-06": [
+        "Pandas4Warning"
+      ],
+      "2024-07": [
+        "Pandas4Warning"
+      ],
+      "2024-08": [
+        "Pandas4Warning"
+      ],
+      "2024-09": [
+        "Pandas4Warning"
+      ],
+      "2024-10": [
+        "Pandas4Warning"
+      ],
+      "2024-11": [
+        "Pandas4Warning"
+      ],
+      "2024-12": [
+        "Pandas4Warning"
+      ],
+      "2025-01": [
+        "Pandas4Warning"
+      ],
+      "2025-02": [
+        "Pandas4Warning"
+      ],
+      "2025-03": [
+        "Pandas4Warning"
+      ],
+      "2025-04": [
+        "Pandas4Warning"
+      ],
+      "2025-05": [
+        "Pandas4Warning"
+      ],
+      "2025-06": [
+        "Pandas4Warning"
+      ],
+      "2025-07": [
+        "Pandas4Warning"
+      ],
+      "2025-08": [
+        "Pandas4Warning"
+      ],
+      "2025-09": [
+        "Pandas4Warning"
+      ],
+      "2025-10": [
+        "Pandas4Warning"
+      ],
+      "2025-11": [
+        "Pandas4Warning"
+      ],
+      "2025-12": [
+        "Pandas4Warning"
+      ],
+      "2026-01": [
+        "Pandas4Warning"
+      ],
+      "2026-02": [
+        "Pandas4Warning"
+      ],
+      "2026-03": [
+        "Pandas4Warning"
+      ],
+      "2026-04": [
+        "Pandas4Warning"
+      ],
+      "2026-05": [
+        "Pandas4Warning"
+      ],
+      "2026-06": [
+        "Pandas4Warning"
+      ],
+      "2026-07": [
+        "Pandas4Warning"
+      ],
+      "2026-08": [
+        "Pandas4Warning"
+      ],
+      "2026-09": [
+        "Pandas4Warning"
+      ]
+    },
+    "CALENDAR_SARIMAX": {
+      "2022-01": [
+        "EstimationWarning"
+      ],
+      "2022-02": [
+        "EstimationWarning"
+      ],
+      "2022-03": [
+        "EstimationWarning"
+      ],
+      "2022-04": [
+        "EstimationWarning"
+      ],
+      "2022-05": [
+        "EstimationWarning"
+      ],
+      "2022-06": [
+        "EstimationWarning"
+      ],
+      "2022-07": [
+        "EstimationWarning"
+      ],
+      "2022-08": [
+        "EstimationWarning"
+      ],
+      "2022-09": [
+        "EstimationWarning"
+      ],
+      "2022-10": [
+        "EstimationWarning"
+      ],
+      "2022-11": [
+        "EstimationWarning"
+      ],
+      "2022-12": [
+        "EstimationWarning"
+      ],
+      "2023-01": [
+        "EstimationWarning"
+      ],
+      "2023-02": [
+        "EstimationWarning"
+      ],
+      "2023-03": [
+        "EstimationWarning"
+      ],
+      "2023-04": [
+        "EstimationWarning"
+      ],
+      "2023-05": [
+        "EstimationWarning"
+      ],
+      "2023-06": [
+        "EstimationWarning"
+      ],
+      "2023-07": [
+        "EstimationWarning"
+      ],
+      "2023-08": [
+        "EstimationWarning"
+      ],
+      "2023-09": [
+        "EstimationWarning"
+      ],
+      "2023-10": [
+        "EstimationWarning"
+      ],
+      "2023-11": [
+        "EstimationWarning"
+      ],
+      "2023-12": [
+        "EstimationWarning"
+      ],
+      "2024-01": [
+        "EstimationWarning"
+      ],
+      "2024-02": [
+        "EstimationWarning"
+      ],
+      "2024-03": [
+        "EstimationWarning"
+      ],
+      "2024-04": [
+        "EstimationWarning"
+      ],
+      "2024-05": [
+        "EstimationWarning"
+      ],
+      "2024-06": [
+        "EstimationWarning"
+      ],
+      "2024-07": [
+        "EstimationWarning"
+      ],
+      "2024-08": [
+        "EstimationWarning"
+      ],
+      "2024-09": [
+        "EstimationWarning"
+      ],
+      "2024-10": [
+        "EstimationWarning"
+      ],
+      "2024-11": [
+        "EstimationWarning"
+      ],
+      "2024-12": [
+        "EstimationWarning"
+      ],
+      "2025-01": [
+        "EstimationWarning"
+      ],
+      "2025-02": [
+        "EstimationWarning"
+      ],
+      "2025-03": [
+        "EstimationWarning"
+      ],
+      "2025-04": [
+        "EstimationWarning"
+      ],
+      "2025-05": [
+        "EstimationWarning"
+      ],
+      "2025-06": [
+        "EstimationWarning"
+      ],
+      "2025-07": [
+        "EstimationWarning"
+      ],
+      "2025-08": [
+        "EstimationWarning"
+      ],
+      "2025-09": [
+        "EstimationWarning"
+      ],
+      "2025-10": [
+        "EstimationWarning"
+      ],
+      "2025-11": [
+        "EstimationWarning"
+      ],
+      "2025-12": [
+        "EstimationWarning"
+      ],
+      "2026-01": [
+        "EstimationWarning"
+      ],
+      "2026-02": [
+        "EstimationWarning"
+      ]
+    },
+    "CALENDAR_SARIMA_CONTROL": {
+      "2022-01": [
+        "EstimationWarning"
+      ],
+      "2022-02": [
+        "EstimationWarning"
+      ],
+      "2022-03": [
+        "EstimationWarning"
+      ],
+      "2022-04": [
+        "EstimationWarning"
+      ],
+      "2022-05": [
+        "EstimationWarning"
+      ],
+      "2022-06": [
+        "EstimationWarning"
+      ],
+      "2022-07": [
+        "EstimationWarning"
+      ],
+      "2022-08": [
+        "EstimationWarning"
+      ],
+      "2022-09": [
+        "EstimationWarning"
+      ],
+      "2022-10": [
+        "EstimationWarning"
+      ],
+      "2022-11": [
+        "EstimationWarning"
+      ],
+      "2022-12": [
+        "EstimationWarning"
+      ],
+      "2023-01": [
+        "EstimationWarning"
+      ],
+      "2023-02": [
+        "EstimationWarning"
+      ],
+      "2023-03": [
+        "EstimationWarning"
+      ],
+      "2023-04": [
+        "EstimationWarning"
+      ],
+      "2023-05": [
+        "EstimationWarning"
+      ],
+      "2023-06": [
+        "EstimationWarning"
+      ],
+      "2023-07": [
+        "EstimationWarning"
+      ],
+      "2023-08": [
+        "EstimationWarning"
+      ],
+      "2023-09": [
+        "EstimationWarning"
+      ],
+      "2023-10": [
+        "EstimationWarning"
+      ],
+      "2023-11": [
+        "EstimationWarning"
+      ],
+      "2023-12": [
+        "EstimationWarning"
+      ],
+      "2024-01": [
+        "EstimationWarning"
+      ],
+      "2024-02": [
+        "EstimationWarning"
+      ],
+      "2024-03": [
+        "EstimationWarning"
+      ],
+      "2024-04": [
+        "EstimationWarning"
+      ],
+      "2024-05": [
+        "EstimationWarning"
+      ],
+      "2024-06": [
+        "EstimationWarning"
+      ],
+      "2024-07": [
+        "EstimationWarning"
+      ],
+      "2024-08": [
+        "EstimationWarning"
+      ],
+      "2024-09": [
+        "EstimationWarning"
+      ],
+      "2024-10": [
+        "EstimationWarning"
+      ],
+      "2024-11": [
+        "EstimationWarning"
+      ],
+      "2024-12": [
+        "EstimationWarning"
+      ],
+      "2025-01": [
+        "EstimationWarning"
+      ],
+      "2025-02": [
+        "EstimationWarning"
+      ],
+      "2025-03": [
+        "EstimationWarning"
+      ],
+      "2025-04": [
+        "EstimationWarning"
+      ],
+      "2025-05": [
+        "EstimationWarning"
+      ],
+      "2025-06": [
+        "EstimationWarning"
+      ],
+      "2025-07": [
+        "EstimationWarning"
+      ],
+      "2025-08": [
+        "EstimationWarning"
+      ],
+      "2025-09": [
+        "EstimationWarning"
+      ],
+      "2025-10": [
+        "EstimationWarning"
+      ],
+      "2025-11": [
+        "EstimationWarning"
+      ],
+      "2025-12": [
+        "EstimationWarning"
+      ],
+      "2026-01": [
+        "EstimationWarning"
+      ],
+      "2026-02": [
+        "EstimationWarning"
+      ]
+    },
+    "SES": {
+      "2023-01": [
+        "ConvergenceWarning"
+      ],
+      "2023-04": [
+        "ConvergenceWarning"
+      ],
+      "2023-10": [
+        "ConvergenceWarning"
+      ],
+      "2025-01": [
+        "ConvergenceWarning"
+      ],
+      "2025-06": [
+        "ConvergenceWarning"
+      ],
+      "2025-09": [
+        "ConvergenceWarning"
+      ],
+      "2025-12": [
+        "ConvergenceWarning"
+      ],
+      "2026-03": [
+        "ConvergenceWarning"
+      ],
+      "2026-07": [
+        "ConvergenceWarning"
+      ],
+      "2026-08": [
+        "ConvergenceWarning"
+      ]
+    }
+  },
+  "approved": false,
+  "coverage": {
+    "2024-01": "partial_company_itemization",
+    "2024-02": "partial_company_itemization",
+    "2024-03": "partial_company_itemization",
+    "2024-04": "partial_company_itemization",
+    "2024-05": "partial_company_itemization",
+    "2024-06": "partial_company_itemization",
+    "2024-07": "partial_company_itemization",
+    "2024-08": "partial_company_itemization",
+    "2024-09": "partial_company_itemization",
+    "2024-10": "partial_company_itemization",
+    "2024-11": "partial_company_itemization",
+    "2024-12": "partial_company_itemization",
+    "2025-01": "partial_company_itemization",
+    "2025-02": "partial_company_itemization",
+    "2025-03": "partial_company_itemization",
+    "2025-04": "partial_company_itemization",
+    "2025-05": "partial_company_itemization",
+    "2025-06": "partial_company_itemization",
+    "2025-07": "partial_company_itemization",
+    "2025-08": "partial_company_itemization",
+    "2025-09": "partial_company_itemization",
+    "2025-10": "partial_company_itemization",
+    "2025-11": "partial_company_itemization",
+    "2025-12": "partial_company_itemization",
+    "2026-01": "2026_available",
+    "2026-02": "2026_available",
+    "2026-03": "2026_available",
+    "2026-04": "2026_available",
+    "2026-05": "2026_available",
+    "2026-06": "2026_available",
+    "2026-07": "2026_available",
+    "2026-08": "2026_available",
+    "2026-09": "2026_available"
+  },
+  "actual": {
+    "2022-01": 377730.24,
+    "2022-02": 2167048.4,
+    "2022-03": 721570.62,
+    "2022-04": 136217.64,
+    "2022-05": 834354.0,
+    "2022-06": 549971.84,
+    "2022-07": 93520.16,
+    "2022-08": 71853.1,
+    "2022-09": 224895.64,
+    "2022-10": 91313.62,
+    "2022-11": 241771.48,
+    "2022-12": 121031.6,
+    "2023-01": 500645.0,
+    "2023-02": 2710217.0,
+    "2023-03": 578314.0,
+    "2023-04": 348550.0,
+    "2023-05": 1498130.0,
+    "2023-06": 610820.3,
+    "2023-07": 768479.0,
+    "2023-08": 506368.0,
+    "2023-09": 232631.0,
+    "2023-10": 162656.0,
+    "2023-11": 230749.5,
+    "2023-12": 30418.0,
+    "2024-01": 86217.12,
+    "2024-02": 49688.4,
+    "2024-03": 91771.4,
+    "2024-04": 54980.9,
+    "2024-05": 97139.7,
+    "2024-06": 181201.1,
+    "2024-07": 226749.8,
+    "2024-08": 69446.74,
+    "2024-09": 145182.0,
+    "2024-10": 86222.9,
+    "2024-11": 18125.0,
+    "2024-12": 324683.9,
+    "2025-01": 204640.4,
+    "2025-02": 892280.34,
+    "2025-03": 277801.2,
+    "2025-04": 35936.0,
+    "2025-05": 93831.7,
+    "2025-06": 180727.44,
+    "2025-07": 82377.7,
+    "2025-08": 63433.2,
+    "2025-09": 2278743.16,
+    "2025-10": 1108768.12,
+    "2025-11": 783830.98,
+    "2025-12": 974657.0,
+    "2026-01": 519187.2,
+    "2026-02": 412225.48,
+    "2026-03": 262737.0,
+    "2026-04": 705284.0,
+    "2026-05": 274015.0,
+    "2026-06": 181142.2,
+    "2026-07": 519078.06,
+    "2026-08": 684685.0,
+    "2026-09": 684999.0
+  },
+  "forecast": {
+    "NAIVE": {
+      "2022-01": 20725.2,
+      "2022-02": 377730.24,
+      "2022-03": 2167048.4,
+      "2022-04": 721570.62,
+      "2022-05": 136217.64,
+      "2022-06": 834354.0,
+      "2022-07": 549971.84,
+      "2022-08": 93520.16,
+      "2022-09": 71853.1,
+      "2022-10": 224895.64,
+      "2022-11": 91313.62,
+      "2022-12": 241771.48,
+      "2023-01": 121031.6,
+      "2023-02": 500645.0,
+      "2023-03": 2710217.0,
+      "2023-04": 578314.0,
+      "2023-05": 348550.0,
+      "2023-06": 1498130.0,
+      "2023-07": 610820.3,
+      "2023-08": 768479.0,
+      "2023-09": 506368.0,
+      "2023-10": 232631.0,
+      "2023-11": 162656.0,
+      "2023-12": 230749.5,
+      "2024-01": 30418.0,
+      "2024-02": 86217.12,
+      "2024-03": 49688.4,
+      "2024-04": 91771.4,
+      "2024-05": 54980.9,
+      "2024-06": 97139.7,
+      "2024-07": 181201.1,
+      "2024-08": 226749.8,
+      "2024-09": 69446.74,
+      "2024-10": 145182.0,
+      "2024-11": 86222.9,
+      "2024-12": 18125.0,
+      "2025-01": 324683.9,
+      "2025-02": 204640.4,
+      "2025-03": 892280.34,
+      "2025-04": 277801.2,
+      "2025-05": 35936.0,
+      "2025-06": 93831.7,
+      "2025-07": 180727.44,
+      "2025-08": 82377.7,
+      "2025-09": 63433.2,
+      "2025-10": 2278743.16,
+      "2025-11": 1108768.12,
+      "2025-12": 783830.98,
+      "2026-01": 974657.0,
+      "2026-02": 519187.2,
+      "2026-03": 412225.48,
+      "2026-04": 262737.0,
+      "2026-05": 705284.0,
+      "2026-06": 274015.0,
+      "2026-07": 181142.2,
+      "2026-08": 519078.06,
+      "2026-09": 684685.0
+    },
+    "SNAIVE": {
+      "2022-01": 1171502.83,
+      "2022-02": 240065.94,
+      "2022-03": 56593.04,
+      "2022-04": 132331.64,
+      "2022-05": 205742.2,
+      "2022-06": 51717.54,
+      "2022-07": 2191631.02,
+      "2022-08": 1495468.68,
+      "2022-09": 1022434.07,
+      "2022-10": 810534.56,
+      "2022-11": 782663.04,
+      "2022-12": 20725.2,
+      "2023-01": 377730.24,
+      "2023-02": 2167048.4,
+      "2023-03": 721570.62,
+      "2023-04": 136217.64,
+      "2023-05": 834354.0,
+      "2023-06": 549971.84,
+      "2023-07": 93520.16,
+      "2023-08": 71853.1,
+      "2023-09": 224895.64,
+      "2023-10": 91313.62,
+      "2023-11": 241771.48,
+      "2023-12": 121031.6,
+      "2024-01": 500645.0,
+      "2024-02": 2710217.0,
+      "2024-03": 578314.0,
+      "2024-04": 348550.0,
+      "2024-05": 1498130.0,
+      "2024-06": 610820.3,
+      "2024-07": 768479.0,
+      "2024-08": 506368.0,
+      "2024-09": 232631.0,
+      "2024-10": 162656.0,
+      "2024-11": 230749.5,
+      "2024-12": 30418.0,
+      "2025-01": 86217.12,
+      "2025-02": 49688.4,
+      "2025-03": 91771.4,
+      "2025-04": 54980.9,
+      "2025-05": 97139.7,
+      "2025-06": 181201.1,
+      "2025-07": 226749.8,
+      "2025-08": 69446.74,
+      "2025-09": 145182.0,
+      "2025-10": 86222.9,
+      "2025-11": 18125.0,
+      "2025-12": 324683.9,
+      "2026-01": 204640.4,
+      "2026-02": 892280.34,
+      "2026-03": 277801.2,
+      "2026-04": 35936.0,
+      "2026-05": 93831.7,
+      "2026-06": 180727.44,
+      "2026-07": 82377.7,
+      "2026-08": 63433.2,
+      "2026-09": 2278743.16
+    },
+    "MEAN3": {
+      "2022-01": 537974.2666666667,
+      "2022-02": 393706.16,
+      "2022-03": 855167.9466666667,
+      "2022-04": 1088783.0866666667,
+      "2022-05": 1008278.8866666667,
+      "2022-06": 564047.42,
+      "2022-07": 506847.82666666666,
+      "2022-08": 492615.33333333326,
+      "2022-09": 238448.36666666667,
+      "2022-10": 130089.63333333335,
+      "2022-11": 129354.12,
+      "2022-12": 185993.58,
+      "2023-01": 151372.2333333333,
+      "2023-02": 287816.0266666667,
+      "2023-03": 1110631.2,
+      "2023-04": 1263058.6666666667,
+      "2023-05": 1212360.3333333333,
+      "2023-06": 808331.3333333334,
+      "2023-07": 819166.7666666666,
+      "2023-08": 959143.1,
+      "2023-09": 628555.7666666667,
+      "2023-10": 502492.6666666667,
+      "2023-11": 300551.6666666667,
+      "2023-12": 208678.83333333334,
+      "2024-01": 141274.5,
+      "2024-02": 115794.87333333334,
+      "2024-03": 55441.17333333333,
+      "2024-04": 75892.30666666666,
+      "2024-05": 65480.23333333333,
+      "2024-06": 81297.33333333333,
+      "2024-07": 111107.23333333334,
+      "2024-08": 168363.53333333333,
+      "2024-09": 159132.54666666666,
+      "2024-10": 147126.18,
+      "2024-11": 100283.88,
+      "2024-12": 83176.63333333333,
+      "2025-01": 143010.6,
+      "2025-02": 182483.1,
+      "2025-03": 473868.2133333334,
+      "2025-04": 458240.64666666667,
+      "2025-05": 402005.8466666667,
+      "2025-06": 135856.30000000002,
+      "2025-07": 103498.38,
+      "2025-08": 118978.94666666667,
+      "2025-09": 108846.11333333334,
+      "2025-10": 808184.6866666666,
+      "2025-11": 1150314.826666667,
+      "2025-12": 1390447.4200000002,
+      "2026-01": 955752.0333333333,
+      "2026-02": 759225.06,
+      "2026-03": 635356.5599999999,
+      "2026-04": 398049.8933333333,
+      "2026-05": 460082.16,
+      "2026-06": 414012.0,
+      "2026-07": 386813.73333333334,
+      "2026-08": 324745.08666666667,
+      "2026-09": 461635.08666666667
+    },
+    "MEAN6": {
+      "2022-01": 1053909.4283333335,
+      "2022-02": 751592.6316666667,
+      "2022-03": 863522.585,
+      "2022-04": 813378.6766666666,
+      "2022-05": 700992.5233333333,
+      "2022-06": 709607.6833333332,
+      "2022-07": 797815.4566666667,
+      "2022-08": 750447.11,
+      "2022-09": 401247.89333333337,
+      "2022-10": 318468.73,
+      "2022-11": 310984.7266666666,
+      "2022-12": 212220.97333333336,
+      "2023-01": 140730.93333333332,
+      "2023-02": 208585.07333333333,
+      "2023-03": 648312.39,
+      "2023-04": 707215.4500000001,
+      "2023-05": 750088.18,
+      "2023-06": 959481.2666666666,
+      "2023-07": 1041112.7166666667,
+      "2023-08": 1085751.7166666666,
+      "2023-09": 718443.5499999999,
+      "2023-10": 660829.7166666667,
+      "2023-11": 629847.3833333333,
+      "2023-12": 418617.3,
+      "2024-01": 321883.5833333333,
+      "2024-02": 208173.27000000002,
+      "2024-03": 132060.00333333333,
+      "2024-04": 108583.40333333334,
+      "2024-05": 90637.55333333334,
+      "2024-06": 68369.25333333334,
+      "2024-07": 93499.77,
+      "2024-08": 116921.88333333335,
+      "2024-09": 120214.93999999999,
+      "2024-10": 129116.70666666667,
+      "2024-11": 134323.70666666667,
+      "2024-12": 121154.59000000001,
+      "2025-01": 145068.38999999998,
+      "2025-02": 141383.49000000002,
+      "2025-03": 278522.42333333334,
+      "2025-04": 300625.62333333335,
+      "2025-05": 292244.4733333333,
+      "2025-06": 304862.25666666665,
+      "2025-07": 280869.5133333333,
+      "2025-08": 260492.39666666664,
+      "2025-09": 122351.20666666667,
+      "2025-10": 455841.5333333334,
+      "2025-11": 634646.8866666667,
+      "2025-12": 749646.7666666666,
+      "2026-01": 881968.36,
+      "2026-02": 954769.9433333335,
+      "2026-03": 1012901.9899999999,
+      "2026-04": 676900.9633333334,
+      "2026-05": 609653.61,
+      "2026-06": 524684.2799999999,
+      "2026-07": 392431.8133333333,
+      "2026-08": 392413.6233333333,
+      "2026-09": 437823.5433333333
+    },
+    "MEAN12": {
+      "2022-01": 681784.1466666668,
+      "2022-02": 615636.4308333335,
+      "2022-03": 776218.3025000001,
+      "2022-04": 831633.1008333332,
+      "2022-05": 831956.9341666667,
+      "2022-06": 884341.2508333334,
+      "2022-07": 925862.4425,
+      "2022-08": 751019.8708333335,
+      "2022-09": 632385.2391666666,
+      "2022-10": 565923.7033333333,
+      "2022-11": 505988.62499999994,
+      "2022-12": 460914.3283333333,
+      "2023-01": 469273.1949999999,
+      "2023-02": 479516.09166666673,
+      "2023-03": 524780.1416666666,
+      "2023-04": 512842.09,
+      "2023-05": 530536.4533333333,
+      "2023-06": 585851.12,
+      "2023-07": 590921.825,
+      "2023-08": 647168.395,
+      "2023-09": 683377.97,
+      "2023-10": 684022.5833333334,
+      "2023-11": 689967.7816666666,
+      "2023-12": 689049.2833333333,
+      "2024-01": 681498.15,
+      "2024-02": 646962.4933333333,
+      "2024-03": 425251.7766666667,
+      "2024-04": 384706.56000000006,
+      "2024-05": 360242.4683333333,
+      "2024-06": 243493.27666666664,
+      "2024-07": 207691.67666666667,
+      "2024-08": 162547.57666666666,
+      "2024-09": 126137.47166666666,
+      "2024-10": 118850.055,
+      "2024-11": 112480.62999999999,
+      "2024-12": 94761.92166666665,
+      "2025-01": 119284.08,
+      "2025-02": 129152.68666666666,
+      "2025-03": 199368.68166666664,
+      "2025-04": 214871.165,
+      "2025-05": 213284.09,
+      "2025-06": 213008.42333333337,
+      "2025-07": 212968.9516666667,
+      "2025-08": 200937.94333333336,
+      "2025-09": 200436.81500000003,
+      "2025-10": 378233.57833333337,
+      "2025-11": 463445.6800000001,
+      "2025-12": 527254.5116666667,
+      "2026-01": 581418.9366666666,
+      "2026-02": 607631.17,
+      "2026-03": 567626.5983333333,
+      "2026-04": 566371.2483333334,
+      "2026-05": 622150.2483333334,
+      "2026-06": 637165.5233333334,
+      "2026-07": 637200.0866666667,
+      "2026-08": 673591.7833333333,
+      "2026-09": 725362.7666666666
+    },
+    "MEDIAN6": {
+      "2022-01": 916484.315,
+      "2022-02": 796598.8,
+      "2022-03": 796598.8,
+      "2022-04": 752116.8300000001,
+      "2022-05": 549650.4299999999,
+      "2022-06": 549650.4299999999,
+      "2022-07": 635771.23,
+      "2022-08": 635771.23,
+      "2022-09": 343094.74,
+      "2022-10": 180556.64,
+      "2022-11": 159207.90000000002,
+      "2022-12": 159207.90000000002,
+      "2023-01": 107275.88,
+      "2023-02": 172963.62,
+      "2023-03": 233333.56,
+      "2023-04": 371208.24,
+      "2023-05": 424597.5,
+      "2023-06": 539479.5,
+      "2023-07": 594567.15,
+      "2023-08": 689649.65,
+      "2023-09": 594567.15,
+      "2023-10": 558594.15,
+      "2023-11": 558594.15,
+      "2023-12": 369499.5,
+      "2024-01": 231690.25,
+      "2024-02": 196702.75,
+      "2024-03": 124436.56,
+      "2024-04": 88994.26,
+      "2024-05": 70599.01,
+      "2024-06": 70599.01,
+      "2024-07": 88994.26,
+      "2024-08": 94455.54999999999,
+      "2024-09": 94455.54999999999,
+      "2024-10": 121160.85,
+      "2024-11": 121160.85,
+      "2024-12": 115702.45,
+      "2025-01": 115702.45,
+      "2025-02": 115702.45,
+      "2025-03": 174911.2,
+      "2025-04": 241220.8,
+      "2025-05": 241220.8,
+      "2025-06": 241220.8,
+      "2025-07": 192683.91999999998,
+      "2025-08": 137279.57,
+      "2025-09": 88104.7,
+      "2025-10": 88104.7,
+      "2025-11": 137279.57,
+      "2025-12": 482279.20999999996,
+      "2026-01": 879243.99,
+      "2026-02": 879243.99,
+      "2026-03": 879243.99,
+      "2026-04": 651509.09,
+      "2026-05": 612235.6,
+      "2026-06": 465706.33999999997,
+      "2026-07": 343120.24,
+      "2026-08": 343120.24,
+      "2026-09": 396546.53
+    },
+    "WMEAN6": {
+      "2022-01": 739508.3442857143,
+      "2022-02": 546314.2904761905,
+      "2022-03": 950730.2242857143,
+      "2022-04": 910172.5199999999,
+      "2022-05": 716697.9380952381,
+      "2022-06": 754801.217142857,
+      "2022-07": 709190.9761904762,
+      "2022-08": 507963.7485714285,
+      "2022-09": 314079.7457142857,
+      "2022-10": 263693.38761904766,
+      "2022-11": 198791.92761904764,
+      "2022-12": 179016.7142857143,
+      "2023-01": 152962.60761904763,
+      "2023-02": 255795.1980952381,
+      "2023-03": 970547.1771428571,
+      "2023-04": 950547.6371428571,
+      "2023-05": 848071.7942857143,
+      "2023-06": 1061798.0285714287,
+      "2023-07": 962180.6095238095,
+      "2023-08": 884285.2619047619,
+      "2023-09": 718747.0571428571,
+      "2023-10": 579943.4714285715,
+      "2023-11": 437608.12380952376,
+      "2023-12": 323580.15714285715,
+      "2024-01": 212666.07142857142,
+      "2024-02": 145332.7961904762,
+      "2024-03": 100051.40476190476,
+      "2024-04": 88540.37523809524,
+      "2024-05": 73225.37428571428,
+      "2024-06": 75083.13047619048,
+      "2024-07": 107320.80095238096,
+      "2024-08": 145392.2380952381,
+      "2024-09": 131827.91142857145,
+      "2024-10": 138961.35714285713,
+      "2024-11": 126705.9838095238,
+      "2024-12": 93506.35333333333,
+      "2025-01": 151657.58476190479,
+      "2025-02": 168678.15904761903,
+      "2025-03": 383220.1161904762,
+      "2025-04": 383014.0523809524,
+      "2025-05": 307388.4457142857,
+      "2025-06": 250699.0819047619,
+      "2025-07": 215231.99142857143,
+      "2025-08": 158520.04476190478,
+      "2025-09": 102217.41714285713,
+      "2025-10": 718329.4038095238,
+      "2025-11": 904879.8571428572,
+      "2025-12": 947503.8838095238,
+      "2026-01": 1011792.5219047619,
+      "2026-02": 908140.7619047619,
+      "2026-03": 753128.058095238,
+      "2026-04": 538795.2038095237,
+      "2026-05": 546904.6428571428,
+      "2026-06": 451007.89714285714,
+      "2026-07": 352853.01714285713,
+      "2026-08": 389037.65904761903,
+      "2026-09": 472543.76666666666
+    },
+    "SES": {
+      "2022-01": 459909.6305768672,
+      "2022-02": 455222.3946499272,
+      "2022-03": 858488.9076638091,
+      "2022-04": 822763.3880345513,
+      "2022-05": 514413.0974851811,
+      "2022-06": 704052.5951546072,
+      "2022-07": 524771.4745650339,
+      "2022-08": 511192.8241429075,
+      "2022-09": 497723.475019132,
+      "2022-10": 491184.57124825835,
+      "2022-11": 478479.73744707427,
+      "2022-12": 472397.57429612096,
+      "2023-01": 462062.6366620206,
+      "2023-02": 462114.7791926813,
+      "2023-03": 523011.19601880934,
+      "2023-04": 523541.01497690985,
+      "2023-05": 517923.4036453882,
+      "2023-06": 546545.2982162955,
+      "2023-07": 543289.925630621,
+      "2023-08": 549776.0974936372,
+      "2023-09": 549036.1908796486,
+      "2023-10": 538445.3212650008,
+      "2023-11": 530857.3892898366,
+      "2023-12": 527546.7348823051,
+      "2024-01": 513854.0726746151,
+      "2024-02": 508122.91302830284,
+      "2024-03": 500307.62822996854,
+      "2024-04": 492483.0702016894,
+      "2024-05": 478551.0462139413,
+      "2024-06": 474874.3888996941,
+      "2024-07": 467612.6820437998,
+      "2024-08": 463840.6399138333,
+      "2024-09": 462045.0258730753,
+      "2024-10": 452720.40269856015,
+      "2024-11": 445532.2753490523,
+      "2024-12": 149140.40787610572,
+      "2025-01": 436163.5556231556,
+      "2025-02": 187062.61833982868,
+      "2025-03": 443214.0166702576,
+      "2025-04": 438082.7287604885,
+      "2025-05": 434460.72107354447,
+      "2025-06": 426990.05319874303,
+      "2025-07": 227154.37960004446,
+      "2025-08": 207394.5118047596,
+      "2025-09": 186754.3861441565,
+      "2025-10": 439870.60188195336,
+      "2025-11": 449755.5578011527,
+      "2025-12": 453204.2781155647,
+      "2026-01": 462065.6415329265,
+      "2026-02": 462062.8721358881,
+      "2026-03": 462063.7279293685,
+      "2026-04": 456808.81837257685,
+      "2026-05": 462063.6343243917,
+      "2026-06": 462062.9422134795,
+      "2026-07": 456328.99873359036,
+      "2026-08": 454502.243015929,
+      "2026-09": 460695.51812863763
+    },
+    "HOLT_DAMPED": {
+      "2022-01": 546528.8002050653,
+      "2022-02": 586167.593756126,
+      "2022-03": 930703.0715432619,
+      "2022-04": 899675.5489863915,
+      "2022-05": 718662.617088771,
+      "2022-06": 738333.4586809779,
+      "2022-07": 728247.1112423172,
+      "2022-08": 676598.8029655367,
+      "2022-09": 612800.0420016836,
+      "2022-10": 598925.4815971436,
+      "2022-11": 554390.1116845211,
+      "2022-12": 531693.3651658444,
+      "2023-01": 290335.0712518467,
+      "2023-02": 348419.54458015197,
+      "2023-03": 672065.8623294568,
+      "2023-04": 670753.1179012931,
+      "2023-05": 652393.5485134497,
+      "2023-06": 715023.6671466685,
+      "2023-07": 713583.2569676455,
+      "2023-08": 722509.9686972707,
+      "2023-09": 713856.1464885504,
+      "2023-10": 711693.4977797675,
+      "2023-11": 658313.0643405397,
+      "2023-12": 587979.5103926567,
+      "2024-01": 588233.995702354,
+      "2024-02": 563916.4935439046,
+      "2024-03": 543718.6503928718,
+      "2024-04": 527044.2663333766,
+      "2024-05": 504797.9829142658,
+      "2024-06": 499814.23733669356,
+      "2024-07": 242720.19535075768,
+      "2024-08": 238110.4581974374,
+      "2024-09": 474274.38585115405,
+      "2024-10": 185996.735856557,
+      "2024-11": 162908.34480159162,
+      "2024-12": 155253.60274074203,
+      "2025-01": 174451.6029591437,
+      "2025-02": 168107.51909163434,
+      "2025-03": 445897.20966478734,
+      "2025-04": 442434.9196993638,
+      "2025-05": 373062.89509144676,
+      "2025-06": 378445.1633344717,
+      "2025-07": 351340.9504647046,
+      "2025-08": 191670.88472282473,
+      "2025-09": 189973.63519844698,
+      "2025-10": 443601.4166392106,
+      "2025-11": 429096.8421461178,
+      "2025-12": 665895.6758519919,
+      "2026-01": 768554.3270947132,
+      "2026-02": 691446.8495148625,
+      "2026-03": 637269.6730506553,
+      "2026-04": 549309.6032912852,
+      "2026-05": 473337.93103914865,
+      "2026-06": 471212.3144557054,
+      "2026-07": 466056.95337503136,
+      "2026-08": 467033.25313053385,
+      "2026-09": 464985.8855599231
+    },
+    "HW_DAMPED": {
+      "2022-01": null,
+      "2022-02": null,
+      "2022-03": 531124.8844403271,
+      "2022-04": 589801.6250978424,
+      "2022-05": 579177.7213409799,
+      "2022-06": 375431.35481901246,
+      "2022-07": 1505539.4956279416,
+      "2022-08": 1061146.5856601626,
+      "2022-09": 905857.8352452919,
+      "2022-10": 585516.5794691558,
+      "2022-11": 517362.54423842905,
+      "2022-12": 314732.0492337641,
+      "2023-01": 729477.0461950592,
+      "2023-02": 1019083.46246319,
+      "2023-03": 479370.9742295705,
+      "2023-04": 240665.63545498962,
+      "2023-05": 637481.1248565181,
+      "2023-06": 536189.7954502101,
+      "2023-07": 1617320.2790269717,
+      "2023-08": 867365.307926687,
+      "2023-09": 799578.4728887358,
+      "2023-10": 512846.1468327207,
+      "2023-11": 420001.9086141389,
+      "2023-12": 21986.270367783145,
+      "2024-01": 714344.1674112419,
+      "2024-02": 1699603.5202184203,
+      "2024-03": -62263.987572290134,
+      "2024-04": 124573.20375228522,
+      "2024-05": 758833.7715971463,
+      "2024-06": -32830.36748773459,
+      "2024-07": 545170.2594147525,
+      "2024-08": 332918.7075961187,
+      "2024-09": 68162.90653085848,
+      "2024-10": -124959.38423136543,
+      "2024-11": -69376.79747997184,
+      "2024-12": -359756.4384360263,
+      "2025-01": 326598.0042955348,
+      "2025-02": 1061001.8887191964,
+      "2025-03": 135406.62910599576,
+      "2025-04": -52394.50852366921,
+      "2025-05": 431636.8496784193,
+      "2025-06": 71594.72033928148,
+      "2025-07": 525853.5969528832,
+      "2025-08": 276378.9785166287,
+      "2025-09": 65111.67908488614,
+      "2025-10": 167477.89862055655,
+      "2025-11": 548735.6895423655,
+      "2025-12": 428988.2425608104,
+      "2026-01": 1109168.6927292082,
+      "2026-02": 1680300.0754904333,
+      "2026-03": 525995.2396212668,
+      "2026-04": 214904.53096843482,
+      "2026-05": 699984.6492330967,
+      "2026-06": 396367.3035082808,
+      "2026-07": 817771.2639913814,
+      "2026-08": 465540.0083602643,
+      "2026-09": 419009.38780568657
+    },
+    "THETA": {
+      "2022-01": 459698.4161329028,
+      "2022-02": 415577.7198887893,
+      "2022-03": 1108040.696475878,
+      "2022-04": 996426.6090894566,
+      "2022-05": 764249.2677215412,
+      "2022-06": 795651.4322281939,
+      "2022-07": 738011.1901396383,
+      "2022-08": 557382.0752182739,
+      "2022-09": 390204.0995635405,
+      "2022-10": 333181.4118551199,
+      "2022-11": 249178.72618807244,
+      "2022-12": 248364.41684388934,
+      "2023-01": 206613.60730819736,
+      "2023-02": 306065.84080491046,
+      "2023-03": 1068255.3885394223,
+      "2023-04": 853013.5420035159,
+      "2023-05": 717843.5374187524,
+      "2023-06": 911785.7428062767,
+      "2023-07": 842340.2713144466,
+      "2023-08": 832173.7209202577,
+      "2023-09": 764756.5760098655,
+      "2023-10": 654894.1802119119,
+      "2023-11": 543725.8792150678,
+      "2023-12": 456356.90403401526,
+      "2024-01": 342733.8595512024,
+      "2024-02": 257590.7666400457,
+      "2024-03": 201025.23858974664,
+      "2024-04": 163322.91955716,
+      "2024-05": 131935.63623925945,
+      "2024-06": 120979.24819934677,
+      "2024-07": 136672.70241391717,
+      "2024-08": 160706.10133377096,
+      "2024-09": 133306.5079644033,
+      "2024-10": 134820.73694730003,
+      "2024-11": 119075.11741085176,
+      "2024-12": 88304.98388379693,
+      "2025-01": 151747.58908626332,
+      "2025-02": 163894.63808227977,
+      "2025-03": 368438.9038477639,
+      "2025-04": 341440.4569884548,
+      "2025-05": 252986.2043591149,
+      "2025-06": 207723.4310182234,
+      "2025-07": 198263.9436790793,
+      "2025-08": 164516.96735160443,
+      "2025-09": 134637.03118145946,
+      "2025-10": 677002.0058864381,
+      "2025-11": 840670.4239606301,
+      "2025-12": 825013.1222229099,
+      "2026-01": 867716.2197141893,
+      "2026-02": 766006.0472526104,
+      "2026-03": 670418.2544292635,
+      "2026-04": 563920.1364955741,
+      "2026-05": 601079.9757915771,
+      "2026-06": 515711.70160465804,
+      "2026-07": 421651.42575629224,
+      "2026-08": 447900.7758093247,
+      "2026-09": 512578.25672864256
+    },
+    "ARIMA111": {
+      "2022-01": 389898.9921101455,
+      "2022-02": 493463.2860577303,
+      "2022-03": 1188456.5602710354,
+      "2022-04": 813510.9846875779,
+      "2022-05": 578463.4863229892,
+      "2022-06": 740410.0733904103,
+      "2022-07": 667944.9210754349,
+      "2022-08": 507650.9957901802,
+      "2022-09": 437454.1936733464,
+      "2022-10": 444876.5723147593,
+      "2022-11": 376799.8605623939,
+      "2022-12": 400150.55746314983,
+      "2023-01": 340390.41838681966,
+      "2023-02": 456603.08470635954,
+      "2023-03": 1244773.0361931,
+      "2023-04": 601416.2719213776,
+      "2023-05": 532051.2354360457,
+      "2023-06": 827968.1784387262,
+      "2023-07": 660125.8834377858,
+      "2023-08": 694929.0465039662,
+      "2023-09": 632052.2965907549,
+      "2023-10": 547273.2653153283,
+      "2023-11": 498635.9050505243,
+      "2023-12": 489674.91333641997,
+      "2024-01": 419336.5677113336,
+      "2024-02": 410003.274736528,
+      "2024-03": 382478.3546444416,
+      "2024-04": 377140.30406083644,
+      "2024-05": 351295.65835143096,
+      "2024-06": 344569.4011062635,
+      "2024-07": 349844.783863336,
+      "2024-08": 344528.2025301241,
+      "2024-09": 257401.35059770307,
+      "2024-10": 256166.08700138092,
+      "2024-11": 217259.96435241023,
+      "2024-12": 173575.7650633217,
+      "2025-01": 260060.2587377741,
+      "2025-02": 228081.41859514292,
+      "2025-03": 479914.4350020715,
+      "2025-04": 309853.7596474533,
+      "2025-05": 229689.9247310834,
+      "2025-06": 228839.06825651453,
+      "2025-07": 242966.0224370425,
+      "2025-08": 205615.7463245553,
+      "2025-09": 186999.88380210742,
+      "2025-10": 888586.2779821022,
+      "2025-11": 618230.2788112069,
+      "2025-12": 537319.8112759235,
+      "2026-01": 600855.3620443664,
+      "2026-02": 473404.46152139327,
+      "2026-03": 442797.9202739099,
+      "2026-04": 398138.4457497529,
+      "2026-05": 524950.2565145565,
+      "2026-06": 403237.0257094145,
+      "2026-07": 373656.7993032816,
+      "2026-08": 467903.24000474665,
+      "2026-09": 516524.47347516165
+    },
+    "SARIMA": {
+      "2022-01": 1637184.6888738903,
+      "2022-02": -11570.623518123059,
+      "2022-03": 318103.44927899167,
+      "2022-04": 608948.4720848701,
+      "2022-05": 569491.604710316,
+      "2022-06": 419719.8355599835,
+      "2022-07": 3355740.588538183,
+      "2022-08": 1290751.9036083024,
+      "2022-09": 525641.1669843801,
+      "2022-10": 189377.52010306958,
+      "2022-11": 129737.70640164218,
+      "2022-12": -113156.98305798508,
+      "2023-01": 594281.4997262352,
+      "2023-02": 885898.2324765446,
+      "2023-03": 667191.5907009309,
+      "2023-04": 337689.7465236418,
+      "2023-05": 728370.5070343132,
+      "2023-06": 733285.4512484338,
+      "2023-07": 1035503.2661575059,
+      "2023-08": 802465.8753209922,
+      "2023-09": 677910.3866004852,
+      "2023-10": 440750.13024880324,
+      "2023-11": 450868.92241813865,
+      "2023-12": 157640.97311322915,
+      "2024-01": 615485.4385816362,
+      "2024-02": 1926227.1395179755,
+      "2024-03": -190188.95567785087,
+      "2024-04": -303513.57951216376,
+      "2024-05": 434557.75505063275,
+      "2024-06": -91881.08412012516,
+      "2024-07": 318470.1743603664,
+      "2024-08": 102058.55179152873,
+      "2024-09": -66837.91053699286,
+      "2024-10": -130983.3632598958,
+      "2024-11": -16909.454978952737,
+      "2024-12": -201908.95233040873,
+      "2025-01": 339916.9929012912,
+      "2025-02": 874815.4742117403,
+      "2025-03": 176881.79756946454,
+      "2025-04": 38953.02398226899,
+      "2025-05": 440522.0775489402,
+      "2025-06": 100829.1548017897,
+      "2025-07": 373866.96121281764,
+      "2025-08": 115159.89806520214,
+      "2025-09": 15433.871082713347,
+      "2025-10": 486709.66458958806,
+      "2025-11": 760815.3070541997,
+      "2025-12": 734155.5249048198,
+      "2026-01": 1054681.9971908736,
+      "2026-02": 1483787.483293283,
+      "2026-03": 507721.1137165986,
+      "2026-04": 244942.80682142297,
+      "2026-05": 671930.1649559302,
+      "2026-06": 423890.94518522406,
+      "2026-07": 506430.1712974638,
+      "2026-08": 382635.40552416915,
+      "2026-09": 1044995.2903377062
+    },
+    "CROSTON": {
+      "2022-01": 627954.0826850862,
+      "2022-02": 602931.6984165775,
+      "2022-03": 759343.3685749198,
+      "2022-04": 755566.0937174278,
+      "2022-05": 693631.2483456851,
+      "2022-06": 707703.5235111166,
+      "2022-07": 691930.3551600049,
+      "2022-08": 632089.3356440044,
+      "2022-09": 576065.7120796039,
+      "2022-10": 540948.7048716436,
+      "2022-11": 495985.1963844792,
+      "2022-12": 470563.82474603126,
+      "2023-01": 435610.60227142816,
+      "2023-02": 442114.04204428534,
+      "2023-03": 668924.3378398569,
+      "2023-04": 659863.3040558712,
+      "2023-05": 628731.9736502841,
+      "2023-06": 715671.7762852557,
+      "2023-07": 705186.62865673,
+      "2023-08": 711515.865791057,
+      "2023-09": 691001.0792119513,
+      "2023-10": 645164.0712907562,
+      "2023-11": 596913.2641616806,
+      "2023-12": 560296.8877455125,
+      "2024-01": 507308.99897096126,
+      "2024-02": 465199.81107386516,
+      "2024-03": 423648.66996647866,
+      "2024-04": 390460.94296983076,
+      "2024-05": 356912.9386728477,
+      "2024-06": 330935.61480556295,
+      "2024-07": 315962.16332500667,
+      "2024-08": 307040.926992506,
+      "2024-09": 283281.5082932554,
+      "2024-10": 269471.5574639299,
+      "2024-11": 251146.6917175369,
+      "2024-12": 227844.5225457832,
+      "2025-01": 237528.4602912049,
+      "2025-02": 234239.6542620844,
+      "2025-03": 300043.72283587593,
+      "2025-04": 297819.47055228835,
+      "2025-05": 271631.1234970595,
+      "2025-06": 253851.18114735355,
+      "2025-07": 246538.8070326182,
+      "2025-08": 230122.69632935637,
+      "2025-09": 213453.74669642074,
+      "2025-10": 419982.6880267787,
+      "2025-11": 488861.23122410086,
+      "2025-12": 518358.20610169077,
+      "2026-01": 563988.0854915217,
+      "2026-02": 559507.9969423696,
+      "2026-03": 544779.7452481326,
+      "2026-04": 516575.47072331933,
+      "2026-05": 535446.3236509874,
+      "2026-06": 509303.1912858886,
+      "2026-07": 476487.09215729975,
+      "2026-08": 480746.18894156977,
+      "2026-09": 501140.07004741277
+    },
+    "SBA": {
+      "2022-01": 596556.3785508318,
+      "2022-02": 572785.1134957486,
+      "2022-03": 721376.2001461737,
+      "2022-04": 717787.7890315563,
+      "2022-05": 658949.6859284008,
+      "2022-06": 672318.3473355607,
+      "2022-07": 657333.8374020046,
+      "2022-08": 600484.8688618041,
+      "2022-09": 547262.4264756237,
+      "2022-10": 513901.2696280614,
+      "2022-11": 471185.9365652552,
+      "2022-12": 447035.6335087297,
+      "2023-01": 413830.0721578567,
+      "2023-02": 420008.33994207106,
+      "2023-03": 635478.120947864,
+      "2023-04": 626870.1388530777,
+      "2023-05": 597295.3749677698,
+      "2023-06": 679888.1874709929,
+      "2023-07": 669927.2972238936,
+      "2023-08": 675940.0725015041,
+      "2023-09": 656451.0252513537,
+      "2023-10": 612905.8677262184,
+      "2023-11": 567067.6009535965,
+      "2023-12": 532282.0433582369,
+      "2024-01": 481943.54902241315,
+      "2024-02": 441939.8205201719,
+      "2024-03": 402466.2364681547,
+      "2024-04": 370937.8958213392,
+      "2024-05": 339067.2917392053,
+      "2024-06": 314388.83406528475,
+      "2024-07": 300164.0551587563,
+      "2024-08": 291688.8806428807,
+      "2024-09": 269117.43287859263,
+      "2024-10": 255997.97959073336,
+      "2024-11": 238589.35713166004,
+      "2024-12": 216452.29641849402,
+      "2025-01": 225652.03727664464,
+      "2025-02": 222527.67154898017,
+      "2025-03": 285041.53669408214,
+      "2025-04": 282928.4970246739,
+      "2025-05": 258049.5673222065,
+      "2025-06": 241158.62208998587,
+      "2025-07": 234211.8666809873,
+      "2025-08": 218616.56151288855,
+      "2025-09": 202781.0593615997,
+      "2025-10": 398983.55362543976,
+      "2025-11": 464418.1696628958,
+      "2025-12": 492440.2957966062,
+      "2026-01": 535788.6812169456,
+      "2026-02": 531532.5970952511,
+      "2026-03": 517540.75798572594,
+      "2026-04": 490746.69718715333,
+      "2026-05": 508674.00746843795,
+      "2026-06": 483838.03172159416,
+      "2026-07": 452662.73754943477,
+      "2026-08": 456708.87949449127,
+      "2026-09": 476083.0665450421
+    },
+    "TSB": {
+      "2022-01": 627954.0826850862,
+      "2022-02": 602931.6984165775,
+      "2022-03": 759343.3685749198,
+      "2022-04": 755566.0937174278,
+      "2022-05": 693631.2483456851,
+      "2022-06": 707703.5235111166,
+      "2022-07": 691930.3551600049,
+      "2022-08": 632089.3356440044,
+      "2022-09": 576065.7120796039,
+      "2022-10": 540948.7048716436,
+      "2022-11": 495985.1963844792,
+      "2022-12": 470563.82474603126,
+      "2023-01": 435610.60227142816,
+      "2023-02": 442114.04204428534,
+      "2023-03": 668924.3378398569,
+      "2023-04": 659863.3040558712,
+      "2023-05": 628731.9736502841,
+      "2023-06": 715671.7762852557,
+      "2023-07": 705186.62865673,
+      "2023-08": 711515.865791057,
+      "2023-09": 691001.0792119513,
+      "2023-10": 645164.0712907562,
+      "2023-11": 596913.2641616806,
+      "2023-12": 560296.8877455125,
+      "2024-01": 507308.99897096126,
+      "2024-02": 465199.81107386516,
+      "2024-03": 423648.66996647866,
+      "2024-04": 390460.94296983076,
+      "2024-05": 356912.9386728477,
+      "2024-06": 330935.61480556295,
+      "2024-07": 315962.16332500667,
+      "2024-08": 307040.926992506,
+      "2024-09": 283281.5082932554,
+      "2024-10": 269471.5574639299,
+      "2024-11": 251146.6917175369,
+      "2024-12": 227844.5225457832,
+      "2025-01": 237528.4602912049,
+      "2025-02": 234239.6542620844,
+      "2025-03": 300043.72283587593,
+      "2025-04": 297819.47055228835,
+      "2025-05": 271631.1234970595,
+      "2025-06": 253851.18114735355,
+      "2025-07": 246538.8070326182,
+      "2025-08": 230122.69632935637,
+      "2025-09": 213453.74669642074,
+      "2025-10": 419982.6880267787,
+      "2025-11": 488861.23122410086,
+      "2025-12": 518358.20610169077,
+      "2026-01": 563988.0854915217,
+      "2026-02": 559507.9969423696,
+      "2026-03": 544779.7452481326,
+      "2026-04": 516575.47072331933,
+      "2026-05": 535446.3236509874,
+      "2026-06": 509303.1912858886,
+      "2026-07": 476487.09215729975,
+      "2026-08": 480746.18894156977,
+      "2026-09": 501140.07004741277
+    },
+    "PROPHET": {
+      "2022-01": 1880859.8865447557,
+      "2022-02": 631277.5519124452,
+      "2022-03": 986487.5268764406,
+      "2022-04": 1080884.476842441,
+      "2022-05": 892572.5202359286,
+      "2022-06": 67368.16526960814,
+      "2022-07": 3442384.5447427602,
+      "2022-08": 2080738.5954557694,
+      "2022-09": 1458498.779663582,
+      "2022-10": 1374915.7147646411,
+      "2022-11": 1465721.0805892288,
+      "2022-12": 233688.90249002038,
+      "2023-01": 1088725.1687906326,
+      "2023-02": 798857.492279618,
+      "2023-03": 635741.4477549882,
+      "2023-04": 127698.22652767599,
+      "2023-05": 1080679.8542455859,
+      "2023-06": 810994.0210238964,
+      "2023-07": 1000497.6156022454,
+      "2023-08": 736908.1154067467,
+      "2023-09": 969222.9090730699,
+      "2023-10": 938895.7043909284,
+      "2023-11": 1077319.2622302752,
+      "2023-12": 525245.0254301038,
+      "2024-01": 1097449.0474447324,
+      "2024-02": 1458984.48779868,
+      "2024-03": 391602.69117968564,
+      "2024-04": 342400.9537603076,
+      "2024-05": 304302.88119801297,
+      "2024-06": 297612.97292375803,
+      "2024-07": 1097093.8013210057,
+      "2024-08": 895570.8267293691,
+      "2024-09": 549169.5934836547,
+      "2024-10": 170196.70460842614,
+      "2024-11": 54193.47043741323,
+      "2024-12": -227849.14557155594,
+      "2025-01": 669246.64354884,
+      "2025-02": 1355929.4203750882,
+      "2025-03": 213693.3186295843,
+      "2025-04": 48694.8786554994,
+      "2025-05": 395174.8135276793,
+      "2025-06": 180048.06890810464,
+      "2025-07": 602837.578076474,
+      "2025-08": 389708.72556022793,
+      "2025-09": 228597.25103382935,
+      "2025-10": 147743.3833319135,
+      "2025-11": 185207.5021792811,
+      "2025-12": 85729.65273832655,
+      "2026-01": 580483.2918423081,
+      "2026-02": 1111672.736155965,
+      "2026-03": 348234.5571172021,
+      "2026-04": 25137.86889615754,
+      "2026-05": 674550.4028419616,
+      "2026-06": 256922.7029718082,
+      "2026-07": 538963.1997580973,
+      "2026-08": 381703.09407790913,
+      "2026-09": 634254.651684686
+    },
+    "RIDGE": {
+      "2022-01": 3076244.57847351,
+      "2022-02": -1548439.6901193238,
+      "2022-03": 972311.2237314171,
+      "2022-04": 536626.6531872416,
+      "2022-05": 2862702.9457373363,
+      "2022-06": 2803833.7298035803,
+      "2022-07": 2239851.139061214,
+      "2022-08": 3455928.5414341786,
+      "2022-09": 1834017.9734899618,
+      "2022-10": 11726.582962864357,
+      "2022-11": 268431.15838288044,
+      "2022-12": 904341.4623886801,
+      "2023-01": 177153.987030041,
+      "2023-02": 975153.9565062077,
+      "2023-03": 1689801.9213915407,
+      "2023-04": 273751.77944866044,
+      "2023-05": 1539631.177315968,
+      "2023-06": 965591.224835419,
+      "2023-07": -217613.0147885033,
+      "2023-08": 2397466.3688752083,
+      "2023-09": 474043.0696239783,
+      "2023-10": -142191.86612122372,
+      "2023-11": 274145.05929547426,
+      "2023-12": 244319.08148869337,
+      "2024-01": 1002535.089141746,
+      "2024-02": 2061115.1880515143,
+      "2024-03": 308773.2402405012,
+      "2024-04": 147436.48443264866,
+      "2024-05": 980033.8972414562,
+      "2024-06": 314686.081487228,
+      "2024-07": 475996.40448970895,
+      "2024-08": 276182.3150716749,
+      "2024-09": 205325.20134513476,
+      "2024-10": 165512.5227943294,
+      "2024-11": 179587.13764607772,
+      "2024-12": 109424.1905547815,
+      "2025-01": 250925.10397674367,
+      "2025-02": 60890.22787483185,
+      "2025-03": 361507.7631394736,
+      "2025-04": 211252.29819514122,
+      "2025-05": 192823.52319527205,
+      "2025-06": 291307.7988648969,
+      "2025-07": 288539.2680125598,
+      "2025-08": 624474.6846378485,
+      "2025-09": 244671.16906120817,
+      "2025-10": 251749.98387631364,
+      "2025-11": 344925.7415827253,
+      "2025-12": 514321.13296590245,
+      "2026-01": 437558.240526076,
+      "2026-02": 513194.71445323026,
+      "2026-03": 1145441.402930281,
+      "2026-04": 1998767.114760569,
+      "2026-05": 836538.1850659742,
+      "2026-06": 918574.6453692273,
+      "2026-07": 136130.04879927053,
+      "2026-08": 275495.3488838826,
+      "2026-09": 1209249.8657155635
+    },
+    "COMBO": {
+      "2022-01": 630011.5688120421,
+      "2022-02": 552140.0849903773,
+      "2022-03": 940188.8151707372,
+      "2022-04": 883061.0556942666,
+      "2022-05": 674579.3764072066,
+      "2022-06": 736911.292349278,
+      "2022-07": 697211.308153414,
+      "2022-08": 623905.2030816795,
+      "2022-09": 475493.8774794224,
+      "2022-10": 435440.04867513047,
+      "2022-11": 398258.3254965836,
+      "2022-12": 366169.082409797,
+      "2023-01": 274935.56213884946,
+      "2023-02": 331296.3094777693,
+      "2023-03": 727911.2092219221,
+      "2023-04": 688630.7812204298,
+      "2023-05": 659562.1673943975,
+      "2023-06": 783208.9937089768,
+      "2023-07": 785081.542644845,
+      "2023-08": 797552.8759444581,
+      "2023-09": 686523.1158445161,
+      "2023-10": 641465.6789808368,
+      "2023-11": 590685.9290446944,
+      "2023-12": 497625.11232724425,
+      "2024-01": 441676.3778153762,
+      "2024-02": 384450.86080306326,
+      "2024-03": 344277.8801364801,
+      "2024-04": 322858.41485638986,
+      "2024-05": 301480.5546752,
+      "2024-06": 291009.2819422669,
+      "2024-07": 235126.33745211866,
+      "2024-08": 244894.77069459378,
+      "2024-09": 297460.21492215816,
+      "2024-10": 225663.64554227097,
+      "2024-11": 215459.86105704057,
+      "2024-12": 128463.39612516118,
+      "2025-01": 226857.78441714065,
+      "2025-02": 165112.0663784357,
+      "2025-03": 384018.1383790356,
+      "2025-04": 380645.93219541013,
+      "2025-05": 338188.57346435986,
+      "2025-06": 329505.2260545262,
+      "2025-07": 264407.1967692904,
+      "2025-08": 206018.69013646385,
+      "2025-09": 158429.0647976824,
+      "2025-10": 504078.8894352339,
+      "2025-11": 588542.4276436418,
+      "2025-12": 673439.9607142833,
+      "2026-01": 745076.1370854572,
+      "2026-02": 718571.4280591736,
+      "2026-03": 695663.4113523217,
+      "2026-04": 561734.8803731925,
+      "2026-05": 536533.7877887794,
+      "2026-06": 493417.80956846074,
+      "2026-07": 434117.29779956175,
+      "2026-08": 440462.4738222802,
+      "2026-09": 469020.80093763414
+    },
+    "RF": {
+      "2022-01": 2359988.248674721,
+      "2022-02": 1045927.6454856343,
+      "2022-03": 1595145.857711386,
+      "2022-04": 896869.2442594796,
+      "2022-05": 1265426.4469057166,
+      "2022-06": 1376975.446521861,
+      "2022-07": 1934656.596607475,
+      "2022-08": 2277029.0119344676,
+      "2022-09": 1647791.949224449,
+      "2022-10": 959839.123613484,
+      "2022-11": 660985.7703394528,
+      "2022-12": 317533.1500313977,
+      "2023-01": 637771.6029402966,
+      "2023-02": 355077.70691159583,
+      "2023-03": 835207.4730712788,
+      "2023-04": 1128912.0886844872,
+      "2023-05": 704743.6184264106,
+      "2023-06": 742679.1335027153,
+      "2023-07": 787311.5075886376,
+      "2023-08": 711499.9294678674,
+      "2023-09": 683970.4381716329,
+      "2023-10": 389259.21701936424,
+      "2023-11": 459137.9245827538,
+      "2023-12": 296078.15081400046,
+      "2024-01": 1022606.9723915834,
+      "2024-02": 1574826.6716437393,
+      "2024-03": 245386.11488855962,
+      "2024-04": 283109.63865883986,
+      "2024-05": 552143.3618657539,
+      "2024-06": 171705.04471669358,
+      "2024-07": 288670.6369968461,
+      "2024-08": 162878.94864574663,
+      "2024-09": 102884.37822575684,
+      "2024-10": 94287.17010684771,
+      "2024-11": 49366.00191328114,
+      "2024-12": 34209.97985750936,
+      "2025-01": 112163.49851788217,
+      "2025-02": 102982.69199342198,
+      "2025-03": 324832.2091699424,
+      "2025-04": 176482.92237336474,
+      "2025-05": 285178.1488531667,
+      "2025-06": 254353.2110365091,
+      "2025-07": 422089.4805152252,
+      "2025-08": 364392.3036387081,
+      "2025-09": 162743.64121568055,
+      "2025-10": 489282.38580699114,
+      "2025-11": 740142.0638107228,
+      "2025-12": 1220578.5155967826,
+      "2026-01": 1407614.949396079,
+      "2026-02": 1303082.1991672644,
+      "2026-03": 915453.2822980437,
+      "2026-04": 1700455.5086198284,
+      "2026-05": 728362.8295300528,
+      "2026-06": 709306.996465277,
+      "2026-07": 439861.25190646626,
+      "2026-08": 329909.78517606173,
+      "2026-09": 369943.29662172723
+    },
+    "HGB": {
+      "2022-01": 1416009.017706453,
+      "2022-02": 1206506.9840107434,
+      "2022-03": 1607717.1033986986,
+      "2022-04": 1659199.273317165,
+      "2022-05": 1564621.939222646,
+      "2022-06": 1617476.9097044624,
+      "2022-07": 1631329.6181276306,
+      "2022-08": 1257611.66571396,
+      "2022-09": 1009030.8828337739,
+      "2022-10": 869569.6816592991,
+      "2022-11": 745847.678854787,
+      "2022-12": 659442.332751153,
+      "2023-01": 648560.9584398702,
+      "2023-02": 656671.4144139969,
+      "2023-03": 805096.1874947076,
+      "2023-04": 778573.0514222962,
+      "2023-05": 789547.9571218448,
+      "2023-06": 898849.0014260561,
+      "2023-07": 896944.7347968038,
+      "2023-08": 977781.4220636655,
+      "2023-09": 1016933.1352426622,
+      "2023-10": 994103.232880302,
+      "2023-11": 978076.6286899499,
+      "2023-12": 955450.8151240771,
+      "2024-01": 919566.4819457025,
+      "2024-02": 851584.8742218309,
+      "2024-03": 545880.3134178753,
+      "2024-04": 483300.2365728801,
+      "2024-05": 686052.2037751275,
+      "2024-06": 222079.9988185102,
+      "2024-07": 319366.08810025663,
+      "2024-08": 188977.65359737058,
+      "2024-09": 219043.14858897767,
+      "2024-10": 84115.34420262833,
+      "2024-11": 208277.3526829557,
+      "2024-12": 41412.03790698837,
+      "2025-01": 145452.14206177386,
+      "2025-02": 54570.44480000511,
+      "2025-03": 315386.8237954437,
+      "2025-04": 143384.5623149231,
+      "2025-05": 353357.290783528,
+      "2025-06": 403402.26419440674,
+      "2025-07": 295015.06043075403,
+      "2025-08": 340154.61880341574,
+      "2025-09": 235395.3839563072,
+      "2025-10": 138000.07573952846,
+      "2025-11": 434664.9359085322,
+      "2025-12": 896743.7668402313,
+      "2026-01": 336628.1657594394,
+      "2026-02": 849513.6539783766,
+      "2026-03": 1121918.5017758787,
+      "2026-04": 911384.1582773759,
+      "2026-05": 1540692.0496873923,
+      "2026-06": 1328529.0707874035,
+      "2026-07": -96087.69374982308,
+      "2026-08": -20456.43852990921,
+      "2026-09": 579105.4968186518
+    },
+    "XGB": {
+      "2022-01": 5955512.376467235,
+      "2022-02": 1970909.6504845142,
+      "2022-03": 1227317.7967016848,
+      "2022-04": 783617.4534327087,
+      "2022-05": 875826.4894530202,
+      "2022-06": 2680326.4948844723,
+      "2022-07": 1014211.3298822131,
+      "2022-08": 6259462.728243475,
+      "2022-09": 2839408.674482498,
+      "2022-10": 1968732.1739446565,
+      "2022-11": 469517.8916827216,
+      "2022-12": 224050.4495742407,
+      "2023-01": 334626.2758841907,
+      "2023-02": 365298.66981956817,
+      "2023-03": 745637.5129087805,
+      "2023-04": 211265.2796811232,
+      "2023-05": 370755.55313457164,
+      "2023-06": 851069.0059978962,
+      "2023-07": 487166.9462605968,
+      "2023-08": 724591.5281928015,
+      "2023-09": 489913.5791018295,
+      "2023-10": 292922.10136914504,
+      "2023-11": 221770.19423212795,
+      "2023-12": 71242.62329918954,
+      "2024-01": 427675.3866757035,
+      "2024-02": 1596805.0409431043,
+      "2024-03": -25273.29583011035,
+      "2024-04": 59929.978683929454,
+      "2024-05": 170641.99984270544,
+      "2024-06": 120240.33606887885,
+      "2024-07": 144546.60651617826,
+      "2024-08": 73857.31758367598,
+      "2024-09": 72024.16298680683,
+      "2024-10": 79247.34912354469,
+      "2024-11": 26082.480498187986,
+      "2024-12": 11510.95484616837,
+      "2025-01": 75060.8641336155,
+      "2025-02": 41970.33763439079,
+      "2025-03": 425001.3089127234,
+      "2025-04": 269788.46417620004,
+      "2025-05": 234297.4828235042,
+      "2025-06": 130764.89470905306,
+      "2025-07": 182729.01927235944,
+      "2025-08": 260911.82349689765,
+      "2025-09": 242908.99295454862,
+      "2025-10": 434889.7454812229,
+      "2025-11": 563800.0873119832,
+      "2025-12": 840939.9743507821,
+      "2026-01": 1052557.1826252087,
+      "2026-02": 517036.5462863785,
+      "2026-03": 341358.7370264424,
+      "2026-04": 751541.1031544834,
+      "2026-05": 147256.02824251057,
+      "2026-06": 1063359.39771502,
+      "2026-07": 488485.5324193235,
+      "2026-08": 288207.77271532314,
+      "2026-09": 1016579.5649724602
+    },
+    "LGBM": {
+      "2022-01": 2425978.295088891,
+      "2022-02": -688871.7441320177,
+      "2022-03": 1867120.5261675548,
+      "2022-04": -238484.392122181,
+      "2022-05": -1121077.5062246108,
+      "2022-06": -324567.9503911079,
+      "2022-07": 176613.64898701422,
+      "2022-08": 4824460.091600558,
+      "2022-09": 3395430.362811184,
+      "2022-10": -601815.0673155794,
+      "2022-11": 1287338.3528202123,
+      "2022-12": 819255.6350508097,
+      "2023-01": 1680456.6265852998,
+      "2023-02": 1159839.6600049105,
+      "2023-03": 1885023.545763513,
+      "2023-04": 2502924.6113890535,
+      "2023-05": 409698.27775821235,
+      "2023-06": 393802.5088495531,
+      "2023-07": 1343307.7757315782,
+      "2023-08": 5168.328752937343,
+      "2023-09": 444103.12699940376,
+      "2023-10": 654648.8169742308,
+      "2023-11": 610559.8930372507,
+      "2023-12": 390596.75315323554,
+      "2024-01": 822585.9752115555,
+      "2024-02": 1399920.6639384625,
+      "2024-03": -488304.4403506839,
+      "2024-04": 8709.593742784142,
+      "2024-05": 397389.3608770109,
+      "2024-06": 399655.227500695,
+      "2024-07": 574669.2227476194,
+      "2024-08": 23460.428588094852,
+      "2024-09": 23441.67410306916,
+      "2024-10": 82106.37866478346,
+      "2024-11": 3629.6440115698824,
+      "2024-12": -9274.557829601303,
+      "2025-01": 144247.999624522,
+      "2025-02": 95994.74188758017,
+      "2025-03": 352451.12819921126,
+      "2025-04": -44750.741167390166,
+      "2025-05": 527745.5894556307,
+      "2025-06": 182964.77129680951,
+      "2025-07": 487521.4894426818,
+      "2025-08": 816928.1813301031,
+      "2025-09": 103417.37479837706,
+      "2025-10": 26736.207998810678,
+      "2025-11": 279046.1232697529,
+      "2025-12": 1406610.344899298,
+      "2026-01": 1692828.6879002685,
+      "2026-02": 1408280.787880151,
+      "2026-03": 124465.5410814844,
+      "2026-04": 1227354.1453149656,
+      "2026-05": 303656.61154996435,
+      "2026-06": 689513.6887119607,
+      "2026-07": 124000.11112977585,
+      "2026-08": 299151.7281945171,
+      "2026-09": 295545.14896540955
+    },
+    "SES_FIXED": {
+      "2022-01": 633907.0603809734,
+      "2022-02": 557054.0142666814,
+      "2022-03": 1040052.3299866768,
+      "2022-04": 944507.8169906737,
+      "2022-05": 702020.7638934716,
+      "2022-06": 741720.73472543,
+      "2022-07": 684196.0663078009,
+      "2022-08": 506993.2944154606,
+      "2022-09": 376451.2360908224,
+      "2022-10": 330984.5572635756,
+      "2022-11": 259083.27608450293,
+      "2022-12": 253889.73725915205,
+      "2023-01": 214032.29608140644,
+      "2023-02": 300016.1072569845,
+      "2023-03": 1023076.3750798891,
+      "2023-04": 889647.6625559223,
+      "2023-05": 727318.3637891456,
+      "2023-06": 958561.8546524019,
+      "2023-07": 854239.3882566813,
+      "2023-08": 828511.2717796768,
+      "2023-09": 731868.2902457737,
+      "2023-10": 582097.1031720416,
+      "2023-11": 456264.7722204291,
+      "2023-12": 388610.1905543003,
+      "2024-01": 281152.5333880102,
+      "2024-02": 222671.90937160715,
+      "2024-03": 170776.856560125,
+      "2024-04": 147075.2195920875,
+      "2024-05": 119446.92371446124,
+      "2024-06": 112754.75660012287,
+      "2024-07": 133288.65962008602,
+      "2024-08": 161327.00173406018,
+      "2024-09": 133762.92321384212,
+      "2024-10": 137188.64624968948,
+      "2024-11": 121898.92237478263,
+      "2024-12": 90766.74566234784,
+      "2025-01": 160941.8919636435,
+      "2025-02": 174051.44437455042,
+      "2025-03": 389520.11306218524,
+      "2025-04": 356004.4391435296,
+      "2025-05": 259983.90740047072,
+      "2025-06": 210138.2451803295,
+      "2025-07": 201315.00362623064,
+      "2025-08": 165633.81253836144,
+      "2025-09": 134973.628776853,
+      "2025-10": 778104.488143797,
+      "2025-11": 877303.577700658,
+      "2025-12": 849261.7983904605,
+      "2026-01": 886880.3588733224,
+      "2026-02": 776572.4112113257,
+      "2026-03": 667268.3318479279,
+      "2026-04": 545908.9322935495,
+      "2026-05": 593721.4526054846,
+      "2026-06": 497809.5168238392,
+      "2026-07": 402809.3217766874,
+      "2026-08": 437689.94324368116,
+      "2026-09": 511788.4602705768
+    },
+    "CALENDAR_SARIMAX": {
+      "2022-01": 1562495.820124228,
+      "2022-02": -187131.66895058137,
+      "2022-03": 560278.2716981265,
+      "2022-04": 892784.2131942555,
+      "2022-05": 502283.84062725666,
+      "2022-06": 468242.86877217185,
+      "2022-07": 2848472.235472723,
+      "2022-08": 1891609.9408518816,
+      "2022-09": 321586.31948273315,
+      "2022-10": -20883.39110205585,
+      "2022-11": 113159.08603595078,
+      "2022-12": -372823.35359976685,
+      "2023-01": 854805.6148471669,
+      "2023-02": 662469.6517251467,
+      "2023-03": 818817.4155361468,
+      "2023-04": 242029.95705368058,
+      "2023-05": 898193.4394017949,
+      "2023-06": 816029.2231122162,
+      "2023-07": 938728.1633691301,
+      "2023-08": 800531.2723182789,
+      "2023-09": 546020.4058327342,
+      "2023-10": 454257.4006493236,
+      "2023-11": 368944.4392747517,
+      "2023-12": -60915.77165863871,
+      "2024-01": 661828.6283432806,
+      "2024-02": 2186140.2310606893,
+      "2024-03": -337566.41254384123,
+      "2024-04": -314065.431377186,
+      "2024-05": 392232.16396224336,
+      "2024-06": -145316.09937272547,
+      "2024-07": 506989.8834637976,
+      "2024-08": 216533.29656106792,
+      "2024-09": -16672.23212705419,
+      "2024-10": -139030.27191063,
+      "2024-11": -35340.20905432861,
+      "2024-12": -279554.13941091,
+      "2025-01": 520951.7972361563,
+      "2025-02": 834339.0740510452,
+      "2025-03": 153067.602395323,
+      "2025-04": -21618.197353663894,
+      "2025-05": 414278.6720729017,
+      "2025-06": 70321.26181926717,
+      "2025-07": 496505.6043326351,
+      "2025-08": 226945.50927923527,
+      "2025-09": 17620.47627459283,
+      "2025-10": 487571.9813998519,
+      "2025-11": 704175.6413880805,
+      "2025-12": 709287.1351976771,
+      "2026-01": 1088527.810742286,
+      "2026-02": 1499707.7787821288,
+      "2026-03": 487739.7364801879,
+      "2026-04": 222246.3132751526,
+      "2026-05": 617594.593387316,
+      "2026-06": 455205.8877190401,
+      "2026-07": 550053.4196461012,
+      "2026-08": 339907.0103944971,
+      "2026-09": 988104.4948443342
+    },
+    "CALENDAR_SARIMA_CONTROL": {
+      "2022-01": 1580813.4424911044,
+      "2022-02": -313448.4286093449,
+      "2022-03": 509738.1639010378,
+      "2022-04": 628773.056249156,
+      "2022-05": 634924.4553471584,
+      "2022-06": 490378.2295446842,
+      "2022-07": 2730512.353410448,
+      "2022-08": 1397067.1966972384,
+      "2022-09": 395676.4849223919,
+      "2022-10": 77086.97640982822,
+      "2022-11": 58319.85764850408,
+      "2022-12": -240137.36372195033,
+      "2023-01": 793183.9509020274,
+      "2023-02": 653845.8338227385,
+      "2023-03": 812808.1997696243,
+      "2023-04": 309821.6217394015,
+      "2023-05": 816127.3962955852,
+      "2023-06": 831364.2047996585,
+      "2023-07": 954583.2492887791,
+      "2023-08": 727483.7863491625,
+      "2023-09": 636292.4956631069,
+      "2023-10": 343026.3189792912,
+      "2023-11": 377052.27289633435,
+      "2023-12": 75686.03696774541,
+      "2024-01": 518820.4591329008,
+      "2024-02": 2160354.598234659,
+      "2024-03": -248534.88467068286,
+      "2024-04": -338682.0403330012,
+      "2024-05": 368094.0757242365,
+      "2024-06": -89612.73184373444,
+      "2024-07": 495179.57013449684,
+      "2024-08": 216123.51572370817,
+      "2024-09": -16638.63429480586,
+      "2024-10": -135578.8745943522,
+      "2024-11": -30368.172082900866,
+      "2024-12": -278619.0237648086,
+      "2025-01": 519499.22704289237,
+      "2025-02": 832236.3340917504,
+      "2025-03": 144542.59327752554,
+      "2025-04": -13052.571467548953,
+      "2025-05": 414901.6934095596,
+      "2025-06": 65689.3791825751,
+      "2025-07": 508041.3422851793,
+      "2025-08": 202836.53501672877,
+      "2025-09": 26744.892662276357,
+      "2025-10": 461747.56233238673,
+      "2025-11": 754651.2351526412,
+      "2025-12": 663819.701897349,
+      "2026-01": 1112626.3367526429,
+      "2026-02": 1502122.6369601202,
+      "2026-03": 476246.646291764,
+      "2026-04": 206360.9769697346,
+      "2026-05": 674397.7540923611,
+      "2026-06": 404929.3129161049,
+      "2026-07": 540620.0503296598,
+      "2026-08": 398346.64211734757,
+      "2026-09": 924534.6777145718
+    },
+    "STL_MEAN6": {
+      "2022-01": 1996063.733492217,
+      "2022-02": 456883.13069954433,
+      "2022-03": 452542.5294139437,
+      "2022-04": 569334.8466377801,
+      "2022-05": 568375.1240991061,
+      "2022-06": 535617.8687069191,
+      "2022-07": 2712763.539420084,
+      "2022-08": 1774114.7188977508,
+      "2022-09": 1247399.9416661637,
+      "2022-10": 1052555.4912905092,
+      "2022-11": 295501.7311711713,
+      "2022-12": 154146.22645883792,
+      "2023-01": 547863.8019078522,
+      "2023-02": 2345422.234181202,
+      "2023-03": 880709.2693623627,
+      "2023-04": 266903.28967801493,
+      "2023-05": 979800.4567253628,
+      "2023-06": 728255.0458912608,
+      "2023-07": 253560.86877070117,
+      "2023-08": 249587.64072581625,
+      "2023-09": 414041.73816817295,
+      "2023-10": 266039.18668173923,
+      "2023-11": 412173.79055275326,
+      "2023-12": 278474.31401523895,
+      "2024-01": 624177.352698539,
+      "2024-02": 2852209.939317164,
+      "2024-03": 109892.79024297596,
+      "2024-04": -140845.1691215558,
+      "2024-05": 942290.2346808466,
+      "2024-06": 11002.574227662364,
+      "2024-07": 29675.465298940253,
+      "2024-08": -262751.0839038936,
+      "2024-09": 41322.86799626413,
+      "2024-10": -103910.69297469186,
+      "2024-11": 27313.095740677672,
+      "2024-12": -171947.09345857706,
+      "2025-01": 79043.13379462028,
+      "2025-02": 3445831.5733292624,
+      "2025-03": 118041.73001690971,
+      "2025-04": 93737.15343424352,
+      "2025-05": 127134.52225571123,
+      "2025-06": 325238.3097218092,
+      "2025-07": 218742.95982156304,
+      "2025-08": 89959.26935508882,
+      "2025-09": 97441.51682440512,
+      "2025-10": 90991.1724327165,
+      "2025-11": 129141.88353386108,
+      "2025-12": 309837.1534645466,
+      "2026-01": 349204.80472714815,
+      "2026-02": 1158820.3108358912,
+      "2026-03": 586542.677946439,
+      "2026-04": 366748.38097661466,
+      "2026-05": 486690.10699602327,
+      "2026-06": 550349.5237847888,
+      "2026-07": 429676.2840421871,
+      "2026-08": 369577.39685572725,
+      "2026-09": 2582684.141848789
+    },
+    "BOX_0.25": {
+      "2022-01": 757193.4563722918,
+      "2022-02": 548795.1904706781,
+      "2022-03": 595915.8266878881,
+      "2022-04": 558873.4513339604,
+      "2022-05": 425680.95361506945,
+      "2022-06": 431032.10645153804,
+      "2022-07": 628989.966188962,
+      "2022-08": 527089.5954222002,
+      "2022-09": 293650.83675521816,
+      "2022-10": 236417.0809500683,
+      "2022-11": 223619.3240089545,
+      "2022-12": 173340.6024301202,
+      "2023-01": 129619.9256972199,
+      "2023-02": 176374.58197053196,
+      "2023-03": 361880.27001299476,
+      "2023-04": 422390.4359025669,
+      "2023-05": 504101.404425465,
+      "2023-06": 686159.1999126172,
+      "2023-07": 846425.5058333878,
+      "2023-08": 903785.8764883013,
+      "2023-09": 661290.1276206458,
+      "2023-10": 578665.8437739465,
+      "2023-11": 521920.87050254416,
+      "2023-12": 372223.15945179964,
+      "2024-01": 244730.62450151288,
+      "2024-02": 165286.10322368104,
+      "2024-03": 109854.58306079211,
+      "2024-04": 92639.79887210604,
+      "2024-05": 76874.18033165376,
+      "2024-06": 64569.66980882705,
+      "2024-07": 87080.2826895218,
+      "2024-08": 104029.72877905681,
+      "2024-09": 109155.08833147658,
+      "2024-10": 117871.25656413296,
+      "2024-11": 125795.26827188037,
+      "2024-12": 100937.04355910275,
+      "2025-01": 113730.91084537689,
+      "2025-02": 111466.60078638207,
+      "2025-03": 183207.4521115172,
+      "2025-04": 204363.15921213446,
+      "2025-05": 183624.37651369616,
+      "2025-06": 221074.01241023006,
+      "2025-07": 199783.869534911,
+      "2025-08": 173884.88355065408,
+      "2025-09": 103654.0762052145,
+      "2025-10": 179809.66580643365,
+      "2025-11": 315803.19444687746,
+      "2025-12": 439507.95485061774,
+      "2026-01": 575936.9519171162,
+      "2026-02": 726843.4140886691,
+      "2026-03": 897183.247252411,
+      "2026-04": 621219.6778045056,
+      "2026-05": 571589.183881931,
+      "2026-06": 482098.4378437957,
+      "2026-07": 363358.6796616966,
+      "2026-08": 363344.7602984069,
+      "2026-09": 398353.166316368
+    },
+    "BOX_0.50": {
+      "2022-01": 884667.5640092205,
+      "2022-02": 634037.3897682534,
+      "2022-03": 701904.407185349,
+      "2022-04": 657472.9754918452,
+      "2022-05": 521732.2773700023,
+      "2022-06": 528676.7359548275,
+      "2022-07": 683446.1075404979,
+      "2022-08": 601002.4844537324,
+      "2022-09": 330131.7342818171,
+      "2022-10": 262178.8137997354,
+      "2022-11": 250885.56215322917,
+      "2022-12": 185413.70598731702,
+      "2023-01": 133209.98770872186,
+      "2023-02": 186570.53166512455,
+      "2023-03": 437769.265228618,
+      "2023-04": 503174.11495373986,
+      "2023-05": 573625.9308962533,
+      "2023-06": 773392.5472144391,
+      "2023-07": 905738.7134874441,
+      "2023-08": 960166.4407259382,
+      "2023-09": 679142.6501500872,
+      "2023-10": 604883.5172672656,
+      "2023-11": 557356.9522773506,
+      "2023-12": 387664.64772548084,
+      "2024-01": 271896.3570358305,
+      "2024-02": 180004.90530237363,
+      "2024-03": 117526.99877679408,
+      "2024-04": 97922.28979506245,
+      "2024-05": 81104.01251399289,
+      "2024-06": 65880.7271298613,
+      "2024-07": 89132.51341017395,
+      "2024-08": 108225.55267823064,
+      "2024-09": 112725.5647281599,
+      "2024-10": 121634.38536186866,
+      "2024-11": 128608.85316307023,
+      "2024-12": 108315.72732435135,
+      "2025-01": 124704.85422436985,
+      "2025-02": 121917.81634865917,
+      "2025-03": 214073.14257396752,
+      "2025-04": 237189.01186778815,
+      "2025-05": 220595.2071517582,
+      "2025-06": 248293.64269174254,
+      "2025-07": 224842.62921845246,
+      "2025-08": 199466.090454939,
+      "2025-09": 109665.97113095668,
+      "2025-10": 244931.50739265123,
+      "2025-11": 408075.2313539404,
+      "2025-12": 540682.9221199547,
+      "2026-01": 687239.7167717011,
+      "2026-02": 812259.5713659185,
+      "2026-03": 933708.329199513,
+      "2026-04": 640198.196779457,
+      "2026-05": 584606.6546669063,
+      "2026-06": 496014.215666829,
+      "2026-07": 372925.4729192539,
+      "2026-08": 372910.0559121674,
+      "2026-09": 411605.8167517761
+    },
+    "BOX_0.75": {
+      "2022-01": 980345.8891366186,
+      "2022-02": 700038.4212959644,
+      "2022-03": 789565.9734968591,
+      "2022-04": 740958.9939347676,
+      "2022-05": 613999.6370341696,
+      "2022-06": 622055.5789813919,
+      "2022-07": 739904.6278524089,
+      "2022-08": 676167.2328508374,
+      "2022-09": 366574.7674071499,
+      "2022-10": 289874.4554582328,
+      "2022-11": 280438.43891623284,
+      "2022-12": 198455.23481662452,
+      "2023-01": 136927.0282994555,
+      "2023-02": 197362.05891562736,
+      "2023-03": 534394.7481705901,
+      "2023-04": 599284.9570032483,
+      "2023-05": 656149.5666526918,
+      "2023-06": 865422.274129577,
+      "2023-07": 971067.525420877,
+      "2023-08": 1021149.4851304606,
+      "2023-09": 698211.1126496918,
+      "2023-10": 632350.9220255719,
+      "2023-11": 593518.9969620581,
+      "2023-12": 403213.2430472891,
+      "2024-01": 297658.431248738,
+      "2024-02": 194346.98929291294,
+      "2024-03": 124982.38871216481,
+      "2024-04": 103263.99148338193,
+      "2024-05": 85705.03431294706,
+      "2024-06": 67149.31954723843,
+      "2024-07": 91275.15865790329,
+      "2024-08": 112543.1039911453,
+      "2024-09": 116425.99325740658,
+      "2024-10": 125396.62794937383,
+      "2024-11": 131459.27045256316,
+      "2024-12": 115056.62374283826,
+      "2025-01": 135191.6954358818,
+      "2025-02": 131922.51819236838,
+      "2025-03": 246055.665505862,
+      "2025-04": 269399.78815712896,
+      "2025-05": 257209.67654290007,
+      "2025-06": 276395.7856182425,
+      "2025-07": 252031.4419423761,
+      "2025-08": 228618.6520480741,
+      "2025-09": 115931.020770525,
+      "2025-10": 338741.04215379426,
+      "2025-11": 517729.93099592446,
+      "2025-12": 646436.5310797918,
+      "2026-01": 790338.4679268431,
+      "2026-02": 887702.2686580754,
+      "2026-03": 972379.6573594349,
+      "2026-04": 658813.8429066048,
+      "2026-05": 597316.6210930542,
+      "2026-06": 510253.16771098593,
+      "2026-07": 382642.32009420625,
+      "2026-08": 382625.4658618627,
+      "2026-09": 424819.4072432251
+    },
+    "MEAN6_LOG": {
+      "2022-01": 1770419.9187170314,
+      "2022-02": 1266042.8037445084,
+      "2022-03": 1394704.0902578225,
+      "2022-04": 1285755.168749457,
+      "2022-05": 916327.4051639586,
+      "2022-06": 922544.7575687398,
+      "2022-07": 1566477.7892524407,
+      "2022-08": 1211155.4073938113,
+      "2022-09": 647263.3447663467,
+      "2022-10": 525177.7727212384,
+      "2022-11": 492925.4496976911,
+      "2022-12": 408532.2645849552,
+      "2023-01": 319100.71450397774,
+      "2023-02": 372124.523004549,
+      "2023-03": 865494.073810479,
+      "2023-04": 1034220.8820414983,
+      "2023-05": 1283886.8348924087,
+      "2023-06": 1777312.0213629643,
+      "2023-07": 2350843.9774878784,
+      "2023-08": 2095574.3897978219,
+      "2023-09": 1384890.4267569247,
+      "2023-10": 1104868.447457077,
+      "2023-11": 938814.1244451308,
+      "2023-12": 673365.0911143001,
+      "2024-01": 408930.8253738809,
+      "2024-02": 282505.2202312737,
+      "2024-03": 172459.65279088778,
+      "2024-04": 145389.77026347554,
+      "2024-05": 122326.17950578267,
+      "2024-06": 102754.95814354898,
+      "2024-07": 142675.60025629224,
+      "2024-08": 178050.98797471458,
+      "2024-09": 190635.569914365,
+      "2024-10": 208183.41268709017,
+      "2024-11": 226074.49474227635,
+      "2024-12": 166773.7017113768,
+      "2025-01": 195526.10454638334,
+      "2025-02": 183935.891826332,
+      "2025-03": 234054.8722592216,
+      "2025-04": 260138.88728257568,
+      "2025-05": 220096.68618879648,
+      "2025-06": 267364.96524684184,
+      "2025-07": 241883.76570034472,
+      "2025-08": 204656.00506816962,
+      "2025-09": 130999.2385588845,
+      "2025-10": 318780.9408922206,
+      "2025-11": 643363.6034416994,
+      "2025-12": 956039.1610711672,
+      "2026-01": 1318168.019205995,
+      "2026-02": 1810451.1159306234,
+      "2026-03": 2484771.7729031867,
+      "2026-04": 1718606.5070422913,
+      "2026-05": 1606421.7411320526,
+      "2026-06": 1331905.4946353042,
+      "2026-07": 969588.3737166821,
+      "2026-08": 951891.2426589048,
+      "2026-09": 1055789.019897107
+    },
+    "MEAN6_DEFL": {
+      "2022-01": 1068132.6859049445,
+      "2022-02": 765456.9933277493,
+      "2022-03": 875804.4604071898,
+      "2022-04": 819938.3992760774,
+      "2022-05": 703834.954901811,
+      "2022-06": 710226.5277273434,
+      "2022-07": 798375.4196691288,
+      "2022-08": 750832.0117338387,
+      "2022-09": 402246.91896748677,
+      "2022-10": 321939.0184275605,
+      "2022-11": 317933.9292864535,
+      "2022-12": 215715.38363253782,
+      "2023-01": 143648.05014462414,
+      "2023-02": 211182.02704924112,
+      "2023-03": 650826.9239909336,
+      "2023-04": 711201.2006228878,
+      "2023-05": 753713.1385280713,
+      "2023-06": 962163.7041834025,
+      "2023-07": 1044225.2206764555,
+      "2023-08": 1088455.3151495592,
+      "2023-09": 720222.1289322723,
+      "2023-10": 662311.7361925978,
+      "2023-11": 627800.5554938645,
+      "2023-12": 415024.7659519191,
+      "2024-01": 319190.1095689443,
+      "2024-02": 206634.4252572483,
+      "2024-03": 131849.10252903917,
+      "2024-04": 108689.91421235821,
+      "2024-05": 90839.11471445013,
+      "2024-06": 68441.3526051483,
+      "2024-07": 93554.80323942598,
+      "2024-08": 116928.54441934997,
+      "2024-09": 120219.26134916962,
+      "2024-10": 129116.70666666667,
+      "2024-11": 134323.70666666667,
+      "2024-12": 121154.59000000003,
+      "2025-01": 145068.38999999998,
+      "2025-02": 141528.55358209796,
+      "2025-03": 279076.75209680403,
+      "2025-04": 302021.55094666086,
+      "2025-05": 293447.72594566405,
+      "2025-06": 306181.16557939316,
+      "2025-07": 281858.6050070939,
+      "2025-08": 261044.11213049272,
+      "2025-09": 122402.22777874324,
+      "2025-10": 455820.91964714456,
+      "2025-11": 634863.5318320985,
+      "2025-12": 750446.4256867066,
+      "2026-01": 882741.3084944534,
+      "2026-02": 955521.2074128786,
+      "2026-03": 1013643.0259678694,
+      "2026-04": 677077.177469604,
+      "2026-05": 609653.61,
+      "2026-06": 524684.28,
+      "2026-07": 392431.81333333335,
+      "2026-08": 392413.62333333335,
+      "2026-09": 437823.54333333333
+    },
+    "MEAN6_CAP": {
+      "2022-01": 762207.5415573333,
+      "2022-02": 659653.6732800001,
+      "2022-03": 688738.543094,
+      "2022-04": 649427.5763173333,
+      "2022-05": 537041.4229840001,
+      "2022-06": 574580.9779496667,
+      "2022-07": 711663.2531590001,
+      "2022-08": 664294.9064923334,
+      "2022-09": 401247.89333333337,
+      "2022-10": 318468.73,
+      "2022-11": 310984.7266666666,
+      "2022-12": 212220.97333333336,
+      "2023-01": 140730.93333333332,
+      "2023-02": 208585.07333333333,
+      "2023-03": 431105.55221999995,
+      "2023-04": 584141.3618053333,
+      "2023-05": 627014.0918053334,
+      "2023-06": 889391.5376066664,
+      "2023-07": 967786.2126973332,
+      "2023-08": 973301.6819013333,
+      "2023-09": 718443.5499999999,
+      "2023-10": 660829.7166666667,
+      "2023-11": 629847.3833333333,
+      "2023-12": 418617.3,
+      "2024-01": 321883.5833333333,
+      "2024-02": 208173.27000000002,
+      "2024-03": 132060.00333333333,
+      "2024-04": 108583.40333333334,
+      "2024-05": 90637.55333333334,
+      "2024-06": 68369.25333333334,
+      "2024-07": 93499.77,
+      "2024-08": 116921.88333333335,
+      "2024-09": 120214.93999999999,
+      "2024-10": 129116.70666666667,
+      "2024-11": 134323.70666666667,
+      "2024-12": 121154.59000000001,
+      "2025-01": 145068.38999999998,
+      "2025-02": 141383.49000000002,
+      "2025-03": 256566.14502066668,
+      "2025-04": 269381.03393266664,
+      "2025-05": 249412.42226566665,
+      "2025-06": 242286.27930233334,
+      "2025-07": 215461.11762499998,
+      "2025-08": 182993.34372666664,
+      "2025-09": 122351.20666666667,
+      "2025-10": 138154.72931,
+      "2025-11": 194269.11862,
+      "2025-12": 240734.22459666667,
+      "2026-01": 309159.16490666673,
+      "2026-02": 513372.4710840001,
+      "2026-03": 615465.7476933334,
+      "2026-04": 576765.9283086667,
+      "2026-05": 586781.008944,
+      "2026-06": 524684.2799999999,
+      "2026-07": 392431.8133333333,
+      "2026-08": 392413.6233333333,
+      "2026-09": 437823.5433333333
+    },
+    "MEAN6_WDAY": {
+      "2022-01": 1012001.5115250329,
+      "2022-02": 691702.8382489491,
+      "2022-03": 950235.1191378066,
+      "2022-04": 814750.2374440053,
+      "2022-05": 735809.9928778468,
+      "2022-06": 744425.1528778468,
+      "2022-07": 794929.3311462451,
+      "2022-08": 818757.2687157287,
+      "2022-09": 397321.7619599724,
+      "2022-10": 305236.3089064558,
+      "2022-11": 311930.9867908902,
+      "2022-12": 213167.23345755693,
+      "2023-01": 141677.19345755692,
+      "2023-02": 189808.28178681227,
+      "2023-03": 725762.2657215007,
+      "2023-04": 680836.1485852312,
+      "2023-05": 833098.6283333332,
+      "2023-06": 995414.0210144928,
+      "2023-07": 1028088.8586956521,
+      "2023-08": 1179046.3975468976,
+      "2023-09": 679288.6488471673,
+      "2023-10": 660058.8529675638,
+      "2023-11": 623267.3529675639,
+      "2023-12": 403670.8621212121,
+      "2024-01": 341237.38834776334,
+      "2024-02": 196604.73515810276,
+      "2024-03": 127830.13515810277,
+      "2024-04": 109322.75111801241,
+      "2024-05": 95530.39662337661,
+      "2024-06": 62186.082044042916,
+      "2024-07": 100691.71312049062,
+      "2024-08": 118717.57312974466,
+      "2024-09": 116088.26480566533,
+      "2024-10": 136893.84399350648,
+      "2024-11": 129363.9461956522,
+      "2024-12": 123202.7775189786,
+      "2025-01": 150646.40278499277,
+      "2025-02": 127792.61111738502,
+      "2025-03": 279282.9561732543,
+      "2025-04": 315737.8778957902,
+      "2025-05": 307981.53151897865,
+      "2025-06": 305889.30811660085,
+      "2025-07": 311437.8428506493,
+      "2025-08": 265751.09782015806,
+      "2025-09": 125896.82109730851,
+      "2025-10": 477963.39344155847,
+      "2025-11": 570866.5255223038,
+      "2025-12": 790381.3126385281,
+      "2026-01": 879841.4244285715,
+      "2026-02": 866581.7705608883,
+      "2026-03": 1017738.9808550727,
+      "2026-04": 681737.9541884058,
+      "2026-05": 594228.5546106719,
+      "2026-06": 526666.6950048308,
+      "2026-07": 419725.9129595959,
+      "2026-08": 379620.18341370224,
+      "2026-09": 441670.83827467216
+    },
+    "MEAN6_DEFL_WDAY": {
+      "2022-01": 1025641.4760793558,
+      "2022-02": 704413.6457933334,
+      "2022-03": 963285.5220716773,
+      "2022-04": 821203.7677881179,
+      "2022-05": 738676.5292907014,
+      "2022-06": 745068.1021162339,
+      "2022-07": 795489.2941487073,
+      "2022-08": 819177.1721066538,
+      "2022-09": 398311.5867285185,
+      "2022-10": 308565.31197122636,
+      "2022-11": 318886.7592382165,
+      "2022-12": 216668.50817884313,
+      "2023-01": 144614.99455071427,
+      "2023-02": 192161.46570192653,
+      "2023-03": 728405.6851666463,
+      "2023-04": 684654.5391053407,
+      "2023-05": 837094.6241847557,
+      "2023-06": 998293.7569045175,
+      "2023-07": 1031270.4373594037,
+      "2023-08": 1182110.493268557,
+      "2023-09": 680972.3244759687,
+      "2023-10": 661539.0381071994,
+      "2023-11": 621237.42031518,
+      "2023-12": 400208.6928316173,
+      "2024-01": 338385.41530985903,
+      "2024-02": 195155.38879730567,
+      "2024-03": 127613.26484193938,
+      "2024-04": 109428.08016931837,
+      "2024-05": 95740.10237138778,
+      "2024-06": 62250.7420417624,
+      "2024-07": 100747.38074906102,
+      "2024-08": 118724.5514103335,
+      "2024-09": 116092.586154835,
+      "2024-10": 136893.84399350648,
+      "2024-11": 129363.94619565218,
+      "2024-12": 123202.77751897862,
+      "2025-01": 150646.4027849928,
+      "2025-02": 127925.3123143085,
+      "2025-03": 279810.4240213462,
+      "2025-04": 317175.0150203322,
+      "2025-05": 309227.27325568226,
+      "2025-06": 307194.91388780565,
+      "2025-07": 312531.8670216976,
+      "2025-08": 266331.27894433396,
+      "2025-09": 125948.8929382679,
+      "2025-10": 477940.6131466279,
+      "2025-11": 571063.0557079657,
+      "2025-12": 791210.1633436398,
+      "2026-01": 880606.2556911279,
+      "2026-02": 867258.2156957035,
+      "2026-03": 1018472.3553387562,
+      "2026-04": 681906.5068404906,
+      "2026-05": 594228.5546106719,
+      "2026-06": 526666.695004831,
+      "2026-07": 419725.91295959597,
+      "2026-08": 379620.18341370224,
+      "2026-09": 441670.8382746722
+    },
+    "THETA_LOG": {
+      "2022-01": 702883.6859836803,
+      "2022-02": 825046.7220838321,
+      "2022-03": 1634725.9634653975,
+      "2022-04": 1784614.4246066457,
+      "2022-05": 1133585.3233651572,
+      "2022-06": 1413363.6559059331,
+      "2022-07": 1455470.0140224413,
+      "2022-08": 905479.6966468995,
+      "2022-09": 540968.0437462389,
+      "2022-10": 544451.7879891347,
+      "2022-11": 418230.40060945426,
+      "2022-12": 481829.2822573913,
+      "2023-01": 421605.70917398954,
+      "2023-02": 516390.5621821896,
+      "2023-03": 1338250.715386615,
+      "2023-04": 1498292.044523717,
+      "2023-05": 1329020.1998970653,
+      "2023-06": 1963417.8143150338,
+      "2023-07": 1963608.3714338269,
+      "2023-08": 1732054.4744776853,
+      "2023-09": 1397823.1516243396,
+      "2023-10": 981650.5747545743,
+      "2023-11": 689986.9429029155,
+      "2023-12": 591432.9894840773,
+      "2024-01": 257862.18320361458,
+      "2024-02": 209490.316338337,
+      "2024-03": 134728.5614458365,
+      "2024-04": 141694.95326584874,
+      "2024-05": 119820.74805159355,
+      "2024-06": 131005.34072876972,
+      "2024-07": 182273.4461919731,
+      "2024-08": 254137.52948800777,
+      "2024-09": 196633.5972597412,
+      "2024-10": 220079.7204217143,
+      "2024-11": 195785.10307705222,
+      "2024-12": 100211.01447642672,
+      "2025-01": 197317.63589853412,
+      "2025-02": 235774.7893547575,
+      "2025-03": 390718.84583568736,
+      "2025-04": 406652.79395389254,
+      "2025-05": 198058.42652000205,
+      "2025-06": 162642.3223994038,
+      "2025-07": 184929.45527991233,
+      "2025-08": 154557.00742073124,
+      "2025-09": 126356.53839635754,
+      "2025-10": 571033.8460330976,
+      "2025-11": 1120348.0878577277,
+      "2025-12": 1503014.7788236537,
+      "2026-01": 1954391.0939790355,
+      "2026-02": 1766462.2130422255,
+      "2026-03": 1543855.730130616,
+      "2026-04": 1193600.0259163321,
+      "2026-05": 1445002.037330746,
+      "2026-06": 1163492.8642267662,
+      "2026-07": 841147.0663327605,
+      "2026-08": 996732.6834457631,
+      "2026-09": 1255242.0595176578
+    },
+    "THETA_DEFL": {
+      "2022-01": 451906.6753988109,
+      "2022-02": 418357.63430852693,
+      "2022-03": 1126296.8245105115,
+      "2022-04": 1005791.5426804498,
+      "2022-05": 763354.6002940275,
+      "2022-06": 795466.1815335726,
+      "2022-07": 735296.4509811734,
+      "2022-08": 539701.4901484764,
+      "2022-09": 380665.9688481819,
+      "2022-10": 327647.52527679753,
+      "2022-11": 245826.5315914965,
+      "2022-12": 245904.50068220767,
+      "2023-01": 205826.68193567186,
+      "2023-02": 308310.66935749335,
+      "2023-03": 1116533.2323839134,
+      "2023-04": 881327.675460848,
+      "2023-05": 730123.4582567478,
+      "2023-06": 935142.1470060335,
+      "2023-07": 854841.6827207103,
+      "2023-08": 839852.293029569,
+      "2023-09": 766092.7260310634,
+      "2023-10": 639179.8530363009,
+      "2023-11": 513934.68855491193,
+      "2023-12": 432470.2911943488,
+      "2024-01": 316984.83730198647,
+      "2024-02": 244604.4063655847,
+      "2024-03": 181238.03841381895,
+      "2024-04": 154296.44315099958,
+      "2024-05": 124058.30063570218,
+      "2024-06": 114615.63308770482,
+      "2024-07": 132323.92916479288,
+      "2024-08": 158083.2685545768,
+      "2024-09": 130117.40295286287,
+      "2024-10": 132254.4777306787,
+      "2024-11": 116356.13730779616,
+      "2024-12": 84964.32905284091,
+      "2025-01": 151101.01944020917,
+      "2025-02": 163691.82344603358,
+      "2025-03": 375566.0890931964,
+      "2025-04": 346163.8418960787,
+      "2025-05": 252978.0038318477,
+      "2025-06": 205810.49558476274,
+      "2025-07": 196287.6271490745,
+      "2025-08": 161442.74928782703,
+      "2025-09": 131092.52458921922,
+      "2025-10": 695076.4229502344,
+      "2025-11": 857278.0123328608,
+      "2025-12": 824437.223462822,
+      "2026-01": 876866.7035964925,
+      "2026-02": 769287.2089368844,
+      "2026-03": 669313.2360114267,
+      "2026-04": 554414.4126753603,
+      "2026-05": 598361.2282904603,
+      "2026-06": 505652.09035948204,
+      "2026-07": 413896.050862514,
+      "2026-08": 442934.3344509122,
+      "2026-09": 510806.702963745
+    },
+    "THETA_CAP": {
+      "2022-01": 276340.24968398246,
+      "2022-02": 360868.5023758497,
+      "2022-03": 804974.0030981719,
+      "2022-04": 778944.8568467944,
+      "2022-05": 485723.77025427483,
+      "2022-06": 672403.1752062668,
+      "2022-07": 663045.8702772701,
+      "2022-08": 460522.92917222553,
+      "2022-09": 256563.66478371713,
+      "2022-10": 229663.90254273423,
+      "2022-11": 161884.6837264462,
+      "2022-12": 202455.39575960382,
+      "2023-01": 163036.41477933098,
+      "2023-02": 330065.95241388807,
+      "2023-03": 863577.3316627024,
+      "2023-04": 758678.0043947408,
+      "2023-05": 630375.278097441,
+      "2023-06": 896392.1378950719,
+      "2023-07": 820585.499760675,
+      "2023-08": 807947.1838254065,
+      "2023-09": 717478.0005754135,
+      "2023-10": 560816.9777580414,
+      "2023-11": 419711.1522210569,
+      "2023-12": 310028.9051494844,
+      "2024-01": 184958.34280283964,
+      "2024-02": 127582.22688913133,
+      "2024-03": 78730.01420328909,
+      "2024-04": 85722.87927712568,
+      "2024-05": 68887.08914998583,
+      "2024-06": 83427.06284829033,
+      "2024-07": 135044.421683143,
+      "2024-08": 182978.49519412997,
+      "2024-09": 122352.234681654,
+      "2024-10": 133504.42363004206,
+      "2024-11": 107873.78890119112,
+      "2024-12": 60299.87969122365,
+      "2025-01": 196377.7097718784,
+      "2025-02": 199697.55545100226,
+      "2025-03": 497133.6025359628,
+      "2025-04": 363817.7703076572,
+      "2025-05": 193001.77362201546,
+      "2025-06": 142103.82374768492,
+      "2025-07": 159283.03182527286,
+      "2025-08": 126863.92463603089,
+      "2025-09": 103284.8912997968,
+      "2025-10": 200078.80153933726,
+      "2025-11": 266060.4226079949,
+      "2025-12": 313732.19412281516,
+      "2026-01": 400832.92480008124,
+      "2026-02": 556760.6564961683,
+      "2026-03": 488269.4499273936,
+      "2026-04": 363907.02891969297,
+      "2026-05": 556364.2375981335,
+      "2026-06": 408340.22784886137,
+      "2026-07": 284518.6841708754,
+      "2026-08": 408933.7800363265,
+      "2026-09": 544143.7413906476
+    },
+    "THETA_WDAY": {
+      "2022-01": 484871.2365201038,
+      "2022-02": 409977.530779775,
+      "2022-03": 1204280.88603375,
+      "2022-04": 977916.7911195038,
+      "2022-05": 817724.5753416148,
+      "2022-06": 834172.2168533044,
+      "2022-07": 741672.0808597046,
+      "2022-08": 629499.007412431,
+      "2022-09": 445202.38989566895,
+      "2022-10": 360318.96616759716,
+      "2022-11": 279959.6954612944,
+      "2022-12": 270012.0811878443,
+      "2023-01": 225395.52893552868,
+      "2023-02": 283526.5336556165,
+      "2023-03": 1033007.3443780534,
+      "2023-04": 753625.135961245,
+      "2023-05": 771125.6201485948,
+      "2023-06": 889456.1820994561,
+      "2023-07": 797660.847101636,
+      "2023-08": 869596.5872444841,
+      "2023-09": 740847.6881194636,
+      "2023-10": 690952.5358519177,
+      "2023-11": 597753.2419590771,
+      "2023-12": 501283.9011005194,
+      "2024-01": 427583.1288238172,
+      "2024-02": 302564.36163917044,
+      "2024-03": 234570.76628884085,
+      "2024-04": 200299.82830577967,
+      "2024-05": 171554.7970520361,
+      "2024-06": 132321.70605198815,
+      "2024-07": 164348.95510312967,
+      "2024-08": 170187.21699018427,
+      "2024-09": 137416.32410774752,
+      "2024-10": 150524.7203145733,
+      "2024-11": 121133.19076391977,
+      "2024-12": 98309.42704323382,
+      "2025-01": 157680.13326509853,
+      "2025-02": 144878.18487075908,
+      "2025-03": 340675.82530786126,
+      "2025-04": 339485.9828055152,
+      "2025-05": 262719.4220741553,
+      "2025-06": 211414.35218187305,
+      "2025-07": 221513.860988457,
+      "2025-08": 170585.8525928326,
+      "2025-09": 150210.1416510087,
+      "2025-10": 632338.2042655685,
+      "2025-11": 689565.2223364359,
+      "2025-12": 819574.4739508564,
+      "2026-01": 832912.0273390501,
+      "2026-02": 680203.6318895759,
+      "2026-03": 674855.8232563065,
+      "2026-04": 579597.0438362733,
+      "2026-05": 581267.8943928936,
+      "2026-06": 534532.0304280529,
+      "2026-07": 473155.87448746664,
+      "2026-08": 441550.60125539923,
+      "2026-09": 521511.2897373955
+    },
+    "THETA_DEFL_WDAY": {
+      "2022-01": 477841.47673112596,
+      "2022-02": 407457.183635903,
+      "2022-03": 1226479.0112576555,
+      "2022-04": 989570.8700397337,
+      "2022-05": 819616.6249148946,
+      "2022-06": 835547.3199349632,
+      "2022-07": 734721.4582474983,
+      "2022-08": 620906.7576435873,
+      "2022-09": 434798.3057070464,
+      "2022-10": 354060.8252013259,
+      "2022-11": 275983.3412024409,
+      "2022-12": 266737.7132876602,
+      "2023-01": 224087.16069489124,
+      "2023-02": 285050.9864988857,
+      "2023-03": 1084072.414523992,
+      "2023-04": 781518.3922389337,
+      "2023-05": 792313.6463837351,
+      "2023-06": 914135.9532397474,
+      "2023-07": 811931.769502592,
+      "2023-08": 886088.2837922942,
+      "2023-09": 744742.6389382108,
+      "2023-10": 679386.3923758052,
+      "2023-11": 569091.6421407729,
+      "2023-12": 466535.45426496374,
+      "2024-01": 396606.72911203216,
+      "2024-02": 287225.7365729794,
+      "2024-03": 221193.8029375976,
+      "2024-04": 188499.52771501883,
+      "2024-05": 160416.04066455897,
+      "2024-06": 124045.31161568277,
+      "2024-07": 157332.46222002478,
+      "2024-08": 165327.7690165162,
+      "2024-09": 132596.35403233033,
+      "2024-10": 146222.2090436591,
+      "2024-11": 117220.65300570944,
+      "2024-12": 93769.69293467968,
+      "2025-01": 156040.98940408786,
+      "2025-02": 143984.0333339105,
+      "2025-03": 347698.23581334413,
+      "2025-04": 344940.2518876197,
+      "2025-05": 263407.20853367413,
+      "2025-06": 210016.66528641942,
+      "2025-07": 219685.11980335155,
+      "2025-08": 167571.98620812464,
+      "2025-09": 146385.17929895018,
+      "2025-10": 650579.711689959,
+      "2025-11": 705144.4574031393,
+      "2025-12": 834216.7921021115,
+      "2026-01": 843764.6214576453,
+      "2026-02": 684986.8547529541,
+      "2026-03": 676205.4066026862,
+      "2026-04": 576148.0645836084,
+      "2026-05": 579592.4354200972,
+      "2026-06": 529633.0830297484,
+      "2026-07": 465220.8590211769,
+      "2026-08": 436123.0682798825,
+      "2026-09": 519367.0085542605
+    },
+    "RIDGE_LOG": {
+      "2022-01": null,
+      "2022-02": 850454.6247594978,
+      "2022-03": 124540.01522935639,
+      "2022-04": 25255.494537370818,
+      "2022-05": 1273469.6350435596,
+      "2022-06": 30848.61530245248,
+      "2022-07": 2116568.208077366,
+      "2022-08": 564624.0126097902,
+      "2022-09": 1985129.5972641394,
+      "2022-10": 655929.8497844391,
+      "2022-11": 906658.6578190896,
+      "2022-12": 680837.1528847592,
+      "2023-01": 156266.37279268022,
+      "2023-02": 501856.41218610946,
+      "2023-03": 3320716.227152555,
+      "2023-04": 203961.61553552013,
+      "2023-05": 3863436.1748858155,
+      "2023-06": 1890440.2716327158,
+      "2023-07": 724955.4980848538,
+      "2023-08": 1718426.9661299025,
+      "2023-09": 876483.7018144706,
+      "2023-10": 413761.92864983197,
+      "2023-11": 537362.8824754865,
+      "2023-12": 245562.176778819,
+      "2024-01": 146200.60265122072,
+      "2024-02": 603071.108495198,
+      "2024-03": 123749.65208226845,
+      "2024-04": 186408.99981696942,
+      "2024-05": 316875.75230423774,
+      "2024-06": 180035.47708328962,
+      "2024-07": 905250.2178808701,
+      "2024-08": 324638.0839561465,
+      "2024-09": 874577.2168237546,
+      "2024-10": 547211.7292388764,
+      "2024-11": 555183.5082294864,
+      "2024-12": 86775.79244970232,
+      "2025-01": 1818436.0004724204,
+      "2025-02": 122850.21280409236,
+      "2025-03": 1083788.633433505,
+      "2025-04": 467866.66688892955,
+      "2025-05": 148955.72119220393,
+      "2025-06": 632133.6101514773,
+      "2025-07": 164941.44315694677,
+      "2025-08": 492324.46904398664,
+      "2025-09": 236439.4475624699,
+      "2025-10": 1150149.8975914489,
+      "2025-11": 292826.64723987825,
+      "2025-12": 1002804.5019653428,
+      "2026-01": 1635193.7208717486,
+      "2026-02": 810026.4769691125,
+      "2026-03": 2102058.8154736483,
+      "2026-04": 651938.431227337,
+      "2026-05": 1568822.1158242666,
+      "2026-06": 874338.4567264923,
+      "2026-07": 501914.31216377096,
+      "2026-08": 576186.0688915038,
+      "2026-09": 576824.660455346
+    },
+    "RIDGE_DEFL": {
+      "2022-01": 3111936.082487751,
+      "2022-02": -1576558.8016596492,
+      "2022-03": 983691.8995961514,
+      "2022-04": 549499.0574889925,
+      "2022-05": 2898566.890985887,
+      "2022-06": 2866807.7216756796,
+      "2022-07": 2295403.141027725,
+      "2022-08": 3452247.0725415978,
+      "2022-09": 1799004.4617119601,
+      "2022-10": 8465.045964140481,
+      "2022-11": 277913.19621866016,
+      "2022-12": 911456.7953933082,
+      "2023-01": 176421.29090425654,
+      "2023-02": 975534.6531931169,
+      "2023-03": 1691758.2406587629,
+      "2023-04": 280716.38907119486,
+      "2023-05": 1545194.3224388037,
+      "2023-06": 969317.7857954627,
+      "2023-07": -194658.79950667924,
+      "2023-08": 2412844.136899664,
+      "2023-09": 468477.8327052804,
+      "2023-10": -123307.82736743586,
+      "2023-11": 270627.066677196,
+      "2023-12": 242889.57729868038,
+      "2024-01": 966793.7543555854,
+      "2024-02": 1963778.837064713,
+      "2024-03": 297631.3490832537,
+      "2024-04": 136562.1316958856,
+      "2024-05": 943727.5663053144,
+      "2024-06": 302208.9827559356,
+      "2024-07": 461708.06592253095,
+      "2024-08": 267392.9225687355,
+      "2024-09": 201716.27507353245,
+      "2024-10": 161934.40111059355,
+      "2024-11": 176983.61513634282,
+      "2024-12": 108173.24987559083,
+      "2025-01": 248839.03148596012,
+      "2025-02": 60788.052452193886,
+      "2025-03": 360207.3168693909,
+      "2025-04": 214562.07429515957,
+      "2025-05": 190019.73893931214,
+      "2025-06": 288840.65295099973,
+      "2025-07": 286927.3530438785,
+      "2025-08": 623696.1777432739,
+      "2025-09": 240056.07037469416,
+      "2025-10": 245787.30040440056,
+      "2025-11": 351986.3730577438,
+      "2025-12": 509825.74290999834,
+      "2026-01": 432945.30554813764,
+      "2026-02": 504631.31964952894,
+      "2026-03": 1136388.395231184,
+      "2026-04": 1988689.4504105283,
+      "2026-05": 831222.1284337849,
+      "2026-06": 913557.2090270673,
+      "2026-07": 141985.94244054926,
+      "2026-08": 275808.2949434121,
+      "2026-09": 1188199.119813093
+    },
+    "RIDGE_CAP": {
+      "2022-01": 1009644.7731565438,
+      "2022-02": -379883.76066119364,
+      "2022-03": 988271.0916488296,
+      "2022-04": 828971.26493046,
+      "2022-05": 1436207.612341788,
+      "2022-06": 1065578.4875064872,
+      "2022-07": 1847953.903658911,
+      "2022-08": 2563639.655948361,
+      "2022-09": 1348852.0880777074,
+      "2022-10": 194924.31815829748,
+      "2022-11": 886760.7336368243,
+      "2022-12": 255062.7223754442,
+      "2023-01": -9402.359508076883,
+      "2023-02": 517063.11642866256,
+      "2023-03": 1279022.9860875197,
+      "2023-04": 264450.182996989,
+      "2023-05": 1284018.4252035378,
+      "2023-06": 949369.0393596861,
+      "2023-07": -27517.870250643435,
+      "2023-08": 1959043.9665808743,
+      "2023-09": 485896.09161455795,
+      "2023-10": 21248.999477211277,
+      "2023-11": 483965.0572537999,
+      "2023-12": 132362.89411175816,
+      "2024-01": 630716.5821087562,
+      "2024-02": 619084.7966370382,
+      "2024-03": 359976.43526574824,
+      "2024-04": -8859.057657551184,
+      "2024-05": 536921.4476706146,
+      "2024-06": 214910.17052798794,
+      "2024-07": 441618.8771452679,
+      "2024-08": 249832.20459454932,
+      "2024-09": 195937.62442411092,
+      "2024-10": 141644.54618149064,
+      "2024-11": 155528.68028052314,
+      "2024-12": 38457.24146310146,
+      "2025-01": 297021.8484855691,
+      "2025-02": 34159.67316533039,
+      "2025-03": 455867.2597189282,
+      "2025-04": 292843.08810482104,
+      "2025-05": 213477.33025671673,
+      "2025-06": 169023.16096146707,
+      "2025-07": 221432.24398852995,
+      "2025-08": 283973.4482740795,
+      "2025-09": 98184.22270119295,
+      "2025-10": 167635.89212150825,
+      "2025-11": 174740.75031045193,
+      "2025-12": 322536.40411591355,
+      "2026-01": 305652.01984335406,
+      "2026-02": 520572.8406995996,
+      "2026-03": 483293.9735858406,
+      "2026-04": 499108.52510643285,
+      "2026-05": 794796.5210402571,
+      "2026-06": 722460.2287633993,
+      "2026-07": 477708.62404373084,
+      "2026-08": 219937.22436569812,
+      "2026-09": 678593.2074007111
+    },
+    "RIDGE_WDAY": {
+      "2022-01": 3240009.6130836317,
+      "2022-02": -1263962.7989186407,
+      "2022-03": 1334450.255791842,
+      "2022-04": 845814.2980680822,
+      "2022-05": 2978323.5674110944,
+      "2022-06": 2595208.967668986,
+      "2022-07": 2204166.280590775,
+      "2022-08": 3861991.5304964925,
+      "2022-09": 1954903.877132161,
+      "2022-10": 131966.46854465018,
+      "2022-11": 227580.7762044391,
+      "2022-12": 854969.3673855457,
+      "2023-01": 45320.74615858941,
+      "2023-02": 1033481.7926561648,
+      "2023-03": 1784839.0750982997,
+      "2023-04": 214825.92605399096,
+      "2023-05": 1693099.8443451426,
+      "2023-06": 1019659.2699942383,
+      "2023-07": -150838.56387138116,
+      "2023-08": 2542777.5275658187,
+      "2023-09": 546093.7090601734,
+      "2023-10": -139638.27021095145,
+      "2023-11": 171240.91663639556,
+      "2023-12": 261555.257358072,
+      "2024-01": 986369.9306646755,
+      "2024-02": 2363449.8473341838,
+      "2024-03": 269125.0372205429,
+      "2024-04": 143176.8724591206,
+      "2024-05": 994056.9132346438,
+      "2024-06": 287825.96658842836,
+      "2024-07": 520813.9844669216,
+      "2024-08": 274831.26024025143,
+      "2024-09": 199254.61851141052,
+      "2024-10": 176875.2703782727,
+      "2024-11": 174174.71243276482,
+      "2024-12": 125249.83832870635,
+      "2025-01": 242237.69938626827,
+      "2025-02": 60113.77853343215,
+      "2025-03": 345950.7710588355,
+      "2025-04": 221859.91024982787,
+      "2025-05": 207993.82073858852,
+      "2025-06": 282707.6300259503,
+      "2025-07": 337895.15383631736,
+      "2025-08": 626181.2754602538,
+      "2025-09": 284718.99145523924,
+      "2025-10": 288018.5678541546,
+      "2025-11": 274146.13252148376,
+      "2025-12": 504336.846895495,
+      "2026-01": 391410.88297109696,
+      "2026-02": 596771.4753574528,
+      "2026-03": 1130695.162177633,
+      "2026-04": 1935477.2498554986,
+      "2026-05": 848412.4402405012,
+      "2026-06": 951803.6723101004,
+      "2026-07": 138969.42635258968,
+      "2026-08": 250235.07303146188,
+      "2026-09": 1243259.656111375
+    },
+    "RIDGE_DEFL_WDAY": {
+      "2022-01": 3278370.0205101008,
+      "2022-02": -1284869.923613628,
+      "2022-03": 1354064.803420521,
+      "2022-04": 867843.6528427795,
+      "2022-05": 3014854.1212185333,
+      "2022-06": 2651891.561046609,
+      "2022-07": 2258319.1425860226,
+      "2022-08": 3856162.365114191,
+      "2022-09": 1913159.233343996,
+      "2022-10": 129779.73900901807,
+      "2022-11": 236304.33912565946,
+      "2022-12": 864238.6582118112,
+      "2023-01": 43742.14689531515,
+      "2023-02": 1036065.6266709553,
+      "2023-03": 1785601.5389391081,
+      "2023-04": 221126.86612170644,
+      "2023-05": 1697730.9237695604,
+      "2023-06": 1023854.8842415791,
+      "2023-07": -127932.90117451342,
+      "2023-08": 2562770.7155833268,
+      "2023-09": 540571.4105077089,
+      "2023-10": -118622.08853131306,
+      "2023-11": 168062.00862854603,
+      "2023-12": 259985.77674687054,
+      "2024-01": 949592.123652068,
+      "2024-02": 2254072.7047784105,
+      "2024-03": 259134.74183939036,
+      "2024-04": 132700.0344791796,
+      "2024-05": 956997.8729332538,
+      "2024-06": 276191.8764676638,
+      "2024-07": 504465.3639466571,
+      "2024-08": 266042.77079454996,
+      "2024-09": 195422.94354152825,
+      "2024-10": 173079.63603077142,
+      "2024-11": 171488.310084202,
+      "2024-12": 123955.27153134311,
+      "2025-01": 240098.24621327387,
+      "2025-02": 59973.9524142095,
+      "2025-03": 344640.54200605553,
+      "2025-04": 225734.94275669847,
+      "2025-05": 205226.6807869306,
+      "2025-06": 280065.5178725352,
+      "2025-07": 335913.0414304263,
+      "2025-08": 625734.7273868588,
+      "2025-09": 279570.45889793616,
+      "2025-10": 282398.68031407293,
+      "2025-11": 280369.5531066893,
+      "2025-12": 500206.03403084324,
+      "2026-01": 387725.78805402893,
+      "2026-02": 586872.1269717951,
+      "2026-03": 1121743.5644376362,
+      "2026-04": 1926338.0531225798,
+      "2026-05": 843281.6929832669,
+      "2026-06": 946490.6626418559,
+      "2026-07": 145160.8039758624,
+      "2026-08": 251497.8966316639,
+      "2026-09": 1220637.3197074425
+    },
+    "RF_POOLED": {
+      "2022-01": 1590247.2864541616,
+      "2022-02": 1192642.842183916,
+      "2022-03": 1401331.234477852,
+      "2022-04": 1163247.7584834741,
+      "2022-05": 1842203.5211430094,
+      "2022-06": 1194300.2616993387,
+      "2022-07": 1788488.8250048885,
+      "2022-08": 1930460.760367176,
+      "2022-09": 1795205.5478024848,
+      "2022-10": 1407612.302002348,
+      "2022-11": 1510100.521339209,
+      "2022-12": 1371504.800975913,
+      "2023-01": 472705.8688824373,
+      "2023-02": 363561.3037152487,
+      "2023-03": 937421.3616289074,
+      "2023-04": 838474.9226747833,
+      "2023-05": 860392.8185650577,
+      "2023-06": 1010126.2840104041,
+      "2023-07": 984111.8666369121,
+      "2023-08": 1114957.019870132,
+      "2023-09": 532529.5040118053,
+      "2023-10": 515778.4705162141,
+      "2023-11": 1100887.465033948,
+      "2023-12": 472496.20778481616,
+      "2024-01": 834402.7623448567,
+      "2024-02": 1344445.0298029284,
+      "2024-03": 382212.52762478055,
+      "2024-04": 436081.5320706965,
+      "2024-05": 365388.37729857396,
+      "2024-06": 188580.29947783242,
+      "2024-07": 135014.53728455538,
+      "2024-08": 144670.7135340124,
+      "2024-09": 67827.87707972943,
+      "2024-10": 96497.19391180745,
+      "2024-11": 75464.59770097936,
+      "2024-12": 81909.36043047866,
+      "2025-01": 142006.91876770288,
+      "2025-02": 98791.01973714965,
+      "2025-03": 246454.48538756938,
+      "2025-04": 244304.09173426972,
+      "2025-05": 258803.44652005692,
+      "2025-06": 243492.09263452227,
+      "2025-07": 184660.1077248485,
+      "2025-08": 364201.1451104303,
+      "2025-09": 92269.73965946272,
+      "2025-10": 640084.547499438,
+      "2025-11": 735557.4811534204,
+      "2025-12": 950584.3729388556,
+      "2026-01": 884095.8350741878,
+      "2026-02": 551439.3191404844,
+      "2026-03": 865698.8731732281,
+      "2026-04": 531107.8186919033,
+      "2026-05": 400233.9661135066,
+      "2026-06": 380726.22150439414,
+      "2026-07": 378982.7588757301,
+      "2026-08": 356171.2096181017,
+      "2026-09": 381510.70732198446
+    },
+    "HGB_POOLED": {
+      "2022-01": 1172404.2672282327,
+      "2022-02": 1058655.8547877823,
+      "2022-03": 1334794.384118448,
+      "2022-04": 1430086.341772834,
+      "2022-05": 1430643.209490758,
+      "2022-06": 1520723.9142066184,
+      "2022-07": 1592124.257744089,
+      "2022-08": 1291462.8561591995,
+      "2022-09": 1087457.308234584,
+      "2022-10": 973169.2471253572,
+      "2022-11": 870104.1612940003,
+      "2022-12": 792593.8554110037,
+      "2023-01": 332570.5532529982,
+      "2023-02": 195358.83823786443,
+      "2023-03": 326035.25902872963,
+      "2023-04": 289402.19145177305,
+      "2023-05": 459229.73546266934,
+      "2023-06": 607121.0394834962,
+      "2023-07": 507529.259369697,
+      "2023-08": 644254.2886284147,
+      "2023-09": 283094.9273597,
+      "2023-10": 626092.4200757457,
+      "2023-11": 822330.9792561156,
+      "2023-12": 669947.9858889026,
+      "2024-01": 738428.123037527,
+      "2024-02": 1334100.9877827447,
+      "2024-03": 385983.45937580365,
+      "2024-04": 706896.5622762111,
+      "2024-05": 742855.7880822553,
+      "2024-06": 164210.96798323074,
+      "2024-07": 176758.21725574828,
+      "2024-08": 68418.61782243603,
+      "2024-09": 6692.970049113829,
+      "2024-10": 47518.921605672054,
+      "2024-11": 123690.30217833725,
+      "2024-12": 83716.54168946146,
+      "2025-01": 137290.79645118074,
+      "2025-02": 12565.861358441354,
+      "2025-03": 270504.75590978435,
+      "2025-04": 125263.22917360696,
+      "2025-05": 146637.79717003668,
+      "2025-06": 319091.4426261471,
+      "2025-07": 76192.83474223409,
+      "2025-08": 180955.0837857522,
+      "2025-09": 222264.2386131569,
+      "2025-10": 435641.0751953662,
+      "2025-11": 453770.36101461796,
+      "2025-12": 533218.245522778,
+      "2026-01": 774119.479218944,
+      "2026-02": 513149.7970217485,
+      "2026-03": 641088.7234614872,
+      "2026-04": 819969.6390916236,
+      "2026-05": 322927.45480144024,
+      "2026-06": 450843.982129673,
+      "2026-07": 418967.19822471036,
+      "2026-08": 348675.2610903921,
+      "2026-09": 306072.65526720637
+    },
+    "XGB_POOLED": {
+      "2022-01": 5916995.176889536,
+      "2022-02": 241388.25962997726,
+      "2022-03": 815552.7291144182,
+      "2022-04": 827644.317235926,
+      "2022-05": 7198471.7961054165,
+      "2022-06": 820622.5878793688,
+      "2022-07": 593698.8744000163,
+      "2022-08": 6529147.058272351,
+      "2022-09": 5491293.28406055,
+      "2022-10": 516538.5654621398,
+      "2022-11": 4396786.635945081,
+      "2022-12": 431006.2169724012,
+      "2023-01": 212435.69071033815,
+      "2023-02": 216509.08876891836,
+      "2023-03": 480661.7046568542,
+      "2023-04": 565741.8179033351,
+      "2023-05": 238556.5487209566,
+      "2023-06": 538917.6709709787,
+      "2023-07": 319848.724514009,
+      "2023-08": 362938.0638048354,
+      "2023-09": 411968.7610177886,
+      "2023-10": 316431.3902749494,
+      "2023-11": 415341.438864732,
+      "2023-12": 389108.43537405133,
+      "2024-01": 440473.9984421432,
+      "2024-02": 1943714.0723715432,
+      "2024-03": 98826.36478124127,
+      "2024-04": 13836.822466850283,
+      "2024-05": 137847.08750759522,
+      "2024-06": 89723.07670594155,
+      "2024-07": 67848.32793742389,
+      "2024-08": 108268.85632490834,
+      "2024-09": 60100.336879301765,
+      "2024-10": 90439.41324757575,
+      "2024-11": 94066.14468949317,
+      "2024-12": 26283.442624832933,
+      "2025-01": 126033.25229922295,
+      "2025-02": 216141.77104912756,
+      "2025-03": 400484.82628406637,
+      "2025-04": 421165.2425414592,
+      "2025-05": 458069.0348862338,
+      "2025-06": 246643.51470637205,
+      "2025-07": 170206.77877510272,
+      "2025-08": 227976.00705101455,
+      "2025-09": 59831.39908278302,
+      "2025-10": 483567.28657019796,
+      "2025-11": 542770.4709852983,
+      "2025-12": 568283.5423276729,
+      "2026-01": 485472.0118464402,
+      "2026-02": 1130629.248490262,
+      "2026-03": 402203.82360360114,
+      "2026-04": 422863.83102889394,
+      "2026-05": 158807.95286513917,
+      "2026-06": 189830.19408409877,
+      "2026-07": 434612.0734298392,
+      "2026-08": 423401.44771874644,
+      "2026-09": 405223.1867784758
+    },
+    "LGBM_POOLED": {
+      "2022-01": 3125241.9590752474,
+      "2022-02": 2945266.3536929255,
+      "2022-03": 3061071.8346450096,
+      "2022-04": 2418208.991377347,
+      "2022-05": 3280704.4171920256,
+      "2022-06": 734991.8410964729,
+      "2022-07": 4925166.547476632,
+      "2022-08": 4382297.470489427,
+      "2022-09": 3033478.01870966,
+      "2022-10": 2759530.340682322,
+      "2022-11": 3723737.594837489,
+      "2022-12": 3296815.4316192064,
+      "2023-01": 0.0,
+      "2023-02": 32333.98828396003,
+      "2023-03": 643748.8568572316,
+      "2023-04": 134960.2289652829,
+      "2023-05": 478310.3077755284,
+      "2023-06": 238645.7052330721,
+      "2023-07": 685028.6313970351,
+      "2023-08": 1612127.143479842,
+      "2023-09": 607493.7478660445,
+      "2023-10": 0.0,
+      "2023-11": 924841.1147719903,
+      "2023-12": 90019.17055342962,
+      "2024-01": 1193433.9921772645,
+      "2024-02": 1502487.462323845,
+      "2024-03": 332343.4552370562,
+      "2024-04": 0.0,
+      "2024-05": 1005231.7998236357,
+      "2024-06": 163539.8607668615,
+      "2024-07": 0.0,
+      "2024-08": 152011.4012918535,
+      "2024-09": 47407.22181279207,
+      "2024-10": 90068.29475814346,
+      "2024-11": 86181.96574195393,
+      "2024-12": 0.0,
+      "2025-01": 171217.79494679146,
+      "2025-02": 58322.969630773114,
+      "2025-03": 147320.54019755556,
+      "2025-04": 217873.50543495038,
+      "2025-05": 332666.07427571487,
+      "2025-06": 461555.54820511414,
+      "2025-07": 284697.7166390751,
+      "2025-08": 483157.172835427,
+      "2025-09": 6964.6092666226505,
+      "2025-10": 389618.9389285027,
+      "2025-11": 331643.2289398056,
+      "2025-12": 123375.09624486651,
+      "2026-01": 571613.7606006535,
+      "2026-02": 475260.1536091131,
+      "2026-03": 797669.6811683986,
+      "2026-04": 932222.6828861018,
+      "2026-05": 73155.30366856095,
+      "2026-06": 499938.58726776246,
+      "2026-07": 442855.3523563343,
+      "2026-08": 564422.3964877987,
+      "2026-09": 480316.8130669804
+    }
+  }
+}

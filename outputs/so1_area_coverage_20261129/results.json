@@ -1,0 +1,66 @@
+{
+ "total_net_php": 639638051.11,
+ "province_known_pct": 93.6,
+ "unresolved_pct": 6.4,
+ "province_known_by_year_pct": {
+  "2017": 89.7,
+  "2018": 91.2,
+  "2019": 91.6,
+  "2020": 91.9,
+  "2021": 80.3,
+  "2022": 93.4,
+  "2023": 98.8,
+  "2024": 91.9,
+  "2025": 97.7,
+  "2026": 99.2
+ },
+ "province_share_of_known_pct": {
+  "Quezon": 85.7,
+  "Batangas": 5.0,
+  "Laguna": 2.5,
+  "Marinduque": 2.0,
+  "Camarines Norte": 2.0,
+  "Cavite": 1.3,
+  "Camarines Sur": 1.2,
+  "Albay": 0.3
+ },
+ "unresolved_labels_pct_of_total": {
+  "ADMIN": 2.74,
+  "EQUIPMENT": 2.26,
+  "SUPPLIES": 0.77,
+  "SUPPLIES AND EQUIPMENT": 0.22,
+  "BICOL": 0.19,
+  "PHARMA": 0.18,
+  "MINDORO": 0.03,
+  "LOSSES": 0.01,
+  "PERSONAL": 0.0
+ },
+ "category_mix_pct": {
+  "KNOWN": {
+   "medicine": 76.5,
+   "medical_supply": 10.0,
+   "non_medical": 6.1,
+   "unclassified": 5.5,
+   "medical_equipment": 1.8
+  },
+  "UNRESOLVED": {
+   "medical_supply": 38.4,
+   "medicine": 31.3,
+   "unclassified": 14.9,
+   "medical_equipment": 9.5,
+   "non_medical": 5.9
+  }
+ },
+ "category_mix_dissimilarity_pct": 45.5,
+ "buyer_type_pct": {
+  "KNOWN": {
+   "government": 45.2,
+   "hospital": 35.2,
+   "private/route": 19.6
+  },
+  "UNRESOLVED": {
+   "business line / unstated": 100.0
+  }
+ },
+ "note": "Descriptive. Dissimilarity = half the sum of absolute share gaps (0 = same mix, 100 = disjoint). Mix total differs slightly from the eligible Gold control because mix.json is the 20 Nov extract."
+}

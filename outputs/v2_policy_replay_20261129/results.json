@@ -1,0 +1,208 @@
+{
+  "study_date": "2026-11-29",
+  "policy_version": "sales_led_family_policy_v2",
+  "registration_sha256": "30559aa7dc82adcfcb364bf2250c2bdaf8a03f848603f033d6cbc95b22b080d4",
+  "mapping_sha256": "8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf",
+  "gold_reconciled_net_php": "638015351.53",
+  "history_gates": true,
+  "cost_basis": "recorded_family_tp",
+  "origin_period": "2026-09",
+  "backtest_origins": "2021-12..2026-07",
+  "current_prescription": {
+    "families": 45,
+    "cost_covered_families": 45,
+    "total_monthly_demand_php": 5503870.65,
+    "total_safety_stock_php": 5776097.96,
+    "total_order_up_to_php": 13848441.61,
+    "total_order_up_to_cost_php": 6841935.18
+  },
+  "T1_calibration": {
+    "L7": {
+      "family_months": 4250,
+      "cycle_service": 0.944235,
+      "fill_rate": 0.737561,
+      "total_stock_php": 376633739.65,
+      "pooled_target": 0.915918,
+      "by_class": {
+        "X": {
+          "family_months": 470,
+          "cycle_service": 0.931915,
+          "fill_rate": 0.971794,
+          "total_stock_php": 30351829.73
+        },
+        "Y": {
+          "family_months": 883,
+          "cycle_service": 0.939977,
+          "fill_rate": 0.895063,
+          "total_stock_php": 93514357.48
+        },
+        "Z": {
+          "family_months": 2897,
+          "cycle_service": 0.947532,
+          "fill_rate": 0.637733,
+          "total_stock_php": 252767552.44
+        }
+      },
+      "by_target": {
+        "0.95": {
+          "family_months": 1353,
+          "cycle_service": 0.937177,
+          "fill_rate": 0.91992,
+          "total_stock_php": 123866187.21
+        },
+        "0.9": {
+          "family_months": 2897,
+          "cycle_service": 0.947532,
+          "fill_rate": 0.637733,
+          "total_stock_php": 252767552.44
+        }
+      }
+    },
+    "L14": {
+      "family_months": 4250,
+      "cycle_service": 0.938588,
+      "fill_rate": 0.750156,
+      "total_stock_php": 456117890.03,
+      "pooled_target": 0.915918,
+      "by_class": {
+        "X": {
+          "family_months": 470,
+          "cycle_service": 0.92766,
+          "fill_rate": 0.97332,
+          "total_stock_php": 34912726.57
+        },
+        "Y": {
+          "family_months": 883,
+          "cycle_service": 0.93658,
+          "fill_rate": 0.902741,
+          "total_stock_php": 108858107.94
+        },
+        "Z": {
+          "family_months": 2897,
+          "cycle_service": 0.940973,
+          "fill_rate": 0.654117,
+          "total_stock_php": 312347055.52
+        }
+      },
+      "by_target": {
+        "0.95": {
+          "family_months": 1353,
+          "cycle_service": 0.933481,
+          "fill_rate": 0.925631,
+          "total_stock_php": 143770834.52
+        },
+        "0.9": {
+          "family_months": 2897,
+          "cycle_service": 0.940973,
+          "fill_rate": 0.654117,
+          "total_stock_php": 312347055.52
+        }
+      }
+    },
+    "L30": {
+      "family_months": 4250,
+      "cycle_service": 0.935294,
+      "fill_rate": 0.749956,
+      "total_stock_php": 637579502.95,
+      "pooled_target": 0.915918,
+      "by_class": {
+        "X": {
+          "family_months": 470,
+          "cycle_service": 0.917021,
+          "fill_rate": 0.97147,
+          "total_stock_php": 47039019.96
+        },
+        "Y": {
+          "family_months": 883,
+          "cycle_service": 0.924122,
+          "fill_rate": 0.905676,
+          "total_stock_php": 149798451.92
+        },
+        "Z": {
+          "family_months": 2897,
+          "cycle_service": 0.941664,
+          "fill_rate": 0.653061,
+          "total_stock_php": 440742031.07
+        }
+      },
+      "by_target": {
+        "0.95": {
+          "family_months": 1353,
+          "cycle_service": 0.921656,
+          "fill_rate": 0.927048,
+          "total_stock_php": 196837471.88
+        },
+        "0.9": {
+          "family_months": 2897,
+          "cycle_service": 0.941664,
+          "fill_rate": 0.653061,
+          "total_stock_php": 440742031.07
+        }
+      }
+    },
+    "passes": true
+  },
+  "T2_prescriptive_value": {
+    "L14_all": {
+      "months_of_cover": 5.68,
+      "uniform_stock_php": 679084284.81,
+      "policy_stock_php": 456117890.03,
+      "stock_saving_pct": 32.83
+    },
+    "L14_first_half": {
+      "months_of_cover": 6.66,
+      "uniform_stock_php": 398523943.72,
+      "policy_stock_php": 244457692.93,
+      "stock_saving_pct": 38.66
+    },
+    "L14_second_half": {
+      "months_of_cover": 5.38,
+      "uniform_stock_php": 321286403.76,
+      "policy_stock_php": 211660197.1,
+      "stock_saving_pct": 34.12
+    },
+    "by_lead_days": {
+      "L7": {
+        "months_of_cover": 5.47,
+        "uniform_stock_php": 653977295.41,
+        "policy_stock_php": 376633739.65,
+        "stock_saving_pct": 42.41
+      },
+      "L14": {
+        "months_of_cover": 5.68,
+        "uniform_stock_php": 679084284.81,
+        "policy_stock_php": 456117890.03,
+        "stock_saving_pct": 32.83
+      },
+      "L30": {
+        "months_of_cover": 6.98,
+        "uniform_stock_php": 834508504.93,
+        "policy_stock_php": 637579502.95,
+        "stock_saving_pct": 23.6
+      }
+    },
+    "passes": true
+  },
+  "carrying_cost_sensitivity_tp": {
+    "h_15pct": {
+      "policy_annual_carrying_cost_php": 1026290.28,
+      "implied_annual_saving_vs_uniform_php": 501609.5
+    },
+    "h_25pct": {
+      "policy_annual_carrying_cost_php": 1710483.79,
+      "implied_annual_saving_vs_uniform_php": 836015.83
+    },
+    "h_35pct": {
+      "policy_annual_carrying_cost_php": 2394677.31,
+      "implied_annual_saving_vs_uniform_php": 1170422.16
+    }
+  },
+  "T3_fefo_simulation": {
+    "assumed_shelf_life_months": 12,
+    "families_simulated": 45,
+    "months_simulated": "2022-01..2026-09",
+    "simulated_fill_rate_pct": 62.9,
+    "simulated_expiry_share_of_ordered_pct": 3.4,
+    "note": "Exploratory FEFO simulation assuming uniform 12-month shelf life; actual batch/expiry records are unavailable (Decision 019)."
+  }
+}

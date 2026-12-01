@@ -44,11 +44,23 @@ export function lastQuarterComparison(quarters: {quarter: string; actual: number
     scored: pts.length, next: {quarter: nextQuarter, point_php: quarters.at(-1)!.actual}}
 }
 
+export function quarterlyForecastWindow(recorded: string[], latest: string) {
+  const [year, month] = latest.split('-').map(Number)
+  const quarterStartMonth = 3 * Math.floor(month / 3) + 1
+  const nextYear = quarterStartMonth > 12 ? year + 1 : year
+  const nextMonth = quarterStartMonth > 12 ? 1 : quarterStartMonth
+  const targetStart = `${nextYear}-${String(nextMonth).padStart(2, '0')}`
+  // A pre-quarter range excludes recorded months within the target quarter.
+  return { nextQuarter: `${nextYear}Q${Math.ceil(nextMonth / 3)}`, forecastHistory: recorded.filter(m => m < targetStart).slice(-6) }
+}
+
 export function buildQuarterlyRange(rows: Row[]) {
   if (!rows.length) throw new Error('No monthly sales')
   const byPeriod = new Map(rows.map(r => [String(r.period), {lines: num(r.lines), total: num(r.total_php), routine: num(r.routine_php)}]))
   const latest = [...byPeriod.keys()].sort().at(-1)!, first = [...byPeriod.keys()].sort()[0]
   const recorded = monthsBetween(first, latest).filter(m => (byPeriod.get(m)?.lines ?? 0) >= QUARTERLY_RANGE.min_lines)
+  const { nextQuarter, forecastHistory } = quarterlyForecastWindow(recorded, latest)
+  if (forecastHistory.length !== 6) throw new Error('Quarterly range requires six recorded months before the target quarter')
   const series = (key: 'total' | 'routine') => {
     const y = (m: string) => byPeriod.get(m)![key]
     const quarters: {quarter: string; actual: number; forecast: number}[] = []
@@ -65,17 +77,17 @@ export function buildQuarterlyRange(rows: Row[]) {
       return [{...qq, low, high, covered: low <= qq.actual && qq.actual <= high}]
     })
     const den = test.reduce((n, t) => n + Math.abs(t.actual), 0)
-    const errs = quarters.map(p => p.actual / p.forecast - 1), hist = recorded.slice(-6)
-    const nextPoint = 3 * hist.reduce((n, m) => n + y(m), 0) / 6
-    const [ly, lm] = latest.split('-').map(Number), nq = lm === 12 ? `${ly + 1}Q1` : `${ly}Q${Math.floor(lm / 3) + 1}`
+    const errs = quarters.map(p => p.actual / p.forecast - 1)
+    const nextPoint = 3 * forecastHistory.reduce((n, m) => n + y(m), 0) / 6
+    const monthlyPoint = recorded.slice(-6).reduce((n, m) => n + y(m), 0) / 6
     return {test_quarters: test, coverage_pct: 100 * test.filter(t => t.covered).length / test.length, covered: test.filter(t => t.covered).length,
       wape_pct: 100 * test.reduce((n, t) => n + Math.abs(t.forecast - t.actual), 0) / den,
       mean_width_pct: test.reduce((n, t) => n + 100 * (t.high - t.low) / t.forecast, 0) / test.length,
-      next: {quarter: nq, point_php: nextPoint, low_php: nextPoint * (1 + percentile(errs, 10)), high_php: nextPoint * (1 + percentile(errs, 90)), quarters_used: errs.length},
-      monthly_reference_php: nextPoint / 3,
+      next: {quarter: nextQuarter, origin_period: forecastHistory.at(-1)!, point_php: nextPoint, low_php: nextPoint * (1 + percentile(errs, 10)), high_php: nextPoint * (1 + percentile(errs, 90)), quarters_used: errs.length},
+      monthly_reference_php: monthlyPoint,
       // Research comparison (outputs/quarterly_peso_tournament_20261128): next quarter = the last full quarter's actual.
       // Significantly lower error than the reference on total pesos but still beyond the 15% bias limit, so not adopted.
-      last_quarter_comparison: lastQuarterComparison(quarters, test.map(t => t.quarter), nq)}
+      last_quarter_comparison: lastQuarterComparison(quarters, test.map(t => t.quarter), nextQuarter)}
   }
   const routine = series('routine'), total = series('total')
   for (const [k, s] of [['routine', routine], ['total', total]] as const) {
@@ -83,7 +95,7 @@ export function buildQuarterlyRange(rows: Row[]) {
     if (Math.abs(s.coverage_pct - reg.coverage_pct) > 0.1 || Math.abs(s.wape_pct - reg.wape_pct) > 0.1) throw new Error('Quarterly range does not reproduce the registered result')
   }
   return {status: 'quarterly_range', latest_period: latest, routine, total,
-    notes: {method: 'Quarter forecast = 3 x the average of the last six recorded months; the 80% range comes from how far past quarters landed from their forecast (10th to 90th percentile).',
+    notes: {method: 'Quarter forecast = 3 x the average of the last six recorded months before the target quarter; the 80% range comes from how far past quarters landed from their forecast (10th to 90th percentile).',
       evidence: `Pre-registered test: actual sales fell inside the range in ${routine.covered} of ${routine.test_quarters.length} quarters (2024Q1–${QUARTERLY_RANGE.registered_cutoff}), within the 70–90% target.`,
       limits: 'Retrospective; the range is wide and can be exceeded, mostly by large orders. Monthly figures use the six-month average (reference). Candidate planning range, not a procurement quantity.'},
     study: QUARTERLY_RANGE.study, rules_sha256: QUARTERLY_RANGE.rules_sha256, reproduces_registered: true, forecast_approved: false}

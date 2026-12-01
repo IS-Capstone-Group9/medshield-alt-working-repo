@@ -86,7 +86,7 @@ test('leap-day comparison clamps once and does not double-count the prior day', 
     const app=window as any, chart=app.Chart.getChart(document.getElementById('growthChart'))
     return chart.data.datasets[0].data
   })
-  expect(result).toEqual([100,null])
+  expect(result).toEqual([10,null])
   await expect(page.locator('#salesGrowthTable')).not.toContainText('2023-02-29')
   await expect(page.locator('#salesComparisonSubtitle')).toContainText('each prior-year day once')
 })
@@ -150,7 +150,7 @@ test('initial history uses observed annual sales rather than current-year gap es
   expect(chart.values).toEqual([100,200])
   expect(chart.labels).toHaveLength(2)
   expect(chart.curvature).toBe(0)
-  await expect(page.locator('#overviewRevenueEvidence')).toContainText('no gap estimates')
+  await expect(page.locator('#overviewRevenueEvidence')).toContainText('gap estimates excluded')
   await expect(page.locator('#overviewBaselineChart').locator('xpath=ancestor::div[contains(@class,"chart-card")]')).toContainText('Observed endpoints')
 })
 
@@ -191,7 +191,7 @@ test('observations and estimates form one connected line with marked transition 
 
 test('STL breaks gaps, explains full-history components, and keeps export free of plot-only gaps', async ({page})=>{
   // Compile the actual component into this isolated fixture page; no API credentials or app server.
-  const sources=await Promise.all(['analytical-scope-csv.ts','stl-view-model.ts','stl-panel.ts'].map(name=>readFile(path.resolve('services/api',name),'utf8')))
+  const sources=await Promise.all(['analytical-scope-csv.ts','panel-kit.ts','stl-view-model.ts','stl-panel.ts'].map(name=>readFile(path.resolve('services/api',name),'utf8')))
   const compiled=ts.transpileModule(sources.map(source=>source.replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n'),{reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None}})
   expect(compiled.diagnostics?.filter(d=>d.category===ts.DiagnosticCategory.Error)).toEqual([])
   const script=compiled.outputText

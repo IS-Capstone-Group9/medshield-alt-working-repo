@@ -110,8 +110,7 @@ export function createAuditStore(options: {
     })
   }
 
-  async function persist(event: AuditEvent): Promise<{ ok: true; storage: AuditRecord['storage_source']; entry: AuditRecord }> {
-    const eventId = randomUUID()
+  async function persist(event: AuditEvent, eventId: string = randomUUID()): Promise<{ ok: true; storage: AuditRecord['storage_source']; entry: AuditRecord }> {
     const payload = JSON.stringify({ event_id: eventId, ...event })
     if (options.remoteRequest) {
       try {
@@ -137,12 +136,13 @@ export function createAuditStore(options: {
     }
   }
 
-  async function read(limit = 100): Promise<{ entries: AuditRecord[]; remoteUnavailable: boolean }> {
+  async function read(limit = 100, action?: string): Promise<{ entries: AuditRecord[]; remoteUnavailable: boolean }> {
     let remote: AuditRecord[] = []
     let remoteUnavailable = false
     if (options.remoteRequest) {
       try {
-        const response = await options.remoteRequest(`/audit_logs?order=created_at.desc,log_id.desc&limit=${limit}`, { method: 'GET' })
+        const filter = action ? `&action=eq.${encodeURIComponent(action)}` : ''
+        const response = await options.remoteRequest(`/audit_logs?order=created_at.desc,log_id.desc&limit=${limit}${filter}`, { method: 'GET' })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const rows: unknown = await response.json()
         if (!Array.isArray(rows)) throw new Error('Invalid audit result')
@@ -153,7 +153,9 @@ export function createAuditStore(options: {
       }
     }
     // Read the fallback even after a successful remote GET so its records remain discoverable.
-    const local = await localRecords()
+    const matchesAction = (record: AuditRecord) => !action || record.action === action
+    remote = remote.filter(matchesAction)
+    const local = (await localRecords()).filter(matchesAction)
     if (remoteUnavailable && local.length === 0) throw new AuditReadError('Remote audit retrieval is unavailable and no local records are available.')
     const merged = new Map<string, AuditRecord>()
     local.forEach((record, index) => merged.set(record.event_id ?? `local-legacy-${index}`, record))

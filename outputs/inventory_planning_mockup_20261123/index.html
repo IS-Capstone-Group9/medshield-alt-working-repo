@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Inventory Planning · MedShield design preview</title>
+  <link rel="icon" href="medshield_logo.png">
+  <style>
+    @font-face { font-family: Inter; src: url('Inter-variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+    :root {
+      --nav: #102a42; --nav-active: #294359; --canvas: #eaf1f6; --paper: #fff;
+      --surface: #f3f8fc; --border: #c4d7e4; --ink: #0b2b40; --muted: #48677b;
+      --blue: #126da1; --blue-deep: #0c567f; --blue-light: #e4f2f9;
+      --amber: #784b0c; --amber-line: #eab04b; --amber-light: #fff4dd;
+      --green: #236049; --green-light: #edf6f1;
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.25rem; --s6: 1.5rem; --s7: 2rem;
+      --meta: .8125rem; --label: .875rem; --body: 1rem; --heading: 1.25rem; --radius: .75rem; --sidebar: 14rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); font: var(--body)/1.5 Inter, 'Segoe UI', sans-serif; }
+    h1, h2, h3, p, dl, dd, figure { margin: 0; }
+    h1 { font-size: clamp(1.625rem, 2.45vw, 2rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 740; }
+    h2 { font-size: var(--heading); line-height: 1.3; letter-spacing: -.025em; font-weight: 720; }
+    h3 { font-size: 1rem; line-height: 1.4; font-weight: 680; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .icon { width: 1.125rem; height: 1.125rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .sidebar { background: var(--nav); color: #e5f0f8; z-index: 2; }
+    .sidebar-inner { position: sticky; top: 0; max-height: 100dvh; overflow: auto; }
+    .nav-backdrop { display: none; }
+    .brand { display: flex; align-items: center; gap: var(--s3); min-height: 4.5rem; padding: var(--s4); border-bottom: 1px solid #2d465c; }
+    .brand img { width: 2rem; height: 2rem; object-fit: contain; }
+    .brand strong { display: block; color: var(--paper); font-size: 1.25rem; letter-spacing: -.04em; line-height: 1.1; }
+    .brand small { display: block; font-size: .6875rem; font-weight: 650; color: #a8c6d8; letter-spacing: .11em; margin-top: var(--s1); }
+    .sidebar ul { list-style: none; margin: 0; padding: var(--s3) var(--s2); }
+    .sidebar .group { font-size: .6875rem; color: #a8c6d8; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; margin: var(--s4) var(--s3) var(--s1); }
+    .nav-item { position: relative !important; overflow: hidden; min-height: 2.5rem; display: flex; gap: var(--s3); align-items: center; padding: var(--s2) var(--s3); border-radius: .5rem; font-size: var(--label); }
+    .nav-item .icon { color: #b4cfdf; }
+    .nav-item.active { background: var(--nav-active); color: var(--paper); font-weight: 700; }
+    .nav-item.active::before { content: ''; position: absolute; inset: .375rem auto .375rem 0; width: 3px; border-radius: 3px; background: var(--amber-line); }
+    .app { min-width: 0; }
+    .topbar { min-height: 3.5rem; display: flex; align-items: center; background: #142e43; color: #dceaf4; }
+    .topbar-inner, main { max-width: 86rem; width: 100%; margin-inline: auto; padding-inline: clamp(1rem, 2.6vw, 2.5rem); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+    .topbar .context { display: flex; align-items: center; gap: var(--s2); font-size: var(--label); font-weight: 560; }
+    .topbar button { color: inherit; background: transparent; border: 0; min-height: 2.75rem; padding: var(--s2) 0; font-size: var(--label); white-space: nowrap; }
+    .topbar button:focus-visible { outline-color: #bce6ff; }
+    #menu-toggle { display: none; align-items: center; padding: var(--s2); }
+    main { padding-block: var(--s7) 3rem; }
+    .page-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s5); }
+    .page-head p { margin-top: var(--s1); }
+    .small { font-size: var(--label); }
+    .meta { font-size: var(--meta); }
+    .subtle { color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; width: fit-content; border-radius: 999px; padding: var(--s1) .625rem; font-size: var(--meta); font-weight: 660; white-space: nowrap; color: var(--blue-deep); background: var(--blue-light); }
+    .pill.review { background: var(--amber-light); color: var(--amber); }
+    .pill.preview { background: #dce8f0; color: #2b4c61; }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); padding: var(--s1); border: 1px solid var(--border); border-radius: .625rem; background: #dfeaf2; margin-bottom: var(--s5); }
+    .tab { display: flex; gap: var(--s2); align-items: center; justify-content: center; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: .4375rem; min-height: 2.875rem; padding: var(--s2); font-size: var(--label); font-weight: 670; text-align: center; }
+    .tab[aria-selected="true"] { color: var(--blue-deep); background: var(--paper); border-color: #aac4d6; }
+    .tab:hover:not([aria-selected="true"]) { background: #edf4f9; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+    .workspace-with-detail { grid-template-areas: "primary result" "detail result"; grid-template-rows: min-content 1fr; }
+    .primary-panel { grid-area: primary; }
+    .result-panel { grid-area: result; }
+    .detail-panel { grid-area: detail; }
+    .panel { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s6); }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
+    .panel-head p, .section-note { margin-top: var(--s1); }
+    .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hero-stat { border-radius: .625rem; padding: var(--s4) var(--s5); background: var(--blue-light); }
+    .hero-stat strong { display: block; font-size: clamp(2rem, 3.75vw, 3.125rem); line-height: 1.12; font-weight: 750; letter-spacing: -.045em; }
+    .hero-stat p { margin-top: var(--s1); }
+    .stock-details { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s4); margin-top: var(--s4); }
+    .stock-details > div { display: flex; flex-direction: column; padding: var(--s2) 0; }
+    .stock-details dt { font-size: var(--label); margin-top: var(--s1); }
+    .stock-details .number { order: -1; font-size: 1.375rem; font-weight: 720; letter-spacing: -.025em; }
+    .section-divider { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid #dce7ee; }
+    .bars { display: grid; gap: var(--s3); list-style: none; padding: 0; margin: var(--s4) 0 0; }
+    .bars li { display: grid; align-items: center; grid-template-columns: 6rem minmax(0, 1fr) 5.9rem; gap: var(--s2); font-size: var(--label); }
+    .bars .number { text-align: right; }
+    .track { display: block; height: .625rem; overflow: hidden; border-radius: 2px; background: #e7eff5; }
+    .track span { display: block; height: 100%; width: var(--share); background: var(--blue); border-radius: inherit; }
+    .pattern-list { display: grid; gap: var(--s2); }
+    .pattern { width: 100%; display: grid; align-items: start; gap: var(--s2); padding: var(--s3); border: 1px solid var(--border); border-radius: .5rem; color: var(--ink); background: var(--paper); text-align: left; }
+    .pattern:hover, .pattern[aria-pressed="true"] { border-color: var(--blue-deep); background: var(--surface); }
+    .pattern-main, .pattern-labels { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s2); font-size: var(--label); }
+    .pattern-labels { font-size: var(--meta); color: var(--muted); }
+    .pattern .track { position: relative; overflow: visible; }
+    .pattern .track::after { content: ''; width: 2px; background: var(--ink); position: absolute; inset-block: -.125rem; left: var(--reference); }
+    .pattern-insight { margin-top: var(--s3); padding: var(--s3) var(--s4); border-radius: .5rem; border-left: 3px solid var(--blue); background: var(--blue-light); }
+    .pattern-insight[data-priority="true"] { background: var(--amber-light); border-left-color: var(--amber-line); }
+    .pattern-insight p + p { margin-top: var(--s1); }
+    details { margin-top: var(--s3); }
+    summary { width: fit-content; cursor: pointer; min-height: 2.75rem; padding-block: var(--s2); color: var(--blue-deep); font-size: var(--label); font-weight: 680; }
+    details p + p { margin-top: var(--s2); }
+    .search-field { display: grid; gap: var(--s1); margin-block: var(--s4) var(--s2); font-size: var(--label); font-weight: 650; }
+    .search-field input { width: 100%; min-height: 2.75rem; padding: var(--s2) var(--s3); border: 1px solid #9db8ca; border-radius: .5rem; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 450; }
+    .medicine-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: var(--s3) 0 0; gap: var(--s2); }
+    .medicine-list li { padding: var(--s2) var(--s3); border: 1px solid #dce7ee; border-radius: .375rem; font-size: var(--label); font-weight: 650; overflow-wrap: anywhere; }
+    .compare-replay { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: var(--s4); }
+    .compare-replay strong { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); font-size: var(--label); }
+    .compare-replay .track { margin-top: var(--s2); }
+    .compare-replay .prior span { background: #5a839b; }
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s4); }
+    .option { display: grid; gap: var(--s1); justify-items: center; min-width: 0; padding: var(--s2) var(--s1); border: 1px solid var(--border); border-radius: .5rem; background: var(--paper); color: var(--ink); }
+    .option strong { font-size: 1.125rem; }
+    .option span { font-size: var(--meta); color: var(--muted); }
+    .option:hover, .option[aria-pressed="true"] { border-color: var(--blue-deep); background: var(--blue-light); }
+    .season-status { margin-top: var(--s2); min-height: 3.5rem; padding: var(--s3); border-radius: .5rem; background: var(--surface); }
+    .season-status[data-level="Watch"] { background: var(--amber-light); }
+    .season-status[data-level="Higher risk"] { background: #f8e8e8; }
+    .season-status[data-level="Lower risk"] { background: var(--green-light); }
+    .calendar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+    .month { min-height: 2.75rem; padding: var(--s1); border: 1px solid var(--border); border-radius: .375rem; background: var(--surface); color: var(--ink); font-size: var(--label); font-weight: 610; }
+    .month span { display: block; font-size: .75rem; line-height: 1.2; }
+    .month[data-level="Watch"] { background: var(--amber-light); color: var(--amber); }
+    .month[data-level="Higher risk"] { background: #f8e8e8; color: #8e3131; }
+    .month[data-level="Lower risk"] { background: var(--green-light); color: var(--green); }
+    .month[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); border-color: var(--ink); }
+    .category-list { margin-top: var(--s2); }
+    .category-list > div { display: grid; grid-template-columns: 1fr auto; gap: var(--s2) var(--s3); padding-block: var(--s3); border-bottom: 1px solid #dce7ee; font-size: var(--label); }
+    .category-list .category-track { grid-column: 1 / -1; }
+    .category-list dt { font-weight: 580; }
+    .category-list dd { font-weight: 660; }
+    dialog { width: min(35rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: var(--s6); border: 1px solid var(--border); border-radius: var(--radius); color: var(--ink); }
+    dialog::backdrop { background: rgb(16 42 66 / .62); }
+    dialog p + p, dialog form { margin-top: var(--s4); }
+    .button { border: 1px solid var(--border); border-radius: .5rem; padding: var(--s2) var(--s3); min-height: 2.75rem; font-size: var(--label); font-weight: 650; background: var(--paper); color: var(--blue-deep); }
+    .button:hover { border-color: var(--blue); }
+    @media (max-width: 980px) {
+      body { display: block; }
+      .sidebar { display: none; }
+      .sidebar.open { position: fixed; display: block; inset: 3.5rem auto 0 0; width: var(--sidebar); overflow-y: auto; }
+      .nav-backdrop { display: block; position: fixed; inset: 3.5rem 0 0; z-index: 1; border: 0; background: rgb(16 42 66 / .4); }
+      .topbar { position: relative; z-index: 3; }
+      #menu-toggle { display: inline-flex; }
+    }
+    @media (max-width: 730px) {
+      main { padding-top: var(--s6); }
+      .workspace { grid-template-columns: 1fr; gap: var(--s4); }
+      .workspace-with-detail { grid-template-areas: "primary" "result" "detail"; grid-template-rows: auto; }
+      .panel { padding: var(--s4); }
+    }
+    @media (max-width: 420px) {
+      .tab .icon { display: none; }
+      .tab { padding-inline: var(--s1); }
+      .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bars li { grid-template-columns: 5.3rem minmax(0, 1fr) 5.1rem; font-size: var(--meta); }
+      .hero-stat { padding-inline: var(--s3); }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sr-only" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 4 3 5-6"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/></symbol>
+    <symbol id="plan" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h6"/></symbol>
+    <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18m-12-5v10"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1h1a3.5 3.5 0 0 1 0 7Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+  <button class="nav-backdrop" type="button" aria-label="Close navigation preview" tabindex="-1" hidden></button>
+  <aside id="sidebar" class="sidebar" aria-label="MedShield dashboard navigation preview"><div class="sidebar-inner">
+    <div class="brand"><img src="medshield_logo.png" alt=""><div><strong>MedShield</strong><small>PHARMA CORP.</small></div></div>
+    <ul>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>Overview</li>
+      <li class="group">Sales</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#chart"/></svg>Sales Analysis</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#box"/></svg>Product Sales</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Sales by Area</li>
+      <li class="group">Planning</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#trend"/></svg>Sales Forecasts</li>
+      <li class="nav-item active" aria-current="page"><svg aria-hidden="true" class="icon"><use href="#plan"/></svg>Inventory Planning</li>
+      <li class="group">Data &amp; checks</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#data"/></svg>Data Sources</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#table"/></svg>Sales Records</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#file"/></svg>Itemized Sales Preview</li>
+      <li class="nav-item"><svg aria-hidden="true" class="icon"><use href="#cloud"/></svg>Weather Data Checks</li>
+    </ul>
+  </div></aside>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="context"><button id="menu-toggle" type="button" aria-label="MedShield navigation preview" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button><span>Planning workspace</span></div>
+        <button type="button" id="open-sources">Source details</button>
+      </div>
+    </header>
+    <main>
+      <header class="page-head">
+        <div><h1>Inventory Planning</h1><p class="small subtle">Review stock, find medicines that sold again, or compare November plans.</p></div>
+        <span class="pill preview">Design preview</span>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Inventory planning task">
+        <button class="tab" type="button" role="tab" id="stock-tab" aria-selected="true" aria-controls="stock-panel"><svg class="icon" aria-hidden="true"><use href="#plan"/></svg>Stock review</button>
+        <button class="tab" type="button" role="tab" id="watchlist-tab" aria-selected="false" aria-controls="watchlist-panel" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#table"/></svg>Medicine watchlist</button>
+        <button class="tab" type="button" role="tab" id="scenario-tab" aria-selected="false" aria-controls="scenario-panel" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>November plan</button>
+      </div>
+
+      <div id="stock-panel" class="workspace workspace-with-detail" role="tabpanel" aria-labelledby="stock-tab" tabindex="0">
+        <section class="panel primary-panel" aria-labelledby="estimate-title">
+          <div class="panel-head">
+            <div><h2 id="estimate-title">Estimated stock value</h2><p class="small subtle">September 2026 · At selling prices</p></div>
+            <span class="pill review">Draft estimate</span>
+          </div>
+          <div class="hero-stat"><strong class="number">₱13.85M</strong><p class="small">Similar in value to 2½ months of recent sales</p></div>
+          <dl class="stock-details">
+            <div><dt>Reserve stock included</dt><dd class="number">₱5.78M</dd><dd class="meta subtle">Extra stock for sales swings</dd></div>
+            <div><dt>Product families included</dt><dd class="number">45</dd><dd class="meta subtle">1,028 need more sales history</dd></div>
+          </dl>
+          <p class="small subtle section-note">Assumes 14 days for suppliers to deliver.</p>
+          <details>
+            <summary>See assumptions and purchase-cost estimate</summary>
+            <p class="small">Estimated stock is <strong>₱13,848,442</strong> at selling prices, including <strong>₱5,776,098</strong> in reserve. Recent sales averaged <strong>₱5,503,871</strong> per month over six months.</p>
+            <p class="small">At recorded trade prices, the estimated purchase cost is <strong>₱6,841,935</strong>. Confirm product groupings, stock on hand, supplier delivery times and expiry dates before buying.</p>
+          </details>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="coverage-title">
+          <div class="panel-head"><div><h2 id="coverage-title">Would it have covered past sales?</h2><p class="small subtle">Select a sales pattern to see what the result means.</p></div></div>
+          <div id="pattern-insight" class="pattern-insight" data-priority="true" role="status" aria-atomic="true">
+            <h3 id="pattern-title">Review hard-to-predict sales first</h3>
+            <p id="pattern-meaning" class="small"><strong>About ₱65 of every ₱100</strong> in past sales value would have been covered.</p>
+            <p id="pattern-action" class="small">Check for large upcoming orders before deciding how much to stock.</p>
+          </div>
+          <div class="pattern-list section-divider" role="group" aria-label="Past sales coverage by sales pattern">
+            <button type="button" class="pattern" data-pattern="steady" aria-pressed="false" aria-controls="pattern-insight">
+              <span class="pattern-main"><strong>Steady sales</strong><strong class="number">97.3% covered</strong></span>
+              <span class="track" aria-hidden="true" style="--reference: 95%"><span style="--share: 97.3%"></span></span>
+              <span class="pattern-labels"><span>Above reference</span><span class="number">95% reference</span></span>
+            </button>
+            <button type="button" class="pattern" data-pattern="variable" aria-pressed="false" aria-controls="pattern-insight">
+              <span class="pattern-main"><strong>Sales with some swings</strong><strong class="number">90.3% covered</strong></span>
+              <span class="track" aria-hidden="true" style="--reference: 95%"><span style="--share: 90.3%"></span></span>
+              <span class="pattern-labels"><span>Below reference</span><span class="number">95% reference</span></span>
+            </button>
+            <button type="button" class="pattern" data-pattern="erratic" aria-pressed="true" aria-controls="pattern-insight">
+              <span class="pattern-main"><strong>Hard to predict</strong><strong class="number">65.4% covered</strong></span>
+              <span class="track" aria-hidden="true" style="--reference: 90%"><span style="--share: 65.4%"></span></span>
+              <span class="pattern-labels"><span>Largest gap</span><span class="number">90% reference</span></span>
+            </button>
+          </div>
+          <details>
+            <summary>What do the bars and marks mean?</summary>
+            <p class="small">The blue bar shows how much past sales value the stock would have covered. The dark mark shows the target used to work out the stock estimate.</p>
+          </details>
+        </section>
+        <section class="panel detail-panel" aria-labelledby="family-title">
+          <h2 id="family-title">Four largest product families</h2>
+          <p class="small subtle section-note">SPEEDA alone accounts for 46% of the estimate.</p>
+          <ol class="bars" aria-label="Top four product families by estimated stock value">
+            <li><strong>SPEEDA</strong><span class="track" aria-hidden="true"><span style="--share: 100%"></span></span><span class="number">₱6,399,249</span></li>
+            <li><strong>ZINACARE</strong><span class="track" aria-hidden="true"><span style="--share: 14.962%"></span></span><span class="number">₱957,450</span></li>
+            <li><strong>RELAXSAPH</strong><span class="track" aria-hidden="true"><span style="--share: 11.882%"></span></span><span class="number">₱760,346</span></li>
+            <li><strong>MORNEM</strong><span class="track" aria-hidden="true"><span style="--share: 8.316%"></span></span><span class="number">₱532,178</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <div id="watchlist-panel" class="workspace" role="tabpanel" aria-labelledby="watchlist-tab" tabindex="0" hidden>
+        <section class="panel" aria-labelledby="watchlist-title">
+          <div class="panel-head"><div><h2 id="watchlist-title">Which medicines sold again?</h2><p class="small subtle">September 2026 · Ranked using sales through August</p></div><span class="pill">Past test</span></div>
+          <div class="hero-stat"><strong>10 of 10</strong><p class="small">medicine families on the list recorded a September sale</p></div>
+          <label class="search-field" for="watchlist-search">Find a medicine family<input type="search" id="watchlist-search" placeholder="For example, EPIX" autocomplete="off"></label>
+          <p id="watchlist-status" class="small subtle" role="status">Showing all 10 families</p>
+          <ol id="watchlist-names" class="medicine-list" aria-label="Medicine families ranked for September 2026">
+            <li>SHARJVAX</li><li>BUPIRIGHT</li><li>FERGLOBIN</li><li>ENHAMOX</li><li>AMBIDOL</li><li>KZIDINE</li><li>PHYTOBAS</li><li>BENERVA PLUS</li><li>EPIX</li><li>EMZART</li>
+          </ol>
+          <details><summary>What had sold before September?</summary><p class="small">Every family on the September list recorded sales in each of the six months from March through August 2026.</p></details>
+        </section>
+
+        <section class="panel" aria-labelledby="watchlist-compare-title">
+          <div class="panel-head"><div><h2 id="watchlist-compare-title">Did six months of sales history help?</h2><p class="small subtle">Following-month sales · February 2024–September 2026</p></div></div>
+          <ul class="compare-replay" aria-label="Selections with a recorded sale in the following month">
+            <li><strong><span>Picked using six months of sales</span><span class="number">301 of 320</span></strong><div class="track" aria-hidden="true"><span style="--share:94.0625%"></span></div></li>
+            <li><strong><span>Picked using the previous month</span><span class="number">229 of 320</span></strong><div class="track prior" aria-hidden="true"><span style="--share:71.5625%"></span></div></li>
+          </ul>
+          <p class="small section-divider">Looking at six months found <strong>72 more picks</strong> that sold the following month in this test.</p>
+          <details><summary>What counts as one pick?</summary><p class="small">The list makes ten picks per month. A medicine family can appear in more than one month. This test checks for a recorded sale.</p></details>
+        </section>
+      </div>
+
+      <div id="scenario-panel" class="workspace workspace-with-detail" role="tabpanel" aria-labelledby="scenario-tab" tabindex="0" hidden>
+        <section class="panel primary-panel" aria-labelledby="scenario-title">
+          <div class="panel-head"><div><h2 id="scenario-title">How much extra stock for November?</h2><p class="small subtle">Choose an option to update the total and breakdown.</p></div><span class="pill review">Draft plan</span></div>
+          <p class="small subtle" id="plan-amount">+20% adds ₱20 of stock for every ₱100 in usual sales during each category’s peak months.</p>
+          <div class="options" role="group" aria-label="Extra stock options" aria-describedby="plan-amount">
+            <button class="option" type="button" data-buffer="20" aria-pressed="false"><strong>+20%</strong><span class="number">₱122,549</span></button>
+            <button class="option" type="button" data-buffer="40" aria-pressed="true"><strong>+40%</strong><span class="number">₱245,098</span></button>
+            <button class="option" type="button" data-buffer="60" aria-pressed="false"><strong>+60%</strong><span class="number">₱367,647</span></button>
+          </div>
+        </section>
+        <section class="panel result-panel" aria-labelledby="plan-title">
+          <div class="panel-head"><div><h2 id="plan-title">November plan breakdown</h2><p class="small subtle">Extra stock at selling prices · Company-wide sales</p></div></div>
+          <div class="hero-stat" role="status" aria-atomic="true">
+            <strong class="number" id="plan-total">₱245,098</strong>
+            <p class="small" id="plan-comparison">Extra stock value for the +40% option.</p>
+          </div>
+          <dl class="category-list" aria-label="Extra stock value by category">
+            <div><dt>Antibacterials</dt><dd class="number" data-category="antibacterials">₱203,312</dd><dd class="category-track" aria-hidden="true"><span class="track"><span style="--share: 82.95%"></span></span></dd></div>
+            <div><dt>Respiratory</dt><dd class="number" data-category="respiratory">₱21,800</dd><dd class="category-track" aria-hidden="true"><span class="track"><span style="--share: 8.89%"></span></span></dd></div>
+            <div><dt>Critical care</dt><dd class="number" data-category="criticalCare">₱19,986</dd><dd class="category-track" aria-hidden="true"><span class="track"><span style="--share: 8.15%"></span></span></dd></div>
+          </dl>
+          <div class="section-divider"><h3>Before any purchase</h3><p class="small section-note">Check stock on hand, purchase prices, delivery times and expiry dates.</p></div>
+        </section>
+        <section class="panel detail-panel" aria-labelledby="calendar-title">
+          <h2 id="calendar-title">Seasonal calendar</h2>
+          <p class="small subtle section-note">Typical outbreak and weather patterns across CALABARZON, MIMAROPA and Bicol.</p>
+          <div class="calendar" role="group" aria-label="Select a month to see typical seasonal risk">
+            <button class="month" type="button" data-month="January" data-level="Watch" aria-label="January, watch" aria-pressed="false">Jan<span>Watch</span></button>
+            <button class="month" type="button" data-month="February" data-level="Watch" aria-label="February, watch" aria-pressed="false">Feb<span>Watch</span></button>
+            <button class="month" type="button" data-month="March" data-level="Lower risk" aria-label="March, lower risk" aria-pressed="false">Mar<span>Low</span></button>
+            <button class="month" type="button" data-month="April" data-level="Lower risk" aria-label="April, lower risk" aria-pressed="false">Apr<span>Low</span></button>
+            <button class="month" type="button" data-month="May" data-level="Watch" aria-label="May, watch" aria-pressed="false">May<span>Watch</span></button>
+            <button class="month" type="button" data-month="June" data-level="Higher risk" aria-label="June, higher risk" aria-pressed="false">Jun<span>High</span></button>
+            <button class="month" type="button" data-month="July" data-level="Higher risk" aria-label="July, higher risk" aria-pressed="false">Jul<span>High</span></button>
+            <button class="month" type="button" data-month="August" data-level="Higher risk" aria-label="August, higher risk" aria-pressed="false">Aug<span>High</span></button>
+            <button class="month" type="button" data-month="September" data-level="Higher risk" aria-label="September, higher risk" aria-pressed="false">Sep<span>High</span></button>
+            <button class="month" type="button" data-month="October" data-level="Higher risk" aria-label="October, higher risk" aria-pressed="false">Oct<span>High</span></button>
+            <button class="month" type="button" data-month="November" data-level="Watch" aria-label="November, watch" aria-pressed="true">Nov<span>Watch</span></button>
+            <button class="month" type="button" data-month="December" data-level="Watch" aria-label="December, watch" aria-pressed="false">Dec<span>Watch</span></button>
+          </div>
+          <div class="season-status" id="season-status" data-level="Watch" role="status" aria-atomic="true">
+            <strong id="month-heading" class="small">November · Watch</strong>
+            <p id="month-outlook" class="small">Leptospirosis and severe respiratory infections typically peak this month.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="panel-head"><h2 id="sources-title">Source details</h2></div>
+    <p class="small">This preview uses saved MedShield figures. The September 2026 estimate assumes a 14-day delivery time and uses draft product groupings.</p>
+    <p class="small">November outbreak and weather patterns help planners decide when to review extra stock. The +20% and +60% examples scale the saved +40% figures for usual company-wide sales.</p>
+    <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </dialog>
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const selectTab = (selected) => {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+      selected.focus();
+    };
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
+        const destination = destinations[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        selectTab(tabs[(destination + tabs.length) % tabs.length]);
+      });
+    }
+
+    const patterns = {
+      steady: {
+        title: 'Steady sales were above the reference',
+        amount: 97,
+        action: 'Use past results as a starting point and confirm the stock on hand.',
+      },
+      variable: {
+        title: 'Sales with some swings fell short',
+        amount: 90,
+        action: 'Check upcoming orders and recent sales before relying on the estimate.',
+      },
+      erratic: {
+        title: 'Review hard-to-predict sales first',
+        amount: 65,
+        action: 'Check for large upcoming orders before deciding how much to stock.',
+      },
+    };
+    const patternButtons = document.querySelectorAll('[data-pattern]');
+    for (const button of patternButtons) {
+      button.addEventListener('click', () => {
+        const pattern = button.dataset.pattern;
+        const { title, amount, action } = patterns[pattern];
+        for (const option of patternButtons) option.setAttribute('aria-pressed', String(option === button));
+        document.getElementById('pattern-insight').dataset.priority = String(pattern === 'erratic');
+        document.getElementById('pattern-title').textContent = title;
+        document.querySelector('#pattern-meaning strong').textContent = 'About ₱' + amount + ' of every ₱100';
+        document.getElementById('pattern-action').textContent = action;
+      });
+    }
+
+    const watchlistSearch = document.getElementById('watchlist-search');
+    const watchlistNames = document.querySelectorAll('#watchlist-names li');
+    watchlistSearch.addEventListener('input', () => {
+      const query = watchlistSearch.value.trim().toLowerCase();
+      let matches = 0;
+      for (const family of watchlistNames) {
+        const visible = family.textContent.toLowerCase().includes(query);
+        family.hidden = !visible;
+        if (visible) matches++;
+      }
+      document.getElementById('watchlist-status').textContent = matches
+        ? 'Showing ' + matches + ' of ' + watchlistNames.length + ' families'
+        : 'No matching families. Try a shorter name.';
+    });
+
+    const pesos = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
+    const valuesAtFortyPercent = { antibacterials: 203312, respiratory: 21800, criticalCare: 19986 };
+    const referenceTotal = Object.values(valuesAtFortyPercent).reduce((sum, value) => sum + value, 0);
+    const bufferButtons = document.querySelectorAll('[data-buffer]');
+    for (const button of bufferButtons) {
+      button.addEventListener('click', () => {
+        const percentage = Number(button.dataset.buffer);
+        let total = 0;
+        for (const [category, value] of Object.entries(valuesAtFortyPercent)) {
+          const amount = Math.round(value * percentage / 40);
+          document.querySelector('[data-category="' + category + '"]').textContent = pesos.format(amount);
+          total += amount;
+        }
+        for (const option of bufferButtons) option.setAttribute('aria-pressed', String(option === button));
+        document.getElementById('plan-total').textContent = pesos.format(total);
+        const difference = total - referenceTotal;
+        document.getElementById('plan-comparison').textContent = difference === 0
+          ? 'Extra stock value for the +40% option.'
+          : pesos.format(Math.abs(difference)) + (difference < 0 ? ' less' : ' more') + ' than the +40% option, at selling prices.';
+      });
+    }
+
+    const monthButtons = document.querySelectorAll('[data-month]');
+    const seasonalDescriptions = {
+      Watch: 'Outbreaks, heavy rain or typhoons typically warrant a closer look.',
+      'Higher risk': 'The calendar shows an outbreak peak alongside a rainy or typhoon month.',
+      'Lower risk': 'Fewer seasonal warning signs appear in the historical calendar.',
+    };
+    for (const button of monthButtons) {
+      button.addEventListener('click', () => {
+        const { month, level } = button.dataset;
+        for (const option of monthButtons) option.setAttribute('aria-pressed', String(option === button));
+        document.getElementById('season-status').dataset.level = level;
+        document.getElementById('month-heading').textContent = month + ' · ' + level;
+        document.getElementById('month-outlook').textContent = month === 'November'
+          ? 'Leptospirosis and severe respiratory infections typically peak this month.'
+          : seasonalDescriptions[level];
+      });
+    }
+
+    document.getElementById('open-sources').addEventListener('click', () => document.getElementById('sources').showModal());
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navBackdrop = document.querySelector('.nav-backdrop');
+    const setMenuOpen = (open) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      sidebar.classList.toggle('open', open);
+      navBackdrop.hidden = !open;
+    };
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    navBackdrop.addEventListener('click', () => { setMenuOpen(false); menuToggle.focus(); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>

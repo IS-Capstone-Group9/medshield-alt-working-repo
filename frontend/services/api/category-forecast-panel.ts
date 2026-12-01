@@ -19,6 +19,8 @@ export interface CategoryForecastRow {
   range_low_php: number | null
   range_high_php: number | null
   forecast_quarter_php: number | null
+  avg_monthly_miss_php?: number | null
+  worst_month_miss_php?: number | null
 }
 
 export interface CategoryForecastsPayload {
@@ -39,6 +41,7 @@ export interface CategoryForecastsPayload {
   with_peso_forecast: CategoryForecastRow[]
   irregular_series: CategoryForecastRow[]
   bias_note: string
+  peso_miss_note?: string
   guardrail: string
   forecast_approved: boolean
   procurement_approved: boolean
@@ -47,6 +50,8 @@ export interface CategoryForecastsPayload {
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
+/** Peso miss: "₱735k"; unavailable (not reproduced or not computed) shows an explicit dash with a title. */
+const fmtMiss = (v: number | null | undefined) => v == null || !Number.isFinite(v) ? '<span title="Not available: did not reproduce the stored backtest">—</span>' : fmtM(v)
 const fmtM = (v: number | null) => {
   if (v === null) return '—'
   const sign = v < 0 ? '−' : ''
@@ -127,6 +132,7 @@ export function installCategoryForecastPanel(root: HTMLElement) {
                 <th scope="col" class="cf-num">80% range</th>
                 <th scope="col" class="cf-num">Next quarter</th>
                 <th scope="col" class="cf-num">Backtest WAPE</th>
+                <th scope="col" class="cf-num" title="Average monthly miss in pesos over the backtest months">Avg monthly miss (₱)</th>
                 <th scope="col" class="cf-num">Bias</th>
                 <th scope="col" class="cf-num">In range</th>
               </tr>
@@ -144,6 +150,7 @@ export function installCategoryForecastPanel(root: HTMLElement) {
                   <th scope="col" class="cf-num">Routine (last 12m)</th>
                   <th scope="col" class="cf-num">Large orders (last 12m)</th>
                   <th scope="col" class="cf-num">Backtest WAPE</th>
+                  <th scope="col" class="cf-num" title="Average monthly miss in pesos over the backtest months">Avg monthly miss (₱)</th>
                   <th scope="col">Status</th>
                 </tr>
               </thead>
@@ -175,6 +182,8 @@ export function installCategoryForecastPanel(root: HTMLElement) {
       'forecast_quarter_php',
       'test_wape_pct',
       'test_bias_pct',
+      'avg_monthly_miss_php',
+      'worst_month_miss_php',
       'range_inside_pct',
       'routine_last_12m_php',
       'large_orders_last_12m_php',
@@ -193,6 +202,8 @@ export function installCategoryForecastPanel(root: HTMLElement) {
           r.forecast_quarter_php ?? '',
           r.test_wape_pct ?? '',
           r.test_bias_pct ?? '',
+          r.avg_monthly_miss_php == null ? '' : r.avg_monthly_miss_php.toFixed(2),
+          r.worst_month_miss_php == null ? '' : r.worst_month_miss_php.toFixed(2),
           r.range_inside_pct,
           r.routine_last_12m_php.toFixed(2),
           r.large_orders_last_12m_php.toFixed(2),
@@ -215,7 +226,7 @@ export function installCategoryForecastPanel(root: HTMLElement) {
       if (disposed) return
       payload = data
       q('cfNextCol').textContent = monthLabel(data.source.next_month)
-      q('cfBias').textContent = data.bias_note
+      q('cfBias').textContent = data.peso_miss_note ? `${data.bias_note} ${data.peso_miss_note}` : data.bias_note
 
       q('cfForecastBody').innerHTML = data.with_peso_forecast
         .map(
@@ -225,6 +236,7 @@ export function installCategoryForecastPanel(root: HTMLElement) {
             <td class="cf-num">${fmtM(r.range_low_php)} – ${fmtM(r.range_high_php)}</td>
             <td class="cf-num"><strong>${fmtM(r.forecast_quarter_php)}</strong></td>
             <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
+            <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
             <td class="cf-num">${fmtSignedPct(r.test_bias_pct)}</td>
             <td class="cf-num">${fmtPct(r.range_inside_pct)}</td>
           </tr>`,
@@ -233,13 +245,15 @@ export function installCategoryForecastPanel(root: HTMLElement) {
 
       q('cfIrregSummary').textContent =
         `${data.counts.too_irregular} categories too irregular for a peso forecast (backtest WAPE > 50%)`
-      q('cfIrregBody').innerHTML = data.irregular_series
+      q('cfIrregBody').innerHTML = [...data.irregular_series]
+        .sort((a, b) => (b.avg_monthly_miss_php ?? -1) - (a.avg_monthly_miss_php ?? -1))
         .map(
           (r) => `<tr>
             <td>${esc(r.series)}</td>
             <td class="cf-num">${fmtM(r.routine_last_12m_php)}</td>
             <td class="cf-num">${fmtM(r.large_orders_last_12m_php)}</td>
             <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
+            <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
             <td style="color:#526477">Use watchlist / sell-next-month outlook</td>
           </tr>`,
         )

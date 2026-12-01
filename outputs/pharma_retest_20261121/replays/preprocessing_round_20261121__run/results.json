@@ -1,0 +1,289 @@
+{
+ "rules_sha256": "27cd0eea638081804142ebb06f434d5d0d1e707e728fc47289c260ca53f5801b",
+ "xgboost_version": "3.4.1",
+ "index_last_month_available": "2025-12",
+ "reference_test": {
+  "wape_pct": 32.67322154460354,
+  "bias_pct": -20.026822266680977
+ },
+ "selected": {
+  "MEAN6": "RAW",
+  "THETA": "DEFL",
+  "RIDGE": "LOG",
+  "GLOBAL": "RAW"
+ },
+ "checks": {
+  "MEAN6": {
+   "selected": "RAW",
+   "note": "reference selected; no challenger"
+  },
+  "THETA": {
+   "selected": "DEFL",
+   "test": {
+    "wape_pct": 33.5135529354211,
+    "bias_pct": -16.67498151368148
+   },
+   "bootstrap_975_interval": [
+    -146225.67009492655,
+    241569.6473681539
+   ],
+   "interval_below_0": false,
+   "bias_within_5": false,
+   "both_halves": false,
+   "PASS": false
+  },
+  "RIDGE": {
+   "selected": "LOG",
+   "test": {
+    "wape_pct": 39.57943945563377,
+    "bias_pct": -7.067851953602298
+   },
+   "bootstrap_975_interval": [
+    -54516.769395583906,
+    662706.5408615328
+   ],
+   "interval_below_0": false,
+   "bias_within_5": false,
+   "both_halves": false,
+   "PASS": false
+  },
+  "GLOBAL": {
+   "selected": "RAW",
+   "test": {
+    "wape_pct": 92.48714795506473,
+    "bias_pct": 57.95291842614977
+   },
+   "bootstrap_975_interval": [
+    28075.779528993873,
+    5897391.787103722
+   ],
+   "interval_below_0": false,
+   "bias_within_5": false,
+   "both_halves": false,
+   "PASS": false
+  }
+ },
+ "grid": {
+  "MEAN6/RAW": {
+   "development": {
+    "wape_pct": 46.83368771499701,
+    "bias_pct": 13.616805841457088
+   },
+   "test": {
+    "wape_pct": 32.67322154460354,
+    "bias_pct": -20.026822266680977
+   }
+  },
+  "THETA/RAW": {
+   "development": {
+    "wape_pct": 48.63087611546451,
+    "bias_pct": 10.602149805896644
+   },
+   "test": {
+    "wape_pct": 33.350594557489465,
+    "bias_pct": -16.74820007588108
+   }
+  },
+  "RIDGE/RAW": {
+   "development": {
+    "wape_pct": 58.15663561175218,
+    "bias_pct": 34.04647189400781
+   },
+   "test": {
+    "wape_pct": 38.371809986776654,
+    "bias_pct": -11.603553708344643
+   }
+  },
+  "MEAN6/LOG": {
+   "development": {
+    "wape_pct": 49.846377402916254,
+    "bias_pct": 21.450084617627226
+   },
+   "test": {
+    "wape_pct": 30.655409239659267,
+    "bias_pct": -14.035726318052514
+   }
+  },
+  "THETA/LOG": {
+   "development": {
+    "wape_pct": 52.15346267723343,
+    "bias_pct": 19.707300639685137
+   },
+   "test": {
+    "wape_pct": 30.27616975853902,
+    "bias_pct": -9.877149499940224
+   }
+  },
+  "RIDGE/LOG": {
+   "development": {
+    "wape_pct": 49.08194513715038,
+    "bias_pct": 24.544938360440696
+   },
+   "test": {
+    "wape_pct": 39.57943945563377,
+    "bias_pct": -7.067851953602298
+   }
+  },
+  "MEAN6/DEFL": {
+   "development": {
+    "wape_pct": 47.09490079734727,
+    "bias_pct": 14.518591144984656
+   },
+   "test": {
+    "wape_pct": 32.67430667043511,
+    "bias_pct": -19.988216158894804
+   }
+  },
+  "THETA/DEFL": {
+   "development": {
+    "wape_pct": 48.49243941643063,
+    "bias_pct": 10.469569865993842
+   },
+   "test": {
+    "wape_pct": 33.5135529354211,
+    "bias_pct": -16.67498151368148
+   }
+  },
+  "RIDGE/DEFL": {
+   "development": {
+    "wape_pct": 58.08947284807389,
+    "bias_pct": 34.11802104444993
+   },
+   "test": {
+    "wape_pct": 38.26843545927859,
+    "bias_pct": -12.074430992080877
+   }
+  },
+  "MEAN6/CAP": {
+   "development": {
+    "wape_pct": 46.83368771499701,
+    "bias_pct": 13.616805841457088
+   },
+   "test": {
+    "wape_pct": 34.65888952193324,
+    "bias_pct": -28.453964186156558
+   }
+  },
+  "THETA/CAP": {
+   "development": {
+    "wape_pct": 48.621973160208846,
+    "bias_pct": 10.593246850640982
+   },
+   "test": {
+    "wape_pct": 33.275947142538165,
+    "bias_pct": -25.998250855318197
+   }
+  },
+  "RIDGE/CAP": {
+   "development": {
+    "wape_pct": 58.095676006883714,
+    "bias_pct": 34.14682157760981
+   },
+   "test": {
+    "wape_pct": 36.230026035895726,
+    "bias_pct": -23.388161927886387
+   }
+  },
+  "MEAN6/WDAY": {
+   "development": {
+    "wape_pct": 47.43141960944181,
+    "bias_pct": 13.85521146151977
+   },
+   "test": {
+    "wape_pct": 32.39464669471026,
+    "bias_pct": -19.915450977944584
+   }
+  },
+  "THETA/WDAY": {
+   "development": {
+    "wape_pct": 49.259296593698686,
+    "bias_pct": 12.111697272616205
+   },
+   "test": {
+    "wape_pct": 32.92727645854503,
+    "bias_pct": -17.231319606616907
+   }
+  },
+  "RIDGE/WDAY": {
+   "development": {
+    "wape_pct": 59.53016193448868,
+    "bias_pct": 36.23433794826693
+   },
+   "test": {
+    "wape_pct": 39.337968606209586,
+    "bias_pct": -11.185379426505333
+   }
+  },
+  "MEAN6/DEFL_WDAY": {
+   "development": {
+    "wape_pct": 47.70530046392422,
+    "bias_pct": 14.749857249566636
+   },
+   "test": {
+    "wape_pct": 32.397312256333606,
+    "bias_pct": -19.87702526286903
+   }
+  },
+  "THETA/DEFL_WDAY": {
+   "development": {
+    "wape_pct": 49.0982435776737,
+    "bias_pct": 11.850299683218218
+   },
+   "test": {
+    "wape_pct": 33.04449977459098,
+    "bias_pct": -17.155660671502183
+   }
+  },
+  "RIDGE/DEFL_WDAY": {
+   "development": {
+    "wape_pct": 59.518695718154774,
+    "bias_pct": 36.332562719918286
+   },
+   "test": {
+    "wape_pct": 39.19492544810163,
+    "bias_pct": -11.71198088810291
+   }
+  },
+  "GLOBAL/RAW": {
+   "development": {
+    "wape_pct": 72.83456644226483,
+    "bias_pct": 44.79946594107423
+   },
+   "test": {
+    "wape_pct": 92.48714795506473,
+    "bias_pct": 57.95291842614977
+   }
+  },
+  "GLOBAL/DEFL": {
+   "development": {
+    "wape_pct": 75.33512596421771,
+    "bias_pct": 46.44759722582771
+   },
+   "test": {
+    "wape_pct": 98.70799213801237,
+    "bias_pct": 66.87147665866945
+   }
+  },
+  "GLOBAL/WDAY": {
+   "development": {
+    "wape_pct": 74.34762921081568,
+    "bias_pct": 44.91815785992328
+   },
+   "test": {
+    "wape_pct": 99.10344962048484,
+    "bias_pct": 70.12852843399226
+   }
+  },
+  "GLOBAL/DEFL_WDAY": {
+   "development": {
+    "wape_pct": 73.70230271667049,
+    "bias_pct": 45.38823510388074
+   },
+   "test": {
+    "wape_pct": 99.57887780595175,
+    "bias_pct": 69.28911787855355
+   }
+  }
+ },
+ "forecast_approved": false
+}

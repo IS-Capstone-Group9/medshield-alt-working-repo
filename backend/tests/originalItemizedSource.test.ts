@@ -240,7 +240,7 @@ test('warehouse_head dynamically resolves the promoted release_pointer head and 
   }]
   const execute = async (sql: string): Promise<DatabricksStatementResult> => {
     if (sql.includes('release_pointer')) return {rows: headRows, columns: Object.keys(headRows[0] ?? {})}
-    if (sql.includes('release_abcdef0123456789_fact_sales_lines')) {
+    if (sql.includes('release_abcdef0123456789_fact_sales_line')) {
       const row = {records: '42500', unique_records: '42500', net_sales: factNet}
       return {rows: [row], columns: Object.keys(row)}
     }
@@ -250,11 +250,11 @@ test('warehouse_head dynamically resolves the promoted release_pointer head and 
     const release = await readOriginalItemizedRelease(execute)
     assert.equal(release.warehouse_head?.release_id, 'abcdef0123456789')
     assert.equal(release.warehouse_head?.declared_last_month, '2026-11')
-    assert.equal(release.source_table, 'workspace.medshield_warehouse.release_abcdef0123456789_fact_sales_lines')
+    assert.equal(release.source_table, 'workspace.medshield_warehouse.release_abcdef0123456789_fact_sales_line')
     assert.equal(release.original_itemized?.application_connection, 'warehouse_head_live')
     assert.equal(release.original_itemized?.financial_release_approved, false)
     const sql = originalItemizedFactSql(release)
-    assert.ok(sql.includes('`workspace`.`medshield_warehouse`.`release_abcdef0123456789_fact_sales_lines`'))
+    assert.ok(sql.includes('`workspace`.`medshield_warehouse`.`release_abcdef0123456789_fact_sales_line`'))
     assert.ok(sql.includes('cat.reporting_category'))
 
     factNet = '685123456.79'

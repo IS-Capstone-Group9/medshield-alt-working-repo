@@ -1,5 +1,15 @@
 # Database migration regressions — 16 October 2026
 
+## Privileged-access hardening — 1 December 2026
+
+From `backend/`, `node --import tsx --test tests/acceptanceSurvey.test.ts tests/financialScope.test.ts tests/itemizedPreview.test.ts tests/role-matrix.test.ts tests/sales-ingestion.test.ts` passed **95 tests**, then `npm run build` passed. Coverage includes detailed-record role denial, password-only Supabase sessions receiving `MFA_REQUIRED`, audit-before-export failure, dedicated survey-signing-key rejection, and separate controlled-ingestion credentials. From `frontend/`, `npm run lint`, `npm run build`, and `npx playwright test e2e/privileged-access.spec.ts --workers=1` passed; the browser run passed **2 of 2** MFA-required UI cases. A Node assertion evaluated the production Next configuration and confirmed the report-only CSP includes a self default source, a configured gateway origin and no object source. These tests use fixtures and local build output. They do not prove Supabase MFA enrollment/recovery, provider role assignments, deployed headers, Databricks credential separation or audit durability in a hosted target.
+
+## Senior QA remediation — 30 November 2026
+
+The checked paths cover client-directory removal from production assets, aggregate Area exports, separate planning and CSV units, survey provenance and authorization, bounded identity lookup retries, promoted warehouse fact resolution, and forecast origin behavior when a new month arrives. Build the frontend with `npm run build` while `next dev` is stopped, then run `npm run check:public-assets`. The signed-in standalone verification used the configured Supabase and pinned Databricks sources and checked anonymous denial, live dashboard reconciliation, restricted survey summary, and sign-out. The dynamic-head check was read-only.
+
+The full gateway run in the working tree passed 812 tests using `node --import tsx --test --test-concurrency=4 'tests/*.test.ts'` from `backend/`. The Databricks project test suite recorded 306 passes and nine existing historical skips. Offline analytics recorded 710 passes. The scoped Chromium run passed 83 browser fixtures across 12 specs, including repaired dashboard regressions, desktop and narrow layouts, unavailable states, and the planning, privacy and aggregate export contracts. Release-bound CI, Docker startup, a staged upload and rollback, client acceptance and prospective scoring need their own evidence. [Current state](CURRENT_STATE.md#senior-qa-remediation--30-november-2026)
+
 ## Dashboard toolbar and chart accessibility regressions — 29 November 2026
 
 From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/qa-frontend-remediation.spec.ts e2e/exploratory-anomaly-panel.spec.ts --workers=2`. The seven Chromium fixture tests passed with the frontend changes from `08d7684` applied to `medshield/update_12`. Coverage includes seven page toolbars at 1440px and 390px, keyboard dismissal and focus restoration for toolbar help, Sales Records scope placement, sidebar and topbar label parity, the recorded-net-sales forecast target, the Sales Growth chart's signed peso description, and the unusual-months chart's axes, click behavior and unavailable-source state. Frontend TypeScript, focused lint and the generated CSV binding check also passed. The production build, signed-in warehouse flow and manual screen-reader behavior remain unverified for this import.
@@ -3401,7 +3411,7 @@ cd frontend
 npm run test:e2e
 ```
 
-The suite covers dashboard loading, metrics, sales diagnostics, heatmaps, buyer/area views, forecast validation, external regression, product prioritization, planning, client references, and overview evidence limits. Live suites share `e2e/helpers/dashboard.ts`: they wait for `.medshield-root[data-source-state="ready"]` before checking KPIs and report source diagnostics when loading fails. Topbar presence and network idle alone are not readiness evidence.
+The suite covers dashboard loading, metrics, sales diagnostics, heatmaps, buyer/area views, forecast validation, external regression, product prioritization, planning, public-asset privacy, and overview evidence limits. Live suites share `e2e/helpers/dashboard.ts` and wait for `.medshield-root[data-source-state="ready"]` before checking KPIs. They report source diagnostics when loading fails.
 
 MedShield release acceptance is desktop-only. The separate exploratory mobile overview check runs only when `MEDSHIELD_QA_MOBILE=true`; skipping it does not certify mobile support.
 

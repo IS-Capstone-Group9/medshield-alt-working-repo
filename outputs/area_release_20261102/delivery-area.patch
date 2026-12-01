@@ -1,0 +1,1276 @@
+--- /dev/null
++++ b/backend/src/deliveryAreaReview.ts
+@@ -0,0 +1,34 @@
++import {readRegionalReview,microsText,type RegionalMonth} from './regionalSalesReview'
++import {decimalMicros} from './itemizedPreview'
++import {monthIndex,monthLabel} from './forecastEvidence'
++
++function financialSummary(rows:RegionalMonth[]){
++  const sum=(key:'net_sales_php'|'gross_profit_php'|'margin_revenue_basis_php')=>{const values=rows.filter(r=>r[key]!==null);return values.length?microsText(values.reduce((n,r)=>n+decimalMicros(r[key]!),0n)):null}
++  const net=sum('net_sales_php'),profit=sum('gross_profit_php'),basis=sum('margin_revenue_basis_php')
++  const records=rows.reduce((n,r)=>n+r.records,0),supported=rows.reduce((n,r)=>n+r.margin_eligible_records,0)
++  return {records,net_eligible_records:rows.reduce((n,r)=>n+r.net_eligible_records,0),margin_eligible_records:supported,
++    net_sales_php:net,gross_profit_php:profit,margin_revenue_basis_php:basis,
++    gross_margin_pct:basis!==null&&decimalMicros(basis)!==0n?100*Number(profit)/Number(basis):null,
++    financial_support_record_pct:records?100*supported/records:null}
++}
++
++/** Area rows are retained during the same validated read as company/region controls. */
++export async function readDeliveryAreaReview(reader=readRegionalReview) {
++  const regional=await reader()
++  const calendar=Array.from({length:monthIndex(regional.source.calendar_end)-monthIndex(regional.source.calendar_start)+1},(_,i)=>monthLabel(monthIndex(regional.source.calendar_start)+i))
++  const members=regional.mappings.map((m:{recorded_label:string})=>({area:m.recorded_label,members:[m.recorded_label]})).concat([{area:'CAVITE PROVINCE',members:['CAVITE','LOWER CAVITE']}])
++  const coverage=members.map(({area,members}:{area:string;members:string[]})=>{
++    const rows=regional.area_months.filter(r=>members.includes(r.area)),observed=[...new Set(rows.filter(r=>r.net_sales_php!==null).map(r=>r.period))].sort()
++    return {area,members,first_observed:observed[0]??null,latest_observed:observed.at(-1)??null,observed_months:observed.length,
++      missing_or_ineligible_months:calendar.filter(p=>!observed.includes(p)),summary:financialSummary(rows)}
++  })
++  const studyAreas=['QUEZON','BATANGAS'],targetMonths=Array.from({length:9},(_,i)=>'2026-'+String(i+1).padStart(2,'0'))
++  const matched=targetMonths.filter(p=>studyAreas.every(area=>[p,'2025'+p.slice(4)].every(period=>regional.area_months.some(r=>r.area===area&&r.period===period&&r.net_sales_php!==null))))
++  const study_comparison={base_year:2025,target_year:2026,requested_months:targetMonths,common_matched_months:matched,excluded_months:targetMonths.filter(p=>!matched.includes(p)),
++    areas:studyAreas.map(area=>({area,base:financialSummary(regional.area_months.filter(r=>r.area===area&&matched.some(p=>'2025'+p.slice(4)===r.period))),target:financialSummary(regional.area_months.filter(r=>r.area===area&&matched.includes(r.period)))}))}
++  return {status:'delivery_area_review_v1',regional,area_months:regional.area_months,
++    coverage,study_comparison,
++    comparison_policy:'common_observed_months_and_common_matched_yoy_v1',
++    rollup:{label:'CAVITE PROVINCE',members:['CAVITE','LOWER CAVITE'],additive_to_source_labels:false},
++    stl:{status:'separate_warehouse_candidate',reason:'Load /api/sales/delivery-area-stl for separately verified historical area components; regional components are not area results.'}}
++}
+--- /dev/null
++++ b/backend/src/deliveryAreaStl.ts
+@@ -0,0 +1,50 @@
++import assert from 'node:assert/strict'
++import {executeDatabricksStatement} from './databricks'
++import {readRegionalReview,regionalHash,microsText} from './regionalSalesReview'
++import {decimalMicros} from './itemizedPreview'
++import {monthIndex,monthLabel} from './forecastEvidence'
++import {regionalStrengthSummary} from './regionalStlReview'
++export const AREA_STL_BINDING={table:'workspace.medshield_original_gold_20261026.area_stl_b048eddb4de40a23_candidate',artifactSha256:'b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f'} as const
++export function validateAreaStl(raw:string,current:Awaited<ReturnType<typeof readRegionalReview>>){
++  assert.ok(Buffer.byteLength(raw)<500_000);assert.equal(regionalHash(raw),AREA_STL_BINDING.artifactSha256)
++  const data=JSON.parse(raw)
++  assert.equal(data.schema_version,'delivery_area_stl_v1');assert.deepEqual(data.source,current.source)
++  assert.deepEqual(data.protocol,{period:12,seasonal_window:13,robust:true,minimum_contiguous_months:36,missing_policy:'no_imputation_split_at_gaps',interpretation:'full_segment_retrospective_not_origin_safe_forecast_feature'})
++  for(const key of ['forecast_approved','financial_publication_approved','external_join_approved','future_forecasts_generated'])assert.equal(data[key],false)
++  assert.deepEqual(data.series.map((s:any)=>s.area),['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR','CAVITE PROVINCE'])
++  let fits=0
++  for(const s of data.series){
++    const members=s.area==='CAVITE PROVINCE'?['CAVITE','LOWER CAVITE']:[s.area];assert.deepEqual(s.members,members)
++    const observed=new Map<string,bigint>()
++    for(const r of current.area_months)if(members.includes(r.area)&&r.net_sales_php!==null)observed.set(r.period,(observed.get(r.period)??0n)+decimalMicros(r.net_sales_php))
++    const start=monthIndex(current.source.calendar_start),end=monthIndex(current.source.calendar_end),runs:string[][]=[]
++    assert.equal(s.calendar.length,end-start+1)
++    for(let i=start;i<=end;i++){
++      const period=monthLabel(i),value=observed.get(period),row=s.calendar[i-start];assert.equal(row.period,period)
++      assert.equal(row.net_sales_php,value===undefined?null:microsText(value))
++      if(value!==undefined){if(!runs.length||monthIndex(runs.at(-1)!.at(-1)!)!==i-1)runs.push([]);runs.at(-1)!.push(period)}
++    }
++    assert.equal(s.observed_months,observed.size);assert.equal(s.first,[...observed.keys()].sort()[0]);assert.equal(s.latest,[...observed.keys()].sort().at(-1))
++    assert.equal(s.maximum_contiguous_months,Math.max(0,...runs.map(r=>r.length)))
++    const fitted=runs.filter(r=>r.length>=36),excluded=runs.filter(r=>r.length<36);fits+=fitted.length
++    const meta=(r:string[])=>({start:r[0],end:r.at(-1),months:r.length})
++    assert.deepEqual(s.fitted_segments.map(({start,end,months}:any)=>({start,end,months})),fitted.map(meta));assert.deepEqual(s.excluded_segments,excluded.map(meta))
++    const periods=fitted.flat();assert.equal(s.components.length,periods.length)
++    for(let i=0;i<periods.length;i++){
++      const p=s.components[i];assert.equal(p.period,periods[i]);assert.equal(decimalMicros(p.observed_net_sales_php),observed.get(p.period))
++      assert.ok(['trend_php','seasonal_php','residual_php'].every(k=>Number.isFinite(p[k])))
++      assert.ok(Math.abs(Number(p.observed_net_sales_php)-p.trend_php-p.seasonal_php-p.residual_php)<1e-6)
++      assert.ok(fitted.some(r=>p.segment_start===r[0]&&p.segment_end===r.at(-1)&&r.includes(p.period)))
++    }
++    const strengths=regionalStrengthSummary([{...s,region:s.area}])
++    for(let i=0;i<strengths.length;i++)for(const key of ['trend_strength','seasonal_strength'] as const){const expected=strengths[i][key],actual=s.fitted_segments[i][key];assert.ok(expected===null?actual===null:Math.abs(expected-actual)<1e-12)}
++  }
++  assert.equal(fits,3);assert.equal(data.diagnostic_fits,fits)
++  return {...data,status:'delivery_area_stl_review',artifact_sha256:AREA_STL_BINDING.artifactSha256,candidate_table:AREA_STL_BINDING.table,candidate_version:0}
++}
++export async function readAreaStl(execute=executeDatabricksStatement,sourceReader=readRegionalReview){
++  const current=await sourceReader()
++  const [saved,history]=await Promise.all([execute(`SELECT artifact_sha256,payload_json FROM ${AREA_STL_BINDING.table}`,{rowLimit:2}),execute(`DESCRIBE HISTORY ${AREA_STL_BINDING.table} LIMIT 1`,{rowLimit:1})])
++  assert.equal(history.rows[0]?.version,'0');assert.equal(saved.rows.length,1);assert.equal(saved.rows[0].artifact_sha256,AREA_STL_BINDING.artifactSha256)
++  return validateAreaStl(saved.rows[0].payload_json!,current)
++}
+--- /dev/null
++++ b/backend/scripts/stage-delivery-area-stl.ts
+@@ -0,0 +1,29 @@
++import 'dotenv/config'
++import assert from 'node:assert/strict'
++import {readFileSync,writeFileSync,existsSync} from 'node:fs'
++import {executeDatabricksStatement as execute} from '../src/databricks'
++import {databricksLiteral} from '../src/databricksLiteral'
++import {readRegionalReview,regionalHash} from '../src/regionalSalesReview'
++import {AREA_STL_BINDING as pin,validateAreaStl} from '../src/deliveryAreaStl'
++async function main(){
++  const [mode]=process.argv.slice(2);assert.ok(['--prepare','--apply','--verify'].includes(mode))
++  const directory='../outputs/delivery_area_20261102/',raw=readFileSync(directory+'stl-analysis.json','utf8')
++  assert.equal(regionalHash(readFileSync('../services/analytics_service/delivery_area_stl.py','utf8')),JSON.parse(raw).analyzer_sha256)
++  const current=await readRegionalReview(),result=validateAreaStl(raw,current)
++  const [catalog,schema,name]=pin.table.split('.'),tables=await execute(`SHOW TABLES IN ${catalog}.${schema} LIKE '${name}'`,{rowLimit:2})
++  assert.ok(tables.rows.length<=1)
++  if(tables.rows.length){const saved=await execute(`SELECT artifact_sha256,payload_json FROM ${pin.table}`,{rowLimit:2});assert.equal(saved.rows.length,1);assert.equal(saved.rows[0].payload_json,raw);assert.equal(saved.rows[0].artifact_sha256,pin.artifactSha256)}
++  const plan={table:pin.table,artifact_sha256:pin.artifactSha256,mapping_sha256:current.source.mapping_sha256,source_monthly_sha256:current.source.current_monthly_sha256,source_version:0,forecast_approved:false,source_tables_modified:false}
++  if(mode==='--prepare'){writeFileSync(directory+'stage-plan.json',JSON.stringify(plan,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:'PREPARED_AREA_STL',...plan}));return}
++  assert.deepEqual(JSON.parse(readFileSync(directory+'stage-plan.json','utf8')),plan)
++  let created=false
++  if(mode==='--apply'&&!tables.rows.length){await execute(`CREATE TABLE ${pin.table} USING DELTA AS SELECT ${databricksLiteral(pin.artifactSha256)} AS artifact_sha256,${databricksLiteral(raw)} AS payload_json`);created=true}
++  const saved=await execute(`SELECT artifact_sha256,payload_json FROM ${pin.table}`,{rowLimit:2}),history=await execute(`DESCRIBE HISTORY ${pin.table} LIMIT 1`,{rowLimit:1})
++  assert.equal(history.rows[0]?.version,'0');assert.equal(saved.rows.length,1);assert.equal(saved.rows[0].artifact_sha256,pin.artifactSha256);assert.equal(saved.rows[0].payload_json,raw)
++  validateAreaStl(saved.rows[0].payload_json!,current)
++  writeFileSync(directory+'actual-response.json',JSON.stringify(result,null,2)+'\n')
++  const receipt={status:'PASS_AREA_STL_READBACK',...plan,new_candidate_table_created:created,candidate_version:0,checked_at:new Date().toISOString(),components:result.series.reduce((n:number,s:any)=>n+s.components.length,0)}
++  writeFileSync(directory+(mode==='--verify'?'stage-verification.json':existsSync(directory+'stage-receipt.json')?'stage-retry-'+Date.now()+'.json':'stage-receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt))
++}
++main().catch(e=>{console.error(e instanceof Error?e.message.slice(0,250):'Area STL staging failed');process.exitCode=1})
++
+--- /dev/null
++++ b/backend/tests/deliveryAreaReview.test.ts
+@@ -0,0 +1,72 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {readFileSync} from 'node:fs'
++import {validateRegionalReview} from '../src/regionalSalesReview'
++import {readDeliveryAreaReview} from '../src/deliveryAreaReview'
++import {validateAreaStl,readAreaStl,AREA_STL_BINDING} from '../src/deliveryAreaStl'
++import {areaRows,deliveryAreaView,deliveryAreaCsv,validDeliveryAreaData,type DeliveryAreaData} from '../../frontend/services/api/delivery-area-model'
++const data:DeliveryAreaData=JSON.parse(readFileSync('../outputs/delivery_area_20261102/live-source.json','utf8'))
++const stl=readFileSync('../outputs/delivery_area_20261102/stl-analysis.json','utf8')
++const retained=JSON.parse(readFileSync('../outputs/so1_regional_connection_20261027/source.json','utf8'))
++const mapping=readFileSync('../outputs/so1_regional_connection_20261027/mapping.json','utf8')
++const validated=validateRegionalReview(mapping,retained.release,retained.rows)
++
++test('one validated read conserves every area/region/company; Cavite rollup replaces members',async()=>{
++ const review=await readDeliveryAreaReview(async()=>validated)
++ assert.equal(review.area_months.length,1032);assert.ok(validDeliveryAreaData(review as DeliveryAreaData));assert.deepEqual(review.area_months,data.area_months)
++ assert.equal(review.coverage.length,10);assert.equal(review.study_comparison.common_matched_months.length,9)
++ assert.equal(review.study_comparison.areas[0].target.net_sales_php,'4176874.210000')
++ assert.equal(review.study_comparison.areas[0].base.net_sales_php,'2869780.210000')
++ assert.equal(review.study_comparison.areas[0].target.margin_revenue_basis_php,'3569877.490000')
++ const rollup=areaRows(data,'CAVITE PROVINCE'),parts=data.area_months.filter(r=>['CAVITE','LOWER CAVITE'].includes(r.area))
++ const total=(rows:any[])=>rows.reduce((s,r)=>s+BigInt((r.net_sales_php??'0.000000').replace('.','')),0n)
++ assert.equal(total(rollup),total(parts));assert.equal(rollup.filter(r=>r.net_sales_php!==null).length,65)
++ const changed=structuredClone(data);changed.area_months[0].records++;assert.equal(validDeliveryAreaData(changed),false)
++})
++test('Jan–Sep partial year common months, paired margin and explicit October–December gaps',()=>{
++ const v=deliveryAreaView(data,['QUEZON','BATANGAS'],'2026','2025',9)
++ assert.equal(v.common.length,9);assert.equal(v.matched.length,9)
++ assert.equal(v.areas[1].summary.net_sales_php,'1602265.300000')
++ for(const a of v.areas)assert.equal(a.margin_pct,100*Number(a.summary.gross_profit_php)/Number(a.summary.margin_revenue_basis_php))
++ const full=deliveryAreaView(data,['QUEZON','BATANGAS'],'2026','2025',12)
++ assert.equal(full.excluded.length,3);assert.equal(full.areas[0].months.at(-1)!.row,null);assert.equal(deliveryAreaCsv(data,full).length,25)
++})
++test('historical view intersects observations instead of ranking unequal lifetime totals',()=>{
++ const v=deliveryAreaView(data,['QUEZON','ALBAY'],'history','2025')
++ assert.equal(v.areas[1].observed,25);assert.ok(v.common.length<103);assert.equal(v.matched.length,0)
++ assert.notEqual(v.areas[0].summary.net_sales_php,validated.area_summaries.find(r=>r.recorded_label==='QUEZON')!.net_sales_php)
++})
++test('hand-solvable missing/zero and paired populations with absent base-year peer',()=>{
++ const fixture=structuredClone(data)
++ const row=(area:string,period:string,net:string|null,profit:string|null,basis:string|null)=>({area,region:'CALABARZON',period,records:2,net_eligible_records:net===null?0:2,margin_eligible_records:profit===null?0:1,unreviewed_records:0,net_sales_php:net,gross_profit_php:profit,margin_revenue_basis_php:basis})
++ fixture.area_months=[row('QUEZON','2026-01','100.000000','10.000000','50.000000'),row('BATANGAS','2026-01','0.000000',null,null),row('QUEZON','2025-01','80.000000',null,null)]
++ const v=deliveryAreaView(fixture,['QUEZON','BATANGAS'],'2026','2025',2)
++ assert.deepEqual(v.common,['2026-01']);assert.equal(v.matched.length,0);assert.equal(v.areas[0].margin_pct,20);assert.equal(v.areas[1].summary.net_sales_php,'0.000000');assert.equal(v.areas[1].months[1].row,null)
++})
++test('separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject',()=>{
++ const result=validateAreaStl(stl,validated);assert.equal(result.diagnostic_fits,3)
++ assert.deepEqual(result.series.filter((s:any)=>s.fitted_segments.length).map((s:any)=>[s.area,s.fitted_segments[0].months]),[['QUEZON',76],['BATANGAS',81],['CAVITE PROVINCE',38]])
++ assert.equal(result.series[0].fitted_segments[0].seasonal_strength,0)
++ assert.throws(()=>validateAreaStl(stl.replace('2020-06','2020-05'),validated))
++ const changed=structuredClone(validated);changed.area_months.find(r=>r.area==='QUEZON'&&r.period==='2026-01')!.net_sales_php='1.000000';assert.throws(()=>validateAreaStl(stl,changed))
++})
++test('warehouse failure and wrong candidate version fail closed without local/regional fallback',async()=>{
++ await assert.rejects(readDeliveryAreaReview(async()=>{throw Error('source unavailable')}))
++ await assert.rejects(readAreaStl(async()=>{throw Error('warehouse unavailable')},async()=>validated))
++ await assert.rejects(readAreaStl(async(sql:string)=>({rows:sql.startsWith('DESCRIBE')?[{version:'1'}]:[{artifact_sha256:AREA_STL_BINDING.artifactSha256,payload_json:stl}]} as any),async()=>validated))
++})
++
++for(const [routePath,readerName,response] of [
++ ['/api/sales/delivery-area-review','readDeliveryAreaReview',data],
++ ['/api/sales/delivery-area-stl','readAreaStl',validateAreaStl(stl,validated)],
++] as const)test('actual protected route success, query rejection and safe outage '+routePath,async()=>{
++ const express=(await import('express')).default,ts=(await import('typescript')).default
++ const text=readFileSync('src/server.ts','utf8'),ast=ts.createSourceFile('server.ts',text,ts.ScriptTarget.Latest,true)
++ const route=ast.statements.find(n=>ts.isExpressionStatement(n)&&ts.isCallExpression(n.expression)&&n.expression.expression.getText(ast)==='app.get'&&(n.expression.arguments[0] as import('typescript').StringLiteral).text===routePath)!
++ const code=ts.transpileModule(route.getText(ast),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText
++ const app=express();let calls=0,offline=false
++ new Function('app','requireAuth',readerName,code)(app,(req:any,res:any,next:any)=>req.headers.authorization?next():res.sendStatus(401),async()=>{calls++;if(offline)throw Error('private warehouse detail');return response})
++ const server=app.listen(0);await new Promise<void>(resolve=>server.once('listening',resolve))
++ const url='http://127.0.0.1:'+(server.address() as import('node:net').AddressInfo).port+routePath,headers={authorization:'isolated-test'}
++ try{assert.equal((await fetch(url)).status,401);assert.equal((await fetch(url+'?year=2026',{headers})).status,400);assert.equal(calls,0);const success=await fetch(url,{headers});assert.equal(success.status,200);assert.equal(success.headers.get('cache-control'),'no-store');offline=true;const failed=await fetch(url,{headers});assert.equal(failed.status,503);assert.ok(!JSON.stringify(await failed.json()).includes('private warehouse'))}finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()))}
++})
+--- /dev/null
++++ b/backend/tests/deliveryAreaOverview.test.ts
+@@ -0,0 +1,19 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {readFileSync} from 'node:fs'
++import {deliveryAreaOverview,deliveryAreaCoverageCsv} from '../../frontend/services/api/delivery-area-model'
++const source=JSON.parse(readFileSync('../outputs/delivery_area_20261102/live-source.json','utf8'))
++test('all nine source labels retain own coverage and only two individual STL-eligible histories',()=>{
++ const rows=deliveryAreaOverview(source,'2026','2025',9)
++ assert.equal(rows.length,9);assert.equal(new Set(rows.map(r=>r.province)).size,8)
++ assert.deepEqual(rows.map(r=>[r.area,r.observed_months,r.longest_contiguous_months]),[['QUEZON',103,76],['BATANGAS',104,81],['CAVITE',60,35],['LOWER CAVITE',48,26],['LAGUNA',40,19],['MARINDUQUE',79,19],['ALBAY',25,12],['CAM NORTE',58,19],['CAM SUR',54,19]])
++ assert.deepEqual(rows.filter(r=>r.stl_history_eligible).map(r=>r.area),['QUEZON','BATANGAS'])
++ assert.equal(rows[0].own_matched_yoy_months,9);assert.equal(rows[1].own_matched_yoy_months,9)
++ assert.ok(rows.slice(2).every(r=>r.selected_observed_months===0&&r.own_matched_yoy_months===0))
++ assert.equal(deliveryAreaCoverageCsv(source,'2026','2025',9).length,10)
++})
++test('historical coverage preserves gaps and does not label scattered months as a continuous fit',()=>{
++ const rows=deliveryAreaOverview(source,'history','2025')
++ assert.ok(rows.every(r=>r.selected_observed_months===r.observed_months&&r.own_matched_yoy_months===null))
++ const marinduque=rows.find(r=>r.area==='MARINDUQUE')!;assert.equal(marinduque.observed_months,79);assert.equal(marinduque.stl_history_eligible,false)
++})
+--- /dev/null
++++ b/frontend/services/api/delivery-area-model.ts
+@@ -0,0 +1,75 @@
++import {sumRegional,validRegionalData,type RegionalData,type RegionalMonth} from './regional-sales-model'
++
++export const DELIVERY_AREAS=['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR']
++export const CAVITE_ROLLUP='CAVITE PROVINCE'
++export type AreaMonth=RegionalMonth & {area:string}
++export type DeliveryAreaData={status:string;regional:RegionalData;area_months:AreaMonth[];comparison_policy:string;stl:{status:string;reason:string}}
++const monthIndex=(s:string)=>Number(s.slice(0,4))*12+Number(s.slice(5))-1
++const monthLabel=(n:number)=>`${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`
++const difference=(a:string|null,b:string|null)=>a===null||b===null?null:fixed(BigInt(b.replace('.',''))-BigInt(a.replace('.','')))
++const fixed=(n:bigint)=>`${n<0n?'-':''}${(n<0n?-n:n)/1000000n}.${String((n<0n?-n:n)%1000000n).padStart(6,'0')}`
++export function areaRows(data:DeliveryAreaData,area:string):AreaMonth[]{
++  const members=area===CAVITE_ROLLUP?['CAVITE','LOWER CAVITE']:[area]
++  const selected=data.area_months.filter(r=>members.includes(r.area))
++  return [...new Set(selected.map(r=>r.period))].sort().map(period=>({area,...sumRegional(selected.filter(r=>r.period===period),selected[0].region,period)}))
++}
++/** Coverage is shown per source label, never ranked by unequal lifetime revenue. */
++export function deliveryAreaOverview(data:DeliveryAreaData,year:string,baseYear:string,endMonth=12){
++  return DELIVERY_AREAS.map(area=>{
++    const rows=areaRows(data,area).filter(r=>r.net_sales_php!==null)
++    let run=0,longest=0,previous=-2
++    for(const row of rows){const current=monthIndex(row.period);run=current===previous+1?run+1:1;longest=Math.max(longest,run);previous=current}
++    const selected=deliveryAreaView(data,[area],year,baseYear,endMonth)
++    return {area,province:data.regional.mappings.find(m=>m.recorded_label===area)!.province,
++      first:rows[0]?.period??null,latest:rows.at(-1)?.period??null,observed_months:rows.length,
++      longest_contiguous_months:longest,stl_history_eligible:longest>=36,
++      selected_observed_months:selected.common.length,selected_calendar_months:selected.calendar.length,
++      own_matched_yoy_months:year==='history'?null:selected.matched.length}
++  })
++}
++export function deliveryAreaCoverageCsv(data:DeliveryAreaData,year:string,baseYear:string,endMonth:number){
++  return [['area','province','first_eligible_month','latest_eligible_month','observed_history_months','longest_contiguous_months','stl_history_eligible','selected_observed_months','selected_calendar_months','own_matched_yoy_months','display_year','base_year','through_month','dataset_id','mapping_sha256','monthly_sha256','source_completeness'],
++    ...deliveryAreaOverview(data,year,baseYear,endMonth).map(r=>[r.area,r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,r.stl_history_eligible,r.selected_observed_months,r.selected_calendar_months,r.own_matched_yoy_months,year,baseYear,endMonth,data.regional.source.dataset_id,data.regional.source.mapping_sha256,data.regional.source.current_monthly_sha256,'unknown'])]
++}
++export function validDeliveryAreaData(data:DeliveryAreaData){
++  try{
++    if(data.status!=='delivery_area_review_v1'||!validRegionalData(data.regional)||data.comparison_policy!=='common_observed_months_and_common_matched_yoy_v1')return false
++    const seen=new Set<string>()
++    for(const row of data.area_months){
++      const key=row.area+'|'+row.period
++      if(seen.has(key)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.period))return false
++      seen.add(key)
++      const mapping=data.regional.mappings.find(m=>m.recorded_label===row.area)
++      if(row.region!==(mapping?.region??'UNALLOCATED'))return false
++      if(!Number.isSafeInteger(row.records)||row.records<1||row.net_eligible_records>row.records||row.margin_eligible_records>row.net_eligible_records)return false
++    }
++    for(const region of ['ALL','CALABARZON','MIMAROPA','BICOL','UNALLOCATED']){
++      const actual=sumRegional(data.area_months.filter(r=>region==='ALL'||r.region===region))
++      const expected=region==='ALL'?data.regional.company:data.regional.summaries.find(r=>r.region===region)!
++      for(const key of ['records','net_eligible_records','margin_eligible_records','unreviewed_records','net_sales_php','gross_profit_php','margin_revenue_basis_php'] as const)if(actual[key]!==expected[key])return false
++    }
++    return DELIVERY_AREAS.every(area=>data.regional.mappings.some(m=>m.recorded_label===area))
++  }catch{return false}
++}
++/** Both areas use the same observed period set; YoY also intersects both base years. */
++export function deliveryAreaView(data:DeliveryAreaData,areas:string[],year:string,baseYear:string,endMonth=12){
++  const rows=areas.map(area=>areaRows(data,area)),start=year==='history'?data.regional.source.calendar_start:year+'-01',end=year==='history'?data.regional.source.calendar_end:year+'-'+String(endMonth).padStart(2,'0')
++  const calendar=Array.from({length:monthIndex(end)-monthIndex(start)+1},(_,i)=>monthLabel(monthIndex(start)+i))
++  const common=calendar.filter(period=>rows.every(rs=>rs.some(r=>r.period===period&&r.net_sales_php!==null)))
++  const matched=year==='history'?[]:common.filter(period=>rows.every(rs=>rs.some(r=>r.period===baseYear+period.slice(4)&&r.net_sales_php!==null)))
++  return {year,baseYear,endMonth,calendar,common,matched,excluded:calendar.filter(p=>!common.includes(p)),excludedYoy:calendar.filter(p=>!matched.includes(p)),areas:areas.map((area,i)=>{
++    const rs=rows[i],observed=rs.filter(r=>r.net_sales_php!==null),selected=rs.filter(r=>common.includes(r.period)),current=sumRegional(rs.filter(r=>matched.includes(r.period))),previous=sumRegional(rs.filter(r=>matched.some(p=>baseYear+p.slice(4)===r.period)))
++    const summary=sumRegional(selected),change=difference(previous.net_sales_php,current.net_sales_php)
++    return {area,summary,first:observed[0]?.period??null,latest:observed.at(-1)?.period??null,observed:observed.length,
++      selectedObserved:rs.filter(r=>calendar.includes(r.period)&&r.net_sales_php!==null).length,
++      margin_pct:summary.margin_revenue_basis_php!==null&&Number(summary.margin_revenue_basis_php)!==0?100*Number(summary.gross_profit_php)/Number(summary.margin_revenue_basis_php):null,
++      financial_support_pct:summary.records?100*summary.margin_eligible_records/summary.records:null,
++      current:current.net_sales_php,previous:previous.net_sales_php,change,
++      growth_pct:change!==null&&Number(previous.net_sales_php)>0?100*Number(change)/Number(previous.net_sales_php):null,
++      months:calendar.map(period=>{const row=rs.find(r=>r.period===period);return {period,row:row??null,status:!row?'no_source_records':row.net_sales_php===null?'no_eligible_net_sales':'observed'}})}
++  })}
++}
++export function deliveryAreaCsv(data:DeliveryAreaData,view:ReturnType<typeof deliveryAreaView>){
++  return [['area','period','status','included_common_period','included_matched_yoy','records','net_eligible_records','net_sales_php','supported_gross_profit_php','paired_margin_revenue_php','margin_eligible_records','dataset_id','fact_version','policy_version','mapping_sha256','monthly_sha256','financial_publication_approved','display_year','base_year','through_month','comparison_policy'],
++    ...view.areas.flatMap(a=>a.months.map(m=>[a.area,m.period,m.status,view.common.includes(m.period),view.matched.includes(m.period),m.row?.records??null,m.row?.net_eligible_records??null,m.row?.net_sales_php??null,m.row?.gross_profit_php??null,m.row?.margin_revenue_basis_php??null,m.row?.margin_eligible_records??null,data.regional.source.dataset_id,data.regional.source.fact_version,data.regional.source.policy_version,data.regional.source.mapping_sha256,data.regional.source.current_monthly_sha256,false,view.year,view.baseYear,view.endMonth,data.comparison_policy]))]
++}
+--- /dev/null
++++ b/frontend/services/api/delivery-area-panel.ts
+@@ -0,0 +1,80 @@
++import Chart from 'chart.js/auto'
++import {getJson} from './api-client'
++import {DELIVERY_AREAS,CAVITE_ROLLUP,validDeliveryAreaData,deliveryAreaView,deliveryAreaCsv,deliveryAreaOverview,deliveryAreaCoverageCsv,type DeliveryAreaData} from './delivery-area-model'
++
++const money=(v:string|null)=>v===null?'Unavailable':'₱'+Number(v).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
++const pct=(v:number|null)=>v===null?'Unavailable':v.toFixed(2)+'%'
++export function installDeliveryAreaPanel(root:HTMLElement){
++  const host=root.querySelector<HTMLElement>('[data-sales-output-panel="so1"]');if(!host)return()=>{}
++  const panel=document.createElement('section');panel.className='chart-card delivery-area-review';panel.setAttribute('aria-label','Delivery area sales comparison')
++  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review .area-controls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:280px;position:relative}.delivery-area-review p{line-height:1.6}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}.delivery-area-review .area-controls label{width:100%}}</style>
++    <h2>Delivery area sales</h2><p>Recorded itemized deliveries · PHP · All buyers · Contracts excluded. These controls are independent of Analysis filters. Financial publication remains unapproved; PHP sales are not medicine-unit demand.</p>
++    <h3>All supported delivery areas</h3><p>All nine source labels remain available for historical sales analysis. Only sufficiently continuous histories qualify for STL. Coverage is not a sales ranking or proof of complete deliveries. Cavite and Lower Cavite stay separate below; the optional Cavite province selection replaces both. Scroll the table sideways for coverage columns; keyboard users can focus the table region and use arrow keys.</p><p id="deliveryAreaOverviewStatus" role="status">Coverage unavailable until source validation completes.</p><button id="deliveryAreaCoverageExport" type="button" disabled>Export all-area coverage CSV</button><div class="area-scroll"><table id="deliveryAreaOverview" aria-label="All nine supported delivery areas and analysis availability"></table></div>
++    <div class="area-controls"><label>Delivery area <select id="deliveryArea" disabled></select></label><label>Compare with <select id="deliveryAreaPeer" disabled></select></label><label>Year <select id="deliveryAreaYear" disabled></select></label><label>Base year <select id="deliveryAreaBase" disabled></select></label><label>Through month <select id="deliveryAreaEnd" disabled></select></label><button id="deliveryAreaReload" type="button">Reload areas</button><button id="deliveryAreaExport" type="button" disabled>Export area monthly CSV</button></div>
++    <p id="deliveryAreaStatus" role="status">Open Sales Diagnostic to load delivery areas.</p><p id="deliveryAreaBasis"></p><details><summary>Exact comparison months and exclusions</summary><p id="deliveryAreaBasisMonths"></p></details><div id="deliveryAreaKpis" class="area-kpis"></div>
++    <div class="area-chart" id="deliveryAreaChartWrap" hidden><canvas id="deliveryAreaChart" role="img" aria-label="Delivery area monthly recorded net sales in PHP; gaps are unavailable"></canvas></div>
++    <div class="area-scroll"><table id="deliveryAreaTable" aria-label="Common-period delivery area comparison"></table></div>
++    <details><summary>Monthly observations and coverage</summary><div class="area-scroll"><table id="deliveryAreaMonths" aria-label="Delivery area monthly observations"></table></div></details>
++    <details><summary>Historical area STL · retrospective research</summary><p>Full-segment PHP decomposition uses later observations. It is not a forecast-time feature, medicine-unit demand or evidence of disease causation. Minimum 36 continuous observed months; no gap filling. Strengths use the full fitted window, independent of display year.</p><button id="deliveryAreaStlLoad" type="button" disabled>Load area STL</button><button id="deliveryAreaStlExport" type="button" disabled>Export selected area STL</button><p id="deliveryAreaStl" role="status">Load area sales first. Regional STL remains a separate experiment.</p><div class="area-scroll"><table id="deliveryAreaStlTable" aria-label="Full-window area STL strengths"></table></div><div class="area-scroll"><table id="deliveryAreaStlPoints" aria-label="Selected area STL components"></table></div></details>
++    <details><summary>Source and excluded labels</summary><p id="deliveryAreaSource"></p><p id="deliveryAreaExcluded"></p></details>`
++  host.prepend(panel)
++  for(const wrapper of panel.querySelectorAll<HTMLElement>('.area-scroll')){
++    wrapper.tabIndex=0;wrapper.setAttribute('role','region')
++    wrapper.setAttribute('aria-label',wrapper.querySelector('table')?.getAttribute('aria-label')??'Delivery area table')
++  }
++  const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#deliveryArea'+id)!
++  const area=el<HTMLSelectElement>(''),peer=el<HTMLSelectElement>('Peer'),year=el<HTMLSelectElement>('Year'),base=el<HTMLSelectElement>('Base'),end=el<HTMLSelectElement>('End'),download=el<HTMLButtonElement>('Export')
++  for(const select of [area,peer])for(const label of [...DELIVERY_AREAS,CAVITE_ROLLUP])select.add(new Option(label===CAVITE_ROLLUP?'Cavite province (Cavite + Lower Cavite)':label,label))
++  area.value='QUEZON';peer.value='BATANGAS'
++  for(let m=1;m<=12;m++)end.add(new Option(String(m).padStart(2,'0'),String(m)))
++  end.value='9'
++  type StlPoint={period:string;observed_net_sales_php:string;trend_php:number;seasonal_php:number;residual_php:number;segment_start:string;segment_end:string}
++  type AreaStl={status:string;source:DeliveryAreaData['regional']['source'];artifact_sha256:string;candidate_table:string;candidate_version:number;series:Array<{area:string;maximum_contiguous_months:number;components:StlPoint[];fitted_segments:Array<{start:string;end:string;months:number;trend_strength:number|null;seasonal_strength:number|null}>}>}
++  let data:DeliveryAreaData|null=null,chart:Chart|null=null,disposed=false,sequence=0,controller:AbortController|null=null,loaded=false,stl:AreaStl|null=null,stlController:AbortController|null=null,stlSequence=0
++  const controls=[area,peer,year,base,end,download,el<HTMLButtonElement>('CoverageExport')]
++  const table=(target:HTMLTableElement,headers:string[],rows:unknown[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th)}for(const row of rows){const tr=(target.tBodies[0]??target.createTBody()).insertRow();for(const value of row)tr.insertCell().textContent=String(value??'Unavailable')}}
++  const clear=()=>{data=null;chart?.destroy();chart=null;stl=null;stlController?.abort();++stlSequence;el<HTMLButtonElement>('StlLoad').disabled=true;el<HTMLButtonElement>('StlExport').disabled=true;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el('Stl').textContent='Area STL unavailable until current source is revalidated.';el('ChartWrap').hidden=true;for(const id of ['Basis','BasisMonths','Kpis','Table','Months','Source','Excluded','Overview'])el(id).replaceChildren();el('OverviewStatus').textContent='Coverage unavailable until source validation completes.';controls.forEach(c=>c.disabled=true)}
++  const view=()=>deliveryAreaView(data!,[...new Set([area.value,peer.value])],year.value,base.value,Number(end.value))
++  const selectedStl=()=>stl?.series.filter(s=>[area.value,peer.value].includes(s.area))??[]
++  const selectedPoints=()=>selectedStl().flatMap(s=>s.components.filter(p=>year.value==='history'||p.period.startsWith(year.value+'-')&&Number(p.period.slice(5))<=Number(end.value)).map(p=>({area:s.area,...p})))
++  const renderStl=()=>{
++    el<HTMLButtonElement>('StlExport').disabled=!selectedPoints().length
++    if(!stl)return
++    table(el<HTMLTableElement>('StlTable'),['Area','Full fitted window','Months','Trend strength','Seasonal strength'],selectedStl().flatMap(s=>s.fitted_segments.length?s.fitted_segments.map(f=>[s.area,f.start+' – '+f.end,f.months,f.trend_strength?.toFixed(4)??'Unavailable',f.seasonal_strength?.toFixed(4)??'Unavailable']):[[s.area,'Unavailable: maximum continuous history '+s.maximum_contiguous_months+' months','—','Unavailable','Unavailable']]))
++    table(el<HTMLTableElement>('StlPoints'),['Area','Month','Recorded net','Trend','Seasonal','Residual','Full fitted window'],selectedPoints().map(p=>[p.area,p.period,money(p.observed_net_sales_php),money(String(p.trend_php)),money(String(p.seasonal_php)),money(String(p.residual_php)),p.segment_start+' – '+p.segment_end]))
++    el('Stl').textContent=`${selectedPoints().length} fitted components in selected display period. No components are substituted for unfitted areas/years. Warehouse candidate ${stl.candidate_table} @ ${stl.candidate_version}; artifact ${stl.artifact_sha256}. Forecast/publication approval remains false.`
++  }
++  const render=()=>{
++    if(!data)return
++    // A rollup replaces its members; never present duplicate populations as additive areas.
++    if((area.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(peer.value))||(peer.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(area.value)))peer.value=area.value
++    const v=view();base.disabled=year.value==='history';end.disabled=year.value==='history'
++    const overview=deliveryAreaOverview(data,year.value,base.value,Number(end.value))
++    el('OverviewStatus').textContent=`${overview.length} confirmed delivery labels · ${new Set(overview.map(r=>r.province)).size} provinces. Selected scope: ${year.value==='history'?'full recorded history':year.value+' through month '+end.value}. Matched YoY counts below are per area versus ${base.value}; they are not a shared comparison cohort. History eligibility alone is not a completed STL fit.`
++    table(el<HTMLTableElement>('Overview'),['Delivery area','Explore','Province','First eligible month','Latest eligible month','Observed history months','Longest continuous months','Selected observed / calendar','Own matched YoY months','STL history'],overview.map(r=>[r.area,'',r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,`${r.selected_observed_months}/${r.selected_calendar_months}`,r.own_matched_yoy_months,r.stl_history_eligible?'Eligible ≥36 months; load STL results':'Below 36 continuous months']))
++    for(const [i,row] of [...el<HTMLTableElement>('Overview').tBodies[0].rows].entries()){const button=document.createElement('button');button.type='button';button.textContent='View history';button.setAttribute('aria-label','View '+overview[i].area+' historical sales');button.dataset.areaHistory=overview[i].area;row.cells[1].append(button)}
++    el('Status').textContent=`${v.common.length} common observed months; ${v.matched.length} common matched YoY months. Missing observations are unavailable, not zero.`
++    el('Basis').textContent=`KPI/table basis: ${v.common.length} common observed months${v.common.length?' within '+v.common[0]+' – '+v.common.at(-1):''}; ${v.excluded.length} excluded months. ${year.value==='history'?'YoY unavailable in historical mode.':`YoY ${base.value} → ${year.value}: ${v.matched.length} common matched months; ${v.excludedYoy.length} excluded.`} Chart shows each area's actual observations; KPI totals use only common months. No unequal lifetime ranking.`
++    el('BasisMonths').textContent=`Common months: ${v.common.join(', ')||'Unavailable'}. Excluded months: ${v.excluded.join(', ')||'none'}. Matched YoY months: ${v.matched.join(', ')||'Unavailable'}; excluded YoY months: ${v.excludedYoy.join(', ')||'none'}.`
++    el('Kpis').replaceChildren()
++    for(const a of v.areas){const card=document.createElement('article'),h=document.createElement('h3'),dl=document.createElement('dl');h.textContent=a.area;card.append(h,dl);for(const [name,value] of [['Common-period net sales',money(a.summary.net_sales_php)],['Supported gross profit',money(a.summary.gross_profit_php)],['Paired gross margin',pct(a.margin_pct)],['Cost-supported records',`${a.summary.margin_eligible_records}/${a.summary.records} (${pct(a.financial_support_pct)})`],['Net-eligible records',`${a.summary.net_eligible_records}/${a.summary.records}`]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd)}el('Kpis').append(card)}
++    table(el<HTMLTableElement>('Table'),['Area','First / latest eligible','Observed history months','Selected observed / calendar','Common net sales','Paired margin','Base matched net','Target matched net','YoY change','YoY %'],v.areas.map(a=>[a.area,a.first+' / '+a.latest,a.observed,`${a.selectedObserved}/${v.calendar.length}`,money(a.summary.net_sales_php),pct(a.margin_pct),money(a.previous),money(a.current),money(a.change),pct(a.growth_pct)]))
++    table(el<HTMLTableElement>('Months'),['Area','Month','Status','Common KPI month','Records','Net sales','Supported gross profit','Paired revenue'],v.areas.flatMap(a=>a.months.map(m=>[a.area,m.period,m.status,v.common.includes(m.period)?'Yes':'No',m.row?.records??null,money(m.row?.net_sales_php??null),money(m.row?.gross_profit_php??null),money(m.row?.margin_revenue_basis_php??null)])))
++    chart?.destroy();chart=new Chart(el<HTMLCanvasElement>('Chart'),{type:'line',data:{labels:v.calendar,datasets:v.areas.map((a,i)=>({label:a.area+' (PHP)',data:a.months.map(m=>m.row?.net_sales_php===null||!m.row?null:Number(m.row.net_sales_php)),spanGaps:false,borderColor:i?'#a16d33':'#335f78'}))},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'PHP'}}}}});el('ChartWrap').hidden=false
++    el('Source').textContent=JSON.stringify(data.regional.source)+' · Paired margin = supported gross profit / its paired eligible revenue; gross profit is before operating expenses. Candidate only; source completeness unknown.'
++    el('Excluded').textContent='Separate unallocated source categories (not delivery areas): '+data.regional.unallocated_labels.join(', ')+'. No inferred Bicol/Mindoro/East territory assignment. Cavite province is a replacement rollup, never added to constituent totals.'
++    el<HTMLButtonElement>('StlLoad').disabled=false;renderStl()
++  }
++  const load=async()=>{controller?.abort();controller=new AbortController();const request=++sequence;loaded=true;clear();el('Status').textContent='Loading validated delivery areas…';try{const value=await getJson<DeliveryAreaData>('/api/sales/delivery-area-review',{signal:controller.signal});if(disposed||request!==sequence)return;if(!validDeliveryAreaData(value))throw Error('Invalid area contract');data=value;const years=[...new Set(value.area_months.map(r=>r.period.slice(0,4)))].sort();for(const select of [year,base]){const previous=select.value;select.replaceChildren();if(select===year)select.add(new Option('Historical common observed periods','history'));for(const y of years)select.add(new Option(y,y));select.value=years.includes(previous)||previous==='history'?previous:select===base?'2025':'2026';if(!select.value)select.value=years.at(-1)!}controls.forEach(c=>c.disabled=false);render()}catch{if(!disposed&&request===sequence){clear();el('Status').textContent='Delivery area source unavailable. Reload to retry; no substitute values were used.'}}}
++  for(const select of [area,peer,year,base,end])select.addEventListener('change',render)
++  el('Reload').addEventListener('click',load)
++  el('Overview').addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button[data-area-history]');if(!data||!target)return;area.value=target.dataset.areaHistory!;peer.value=area.value;year.value='history';render();area.focus()})
++  el('CoverageExport').addEventListener('click',()=>{if(!data||el<HTMLButtonElement>('CoverageExport').disabled)return;const records=deliveryAreaCoverageCsv(data,year.value,base.value,Number(end.value)),url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-all-area-coverage-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
++  download.addEventListener('click',()=>{if(!data||download.disabled)return;const records=deliveryAreaCsv(data,view()),quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-delivery-areas-${area.value}-${peer.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
++  el('StlLoad').addEventListener('click',async()=>{if(!data)return;stlController?.abort();stlController=new AbortController();const current=data,request=++stlSequence;stl=null;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el<HTMLButtonElement>('StlExport').disabled=true;el('Stl').textContent='Loading verified area STL…';try{const value=await getJson<AreaStl>('/api/sales/delivery-area-stl',{signal:stlController.signal});if(disposed||request!==stlSequence||data!==current)return;if(value.status!=='delivery_area_stl_review'||JSON.stringify(value.source)!==JSON.stringify(current.regional.source))throw Error('Source mismatch');stl=value;renderStl()}catch{if(!disposed&&request===stlSequence)el('Stl').textContent='Area STL unavailable. No local files or regional components substituted.'}})
++  el('StlExport').addEventListener('click',()=>{if(!data||!stl||el<HTMLButtonElement>('StlExport').disabled)return;const records:unknown[][]=[['area','period','observed_net_sales_php','trend_php','seasonal_php','residual_php','segment_start','segment_end','dataset_id','mapping_sha256','artifact_sha256','forecast_approved'],...selectedPoints().map(p=>[p.area,p.period,p.observed_net_sales_php,p.trend_php,p.seasonal_php,p.residual_php,p.segment_start,p.segment_end,data!.regional.source.dataset_id,data!.regional.source.mapping_sha256,stl!.artifact_sha256,false])];const url=URL.createObjectURL(new Blob([records.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-area-stl-${area.value}-${peer.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
++  const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load()}
++  root.addEventListener('medshield:sales-output-change',activate)
++  if(!host.hidden)void load()
++  return()=>{disposed=true;++sequence;++stlSequence;controller?.abort();stlController?.abort();chart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
++}
+--- /dev/null
++++ b/frontend/e2e/delivery-area-live.spec.ts
+@@ -0,0 +1,53 @@
++import {test,expect} from '@playwright/test'
++import {readFile,writeFile} from 'node:fs/promises'
++import {signInToReadyDashboard} from './helpers/dashboard'
++
++test.use({trace:'off',video:'off'})
++for(const width of [1440,390])test(`delivery area live parity, keyboard, export, gaps and recovery ${width}`,async({page},info)=>{
++ test.setTimeout(180000)
++ await page.setViewportSize({width,height:1000})
++ const responses:any[]=[]
++ page.on('response',async response=>{if(response.url().includes('/api/sales/delivery-area-review')&&response.ok())responses.push(await response.json())})
++ await signInToReadyDashboard(page)
++ await page.evaluate(()=>(window as any).showPage('revenue'))
++ await page.locator('[data-sales-output-tab="so1"]').click()
++ const panel=page.locator('.delivery-area-review')
++ await expect(page.locator('#deliveryAreaStatus')).toContainText('9 common observed months',{timeout:90000})
++ await expect(page.locator('#deliveryArea')).toHaveValue('QUEZON');await expect(page.locator('#deliveryAreaPeer')).toHaveValue('BATANGAS')
++ expect(responses.length).toBeGreaterThan(0)
++ const data=responses.at(-1)
++ const expected=data.area_months.filter((r:any)=>r.area==='BATANGAS'&&r.period>='2026-01'&&r.period<='2026-09').reduce((s:number,r:any)=>s+Number(r.net_sales_php),0)
++ expect(expected).toBeCloseTo(1602265.3,2)
++ await expect(page.locator('#deliveryAreaKpis')).toContainText('1,602,265.30')
++ await expect(page.locator('#deliveryAreaTable')).toContainText('4,176,874.21')
++ await expect(page.locator('#deliveryAreaTable')).toContainText('2,869,780.21')
++ await expect(page.locator('#deliveryAreaKpis')).toContainText('61.04%')
++ const plotted=await page.locator('#deliveryAreaChart').evaluate(canvas=>(window as any).Chart.getChart(canvas).data.datasets.map((d:any)=>d.data))
++ for(const [i,area] of ['QUEZON','BATANGAS'].entries())expect(plotted[i]).toEqual(Array.from({length:9},(_,m)=>Number(data.area_months.find((r:any)=>r.area===area&&r.period==='2026-'+String(m+1).padStart(2,'0')).net_sales_php)))
++ await page.locator('#deliveryArea').focus();await page.keyboard.press('b');await page.keyboard.press('Enter');await expect(page.locator('#deliveryArea')).toHaveValue('BATANGAS')
++ await page.locator('#deliveryArea').selectOption('QUEZON')
++ await page.locator('#deliveryAreaEnd').selectOption('12')
++ await expect(page.locator('#deliveryAreaBasisMonths')).toContainText('2026-10, 2026-11, 2026-12')
++ const chart=await page.locator('#deliveryAreaChart').evaluate(canvas=>{const c=(window as any).Chart.getChart(canvas);return c.data.datasets.map((d:any)=>({data:d.data,spanGaps:d.spanGaps}))})
++ for(const series of chart){expect(series.data.slice(-3)).toEqual([null,null,null]);expect(series.spanGaps).toBe(false)}
++ const event=page.waitForEvent('download');await page.locator('#deliveryAreaExport').click();const file=await event
++ const bytes=await readFile((await file.path())!);const text=bytes.toString('utf8')
++ expect(text).toContain('"QUEZON","2026-10","no_source_records","false","false","","",""')
++ expect(text.split('\r\n')).toHaveLength(25)
++ await writeFile(info.outputPath('area-monthly.csv'),bytes)
++ await page.locator('#deliveryAreaStlLoad').evaluate(button=>(button.closest('details') as HTMLDetailsElement).open=true)
++ await page.locator('#deliveryAreaStlLoad').click()
++ await expect(page.locator('#deliveryAreaStl')).toContainText('18 fitted components',{timeout:90000})
++ await expect(page.locator('#deliveryAreaStlTable')).toContainText('0.0000')
++ const stlEvent=page.waitForEvent('download');await page.locator('#deliveryAreaStlExport').click();const stlFile=await stlEvent;const stlBytes=await readFile((await stlFile.path())!);expect(stlBytes.toString('utf8').split('\r\n')).toHaveLength(19);await writeFile(info.outputPath('area-stl.csv'),stlBytes)
++ await page.route('**/api/sales/delivery-area-stl',route=>route.fulfill({status:503,json:{code:'DELIVERY_AREA_STL_UNAVAILABLE'}}));await page.locator('#deliveryAreaStlLoad').click();await expect(page.locator('#deliveryAreaStl')).toContainText('Area STL unavailable');await expect(page.locator('#deliveryAreaStlExport')).toBeDisabled();await expect(page.locator('#deliveryAreaStlPoints')).toBeEmpty();await page.unroute('**/api/sales/delivery-area-stl')
++ await page.locator('#deliveryAreaPeer').selectOption('ALBAY');await expect(page.locator('#deliveryAreaStatus')).toContainText('0 common observed months');await expect(page.locator('#deliveryAreaKpis')).toContainText('Unavailable')
++ await page.locator('#deliveryAreaYear').selectOption('history');await expect(page.locator('#deliveryAreaTable')).toContainText('2018-03 / 2022-02')
++ await page.locator('#deliveryArea').selectOption('CAVITE PROVINCE');await page.locator('#deliveryAreaPeer').selectOption('CAVITE');await expect(page.locator('#deliveryAreaPeer')).toHaveValue('CAVITE PROVINCE')
++ expect(await panel.evaluate(el=>el.getBoundingClientRect().right<=innerWidth+1)).toBe(true)
++ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
++ await panel.screenshot({path:info.outputPath(`delivery-area-${width}.png`)})
++ await page.route('**/api/sales/delivery-area-review',route=>route.fulfill({status:503,json:{code:'DELIVERY_AREA_UNAVAILABLE'}}))
++ await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaStatus')).toContainText('source unavailable');await expect(page.locator('#deliveryAreaExport')).toBeDisabled();await expect(page.locator('#deliveryAreaKpis')).toBeEmpty();await expect(page.locator('#deliveryAreaStlPoints')).toBeEmpty()
++ await page.unroute('**/api/sales/delivery-area-review');await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaStatus')).toContainText('common observed months',{timeout:90000})
++})
+--- /dev/null
++++ b/frontend/e2e/delivery-area-integration.spec.ts
+@@ -0,0 +1,61 @@
++import {test,expect} from '@playwright/test'
++import {writeFile} from 'node:fs/promises'
++import path from 'node:path'
++import {signInToReadyDashboard} from './helpers/dashboard'
++
++test.use({trace:'off',video:'off',screenshot:'off'})
++for(const width of [1440,390])test(`current area STL API/table accessibility and independent outage ${width}`,async({page},info)=>{
++  test.setTimeout(180000)
++  await page.setViewportSize({width,height:1000})
++  let stl:any
++  page.on('response',async r=>{if(new URL(r.url()).pathname==='/api/sales/delivery-area-stl'&&r.status()===200)stl=await r.json()})
++  await signInToReadyDashboard(page)
++  if(width<=1024)await page.locator('.nav-toggle').click()
++  await page.locator('[data-dashboard-page="revenue"]').click()
++  await page.locator('[data-sales-output-tab="so1"]').click()
++  await expect(page.locator('#deliveryAreaStatus')).toContainText('9 common observed months',{timeout:90000})
++  const panel=page.locator('.delivery-area-review')
++  await panel.locator('details').evaluateAll(nodes=>nodes.forEach(node=>(node as HTMLDetailsElement).open=true))
++  await page.locator('#deliveryAreaStlLoad').click()
++  await expect(page.locator('#deliveryAreaStl')).toContainText('18 fitted components',{timeout:90000})
++  expect(stl.source.fact_version).toBe(0);expect(stl.candidate_version).toBe(0)
++  const expected=stl.series.filter((s:any)=>['QUEZON','BATANGAS'].includes(s.area)).flatMap((s:any)=>s.components
++    .filter((p:any)=>p.period>='2026-01'&&p.period<='2026-09').map((p:any)=>({...p,area:s.area})))
++  const rows=await page.locator('#deliveryAreaStlPoints tbody tr').evaluateAll(nodes=>nodes.map(node=>Array.from(node.querySelectorAll('td'),cell=>cell.textContent||'')))
++  expect(rows).toHaveLength(18)
++  const money=(s:string)=>Number(s.replace(/[^\d.−-]/g,'').replace('−','-'))
++  for(let i=0;i<rows.length;i++){
++    const p=expected[i];expect(rows[i][0]).toBe(p.area);expect(rows[i][1]).toBe(p.period)
++    for(const [cell,key] of [[2,'observed_net_sales_php'],[3,'trend_php'],[4,'seasonal_php'],[5,'residual_php']] as const)expect(money(rows[i][cell])).toBeCloseTo(Number(p[key]),2)
++  }
++  await panel.evaluate(element=>Promise.all(element.getAnimations({subtree:true}).filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>undefined))))
++  await page.addScriptTag({path:path.resolve('node_modules/axe-core/axe.min.js')})
++  const violations=await panel.evaluate(async element=>{
++    const result=await (window as any).axe.run(element,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})
++    return result.violations.map((v:any)=>({id:v.id,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))}))
++  })
++  await writeFile(info.outputPath('area-integration.json'),JSON.stringify({width,artifact:stl.artifact_sha256,source:stl.source,component_rows:rows.length,api_table_parity:true,violations},null,2))
++  expect.soft(violations).toEqual([])
++  for(const wrapper of await panel.locator('.area-scroll').all()){
++    await expect(wrapper).toHaveAttribute('role','region')
++    await expect(wrapper).toHaveAttribute('aria-label',/.+/)
++    await wrapper.focus();await expect(wrapper).toBeFocused()
++    const before=await wrapper.evaluate(node=>({left:node.scrollLeft,scroll:node.scrollWidth,width:node.clientWidth}))
++    await wrapper.press('ArrowRight')
++    if(before.scroll>before.width+1)await expect.poll(()=>wrapper.evaluate(node=>node.scrollLeft)).toBeGreaterThan(before.left)
++  }
++  await page.route('**/api/sales/delivery-area-stl',route=>route.fulfill({status:503,json:{code:'DELIVERY_AREA_STL_UNAVAILABLE'}}))
++  await page.locator('#deliveryAreaStlLoad').click()
++  await expect(page.locator('#deliveryAreaStl')).toContainText('Area STL unavailable')
++  await expect(page.locator('#deliveryAreaStlPoints')).toBeEmpty()
++  await expect(page.locator('#deliveryAreaStlExport')).toBeDisabled()
++  await expect(page.locator('#deliveryAreaExport')).toBeEnabled()
++  await expect(page.locator('#deliveryAreaChartWrap')).toBeVisible()
++  await page.unroute('**/api/sales/delivery-area-stl')
++  const previous=stl.artifact_sha256
++  await page.locator('#deliveryAreaStlLoad').click()
++  await expect(page.locator('#deliveryAreaStl')).toContainText('18 fitted components',{timeout:90000})
++  expect(stl.artifact_sha256).toBe(previous)
++  await page.locator('#deliveryAreaStlExport').scrollIntoViewIfNeeded()
++  await page.screenshot({path:info.outputPath(`stl-recovered-${width}.png`),animations:'disabled'})
++})
+--- /dev/null
++++ b/frontend/e2e/all-delivery-areas-live.spec.ts
+@@ -0,0 +1,47 @@
++import {test,expect} from '@playwright/test'
++import {readFile,writeFile} from 'node:fs/promises'
++import {signInToReadyDashboard} from './helpers/dashboard'
++const areas=['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR']
++function csv(text:string){
++ const rows:string[][]=[];let row:string[]=[],cell='',quoted=false
++ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if(c==='\n'&&!quoted){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}
++ if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}const header=rows.shift()!;header[0]=header[0].replace(/^\uFEFF/,'');return rows.map(r=>Object.fromEntries(header.map((h,i)=>[h,r[i]??''])))
++}
++test.use({trace:'off',video:'off'})
++for(const width of [1440,390])test(`all nine areas live history and native CSV acceptance ${width}`,async({page},info)=>{
++ test.setTimeout(240000);await page.setViewportSize({width,height:1000})
++ let data:any
++ page.on('response',async r=>{if(new URL(r.url()).pathname==='/api/sales/delivery-area-review'&&r.ok())data=await r.json()})
++ await signInToReadyDashboard(page);await page.evaluate(()=>(window as any).showPage('revenue'));await page.locator('[data-sales-output-tab="so1"]').click()
++ await expect(page.locator('#deliveryAreaOverviewStatus')).toContainText('9 confirmed delivery labels',{timeout:90000})
++ expect(data).toBeTruthy();await writeFile(info.outputPath('validated-api.json'),JSON.stringify(data,null,2))
++ await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9)
++ const initial=await page.locator('#deliveryAreaOverview tbody tr').evaluateAll(nodes=>nodes.map(n=>Array.from(n.querySelectorAll('td'),c=>c.textContent)))
++ expect(initial.map(r=>r[0])).toEqual(areas)
++ for(const row of initial){const own=data.area_months.filter((r:any)=>r.area===row[0]&&r.net_sales_php!==null).sort((a:any,b:any)=>a.period.localeCompare(b.period));expect(Number(row[5])).toBe(own.length);expect(row[3]).toBe(own[0].period);expect(row[4]).toBe(own.at(-1).period)}
++ const coverageEvent=page.waitForEvent('download');await page.locator('#deliveryAreaCoverageExport').click();const coverageFile=await coverageEvent;const coverageBytes=await readFile((await coverageFile.path())!);const coverage=csv(coverageBytes.toString('utf8'));expect(coverage).toHaveLength(9);expect(coverage.map(r=>r.area)).toEqual(areas);await writeFile(info.outputPath('coverage.csv'),coverageBytes)
++ await page.locator('.delivery-area-review').screenshot({path:info.outputPath(`all-areas-${width}.png`),style:'.topbar, nextjs-portal { visibility: hidden !important; }'})
++ for(const area of areas){
++   const button=page.getByRole('button',{name:'View '+area+' historical sales',exact:true});await button.focus();await page.keyboard.press('Enter')
++   await expect(page.locator('#deliveryArea')).toHaveValue(area);await expect(page.locator('#deliveryAreaPeer')).toHaveValue(area);await expect(page.locator('#deliveryAreaYear')).toHaveValue('history');await expect(page.locator('#deliveryArea')).toBeFocused()
++   const source=data.area_months.filter((r:any)=>r.area===area),eligible=source.filter((r:any)=>r.net_sales_php!==null)
++   await expect(page.locator('#deliveryAreaStatus')).toContainText(eligible.length+' common observed months')
++   const plotted=await page.locator('#deliveryAreaChart').evaluate(canvas=>{const c=(window as any).Chart.getChart(canvas);return {labels:c.data.labels,values:c.data.datasets[0].data,spanGaps:c.data.datasets[0].spanGaps}})
++   expect(plotted.spanGaps).toBe(false)
++   for(let i=0;i<plotted.labels.length;i++){const raw=source.find((r:any)=>r.period===plotted.labels[i]);expect(plotted.values[i]).toBe(raw?.net_sales_php==null?null:Number(raw.net_sales_php))}
++   const expected=eligible.reduce((s:number,r:any)=>s+Number(r.net_sales_php),0)
++   const shown=await page.locator('#deliveryAreaKpis dd').first().textContent();expect(Number(shown!.replace(/[^\d.-]/g,''))).toBeCloseTo(expected,2)
++   const event=page.waitForEvent('download');await page.locator('#deliveryAreaExport').click();const file=await event;const bytes=await readFile((await file.path())!);const exported=csv(bytes.toString('utf8'));expect(exported).toHaveLength(plotted.labels.length)
++   for(const r of exported){expect(r.area).toBe(area);const raw=source.find((v:any)=>v.period===r.period);expect(r.net_sales_php).toBe(raw?.net_sales_php??'');expect(r.supported_gross_profit_php).toBe(raw?.gross_profit_php??'');expect(r.paired_margin_revenue_php).toBe(raw?.margin_revenue_basis_php??'');expect(r.included_common_period).toBe(String(raw?.net_sales_php!=null));expect(r.included_matched_yoy).toBe('false');expect(r.display_year).toBe('history')}
++   await writeFile(info.outputPath(area.replaceAll(' ','_')+'.csv'),bytes)
++   await page.locator('#deliveryAreaYear').selectOption('2026');await page.locator('#deliveryAreaEnd').selectOption('9')
++   const current=source.filter((r:any)=>r.period>='2026-01'&&r.period<='2026-09'&&r.net_sales_php!==null)
++   await expect(page.locator('#deliveryAreaStatus')).toContainText(current.length+' common observed months')
++   if(!current.length)await expect(page.locator('#deliveryAreaKpis dd').first()).toHaveText('Unavailable')
++ }
++ const scroll=page.locator('#deliveryAreaOverview').locator('..');await scroll.focus();await page.keyboard.press('ArrowRight');await expect.poll(()=>scroll.evaluate(el=>el.scrollWidth>el.clientWidth?el.scrollLeft>0:true)).toBe(true)
++ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
++ await page.route('**/api/sales/delivery-area-review',route=>route.fulfill({status:503,json:{code:'DELIVERY_AREA_UNAVAILABLE'}}));await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaStatus')).toContainText('source unavailable');await expect(page.locator('#deliveryAreaOverview')).toBeEmpty();await expect(page.locator('#deliveryAreaCoverageExport')).toBeDisabled();await page.unroute('**/api/sales/delivery-area-review');await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9,{timeout:90000})
++})
++
++
+--- a/backend/src/regionalSalesReview.ts
++++ b/backend/src/regionalSalesReview.ts
+@@ -1,95 +1,96 @@
+-import assert from 'node:assert/strict'
+-import {createHash} from 'node:crypto'
+-import {executeDatabricksStatement} from './databricks'
+-import {descriptiveBinding,readDescriptiveRelease,type DescriptiveRelease} from './descriptiveSource'
+-import {ITEMIZED_PREVIEW_BINDING as source} from './itemizedPreviewBinding'
+-import {SO1_FINANCIAL_SQL} from './so1Financial'
+-import {decimalMicros} from './itemizedPreview'
+-
+-export const REGIONAL_BINDING={
+-  table:'workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate',
+-  mappingSha256:'4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4',
+-  monthlySha256:'3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c',
+-} as const
+-export const REGIONAL_SOURCE_SQL=SO1_FINANCIAL_SQL.replace('COUNT(*) AS records,',"COUNT(*) AS records,COUNT_IF(source_data_status='UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,")
+-export const regionalHash=(raw:string)=>createHash('sha256').update(raw).digest('hex')
+-type Json=Record<string,any>
+-type Row=Record<string,string|null>
+-export type RegionalMonth={region:string;period:string;records:number;net_eligible_records:number;margin_eligible_records:number;unreviewed_records:number;
+-  net_sales_php:string|null;gross_profit_php:string|null;margin_revenue_basis_php:string|null}
+-export function microsText(n:bigint){const a=n<0n?-n:n;return(n<0n?'-':'')+String(a/1000000n)+'.'+String(a%1000000n).padStart(6,'0')}
+-function integer(value:string|null){assert.match(value??'',/^\d+$/);const n=Number(value);assert.ok(Number.isSafeInteger(n));return n}
+-function total(rows:RegionalMonth[],region:string,period='all'):RegionalMonth{
+-  const records=rows.reduce((s,r)=>s+r.records,0),net=rows.reduce((s,r)=>s+r.net_eligible_records,0),margin=rows.reduce((s,r)=>s+r.margin_eligible_records,0)
+-  const sum=(key:'net_sales_php'|'gross_profit_php'|'margin_revenue_basis_php')=>microsText(rows.reduce((s,r)=>s+(r[key]===null?0n:decimalMicros(r[key]!)),0n))
+-  return {region,period,records,net_eligible_records:net,margin_eligible_records:margin,unreviewed_records:rows.reduce((s,r)=>s+r.unreviewed_records,0),
+-    net_sales_php:net?sum('net_sales_php'):null,gross_profit_php:margin?sum('gross_profit_php'):null,margin_revenue_basis_php:margin?sum('margin_revenue_basis_php'):null}
+-}
+-export function validateRegionalReview(raw:string,release:DescriptiveRelease,rows:Row[]){
+-  assert.ok(Buffer.byteLength(raw)<30_000);assert.equal(regionalHash(raw),REGIONAL_BINDING.mappingSha256)
+-  const mapping:Json=JSON.parse(raw)
+-  assert.equal(mapping.schema_version,'original_regional_delivery_mapping_v1')
+-  assert.ok(release.original_itemized)
+-  assert.equal(release.dataset_id,source.datasetId);assert.equal(release.source_table,source.itemizedTable)
+-  assert.equal(release.fact_delta_version,0);assert.equal(release.policy_version,source.policy)
+-  assert.equal(release.product_master_sha256,source.expectedGoldReceipt.accepted_master_sha256)
+-  assert.equal(release.area_mapping_sha256,null)
+-  for(const [key,value] of Object.entries({receipt_sha256:source.receiptSha256,source_keys_sha256:source.keysSha256,
+-    contracts_excluded:true,financial_release_approved:false,forecast_approval:false,unit_approval:false}))assert.equal((release.original_itemized as Json)[key],value)
+-  assert.equal(mapping.dataset_id,source.datasetId);assert.equal(mapping.source_table,source.itemizedTable);assert.equal(mapping.source_delta_version,0)
+-  assert.equal(mapping.mappings.length,9);assert.equal(new Set(mapping.mappings.map((m:Json)=>m.recorded_label)).size,9)
+-  assert.equal(mapping.forecast_approved,false);assert.equal(mapping.external_join_approved,false);assert.equal(mapping.financial_publication_approved,false)
+-  assert.equal(rows.length,1032)
+-  assert.equal(regionalHash(JSON.stringify(rows)),REGIONAL_BINDING.monthlySha256)
+-  const assignments=new Map<string,string>(mapping.mappings.map((m:Json)=>{assert.equal(m.delivery_meaning,'user_confirmed');assert.ok(['CALABARZON','MIMAROPA','BICOL'].includes(m.region));return[m.recorded_label,m.region]}))
+-  const seen=new Set<string>(),labels=new Set<string>(),groups=new Map<string,RegionalMonth[]>(),rawAreas=new Map<string,RegionalMonth[]>()
+-  for(const row of rows){
+-    assert.ok(row.normalized_area);assert.match(row.period??'',/^\d{4}-(0[1-9]|1[0-2])$/)
+-    const key=row.normalized_area+'|'+row.period;assert.ok(!seen.has(key));seen.add(key);labels.add(row.normalized_area)
+-    const region=assignments.get(row.normalized_area)??'UNALLOCATED',n=integer(row.records),eligible=integer(row.net_eligible_records),margin=integer(row.margin_eligible_records),unreviewed=integer(row.unreviewed_records)
+-    assert.ok(n>0&&eligible<=n&&margin<=eligible&&unreviewed<=n);assert.equal(integer(row.invalid_margin_pairs),0)
+-    assert.equal(row.net_sales_php===null,eligible===0);assert.equal(row.gross_profit_php===null,margin===0);assert.equal(row.margin_revenue_basis_php===null,margin===0)
+-    for(const field of ['net_sales_php','gross_profit_php','margin_revenue_basis_php'])if(row[field]!==null)decimalMicros(row[field]!)
+-    const value:RegionalMonth={region,period:row.period!,records:n,net_eligible_records:eligible,margin_eligible_records:margin,unreviewed_records:unreviewed,
+-      net_sales_php:row.net_sales_php,gross_profit_php:row.gross_profit_php,margin_revenue_basis_php:row.margin_revenue_basis_php}
+-    const group=groups.get(region+'|'+row.period)??[];group.push(value);groups.set(region+'|'+row.period,group)
+-    const area=rawAreas.get(row.normalized_area)??[];area.push(value);rawAreas.set(row.normalized_area,area)
+-  }
+-  assert.equal(labels.size,22);for(const label of assignments.keys())assert.ok(labels.has(label))
+-  const months=[...groups.values()].map(rs=>total(rs,rs[0].region,rs[0].period)).sort((a,b)=>a.region.localeCompare(b.region)||a.period.localeCompare(b.period))
+-  const company=total(months,'ALL')
+-  assert.equal(company.records,source.expectedRecords);assert.equal(company.net_eligible_records,source.expectedEligibleRecords)
+-  assert.equal(decimalMicros(company.net_sales_php!),decimalMicros(source.expectedNet))
+-  assert.equal(company.margin_eligible_records,36798)
+-  assert.equal(decimalMicros(company.gross_profit_php!),decimalMicros('334666271.550000'))
+-  assert.equal(decimalMicros(company.margin_revenue_basis_php!),decimalMicros('566954921.920000'))
+-  const periods=[...new Set(months.map(m=>m.period))].sort(),regions=['CALABARZON','MIMAROPA','BICOL','UNALLOCATED']
+-  const summaries=regions.map(r=>total(months.filter(m=>m.region===r),r))
+-  const mapped=total(months.filter(m=>m.region!=='UNALLOCATED'),'CONFIRMED')
+-  return {status:'user_confirmed_regional_financial_review',scope:{unit:'PHP',contracts_excluded:true,source_completeness:'unknown',
+-    filter_policy:'fixed_itemized_all_buyers_independent_of_analysis_filters',mapping_evidence:'direct_user_delivery_label_confirmation',
+-    financial_publication_approved:false,forecast_approved:false,external_join_approved:false},
+-    source:{dataset_id:source.datasetId,fact_table:source.itemizedTable,fact_version:0,policy_version:source.policy,
+-      receipt_sha256:source.receiptSha256,mapping_sha256:REGIONAL_BINDING.mappingSha256,mapping_table:REGIONAL_BINDING.table,
+-      current_monthly_sha256:regionalHash(JSON.stringify(rows)),calendar_start:periods[0],calendar_end:periods.at(-1)!,source_months:periods.length},
+-    mappings:mapping.mappings,unallocated_labels:[...labels].filter(l=>!assignments.has(l)).sort(),company,summaries,months,
+-    area_summaries:[...rawAreas].map(([area,rs])=>({recorded_label:area,...total(rs,rs[0].region)})),
+-    coverage:{confirmed_labels:9,total_labels:22,mapped_records:mapped.records,retained_records:company.records,
+-      mapped_eligible_records:mapped.net_eligible_records,eligible_records:company.net_eligible_records,
+-      mapped_record_pct:100*mapped.records/company.records,mapped_signed_net_sales_php:mapped.net_sales_php},
+-    limitations:[...mapping.limitations,'Unallocated is an accounting bucket, not a fourth region. Missing regional months remain unavailable, not zero sales.','Regional sums describe these recorded itemized deliveries, not complete regional markets or company sales.'],
+-  }
+-}
+-
+-export async function readRegionalReview(execute=executeDatabricksStatement,releaseReader=()=>readDescriptiveRelease(descriptiveBinding())){
+-  const release=await releaseReader()
+-  const [saved,current,history]=await Promise.all([
+-    execute(`SELECT mapping_sha256,payload_json FROM ${REGIONAL_BINDING.table}`,{rowLimit:2}),
+-    execute(REGIONAL_SOURCE_SQL,{rowLimit:3000}),
+-    execute(`DESCRIBE HISTORY ${REGIONAL_BINDING.table} LIMIT 1`,{rowLimit:1}),
+-  ])
+-  assert.equal(history.rows[0]?.version,'0');assert.equal(saved.rows.length,1)
+-  assert.equal(saved.rows[0].mapping_sha256,REGIONAL_BINDING.mappingSha256)
+-  assert.equal(typeof saved.rows[0].payload_json,'string')
+-  return validateRegionalReview(saved.rows[0].payload_json!,release,current.rows)
+-}
++import assert from 'node:assert/strict'
++import {createHash} from 'node:crypto'
++import {executeDatabricksStatement} from './databricks'
++import {descriptiveBinding,readDescriptiveRelease,type DescriptiveRelease} from './descriptiveSource'
++import {ITEMIZED_PREVIEW_BINDING as source} from './itemizedPreviewBinding'
++import {SO1_FINANCIAL_SQL} from './so1Financial'
++import {decimalMicros} from './itemizedPreview'
++
++export const REGIONAL_BINDING={
++  table:'workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate',
++  mappingSha256:'4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4',
++  monthlySha256:'3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c',
++} as const
++export const REGIONAL_SOURCE_SQL=SO1_FINANCIAL_SQL.replace('COUNT(*) AS records,',"COUNT(*) AS records,COUNT_IF(source_data_status='UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,")
++export const regionalHash=(raw:string)=>createHash('sha256').update(raw).digest('hex')
++type Json=Record<string,any>
++type Row=Record<string,string|null>
++export type RegionalMonth={region:string;period:string;records:number;net_eligible_records:number;margin_eligible_records:number;unreviewed_records:number;
++  net_sales_php:string|null;gross_profit_php:string|null;margin_revenue_basis_php:string|null}
++export function microsText(n:bigint){const a=n<0n?-n:n;return(n<0n?'-':'')+String(a/1000000n)+'.'+String(a%1000000n).padStart(6,'0')}
++function integer(value:string|null){assert.match(value??'',/^\d+$/);const n=Number(value);assert.ok(Number.isSafeInteger(n));return n}
++function total(rows:RegionalMonth[],region:string,period='all'):RegionalMonth{
++  const records=rows.reduce((s,r)=>s+r.records,0),net=rows.reduce((s,r)=>s+r.net_eligible_records,0),margin=rows.reduce((s,r)=>s+r.margin_eligible_records,0)
++  const sum=(key:'net_sales_php'|'gross_profit_php'|'margin_revenue_basis_php')=>microsText(rows.reduce((s,r)=>s+(r[key]===null?0n:decimalMicros(r[key]!)),0n))
++  return {region,period,records,net_eligible_records:net,margin_eligible_records:margin,unreviewed_records:rows.reduce((s,r)=>s+r.unreviewed_records,0),
++    net_sales_php:net?sum('net_sales_php'):null,gross_profit_php:margin?sum('gross_profit_php'):null,margin_revenue_basis_php:margin?sum('margin_revenue_basis_php'):null}
++}
++export function validateRegionalReview(raw:string,release:DescriptiveRelease,rows:Row[]){
++  assert.ok(Buffer.byteLength(raw)<30_000);assert.equal(regionalHash(raw),REGIONAL_BINDING.mappingSha256)
++  const mapping:Json=JSON.parse(raw)
++  assert.equal(mapping.schema_version,'original_regional_delivery_mapping_v1')
++  assert.ok(release.original_itemized)
++  assert.equal(release.dataset_id,source.datasetId);assert.equal(release.source_table,source.itemizedTable)
++  assert.equal(release.fact_delta_version,0);assert.equal(release.policy_version,source.policy)
++  assert.equal(release.product_master_sha256,source.expectedGoldReceipt.accepted_master_sha256)
++  assert.equal(release.area_mapping_sha256,null)
++  for(const [key,value] of Object.entries({receipt_sha256:source.receiptSha256,source_keys_sha256:source.keysSha256,
++    contracts_excluded:true,financial_release_approved:false,forecast_approval:false,unit_approval:false}))assert.equal((release.original_itemized as Json)[key],value)
++  assert.equal(mapping.dataset_id,source.datasetId);assert.equal(mapping.source_table,source.itemizedTable);assert.equal(mapping.source_delta_version,0)
++  assert.equal(mapping.mappings.length,9);assert.equal(new Set(mapping.mappings.map((m:Json)=>m.recorded_label)).size,9)
++  assert.equal(mapping.forecast_approved,false);assert.equal(mapping.external_join_approved,false);assert.equal(mapping.financial_publication_approved,false)
++  assert.equal(rows.length,1032)
++  assert.equal(regionalHash(JSON.stringify(rows)),REGIONAL_BINDING.monthlySha256)
++  const assignments=new Map<string,string>(mapping.mappings.map((m:Json)=>{assert.equal(m.delivery_meaning,'user_confirmed');assert.ok(['CALABARZON','MIMAROPA','BICOL'].includes(m.region));return[m.recorded_label,m.region]}))
++  const seen=new Set<string>(),labels=new Set<string>(),groups=new Map<string,RegionalMonth[]>(),rawAreas=new Map<string,RegionalMonth[]>()
++  for(const row of rows){
++    assert.ok(row.normalized_area);assert.match(row.period??'',/^\d{4}-(0[1-9]|1[0-2])$/)
++    const key=row.normalized_area+'|'+row.period;assert.ok(!seen.has(key));seen.add(key);labels.add(row.normalized_area)
++    const region=assignments.get(row.normalized_area)??'UNALLOCATED',n=integer(row.records),eligible=integer(row.net_eligible_records),margin=integer(row.margin_eligible_records),unreviewed=integer(row.unreviewed_records)
++    assert.ok(n>0&&eligible<=n&&margin<=eligible&&unreviewed<=n);assert.equal(integer(row.invalid_margin_pairs),0)
++    assert.equal(row.net_sales_php===null,eligible===0);assert.equal(row.gross_profit_php===null,margin===0);assert.equal(row.margin_revenue_basis_php===null,margin===0)
++    for(const field of ['net_sales_php','gross_profit_php','margin_revenue_basis_php'])if(row[field]!==null)decimalMicros(row[field]!)
++    const value:RegionalMonth={region,period:row.period!,records:n,net_eligible_records:eligible,margin_eligible_records:margin,unreviewed_records:unreviewed,
++      net_sales_php:row.net_sales_php,gross_profit_php:row.gross_profit_php,margin_revenue_basis_php:row.margin_revenue_basis_php}
++    const group=groups.get(region+'|'+row.period)??[];group.push(value);groups.set(region+'|'+row.period,group)
++    const area=rawAreas.get(row.normalized_area)??[];area.push(value);rawAreas.set(row.normalized_area,area)
++  }
++  assert.equal(labels.size,22);for(const label of assignments.keys())assert.ok(labels.has(label))
++  const months=[...groups.values()].map(rs=>total(rs,rs[0].region,rs[0].period)).sort((a,b)=>a.region.localeCompare(b.region)||a.period.localeCompare(b.period))
++  const company=total(months,'ALL')
++  assert.equal(company.records,source.expectedRecords);assert.equal(company.net_eligible_records,source.expectedEligibleRecords)
++  assert.equal(decimalMicros(company.net_sales_php!),decimalMicros(source.expectedNet))
++  assert.equal(company.margin_eligible_records,36798)
++  assert.equal(decimalMicros(company.gross_profit_php!),decimalMicros('334666271.550000'))
++  assert.equal(decimalMicros(company.margin_revenue_basis_php!),decimalMicros('566954921.920000'))
++  const periods=[...new Set(months.map(m=>m.period))].sort(),regions=['CALABARZON','MIMAROPA','BICOL','UNALLOCATED']
++  const summaries=regions.map(r=>total(months.filter(m=>m.region===r),r))
++  const mapped=total(months.filter(m=>m.region!=='UNALLOCATED'),'CONFIRMED')
++  return {status:'user_confirmed_regional_financial_review',scope:{unit:'PHP',contracts_excluded:true,source_completeness:'unknown',
++    filter_policy:'fixed_itemized_all_buyers_independent_of_analysis_filters',mapping_evidence:'direct_user_delivery_label_confirmation',
++    financial_publication_approved:false,forecast_approved:false,external_join_approved:false},
++    source:{dataset_id:source.datasetId,fact_table:source.itemizedTable,fact_version:0,policy_version:source.policy,
++      receipt_sha256:source.receiptSha256,mapping_sha256:REGIONAL_BINDING.mappingSha256,mapping_table:REGIONAL_BINDING.table,
++      current_monthly_sha256:regionalHash(JSON.stringify(rows)),calendar_start:periods[0],calendar_end:periods.at(-1)!,source_months:periods.length},
++    mappings:mapping.mappings,unallocated_labels:[...labels].filter(l=>!assignments.has(l)).sort(),company,summaries,months,
++    area_summaries:[...rawAreas].map(([area,rs])=>({recorded_label:area,...total(rs,rs[0].region)})),
++    area_months:[...rawAreas].flatMap(([area,rs])=>rs.map(row=>({area,...row}))),
++    coverage:{confirmed_labels:9,total_labels:22,mapped_records:mapped.records,retained_records:company.records,
++      mapped_eligible_records:mapped.net_eligible_records,eligible_records:company.net_eligible_records,
++      mapped_record_pct:100*mapped.records/company.records,mapped_signed_net_sales_php:mapped.net_sales_php},
++    limitations:[...mapping.limitations,'Unallocated is an accounting bucket, not a fourth region. Missing regional months remain unavailable, not zero sales.','Regional sums describe these recorded itemized deliveries, not complete regional markets or company sales.'],
++  }
++}
++
++export async function readRegionalReview(execute=executeDatabricksStatement,releaseReader=()=>readDescriptiveRelease(descriptiveBinding())){
++  const release=await releaseReader()
++  const [saved,current,history]=await Promise.all([
++    execute(`SELECT mapping_sha256,payload_json FROM ${REGIONAL_BINDING.table}`,{rowLimit:2}),
++    execute(REGIONAL_SOURCE_SQL,{rowLimit:3000}),
++    execute(`DESCRIBE HISTORY ${REGIONAL_BINDING.table} LIMIT 1`,{rowLimit:1}),
++  ])
++  assert.equal(history.rows[0]?.version,'0');assert.equal(saved.rows.length,1)
++  assert.equal(saved.rows[0].mapping_sha256,REGIONAL_BINDING.mappingSha256)
++  assert.equal(typeof saved.rows[0].payload_json,'string')
++  return validateRegionalReview(saved.rows[0].payload_json!,release,current.rows)
++}
+--- a/backend/src/server.ts
++++ b/backend/src/server.ts
+@@ -14,6 +14,8 @@
+ import { readAbcResearch } from './abcResearch'
+ import { readUnitResearch } from './unitBaselineResearch'
+ import { readRegionalReview } from './regionalSalesReview'
++import { readDeliveryAreaReview } from './deliveryAreaReview'
++import { readAreaStl } from './deliveryAreaStl'
+ import { readAreaPriorityReview } from './areaPriorityReview'
+ import { readRegionalStl } from './regionalStlReview'
+ import { readRegionalDecisionBoard } from './regionalDecisionBoard'
+@@ -715,6 +717,20 @@
+   catch { return res.status(503).json({code:'AREA_PRIORITY_UNAVAILABLE',error:'Confirmed area source is unavailable or inconsistent. No substitute values were used.'}) }
+ })
+ 
++app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {
++  res.setHeader('Cache-Control','no-store')
++  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_STL_SCOPE',error:'Area STL has fixed source and historical fitting windows.'})
++  try { return res.json(await readAreaStl()) }
++  catch { return res.status(503).json({code:'DELIVERY_AREA_STL_UNAVAILABLE',error:'Verified area STL unavailable. No local or regional components substituted.'}) }
++})
++
++app.get('/api/sales/delivery-area-review', requireAuth, async (req: Request, res: Response) => {
++  res.setHeader('Cache-Control','no-store')
++  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_SCOPE',error:'Select delivery areas and periods inside the panel; fixed itemized all-buyers scope.'})
++  try { return res.json(await readDeliveryAreaReview()) }
++  catch { return res.status(503).json({code:'DELIVERY_AREA_UNAVAILABLE',error:'Validated delivery-area source unavailable or inconsistent. No substitute values were used.'}) }
++})
++
+ app.get('/api/sales/regional-source-review', requireAuth, async (req: Request, res: Response) => {
+   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_REGIONAL_SCOPE',error:'Regional review has fixed original itemized scope. Select region and year inside its panel.'})
+   try { return res.json(await readRegionalReview()) }
+--- a/frontend/hooks/use-dashboard-runtime.ts
++++ b/frontend/hooks/use-dashboard-runtime.ts
+@@ -7,6 +7,7 @@
+ import { installAbcResearch } from '@/services/api/abc-research-panel'
+ import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
+ import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
++import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
+ import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
+ import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
+ import { installPlanningDrafts } from '@/services/api/planning-drafts'
+@@ -153,7 +154,15 @@
+         disposeOverviewComparison = installOverviewSectorComparison(root)
+         installSalesOutputSections(root)
+         disposeSo1 = installSo1Panel(root)
+-        disposeRegionalSales = installRegionalSalesPanel(root)
++        const disposeRegions = installRegionalSalesPanel(root)
++        const regionalSummary = document.createElement('details')
++        const regionalSummaryLabel = document.createElement('summary')
++        regionalSummaryLabel.textContent = 'Optional regional summary and historical regional experiments'
++        regionalSummary.append(regionalSummaryLabel)
++        const regionalPanel = root.querySelector('.regional-review')
++        if (regionalPanel) { regionalPanel.before(regionalSummary); regionalSummary.append(regionalPanel) }
++        const disposeAreas = installDeliveryAreaPanel(root)
++        disposeRegionalSales = () => { disposeAreas(); disposeRegions(); regionalSummary.remove() }
+         disposeDecisionBoard = installRegionalDecisionBoard(root)
+         disposeAreaPriority = installAreaPriorityPanel(root)
+         disposeHistorical = installHistoricalComparisonPanel(root)
+--- /dev/null
++++ b/services/analytics_service/delivery_area_stl.py
+@@ -0,0 +1,61 @@
++"""Separate delivery-area retrospective PHP STL; preserve every missing month."""
++from decimal import Decimal
++import hashlib
++import json
++from pathlib import Path
++import numpy as np
++import statsmodels
++from statsmodels.tsa.seasonal import STL
++from analytics_service.regional_stl import PROTOCOL, month_id, label
++
++AREAS=['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR','CAVITE PROVINCE']
++
++def analyze(data):
++    assert data['status']=='delivery_area_review_v1'
++    source=data['regional']; rows=data['area_months']
++    assert source['source']['fact_version']==0
++    assert source['source']['current_monthly_sha256']=='3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c'
++    assert len({(r['area'],r['period']) for r in rows})==len(rows)
++    for key in ['records','net_eligible_records','margin_eligible_records','unreviewed_records']:
++        assert sum(r[key] for r in rows)==source['company'][key]
++    for key in ['net_sales_php','gross_profit_php','margin_revenue_basis_php']:
++        assert sum((Decimal(r[key]) for r in rows if r[key] is not None),Decimal(0))==Decimal(source['company'][key])
++    series=[]
++    for area in AREAS:
++        members=['CAVITE','LOWER CAVITE'] if area=='CAVITE PROVINCE' else [area]
++        observed={}
++        for row in rows:
++            if row['area'] in members and row['net_sales_php'] is not None:
++                observed[row['period']]=observed.get(row['period'],Decimal(0))+Decimal(row['net_sales_php'])
++        runs=[];calendar=[]
++        for i in range(month_id(source['source']['calendar_start']),month_id(source['source']['calendar_end'])+1):
++            period=label(i);value=observed.get(period)
++            calendar.append(dict(period=period,net_sales_php=str(value) if value is not None else None))
++            if value is not None:
++                if not runs or month_id(runs[-1][-1]['period'])!=i-1:runs.append([])
++                runs[-1].append(calendar[-1])
++        fitted=[];components=[];excluded=[]
++        for run in runs:
++            meta=dict(start=run[0]['period'],end=run[-1]['period'],months=len(run))
++            if len(run)<PROTOCOL['minimum_contiguous_months']:
++                excluded.append(meta);continue
++            values=np.array([float(r['net_sales_php']) for r in run])
++            fit=STL(values,period=PROTOCOL['period'],seasonal=PROTOCOL['seasonal_window'],robust=PROTOCOL['robust']).fit()
++            reconstruction=float(np.max(np.abs(values-fit.trend-fit.seasonal-fit.resid)))
++            assert reconstruction<1e-6
++            residual=np.var(fit.resid)
++            def strength(component):
++                denominator=np.var(component+fit.resid)
++                return None if denominator==0 else float(max(0,1-residual/denominator))
++            fitted.append(dict(**meta,max_reconstruction_error_php=reconstruction,trend_strength=strength(fit.trend),seasonal_strength=strength(fit.seasonal)))
++            for i,row in enumerate(run):
++                components.append(dict(period=row['period'],observed_net_sales_php=row['net_sales_php'],trend_php=float(fit.trend[i]),seasonal_php=float(fit.seasonal[i]),residual_php=float(fit.resid[i]),segment_start=meta['start'],segment_end=meta['end']))
++        series.append(dict(area=area,members=members,calendar=calendar,observed_months=len(observed),first=min(observed) if observed else None,latest=max(observed) if observed else None,maximum_contiguous_months=max(map(len,runs),default=0),fitted_segments=fitted,excluded_segments=excluded,components=components))
++    return dict(schema_version='delivery_area_stl_v1',source=source['source'],protocol=PROTOCOL,environment=dict(numpy=np.__version__,statsmodels=statsmodels.__version__),series=series,diagnostic_fits=sum(len(s['fitted_segments']) for s in series),forecast_approved=False,financial_publication_approved=False,external_join_approved=False,future_forecasts_generated=False,interpretation='Retrospective PHP diagnostics, not medicine-unit demand, causal attribution or forecast activation. Cavite province replaces constituent labels; no imputation.')
++
++def main():
++    directory=Path('outputs/delivery_area_20261102');raw=(directory/'live-source.json').read_bytes()
++    result=analyze(json.loads(raw));result['input_sha256']=hashlib.sha256(raw).hexdigest();result['analyzer_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++    (directory/'stl-analysis.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
++    print(json.dumps([dict(area=s['area'],observed=s['observed_months'],latest=s['latest'],fitted=s['fitted_segments']) for s in result['series']]))
++if __name__=='__main__':main()
+--- /dev/null
++++ b/services/tests/test_delivery_area_stl.py
+@@ -0,0 +1,29 @@
++import copy,json,unittest
++from pathlib import Path
++from analytics_service.delivery_area_stl import analyze
++
++ROOT=Path(__file__).resolve().parents[2]
++class DeliveryAreaStlTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.source=json.loads((ROOT/'outputs/delivery_area_20261102/live-source.json').read_text(encoding='utf-8-sig'))
++        cls.result=analyze(cls.source)
++    def test_declared_windows_and_no_short_fit(self):
++        fitted=[(s['area'],[(f['start'],f['end'],f['months']) for f in s['fitted_segments']]) for s in self.result['series'] if s['fitted_segments']]
++        self.assertEqual(fitted,[('QUEZON',[('2020-06','2026-09',76)]),('BATANGAS',[('2020-01','2026-09',81)]),('CAVITE PROVINCE',[('2020-01','2023-02',38)])])
++    def test_actual_zero_eligible_values_are_observed_and_gaps_not_filled(self):
++        for s in self.result['series']:
++            self.assertEqual(len(s['calendar']),117)
++            for p in s['components']:
++                self.assertLess(abs(float(p['observed_net_sales_php'])-p['trend_php']-p['seasonal_php']-p['residual_php']),1e-6)
++            for f in s['fitted_segments']:self.assertGreaterEqual(f['months'],36)
++        self.assertEqual(self.result['series'][0]['fitted_segments'][0]['seasonal_strength'],0)
++    def test_conservation_and_duplicate_failures(self):
++        bad=copy.deepcopy(self.source);bad['area_months'][0]['records']+=1
++        with self.assertRaises(AssertionError):analyze(bad)
++        bad=copy.deepcopy(self.source);bad['area_months'].append(bad['area_months'][0])
++        with self.assertRaises(AssertionError):analyze(bad)
++    def test_source_identity_failure(self):
++        bad=copy.deepcopy(self.source);bad['regional']['source']['fact_version']=1
++        with self.assertRaises(AssertionError):analyze(bad)
++if __name__=='__main__':unittest.main()
+--- a/backend/tests/role-matrix.test.ts
++++ b/backend/tests/role-matrix.test.ts
+@@ -1,186 +1,188 @@
+-import assert from 'node:assert/strict'
+-import { fork, type ChildProcess } from 'node:child_process'
+-import { createServer } from 'node:net'
+-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+-import os from 'node:os'
+-import path from 'node:path'
+-import { test } from 'node:test'
+-import { setTimeout as delay } from 'node:timers/promises'
+-
+-type Counts = { auth: number; account: number; auditRead: number; auditAppend: number; authWrite: number; external: number }
+-async function counts(child: ChildProcess): Promise<Counts> {
+-  return new Promise((resolve, reject) => {
+-    const timeout = setTimeout(() => { child.off('message', receive); reject(new Error('Counter timeout')) }, 3000)
+-    const receive = (message: any) => { if (message?.type === 'counts') { clearTimeout(timeout); child.off('message', receive); resolve(message.counts) } }
+-    child.on('message', receive); child.send({ type: 'counts' })
+-  })
+-}
+-
+-test('selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix', async t => {
+-  const temporary = await mkdtemp(path.join(os.tmpdir(), 'medshield-role-fixture-'))
+-  const emptyEnvironment = path.join(temporary, 'empty.env')
+-  await writeFile(emptyEnvironment, '')
+-  const listener = createServer()
+-  await new Promise<void>(resolve => listener.listen(0, '127.0.0.1', resolve))
+-  const address = listener.address(); assert.ok(address && typeof address !== 'string')
+-  const port = address.port
+-  await new Promise<void>((resolve, reject) => listener.close(error => error ? reject(error) : resolve()))
+-  const child = fork(path.join(__dirname, 'fixtures/role-gateway-fixture.cjs'), [], {
+-    cwd: path.resolve(__dirname, '..'), execArgv: ['--import', 'tsx'], silent: true,
+-    env: { ...process.env, NODE_ENV: 'production', USE_SUPABASE: 'true', PORT: String(port), MEDSHIELD_ENV_FILE: emptyEnvironment,
+-      MEDSHIELD_AUDIT_LOG_PATH: path.join(temporary, 'audit.jsonl'), SUPABASE_URL: 'https://identity.fixture.invalid',
+-      SUPABASE_ANON_KEY: 'synthetic-publishable', SUPABASE_SECRET_KEY: 'sb_secret_synthetic_fixture', SUPABASE_SERVICE_ROLE_KEY: '',
+-      DATABRICKS_HOST: '', DATABRICKS_TOKEN: '', DATABRICKS_SQL_WAREHOUSE_ID: '', CORS_ALLOWED_ORIGINS: 'https://allowed.fixture.invalid' },
+-  })
+-  t.after(async () => {
+-    if (child.exitCode === null) await new Promise<void>(resolve => { child.once('exit', () => resolve()); child.kill() })
+-    // Exact newly-created fixture directory only; no application/user path.
+-    assert.ok(path.resolve(temporary).startsWith(path.resolve(os.tmpdir()) + path.sep + 'medshield-role-fixture-'))
+-    await rm(temporary, { recursive: true, force: true })
+-  })
+-  let failureOutput = ''
+-  child.stderr?.on('data', bytes => { failureOutput += bytes.toString() })
+-  const base = `http://127.0.0.1:${port}`
+-  const observations: { actor: string; method: string; route: string; status: number }[] = []
+-  for (let i = 0; i < 150; i++) {
+-    if (child.exitCode !== null) throw new Error('Isolated fixture exited: ' + failureOutput)
+-    try { if ((await fetch(base + '/api/health')).ok) break } catch { /* Startup only. */ }
+-    if (i === 149) throw new Error('Isolated fixture did not become ready')
+-    await delay(30)
+-  }
+-  const request = async (actor: string, route: string, method = 'GET', body?: unknown) => {
+-    const response = await fetch(base + route, { method, headers: { ...(actor === 'absent' ? {} : { Authorization: 'Bearer synthetic-role-' + actor }), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+-    observations.push({ actor, method, route, status: response.status })
+-    return { status: response.status, body: await response.json() as Record<string, any> }
+-  }
+-  // New sales/external consumers share ordinary linked-role read access.
+-  const researchRoutes = {
+-    '/api/sales/regional-source-review': 'REGIONAL_REVIEW_UNAVAILABLE',
+-    '/api/sales/regional-stl-review': 'REGIONAL_STL_UNAVAILABLE',
+-    '/api/sales/regional-decision-board': 'REGIONAL_DECISION_BOARD_UNAVAILABLE',
+-    '/api/sales/current-source-research': 'CURRENT_RESEARCH_UNAVAILABLE',
+-    '/api/sales/rolling-source-research': 'ROLLING_RESEARCH_UNAVAILABLE',
+-    '/api/sales/tournament-research': 'TOURNAMENT_RESEARCH_UNAVAILABLE',
+-    '/api/sales/abc-research': 'ABC_RESEARCH_UNAVAILABLE',
+-    '/api/sales/regional-php-research': 'REGIONAL_PHP_RESEARCH_UNAVAILABLE',
+-  }
+-  const protectedRoutes: [string, string, unknown?][] = [
+-    ...Object.keys(researchRoutes).map(route => ['GET', route] as [string, string]),
+-    ['POST', '/api/sales/planning-dated-review', {}], ['POST', '/api/sales/planning-dated-select', {}],
+-    ['GET', '/api/summary'], ['GET', '/api/monthly'], ['GET', '/api/sales/sectors'], ['GET', '/api/sales/sector-trend'], ['GET', '/api/sales/predictive-research'],
+-    ['GET', '/api/sales/planning-shortlist'], ['POST', '/api/sales/planning-solve', {}], ['GET', '/api/audit'], ['POST', '/api/audit', {}],
+-    ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
+-    ['POST', '/api/integrations/databricks/sync/yearly', {}], ['POST', '/api/weather/refresh', { provider: 'invalid-fixture-provider' }],
+-    ['POST', '/api/sales/upload', {}], ['GET', '/api/procurement_orders'],
+-  ]
+-  await t.test('identity outages fail closed with a distinct 503 code after bounded retries', async () => {
+-    for (const actor of ['auth_outage', 'account_outage']) {
+-      const before = await counts(child)
+-      const result = await request(actor, '/api/summary')
+-      assert.equal(result.status, 503)
+-      assert.deepEqual(result.body, { error: 'Authentication service is unavailable', code: 'AUTHENTICATION_UNAVAILABLE' })
+-      const after = await counts(child)
+-      assert.equal(after.auth - before.auth, actor === 'auth_outage' ? 3 : 1)
+-      assert.equal(after.account - before.account, actor === 'account_outage' ? 3 : 0)
+-      for (const key of ['auditRead', 'auditAppend', 'authWrite', 'external'] as const) assert.equal(after[key], before[key])
+-    }
+-  })
+-  await t.test('two transient resets recover through actual authentication middleware', async () => {
+-    const before = await counts(child)
+-    const result = await request('transient', '/api/auth/me')
+-    assert.equal(result.status, 200)
+-    assert.equal(result.body.user.role, 'viewer')
+-    const after = await counts(child)
+-    assert.equal(after.auth - before.auth, 3)
+-    assert.equal(after.account - before.account, 1)
+-  })
+-  for (const actor of ['absent', 'invalid', 'unlinked', 'inactive', 'reset']) {
+-    await t.test(`${actor}: all protected routes reject before service side effects`, async () => {
+-      const before = await counts(child)
+-      for (const [method, route, body] of protectedRoutes) {
+-        const result = await request(actor, route, method, body)
+-        assert.equal(result.status, actor === 'reset' ? 403 : 401, actor + ' ' + route)
+-        if (actor === 'reset') assert.equal(result.body.code, 'PASSWORD_RESET_REQUIRED')
+-        assert.ok(!('rows' in result.body))
+-      }
+-      const after = await counts(child)
+-      for (const key of ['auditRead', 'auditAppend', 'authWrite', 'external'] as const) assert.equal(after[key], before[key], actor + '/' + key)
+-    })
+-  }
+-  for (const actor of ['admin', 'manager', 'analyst', 'viewer']) {
+-    await t.test(`${actor}: source boundaries, privileged operations, audit and disabled upload`, async () => {
+-      const me = await request(actor, '/api/auth/me'); assert.equal(me.status, 200); assert.equal(me.body.user.role, actor)
+-      for (const route of ['/api/summary', '/api/monthly', '/api/sales/sectors', '/api/sales/sector-trend']) {
+-        const response = await request(actor, route); assert.equal(response.status, 503); assert.equal(response.body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
+-      }
+-      const audit = await request(actor, '/api/audit'); assert.equal(audit.status, ['admin', 'manager'].includes(actor) ? 200 : 403)
+-      const auditWrite = await request(actor, '/api/audit', 'POST', {}); assert.equal(auditWrite.status, 400)
+-      assert.equal((await request(actor, '/api/sales/upload', 'POST', {})).status, 409)
+-      const plan = await request(actor, '/api/sales/planning-solve', 'POST', {})
+-      assert.equal(plan.status, 400); assert.equal(plan.body.code, 'INVALID_DATABRICKS_QUERY')
+-      for (const route of ['/api/integrations/databricks/status', '/api/integrations/databricks/external/status']) {
+-        const response = await request(actor, route); assert.equal(response.status, actor === 'admin' ? 503 : 403)
+-        assert.equal(response.body.code, actor === 'admin' ? 'DATABRICKS_NOT_CONFIGURED' : 'FORBIDDEN_ROLE')
+-      }
+-      if (actor !== 'admin') {
+-        const before = await counts(child)
+-        const sync = await request(actor, '/api/integrations/databricks/sync/yearly', 'POST', {})
+-        assert.equal(sync.status, 403); assert.equal(sync.body.code, 'FORBIDDEN_ROLE')
+-        assert.equal((await counts(child)).auditAppend, before.auditAppend)
+-      }
+-      const weather = await request(actor, '/api/weather/refresh', 'POST', { provider: 'invalid-fixture-provider' })
+-      assert.equal(weather.status, ['admin', 'analyst'].includes(actor) ? 400 : 403)
+-      if (weather.status === 403) assert.equal(weather.body.code, 'FORBIDDEN_ROLE')
+-    })
+-  }
+-  for (const actor of ['admin', 'manager', 'analyst', 'viewer', 'metadata_admin']) {
+-    await t.test(`${actor}: research reads fail closed and dated inputs validate without external writes`, async () => {
+-      const before = await counts(child)
+-      for (const [route, code] of Object.entries(researchRoutes)) {
+-        const result = await request(actor, route)
+-        assert.equal(result.status, 503, route); assert.equal(result.body.code, code)
+-        assert.deepEqual(Object.keys(result.body).sort(), ['code', 'error'])
+-        assert.ok(!JSON.stringify(result.body).includes('synthetic-publishable'))
+-        assert.equal((await request(actor, route+'?year=2026')).status, 400)
+-      }
+-      for (const route of ['/api/sales/planning-dated-review', '/api/sales/planning-dated-select']) {
+-        const result=await request(actor, route, 'POST', {})
+-        assert.equal(result.status, 400); assert.equal(result.body.code, 'INVALID_DATABRICKS_QUERY')
+-      }
+-      const after=await counts(child)
+-      for(const key of ['auditRead','auditAppend','authWrite','external'] as const) assert.equal(after[key],before[key])
+-    })
+-  }
+-  await t.test('metadata admin claim cannot elevate linked viewer role', async () => {
+-    assert.equal((await request('metadata_admin', '/api/auth/me')).body.user.role, 'viewer')
+-    assert.equal((await request('metadata_admin', '/api/audit')).status, 403)
+-    assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
+-  })
+-  await t.test('reset-exception endpoints still reject invalid and unlinked sessions', async () => {
+-    for (const actor of ['absent', 'invalid', 'unlinked', 'inactive']) {
+-      assert.equal((await request(actor, '/api/auth/me')).status, 401)
+-      assert.equal((await request(actor, '/api/auth/logout', 'POST', {})).status, 401)
+-      assert.equal((await request(actor, '/api/auth/complete-password-reset', 'POST', {})).status, 401)
+-    }
+-  })
+-  await t.test('reset session can inspect itself and reach reset validation, then logout', async () => {
+-    assert.equal((await request('reset', '/api/auth/me')).status, 200)
+-    assert.equal((await request('reset', '/api/auth/complete-password-reset', 'POST', {})).status, 400)
+-    const before = await counts(child)
+-    assert.equal((await request('reset', '/api/auth/logout', 'POST', {})).status, 200)
+-    await delay(20)
+-    const after = await counts(child); assert.equal(after.authWrite, before.authWrite + 1)
+-    assert.equal(after.auditAppend, 0); assert.equal(after.external, 0)
+-  })
+-  assert.equal((await counts(child)).external, 0)
+-  if (process.env.MEDSHIELD_ROLE_MATRIX_RECEIPT) {
+-    await writeFile(process.env.MEDSHIELD_ROLE_MATRIX_RECEIPT, JSON.stringify({
+-      checked_at_utc: new Date().toISOString(), status: 'PASS', layer: 'Actual Express/Supabase-mode HTTP middleware with mocked synthetic external dependencies',
+-      observations, counts: await counts(child), no_real_account_or_external_writes: true,
+-      limits: ['Allowed source503 proves authorization reached the source boundary, not actual data retrieval.',
+-        'Allowed validation400 proves route entry, not successful planning/refresh/reset execution.',
+-        'Admin yearly-sync execution intentionally not invoked; no real warehouse, provider or audit mutation.',
+-        'No live browser/RLS/all-role identity validation is claimed.'],
+-    }, null, 2))
+-  }
+-})
++import assert from 'node:assert/strict'
++import { fork, type ChildProcess } from 'node:child_process'
++import { createServer } from 'node:net'
++import { mkdtemp, rm, writeFile } from 'node:fs/promises'
++import os from 'node:os'
++import path from 'node:path'
++import { test } from 'node:test'
++import { setTimeout as delay } from 'node:timers/promises'
++
++type Counts = { auth: number; account: number; auditRead: number; auditAppend: number; authWrite: number; external: number }
++async function counts(child: ChildProcess): Promise<Counts> {
++  return new Promise((resolve, reject) => {
++    const timeout = setTimeout(() => { child.off('message', receive); reject(new Error('Counter timeout')) }, 3000)
++    const receive = (message: any) => { if (message?.type === 'counts') { clearTimeout(timeout); child.off('message', receive); resolve(message.counts) } }
++    child.on('message', receive); child.send({ type: 'counts' })
++  })
++}
++
++test('selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix', async t => {
++  const temporary = await mkdtemp(path.join(os.tmpdir(), 'medshield-role-fixture-'))
++  const emptyEnvironment = path.join(temporary, 'empty.env')
++  await writeFile(emptyEnvironment, '')
++  const listener = createServer()
++  await new Promise<void>(resolve => listener.listen(0, '127.0.0.1', resolve))
++  const address = listener.address(); assert.ok(address && typeof address !== 'string')
++  const port = address.port
++  await new Promise<void>((resolve, reject) => listener.close(error => error ? reject(error) : resolve()))
++  const child = fork(path.join(__dirname, 'fixtures/role-gateway-fixture.cjs'), [], {
++    cwd: path.resolve(__dirname, '..'), execArgv: ['--import', 'tsx'], silent: true,
++    env: { ...process.env, NODE_ENV: 'production', USE_SUPABASE: 'true', PORT: String(port), MEDSHIELD_ENV_FILE: emptyEnvironment,
++      MEDSHIELD_AUDIT_LOG_PATH: path.join(temporary, 'audit.jsonl'), SUPABASE_URL: 'https://identity.fixture.invalid',
++      SUPABASE_ANON_KEY: 'synthetic-publishable', SUPABASE_SECRET_KEY: 'sb_secret_synthetic_fixture', SUPABASE_SERVICE_ROLE_KEY: '',
++      DATABRICKS_HOST: '', DATABRICKS_TOKEN: '', DATABRICKS_SQL_WAREHOUSE_ID: '', CORS_ALLOWED_ORIGINS: 'https://allowed.fixture.invalid' },
++  })
++  t.after(async () => {
++    if (child.exitCode === null) await new Promise<void>(resolve => { child.once('exit', () => resolve()); child.kill() })
++    // Exact newly-created fixture directory only; no application/user path.
++    assert.ok(path.resolve(temporary).startsWith(path.resolve(os.tmpdir()) + path.sep + 'medshield-role-fixture-'))
++    await rm(temporary, { recursive: true, force: true })
++  })
++  let failureOutput = ''
++  child.stderr?.on('data', bytes => { failureOutput += bytes.toString() })
++  const base = `http://127.0.0.1:${port}`
++  const observations: { actor: string; method: string; route: string; status: number }[] = []
++  for (let i = 0; i < 150; i++) {
++    if (child.exitCode !== null) throw new Error('Isolated fixture exited: ' + failureOutput)
++    try { if ((await fetch(base + '/api/health')).ok) break } catch { /* Startup only. */ }
++    if (i === 149) throw new Error('Isolated fixture did not become ready')
++    await delay(30)
++  }
++  const request = async (actor: string, route: string, method = 'GET', body?: unknown) => {
++    const response = await fetch(base + route, { method, headers: { ...(actor === 'absent' ? {} : { Authorization: 'Bearer synthetic-role-' + actor }), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
++    observations.push({ actor, method, route, status: response.status })
++    return { status: response.status, body: await response.json() as Record<string, any> }
++  }
++  // New sales/external consumers share ordinary linked-role read access.
++  const researchRoutes = {
++    '/api/sales/regional-source-review': 'REGIONAL_REVIEW_UNAVAILABLE',
++    '/api/sales/delivery-area-review': 'DELIVERY_AREA_UNAVAILABLE',
++    '/api/sales/delivery-area-stl': 'DELIVERY_AREA_STL_UNAVAILABLE',
++    '/api/sales/regional-stl-review': 'REGIONAL_STL_UNAVAILABLE',
++    '/api/sales/regional-decision-board': 'REGIONAL_DECISION_BOARD_UNAVAILABLE',
++    '/api/sales/current-source-research': 'CURRENT_RESEARCH_UNAVAILABLE',
++    '/api/sales/rolling-source-research': 'ROLLING_RESEARCH_UNAVAILABLE',
++    '/api/sales/tournament-research': 'TOURNAMENT_RESEARCH_UNAVAILABLE',
++    '/api/sales/abc-research': 'ABC_RESEARCH_UNAVAILABLE',
++    '/api/sales/regional-php-research': 'REGIONAL_PHP_RESEARCH_UNAVAILABLE',
++  }
++  const protectedRoutes: [string, string, unknown?][] = [
++    ...Object.keys(researchRoutes).map(route => ['GET', route] as [string, string]),
++    ['POST', '/api/sales/planning-dated-review', {}], ['POST', '/api/sales/planning-dated-select', {}],
++    ['GET', '/api/summary'], ['GET', '/api/monthly'], ['GET', '/api/sales/sectors'], ['GET', '/api/sales/sector-trend'], ['GET', '/api/sales/predictive-research'],
++    ['GET', '/api/sales/planning-shortlist'], ['POST', '/api/sales/planning-solve', {}], ['GET', '/api/audit'], ['POST', '/api/audit', {}],
++    ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
++    ['POST', '/api/integrations/databricks/sync/yearly', {}], ['POST', '/api/weather/refresh', { provider: 'invalid-fixture-provider' }],
++    ['POST', '/api/sales/upload', {}], ['GET', '/api/procurement_orders'],
++  ]
++  await t.test('identity outages fail closed with a distinct 503 code after bounded retries', async () => {
++    for (const actor of ['auth_outage', 'account_outage']) {
++      const before = await counts(child)
++      const result = await request(actor, '/api/summary')
++      assert.equal(result.status, 503)
++      assert.deepEqual(result.body, { error: 'Authentication service is unavailable', code: 'AUTHENTICATION_UNAVAILABLE' })
++      const after = await counts(child)
++      assert.equal(after.auth - before.auth, actor === 'auth_outage' ? 3 : 1)
++      assert.equal(after.account - before.account, actor === 'account_outage' ? 3 : 0)
++      for (const key of ['auditRead', 'auditAppend', 'authWrite', 'external'] as const) assert.equal(after[key], before[key])
++    }
++  })
++  await t.test('two transient resets recover through actual authentication middleware', async () => {
++    const before = await counts(child)
++    const result = await request('transient', '/api/auth/me')
++    assert.equal(result.status, 200)
++    assert.equal(result.body.user.role, 'viewer')
++    const after = await counts(child)
++    assert.equal(after.auth - before.auth, 3)
++    assert.equal(after.account - before.account, 1)
++  })
++  for (const actor of ['absent', 'invalid', 'unlinked', 'inactive', 'reset']) {
++    await t.test(`${actor}: all protected routes reject before service side effects`, async () => {
++      const before = await counts(child)
++      for (const [method, route, body] of protectedRoutes) {
++        const result = await request(actor, route, method, body)
++        assert.equal(result.status, actor === 'reset' ? 403 : 401, actor + ' ' + route)
++        if (actor === 'reset') assert.equal(result.body.code, 'PASSWORD_RESET_REQUIRED')
++        assert.ok(!('rows' in result.body))
++      }
++      const after = await counts(child)
++      for (const key of ['auditRead', 'auditAppend', 'authWrite', 'external'] as const) assert.equal(after[key], before[key], actor + '/' + key)
++    })
++  }
++  for (const actor of ['admin', 'manager', 'analyst', 'viewer']) {
++    await t.test(`${actor}: source boundaries, privileged operations, audit and disabled upload`, async () => {
++      const me = await request(actor, '/api/auth/me'); assert.equal(me.status, 200); assert.equal(me.body.user.role, actor)
++      for (const route of ['/api/summary', '/api/monthly', '/api/sales/sectors', '/api/sales/sector-trend']) {
++        const response = await request(actor, route); assert.equal(response.status, 503); assert.equal(response.body.code, 'DATABRICKS_SOURCE_UNAVAILABLE')
++      }
++      const audit = await request(actor, '/api/audit'); assert.equal(audit.status, ['admin', 'manager'].includes(actor) ? 200 : 403)
++      const auditWrite = await request(actor, '/api/audit', 'POST', {}); assert.equal(auditWrite.status, 400)
++      assert.equal((await request(actor, '/api/sales/upload', 'POST', {})).status, 409)
++      const plan = await request(actor, '/api/sales/planning-solve', 'POST', {})
++      assert.equal(plan.status, 400); assert.equal(plan.body.code, 'INVALID_DATABRICKS_QUERY')
++      for (const route of ['/api/integrations/databricks/status', '/api/integrations/databricks/external/status']) {
++        const response = await request(actor, route); assert.equal(response.status, actor === 'admin' ? 503 : 403)
++        assert.equal(response.body.code, actor === 'admin' ? 'DATABRICKS_NOT_CONFIGURED' : 'FORBIDDEN_ROLE')
++      }
++      if (actor !== 'admin') {
++        const before = await counts(child)
++        const sync = await request(actor, '/api/integrations/databricks/sync/yearly', 'POST', {})
++        assert.equal(sync.status, 403); assert.equal(sync.body.code, 'FORBIDDEN_ROLE')
++        assert.equal((await counts(child)).auditAppend, before.auditAppend)
++      }
++      const weather = await request(actor, '/api/weather/refresh', 'POST', { provider: 'invalid-fixture-provider' })
++      assert.equal(weather.status, ['admin', 'analyst'].includes(actor) ? 400 : 403)
++      if (weather.status === 403) assert.equal(weather.body.code, 'FORBIDDEN_ROLE')
++    })
++  }
++  for (const actor of ['admin', 'manager', 'analyst', 'viewer', 'metadata_admin']) {
++    await t.test(`${actor}: research reads fail closed and dated inputs validate without external writes`, async () => {
++      const before = await counts(child)
++      for (const [route, code] of Object.entries(researchRoutes)) {
++        const result = await request(actor, route)
++        assert.equal(result.status, 503, route); assert.equal(result.body.code, code)
++        assert.deepEqual(Object.keys(result.body).sort(), ['code', 'error'])
++        assert.ok(!JSON.stringify(result.body).includes('synthetic-publishable'))
++        assert.equal((await request(actor, route+'?year=2026')).status, 400)
++      }
++      for (const route of ['/api/sales/planning-dated-review', '/api/sales/planning-dated-select']) {
++        const result=await request(actor, route, 'POST', {})
++        assert.equal(result.status, 400); assert.equal(result.body.code, 'INVALID_DATABRICKS_QUERY')
++      }
++      const after=await counts(child)
++      for(const key of ['auditRead','auditAppend','authWrite','external'] as const) assert.equal(after[key],before[key])
++    })
++  }
++  await t.test('metadata admin claim cannot elevate linked viewer role', async () => {
++    assert.equal((await request('metadata_admin', '/api/auth/me')).body.user.role, 'viewer')
++    assert.equal((await request('metadata_admin', '/api/audit')).status, 403)
++    assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
++  })
++  await t.test('reset-exception endpoints still reject invalid and unlinked sessions', async () => {
++    for (const actor of ['absent', 'invalid', 'unlinked', 'inactive']) {
++      assert.equal((await request(actor, '/api/auth/me')).status, 401)
++      assert.equal((await request(actor, '/api/auth/logout', 'POST', {})).status, 401)
++      assert.equal((await request(actor, '/api/auth/complete-password-reset', 'POST', {})).status, 401)
++    }
++  })
++  await t.test('reset session can inspect itself and reach reset validation, then logout', async () => {
++    assert.equal((await request('reset', '/api/auth/me')).status, 200)
++    assert.equal((await request('reset', '/api/auth/complete-password-reset', 'POST', {})).status, 400)
++    const before = await counts(child)
++    assert.equal((await request('reset', '/api/auth/logout', 'POST', {})).status, 200)
++    await delay(20)
++    const after = await counts(child); assert.equal(after.authWrite, before.authWrite + 1)
++    assert.equal(after.auditAppend, 0); assert.equal(after.external, 0)
++  })
++  assert.equal((await counts(child)).external, 0)
++  if (process.env.MEDSHIELD_ROLE_MATRIX_RECEIPT) {
++    await writeFile(process.env.MEDSHIELD_ROLE_MATRIX_RECEIPT, JSON.stringify({
++      checked_at_utc: new Date().toISOString(), status: 'PASS', layer: 'Actual Express/Supabase-mode HTTP middleware with mocked synthetic external dependencies',
++      observations, counts: await counts(child), no_real_account_or_external_writes: true,
++      limits: ['Allowed source503 proves authorization reached the source boundary, not actual data retrieval.',
++        'Allowed validation400 proves route entry, not successful planning/refresh/reset execution.',
++        'Admin yearly-sync execution intentionally not invoked; no real warehouse, provider or audit mutation.',
++        'No live browser/RLS/all-role identity validation is claimed.'],
++    }, null, 2))
++  }
++})

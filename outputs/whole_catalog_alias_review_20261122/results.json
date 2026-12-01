@@ -1,0 +1,58 @@
+{
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "catalog_sha256": "af7ec7969dcd6b5975957b5e8129ee73dd070af12f8c2f304c6fec80df118c61",
+  "raw_labels": 5623,
+  "analysis_keys": 5592,
+  "raw_labels_2026": 1314,
+  "analysis_keys_2026": 1309,
+  "linked_groups": 24,
+  "linked_labels": 55,
+  "match_types": {
+    "same_brand_candidate": 21,
+    "format_candidate": 3
+  },
+  "review_sets": 902,
+  "review_labels": 2254,
+  "no_catalog_presentation": 3341,
+  "categories": {
+    "medical_equipment": {
+      "raw_labels": 199,
+      "analysis_keys": 199,
+      "linked_labels": 0,
+      "queued_labels": 8
+    },
+    "medical_supply": {
+      "raw_labels": 1363,
+      "analysis_keys": 1363,
+      "linked_labels": 0,
+      "queued_labels": 288
+    },
+    "medicine": {
+      "raw_labels": 2327,
+      "analysis_keys": 2296,
+      "linked_labels": 55,
+      "queued_labels": 1663
+    },
+    "non_medical": {
+      "raw_labels": 878,
+      "analysis_keys": 878,
+      "linked_labels": 0,
+      "queued_labels": 62
+    },
+    "unclassified": {
+      "raw_labels": 856,
+      "analysis_keys": 856,
+      "linked_labels": 0,
+      "queued_labels": 233
+    }
+  },
+  "monthly_rows": 21662,
+  "sku_approved": false
+}

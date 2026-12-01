@@ -1,4 +1,5 @@
 import type { User } from '@/lib/auth-tokens'
+import { isSupabaseBrowserConfigured } from '@/lib/supabase/client'
 import { authenticatedJson } from './api-client'
 
 export type NumberFormatMode = 'compact' | 'exact'
@@ -248,6 +249,15 @@ function buildSettingsMarkup(user: User | null): string {
               <div class="ms-settings-value">Administrator-managed</div>
             </div>
 
+            ${isSupabaseBrowserConfigured() ? `
+            <div class="ms-settings-row">
+              <div class="ms-settings-row-info">
+                <div class="ms-settings-row-label">Authenticator</div>
+                <div class="ms-settings-row-desc">Verify your session for restricted exports and audit access</div>
+              </div>
+              <a class="ms-settings-reset-btn" href="/security/mfa">Set up or verify</a>
+            </div>
+            ` : ''}
             <div class="ms-settings-row">
               <div class="ms-settings-row-info">
                 <div class="ms-settings-row-label">Sign Out</div>

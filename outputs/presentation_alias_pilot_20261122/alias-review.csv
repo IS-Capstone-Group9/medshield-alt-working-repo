@@ -1,0 +1,30 @@
+brand,presentation,original_label,catalog_evidence,match_basis,development_sales_php,dominant
+EVAPROST,carboprost | 250MCG/ML | injection,EVAPROST 250MCG/ML,registry: FDA brand and strength,FDA brand and explicit matching strength,5910577.000000,True
+EVAPROST,carboprost | 250MCG/ML | injection,EVAPROST 250MCG/ML IV,registry: FDA brand and strength,FDA brand and explicit matching strength,440730.000000,False
+SITIXON,ceftriaxone | 1G | injection,SITIXON,registry: FDA brand lead,unique catalog brand shorthand,0,False
+SITIXON,ceftriaxone | 1G | injection,SITIXON 1G,registry: FDA brand and strength,FDA brand and explicit matching strength,4646338.780000,True
+EUROXONE,ceftriaxone | 1G | injection,EUROXONE,registry: FDA brand lead,unique catalog brand shorthand,0,False
+EUROXONE,ceftriaxone | 1G | injection,EUROXONE 1G,registry: FDA brand and strength,FDA brand and explicit matching strength,3994286.950000,True
+EUROXONE,ceftriaxone | 1G | injection,EUROXONE 1G IV,registry: FDA brand and strength,FDA brand and explicit matching strength,152000.000000,False
+MAXIFER,iron sucrose | 20MG/ML | injection,MAXIFER,registry: FDA brand lead,unique catalog brand shorthand,0,False
+MAXIFER,iron sucrose | 20MG/ML | injection,MAXIFER 20MG/ML,registry: FDA brand and strength,FDA brand and explicit matching strength,3052380.000000,True
+LACTAMOX,co-amoxiclav | 500MG/125MG | tablet,LACTAMOX 500MG/125MG,registry: FDA brand and strength,FDA brand and explicit matching strength,524356.200000,False
+LACTAMOX,co-amoxiclav | 500MG/125MG | tablet,LACTAMOX 500MG/125MG TAB,registry: FDA brand and strength,FDA brand and explicit matching strength,2121796.820000,True
+GYNE-TOCIN,oxytocin | 10IU/ML | injection,GYNE-TOCIN,registry: FDA brand lead,unique catalog brand shorthand,0,False
+GYNE-TOCIN,oxytocin | 10IU/ML | injection,GYNE-TOCIN 10IU/ML,registry: FDA brand and strength,FDA brand and explicit matching strength,2581423.000000,True
+GYNE-TOCIN,oxytocin | 10IU/ML | injection,GYNE-TOCIN 10IU/ML IV,registry: FDA brand and strength,FDA brand and explicit matching strength,41684.000000,False
+ANTIZOAL,metronidazole | 5MG/ML | injection,ANTIZOAL,registry: FDA brand lead,unique catalog brand shorthand,0,False
+ANTIZOAL,metronidazole | 5MG/ML | injection,ANTIZOAL 5MG/ML,registry: FDA brand and strength,FDA brand and explicit matching strength,2404437.000000,True
+SPASBASCINE,hyoscine- | 20MG/ML | injection,SPASBASCINE,registry: FDA brand lead,unique catalog brand shorthand,1713965.000000,True
+SPASBASCINE,hyoscine- | 20MG/ML | injection,SPASBASCINE 20MG/ML,registry: FDA brand and strength,FDA brand and explicit matching strength,136720.000000,False
+MONOWEL,cefoxitin | 1G | injection,MONOWEL 1G,registry: FDA brand and strength,FDA brand and explicit matching strength,1793152.880000,True
+MONOWEL,cefoxitin | 1G | injection,MONOWEL 1G IV,registry: FDA brand and strength,FDA brand and explicit matching strength,0,False
+REGIVASC,amlodipine | 5MG | tablet,REGIVASC 5MG,registry: FDA brand and strength,FDA brand and explicit matching strength,82773.000000,False
+REGIVASC,amlodipine | 5MG | tablet,REGIVASC 5MG TAB,registry: FDA brand and strength,FDA brand and explicit matching strength,1245750.000000,True
+AEROX,cefuroxime | 500MG | tablet,AEROX 500MG,registry: FDA brand and strength,FDA brand and explicit matching strength,890439.000000,True
+AEROX,cefuroxime | 500MG | tablet,AEROX 500MG TAB,registry: FDA brand and strength,FDA brand and explicit matching strength,0,False
+GLOVEDOL,carvedilol | 6.25MG | tablet,GLOVEDOL,registry: FDA brand lead,unique catalog brand shorthand,0,False
+GLOVEDOL,carvedilol | 6.25MG | tablet,GLOVEDOL 6.25MG,registry: FDA brand and strength,FDA brand and explicit matching strength,668514.280000,True
+GLOVEDOL,carvedilol | 6.25MG | tablet,GLOVEDOL 6.25MG TAB,registry: FDA brand and strength,FDA brand and explicit matching strength,0,False
+SPEEDA,rabies vaccine | 2.5IU/0.5ML | injection,SPEEDA,registry: FDA brand lead,unique catalog brand shorthand,222598.970000,True
+SPEEDA,rabies vaccine | 2.5IU/0.5ML | injection,SPEEDA 2.5IU/0.5ML,registry: FDA brand and strength,FDA brand and explicit matching strength,95000.000000,False

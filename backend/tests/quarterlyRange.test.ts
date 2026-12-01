@@ -1,9 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {buildQuarterlyRange, percentile} from '../src/quarterlyRange'
+import {buildQuarterlyRange, percentile, quarterlyForecastWindow} from '../src/quarterlyRange'
 
 test('percentile matches numpy linear interpolation', () => {
   assert.equal(percentile([1, 2, 3, 4], 10), 1.3); assert.equal(percentile([5, 1, 3], 90), 4.6)
+})
+
+test('a partial quarter never contributes to its own pre-quarter forecast', () => {
+  const months = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}`)
+  const before = quarterlyForecastWindow(months.slice(0, 9), '2026-09')
+  assert.deepEqual(before, { nextQuarter: '2026Q4', forecastHistory: months.slice(3, 9) })
+  assert.deepEqual(quarterlyForecastWindow(months.slice(0, 11), '2026-11'), before)
+  assert.deepEqual(quarterlyForecastWindow(months, '2026-12'), { nextQuarter: '2027Q1', forecastHistory: months.slice(6) })
 })
 
 test('a backtest that does not reproduce the registered result fails with no substitute', () => {

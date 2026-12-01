@@ -1,3 +1,6 @@
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import type { AuditRecord } from './auditStore'
+
 /**
  * Client acceptance survey (SO5): System Usability Scale (10 items, 1-5) plus three usefulness items (1-5).
  * Responses are stored as audit events (action CLIENT_ACCEPTANCE_SURVEY), never as analytical data.
@@ -26,6 +29,14 @@ export const ROLES = ['owner_or_manager', 'purchasing_or_inventory', 'sales', 'p
 
 export class SurveyInputError extends Error {}
 export type SurveyResponse = {sus: number[]; usefulness: number[]; role: typeof ROLES[number]; comment: string}
+type SurveyEventIdentity = { event_id: string; username: string; created_at: string }
+
+export function surveySigningKey(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const key = env.MEDSHIELD_SURVEY_SIGNING_KEY?.trim()
+  if (!key || Buffer.byteLength(key, 'utf8') < 32 || key === env.SUPABASE_SECRET_KEY?.trim() ||
+    key === env.SUPABASE_SERVICE_ROLE_KEY?.trim() || key === env.SESSION_SECRET?.trim()) return undefined
+  return key
+}
 
 const likert = (v: unknown) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 5
 export function parseSurvey(body: unknown): SurveyResponse {
@@ -45,8 +56,39 @@ export function susScore(sus: number[]) {
   return 2.5 * sus.reduce((n, x, i) => n + (i % 2 === 0 ? x - 1 : 5 - x), 0)
 }
 
+function signSurvey(secret: string, event: SurveyEventIdentity, survey: SurveyResponse) {
+  return createHmac('sha256', secret)
+    .update(JSON.stringify(['medshield.acceptance-survey.v1', event.event_id, event.username, Date.parse(event.created_at), survey]))
+    .digest('hex')
+}
+
+export function signedSurveyDetail(secret: string, event: SurveyEventIdentity, survey: SurveyResponse) {
+  return JSON.stringify({ survey, signature: signSurvey(secret, event, survey) })
+}
+
+export function summarizeSurveyAuditEntries(secret: string, entries: AuditRecord[]) {
+  const candidates = entries.filter(entry => entry.action === SURVEY_ACTION)
+  const verified = candidates.flatMap(entry => {
+    const { event_id, username, created_at, detail } = entry
+    if (!event_id || !username || !created_at || !Number.isFinite(Date.parse(created_at)) || typeof detail !== 'string') return []
+    try {
+      const { survey: rawSurvey, signature } = JSON.parse(detail)
+      if (typeof signature !== 'string' || !/^[a-f0-9]{64}$/.test(signature)) return []
+      const survey = parseSurvey(rawSurvey)
+      const expected = signSurvey(secret, { event_id, username, created_at }, survey)
+      return timingSafeEqual(Buffer.from(signature, 'hex'), Buffer.from(expected, 'hex')) ? [JSON.stringify(survey)] : []
+    } catch {
+      return []
+    }
+  })
+  return {
+    ...summarizeSurveys(verified),
+    excluded_unverified_responses: candidates.length - verified.length,
+  }
+}
+
 export function summarizeSurveys(details: string[]) {
-  const rows = details.flatMap(d => { try { const r = JSON.parse(d); return Array.isArray(r.sus) && r.sus.length === 10 ? [r as SurveyResponse] : [] } catch { return [] } })
+  const rows = details.flatMap(d => { try { return [parseSurvey(JSON.parse(d))] } catch { return [] } })
   const scores = rows.map(r => susScore(r.sus))
   const mean = (xs: number[]) => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null
   const sorted = [...scores].sort((a, b) => a - b)

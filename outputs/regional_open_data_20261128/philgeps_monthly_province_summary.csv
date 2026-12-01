@@ -1,0 +1,1506 @@
+region,province,year_month,date_basis,line_items,unique_awards,drugs_lines,supplies_lines,item_budget_php,contract_amount_php
+Region IV-A (CALABARZON),Batangas,2021-03,award_date,1,1,0,1,279968.0,235668.0
+Region IV-A (CALABARZON),Batangas,2021-04,award_date,1,1,0,1,15000.0,14400.0
+Region IV-A (CALABARZON),Batangas,2021-11,award_date,1,1,0,1,1400000.0,1400000.0
+Region IV-A (CALABARZON),Batangas,2021-12,award_date,3,3,0,3,331600.0,284595.0
+Region IV-A (CALABARZON),Batangas,2022-01,award_date,13,13,1,12,12101928.43,10130552.65
+Region IV-A (CALABARZON),Batangas,2022-01,bid_published_date,4,1,2,2,3195000.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-02,award_date,29,29,10,19,52176901.4,52063805.13
+Region IV-A (CALABARZON),Batangas,2022-02,bid_published_date,11,1,1,10,1543980.55,0.0
+Region IV-A (CALABARZON),Batangas,2022-03,award_date,92,92,27,65,236066049.19,233507710.91
+Region IV-A (CALABARZON),Batangas,2022-03,bid_published_date,34,1,4,30,6232440.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-04,award_date,37,37,11,26,29435612.0,25870273.23
+Region IV-A (CALABARZON),Batangas,2022-04,bid_published_date,18,1,1,17,762725.45,0.0
+Region IV-A (CALABARZON),Batangas,2022-05,award_date,205,205,139,66,49956475.65,43785024.96
+Region IV-A (CALABARZON),Batangas,2022-05,bid_published_date,3,1,0,3,41860.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-06,award_date,107,107,48,59,88421163.4,82400080.36
+Region IV-A (CALABARZON),Batangas,2022-06,bid_published_date,16,1,0,16,195950.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-07,award_date,76,76,18,58,109379218.86,96244158.16
+Region IV-A (CALABARZON),Batangas,2022-07,bid_published_date,31,1,0,31,431190.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-08,award_date,62,62,18,44,111482352.0,104220708.03
+Region IV-A (CALABARZON),Batangas,2022-08,bid_published_date,2,1,1,1,906000.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-09,award_date,129,129,13,116,122073779.42,110492694.63
+Region IV-A (CALABARZON),Batangas,2022-09,bid_published_date,20,1,1,19,1920228.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-10,award_date,144,144,28,116,159530592.05,132923278.46
+Region IV-A (CALABARZON),Batangas,2022-10,bid_published_date,104,1,0,104,895634.0,0.0
+Region IV-A (CALABARZON),Batangas,2022-11,award_date,120,120,35,85,187082583.28,175734739.5
+Region IV-A (CALABARZON),Batangas,2022-11,bid_published_date,47,1,3,44,3287140.93,0.0
+Region IV-A (CALABARZON),Batangas,2022-12,award_date,132,132,53,79,225180221.59,168483879.28
+Region IV-A (CALABARZON),Batangas,2022-12,bid_published_date,32,1,0,32,1410140.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-01,award_date,197,197,11,186,135661638.23,115469787.83
+Region IV-A (CALABARZON),Batangas,2023-01,bid_published_date,4,1,0,4,1255765.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-02,award_date,145,145,17,128,259122707.33,123291484.74
+Region IV-A (CALABARZON),Batangas,2023-02,bid_published_date,4,1,0,4,422060.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-03,award_date,67,67,17,50,56980949.67,49324300.21
+Region IV-A (CALABARZON),Batangas,2023-03,bid_published_date,14,1,1,13,2878226.83,0.0
+Region IV-A (CALABARZON),Batangas,2023-04,award_date,64,64,21,43,96904215.52,94128754.2
+Region IV-A (CALABARZON),Batangas,2023-04,bid_published_date,25,1,1,24,330285.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-05,award_date,84,84,17,67,77477096.07,72176153.32
+Region IV-A (CALABARZON),Batangas,2023-05,bid_published_date,53,1,1,52,606870.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-06,award_date,75,75,25,50,140625313.18,137910594.16
+Region IV-A (CALABARZON),Batangas,2023-06,bid_published_date,3,1,3,0,6183238.78,0.0
+Region IV-A (CALABARZON),Batangas,2023-07,award_date,101,101,32,69,76354941.06,69157269.96
+Region IV-A (CALABARZON),Batangas,2023-07,bid_published_date,6,1,4,2,1411009.2,0.0
+Region IV-A (CALABARZON),Batangas,2023-08,award_date,102,102,29,73,180113410.76,164291324.64
+Region IV-A (CALABARZON),Batangas,2023-08,bid_published_date,3,1,1,2,2467772.5,0.0
+Region IV-A (CALABARZON),Batangas,2023-09,award_date,98,98,30,68,130384789.97,123142299.37
+Region IV-A (CALABARZON),Batangas,2023-09,bid_published_date,49,1,0,49,1573489.5,0.0
+Region IV-A (CALABARZON),Batangas,2023-10,award_date,81,81,26,55,62005768.44,54953010.55
+Region IV-A (CALABARZON),Batangas,2023-10,bid_published_date,8,1,3,5,2058222.0,0.0
+Region IV-A (CALABARZON),Batangas,2023-11,award_date,112,112,43,69,112958374.66,102465248.16
+Region IV-A (CALABARZON),Batangas,2023-11,bid_published_date,67,1,49,18,15141272.8,0.0
+Region IV-A (CALABARZON),Batangas,2023-12,award_date,89,89,38,51,183523818.25,129427845.21
+Region IV-A (CALABARZON),Batangas,2023-12,bid_published_date,46,1,0,46,945361.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-01,award_date,89,89,22,67,284185388.99,178807598.48
+Region IV-A (CALABARZON),Batangas,2024-01,bid_published_date,124,1,1,123,2596359.3,0.0
+Region IV-A (CALABARZON),Batangas,2024-02,award_date,102,102,43,59,246195967.14,186969427.65
+Region IV-A (CALABARZON),Batangas,2024-02,bid_published_date,40,1,8,32,1066366.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-03,award_date,89,89,57,32,69519900.23,60261025.5
+Region IV-A (CALABARZON),Batangas,2024-03,bid_published_date,2,1,2,0,794000.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-04,award_date,38,38,13,25,84185445.26,69125026.0
+Region IV-A (CALABARZON),Batangas,2024-05,award_date,68,68,27,41,93601547.87,91901497.81
+Region IV-A (CALABARZON),Batangas,2024-05,bid_published_date,73,1,54,19,2454379.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-06,award_date,85,85,32,53,146644514.17,126539911.64
+Region IV-A (CALABARZON),Batangas,2024-06,bid_published_date,6,1,2,4,1320397.26,0.0
+Region IV-A (CALABARZON),Batangas,2024-07,award_date,94,94,32,62,249701302.54,210494064.59
+Region IV-A (CALABARZON),Batangas,2024-07,bid_published_date,6,1,4,2,2693360.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-08,award_date,135,135,34,101,246273366.94,205551189.35
+Region IV-A (CALABARZON),Batangas,2024-08,bid_published_date,36,1,1,35,3305517.23,0.0
+Region IV-A (CALABARZON),Batangas,2024-09,award_date,114,114,34,80,163525025.17,135144837.74
+Region IV-A (CALABARZON),Batangas,2024-09,bid_published_date,3,1,2,1,31010.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-10,award_date,118,118,68,50,197785774.78,172171080.79
+Region IV-A (CALABARZON),Batangas,2024-10,bid_published_date,61,1,3,58,4309720.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-11,award_date,124,124,53,71,223022800.84,218976910.45
+Region IV-A (CALABARZON),Batangas,2024-11,bid_published_date,27,1,3,24,3090792.0,0.0
+Region IV-A (CALABARZON),Batangas,2024-12,award_date,88,88,31,57,207389843.74,148019323.6
+Region IV-A (CALABARZON),Batangas,2024-12,bid_published_date,2,1,0,2,445899.6,0.0
+Region IV-A (CALABARZON),Batangas,2025-01,award_date,115,115,55,60,551112308.91,370565582.01
+Region IV-A (CALABARZON),Batangas,2025-01,bid_published_date,5,1,2,3,3483471.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-02,award_date,87,87,21,66,224980122.39,164827376.88
+Region IV-A (CALABARZON),Batangas,2025-02,bid_published_date,20,1,2,18,1905516.5,0.0
+Region IV-A (CALABARZON),Batangas,2025-03,award_date,99,99,55,44,237039732.17,221528202.37
+Region IV-A (CALABARZON),Batangas,2025-03,bid_published_date,2,1,2,0,969160.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-04,award_date,47,47,14,33,74595627.68,68898891.71
+Region IV-A (CALABARZON),Batangas,2025-04,bid_published_date,3,1,1,2,1189800.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-05,award_date,51,51,20,31,208641082.41,67444399.52
+Region IV-A (CALABARZON),Batangas,2025-05,bid_published_date,44,1,20,24,1220054.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-06,award_date,49,49,14,35,120771388.37,95952346.97
+Region IV-A (CALABARZON),Batangas,2025-06,bid_published_date,28,1,28,0,4201841.5,0.0
+Region IV-A (CALABARZON),Batangas,2025-07,award_date,34,34,13,21,29209263.74,26464160.27
+Region IV-A (CALABARZON),Batangas,2025-07,bid_published_date,5,1,2,3,2126205.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-08,award_date,58,58,26,32,211672289.34,207578655.62
+Region IV-A (CALABARZON),Batangas,2025-08,bid_published_date,25,1,2,23,7375505.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-09,award_date,9,9,4,5,8158126.5,7470119.5
+Region IV-A (CALABARZON),Batangas,2025-09,bid_published_date,36,1,29,7,3535801.1,0.0
+Region IV-A (CALABARZON),Batangas,2025-10,bid_published_date,88,1,60,28,0.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-11,bid_published_date,68,1,43,25,0.0,0.0
+Region IV-A (CALABARZON),Batangas,2025-12,bid_published_date,11,1,2,9,0.0,0.0
+Region IV-A (CALABARZON),Batangas,2026-01,bid_published_date,4,1,2,2,16508225.0,0.0
+Region IV-A (CALABARZON),Batangas,2026-02,bid_published_date,14,1,10,4,34185474.18,0.0
+Region IV-A (CALABARZON),Batangas,2026-03,bid_published_date,18,1,10,8,62299791.25,0.0
+Region IV-A (CALABARZON),Batangas,2026-04,bid_published_date,16,1,9,7,15790651.0,0.0
+Region IV-A (CALABARZON),Batangas,2026-05,bid_published_date,17,1,8,9,80119049.8,0.0
+Region IV-A (CALABARZON),Batangas,2026-06,bid_published_date,10,1,5,5,14376430.5,0.0
+Region IV-A (CALABARZON),Batangas,2026-07,award_date,1,1,1,0,2779891.0,2751389.0
+Region IV-A (CALABARZON),Batangas,2026-07,bid_published_date,101,1,88,13,82238900.38,0.0
+Region IV-A (CALABARZON),Batangas,2026-08,bid_published_date,18,1,11,7,66562064.21,0.0
+Region IV-A (CALABARZON),Batangas,2026-09,bid_published_date,8,1,6,2,5783000.5,0.0
+Region IV-A (CALABARZON),Batangas,2029-12,award_date,1,1,0,1,11375000.0,0.0
+Region IV-A (CALABARZON),Cavite,2021-11,award_date,2,2,0,2,1374605.0,1366197.5
+Region IV-A (CALABARZON),Cavite,2022-01,award_date,8,8,4,4,6278415.0,6078005.0
+Region IV-A (CALABARZON),Cavite,2022-01,bid_published_date,1,1,0,1,500000.0,0.0
+Region IV-A (CALABARZON),Cavite,2022-02,award_date,17,17,5,12,7216877.39,6855820.31
+Region IV-A (CALABARZON),Cavite,2022-02,bid_published_date,10,1,7,3,13436604.73,0.0
+Region IV-A (CALABARZON),Cavite,2022-03,award_date,30,30,14,16,28888467.35,27707228.22
+Region IV-A (CALABARZON),Cavite,2022-03,bid_published_date,4,1,3,1,833963.45,0.0
+Region IV-A (CALABARZON),Cavite,2022-04,award_date,42,42,15,27,38895676.24,38188717.05
+Region IV-A (CALABARZON),Cavite,2022-04,bid_published_date,3,1,3,0,10086665.63,0.0
+Region IV-A (CALABARZON),Cavite,2022-05,award_date,58,58,9,49,17930893.25,17489162.97
+Region IV-A (CALABARZON),Cavite,2022-05,bid_published_date,2,1,2,0,1215200.0,0.0
+Region IV-A (CALABARZON),Cavite,2022-06,award_date,138,138,124,14,27252690.66,26024374.48
+Region IV-A (CALABARZON),Cavite,2022-07,award_date,33,33,23,10,12419457.75,12537908.26
+Region IV-A (CALABARZON),Cavite,2022-07,bid_published_date,76,1,72,4,959626.4,0.0
+Region IV-A (CALABARZON),Cavite,2022-08,award_date,14,14,5,9,14952744.7,14827321.29
+Region IV-A (CALABARZON),Cavite,2022-08,bid_published_date,30,1,28,2,1996928.66,0.0
+Region IV-A (CALABARZON),Cavite,2022-09,award_date,163,163,152,11,24016295.11,23718532.98
+Region IV-A (CALABARZON),Cavite,2022-09,bid_published_date,17,1,3,14,1620693.18,0.0
+Region IV-A (CALABARZON),Cavite,2022-10,award_date,20,20,11,9,36673118.76,30639980.98
+Region IV-A (CALABARZON),Cavite,2022-10,bid_published_date,7,1,0,7,2964800.0,0.0
+Region IV-A (CALABARZON),Cavite,2022-11,award_date,28,28,11,17,21295474.2,20762490.2
+Region IV-A (CALABARZON),Cavite,2022-11,bid_published_date,2,1,0,2,864000.0,0.0
+Region IV-A (CALABARZON),Cavite,2022-12,award_date,20,20,9,11,35169916.98,34834881.52
+Region IV-A (CALABARZON),Cavite,2022-12,bid_published_date,3,1,1,2,4946840.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-01,award_date,5,5,1,4,3804201.4,3736620.0
+Region IV-A (CALABARZON),Cavite,2023-01,bid_published_date,43,1,0,43,61358.6,0.0
+Region IV-A (CALABARZON),Cavite,2023-02,award_date,12,12,4,8,5200060.78,4918636.28
+Region IV-A (CALABARZON),Cavite,2023-02,bid_published_date,2,1,1,1,320300.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-03,award_date,73,73,21,52,71098011.43,66524549.11
+Region IV-A (CALABARZON),Cavite,2023-03,bid_published_date,4,1,2,2,10273343.43,0.0
+Region IV-A (CALABARZON),Cavite,2023-04,award_date,35,35,13,22,39525580.55,36928606.34
+Region IV-A (CALABARZON),Cavite,2023-04,bid_published_date,2,1,2,0,841000.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-05,award_date,35,35,9,26,60977971.5,58496486.5
+Region IV-A (CALABARZON),Cavite,2023-05,bid_published_date,225,1,222,3,12649787.34,0.0
+Region IV-A (CALABARZON),Cavite,2023-06,award_date,124,124,109,15,31697804.84,30201888.6
+Region IV-A (CALABARZON),Cavite,2023-06,bid_published_date,6,1,1,5,4051920.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-07,award_date,45,45,23,22,31391997.62,29525559.7
+Region IV-A (CALABARZON),Cavite,2023-07,bid_published_date,59,1,14,45,1457275.88,0.0
+Region IV-A (CALABARZON),Cavite,2023-08,award_date,195,195,168,27,82575941.23,71604775.91
+Region IV-A (CALABARZON),Cavite,2023-08,bid_published_date,9,1,3,6,493990.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-09,award_date,177,177,147,30,58050977.41,44906104.99
+Region IV-A (CALABARZON),Cavite,2023-09,bid_published_date,58,1,19,39,989663.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-10,award_date,49,49,11,38,35050582.82,31083283.67
+Region IV-A (CALABARZON),Cavite,2023-10,bid_published_date,3,1,1,2,2497500.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-11,award_date,212,212,93,119,112063242.11,96404861.83
+Region IV-A (CALABARZON),Cavite,2023-11,bid_published_date,137,1,126,11,8520596.0,0.0
+Region IV-A (CALABARZON),Cavite,2023-12,award_date,132,132,25,107,110098355.82,93594347.92
+Region IV-A (CALABARZON),Cavite,2023-12,bid_published_date,43,1,42,1,474770.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-01,award_date,32,32,23,9,61834284.41,55945657.25
+Region IV-A (CALABARZON),Cavite,2024-02,award_date,63,63,14,49,16597657.32,15747658.77
+Region IV-A (CALABARZON),Cavite,2024-02,bid_published_date,4,1,2,2,22258874.2,0.0
+Region IV-A (CALABARZON),Cavite,2024-03,award_date,128,128,16,112,75096483.36,68292221.76
+Region IV-A (CALABARZON),Cavite,2024-03,bid_published_date,6,1,4,2,1379460.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-04,award_date,120,120,23,97,76304372.89,70984351.06
+Region IV-A (CALABARZON),Cavite,2024-04,bid_published_date,13,1,4,9,2149568.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-05,award_date,34,34,13,21,20419597.66,18125826.37
+Region IV-A (CALABARZON),Cavite,2024-05,bid_published_date,10,1,3,7,4919650.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-06,award_date,36,36,15,21,58242014.0,54664112.72
+Region IV-A (CALABARZON),Cavite,2024-06,bid_published_date,13,1,1,12,379590.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-07,award_date,58,58,19,39,65837558.32,51008980.34
+Region IV-A (CALABARZON),Cavite,2024-07,bid_published_date,3,1,2,1,1094000.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-08,award_date,42,42,18,24,132574977.33,127372408.79
+Region IV-A (CALABARZON),Cavite,2024-08,bid_published_date,31,1,1,30,158652.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-09,award_date,44,44,22,22,91436053.18,81395907.0
+Region IV-A (CALABARZON),Cavite,2024-09,bid_published_date,7,1,5,2,778150.0,0.0
+Region IV-A (CALABARZON),Cavite,2024-10,award_date,65,65,37,28,50968336.2,45587027.91
+Region IV-A (CALABARZON),Cavite,2024-10,bid_published_date,4,1,3,1,1829058.36,0.0
+Region IV-A (CALABARZON),Cavite,2024-11,award_date,47,47,8,39,29980566.24,26829542.37
+Region IV-A (CALABARZON),Cavite,2024-11,bid_published_date,5,1,2,3,3080802.62,0.0
+Region IV-A (CALABARZON),Cavite,2024-12,award_date,157,157,72,85,71275525.99,61238486.71
+Region IV-A (CALABARZON),Cavite,2024-12,bid_published_date,2,1,1,1,356050.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-01,award_date,18,18,7,11,48715974.75,47448985.25
+Region IV-A (CALABARZON),Cavite,2025-01,bid_published_date,4,1,3,1,531105.6,0.0
+Region IV-A (CALABARZON),Cavite,2025-02,award_date,97,97,48,49,85492620.0,82026274.32
+Region IV-A (CALABARZON),Cavite,2025-02,bid_published_date,2,1,0,2,385100.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-03,award_date,131,131,79,52,107979320.53,101791272.51
+Region IV-A (CALABARZON),Cavite,2025-03,bid_published_date,1,1,0,1,141350.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-04,award_date,147,147,23,124,51076185.1,47785567.45
+Region IV-A (CALABARZON),Cavite,2025-04,bid_published_date,1,1,1,0,77720.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-05,award_date,193,193,20,173,78301197.14,73827615.45
+Region IV-A (CALABARZON),Cavite,2025-05,bid_published_date,33,1,1,32,395802.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-06,award_date,50,50,13,37,103537353.34,97397931.29
+Region IV-A (CALABARZON),Cavite,2025-06,bid_published_date,2,1,2,0,420908.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-07,award_date,65,65,37,28,47322516.0,45331022.85
+Region IV-A (CALABARZON),Cavite,2025-07,bid_published_date,13,1,3,10,1212664.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-08,award_date,32,32,16,16,67368818.21,64426227.09
+Region IV-A (CALABARZON),Cavite,2025-08,bid_published_date,101,1,91,10,11152127.72,0.0
+Region IV-A (CALABARZON),Cavite,2025-09,award_date,155,155,143,12,72175370.84,53963951.78
+Region IV-A (CALABARZON),Cavite,2025-09,bid_published_date,11,1,5,6,7599843.78,0.0
+Region IV-A (CALABARZON),Cavite,2025-10,bid_published_date,48,1,28,20,0.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-11,bid_published_date,46,1,6,40,0.0,0.0
+Region IV-A (CALABARZON),Cavite,2025-12,bid_published_date,17,1,7,10,0.0,0.0
+Region IV-A (CALABARZON),Cavite,2026-01,award_date,1,1,0,1,996510.0,922935.0
+Region IV-A (CALABARZON),Cavite,2026-01,bid_published_date,13,1,4,9,22961833.33,0.0
+Region IV-A (CALABARZON),Cavite,2026-02,award_date,1,1,1,0,20226.0,20226.0
+Region IV-A (CALABARZON),Cavite,2026-02,bid_published_date,220,1,121,99,117559371.49,0.0
+Region IV-A (CALABARZON),Cavite,2026-03,bid_published_date,36,1,12,24,24763612.1,0.0
+Region IV-A (CALABARZON),Cavite,2026-04,bid_published_date,110,1,94,16,22076390.64,0.0
+Region IV-A (CALABARZON),Cavite,2026-05,bid_published_date,26,1,9,17,3680370.23,0.0
+Region IV-A (CALABARZON),Cavite,2026-06,bid_published_date,39,1,15,24,34649651.17,0.0
+Region IV-A (CALABARZON),Cavite,2026-07,bid_published_date,66,1,53,13,27485225.6,0.0
+Region IV-A (CALABARZON),Cavite,2026-08,bid_published_date,12,1,5,7,2708071.0,0.0
+Region IV-A (CALABARZON),Cavite,2026-09,bid_published_date,16,1,7,9,23539938.7,0.0
+Region IV-A (CALABARZON),Laguna,2020-03,award_date,2,2,0,2,4699902.0,4699902.0
+Region IV-A (CALABARZON),Laguna,2021-04,award_date,1,1,1,0,129800.0,129800.0
+Region IV-A (CALABARZON),Laguna,2021-05,award_date,1,1,0,1,423500.0,423500.0
+Region IV-A (CALABARZON),Laguna,2021-08,award_date,3,3,1,2,633790.0,633790.0
+Region IV-A (CALABARZON),Laguna,2021-09,award_date,2,2,2,0,483000.0,465840.0
+Region IV-A (CALABARZON),Laguna,2021-10,award_date,2,2,1,1,1900715.0,1900715.0
+Region IV-A (CALABARZON),Laguna,2021-11,award_date,8,8,1,7,1863769.0,1837465.0
+Region IV-A (CALABARZON),Laguna,2021-12,award_date,17,17,3,14,87920604.0,86433181.3
+Region IV-A (CALABARZON),Laguna,2022-01,award_date,17,17,4,13,50573370.51,50720237.36
+Region IV-A (CALABARZON),Laguna,2022-01,bid_published_date,1,1,1,0,999670.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-02,award_date,57,57,29,28,132345501.91,131964915.53
+Region IV-A (CALABARZON),Laguna,2022-02,bid_published_date,11,1,3,8,2168200.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-03,award_date,143,80,83,60,100013859.83,119560694.89
+Region IV-A (CALABARZON),Laguna,2022-03,bid_published_date,5,1,1,4,639105.5,0.0
+Region IV-A (CALABARZON),Laguna,2022-04,award_date,47,47,9,38,29810210.6,25787219.0
+Region IV-A (CALABARZON),Laguna,2022-04,bid_published_date,6,1,0,6,358644.72,0.0
+Region IV-A (CALABARZON),Laguna,2022-05,award_date,43,43,20,23,34616424.44,32133059.5
+Region IV-A (CALABARZON),Laguna,2022-05,bid_published_date,9,1,4,5,2059007.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-06,award_date,80,80,34,46,28413964.72,26816727.55
+Region IV-A (CALABARZON),Laguna,2022-06,bid_published_date,5,1,1,4,609054.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-07,award_date,74,59,50,24,74205247.08,75716805.46
+Region IV-A (CALABARZON),Laguna,2022-07,bid_published_date,3,1,0,3,124000.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-08,award_date,90,81,45,45,178021551.39,175697325.16
+Region IV-A (CALABARZON),Laguna,2022-08,bid_published_date,4,1,1,3,375520.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-09,award_date,81,74,24,57,102020978.38,91192780.81
+Region IV-A (CALABARZON),Laguna,2022-09,bid_published_date,3,1,1,2,633942.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-10,award_date,64,64,29,35,123738185.43,122208662.93
+Region IV-A (CALABARZON),Laguna,2022-10,bid_published_date,6,1,3,3,2702200.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-11,award_date,117,77,68,49,87787638.6,120534021.4
+Region IV-A (CALABARZON),Laguna,2022-11,bid_published_date,6,1,3,3,4831552.0,0.0
+Region IV-A (CALABARZON),Laguna,2022-12,award_date,130,112,54,76,266889446.12,268862166.06
+Region IV-A (CALABARZON),Laguna,2022-12,bid_published_date,1,1,0,1,1999965.0,0.0
+Region IV-A (CALABARZON),Laguna,2023-01,award_date,58,58,34,24,126499537.65,125509276.71
+Region IV-A (CALABARZON),Laguna,2023-02,award_date,27,27,20,7,9431200.27,8249654.51
+Region IV-A (CALABARZON),Laguna,2023-02,bid_published_date,1,1,0,1,1120000.0,0.0
+Region IV-A (CALABARZON),Laguna,2023-03,award_date,66,66,34,32,73643860.23,72730161.11
+Region IV-A (CALABARZON),Laguna,2023-03,bid_published_date,4,1,0,4,691104.62,0.0
+Region IV-A (CALABARZON),Laguna,2023-04,award_date,58,57,25,33,113634679.69,111682513.32
+Region IV-A (CALABARZON),Laguna,2023-04,bid_published_date,5,1,0,5,1142110.6,0.0
+Region IV-A (CALABARZON),Laguna,2023-05,award_date,68,68,37,31,84330210.91,83510693.85
+Region IV-A (CALABARZON),Laguna,2023-05,bid_published_date,2,1,2,0,1473712.5,0.0
+Region IV-A (CALABARZON),Laguna,2023-06,award_date,54,54,29,25,51036804.52,50218077.32
+Region IV-A (CALABARZON),Laguna,2023-06,bid_published_date,19,1,2,17,13489817.24,0.0
+Region IV-A (CALABARZON),Laguna,2023-07,award_date,83,83,40,43,120218444.13,113130913.78
+Region IV-A (CALABARZON),Laguna,2023-07,bid_published_date,3,1,0,3,210000.0,0.0
+Region IV-A (CALABARZON),Laguna,2023-08,award_date,63,62,31,32,98415977.5,97369557.32
+Region IV-A (CALABARZON),Laguna,2023-08,bid_published_date,3,1,1,2,16024161.91,0.0
+Region IV-A (CALABARZON),Laguna,2023-09,award_date,82,82,36,46,238260543.12,228555500.0
+Region IV-A (CALABARZON),Laguna,2023-09,bid_published_date,3,1,1,2,5075421.02,0.0
+Region IV-A (CALABARZON),Laguna,2023-10,award_date,102,48,80,22,96870548.89,149601887.89
+Region IV-A (CALABARZON),Laguna,2023-10,bid_published_date,10,1,6,4,19869270.92,0.0
+Region IV-A (CALABARZON),Laguna,2023-11,award_date,43,43,18,25,71216479.22,70439428.26
+Region IV-A (CALABARZON),Laguna,2023-11,bid_published_date,1,1,1,0,1295094.59,0.0
+Region IV-A (CALABARZON),Laguna,2023-12,award_date,117,117,45,72,170237808.47,168795660.19
+Region IV-A (CALABARZON),Laguna,2023-12,bid_published_date,2,1,2,0,249700.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-01,award_date,71,49,55,16,117283602.78,122159657.64
+Region IV-A (CALABARZON),Laguna,2024-02,award_date,59,44,20,39,18285749.9,19107206.58
+Region IV-A (CALABARZON),Laguna,2024-02,bid_published_date,6,1,6,0,5329533.8,0.0
+Region IV-A (CALABARZON),Laguna,2024-03,award_date,92,50,68,24,85762996.73,98313681.29
+Region IV-A (CALABARZON),Laguna,2024-03,bid_published_date,5,1,3,2,2045210.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-04,award_date,57,57,35,22,59403566.68,55155759.79
+Region IV-A (CALABARZON),Laguna,2024-04,bid_published_date,1,1,1,0,275000.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-05,award_date,65,65,28,37,229390170.51,224654352.56
+Region IV-A (CALABARZON),Laguna,2024-05,bid_published_date,5,1,4,1,8313200.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-06,award_date,66,66,40,26,210855261.28,205673574.9
+Region IV-A (CALABARZON),Laguna,2024-06,bid_published_date,2,1,1,1,2406950.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-07,award_date,132,79,88,44,126689491.17,136701095.95
+Region IV-A (CALABARZON),Laguna,2024-07,bid_published_date,3,1,3,0,427443.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-08,award_date,117,91,56,61,118986809.44,121353948.13
+Region IV-A (CALABARZON),Laguna,2024-08,bid_published_date,2,1,1,1,470857.5,0.0
+Region IV-A (CALABARZON),Laguna,2024-09,award_date,65,65,28,37,348668918.86,346376739.54
+Region IV-A (CALABARZON),Laguna,2024-09,bid_published_date,1,1,1,0,1467220.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-10,award_date,79,56,53,26,104158688.93,109756464.09
+Region IV-A (CALABARZON),Laguna,2024-10,bid_published_date,2,1,1,1,386280.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-11,award_date,106,80,33,73,94646542.73,92840452.9
+Region IV-A (CALABARZON),Laguna,2024-11,bid_published_date,3,1,0,3,4509800.0,0.0
+Region IV-A (CALABARZON),Laguna,2024-12,award_date,103,103,48,55,91562813.92,86846741.91
+Region IV-A (CALABARZON),Laguna,2025-01,award_date,89,58,65,24,255177806.15,269312776.37
+Region IV-A (CALABARZON),Laguna,2025-01,bid_published_date,2,1,1,1,630461.25,0.0
+Region IV-A (CALABARZON),Laguna,2025-02,award_date,105,47,25,80,38941633.17,42534944.18
+Region IV-A (CALABARZON),Laguna,2025-02,bid_published_date,5,1,2,3,4388820.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-03,award_date,70,70,36,34,148236559.08,142828913.77
+Region IV-A (CALABARZON),Laguna,2025-03,bid_published_date,2,1,1,1,1302808.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-04,award_date,38,38,25,13,40181473.1,32312587.5
+Region IV-A (CALABARZON),Laguna,2025-04,bid_published_date,3,1,1,2,858004.2,0.0
+Region IV-A (CALABARZON),Laguna,2025-05,award_date,52,52,29,23,93091025.8,91683311.57
+Region IV-A (CALABARZON),Laguna,2025-05,bid_published_date,5,1,1,4,707855.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-06,award_date,64,64,38,26,138597533.33,137255576.13
+Region IV-A (CALABARZON),Laguna,2025-06,bid_published_date,5,1,3,2,1581738.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-07,award_date,60,54,12,48,34960641.05,36241090.85
+Region IV-A (CALABARZON),Laguna,2025-07,bid_published_date,5,1,1,4,8708782.48,0.0
+Region IV-A (CALABARZON),Laguna,2025-08,award_date,22,22,12,10,5208005.59,4888869.55
+Region IV-A (CALABARZON),Laguna,2025-08,bid_published_date,2,1,1,1,1617650.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-09,award_date,17,17,8,9,15323812.27,13770347.74
+Region IV-A (CALABARZON),Laguna,2025-09,bid_published_date,6,1,3,3,5271919.16,0.0
+Region IV-A (CALABARZON),Laguna,2025-10,bid_published_date,43,1,24,19,0.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-11,bid_published_date,43,1,31,12,0.0,0.0
+Region IV-A (CALABARZON),Laguna,2025-12,bid_published_date,8,1,2,6,0.0,0.0
+Region IV-A (CALABARZON),Laguna,2026-01,bid_published_date,13,1,9,4,21018577.3,0.0
+Region IV-A (CALABARZON),Laguna,2026-02,award_date,2,2,1,1,235725.0,233695.0
+Region IV-A (CALABARZON),Laguna,2026-02,bid_published_date,49,1,43,6,93831262.16,0.0
+Region IV-A (CALABARZON),Laguna,2026-03,award_date,1,1,0,1,510000.0,490644.0
+Region IV-A (CALABARZON),Laguna,2026-03,bid_published_date,20,1,17,3,54220961.9,0.0
+Region IV-A (CALABARZON),Laguna,2026-04,award_date,1,1,0,1,527615.0,495870.0
+Region IV-A (CALABARZON),Laguna,2026-04,bid_published_date,10,1,7,3,16446278.5,0.0
+Region IV-A (CALABARZON),Laguna,2026-05,award_date,1,1,1,0,273594.0,273591.0
+Region IV-A (CALABARZON),Laguna,2026-05,bid_published_date,8,1,5,3,3536015.22,0.0
+Region IV-A (CALABARZON),Laguna,2026-06,bid_published_date,24,1,18,6,113035023.9,0.0
+Region IV-A (CALABARZON),Laguna,2026-07,award_date,1,1,1,0,11154000.0,11150050.0
+Region IV-A (CALABARZON),Laguna,2026-07,bid_published_date,17,1,11,6,88353466.37,0.0
+Region IV-A (CALABARZON),Laguna,2026-08,award_date,2,2,1,1,998432.0,998232.0
+Region IV-A (CALABARZON),Laguna,2026-08,bid_published_date,8,1,3,5,7424139.45,0.0
+Region IV-A (CALABARZON),Laguna,2026-09,award_date,1,1,1,0,236282.0,231250.0
+Region IV-A (CALABARZON),Laguna,2026-09,bid_published_date,90,1,85,5,21195142.96,0.0
+Region IV-A (CALABARZON),Quezon,2021-01,award_date,1,1,1,0,1299738.0,1298229.0
+Region IV-A (CALABARZON),Quezon,2021-06,award_date,1,1,0,1,137500.0,130052.0
+Region IV-A (CALABARZON),Quezon,2021-07,award_date,2,2,2,0,399988.0,395640.0
+Region IV-A (CALABARZON),Quezon,2021-08,award_date,1,1,0,1,58335.0,58335.0
+Region IV-A (CALABARZON),Quezon,2021-09,award_date,8,8,0,8,16701590.0,16701590.0
+Region IV-A (CALABARZON),Quezon,2021-10,award_date,12,12,2,10,12413580.0,12411780.0
+Region IV-A (CALABARZON),Quezon,2021-11,award_date,5,5,1,4,42930850.0,42930850.0
+Region IV-A (CALABARZON),Quezon,2021-12,award_date,13,13,5,8,30168514.0,30161040.45
+Region IV-A (CALABARZON),Quezon,2022-01,award_date,6,6,3,3,1843306.0,1837163.0
+Region IV-A (CALABARZON),Quezon,2022-01,bid_published_date,1,1,0,1,300000.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-02,award_date,37,37,21,16,15807139.52,15678384.5
+Region IV-A (CALABARZON),Quezon,2022-02,bid_published_date,30,1,4,26,20142994.54,0.0
+Region IV-A (CALABARZON),Quezon,2022-03,award_date,81,81,35,46,39376531.43,35340982.25
+Region IV-A (CALABARZON),Quezon,2022-03,bid_published_date,7,1,1,6,14676552.1,0.0
+Region IV-A (CALABARZON),Quezon,2022-04,award_date,35,35,18,17,12821772.46,12647647.6
+Region IV-A (CALABARZON),Quezon,2022-04,bid_published_date,12,1,1,11,5018600.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-05,award_date,49,49,22,27,26167585.4,24042129.23
+Region IV-A (CALABARZON),Quezon,2022-05,bid_published_date,5,1,1,4,1570202.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-06,award_date,40,40,17,23,8820892.26,7931724.52
+Region IV-A (CALABARZON),Quezon,2022-06,bid_published_date,4,1,2,2,1702197.95,0.0
+Region IV-A (CALABARZON),Quezon,2022-07,award_date,49,49,14,35,7620472.98,6733247.05
+Region IV-A (CALABARZON),Quezon,2022-07,bid_published_date,2,1,0,2,1398812.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-08,award_date,53,53,18,35,18226587.62,17574637.24
+Region IV-A (CALABARZON),Quezon,2022-08,bid_published_date,4,1,0,4,861245.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-09,award_date,79,79,32,47,43271050.5,41073510.34
+Region IV-A (CALABARZON),Quezon,2022-09,bid_published_date,7,1,3,4,1532022.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-10,award_date,60,60,23,37,43561353.56,38786740.16
+Region IV-A (CALABARZON),Quezon,2022-10,bid_published_date,19,1,2,17,1826469.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-11,award_date,82,82,27,55,47135301.35,44553605.01
+Region IV-A (CALABARZON),Quezon,2022-11,bid_published_date,23,1,1,22,1237045.0,0.0
+Region IV-A (CALABARZON),Quezon,2022-12,award_date,107,107,51,56,58466643.29,56052953.08
+Region IV-A (CALABARZON),Quezon,2022-12,bid_published_date,31,1,10,21,6890238.6,0.0
+Region IV-A (CALABARZON),Quezon,2023-01,award_date,9,9,4,5,5060703.0,5049741.75
+Region IV-A (CALABARZON),Quezon,2023-02,award_date,33,33,8,25,9548525.52,9500626.23
+Region IV-A (CALABARZON),Quezon,2023-02,bid_published_date,26,1,23,3,827613.25,0.0
+Region IV-A (CALABARZON),Quezon,2023-03,award_date,60,60,27,33,30413563.05,28608228.97
+Region IV-A (CALABARZON),Quezon,2023-03,bid_published_date,11,1,4,7,1480728.0,0.0
+Region IV-A (CALABARZON),Quezon,2023-04,award_date,46,46,16,30,62067707.03,61289116.63
+Region IV-A (CALABARZON),Quezon,2023-04,bid_published_date,5,1,1,4,166617.5,0.0
+Region IV-A (CALABARZON),Quezon,2023-05,award_date,90,90,47,43,233336239.2,223155357.58
+Region IV-A (CALABARZON),Quezon,2023-05,bid_published_date,8,1,4,4,8282063.27,0.0
+Region IV-A (CALABARZON),Quezon,2023-06,award_date,102,102,44,58,80920090.99,76990166.67
+Region IV-A (CALABARZON),Quezon,2023-06,bid_published_date,5,1,2,3,1250925.0,0.0
+Region IV-A (CALABARZON),Quezon,2023-07,award_date,65,65,28,37,31167601.66,29096180.1
+Region IV-A (CALABARZON),Quezon,2023-07,bid_published_date,16,1,2,14,9808010.0,0.0
+Region IV-A (CALABARZON),Quezon,2023-08,award_date,54,54,22,32,43853091.77,39875980.47
+Region IV-A (CALABARZON),Quezon,2023-08,bid_published_date,2,1,2,0,317787.0,0.0
+Region IV-A (CALABARZON),Quezon,2023-09,award_date,53,53,23,30,38667601.27,37851903.47
+Region IV-A (CALABARZON),Quezon,2023-09,bid_published_date,1,1,0,1,79999.69,0.0
+Region IV-A (CALABARZON),Quezon,2023-10,award_date,49,49,16,33,69484494.64,66390706.63
+Region IV-A (CALABARZON),Quezon,2023-10,bid_published_date,11,1,4,7,3497511.5,0.0
+Region IV-A (CALABARZON),Quezon,2023-11,award_date,78,78,35,43,91853052.88,88667047.27
+Region IV-A (CALABARZON),Quezon,2023-11,bid_published_date,5,1,1,4,2489095.0,0.0
+Region IV-A (CALABARZON),Quezon,2023-12,award_date,68,68,26,42,35946952.37,32867368.12
+Region IV-A (CALABARZON),Quezon,2023-12,bid_published_date,3,1,1,2,590110.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-01,award_date,10,10,3,7,7467651.52,7351119.0
+Region IV-A (CALABARZON),Quezon,2024-01,bid_published_date,3,1,2,1,271484.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-02,award_date,47,47,26,21,11980275.09,11339743.66
+Region IV-A (CALABARZON),Quezon,2024-02,bid_published_date,6,1,4,2,4252131.5,0.0
+Region IV-A (CALABARZON),Quezon,2024-03,award_date,52,52,21,31,28495760.96,26624579.29
+Region IV-A (CALABARZON),Quezon,2024-03,bid_published_date,2,1,0,2,649500.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-04,award_date,47,47,24,23,66648877.13,64407061.25
+Region IV-A (CALABARZON),Quezon,2024-04,bid_published_date,30,1,30,0,151854.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-05,award_date,59,59,24,35,70675640.92,66772025.08
+Region IV-A (CALABARZON),Quezon,2024-05,bid_published_date,10,1,5,5,4688974.43,0.0
+Region IV-A (CALABARZON),Quezon,2024-06,award_date,56,56,27,29,34855298.32,32649797.36
+Region IV-A (CALABARZON),Quezon,2024-06,bid_published_date,9,1,3,6,16432715.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-07,award_date,82,82,44,38,53580588.82,47469994.56
+Region IV-A (CALABARZON),Quezon,2024-07,bid_published_date,37,1,0,37,74849.75,0.0
+Region IV-A (CALABARZON),Quezon,2024-08,award_date,60,60,30,30,26593394.06,25511873.55
+Region IV-A (CALABARZON),Quezon,2024-08,bid_published_date,5,1,3,2,3210006.0,0.0
+Region IV-A (CALABARZON),Quezon,2024-09,award_date,61,61,29,32,104406577.72,97369743.57
+Region IV-A (CALABARZON),Quezon,2024-09,bid_published_date,7,1,2,5,4015663.43,0.0
+Region IV-A (CALABARZON),Quezon,2024-10,award_date,76,74,31,45,23368454.01,21630991.08
+Region IV-A (CALABARZON),Quezon,2024-10,bid_published_date,8,1,3,5,1824546.5,0.0
+Region IV-A (CALABARZON),Quezon,2024-11,award_date,101,101,52,49,54890756.58,51489379.6
+Region IV-A (CALABARZON),Quezon,2024-11,bid_published_date,20,1,11,9,21349578.46,0.0
+Region IV-A (CALABARZON),Quezon,2024-12,award_date,103,103,35,68,54279297.73,52956614.77
+Region IV-A (CALABARZON),Quezon,2024-12,bid_published_date,3,1,1,2,16350000.0,0.0
+Region IV-A (CALABARZON),Quezon,2025-01,award_date,1,1,0,1,60000.0,52000.0
+Region IV-A (CALABARZON),Quezon,2025-01,bid_published_date,6,1,1,5,3234813.6,0.0
+Region IV-A (CALABARZON),Quezon,2025-02,award_date,51,51,36,15,35135969.02,33062972.94
+Region IV-A (CALABARZON),Quezon,2025-02,bid_published_date,5,1,4,1,2031781.0,0.0
+Region IV-A (CALABARZON),Quezon,2025-03,award_date,80,80,41,39,35468649.34,32995560.34
+Region IV-A (CALABARZON),Quezon,2025-03,bid_published_date,6,1,2,4,625170.32,0.0
+Region IV-A (CALABARZON),Quezon,2025-04,award_date,38,38,19,19,13329992.2,12317519.25
+Region IV-A (CALABARZON),Quezon,2025-04,bid_published_date,5,1,3,2,1592560.92,0.0
+Region IV-A (CALABARZON),Quezon,2025-05,award_date,45,45,16,29,34359393.65,33385030.43
+Region IV-A (CALABARZON),Quezon,2025-05,bid_published_date,2,1,1,1,482976.0,0.0
+Region IV-A (CALABARZON),Quezon,2025-06,award_date,47,47,20,27,18987347.31,17993437.15
+Region IV-A (CALABARZON),Quezon,2025-06,bid_published_date,31,1,12,19,8151749.04,0.0
+Region IV-A (CALABARZON),Quezon,2025-07,award_date,43,43,26,17,12737131.04,12525274.8
+Region IV-A (CALABARZON),Quezon,2025-07,bid_published_date,4,1,1,3,799292.68,0.0
+Region IV-A (CALABARZON),Quezon,2025-08,award_date,26,26,13,13,11570321.66,11058225.04
+Region IV-A (CALABARZON),Quezon,2025-08,bid_published_date,13,1,8,5,15723677.94,0.0
+Region IV-A (CALABARZON),Quezon,2025-09,award_date,10,10,4,6,6353934.54,4960116.86
+Region IV-A (CALABARZON),Quezon,2025-09,bid_published_date,43,1,8,35,16538667.46,0.0
+Region IV-A (CALABARZON),Quezon,2025-10,bid_published_date,48,1,13,35,0.0,0.0
+Region IV-A (CALABARZON),Quezon,2025-11,bid_published_date,36,1,16,20,0.0,0.0
+Region IV-A (CALABARZON),Quezon,2025-12,bid_published_date,17,1,7,10,0.0,0.0
+Region IV-A (CALABARZON),Quezon,2026-01,award_date,1,1,1,0,200000.0,200000.0
+Region IV-A (CALABARZON),Quezon,2026-01,bid_published_date,7,1,4,3,20050415.2,0.0
+Region IV-A (CALABARZON),Quezon,2026-02,bid_published_date,14,1,6,8,31295524.0,0.0
+Region IV-A (CALABARZON),Quezon,2026-03,bid_published_date,30,1,13,17,22390856.18,0.0
+Region IV-A (CALABARZON),Quezon,2026-04,bid_published_date,20,1,10,10,10070553.1,0.0
+Region IV-A (CALABARZON),Quezon,2026-05,bid_published_date,22,1,16,6,16849989.64,0.0
+Region IV-A (CALABARZON),Quezon,2026-06,bid_published_date,30,1,20,10,22221765.56,0.0
+Region IV-A (CALABARZON),Quezon,2026-07,award_date,1,1,1,0,100560.0,100560.0
+Region IV-A (CALABARZON),Quezon,2026-07,bid_published_date,30,1,16,14,26782002.2,0.0
+Region IV-A (CALABARZON),Quezon,2026-08,bid_published_date,17,1,4,13,160745799.6,0.0
+Region IV-A (CALABARZON),Quezon,2026-09,bid_published_date,10,1,3,7,38153571.0,0.0
+Region IV-A (CALABARZON),Rizal,2021-09,award_date,2,2,0,2,2398200.0,2278200.0
+Region IV-A (CALABARZON),Rizal,2021-11,award_date,2,2,1,1,5703450.0,3505150.0
+Region IV-A (CALABARZON),Rizal,2022-01,award_date,15,13,2,13,9354199.0,6484538.0
+Region IV-A (CALABARZON),Rizal,2022-01,bid_published_date,6,1,6,0,352730.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-02,award_date,195,195,87,108,100416197.1,89316946.22
+Region IV-A (CALABARZON),Rizal,2022-02,bid_published_date,15,1,15,0,1492553.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-03,award_date,67,67,20,47,66329276.3,60214642.72
+Region IV-A (CALABARZON),Rizal,2022-03,bid_published_date,194,1,76,118,33246283.76,0.0
+Region IV-A (CALABARZON),Rizal,2022-04,award_date,93,41,11,82,78246946.5,84890793.78
+Region IV-A (CALABARZON),Rizal,2022-04,bid_published_date,1,1,0,1,67000.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-05,award_date,170,147,83,87,56214448.5,56319165.0
+Region IV-A (CALABARZON),Rizal,2022-05,bid_published_date,1,1,0,1,160000.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-06,award_date,228,228,13,215,111346024.95,105453924.35
+Region IV-A (CALABARZON),Rizal,2022-07,award_date,24,24,7,17,14780721.73,13422054.0
+Region IV-A (CALABARZON),Rizal,2022-08,award_date,46,40,15,31,34333849.5,34950674.5
+Region IV-A (CALABARZON),Rizal,2022-08,bid_published_date,1,1,0,1,157500.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-09,award_date,138,138,91,47,44675559.05,43198165.15
+Region IV-A (CALABARZON),Rizal,2022-09,bid_published_date,1,1,0,1,200000.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-10,award_date,172,168,23,149,85859860.52,77714722.71
+Region IV-A (CALABARZON),Rizal,2022-10,bid_published_date,28,1,0,28,717888.0,0.0
+Region IV-A (CALABARZON),Rizal,2022-11,award_date,182,182,12,170,79532571.35,70663847.5
+Region IV-A (CALABARZON),Rizal,2022-12,award_date,89,56,8,81,272169086.3,267415865.8
+Region IV-A (CALABARZON),Rizal,2022-12,bid_published_date,1,1,0,1,168000.0,0.0
+Region IV-A (CALABARZON),Rizal,2023-01,award_date,13,13,3,10,8860852.0,8259830.75
+Region IV-A (CALABARZON),Rizal,2023-02,award_date,32,32,13,19,43801902.7,43202966.05
+Region IV-A (CALABARZON),Rizal,2023-02,bid_published_date,2,1,0,2,1146400.0,0.0
+Region IV-A (CALABARZON),Rizal,2023-03,award_date,272,272,23,249,148146050.33,135640064.63
+Region IV-A (CALABARZON),Rizal,2023-03,bid_published_date,1,1,0,1,204000.0,0.0
+Region IV-A (CALABARZON),Rizal,2023-04,award_date,33,33,14,19,53444983.15,52484729.16
+Region IV-A (CALABARZON),Rizal,2023-05,award_date,75,75,54,21,50336629.39,48842833.6
+Region IV-A (CALABARZON),Rizal,2023-05,bid_published_date,1,1,1,0,77000.0,0.0
+Region IV-A (CALABARZON),Rizal,2023-06,award_date,88,88,32,56,42718480.49,41890162.45
+Region IV-A (CALABARZON),Rizal,2023-07,award_date,39,39,13,26,48634575.72,46739136.55
+Region IV-A (CALABARZON),Rizal,2023-08,award_date,83,83,62,21,43462186.6,42153474.48
+Region IV-A (CALABARZON),Rizal,2023-09,award_date,32,32,18,14,38816521.6,37129956.2
+Region IV-A (CALABARZON),Rizal,2023-10,award_date,91,91,12,79,29282609.0,25727145.5
+Region IV-A (CALABARZON),Rizal,2023-11,award_date,157,157,39,118,44327543.55,42306498.8
+Region IV-A (CALABARZON),Rizal,2023-11,bid_published_date,16,1,15,1,796465.45,0.0
+Region IV-A (CALABARZON),Rizal,2023-12,award_date,348,348,327,21,274699186.51,264328433.51
+Region IV-A (CALABARZON),Rizal,2024-01,award_date,37,37,9,28,127397429.5,127274789.85
+Region IV-A (CALABARZON),Rizal,2024-01,bid_published_date,1,1,0,1,146500.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-02,award_date,49,49,21,28,46974658.75,46591178.71
+Region IV-A (CALABARZON),Rizal,2024-02,bid_published_date,2,1,0,2,139975.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-03,award_date,45,45,25,20,65304034.98,63384876.6
+Region IV-A (CALABARZON),Rizal,2024-03,bid_published_date,1,1,0,1,196544.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-04,award_date,293,293,22,271,153153623.3,148684011.71
+Region IV-A (CALABARZON),Rizal,2024-04,bid_published_date,2,1,0,2,160150.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-05,award_date,148,148,26,122,50227669.58,49915037.55
+Region IV-A (CALABARZON),Rizal,2024-05,bid_published_date,1,1,1,0,196000.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-06,award_date,34,34,17,17,37146057.55,36936713.45
+Region IV-A (CALABARZON),Rizal,2024-06,bid_published_date,15,1,1,14,509027.75,0.0
+Region IV-A (CALABARZON),Rizal,2024-07,award_date,58,58,25,33,74167885.74,71503302.14
+Region IV-A (CALABARZON),Rizal,2024-08,award_date,37,37,16,21,38512079.01,38089165.61
+Region IV-A (CALABARZON),Rizal,2024-08,bid_published_date,1,1,0,1,186248.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-09,award_date,63,63,31,32,51427262.47,48635577.39
+Region IV-A (CALABARZON),Rizal,2024-10,award_date,49,49,24,25,35987279.46,35384913.34
+Region IV-A (CALABARZON),Rizal,2024-10,bid_published_date,1,1,0,1,43000.0,0.0
+Region IV-A (CALABARZON),Rizal,2024-11,award_date,62,62,41,21,59696784.27,58217157.01
+Region IV-A (CALABARZON),Rizal,2024-11,bid_published_date,3,1,1,2,192051.1,0.0
+Region IV-A (CALABARZON),Rizal,2024-12,award_date,57,57,31,26,53341807.89,51193267.02
+Region IV-A (CALABARZON),Rizal,2024-12,bid_published_date,5,1,0,5,-5.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-01,award_date,25,25,12,13,395340511.5,383120124.5
+Region IV-A (CALABARZON),Rizal,2025-01,bid_published_date,5,1,1,4,735741.5,0.0
+Region IV-A (CALABARZON),Rizal,2025-02,award_date,61,61,35,26,102884711.95,100485933.75
+Region IV-A (CALABARZON),Rizal,2025-02,bid_published_date,3,1,0,3,365500.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-03,award_date,51,51,28,23,88352055.11,85366140.44
+Region IV-A (CALABARZON),Rizal,2025-03,bid_published_date,2,1,0,2,236918.71,0.0
+Region IV-A (CALABARZON),Rizal,2025-04,award_date,15,15,11,4,14914557.25,12711420.13
+Region IV-A (CALABARZON),Rizal,2025-05,award_date,17,17,7,10,49618416.63,47169424.45
+Region IV-A (CALABARZON),Rizal,2025-05,bid_published_date,1,1,0,1,278000.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-06,award_date,21,21,14,7,13422112.0,12986010.4
+Region IV-A (CALABARZON),Rizal,2025-06,bid_published_date,1,1,0,1,200000.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-07,award_date,38,38,21,17,47169357.62,46486055.87
+Region IV-A (CALABARZON),Rizal,2025-07,bid_published_date,3,1,2,1,677683.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-08,award_date,11,11,6,5,21149938.8,21020873.46
+Region IV-A (CALABARZON),Rizal,2025-08,bid_published_date,1,1,1,0,1200000.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-09,award_date,7,7,5,2,6752299.5,6345357.0
+Region IV-A (CALABARZON),Rizal,2025-09,bid_published_date,56,1,55,1,4076730.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-10,bid_published_date,20,1,14,6,0.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-11,bid_published_date,10,1,5,5,0.0,0.0
+Region IV-A (CALABARZON),Rizal,2025-12,bid_published_date,8,1,5,3,0.0,0.0
+Region IV-A (CALABARZON),Rizal,2026-01,bid_published_date,4,1,2,2,10352712.5,0.0
+Region IV-A (CALABARZON),Rizal,2026-02,bid_published_date,3,1,2,1,1206250.0,0.0
+Region IV-A (CALABARZON),Rizal,2026-03,bid_published_date,7,1,6,1,10292879.0,0.0
+Region IV-A (CALABARZON),Rizal,2026-04,bid_published_date,10,1,8,2,29698372.3,0.0
+Region IV-A (CALABARZON),Rizal,2026-05,bid_published_date,5,1,1,4,4239341.0,0.0
+Region IV-A (CALABARZON),Rizal,2026-06,award_date,2,2,0,2,1593816.25,1593816.25
+Region IV-A (CALABARZON),Rizal,2026-06,bid_published_date,7,1,4,3,3715152.25,0.0
+Region IV-A (CALABARZON),Rizal,2026-07,award_date,1,1,0,1,584250.0,584250.0
+Region IV-A (CALABARZON),Rizal,2026-07,bid_published_date,14,1,12,2,20958061.88,0.0
+Region IV-A (CALABARZON),Rizal,2026-08,bid_published_date,1,1,1,0,500000.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2021-09,award_date,1,1,0,1,250310.0,250310.0
+Region IV-B (MIMAROPA),Marinduque,2021-11,award_date,1,1,0,1,48880.0,48880.0
+Region IV-B (MIMAROPA),Marinduque,2021-12,award_date,1,1,0,1,199650.0,199600.0
+Region IV-B (MIMAROPA),Marinduque,2022-02,award_date,4,4,1,3,1286050.0,1255305.0
+Region IV-B (MIMAROPA),Marinduque,2022-03,award_date,21,13,10,11,8277564.0,8208339.15
+Region IV-B (MIMAROPA),Marinduque,2022-04,award_date,18,18,4,14,5176854.0,5041679.35
+Region IV-B (MIMAROPA),Marinduque,2022-05,award_date,15,15,6,9,8732870.0,7667614.35
+Region IV-B (MIMAROPA),Marinduque,2022-06,award_date,6,6,3,3,2105907.0,2097620.4
+Region IV-B (MIMAROPA),Marinduque,2022-07,award_date,19,19,5,14,7184630.0,6943304.0
+Region IV-B (MIMAROPA),Marinduque,2022-08,award_date,30,30,10,20,14814523.03,11200263.13
+Region IV-B (MIMAROPA),Marinduque,2022-09,award_date,14,14,5,9,10241014.0,9216472.03
+Region IV-B (MIMAROPA),Marinduque,2022-10,award_date,14,14,7,7,4898970.0,4885067.81
+Region IV-B (MIMAROPA),Marinduque,2022-10,bid_published_date,2,1,0,2,-2.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2022-11,award_date,38,38,18,20,38939145.0,36757657.25
+Region IV-B (MIMAROPA),Marinduque,2022-12,award_date,50,50,20,30,70770490.1,68930856.27
+Region IV-B (MIMAROPA),Marinduque,2023-01,award_date,1,1,0,1,450000.0,449000.0
+Region IV-B (MIMAROPA),Marinduque,2023-01,bid_published_date,2,1,0,2,4471000.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2023-02,award_date,5,5,1,4,1899899.23,1816895.0
+Region IV-B (MIMAROPA),Marinduque,2023-03,award_date,26,26,7,19,75545891.48,75175674.78
+Region IV-B (MIMAROPA),Marinduque,2023-04,award_date,9,9,5,4,22296774.2,22186760.2
+Region IV-B (MIMAROPA),Marinduque,2023-05,award_date,12,12,4,8,10684843.0,10634814.99
+Region IV-B (MIMAROPA),Marinduque,2023-05,bid_published_date,1,1,0,1,58426.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2023-06,award_date,17,17,6,11,10189214.46,8757951.0
+Region IV-B (MIMAROPA),Marinduque,2023-07,award_date,25,25,8,17,12027084.2,11354547.16
+Region IV-B (MIMAROPA),Marinduque,2023-08,award_date,27,27,13,14,9696995.0,9656518.0
+Region IV-B (MIMAROPA),Marinduque,2023-09,award_date,7,7,3,4,1861420.0,1858348.0
+Region IV-B (MIMAROPA),Marinduque,2023-10,award_date,16,16,6,10,6201695.0,6072498.0
+Region IV-B (MIMAROPA),Marinduque,2023-11,award_date,30,30,3,27,10683377.0,10667188.0
+Region IV-B (MIMAROPA),Marinduque,2023-12,award_date,41,13,3,38,10448338.0,16655956.0
+Region IV-B (MIMAROPA),Marinduque,2023-12,bid_published_date,1,1,0,1,-1.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2024-01,award_date,1,1,0,1,2800000.0,1961237.0
+Region IV-B (MIMAROPA),Marinduque,2024-02,award_date,3,3,0,3,953529.0,1142830.0
+Region IV-B (MIMAROPA),Marinduque,2024-03,award_date,12,12,5,7,10386953.75,10124754.75
+Region IV-B (MIMAROPA),Marinduque,2024-04,award_date,13,13,5,8,5291708.0,5163994.0
+Region IV-B (MIMAROPA),Marinduque,2024-05,award_date,14,14,5,9,7068328.8,7056037.0
+Region IV-B (MIMAROPA),Marinduque,2024-06,award_date,12,12,2,10,3341720.0,3467786.9
+Region IV-B (MIMAROPA),Marinduque,2024-07,award_date,27,21,7,20,9226497.0,9134904.54
+Region IV-B (MIMAROPA),Marinduque,2024-08,award_date,17,17,1,16,1839342.1,1781133.45
+Region IV-B (MIMAROPA),Marinduque,2024-09,award_date,20,20,8,12,7205579.0,7161784.24
+Region IV-B (MIMAROPA),Marinduque,2024-10,award_date,36,36,15,21,136715188.3,136688170.3
+Region IV-B (MIMAROPA),Marinduque,2024-11,award_date,14,14,8,6,9762059.0,8458030.45
+Region IV-B (MIMAROPA),Marinduque,2024-11,bid_published_date,1,1,1,0,339985.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2024-12,award_date,32,32,14,18,8654493.1,8606076.5
+Region IV-B (MIMAROPA),Marinduque,2025-01,award_date,3,2,0,3,1879998.0,2138671.0
+Region IV-B (MIMAROPA),Marinduque,2025-02,award_date,12,12,4,8,6214831.0,5202134.0
+Region IV-B (MIMAROPA),Marinduque,2025-03,award_date,12,12,6,6,9916058.0,8840681.5
+Region IV-B (MIMAROPA),Marinduque,2025-04,award_date,8,8,2,6,1625253.0,1579651.4
+Region IV-B (MIMAROPA),Marinduque,2025-04,bid_published_date,1,1,0,1,-1.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-05,award_date,14,14,8,6,6020801.0,5993676.0
+Region IV-B (MIMAROPA),Marinduque,2025-05,bid_published_date,13,1,0,13,-13.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-06,award_date,23,13,4,19,3738730.0,6092433.0
+Region IV-B (MIMAROPA),Marinduque,2025-06,bid_published_date,1,1,0,1,60000.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-07,award_date,4,4,1,3,599025.0,472274.0
+Region IV-B (MIMAROPA),Marinduque,2025-07,bid_published_date,1,1,1,0,1429150.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-08,award_date,3,2,0,3,657198.0,817150.14
+Region IV-B (MIMAROPA),Marinduque,2025-08,bid_published_date,2,1,2,0,502255.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-09,award_date,3,3,2,1,1714960.0,1713463.0
+Region IV-B (MIMAROPA),Marinduque,2025-09,bid_published_date,2,1,2,0,696300.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-10,bid_published_date,14,1,7,7,0.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-11,bid_published_date,6,1,5,1,0.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2025-12,bid_published_date,1,1,1,0,0.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-01,bid_published_date,1,1,0,1,499497.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-02,bid_published_date,3,1,1,2,1853938.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-03,bid_published_date,9,1,5,4,7569452.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-04,bid_published_date,8,1,2,6,10607407.5,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-05,bid_published_date,12,1,4,8,12719217.99,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-06,bid_published_date,3,1,0,3,1117974.23,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-07,bid_published_date,18,1,6,12,13662609.1,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-08,bid_published_date,9,1,3,6,6028661.78,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-09,bid_published_date,15,1,6,9,14825853.0,0.0
+Region IV-B (MIMAROPA),Marinduque,2026-12,award_date,1,1,1,0,455672.0,453460.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2020-09,award_date,1,1,1,0,1865600.0,488841.8
+Region IV-B (MIMAROPA),Occidental Mindoro,2020-11,award_date,1,1,1,0,995398.0,994210.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-04,award_date,1,1,0,1,1001125.0,996119.4
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-05,award_date,1,1,0,1,110000.0,108750.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-07,award_date,1,1,0,1,846845.0,842610.84
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-08,award_date,2,2,1,1,1390000.0,1378000.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-09,award_date,6,6,1,5,1341300.0,1340150.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-10,award_date,10,10,2,8,4434747.4,3870670.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-11,award_date,11,11,3,8,5556942.1,5532815.5
+Region IV-B (MIMAROPA),Occidental Mindoro,2021-12,award_date,10,10,1,9,11578700.86,11421998.21
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-01,award_date,5,5,3,2,1617087.0,1909036.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-02,award_date,10,10,2,8,4159145.0,4141737.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-02,bid_published_date,1,1,0,1,5000.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-03,award_date,41,41,22,19,18105151.07,17664374.36
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-04,award_date,34,34,9,25,32025796.19,31872622.28
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-05,award_date,28,28,12,16,15646353.51,15473498.37
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-05,bid_published_date,1,1,0,1,131000.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-06,award_date,28,28,13,15,21054496.57,20449959.09
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-06,bid_published_date,1,1,0,1,131000.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-07,award_date,29,29,10,19,15146681.05,14765891.85
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-08,award_date,40,40,15,25,34550183.45,34242844.74
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-09,award_date,28,28,14,14,30024416.97,26771116.75
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-10,award_date,23,23,12,11,11255367.34,10837630.3
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-11,award_date,46,46,17,29,22688121.34,22167077.11
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-11,bid_published_date,2,1,0,2,327808.75,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-12,award_date,42,42,17,25,47853590.27,47384500.34
+Region IV-B (MIMAROPA),Occidental Mindoro,2022-12,bid_published_date,1,1,1,0,199999.7,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-01,award_date,18,18,14,4,29104189.44,29003120.66
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-02,award_date,9,9,5,4,8602064.11,8318071.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-03,award_date,25,25,9,16,8952972.0,8659947.6
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-04,award_date,18,18,5,13,8628107.7,8334730.6
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-05,award_date,16,16,10,6,14654679.1,13905043.36
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-06,award_date,10,10,3,7,2874597.0,2911554.46
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-06,bid_published_date,1,1,1,0,1034150.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-07,award_date,22,22,6,16,17290412.6,15931154.33
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-07,bid_published_date,2,1,2,0,1421881.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-08,award_date,30,30,16,14,24294603.29,23674348.04
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-09,award_date,19,19,8,11,16407269.84,15443132.75
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-10,award_date,19,19,5,14,6328087.2,5676582.5
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-10,bid_published_date,1,1,1,0,99800.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-11,award_date,33,33,11,22,62934557.71,62618096.39
+Region IV-B (MIMAROPA),Occidental Mindoro,2023-12,award_date,43,43,17,26,30659594.58,30382700.11
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-01,award_date,4,4,0,4,550255.0,545516.2
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-02,award_date,36,36,12,24,27799534.74,27718876.2
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-02,bid_published_date,1,1,0,1,141213.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-03,award_date,29,29,21,8,27244449.08,23652303.56
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-04,award_date,25,25,10,15,24508135.53,24222732.98
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-04,bid_published_date,1,1,0,1,1000000.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-05,award_date,23,23,7,16,13428613.81,13330390.08
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-06,award_date,19,19,7,12,12537658.66,12486390.73
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-07,award_date,26,26,12,14,66598382.49,66459591.63
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-08,award_date,40,40,8,32,67194159.79,67000130.47
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-09,award_date,38,38,15,23,27607739.95,27245818.37
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-09,bid_published_date,1,1,0,1,55450.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-10,award_date,30,30,15,15,14037060.72,13859004.92
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-10,bid_published_date,1,1,0,1,104040.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-11,award_date,23,23,5,18,7775321.52,7432592.49
+Region IV-B (MIMAROPA),Occidental Mindoro,2024-12,award_date,31,31,16,15,66053349.46,65705062.89
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-01,award_date,4,4,1,3,4543263.4,4542860.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-02,award_date,24,24,13,11,21100962.28,20993996.3
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-03,award_date,38,38,19,19,25093372.95,23256644.4
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-04,award_date,33,33,21,12,129627452.55,128780004.05
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-05,award_date,9,9,2,7,3053091.5,3033967.14
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-05,bid_published_date,1,1,0,1,240550.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-06,award_date,35,35,15,20,28701739.79,28531863.92
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-07,award_date,22,22,14,8,9938462.0,9890334.09
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-07,bid_published_date,1,1,0,1,243490.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-08,award_date,24,24,14,10,22618050.32,22103721.68
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-09,award_date,12,12,2,10,3765301.31,3742703.15
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-10,bid_published_date,29,1,9,20,0.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-11,bid_published_date,14,1,9,5,0.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2025-12,bid_published_date,4,1,1,3,0.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-02,bid_published_date,15,1,6,9,9815762.73,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-03,bid_published_date,7,1,1,6,6243347.0,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-04,bid_published_date,8,1,1,7,3535213.22,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-05,bid_published_date,20,1,14,6,58756681.18,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-06,bid_published_date,8,1,2,6,51948808.27,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-07,bid_published_date,125,1,106,19,19984049.6,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-08,bid_published_date,3,1,2,1,2801434.08,0.0
+Region IV-B (MIMAROPA),Occidental Mindoro,2026-09,bid_published_date,5,1,0,5,5133416.94,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2021-09,award_date,1,1,1,0,67000.0,45450.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2021-11,award_date,1,1,0,1,349600.0,349600.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2021-12,award_date,3,3,1,2,1000000.0,650000.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-01,award_date,9,9,1,8,1912957.0,1567270.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-02,award_date,17,17,2,15,10022945.0,9723767.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-02,bid_published_date,1,1,1,0,990825.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-03,award_date,35,35,10,25,17668766.3,16300721.05
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-04,award_date,61,61,22,39,12231933.31,11123207.71
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-04,bid_published_date,1,1,0,1,4500.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-05,award_date,40,40,22,18,26020642.55,26031553.7
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-06,award_date,51,51,12,39,23703554.43,23152039.87
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-06,bid_published_date,1,1,0,1,73391.14,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-07,award_date,29,29,12,17,37839695.46,37559600.13
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-07,bid_published_date,28,1,27,1,278710.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-08,award_date,31,31,9,22,12523009.66,11520733.17
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-09,award_date,34,34,13,21,29308376.02,28434006.55
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-10,award_date,40,37,12,28,16479783.2,16567274.17
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-10,bid_published_date,13,1,7,6,82873.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-11,award_date,72,72,32,40,46091742.81,45811623.55
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-11,bid_published_date,7,1,0,7,97170.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2022-12,award_date,77,77,44,33,54458160.81,51471584.05
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-01,award_date,15,15,3,12,7432644.4,7382538.7
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-02,award_date,11,11,5,6,2357624.0,2060458.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-03,award_date,43,43,21,22,21635109.35,20559081.78
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-03,bid_published_date,3,1,0,3,52480.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-04,award_date,45,45,27,18,27984416.22,27071081.04
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-05,award_date,48,48,22,26,29914154.46,29500680.27
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-05,bid_published_date,1,1,0,1,149995.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-06,award_date,37,37,25,12,27103647.37,26038001.53
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-06,bid_published_date,5,1,0,5,159040.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-07,award_date,57,57,25,32,28133599.15,27730381.91
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-07,bid_published_date,1,1,0,1,233082.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-08,award_date,74,54,21,53,31244150.4,31583931.7
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-09,award_date,40,40,20,20,16556270.59,16291076.67
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-09,bid_published_date,2,1,1,1,1894684.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-10,award_date,27,27,13,14,19968798.4,19876373.5
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-10,bid_published_date,18,1,18,0,86965.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-11,award_date,37,37,16,21,19341353.5,19089406.18
+Region IV-B (MIMAROPA),Oriental Mindoro,2023-12,award_date,52,52,16,36,26331164.32,26159472.35
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-01,award_date,7,7,2,5,5372490.69,5351892.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-01,bid_published_date,1,1,0,1,951603.75,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-02,award_date,17,17,8,9,5638717.0,5465841.16
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-02,bid_published_date,13,1,0,13,107000.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-03,award_date,52,52,29,23,28313746.25,27546194.89
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-03,bid_published_date,3,1,3,0,75000.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-04,award_date,38,38,21,17,15303894.68,13875004.23
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-05,award_date,44,44,27,17,15306399.6,14985282.11
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-06,award_date,38,38,16,22,15124379.52,14555305.29
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-07,award_date,32,32,11,21,13867576.19,12602878.05
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-07,bid_published_date,1,1,1,0,504150.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-08,award_date,48,48,21,27,18160883.03,17874461.83
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-08,bid_published_date,1,1,0,1,200000.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-09,award_date,48,48,18,30,26090826.03,25882433.05
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-10,award_date,32,32,12,20,21531422.13,21232441.93
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-11,award_date,59,59,31,28,24856116.83,24586823.64
+Region IV-B (MIMAROPA),Oriental Mindoro,2024-12,award_date,35,35,23,12,30273259.85,30183461.11
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-01,award_date,7,7,2,5,911800.0,904530.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-01,bid_published_date,1,1,1,0,780955.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-02,award_date,25,25,12,13,9139658.35,8757419.04
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-03,award_date,71,71,35,36,40813496.24,40647713.6
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-03,bid_published_date,1,1,0,1,732900.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-04,award_date,47,47,16,31,29390157.35,28618086.45
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-05,award_date,42,42,26,16,23767566.58,23621400.07
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-06,award_date,28,28,8,20,17090232.37,17013090.36
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-06,bid_published_date,1,1,0,1,379010.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-07,award_date,51,40,11,40,17580352.75,17675662.93
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-07,bid_published_date,1,1,0,1,248555.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-08,award_date,54,54,28,26,45862222.26,45598451.33
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-09,award_date,16,16,9,7,9226491.5,9195952.97
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-10,bid_published_date,25,1,7,18,0.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-11,bid_published_date,18,1,7,11,0.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2025-12,bid_published_date,4,1,2,2,0.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-02,bid_published_date,10,1,7,3,9461570.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-03,bid_published_date,5,1,3,2,3894151.5,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-04,bid_published_date,4,1,0,4,1007762.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-05,bid_published_date,3,1,2,1,997800.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-06,bid_published_date,3,1,1,2,1165628.0,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-07,bid_published_date,2,1,1,1,711203.5,0.0
+Region IV-B (MIMAROPA),Oriental Mindoro,2026-08,bid_published_date,5,1,1,4,4833480.15,0.0
+Region IV-B (MIMAROPA),Palawan,2020-10,award_date,1,1,0,1,850000.0,850000.0
+Region IV-B (MIMAROPA),Palawan,2021-02,award_date,3,3,0,3,87430.0,82616.0
+Region IV-B (MIMAROPA),Palawan,2021-03,award_date,1,1,0,1,6037500.0,6037500.0
+Region IV-B (MIMAROPA),Palawan,2021-04,award_date,4,4,3,1,3370000.0,3366000.0
+Region IV-B (MIMAROPA),Palawan,2021-05,award_date,1,1,1,0,2000000.0,1700000.0
+Region IV-B (MIMAROPA),Palawan,2021-06,award_date,2,2,2,0,4250000.0,3312500.0
+Region IV-B (MIMAROPA),Palawan,2021-07,award_date,1,1,0,1,306000.0,306000.0
+Region IV-B (MIMAROPA),Palawan,2021-08,award_date,2,2,0,2,980000.0,680000.0
+Region IV-B (MIMAROPA),Palawan,2021-09,award_date,2,2,2,0,2200000.0,1650000.0
+Region IV-B (MIMAROPA),Palawan,2021-10,award_date,5,5,3,2,6636230.0,6594466.5
+Region IV-B (MIMAROPA),Palawan,2021-11,award_date,10,10,0,10,67541455.0,67490455.0
+Region IV-B (MIMAROPA),Palawan,2021-12,award_date,11,11,2,9,29465633.15,28816148.75
+Region IV-B (MIMAROPA),Palawan,2022-01,award_date,4,4,1,3,26498308.0,26457441.14
+Region IV-B (MIMAROPA),Palawan,2022-01,bid_published_date,3,1,0,3,2429499.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-02,award_date,24,24,10,14,72054003.39,71666503.76
+Region IV-B (MIMAROPA),Palawan,2022-02,bid_published_date,9,1,1,8,6142679.84,0.0
+Region IV-B (MIMAROPA),Palawan,2022-03,award_date,34,34,15,19,56938847.23,56105234.03
+Region IV-B (MIMAROPA),Palawan,2022-03,bid_published_date,14,1,0,14,184632.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-04,award_date,36,36,15,21,43113870.1,42393372.8
+Region IV-B (MIMAROPA),Palawan,2022-04,bid_published_date,3,1,0,3,-3.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-05,award_date,53,53,18,35,46022193.76,42508301.77
+Region IV-B (MIMAROPA),Palawan,2022-05,bid_published_date,27,1,1,26,824914.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-06,award_date,30,30,9,21,63661773.95,60437294.75
+Region IV-B (MIMAROPA),Palawan,2022-06,bid_published_date,3,1,2,1,277850.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-07,award_date,214,214,7,207,27021109.22,21091303.77
+Region IV-B (MIMAROPA),Palawan,2022-07,bid_published_date,1,1,0,1,305250.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-08,award_date,73,72,16,57,9333054.46,8980807.0
+Region IV-B (MIMAROPA),Palawan,2022-08,bid_published_date,47,1,38,9,1799956.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-09,award_date,61,61,19,42,144711201.29,138559386.13
+Region IV-B (MIMAROPA),Palawan,2022-09,bid_published_date,48,1,0,48,311671.51,0.0
+Region IV-B (MIMAROPA),Palawan,2022-10,award_date,55,55,22,33,33602456.22,30873636.39
+Region IV-B (MIMAROPA),Palawan,2022-10,bid_published_date,7,1,0,7,304612.0,0.0
+Region IV-B (MIMAROPA),Palawan,2022-11,award_date,58,58,18,40,35267741.56,32132752.15
+Region IV-B (MIMAROPA),Palawan,2022-11,bid_published_date,134,1,5,129,582130.32,0.0
+Region IV-B (MIMAROPA),Palawan,2022-12,award_date,124,124,40,84,149466956.15,132935446.3
+Region IV-B (MIMAROPA),Palawan,2022-12,bid_published_date,26,1,16,10,14748717.79,0.0
+Region IV-B (MIMAROPA),Palawan,2023-01,award_date,7,7,3,4,25775334.52,17964982.15
+Region IV-B (MIMAROPA),Palawan,2023-01,bid_published_date,1,1,0,1,129930.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-02,award_date,41,41,13,28,69591032.3,45951699.94
+Region IV-B (MIMAROPA),Palawan,2023-02,bid_published_date,1,1,0,1,84500.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-03,award_date,40,40,19,21,39444414.73,37592329.8
+Region IV-B (MIMAROPA),Palawan,2023-03,bid_published_date,1,1,0,1,199500.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-04,award_date,51,51,19,32,61294100.13,50018045.89
+Region IV-B (MIMAROPA),Palawan,2023-04,bid_published_date,3,1,1,2,6333262.97,0.0
+Region IV-B (MIMAROPA),Palawan,2023-05,award_date,259,259,217,42,112533467.47,108152163.25
+Region IV-B (MIMAROPA),Palawan,2023-05,bid_published_date,1,1,0,1,150000.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-06,award_date,48,48,19,29,54947841.94,44090945.26
+Region IV-B (MIMAROPA),Palawan,2023-07,award_date,44,44,21,23,65885589.21,60486306.98
+Region IV-B (MIMAROPA),Palawan,2023-08,award_date,156,156,120,36,52171944.88,45941708.98
+Region IV-B (MIMAROPA),Palawan,2023-08,bid_published_date,3,1,0,3,4400.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-09,award_date,58,58,27,31,91025952.61,79751305.74
+Region IV-B (MIMAROPA),Palawan,2023-09,bid_published_date,3,1,1,2,3736027.05,0.0
+Region IV-B (MIMAROPA),Palawan,2023-10,award_date,40,40,14,26,44332461.97,41889318.37
+Region IV-B (MIMAROPA),Palawan,2023-10,bid_published_date,1,1,1,0,94900.0,0.0
+Region IV-B (MIMAROPA),Palawan,2023-11,award_date,62,62,27,35,99939188.58,86856475.65
+Region IV-B (MIMAROPA),Palawan,2023-11,bid_published_date,2,1,1,1,301804.08,0.0
+Region IV-B (MIMAROPA),Palawan,2023-12,award_date,57,57,26,31,123724198.17,91802559.69
+Region IV-B (MIMAROPA),Palawan,2023-12,bid_published_date,2,1,0,2,101785.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-01,award_date,23,23,12,11,87857239.51,62892962.1
+Region IV-B (MIMAROPA),Palawan,2024-02,award_date,25,25,9,16,19284058.33,19075179.8
+Region IV-B (MIMAROPA),Palawan,2024-02,bid_published_date,5,1,2,3,11164066.6,0.0
+Region IV-B (MIMAROPA),Palawan,2024-03,award_date,45,45,22,23,36379478.87,34925883.5
+Region IV-B (MIMAROPA),Palawan,2024-03,bid_published_date,1,1,1,0,158500.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-04,award_date,54,54,23,31,86214422.44,79232487.42
+Region IV-B (MIMAROPA),Palawan,2024-04,bid_published_date,19,1,17,2,1273350.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-05,award_date,64,64,19,45,53595717.92,42276057.1
+Region IV-B (MIMAROPA),Palawan,2024-05,bid_published_date,2,1,0,2,86212.79,0.0
+Region IV-B (MIMAROPA),Palawan,2024-06,award_date,66,66,25,41,100031635.92,96638104.21
+Region IV-B (MIMAROPA),Palawan,2024-06,bid_published_date,3,1,2,1,463170.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-07,award_date,56,56,19,37,54983252.12,53776301.61
+Region IV-B (MIMAROPA),Palawan,2024-07,bid_published_date,1,1,1,0,99322.19,0.0
+Region IV-B (MIMAROPA),Palawan,2024-08,award_date,33,33,12,21,24707611.54,22615519.58
+Region IV-B (MIMAROPA),Palawan,2024-08,bid_published_date,4,1,2,2,908300.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-09,award_date,63,63,31,32,75820290.73,73956528.62
+Region IV-B (MIMAROPA),Palawan,2024-09,bid_published_date,1,1,0,1,397500.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-10,award_date,61,61,32,29,146227715.49,139462133.92
+Region IV-B (MIMAROPA),Palawan,2024-10,bid_published_date,2,1,0,2,162940.0,0.0
+Region IV-B (MIMAROPA),Palawan,2024-11,award_date,66,66,29,37,56475043.66,53892666.3
+Region IV-B (MIMAROPA),Palawan,2024-12,award_date,33,33,15,18,29546225.56,28738058.54
+Region IV-B (MIMAROPA),Palawan,2024-12,bid_published_date,52,1,1,51,173154.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-01,award_date,44,44,21,23,318685721.27,175944969.79
+Region IV-B (MIMAROPA),Palawan,2025-01,bid_published_date,6,1,3,3,19579959.6,0.0
+Region IV-B (MIMAROPA),Palawan,2025-02,award_date,20,20,6,14,8008562.64,7928487.9
+Region IV-B (MIMAROPA),Palawan,2025-02,bid_published_date,2,1,1,1,184703.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-03,award_date,73,73,35,38,113895029.67,95341430.54
+Region IV-B (MIMAROPA),Palawan,2025-03,bid_published_date,7,1,3,4,1447342.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-04,award_date,36,36,18,18,64828019.13,63386808.9
+Region IV-B (MIMAROPA),Palawan,2025-04,bid_published_date,5,1,0,5,1363305.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-05,award_date,62,62,29,33,50755824.21,47704917.66
+Region IV-B (MIMAROPA),Palawan,2025-05,bid_published_date,2,1,0,2,293000.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-06,award_date,39,39,15,24,184447822.35,180340039.35
+Region IV-B (MIMAROPA),Palawan,2025-06,bid_published_date,1,1,1,0,99967.49,0.0
+Region IV-B (MIMAROPA),Palawan,2025-07,award_date,25,25,9,16,18619070.95,18269636.46
+Region IV-B (MIMAROPA),Palawan,2025-07,bid_published_date,1,1,0,1,65000.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-08,award_date,23,23,15,8,8537857.52,8488818.09
+Region IV-B (MIMAROPA),Palawan,2025-08,bid_published_date,4,1,3,1,1534039.47,0.0
+Region IV-B (MIMAROPA),Palawan,2025-09,award_date,18,18,6,12,21487666.46,19262328.35
+Region IV-B (MIMAROPA),Palawan,2025-09,bid_published_date,2,1,0,2,577700.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-10,bid_published_date,45,1,22,23,0.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-11,bid_published_date,13,1,9,4,0.0,0.0
+Region IV-B (MIMAROPA),Palawan,2025-12,award_date,1,1,0,1,50000.0,50000.0
+Region IV-B (MIMAROPA),Palawan,2025-12,bid_published_date,7,1,3,4,0.0,0.0
+Region IV-B (MIMAROPA),Palawan,2026-01,bid_published_date,2,1,1,1,55111000.0,0.0
+Region IV-B (MIMAROPA),Palawan,2026-02,bid_published_date,14,1,8,6,49704626.82,0.0
+Region IV-B (MIMAROPA),Palawan,2026-03,bid_published_date,11,1,7,4,14032347.65,0.0
+Region IV-B (MIMAROPA),Palawan,2026-04,bid_published_date,32,1,18,14,55765089.11,0.0
+Region IV-B (MIMAROPA),Palawan,2026-05,award_date,1,1,0,1,1046550.0,1035780.0
+Region IV-B (MIMAROPA),Palawan,2026-05,bid_published_date,7,1,6,1,10536815.0,0.0
+Region IV-B (MIMAROPA),Palawan,2026-06,bid_published_date,8,1,1,7,4931684.99,0.0
+Region IV-B (MIMAROPA),Palawan,2026-07,bid_published_date,7,1,4,3,1967130.8,0.0
+Region IV-B (MIMAROPA),Palawan,2026-08,bid_published_date,5,1,1,4,14800741.97,0.0
+Region IV-B (MIMAROPA),Palawan,2026-09,bid_published_date,1,1,1,0,398374.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-01,award_date,2,2,1,1,779346.5,777418.5
+Region IV-B (MIMAROPA),Romblon,2022-01,bid_published_date,2,1,0,2,-2.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-02,award_date,30,15,9,21,6222904.0,7436810.0
+Region IV-B (MIMAROPA),Romblon,2022-02,bid_published_date,1,1,0,1,750000.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-03,award_date,44,27,19,25,7864388.0,10969517.0
+Region IV-B (MIMAROPA),Romblon,2022-03,bid_published_date,48,1,48,0,1131344.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-04,award_date,96,12,90,6,6137575.45,29182497.25
+Region IV-B (MIMAROPA),Romblon,2022-05,award_date,80,14,54,26,2558809.0,25065873.0
+Region IV-B (MIMAROPA),Romblon,2022-06,award_date,21,21,11,10,23433580.42,23408163.25
+Region IV-B (MIMAROPA),Romblon,2022-06,bid_published_date,2,1,0,2,444045.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-07,award_date,15,15,4,11,3978196.89,3708543.76
+Region IV-B (MIMAROPA),Romblon,2022-07,bid_published_date,70,1,11,59,98827.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-08,award_date,28,28,12,16,8309134.25,7886914.35
+Region IV-B (MIMAROPA),Romblon,2022-08,bid_published_date,40,1,40,0,-40.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-09,award_date,22,22,13,9,28494250.77,28166742.56
+Region IV-B (MIMAROPA),Romblon,2022-09,bid_published_date,29,1,0,29,-29.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-10,award_date,23,23,13,10,8120346.6,7938795.0
+Region IV-B (MIMAROPA),Romblon,2022-10,bid_published_date,1,1,1,0,149600.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-11,award_date,39,39,16,23,27590091.44,27381631.7
+Region IV-B (MIMAROPA),Romblon,2022-11,bid_published_date,51,1,2,49,54525.0,0.0
+Region IV-B (MIMAROPA),Romblon,2022-12,award_date,51,43,33,18,42173505.24,42294502.6
+Region IV-B (MIMAROPA),Romblon,2022-12,bid_published_date,1,1,0,1,113220.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-01,award_date,6,6,3,3,9556724.0,10664880.12
+Region IV-B (MIMAROPA),Romblon,2023-01,bid_published_date,136,1,114,22,-136.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-02,award_date,3,3,1,2,3862000.0,3844289.0
+Region IV-B (MIMAROPA),Romblon,2023-03,award_date,20,20,13,7,5399852.0,5240953.6
+Region IV-B (MIMAROPA),Romblon,2023-03,bid_published_date,1,1,1,0,300000.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-04,award_date,69,24,59,10,11151243.33,19026500.58
+Region IV-B (MIMAROPA),Romblon,2023-04,bid_published_date,44,1,0,44,-44.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-05,award_date,11,11,6,5,2065694.65,1925447.35
+Region IV-B (MIMAROPA),Romblon,2023-05,bid_published_date,1,1,1,0,320000.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-06,award_date,21,19,10,11,11172291.5,11319989.25
+Region IV-B (MIMAROPA),Romblon,2023-07,award_date,17,17,8,9,14123135.94,14042566.55
+Region IV-B (MIMAROPA),Romblon,2023-07,bid_published_date,7,1,0,7,1249995.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-08,award_date,17,17,8,9,40723506.72,40568746.74
+Region IV-B (MIMAROPA),Romblon,2023-09,award_date,20,20,7,13,8417072.66,9417405.7
+Region IV-B (MIMAROPA),Romblon,2023-09,bid_published_date,110,1,110,0,-110.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-10,award_date,30,18,8,22,10085173.58,15623151.99
+Region IV-B (MIMAROPA),Romblon,2023-10,bid_published_date,1,1,0,1,118895.8,0.0
+Region IV-B (MIMAROPA),Romblon,2023-11,award_date,109,23,8,101,10454697.32,25325660.09
+Region IV-B (MIMAROPA),Romblon,2023-11,bid_published_date,1,1,1,0,59400.0,0.0
+Region IV-B (MIMAROPA),Romblon,2023-12,award_date,29,29,17,12,16205211.17,16537408.81
+Region IV-B (MIMAROPA),Romblon,2024-01,award_date,4,4,2,2,1952545.0,1933405.5
+Region IV-B (MIMAROPA),Romblon,2024-02,award_date,4,4,1,3,715585.0,711280.0
+Region IV-B (MIMAROPA),Romblon,2024-02,bid_published_date,44,1,0,44,-44.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-03,award_date,13,13,6,7,4922674.0,5058581.0
+Region IV-B (MIMAROPA),Romblon,2024-03,bid_published_date,1,1,1,0,103000.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-04,award_date,22,22,11,11,9262885.63,9143921.61
+Region IV-B (MIMAROPA),Romblon,2024-04,bid_published_date,32,1,29,3,797687.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-05,award_date,46,17,45,1,3286481.9,5780725.71
+Region IV-B (MIMAROPA),Romblon,2024-05,bid_published_date,66,1,65,1,40984.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-06,award_date,26,19,18,8,15323751.26,16807527.76
+Region IV-B (MIMAROPA),Romblon,2024-07,award_date,21,21,6,15,21753925.23,21621533.15
+Region IV-B (MIMAROPA),Romblon,2024-07,bid_published_date,1,1,1,0,-1.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-08,award_date,21,21,11,10,9162617.9,8492612.17
+Region IV-B (MIMAROPA),Romblon,2024-08,bid_published_date,43,1,42,1,-43.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-09,award_date,26,26,12,14,33791622.57,34388801.57
+Region IV-B (MIMAROPA),Romblon,2024-09,bid_published_date,7,1,5,2,-7.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-10,award_date,28,28,8,20,93317163.36,93697424.26
+Region IV-B (MIMAROPA),Romblon,2024-10,bid_published_date,3,1,2,1,129148.0,0.0
+Region IV-B (MIMAROPA),Romblon,2024-11,award_date,16,16,8,8,5810546.05,5866003.5
+Region IV-B (MIMAROPA),Romblon,2024-11,bid_published_date,73,1,71,2,409443.4,0.0
+Region IV-B (MIMAROPA),Romblon,2024-12,award_date,57,53,33,24,75682677.52,79504783.18
+Region IV-B (MIMAROPA),Romblon,2025-01,award_date,3,2,3,0,-3.0,1249600.0
+Region IV-B (MIMAROPA),Romblon,2025-01,bid_published_date,1,1,1,0,-1.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-02,award_date,9,9,3,6,41905895.0,41834531.0
+Region IV-B (MIMAROPA),Romblon,2025-02,bid_published_date,27,1,26,1,256652.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-03,award_date,30,30,19,11,45997866.5,45332453.95
+Region IV-B (MIMAROPA),Romblon,2025-03,bid_published_date,108,1,108,0,-108.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-04,award_date,8,8,3,5,5037724.91,4820274.65
+Region IV-B (MIMAROPA),Romblon,2025-05,award_date,48,20,10,38,21928470.25,23642176.64
+Region IV-B (MIMAROPA),Romblon,2025-05,bid_published_date,5,1,4,1,3264648.9,0.0
+Region IV-B (MIMAROPA),Romblon,2025-06,award_date,29,24,14,15,11954647.16,12491857.31
+Region IV-B (MIMAROPA),Romblon,2025-06,bid_published_date,118,1,118,0,-118.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-07,award_date,18,15,14,4,2713380.0,4666501.0
+Region IV-B (MIMAROPA),Romblon,2025-07,bid_published_date,245,1,243,2,668337.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-08,award_date,8,8,4,4,1607664.0,1606386.0
+Region IV-B (MIMAROPA),Romblon,2025-08,bid_published_date,52,1,4,48,-52.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-09,award_date,7,7,4,3,3280670.0,3166328.0
+Region IV-B (MIMAROPA),Romblon,2025-09,bid_published_date,12,1,12,0,1455304.5,0.0
+Region IV-B (MIMAROPA),Romblon,2025-10,bid_published_date,52,1,12,40,0.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-11,bid_published_date,28,1,15,13,0.0,0.0
+Region IV-B (MIMAROPA),Romblon,2025-12,bid_published_date,192,1,128,64,0.0,0.0
+Region IV-B (MIMAROPA),Romblon,2026-01,bid_published_date,6,1,3,3,549581.0,0.0
+Region IV-B (MIMAROPA),Romblon,2026-02,bid_published_date,14,1,2,12,3101332.0,0.0
+Region IV-B (MIMAROPA),Romblon,2026-03,bid_published_date,279,1,277,2,2092185.8,0.0
+Region IV-B (MIMAROPA),Romblon,2026-04,bid_published_date,19,1,11,8,3465375.0,0.0
+Region IV-B (MIMAROPA),Romblon,2026-05,bid_published_date,10,1,4,6,1962326.0,0.0
+Region IV-B (MIMAROPA),Romblon,2026-06,bid_published_date,28,1,5,23,3109721.91,0.0
+Region IV-B (MIMAROPA),Romblon,2026-07,bid_published_date,16,1,11,5,13761659.82,0.0
+Region IV-B (MIMAROPA),Romblon,2026-08,bid_published_date,8,1,3,5,8389950.48,0.0
+Region IV-B (MIMAROPA),Romblon,2026-09,bid_published_date,83,1,80,3,2940311.75,0.0
+Region V (Bicol),Albay,2020-04,award_date,1,1,0,1,140000.0,71938.0
+Region V (Bicol),Albay,2020-08,award_date,11,11,0,11,66654.0,44540.0
+Region V (Bicol),Albay,2020-09,award_date,1,1,0,1,90000.0,90000.0
+Region V (Bicol),Albay,2021-03,award_date,1,1,1,0,140000.0,139975.0
+Region V (Bicol),Albay,2021-04,award_date,45,45,0,45,1705613.1,1195648.0
+Region V (Bicol),Albay,2021-05,award_date,2,2,0,2,10043000.0,8881000.0
+Region V (Bicol),Albay,2021-07,award_date,6,6,1,5,7688683.7,7343164.46
+Region V (Bicol),Albay,2021-08,award_date,5,5,1,4,1722060.0,1547305.52
+Region V (Bicol),Albay,2021-09,award_date,8,8,0,8,1308200.0,926600.0
+Region V (Bicol),Albay,2021-10,award_date,29,29,6,23,123125134.55,12496823.48
+Region V (Bicol),Albay,2021-11,award_date,24,24,5,19,29507605.14,23846451.78
+Region V (Bicol),Albay,2021-12,award_date,26,26,2,24,31150987.0,23079066.5
+Region V (Bicol),Albay,2022-01,award_date,18,18,4,14,20504726.0,18571942.0
+Region V (Bicol),Albay,2022-01,bid_published_date,58,1,0,58,833272.0,0.0
+Region V (Bicol),Albay,2022-02,award_date,34,34,8,26,26443437.48,25598762.97
+Region V (Bicol),Albay,2022-02,bid_published_date,7,1,3,4,129470.0,0.0
+Region V (Bicol),Albay,2022-03,award_date,107,107,41,66,112440238.69,110901413.1
+Region V (Bicol),Albay,2022-03,bid_published_date,12,1,1,11,726779.92,0.0
+Region V (Bicol),Albay,2022-04,award_date,85,74,35,50,44523167.04,37192085.02
+Region V (Bicol),Albay,2022-04,bid_published_date,138,1,121,17,4575228.32,0.0
+Region V (Bicol),Albay,2022-05,award_date,46,46,11,35,21574632.52,21924682.5
+Region V (Bicol),Albay,2022-05,bid_published_date,96,1,2,94,7818175.44,0.0
+Region V (Bicol),Albay,2022-06,award_date,185,185,110,75,88002967.4,70550836.05
+Region V (Bicol),Albay,2022-06,bid_published_date,70,1,4,66,1712639.0,0.0
+Region V (Bicol),Albay,2022-07,award_date,50,50,22,28,28040441.36,25311729.02
+Region V (Bicol),Albay,2022-07,bid_published_date,205,1,93,112,13988599.37,0.0
+Region V (Bicol),Albay,2022-08,award_date,70,70,13,57,24754257.38,20547594.55
+Region V (Bicol),Albay,2022-08,bid_published_date,155,1,38,117,14368727.2,0.0
+Region V (Bicol),Albay,2022-09,award_date,562,562,157,405,73859674.85,59088414.08
+Region V (Bicol),Albay,2022-09,bid_published_date,132,1,5,127,2426834.3,0.0
+Region V (Bicol),Albay,2022-10,award_date,114,114,24,90,49432567.13,47557513.94
+Region V (Bicol),Albay,2022-10,bid_published_date,142,1,0,142,1394355.0,0.0
+Region V (Bicol),Albay,2022-11,award_date,268,268,134,134,172418273.5,148794501.02
+Region V (Bicol),Albay,2022-11,bid_published_date,50,1,44,6,11763901.7,0.0
+Region V (Bicol),Albay,2022-12,award_date,204,204,114,90,117045147.22,109836109.78
+Region V (Bicol),Albay,2022-12,bid_published_date,606,1,189,417,52421934.23,0.0
+Region V (Bicol),Albay,2023-01,award_date,55,55,23,32,26304473.24,25687682.71
+Region V (Bicol),Albay,2023-01,bid_published_date,7,1,0,7,173700.0,0.0
+Region V (Bicol),Albay,2023-02,award_date,344,344,19,325,34308740.4,22298229.31
+Region V (Bicol),Albay,2023-02,bid_published_date,1,1,0,1,100000.0,0.0
+Region V (Bicol),Albay,2023-03,award_date,96,96,14,82,44428831.29,41323598.49
+Region V (Bicol),Albay,2023-03,bid_published_date,36,1,2,34,1937720.0,0.0
+Region V (Bicol),Albay,2023-04,award_date,25,25,5,20,7416588.11,7299964.94
+Region V (Bicol),Albay,2023-04,bid_published_date,156,1,147,9,11733267.23,0.0
+Region V (Bicol),Albay,2023-05,award_date,694,694,640,54,163401845.04,103529838.53
+Region V (Bicol),Albay,2023-05,bid_published_date,421,1,24,397,22761831.57,0.0
+Region V (Bicol),Albay,2023-06,award_date,117,117,48,69,91416881.05,80282764.55
+Region V (Bicol),Albay,2023-06,bid_published_date,232,1,88,144,9785060.4,0.0
+Region V (Bicol),Albay,2023-07,award_date,248,248,18,230,122593598.02,111301964.42
+Region V (Bicol),Albay,2023-07,bid_published_date,61,1,1,60,2035755.0,0.0
+Region V (Bicol),Albay,2023-08,award_date,265,265,211,54,104145504.98,81785618.17
+Region V (Bicol),Albay,2023-08,bid_published_date,132,1,0,132,4778201.5,0.0
+Region V (Bicol),Albay,2023-09,award_date,63,63,16,47,30402521.99,27782062.5
+Region V (Bicol),Albay,2023-09,bid_published_date,860,1,366,494,82393333.71,0.0
+Region V (Bicol),Albay,2023-10,award_date,90,90,37,53,81704441.42,63254608.88
+Region V (Bicol),Albay,2023-10,bid_published_date,100,1,10,90,4907230.0,0.0
+Region V (Bicol),Albay,2023-11,award_date,352,352,103,249,172518361.35,151596482.89
+Region V (Bicol),Albay,2023-11,bid_published_date,68,1,2,66,2704350.0,0.0
+Region V (Bicol),Albay,2023-12,award_date,240,240,74,166,150796464.42,126222429.37
+Region V (Bicol),Albay,2023-12,bid_published_date,706,1,217,489,41399185.26,0.0
+Region V (Bicol),Albay,2024-01,award_date,313,313,8,305,72206004.69,53199268.3
+Region V (Bicol),Albay,2024-01,bid_published_date,70,1,4,66,9309010.0,0.0
+Region V (Bicol),Albay,2024-02,award_date,345,345,256,89,85743677.37,68389144.63
+Region V (Bicol),Albay,2024-02,bid_published_date,461,1,25,436,121668721.66,0.0
+Region V (Bicol),Albay,2024-03,award_date,80,80,31,49,42879885.88,33139934.15
+Region V (Bicol),Albay,2024-03,bid_published_date,99,1,60,39,11971360.21,0.0
+Region V (Bicol),Albay,2024-04,award_date,288,288,36,252,155824246.86,115004920.74
+Region V (Bicol),Albay,2024-04,bid_published_date,379,1,20,359,7015832.7,0.0
+Region V (Bicol),Albay,2024-05,award_date,260,260,47,213,66970835.06,54839223.42
+Region V (Bicol),Albay,2024-05,bid_published_date,295,1,165,130,19485006.71,0.0
+Region V (Bicol),Albay,2024-06,award_date,73,73,26,47,58551342.92,53182413.83
+Region V (Bicol),Albay,2024-06,bid_published_date,296,1,90,206,25641622.46,0.0
+Region V (Bicol),Albay,2024-07,award_date,465,465,345,120,240255567.52,173904568.86
+Region V (Bicol),Albay,2024-07,bid_published_date,227,1,53,174,12589383.1,0.0
+Region V (Bicol),Albay,2024-08,award_date,153,153,50,103,117326587.52,93190203.94
+Region V (Bicol),Albay,2024-08,bid_published_date,82,1,2,80,5210396.8,0.0
+Region V (Bicol),Albay,2024-09,award_date,155,155,70,85,111504684.21,95221937.44
+Region V (Bicol),Albay,2024-09,bid_published_date,92,1,2,90,10160378.55,0.0
+Region V (Bicol),Albay,2024-10,award_date,169,169,74,95,96984690.35,66753720.52
+Region V (Bicol),Albay,2024-10,bid_published_date,1831,1,208,1623,171233491.58,0.0
+Region V (Bicol),Albay,2024-11,award_date,232,232,116,116,162537812.07,130148060.19
+Region V (Bicol),Albay,2024-11,bid_published_date,209,1,35,174,8322431.55,0.0
+Region V (Bicol),Albay,2024-12,award_date,229,212,61,168,299780180.0,265824746.27
+Region V (Bicol),Albay,2024-12,bid_published_date,28,1,2,26,3236892.0,0.0
+Region V (Bicol),Albay,2025-01,award_date,701,701,363,338,257428737.58,203428194.04
+Region V (Bicol),Albay,2025-01,bid_published_date,881,1,82,799,274871236.19,0.0
+Region V (Bicol),Albay,2025-02,award_date,48,48,13,35,21003186.8,20629836.5
+Region V (Bicol),Albay,2025-02,bid_published_date,84,1,69,15,26818392.3,0.0
+Region V (Bicol),Albay,2025-03,award_date,410,410,312,98,382567956.44,226582251.55
+Region V (Bicol),Albay,2025-03,bid_published_date,115,1,17,98,5459941.7,0.0
+Region V (Bicol),Albay,2025-04,award_date,114,114,86,28,93303060.59,56193558.5
+Region V (Bicol),Albay,2025-04,bid_published_date,124,1,1,123,7207470.8,0.0
+Region V (Bicol),Albay,2025-05,award_date,163,163,18,145,241234016.45,180082268.53
+Region V (Bicol),Albay,2025-05,bid_published_date,348,1,233,115,122664239.8,0.0
+Region V (Bicol),Albay,2025-06,award_date,179,179,35,144,64956382.7,49733689.19
+Region V (Bicol),Albay,2025-06,bid_published_date,586,1,34,552,46864428.7,0.0
+Region V (Bicol),Albay,2025-07,award_date,61,61,17,44,56037738.49,54775517.4
+Region V (Bicol),Albay,2025-07,bid_published_date,2,1,2,0,13960.0,0.0
+Region V (Bicol),Albay,2025-08,award_date,56,56,17,39,23058718.98,21857750.12
+Region V (Bicol),Albay,2025-08,bid_published_date,94,1,2,92,5306495.45,0.0
+Region V (Bicol),Albay,2025-09,award_date,21,21,10,11,30464322.59,29173727.32
+Region V (Bicol),Albay,2025-09,bid_published_date,11,1,1,10,880245.0,0.0
+Region V (Bicol),Albay,2025-10,bid_published_date,279,1,88,191,0.0,0.0
+Region V (Bicol),Albay,2025-11,bid_published_date,205,1,11,194,0.0,0.0
+Region V (Bicol),Albay,2025-12,bid_published_date,1946,1,600,1346,0.0,0.0
+Region V (Bicol),Albay,2026-01,bid_published_date,3,1,1,2,1279900.0,0.0
+Region V (Bicol),Albay,2026-02,bid_published_date,139,1,64,75,68714679.48,0.0
+Region V (Bicol),Albay,2026-03,bid_published_date,948,1,2,946,281003167.3,0.0
+Region V (Bicol),Albay,2026-04,bid_published_date,180,1,177,3,18048064.58,0.0
+Region V (Bicol),Albay,2026-05,bid_published_date,62,1,1,61,26788127.56,0.0
+Region V (Bicol),Albay,2026-06,bid_published_date,646,1,25,621,226436461.05,0.0
+Region V (Bicol),Albay,2026-07,bid_published_date,48,1,17,31,23370769.25,0.0
+Region V (Bicol),Albay,2026-08,bid_published_date,9,1,6,3,5055573.95,0.0
+Region V (Bicol),Albay,2026-09,bid_published_date,2,1,2,0,249800.0,0.0
+Region V (Bicol),Camarines Norte,2021-12,award_date,2,2,0,2,1238721.5,1238373.94
+Region V (Bicol),Camarines Norte,2022-01,award_date,6,6,3,3,36051500.0,36039846.75
+Region V (Bicol),Camarines Norte,2022-02,award_date,23,23,10,13,16717575.0,16662732.55
+Region V (Bicol),Camarines Norte,2022-02,bid_published_date,20,1,19,1,155146.55,0.0
+Region V (Bicol),Camarines Norte,2022-03,award_date,104,104,75,29,16757698.08,16267556.98
+Region V (Bicol),Camarines Norte,2022-03,bid_published_date,6,1,5,1,2809844.0,0.0
+Region V (Bicol),Camarines Norte,2022-04,award_date,20,20,7,13,6683183.5,6658070.6
+Region V (Bicol),Camarines Norte,2022-05,award_date,32,32,12,20,13922843.96,13871230.66
+Region V (Bicol),Camarines Norte,2022-06,award_date,15,15,7,8,6350159.35,6342596.2
+Region V (Bicol),Camarines Norte,2022-07,award_date,9,9,3,6,8139846.2,6596119.46
+Region V (Bicol),Camarines Norte,2022-07,bid_published_date,1,1,0,1,197750.0,0.0
+Region V (Bicol),Camarines Norte,2022-08,award_date,11,11,5,6,4634908.75,4181108.46
+Region V (Bicol),Camarines Norte,2022-08,bid_published_date,3,1,2,1,1689966.0,0.0
+Region V (Bicol),Camarines Norte,2022-09,award_date,13,13,7,6,11116306.06,8833725.23
+Region V (Bicol),Camarines Norte,2022-10,award_date,5,5,5,0,1306646.0,1021558.5
+Region V (Bicol),Camarines Norte,2022-11,award_date,41,41,8,33,4925444.7,4377922.5
+Region V (Bicol),Camarines Norte,2022-11,bid_published_date,7,1,0,7,-7.0,0.0
+Region V (Bicol),Camarines Norte,2022-12,award_date,45,45,22,23,20369364.08,18685194.84
+Region V (Bicol),Camarines Norte,2023-01,award_date,6,6,2,4,2517556.09,2111185.06
+Region V (Bicol),Camarines Norte,2023-01,bid_published_date,2,1,2,0,1499988.0,0.0
+Region V (Bicol),Camarines Norte,2023-02,award_date,11,11,4,7,2393669.0,2277238.1
+Region V (Bicol),Camarines Norte,2023-02,bid_published_date,2,1,2,0,1499988.0,0.0
+Region V (Bicol),Camarines Norte,2023-03,award_date,45,45,30,15,32713803.38,24437911.99
+Region V (Bicol),Camarines Norte,2023-04,award_date,10,10,2,8,6864928.0,6165155.5
+Region V (Bicol),Camarines Norte,2023-04,bid_published_date,30,1,0,30,-30.0,0.0
+Region V (Bicol),Camarines Norte,2023-05,award_date,18,18,8,10,8096613.13,7995613.75
+Region V (Bicol),Camarines Norte,2023-06,award_date,23,23,10,13,20312685.77,19485501.66
+Region V (Bicol),Camarines Norte,2023-07,award_date,18,18,8,10,5603098.02,4560325.1
+Region V (Bicol),Camarines Norte,2023-08,award_date,22,22,11,11,11489197.33,10540888.08
+Region V (Bicol),Camarines Norte,2023-09,award_date,50,50,16,34,52738188.04,51386291.42
+Region V (Bicol),Camarines Norte,2023-10,award_date,12,12,6,6,3104701.3,3087662.9
+Region V (Bicol),Camarines Norte,2023-11,award_date,22,22,10,12,18515703.99,17720162.23
+Region V (Bicol),Camarines Norte,2023-11,bid_published_date,1,1,0,1,79997.0,0.0
+Region V (Bicol),Camarines Norte,2023-12,award_date,32,32,16,16,19424004.9,19188683.16
+Region V (Bicol),Camarines Norte,2024-01,award_date,6,6,4,2,13119328.0,13114270.0
+Region V (Bicol),Camarines Norte,2024-02,award_date,32,32,11,21,11398046.0,11198138.15
+Region V (Bicol),Camarines Norte,2024-03,award_date,25,25,10,15,17471086.6,17019769.3
+Region V (Bicol),Camarines Norte,2024-03,bid_published_date,1,1,0,1,41000.0,0.0
+Region V (Bicol),Camarines Norte,2024-04,award_date,26,26,10,16,13730535.27,13689758.32
+Region V (Bicol),Camarines Norte,2024-05,award_date,22,22,12,10,15318678.22,15174033.47
+Region V (Bicol),Camarines Norte,2024-06,award_date,21,21,14,7,16442148.46,16277797.76
+Region V (Bicol),Camarines Norte,2024-07,award_date,62,62,48,14,35581547.2,35527247.28
+Region V (Bicol),Camarines Norte,2024-08,award_date,35,35,15,20,17060342.01,16843768.03
+Region V (Bicol),Camarines Norte,2024-08,bid_published_date,2,1,0,2,415695.0,0.0
+Region V (Bicol),Camarines Norte,2024-09,award_date,28,28,12,16,19372604.85,19132107.05
+Region V (Bicol),Camarines Norte,2024-10,award_date,22,22,12,10,18271473.5,17985197.3
+Region V (Bicol),Camarines Norte,2024-11,award_date,37,37,18,19,17706957.32,17327034.9
+Region V (Bicol),Camarines Norte,2024-11,bid_published_date,2,1,1,1,124600.0,0.0
+Region V (Bicol),Camarines Norte,2024-12,award_date,23,23,12,11,11034542.4,10947797.2
+Region V (Bicol),Camarines Norte,2024-12,bid_published_date,1,1,0,1,97500.0,0.0
+Region V (Bicol),Camarines Norte,2025-01,award_date,11,11,6,5,4948857.5,4780440.32
+Region V (Bicol),Camarines Norte,2025-02,award_date,22,22,11,11,12844533.35,12722036.9
+Region V (Bicol),Camarines Norte,2025-02,bid_published_date,1,1,0,1,50000.0,0.0
+Region V (Bicol),Camarines Norte,2025-03,award_date,51,51,21,30,101735339.56,99853714.11
+Region V (Bicol),Camarines Norte,2025-04,award_date,28,28,18,10,22333849.0,22036273.0
+Region V (Bicol),Camarines Norte,2025-05,award_date,34,34,19,15,17205275.2,17014167.27
+Region V (Bicol),Camarines Norte,2025-05,bid_published_date,2,1,1,1,87590.0,0.0
+Region V (Bicol),Camarines Norte,2025-06,award_date,42,42,19,23,36191750.75,35341226.23
+Region V (Bicol),Camarines Norte,2025-07,award_date,17,17,8,9,6047061.9,6030030.01
+Region V (Bicol),Camarines Norte,2025-07,bid_published_date,1,1,0,1,197600.0,0.0
+Region V (Bicol),Camarines Norte,2025-08,award_date,24,24,13,11,5603473.5,5320487.0
+Region V (Bicol),Camarines Norte,2025-09,award_date,10,10,5,5,2023490.15,2018774.69
+Region V (Bicol),Camarines Norte,2025-10,bid_published_date,11,1,7,4,0.0,0.0
+Region V (Bicol),Camarines Norte,2025-11,bid_published_date,9,1,4,5,0.0,0.0
+Region V (Bicol),Camarines Norte,2025-12,bid_published_date,6,1,2,4,0.0,0.0
+Region V (Bicol),Camarines Norte,2026-01,bid_published_date,4,1,3,1,2012747.0,0.0
+Region V (Bicol),Camarines Norte,2026-02,bid_published_date,8,1,7,1,4021188.0,0.0
+Region V (Bicol),Camarines Norte,2026-03,bid_published_date,7,1,3,4,5141040.0,0.0
+Region V (Bicol),Camarines Norte,2026-04,bid_published_date,33,1,0,33,1429413.0,0.0
+Region V (Bicol),Camarines Norte,2026-05,bid_published_date,4,1,4,0,1919061.0,0.0
+Region V (Bicol),Camarines Norte,2026-06,bid_published_date,3,1,1,2,1396986.1,0.0
+Region V (Bicol),Camarines Norte,2026-07,bid_published_date,4,1,1,3,817520.0,0.0
+Region V (Bicol),Camarines Norte,2026-08,bid_published_date,3,1,3,0,285209.05,0.0
+Region V (Bicol),Camarines Norte,2026-09,bid_published_date,1,1,0,1,120650.0,0.0
+Region V (Bicol),Camarines Sur,2021-05,award_date,2,2,0,2,4651262.25,1721762.25
+Region V (Bicol),Camarines Sur,2021-06,award_date,1,1,0,1,597500.0,552225.0
+Region V (Bicol),Camarines Sur,2021-10,award_date,3,3,0,3,3822340.0,3822340.0
+Region V (Bicol),Camarines Sur,2022-01,award_date,46,46,4,42,8639456.67,8249479.0
+Region V (Bicol),Camarines Sur,2022-01,bid_published_date,36,1,17,19,6143435.52,0.0
+Region V (Bicol),Camarines Sur,2022-02,award_date,71,71,19,52,310417072.5,308923404.99
+Region V (Bicol),Camarines Sur,2022-02,bid_published_date,75,1,12,63,5475003.1,0.0
+Region V (Bicol),Camarines Sur,2022-03,award_date,160,160,43,117,55708354.98,52988026.59
+Region V (Bicol),Camarines Sur,2022-03,bid_published_date,200,1,101,99,18082112.18,0.0
+Region V (Bicol),Camarines Sur,2022-04,award_date,262,262,67,195,53755860.07,45411601.28
+Region V (Bicol),Camarines Sur,2022-04,bid_published_date,60,1,19,41,2613852.99,0.0
+Region V (Bicol),Camarines Sur,2022-05,award_date,136,123,64,72,45934532.32,33310549.77
+Region V (Bicol),Camarines Sur,2022-05,bid_published_date,50,1,14,36,3793158.14,0.0
+Region V (Bicol),Camarines Sur,2022-06,award_date,320,320,108,212,89781099.84,82988079.0
+Region V (Bicol),Camarines Sur,2022-06,bid_published_date,146,1,36,110,12125043.0,0.0
+Region V (Bicol),Camarines Sur,2022-07,award_date,82,82,14,68,25006980.79,22330546.3
+Region V (Bicol),Camarines Sur,2022-07,bid_published_date,93,1,5,88,1041991.0,0.0
+Region V (Bicol),Camarines Sur,2022-08,award_date,291,291,123,168,79706086.89,50575418.33
+Region V (Bicol),Camarines Sur,2022-08,bid_published_date,114,1,4,110,35427057.0,0.0
+Region V (Bicol),Camarines Sur,2022-09,award_date,140,140,26,114,52061980.89,49097379.89
+Region V (Bicol),Camarines Sur,2022-09,bid_published_date,100,1,65,35,10144479.11,0.0
+Region V (Bicol),Camarines Sur,2022-10,award_date,258,258,53,205,68009993.95,62115413.92
+Region V (Bicol),Camarines Sur,2022-10,bid_published_date,92,1,87,5,19413369.25,0.0
+Region V (Bicol),Camarines Sur,2022-11,award_date,209,209,63,146,110854093.15,104938520.26
+Region V (Bicol),Camarines Sur,2022-11,bid_published_date,228,1,62,166,25723109.54,0.0
+Region V (Bicol),Camarines Sur,2022-12,award_date,117,117,58,59,220153104.94,213298151.56
+Region V (Bicol),Camarines Sur,2022-12,bid_published_date,65,1,55,10,1398697.0,0.0
+Region V (Bicol),Camarines Sur,2023-01,award_date,411,411,396,15,362503758.95,345989501.74
+Region V (Bicol),Camarines Sur,2023-01,bid_published_date,109,1,16,93,6524198.5,0.0
+Region V (Bicol),Camarines Sur,2023-02,award_date,412,412,86,326,125113851.19,91049385.9
+Region V (Bicol),Camarines Sur,2023-02,bid_published_date,116,1,26,90,7028809.23,0.0
+Region V (Bicol),Camarines Sur,2023-03,award_date,198,174,55,143,40750440.93,37410971.96
+Region V (Bicol),Camarines Sur,2023-03,bid_published_date,173,1,119,54,12119579.24,0.0
+Region V (Bicol),Camarines Sur,2023-04,award_date,149,149,79,70,22982106.46,21209330.19
+Region V (Bicol),Camarines Sur,2023-04,bid_published_date,158,1,91,67,15619173.42,0.0
+Region V (Bicol),Camarines Sur,2023-05,award_date,200,200,99,101,148810883.57,119389559.19
+Region V (Bicol),Camarines Sur,2023-05,bid_published_date,75,1,51,24,6850665.3,0.0
+Region V (Bicol),Camarines Sur,2023-06,award_date,218,218,111,107,96052442.34,89748468.62
+Region V (Bicol),Camarines Sur,2023-06,bid_published_date,180,1,45,135,14279829.75,0.0
+Region V (Bicol),Camarines Sur,2023-07,award_date,206,206,26,180,179126908.35,158630385.0
+Region V (Bicol),Camarines Sur,2023-07,bid_published_date,144,1,64,80,10659793.71,0.0
+Region V (Bicol),Camarines Sur,2023-08,award_date,107,107,68,39,57489739.97,54370674.92
+Region V (Bicol),Camarines Sur,2023-08,bid_published_date,128,1,90,38,21250038.1,0.0
+Region V (Bicol),Camarines Sur,2023-09,award_date,262,262,188,74,119749642.99,98636741.31
+Region V (Bicol),Camarines Sur,2023-09,bid_published_date,162,1,108,54,17699776.0,0.0
+Region V (Bicol),Camarines Sur,2023-10,award_date,313,313,236,77,480329142.48,465351425.13
+Region V (Bicol),Camarines Sur,2023-10,bid_published_date,98,1,51,47,8628443.3,0.0
+Region V (Bicol),Camarines Sur,2023-11,award_date,148,148,60,88,41657216.7,39193699.95
+Region V (Bicol),Camarines Sur,2023-11,bid_published_date,332,1,114,218,29749344.08,0.0
+Region V (Bicol),Camarines Sur,2023-12,award_date,206,206,101,105,75474098.04,58267510.93
+Region V (Bicol),Camarines Sur,2023-12,bid_published_date,355,1,190,165,104182324.0,0.0
+Region V (Bicol),Camarines Sur,2024-01,award_date,130,130,72,58,231877276.78,220053688.52
+Region V (Bicol),Camarines Sur,2024-01,bid_published_date,80,1,29,51,5029160.7,0.0
+Region V (Bicol),Camarines Sur,2024-02,award_date,518,518,290,228,185100911.55,145130396.13
+Region V (Bicol),Camarines Sur,2024-02,bid_published_date,199,1,134,65,20265314.87,0.0
+Region V (Bicol),Camarines Sur,2024-03,award_date,611,611,162,449,215272128.93,182955714.37
+Region V (Bicol),Camarines Sur,2024-03,bid_published_date,132,1,100,32,9390124.35,0.0
+Region V (Bicol),Camarines Sur,2024-04,award_date,185,185,72,113,90646612.13,78754327.69
+Region V (Bicol),Camarines Sur,2024-04,bid_published_date,156,1,101,55,16547503.22,0.0
+Region V (Bicol),Camarines Sur,2024-05,award_date,263,263,197,66,89003575.05,79092538.55
+Region V (Bicol),Camarines Sur,2024-05,bid_published_date,148,1,86,62,6561388.35,0.0
+Region V (Bicol),Camarines Sur,2024-06,award_date,212,212,43,169,88180887.75,81392856.42
+Region V (Bicol),Camarines Sur,2024-06,bid_published_date,75,1,53,22,6428139.64,0.0
+Region V (Bicol),Camarines Sur,2024-07,award_date,96,96,25,71,58337307.55,52803584.17
+Region V (Bicol),Camarines Sur,2024-07,bid_published_date,142,1,105,37,45824256.63,0.0
+Region V (Bicol),Camarines Sur,2024-08,award_date,153,153,44,109,295919963.38,290169863.49
+Region V (Bicol),Camarines Sur,2024-08,bid_published_date,62,1,29,33,16592521.46,0.0
+Region V (Bicol),Camarines Sur,2024-09,award_date,176,176,60,116,281966841.4,263625791.52
+Region V (Bicol),Camarines Sur,2024-09,bid_published_date,109,1,71,38,8300255.63,0.0
+Region V (Bicol),Camarines Sur,2024-10,award_date,249,249,194,55,145078142.55,129314351.58
+Region V (Bicol),Camarines Sur,2024-10,bid_published_date,173,1,79,94,9454883.5,0.0
+Region V (Bicol),Camarines Sur,2024-11,award_date,308,308,232,76,152877438.87,127044894.99
+Region V (Bicol),Camarines Sur,2024-11,bid_published_date,201,1,45,156,23754654.01,0.0
+Region V (Bicol),Camarines Sur,2024-12,award_date,103,103,30,73,162909530.02,161489451.82
+Region V (Bicol),Camarines Sur,2024-12,bid_published_date,248,1,80,168,176132235.0,0.0
+Region V (Bicol),Camarines Sur,2025-01,award_date,21,21,5,16,92294651.6,89018856.6
+Region V (Bicol),Camarines Sur,2025-01,bid_published_date,126,1,26,100,9697985.15,0.0
+Region V (Bicol),Camarines Sur,2025-02,award_date,191,191,56,135,212102306.7,192049922.57
+Region V (Bicol),Camarines Sur,2025-02,bid_published_date,328,1,111,217,24727174.74,0.0
+Region V (Bicol),Camarines Sur,2025-03,award_date,310,310,235,75,1033552334.62,973054351.69
+Region V (Bicol),Camarines Sur,2025-03,bid_published_date,420,1,109,311,35729142.42,0.0
+Region V (Bicol),Camarines Sur,2025-04,award_date,200,200,114,86,156020271.26,116524684.22
+Region V (Bicol),Camarines Sur,2025-04,bid_published_date,135,1,64,71,22159724.14,0.0
+Region V (Bicol),Camarines Sur,2025-05,award_date,205,205,17,188,252775040.3,193055472.39
+Region V (Bicol),Camarines Sur,2025-05,bid_published_date,253,1,41,212,27439679.92,0.0
+Region V (Bicol),Camarines Sur,2025-06,award_date,125,125,31,94,51499160.18,49042334.3
+Region V (Bicol),Camarines Sur,2025-06,bid_published_date,243,1,205,38,131057075.3,0.0
+Region V (Bicol),Camarines Sur,2025-07,award_date,78,78,24,54,35488089.28,34146960.36
+Region V (Bicol),Camarines Sur,2025-07,bid_published_date,231,1,83,148,40811146.14,0.0
+Region V (Bicol),Camarines Sur,2025-08,award_date,184,184,25,159,362554748.17,353352465.07
+Region V (Bicol),Camarines Sur,2025-08,bid_published_date,193,1,48,145,40189800.0,0.0
+Region V (Bicol),Camarines Sur,2025-09,award_date,13,13,6,7,14916560.42,12409412.42
+Region V (Bicol),Camarines Sur,2025-09,bid_published_date,147,1,29,118,29982228.6,0.0
+Region V (Bicol),Camarines Sur,2025-10,bid_published_date,395,1,171,224,0.0,0.0
+Region V (Bicol),Camarines Sur,2025-11,bid_published_date,565,1,337,228,0.0,0.0
+Region V (Bicol),Camarines Sur,2025-12,bid_published_date,719,1,432,287,0.0,0.0
+Region V (Bicol),Camarines Sur,2026-01,bid_published_date,43,1,40,3,18836537.92,0.0
+Region V (Bicol),Camarines Sur,2026-02,bid_published_date,159,1,137,22,16070838.76,0.0
+Region V (Bicol),Camarines Sur,2026-03,bid_published_date,108,1,42,66,121851957.06,0.0
+Region V (Bicol),Camarines Sur,2026-04,award_date,1,1,1,0,1492669.8,1491669.8
+Region V (Bicol),Camarines Sur,2026-04,bid_published_date,97,1,73,24,152918441.9,0.0
+Region V (Bicol),Camarines Sur,2026-05,bid_published_date,261,1,58,203,133434214.5,0.0
+Region V (Bicol),Camarines Sur,2026-06,bid_published_date,43,1,8,35,64583201.2,0.0
+Region V (Bicol),Camarines Sur,2026-07,award_date,1,1,0,1,239400.0,229454.8
+Region V (Bicol),Camarines Sur,2026-07,bid_published_date,62,1,6,56,48528532.4,0.0
+Region V (Bicol),Camarines Sur,2026-08,award_date,2,2,2,0,1190309.49,1179963.5
+Region V (Bicol),Camarines Sur,2026-08,bid_published_date,30,1,22,8,53867765.5,0.0
+Region V (Bicol),Camarines Sur,2026-09,bid_published_date,20,1,5,15,42107255.81,0.0
+Region V (Bicol),Catanduanes,2021-07,award_date,2,2,1,1,6548621.0,6538913.6
+Region V (Bicol),Catanduanes,2021-10,award_date,3,3,0,3,2513000.0,2509250.0
+Region V (Bicol),Catanduanes,2021-11,award_date,10,10,2,8,4902616.5,4866761.0
+Region V (Bicol),Catanduanes,2021-12,award_date,2,2,0,2,2975000.0,2945000.0
+Region V (Bicol),Catanduanes,2022-01,award_date,4,4,2,2,2219089.54,2213500.0
+Region V (Bicol),Catanduanes,2022-02,award_date,3,3,1,2,3458714.42,3455980.71
+Region V (Bicol),Catanduanes,2022-03,award_date,15,15,6,9,18150725.15,16921782.0
+Region V (Bicol),Catanduanes,2022-04,award_date,3,3,0,3,936810.0,934222.8
+Region V (Bicol),Catanduanes,2022-05,award_date,7,7,3,4,4802572.4,4728322.4
+Region V (Bicol),Catanduanes,2022-06,award_date,9,9,3,6,4414043.4,4404747.4
+Region V (Bicol),Catanduanes,2022-07,award_date,8,8,3,5,3038603.5,3036282.5
+Region V (Bicol),Catanduanes,2022-08,award_date,13,13,3,10,7126540.5,7122663.2
+Region V (Bicol),Catanduanes,2022-09,award_date,20,20,5,15,16412336.78,16402499.28
+Region V (Bicol),Catanduanes,2022-09,bid_published_date,2,1,1,1,1160181.0,0.0
+Region V (Bicol),Catanduanes,2022-10,award_date,9,9,3,6,3814670.42,3786286.42
+Region V (Bicol),Catanduanes,2022-11,award_date,20,20,12,8,8172956.6,8073632.6
+Region V (Bicol),Catanduanes,2022-12,award_date,25,25,14,11,20529364.95,20522241.05
+Region V (Bicol),Catanduanes,2022-12,bid_published_date,1,1,0,1,377784.0,0.0
+Region V (Bicol),Catanduanes,2023-02,award_date,5,5,2,3,38548790.0,38529244.0
+Region V (Bicol),Catanduanes,2023-02,bid_published_date,7,1,0,7,72444.0,0.0
+Region V (Bicol),Catanduanes,2023-03,award_date,4,4,2,2,1939249.75,1936873.0
+Region V (Bicol),Catanduanes,2023-03,bid_published_date,34,1,0,34,-34.0,0.0
+Region V (Bicol),Catanduanes,2023-04,award_date,5,5,3,2,6330065.95,6327325.77
+Region V (Bicol),Catanduanes,2023-05,award_date,8,8,4,4,13326989.72,13282412.02
+Region V (Bicol),Catanduanes,2023-06,award_date,8,8,2,6,9967036.66,9958961.15
+Region V (Bicol),Catanduanes,2023-07,award_date,11,11,3,8,7131134.93,6461371.78
+Region V (Bicol),Catanduanes,2023-08,award_date,15,15,4,11,13024126.67,12794928.38
+Region V (Bicol),Catanduanes,2023-09,award_date,17,17,6,11,12949518.66,12941115.4
+Region V (Bicol),Catanduanes,2023-10,award_date,13,13,7,6,6334801.92,6327042.32
+Region V (Bicol),Catanduanes,2023-11,award_date,3,3,3,0,9482099.13,9475260.25
+Region V (Bicol),Catanduanes,2023-11,bid_published_date,1,1,0,1,99975.0,0.0
+Region V (Bicol),Catanduanes,2023-12,award_date,37,37,19,18,19329323.74,18759836.03
+Region V (Bicol),Catanduanes,2023-12,bid_published_date,1,1,0,1,156607.0,0.0
+Region V (Bicol),Catanduanes,2024-01,award_date,4,4,0,4,13450000.0,13448000.0
+Region V (Bicol),Catanduanes,2024-02,award_date,2,2,2,0,306524.0,306524.0
+Region V (Bicol),Catanduanes,2024-03,award_date,11,11,6,5,7499929.14,7468206.92
+Region V (Bicol),Catanduanes,2024-03,bid_published_date,2,1,0,2,150575.0,0.0
+Region V (Bicol),Catanduanes,2024-04,award_date,5,5,1,4,2125626.8,2123501.15
+Region V (Bicol),Catanduanes,2024-05,award_date,6,6,0,6,2485472.41,2484170.41
+Region V (Bicol),Catanduanes,2024-06,award_date,17,17,5,12,5795522.6,5383405.47
+Region V (Bicol),Catanduanes,2024-07,award_date,9,9,8,1,38088107.44,37777529.05
+Region V (Bicol),Catanduanes,2024-08,award_date,15,15,7,8,33713425.17,31878732.96
+Region V (Bicol),Catanduanes,2024-08,bid_published_date,2,1,0,2,109185.0,0.0
+Region V (Bicol),Catanduanes,2024-09,award_date,12,12,7,5,3532024.28,3425604.28
+Region V (Bicol),Catanduanes,2024-09,bid_published_date,1,1,0,1,2668.0,0.0
+Region V (Bicol),Catanduanes,2024-10,award_date,13,13,7,6,8727365.17,8711762.01
+Region V (Bicol),Catanduanes,2024-11,award_date,10,10,2,8,7328536.0,7321944.76
+Region V (Bicol),Catanduanes,2024-12,award_date,19,19,12,7,9047607.06,9027897.27
+Region V (Bicol),Catanduanes,2024-12,bid_published_date,1,1,0,1,79952.0,0.0
+Region V (Bicol),Catanduanes,2025-01,award_date,2,2,2,0,2420285.02,2419372.92
+Region V (Bicol),Catanduanes,2025-01,bid_published_date,2,1,2,0,165795.0,0.0
+Region V (Bicol),Catanduanes,2025-02,award_date,8,8,3,5,6355013.8,6326973.2
+Region V (Bicol),Catanduanes,2025-02,bid_published_date,2,1,0,2,999000.0,0.0
+Region V (Bicol),Catanduanes,2025-03,award_date,16,16,7,9,90093699.72,87110577.72
+Region V (Bicol),Catanduanes,2025-04,award_date,5,5,4,1,5808045.23,5775122.24
+Region V (Bicol),Catanduanes,2025-05,award_date,12,12,5,7,8068735.19,8006029.6
+Region V (Bicol),Catanduanes,2025-06,award_date,9,9,3,6,6465728.74,6369899.11
+Region V (Bicol),Catanduanes,2025-06,bid_published_date,1,1,1,0,82780.0,0.0
+Region V (Bicol),Catanduanes,2025-08,award_date,1,1,1,0,88000.5,88000.5
+Region V (Bicol),Catanduanes,2025-08,bid_published_date,1,1,0,1,99900.0,0.0
+Region V (Bicol),Catanduanes,2025-09,bid_published_date,1,1,1,0,94064.0,0.0
+Region V (Bicol),Catanduanes,2025-10,bid_published_date,123,1,122,1,0.0,0.0
+Region V (Bicol),Catanduanes,2025-12,bid_published_date,1,1,1,0,0.0,0.0
+Region V (Bicol),Catanduanes,2026-02,bid_published_date,1,1,0,1,125125.0,0.0
+Region V (Bicol),Catanduanes,2026-03,bid_published_date,8,1,6,2,6702053.25,0.0
+Region V (Bicol),Catanduanes,2026-04,bid_published_date,2,1,2,0,1985623.6,0.0
+Region V (Bicol),Catanduanes,2026-05,bid_published_date,1,1,1,0,305640.0,0.0
+Region V (Bicol),Catanduanes,2026-06,bid_published_date,2,1,2,0,841875.0,0.0
+Region V (Bicol),Catanduanes,2026-07,bid_published_date,1,1,1,0,451097.5,0.0
+Region V (Bicol),Catanduanes,2026-08,bid_published_date,1,1,1,0,451097.5,0.0
+Region V (Bicol),Masbate,2021-01,award_date,1,1,0,1,1300000.0,1290000.0
+Region V (Bicol),Masbate,2021-02,award_date,1,1,0,1,950000.0,950000.0
+Region V (Bicol),Masbate,2021-05,award_date,1,1,0,1,950000.0,950000.0
+Region V (Bicol),Masbate,2021-06,award_date,1,1,1,0,1704500.0,1704500.0
+Region V (Bicol),Masbate,2021-09,award_date,4,4,1,3,7000020.0,7000020.0
+Region V (Bicol),Masbate,2022-01,award_date,3,3,1,2,1492000.0,1486300.0
+Region V (Bicol),Masbate,2022-01,bid_published_date,2,1,1,1,525000.0,0.0
+Region V (Bicol),Masbate,2022-02,award_date,1,1,1,0,60750.0,52650.0
+Region V (Bicol),Masbate,2022-02,bid_published_date,3,1,0,3,1082700.0,0.0
+Region V (Bicol),Masbate,2022-03,award_date,19,19,4,15,252025245.0,248569247.45
+Region V (Bicol),Masbate,2022-03,bid_published_date,3,1,1,2,3682050.0,0.0
+Region V (Bicol),Masbate,2022-04,award_date,2,2,1,1,599177.5,490734.5
+Region V (Bicol),Masbate,2022-04,bid_published_date,1,1,0,1,595006.41,0.0
+Region V (Bicol),Masbate,2022-05,award_date,4,4,2,2,1485635.8,1353853.0
+Region V (Bicol),Masbate,2022-05,bid_published_date,1,1,1,0,509652.0,0.0
+Region V (Bicol),Masbate,2022-06,award_date,12,12,8,4,19756869.6,21173124.4
+Region V (Bicol),Masbate,2022-07,bid_published_date,1,1,1,0,800000.0,0.0
+Region V (Bicol),Masbate,2022-08,award_date,7,7,7,0,19915704.0,19771774.4
+Region V (Bicol),Masbate,2022-08,bid_published_date,5,1,3,2,2095150.0,0.0
+Region V (Bicol),Masbate,2022-09,award_date,1,1,0,1,75000.0,74629.0
+Region V (Bicol),Masbate,2022-09,bid_published_date,2,1,0,2,1597906.59,0.0
+Region V (Bicol),Masbate,2022-10,award_date,7,7,3,4,4392532.0,4336930.0
+Region V (Bicol),Masbate,2022-11,award_date,15,15,6,9,33126036.5,32656062.5
+Region V (Bicol),Masbate,2022-12,award_date,11,11,5,6,77467295.0,76838744.0
+Region V (Bicol),Masbate,2022-12,bid_published_date,1,1,0,1,144600.0,0.0
+Region V (Bicol),Masbate,2023-01,bid_published_date,2,1,0,2,672500.0,0.0
+Region V (Bicol),Masbate,2023-02,award_date,5,5,5,0,32451605.0,32133595.0
+Region V (Bicol),Masbate,2023-03,award_date,4,4,3,1,9179745.0,9087562.0
+Region V (Bicol),Masbate,2023-03,bid_published_date,1,1,1,0,53140.0,0.0
+Region V (Bicol),Masbate,2023-04,bid_published_date,1,1,1,0,1000000.0,0.0
+Region V (Bicol),Masbate,2023-05,award_date,2,2,1,1,7196445.0,7136222.0
+Region V (Bicol),Masbate,2023-05,bid_published_date,2,1,2,0,1450000.0,0.0
+Region V (Bicol),Masbate,2023-06,award_date,10,10,7,3,14438666.79,14324349.5
+Region V (Bicol),Masbate,2023-06,bid_published_date,1,1,1,0,100000.0,0.0
+Region V (Bicol),Masbate,2023-07,award_date,5,5,3,2,11382725.0,11206635.0
+Region V (Bicol),Masbate,2023-08,award_date,9,9,4,5,23892435.0,23650534.0
+Region V (Bicol),Masbate,2023-09,award_date,1,1,1,0,400000.0,395700.0
+Region V (Bicol),Masbate,2023-09,bid_published_date,4,1,3,1,320000.0,0.0
+Region V (Bicol),Masbate,2023-10,award_date,6,6,4,2,8001210.0,7920745.0
+Region V (Bicol),Masbate,2023-10,bid_published_date,25,1,1,24,250000.0,0.0
+Region V (Bicol),Masbate,2023-11,award_date,7,7,2,5,12943287.0,12818960.0
+Region V (Bicol),Masbate,2023-12,award_date,4,4,3,1,21338300.0,13973800.0
+Region V (Bicol),Masbate,2023-12,bid_published_date,19,1,0,19,91703.0,0.0
+Region V (Bicol),Masbate,2024-01,bid_published_date,2,1,1,1,117500.0,0.0
+Region V (Bicol),Masbate,2024-02,award_date,4,4,3,1,10108475.0,10025599.0
+Region V (Bicol),Masbate,2024-03,award_date,1,1,1,0,400000.0,399600.0
+Region V (Bicol),Masbate,2024-04,award_date,5,5,4,1,14102187.68,13860276.0
+Region V (Bicol),Masbate,2024-04,bid_published_date,2,1,0,2,187500.0,0.0
+Region V (Bicol),Masbate,2024-05,award_date,5,5,4,1,9319290.0,9166930.0
+Region V (Bicol),Masbate,2024-05,bid_published_date,18,1,0,18,86563.0,0.0
+Region V (Bicol),Masbate,2024-06,award_date,7,7,6,1,4463806.0,4180899.0
+Region V (Bicol),Masbate,2024-07,award_date,3,3,3,0,1052000.0,1047390.0
+Region V (Bicol),Masbate,2024-07,bid_published_date,5,1,1,4,207000.0,0.0
+Region V (Bicol),Masbate,2024-08,award_date,10,10,7,3,19768365.0,19567070.0
+Region V (Bicol),Masbate,2024-08,bid_published_date,1,1,1,0,1312000.0,0.0
+Region V (Bicol),Masbate,2024-09,award_date,3,3,1,2,1943600.0,1845108.7
+Region V (Bicol),Masbate,2024-09,bid_published_date,90,1,4,86,4334705.0,0.0
+Region V (Bicol),Masbate,2024-10,award_date,3,3,1,2,4085600.0,4065540.0
+Region V (Bicol),Masbate,2024-10,bid_published_date,6,1,3,3,1488200.0,0.0
+Region V (Bicol),Masbate,2024-11,award_date,11,11,8,3,72645749.0,72447512.1
+Region V (Bicol),Masbate,2024-11,bid_published_date,4,1,2,2,3203623.0,0.0
+Region V (Bicol),Masbate,2024-12,award_date,11,11,7,4,153013716.0,152431268.95
+Region V (Bicol),Masbate,2024-12,bid_published_date,1,1,1,0,150000.0,0.0
+Region V (Bicol),Masbate,2025-01,bid_published_date,2,1,2,0,6523512.0,0.0
+Region V (Bicol),Masbate,2025-02,award_date,7,7,3,4,677357.0,402785.0
+Region V (Bicol),Masbate,2025-02,bid_published_date,6,1,5,1,4862033.0,0.0
+Region V (Bicol),Masbate,2025-03,award_date,8,8,5,3,27920507.5,27811316.05
+Region V (Bicol),Masbate,2025-03,bid_published_date,2,1,1,1,1280000.0,0.0
+Region V (Bicol),Masbate,2025-04,award_date,7,7,4,3,19853792.21,19841022.21
+Region V (Bicol),Masbate,2025-04,bid_published_date,1,1,0,1,300000.0,0.0
+Region V (Bicol),Masbate,2025-05,award_date,1,1,0,1,51856.0,41999.95
+Region V (Bicol),Masbate,2025-06,award_date,2,2,1,1,350000.0,345629.0
+Region V (Bicol),Masbate,2025-06,bid_published_date,37,1,0,37,188975.0,0.0
+Region V (Bicol),Masbate,2025-07,award_date,2,2,0,2,748000.0,744724.0
+Region V (Bicol),Masbate,2025-07,bid_published_date,15,1,15,0,5555.66,0.0
+Region V (Bicol),Masbate,2025-08,award_date,9,9,9,0,18010389.35,18006368.83
+Region V (Bicol),Masbate,2025-08,bid_published_date,7,1,7,0,1635554.5,0.0
+Region V (Bicol),Masbate,2025-09,award_date,2,2,1,1,7885503.0,7771903.2
+Region V (Bicol),Masbate,2025-09,bid_published_date,6,1,5,1,3287539.0,0.0
+Region V (Bicol),Masbate,2025-10,bid_published_date,8,1,5,3,0.0,0.0
+Region V (Bicol),Masbate,2025-11,bid_published_date,5,1,3,2,0.0,0.0
+Region V (Bicol),Masbate,2026-01,bid_published_date,3,1,0,3,2872811.87,0.0
+Region V (Bicol),Masbate,2026-02,bid_published_date,76,1,0,76,700360.0,0.0
+Region V (Bicol),Masbate,2026-03,bid_published_date,5,1,4,1,12440392.7,0.0
+Region V (Bicol),Masbate,2026-04,bid_published_date,13,1,8,5,3776652.0,0.0
+Region V (Bicol),Masbate,2026-05,bid_published_date,2,1,0,2,2452257.0,0.0
+Region V (Bicol),Masbate,2026-06,bid_published_date,3,1,2,1,5850000.0,0.0
+Region V (Bicol),Masbate,2026-07,bid_published_date,13,1,5,8,32970418.09,0.0
+Region V (Bicol),Masbate,2026-08,bid_published_date,1,1,0,1,125000.0,0.0
+Region V (Bicol),Masbate,2026-09,bid_published_date,3,1,1,2,1299722.5,0.0
+Region V (Bicol),Sorsogon,2022-02,award_date,11,8,9,2,912491.0,1227903.0
+Region V (Bicol),Sorsogon,2022-02,bid_published_date,1,1,0,1,79200.0,0.0
+Region V (Bicol),Sorsogon,2022-03,award_date,33,30,19,14,32970353.1,31585965.06
+Region V (Bicol),Sorsogon,2022-04,award_date,12,12,4,8,8361319.25,8221431.5
+Region V (Bicol),Sorsogon,2022-05,award_date,9,9,0,9,10449328.0,10348847.0
+Region V (Bicol),Sorsogon,2022-05,bid_published_date,2,1,1,1,367270.0,0.0
+Region V (Bicol),Sorsogon,2022-06,award_date,17,17,4,13,9825022.52,9231300.3
+Region V (Bicol),Sorsogon,2022-06,bid_published_date,5,1,2,3,1420880.0,0.0
+Region V (Bicol),Sorsogon,2022-07,award_date,8,7,4,4,1808528.0,4174577.95
+Region V (Bicol),Sorsogon,2022-08,award_date,10,10,2,8,6793550.0,5951483.0
+Region V (Bicol),Sorsogon,2022-08,bid_published_date,1,1,1,0,50000.0,0.0
+Region V (Bicol),Sorsogon,2022-09,award_date,26,24,9,17,15818059.87,15485289.05
+Region V (Bicol),Sorsogon,2022-09,bid_published_date,1,1,0,1,240950.0,0.0
+Region V (Bicol),Sorsogon,2022-10,award_date,17,17,9,8,22562699.11,21963830.13
+Region V (Bicol),Sorsogon,2022-11,award_date,25,25,12,13,44883151.05,42134305.97
+Region V (Bicol),Sorsogon,2022-11,bid_published_date,1,1,0,1,73728.68,0.0
+Region V (Bicol),Sorsogon,2022-12,award_date,57,50,27,30,72462638.42,72940287.23
+Region V (Bicol),Sorsogon,2022-12,bid_published_date,3,1,3,0,12762696.08,0.0
+Region V (Bicol),Sorsogon,2023-01,award_date,6,6,0,6,8833311.0,8650258.0
+Region V (Bicol),Sorsogon,2023-02,award_date,4,4,2,2,7194479.81,6919810.0
+Region V (Bicol),Sorsogon,2023-03,award_date,9,9,6,3,1794711.0,1699442.95
+Region V (Bicol),Sorsogon,2023-03,bid_published_date,1,1,1,0,89294.0,0.0
+Region V (Bicol),Sorsogon,2023-04,award_date,8,8,3,5,9231041.32,8887282.2
+Region V (Bicol),Sorsogon,2023-04,bid_published_date,1,1,1,0,203257.0,0.0
+Region V (Bicol),Sorsogon,2023-05,award_date,22,22,10,12,19552975.58,18676014.92
+Region V (Bicol),Sorsogon,2023-05,bid_published_date,1,1,1,0,203257.0,0.0
+Region V (Bicol),Sorsogon,2023-06,award_date,23,23,12,11,139380205.57,136806801.3
+Region V (Bicol),Sorsogon,2023-06,bid_published_date,3,1,1,2,683257.0,0.0
+Region V (Bicol),Sorsogon,2023-07,award_date,11,11,6,5,23596585.05,22452374.99
+Region V (Bicol),Sorsogon,2023-08,award_date,14,14,6,8,10508517.4,10372020.5
+Region V (Bicol),Sorsogon,2023-08,bid_published_date,4,1,2,2,26289935.6,0.0
+Region V (Bicol),Sorsogon,2023-09,award_date,14,14,6,8,10432351.72,9931232.1
+Region V (Bicol),Sorsogon,2023-09,bid_published_date,1,1,0,1,75041.2,0.0
+Region V (Bicol),Sorsogon,2023-10,award_date,11,11,6,5,25010969.0,18613469.58
+Region V (Bicol),Sorsogon,2023-10,bid_published_date,4,1,3,1,4493287.92,0.0
+Region V (Bicol),Sorsogon,2023-11,award_date,26,26,11,15,65091530.19,58529430.99
+Region V (Bicol),Sorsogon,2023-11,bid_published_date,19,1,12,7,55786627.07,0.0
+Region V (Bicol),Sorsogon,2023-12,award_date,15,15,8,7,20662834.6,19914443.81
+Region V (Bicol),Sorsogon,2024-01,award_date,7,7,3,4,14582561.05,14459565.46
+Region V (Bicol),Sorsogon,2024-01,bid_published_date,4,1,3,1,48555409.73,0.0
+Region V (Bicol),Sorsogon,2024-02,award_date,7,7,3,4,16449098.75,12126613.7
+Region V (Bicol),Sorsogon,2024-03,award_date,13,13,7,6,8837110.32,8242940.45
+Region V (Bicol),Sorsogon,2024-03,bid_published_date,1,1,1,0,840000.0,0.0
+Region V (Bicol),Sorsogon,2024-04,award_date,17,17,10,7,9340500.95,9118758.91
+Region V (Bicol),Sorsogon,2024-04,bid_published_date,1,1,0,1,240000.0,0.0
+Region V (Bicol),Sorsogon,2024-05,award_date,11,11,5,6,9105018.0,8991061.05
+Region V (Bicol),Sorsogon,2024-05,bid_published_date,1,1,0,1,75000.0,0.0
+Region V (Bicol),Sorsogon,2024-06,award_date,26,26,13,13,25571732.97,24922226.61
+Region V (Bicol),Sorsogon,2024-06,bid_published_date,1,1,0,1,414000.0,0.0
+Region V (Bicol),Sorsogon,2024-07,award_date,16,16,5,11,8625296.5,8442437.22
+Region V (Bicol),Sorsogon,2024-07,bid_published_date,6,1,3,3,1405842.65,0.0
+Region V (Bicol),Sorsogon,2024-08,award_date,20,20,8,12,43412314.09,43266757.8
+Region V (Bicol),Sorsogon,2024-09,award_date,29,29,12,17,44029054.1,43710721.29
+Region V (Bicol),Sorsogon,2024-09,bid_published_date,1,1,1,0,318216.0,0.0
+Region V (Bicol),Sorsogon,2024-10,award_date,20,20,16,4,15179943.35,15086631.0
+Region V (Bicol),Sorsogon,2024-10,bid_published_date,1,1,0,1,340875.0,0.0
+Region V (Bicol),Sorsogon,2024-11,award_date,19,19,10,9,14577213.0,14696965.08
+Region V (Bicol),Sorsogon,2024-11,bid_published_date,5,1,0,5,2983668.0,0.0
+Region V (Bicol),Sorsogon,2024-12,award_date,32,32,17,15,102997722.03,102504562.99
+Region V (Bicol),Sorsogon,2024-12,bid_published_date,5,1,3,2,26246822.72,0.0
+Region V (Bicol),Sorsogon,2025-01,award_date,4,4,0,4,1918859.33,1835295.25
+Region V (Bicol),Sorsogon,2025-01,bid_published_date,1,1,1,0,74526.25,0.0
+Region V (Bicol),Sorsogon,2025-02,award_date,19,19,9,10,12570750.12,12206665.8
+Region V (Bicol),Sorsogon,2025-02,bid_published_date,4,1,1,3,1745581.0,0.0
+Region V (Bicol),Sorsogon,2025-03,award_date,31,31,15,16,92843670.79,92162104.62
+Region V (Bicol),Sorsogon,2025-03,bid_published_date,1,1,0,1,82450.0,0.0
+Region V (Bicol),Sorsogon,2025-04,award_date,9,9,4,5,56409698.77,56289240.9
+Region V (Bicol),Sorsogon,2025-04,bid_published_date,1,1,1,0,24738.0,0.0
+Region V (Bicol),Sorsogon,2025-05,award_date,14,14,6,8,8274452.55,8075044.24
+Region V (Bicol),Sorsogon,2025-06,award_date,12,12,4,8,44305625.12,44157485.81
+Region V (Bicol),Sorsogon,2025-06,bid_published_date,1,1,0,1,12874783.0,0.0
+Region V (Bicol),Sorsogon,2025-07,award_date,15,15,9,6,61472260.46,59943118.86
+Region V (Bicol),Sorsogon,2025-07,bid_published_date,2,1,2,0,129497.75,0.0
+Region V (Bicol),Sorsogon,2025-08,award_date,11,11,5,6,11665147.32,11653991.92
+Region V (Bicol),Sorsogon,2025-09,award_date,3,3,2,1,1102223.6,1097469.15
+Region V (Bicol),Sorsogon,2025-09,bid_published_date,1,1,0,1,306000.0,0.0
+Region V (Bicol),Sorsogon,2025-10,bid_published_date,14,1,6,8,0.0,0.0
+Region V (Bicol),Sorsogon,2025-11,award_date,1,1,1,0,57200.0,56815.0
+Region V (Bicol),Sorsogon,2025-11,bid_published_date,12,2,8,4,0.0,0.0
+Region V (Bicol),Sorsogon,2025-12,bid_published_date,7,1,2,5,0.0,0.0
+Region V (Bicol),Sorsogon,2026-02,bid_published_date,7,1,3,4,27032725.3,0.0
+Region V (Bicol),Sorsogon,2026-03,bid_published_date,2,1,1,1,1055070.0,0.0
+Region V (Bicol),Sorsogon,2026-04,bid_published_date,4,1,2,2,2332263.8,0.0
+Region V (Bicol),Sorsogon,2026-05,bid_published_date,8,1,5,3,6438254.0,0.0
+Region V (Bicol),Sorsogon,2026-06,bid_published_date,3,1,1,2,3427298.3,0.0
+Region V (Bicol),Sorsogon,2026-07,bid_published_date,12,1,5,7,8987426.45,0.0
+Region V (Bicol),Sorsogon,2026-08,bid_published_date,2,1,1,1,532118.0,0.0
+Region V (Bicol),Sorsogon,2026-09,award_date,1,1,0,1,914400.0,908705.0
+Region V (Bicol),Sorsogon,2026-09,bid_published_date,4,1,2,2,54428691.44,0.0

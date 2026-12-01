@@ -8,7 +8,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint app components hooks lib services proxy.ts next.config.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:public-assets": "node scripts/check-public-assets.cjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

@@ -19,12 +19,15 @@ export function intakeConfig(): IntakeConfig {
   const env = process.env
   if (env.DATABRICKS_INGESTION_ENABLED !== 'true') throw new IntakeError('Controlled CSV intake is not enabled. Ask the administrator to complete the ingestion setup.', 503, 'INGESTION_NOT_CONFIGURED')
   const host = env.DATABRICKS_HOST?.trim() ?? ''
-  const token = env.DATABRICKS_INGESTION_TOKEN?.trim() || env.DATABRICKS_TOKEN?.trim() || ''
+  const token = env.DATABRICKS_INGESTION_TOKEN?.trim() ?? ''
+  if (!token || token === env.DATABRICKS_TOKEN?.trim()) {
+    throw new IntakeError('Configure a dedicated server credential for controlled ingestion.', 503, 'INGESTION_NOT_CONFIGURED')
+  }
   const volume = env.DATABRICKS_INGESTION_VOLUME?.trim() ?? ''
   const jobId = Number(env.DATABRICKS_INGESTION_JOB_ID)
   let url: URL
   try { url = new URL(host.startsWith('https://') ? host : `https://${host}`) } catch { throw new IntakeError('Invalid ingestion workspace configuration.', 503, 'INGESTION_NOT_CONFIGURED') }
-  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash || !token || !/^\/Volumes\/[A-Za-z_]\w*\/[A-Za-z_]\w*\/[A-Za-z_]\w*$/.test(volume) || !Number.isSafeInteger(jobId) || jobId <= 0) {
+  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash || !/^\/Volumes\/[A-Za-z_]\w*\/[A-Za-z_]\w*\/[A-Za-z_]\w*$/.test(volume) || !Number.isSafeInteger(jobId) || jobId <= 0) {
     throw new IntakeError('Complete the server-only ingestion workspace, volume and job configuration.', 503, 'INGESTION_NOT_CONFIGURED')
   }
   return { host: url.origin, token, volume, jobId, ...(env.DATABRICKS_INGESTION_CLIENT_EXPORTS === 'true' && { clientExports: true }) }

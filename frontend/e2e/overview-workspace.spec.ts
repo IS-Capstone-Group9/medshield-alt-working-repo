@@ -39,14 +39,14 @@ test('Overview 3-tab workspace switches cleanly and falls back to Classic view o
   await expect(overview).toHaveAttribute('data-overview-tab', 'summary')
 
   const tabs = page.locator('#page-overview .overview-task-tabs button[role="tab"]')
-  await expect(tabs).toHaveText(['Executive Summary', 'Sales Patterns & Calendar', 'Planning Brief'])
+  await expect(tabs).toHaveText(['Executive Summary', 'Business Answers', 'Sales Patterns & Calendar', 'Planning Brief'])
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#ovmKpis')).toBeVisible()
   await expect(page.locator('#ovmPerformance')).toBeVisible()
   await expect(page.locator('#ovmHistory')).toBeHidden()
 
-  // Switch to Tab 2: Sales Patterns & Calendar
-  await tabs.nth(1).click()
+  // Switch to Sales Patterns & Calendar (Business Answers is tab 2)
+  await tabs.nth(2).click()
   await expect(overview).toHaveAttribute('data-overview-tab', 'patterns')
   await expect(page.locator('#ovmKpis')).toBeHidden()
   await expect(page.locator('#ovmHistory')).toBeVisible()

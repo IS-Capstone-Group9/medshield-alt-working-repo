@@ -7481,7 +7481,7 @@ body.nav-hidden .sidebar-backdrop {
 
 #page-overview .overview-task-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-column: 1 / -1;
 }
 
@@ -8375,6 +8375,28 @@ body.nav-hidden .sidebar-backdrop {
 
 #page-overview[data-overview-workspace="tabbed"][data-overview-tab="patterns"] #msOverview .ms-charts-row {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Tab: Business Answers (docs/INSIGHT_CARDS.md). Only the answer cards show; other tabs hide them. */
+#page-overview[data-overview-workspace="tabbed"] #overviewAnswersPanel {
+  order: -1;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* The Overview hides most disclosures; answer cards keep their own Details ▸ audit table. */
+#page-overview #overviewAnswersPanel .ia-foot > details,
+#page-overview #overviewAnswersPanel details.ia-model {
+  display: block !important;
+}
+
+#page-overview[data-overview-workspace="tabbed"]:not([data-overview-tab="answers"]) #overviewAnswersPanel,
+#page-overview:not([data-overview-workspace="tabbed"]) #overviewAnswersPanel {
+  display: none !important;
+}
+
+#page-overview[data-overview-workspace="tabbed"][data-overview-tab="answers"] > :not(.overview-task-tabs):not(#overviewAnswersPanel):not(.overview-layout-switch):not(#overviewPageHeader) {
+  display: none !important;
 }
 
 /* Tab 3: Planning Brief */

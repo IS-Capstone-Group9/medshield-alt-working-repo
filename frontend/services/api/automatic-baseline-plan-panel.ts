@@ -7,7 +7,7 @@ import { monthLabel } from './panel-kit'
  *  - /api/sales/quarterly-range (routine sales baseline range)
  *  - /api/sales/receipt-forecast (next-quarter routine delivery workload & drift bias)
  *  - /api/sales/prescriptive-policy?lead_days=14 (sales_led_family_policy_v2 + G05 crosswalk)
- *  - /api/sales/readiness (Government large-order monthly P10–P90 cash/stock readiness)
+ *  - /api/sales/readiness (Government large-order monthly P10–P90 net-sales exposure)
  * Strictly candidate planning context; fails closed on required source outage; authorizes no purchase.
  */
 
@@ -70,7 +70,7 @@ interface ReadinessPayload {
 const QUARTER_LABELS = ['Jan – Mar', 'Apr – Jun', 'Jul – Sep', 'Oct – Dec']
 const qLabel = (q: string) => `${QUARTER_LABELS[Number(q.slice(-1)) - 1] ?? q} ${q.slice(0, 4)}`
 const fmtM = (v: number) => `₱${(v / 1e6).toFixed(1)}M`
-const fmtExact = (v: number) => `₱${Math.round(v).toLocaleString('en-PH')}`
+const fmtExact = (v: number) => `₱${v.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const csvCell = (value: string | number) => {
   const s = String(value)
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
@@ -137,7 +137,7 @@ export function installAutomaticBaselinePlan(root: HTMLElement) {
       <dl class="abp-cols" id="abpCols" hidden>
         <div class="abp-col"><dt>1. Routine Demand &amp; Workload (SO3)</dt><dd id="abpDemand">–</dd></div>
         <div class="abp-col"><dt>2. A-Class Family Stock Target (SO4 v2)</dt><dd id="abpStock">–</dd></div>
-        <div class="abp-col"><dt>3. Government Large-Order Reserve</dt><dd id="abpReserve">–</dd></div>
+        <div class="abp-col"><dt>3. Government Large-Order Sales Exposure</dt><dd id="abpReserve">–</dd></div>
       </dl>
       <div class="abp-foot" id="abpFoot" hidden>
         <p class="abp-tip" id="abpSummary"></p>
@@ -197,14 +197,15 @@ export function installAutomaticBaselinePlan(root: HTMLElement) {
 
     // Column 2: A-Class Family Stock Target (v2)
     const t = pol.totals
-    const costText = t.order_up_to_cost_php !== null
-      ? `Est. TP cost: ${fmtM(t.order_up_to_cost_php)} (${t.cost_covered_families}/${t.families} families)`
-      : `TP cost unavailable for some families`
+    const routineCost = t.order_up_to_cost_php
+    const costText = routineCost !== null
+      ? `Estimated acquisition cost ${fmtM(routineCost)} (${t.cost_covered_families}/${t.families} families)`
+      : 'Estimated acquisition cost unavailable'
     const hasMatchedReplay = (pol.validation_crosswalk?.transferable_claims?.length ?? 0) > 0
     const savingPct = pol.backtest.uniform_rule ? Math.round(pol.backtest.uniform_rule.stock_saving * 100) : null
     q('abpStock').replaceChildren(
-      span('abp-hero', fmtM(t.order_up_to_php)),
-      span('abp-sub', `${t.families} A-class families (safety buffer ${fmtM(t.safety_stock_php)}, ${pol.lead_days}d lead) · ${costText}`),
+      span('abp-hero', costText),
+      span('abp-sub', `Stock target at sales value ${fmtM(t.order_up_to_php)} for ${t.families} A-class families · Safety buffer ${fmtM(t.safety_stock_php)} · ${pol.lead_days}d assumed lead · Sales through ${monthLabel(pol.origin_period)}`),
       span(
         'abp-proof',
         hasMatchedReplay
@@ -217,27 +218,20 @@ export function installAutomaticBaselinePlan(root: HTMLElement) {
     if (rd) {
       const gr = rd.government_range
       q('abpReserve').replaceChildren(
-        span('abp-hero', `Up to ${fmtM(gr.p90_php)}`),
-        span('abp-sub', `Monthly Government P10–P90 (${fmtM(gr.p10_php)} – ${fmtM(gr.p90_php)}) for ${monthLabel(gr.for_period)}`),
-        span('abp-proof abp-proof--muted', `Seen in ${gr.months_with_large_order} of ${gr.window_months} past months · keep separate from routine stock`),
+        span('abp-hero', `${fmtM(gr.p10_php)} – ${fmtM(gr.p90_php)}`),
+        span('abp-sub', `Historical monthly Government large-order net sales · P10–P90 reference for ${monthLabel(gr.for_period)}`),
+        span('abp-proof abp-proof--muted', `Large orders in ${gr.months_with_large_order} of ${gr.window_months} historical months`),
       )
     } else {
       q('abpReserve').replaceChildren(
         span('abp-hero', 'Unavailable'),
-        span('abp-sub', 'Government large-order readiness range could not be loaded.'),
-        span('abp-proof abp-proof--muted', 'Keep large orders separate from routine stock buffers.'),
+        span('abp-sub', 'Historical Government large-order sales exposure could not be loaded.'),
       )
     }
 
-    // Combined envelope synthesis
-    const routineCost = t.order_up_to_cost_php
-    const reserveP90 = rd?.government_range.p90_php ?? null
-    const envelope = routineCost !== null && reserveP90 !== null
-      ? `Combined planning envelope: ${fmtM(routineCost)} routine A-class TP stock + up to ${fmtM(reserveP90)} separate monthly Government readiness reserve = ${fmtM(routineCost + reserveP90)} working-capital reference.`
-      : `Routine A-class stock target is ${fmtM(t.order_up_to_php)} sales value (${t.families} families at ${pol.lead_days}-day assumed lead time), paired with ${Math.round(rq.forecast)} expected routine receipts.`
-    q('abpSummary').innerHTML = `<strong>Baseline plan (no manual input required):</strong> ${envelope}`
+    q('abpSummary').textContent = 'Use the stock cost estimate for planning stock investment. Use the monthly sales exposure range to review readiness for large orders.'
 
-    q('abpMethodText').textContent = `Generated automatically from Gold sales through ${monthLabel(qr.latest_period)} (policy ${pol.policy_version}, origin ${pol.origin_period}, mapping ${pol.mapping.sha256.slice(0, 8)}…). Routine sales and receipt forecasts use mean_6 / mean_2 (Decisions 017, 031, 032); family stock levels use error-quantile safety stock at assumed ${pol.lead_days}-day lead time (Decision 019); Government large orders stay isolated in the readiness reserve. Planning reference only — not an approved forecast or purchase order (Decision 041).`
+    q('abpMethodText').textContent = `Generated from Gold sales through ${monthLabel(qr.latest_period)}. Routine sales and receipts use mean_6 and mean_2 (Decisions 017, 031, 032). Policy ${pol.policy_version} uses error-quantile safety stock at an assumed ${pol.lead_days}-day lead time (Decision 019), with mapping ${pol.mapping.sha256.slice(0, 8)}…. Candidate planning figures (Decision 041).`
 
     csvRows = [
       ['provenance', 'quarter', n.quarter],
@@ -253,11 +247,15 @@ export function installAutomaticBaselinePlan(root: HTMLElement) {
       ['routine_demand_so3', 'routine_receipts_high', rq.high.toFixed(1)],
       ['stock_policy_so4', 'a_class_families', String(t.families)],
       ['stock_policy_so4', 'assumed_lead_days', String(pol.lead_days)],
+      ['stock_policy_so4', 'policy_origin_period', pol.origin_period],
       ['stock_policy_so4', 'order_up_to_sales_php', fmtExact(t.order_up_to_php)],
       ['stock_policy_so4', 'safety_stock_sales_php', fmtExact(t.safety_stock_php)],
       ['stock_policy_so4', 'order_up_to_tp_cost_php', routineCost !== null ? fmtExact(routineCost) : 'unavailable'],
-      ['large_order_reserve', 'government_p10_php', rd ? fmtExact(rd.government_range.p10_php) : 'unavailable'],
-      ['large_order_reserve', 'government_p90_php', rd ? fmtExact(rd.government_range.p90_php) : 'unavailable'],
+      ['stock_policy_so4', 'cost_covered_families', String(t.cost_covered_families)],
+      ['large_order_sales_exposure', 'monthly_reference_period', rd?.government_range.for_period ?? 'unavailable'],
+      ['large_order_sales_exposure', 'historical_window_months', rd ? String(rd.government_range.window_months) : 'unavailable'],
+      ['large_order_sales_exposure', 'government_monthly_net_sales_p10_php', rd ? fmtExact(rd.government_range.p10_php) : 'unavailable'],
+      ['large_order_sales_exposure', 'government_monthly_net_sales_p90_php', rd ? fmtExact(rd.government_range.p90_php) : 'unavailable'],
     ]
 
     exportBtn.disabled = false

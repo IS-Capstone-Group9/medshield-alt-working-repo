@@ -1,0 +1,7 @@
+disease,provinces_covered,test_window,province_months_scored,total_actual_cases_test,wape_mean3_pct,wape_calendar_mean_pct,wape_same_month_last_year_pct,lowest_error_baseline
+Dengue,16,2024-01 to 2026-09 (33 months),528,150980,48.8,52.4,77,3-month rolling mean
+Leptospirosis,16,2024-01 to 2026-09 (33 months),528,4185,95,70.5,66.8,Same-month last year
+Typhoid Fever,16,2024-01 to 2026-09 (33 months),528,7727,45.2,74.3,76.8,3-month rolling mean
+Influenza-like Illness,16,2024-01 to 2026-09 (33 months),528,79732,57.6,60.2,70.3,3-month rolling mean
+Acute Bloody Diarrhea,16,2024-01 to 2026-09 (33 months),528,2706,52.6,68.9,79.9,3-month rolling mean
+Rabies,16,2024-01 to 2026-09 (33 months),528,199,112.9,117.3,134.2,3-month rolling mean

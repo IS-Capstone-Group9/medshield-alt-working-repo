@@ -82,6 +82,8 @@ jobs:
       - run: npm run lint
       - name: Build and typecheck Next.js
         run: npm run build
+      - name: Check the built public assets
+        run: npm run check:public-assets
 
   python:
     name: Python offline regression tests

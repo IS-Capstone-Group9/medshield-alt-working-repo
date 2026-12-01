@@ -1,0 +1,25 @@
+# Sales Forecasts — Past accuracy UI/UX mockup — 27 November 2026
+
+- **Timestamp:** 2026-11-27 16:48 Asia/Manila
+- **Summary status:** recorded
+- **Request / workstream:** Redesign `Sales Forecasts → Past accuracy` for a clean, modern 2026 enterprise look aligned with other MedShield views, reducing wordiness while clearly explaining what is being predicted and what each error metric means to a nontechnical user; produce a mockup image first for approval before any code edits. Workstream: `Graphs/dashboard`.
+- **Owner & supporting guidance:** Frontend Engineer (primary) with BI Specialist presentation guidance.
+- **Skills & rules applied:** `.skills/frontend-standards.md`, `.skills/analytics-frameworks.md`, `.agents/rules/ux-ui-design-rules.md`, `.agents/frontend-engineer.md`, `.agents/bi-specialist.md`, `docs/BUSINESS_DEFINITIONS.md`, `docs/CURRENT_STATE.md`, `docs/PROJECT_MEMORY.md`.
+- **Outcome:** Mockup preview delivered; no application source code, backend API, model, or publication gate changed.
+- **Deliverables:**
+  - `outputs/past_accuracy_mockup_20261127/past-accuracy-redesign-v2.png` (compact v2 revision after user feedback)
+  - `outputs/past_accuracy_mockup_20261127/past-accuracy-preview-v2.html`
+  - `outputs/past_accuracy_mockup_20261127/render-v2.cjs`
+  - `outputs/past_accuracy_mockup_20261127/past-accuracy-redesign-mockup.png` (initial v1)
+  - `outputs/past_accuracy_mockup_20261127/past-accuracy-preview.html`
+  - `outputs/past_accuracy_mockup_20261127/render.cjs`
+  - `outputs/past_accuracy_mockup_20261127/TURN_RECORD.md`
+- **v2 revision (2026-11-27 16:54 Asia/Manila):** User noted v1 was too wordy and requested a straight-to-the-point, compact layout. v2 removes the extra white header card, 3-column explainer banner, 3-bullet "How to read" box, and duplicate KPI row in Card 2 (~63% fewer words, ~43% shorter page height), keeping 1-line predictive context, crisp 4–6 word error meanings on each KPI, Predicted vs. Actual bars, and a single horizontal Day-20 comparison + Sep 2026 visual replay. Rendered cleanly in headless Chromium (zero page errors) and visually inspected; app code remains untouched pending user approval.
+- **Analytical & design alignment:**
+  - Reuses the MedShield shell, Inter typography, cool slate canvas, pure white cards, segmented task tabs (`Outlook` / `Past accuracy` / `Research`), and restrained semantic accents.
+  - Adds a compact 3-item predictive explainer strip (What is predicted: Monthly net sales (₱); Reference method: 6-month sales average, past sales only with no disease/weather inputs per Decision 017; How we test it: Past forecasts vs. actuals).
+  - Translates WAPE (`45.6%` → "About ₱46 off per ₱100 of sales"), MAE (`₱10.21M` / exact `₱10,206,150`), and Bias (`−₱10.21M` / "Guessed below actual all 3 months") into plain English alongside a Predicted vs. Actual bar chart (illustrative Jul–Sep 2026 split mathematically reconciling to the screenshot totals `45.6%` WAPE, `₱10.21M` MAE, `−₱10.21M` bias, and Sep actual `₱26.05M`) and a 3-point reading box.
+  - Elevates Day-20 `View 12-month replay →`, normalizes the waiting-state KPI (`Waiting for Nov sales`), labels percentage-point improvements (`13.0 pts closer`, `6.7 pts closer`), adds direct value labels on the error bar chart, renders a proportional visual replay card for Sep 2026 (`₱29.89M` vs `₱26.05M`, `+₱3.84M`, `+15% high`), and tucks technical Gold/SHA provenance into a disclosure.
+  - Preserves `Historical candidate`, `mean_6` reference, and planning-only / non-procurement boundaries.
+- **Checks performed & limits:** Rendered via isolated headless Playwright Chromium (`1440px`, 2x DPR) with local `Inter-variable.ttf`, `ms_logo.png`, and `chart.umd.js`; zero browser page errors; visually inspected rendered PNG and fixed badge wrapping, orphan captions, and filter-bar alignment on pass 2. Mockup uses screenshot-aligned summary figures and an illustrative Jul–Sep monthly split for visual review only; no live Databricks query, app code edit, or test suite run was performed (mock-first turn). Local `:3000` and `:5000` services observed running and untouched.
+- **Next action & owner:** User reviews and approves (or requests adjustments to) the mockup; Frontend Engineer implements the approved design in `forecast-workspace.ts`, `forecast-validation-runtime.ts`, `month-end-estimate-panel.ts`, and `overrides.css` after approval.
