@@ -199,7 +199,10 @@ test('actual protected gateway HTTP boundaries with no configured warehouse', as
   })
   await t.test('seven missing-source routes return 503 JSON and no analytical fallback', async () => {
     for (const route of ['/summary', '/monthly?year=2035', '/sales/status', '/sales/heatmap', '/sales/sectors', '/sales/transactions', '/sales/summary']) {
-      const result = await request('/api' + route, tokens.viewer)
+      // The sales ledger is limited to coo/manager/analyst (admin passes); viewers are refused before any read.
+      const recordsOnly = route === '/sales/transactions'
+      if (recordsOnly) assert.equal((await request('/api' + route, tokens.viewer)).response.status, 403, route)
+      const result = await request('/api' + route, recordsOnly ? tokens.admin : tokens.viewer)
       assert.equal(result.response.status, 503, route)
       assert.equal(result.json().code, 'DATABRICKS_SOURCE_UNAVAILABLE', route)
       assert.equal(typeof result.json().error, 'string')
