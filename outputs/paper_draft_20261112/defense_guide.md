@@ -161,7 +161,7 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 - "Disease drives our sales." The data doesn't show that.
 - "Weather-driven forecast" or "the outlook predicts our sales." Say "disease-informed outlook of territory need".
 - "Rain improves the forecast." It precedes disease but added no forecast skill.
-- "Clinically validated doses." Say "checked against published guidelines, not clinically reviewed".
+- "Clinically validated doses." Say "checked against published guidelines; it is a planning aid, not clinical advice, so no clinical review is required (decision 071)".
 - "We improved accuracy by 42%." The correct figure is 31% (41.8% to 28.8% on the same months).
 
 ## Numbers to have ready
