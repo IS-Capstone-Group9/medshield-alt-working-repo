@@ -1,0 +1,67 @@
+{
+  "post_hoc": true,
+  "ingredients_with_demand": 192,
+  "annual_demand_at_cost_php": 21048869,
+  "cells": [
+    {
+      "holding_rate": 0.12,
+      "order_cost_php": 500,
+      "median_orders_per_year": 1.7,
+      "ingredients_ordering_monthly_or_more": 2,
+      "ingredients_ordering_quarterly_or_less": 157,
+      "total_orders_per_year": 481,
+      "avg_cycle_stock_php": 2003817,
+      "annual_order_plus_holding_php": 480916
+    },
+    {
+      "holding_rate": 0.12,
+      "order_cost_php": 2000,
+      "median_orders_per_year": 0.9,
+      "ingredients_ordering_monthly_or_more": 0,
+      "ingredients_ordering_quarterly_or_less": 185,
+      "total_orders_per_year": 240,
+      "avg_cycle_stock_php": 4007633,
+      "annual_order_plus_holding_php": 961832
+    },
+    {
+      "holding_rate": 0.12,
+      "order_cost_php": 5000,
+      "median_orders_per_year": 0.6,
+      "ingredients_ordering_monthly_or_more": 0,
+      "ingredients_ordering_quarterly_or_less": 190,
+      "total_orders_per_year": 152,
+      "avg_cycle_stock_php": 6336625,
+      "annual_order_plus_holding_php": 1520790
+    },
+    {
+      "holding_rate": 0.15,
+      "order_cost_php": 500,
+      "median_orders_per_year": 1.9,
+      "ingredients_ordering_monthly_or_more": 3,
+      "ingredients_ordering_quarterly_or_less": 152,
+      "total_orders_per_year": 538,
+      "avg_cycle_stock_php": 1792268,
+      "annual_order_plus_holding_php": 537680
+    },
+    {
+      "holding_rate": 0.15,
+      "order_cost_php": 2000,
+      "median_orders_per_year": 1.0,
+      "ingredients_ordering_monthly_or_more": 0,
+      "ingredients_ordering_quarterly_or_less": 183,
+      "total_orders_per_year": 269,
+      "avg_cycle_stock_php": 3584536,
+      "annual_order_plus_holding_php": 1075361
+    },
+    {
+      "holding_rate": 0.15,
+      "order_cost_php": 5000,
+      "median_orders_per_year": 0.6,
+      "ingredients_ordering_monthly_or_more": 0,
+      "ingredients_ordering_quarterly_or_less": 190,
+      "total_orders_per_year": 170,
+      "avg_cycle_stock_php": 5667650,
+      "annual_order_plus_holding_php": 1700295
+    }
+  ]
+}

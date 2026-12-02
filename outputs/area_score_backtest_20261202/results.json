@@ -1,0 +1,116 @@
+{
+  "post_hoc": true,
+  "areas": 13,
+  "years": [
+    {
+      "target": 2020,
+      "n": 13,
+      "area_score_60_40": {
+        "spearman": 0.713,
+        "top5_hits": 4
+      },
+      "scale_only": {
+        "spearman": 0.713,
+        "top5_hits": 4
+      },
+      "last_year_net": {
+        "spearman": 0.747,
+        "top5_hits": 4
+      }
+    },
+    {
+      "target": 2021,
+      "n": 11,
+      "area_score_60_40": {
+        "spearman": 0.864,
+        "top5_hits": 4
+      },
+      "scale_only": {
+        "spearman": 0.882,
+        "top5_hits": 4
+      },
+      "last_year_net": {
+        "spearman": 0.7,
+        "top5_hits": 4
+      }
+    },
+    {
+      "target": 2022,
+      "n": 11,
+      "area_score_60_40": {
+        "spearman": 0.709,
+        "top5_hits": 4
+      },
+      "scale_only": {
+        "spearman": 0.709,
+        "top5_hits": 4
+      },
+      "last_year_net": {
+        "spearman": 0.709,
+        "top5_hits": 3
+      }
+    },
+    {
+      "target": 2023,
+      "n": 11,
+      "area_score_60_40": {
+        "spearman": 0.973,
+        "top5_hits": 5
+      },
+      "scale_only": {
+        "spearman": 0.973,
+        "top5_hits": 5
+      },
+      "last_year_net": {
+        "spearman": 0.964,
+        "top5_hits": 5
+      }
+    },
+    {
+      "target": 2024,
+      "n": 11,
+      "area_score_60_40": {
+        "spearman": 0.877,
+        "top5_hits": 5
+      },
+      "scale_only": {
+        "spearman": 0.877,
+        "top5_hits": 5
+      },
+      "last_year_net": {
+        "spearman": 0.897,
+        "top5_hits": 5
+      }
+    },
+    {
+      "target": 2025,
+      "n": 11,
+      "area_score_60_40": {
+        "spearman": 0.907,
+        "top5_hits": 5
+      },
+      "scale_only": {
+        "spearman": 0.907,
+        "top5_hits": 5
+      },
+      "last_year_net": {
+        "spearman": 0.989,
+        "top5_hits": 5
+      }
+    }
+  ],
+  "summary": {
+    "area_score_60_40": {
+      "mean_spearman": 0.841,
+      "top5_hits": "27/30"
+    },
+    "scale_only": {
+      "mean_spearman": 0.844,
+      "top5_hits": "27/30"
+    },
+    "last_year_net": {
+      "mean_spearman": 0.834,
+      "top5_hits": "26/30"
+    }
+  }
+}

@@ -441,6 +441,12 @@ categories 21.3% and chronic-disease categories 4.6%; 24 of the top 200 families
 MedShield therefore sits in the smaller institutional channel of the Philippine market, and the retail-based
 expectations do not describe it.
 
+The client confirmed this reading on 2 December 2026: purchasing is decided by the contracts the company receives,
+and each contract must be delivered in full. Order timing therefore follows contract awards and delivery schedules,
+not the disease calendar. The seasonal rise in disease is documented in the surveillance data and the literature
+(weather → dengue passed in this study, Section 4.x); it does not reach this company's sales because the buyer's
+contract, not the patient's illness, sets when medicines are bought.
+
 ## 4.7 Exploratory search for well-fitting models
 
 Fourteen methods and four selection or blending schemes were compared with no-hindsight selection on 2022–2026 targets.
