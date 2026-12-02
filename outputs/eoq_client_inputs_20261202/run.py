@@ -4,7 +4,8 @@ Demand: routine (non-large) net sales per medicine ingredient, Oct 2025-Sep 2026
 same loader as the SO4 replay (catalog v2). Converted to cost value at 41% of sales (gross margin 59.03%, SO1).
 Holding rate: client storage PHP 50k/month = PHP 600k/yr divided by average simulated stock held under the single policy
 (PHP 12.3M-26.0M, so4_client_inputs_20261202) gives 2.3%-4.9%; plus an assumed 10% cost of money -> 12% and 15%.
-Ordering cost per order: NOT provided by the client -> swept at PHP 500 / 2,000 / 5,000.
+Ordering cost per order: NOT provided by the client -> swept at PHP 500 / 1,000 / 2,000 / 5,000. PHP 1,000 is the
+researcher's estimate (approved by Adrian 2 Dec 2026: about 4-5 staff hours plus communication; delivery fee excluded).
 EOQ (pesos) = sqrt(2 * D * S / h). Output: results.json
 """
 import json, sys
@@ -19,7 +20,7 @@ D = {g: 0.41 * float(np.maximum(R[g], 0)[-12:].sum()) for g in ings}
 D = {g: d for g, d in D.items() if d > 0}
 out = {'post_hoc': True, 'ingredients_with_demand': len(D), 'annual_demand_at_cost_php': round(sum(D.values())), 'cells': []}
 for h in (0.12, 0.15):
-    for S in (500, 2000, 5000):
+    for S in (500, 1000, 2000, 5000):
         q = {g: (2 * d * S / h) ** .5 for g, d in D.items()}
         n = np.array([D[g] / q[g] for g in D])
         cyc = sum(q.values()) / 2

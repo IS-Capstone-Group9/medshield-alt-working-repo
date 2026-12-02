@@ -15,6 +15,16 @@
     },
     {
       "holding_rate": 0.12,
+      "order_cost_php": 1000,
+      "median_orders_per_year": 1.2,
+      "ingredients_ordering_monthly_or_more": 1,
+      "ingredients_ordering_quarterly_or_less": 174,
+      "total_orders_per_year": 340,
+      "avg_cycle_stock_php": 2833825,
+      "annual_order_plus_holding_php": 680118
+    },
+    {
+      "holding_rate": 0.12,
       "order_cost_php": 2000,
       "median_orders_per_year": 0.9,
       "ingredients_ordering_monthly_or_more": 0,
@@ -42,6 +52,16 @@
       "total_orders_per_year": 538,
       "avg_cycle_stock_php": 1792268,
       "annual_order_plus_holding_php": 537680
+    },
+    {
+      "holding_rate": 0.15,
+      "order_cost_php": 1000,
+      "median_orders_per_year": 1.4,
+      "ingredients_ordering_monthly_or_more": 1,
+      "ingredients_ordering_quarterly_or_less": 166,
+      "total_orders_per_year": 380,
+      "avg_cycle_stock_php": 2534650,
+      "annual_order_plus_holding_php": 760395
     },
     {
       "holding_rate": 0.15,
