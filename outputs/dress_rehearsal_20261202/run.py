@@ -43,11 +43,16 @@ def monthly(s):
         res.append({'h': h, 'actual': a, 'forecast': round(f, 1), 'low': round(lo, 1), 'high': round(hi, 1), 'inside': lo <= a <= hi})
     return res
 
+n_origins = {}
 def quarterly(s, rule):
     qo = (ORIGIN + 1) // 3 - 1; f = rule(s, ORIGIN); res = []
     for h in range(1, 5):
-        origins = [o for o in range(ORIGIN - 3 * h - 69, ORIGIN - 3 * h + 1, 3)][-24:]
+        # Code fix after first attempt (KeyError): skip origins whose inputs or target touch a month with no recorded
+        # sales (2017-05..08, 2017-10, 2018-01..02, 2019-10..12). Rules text above is unchanged.
+        ok = lambda o: all((o + 1) // 3 * 3 - 6 + k in s for k in range(6)) and all(((o + 1) // 3 + h - 1) * 3 + k in s for k in range(3)) and all(o - k in s for k in range(6))
+        origins = [o for o in range(ORIGIN - 3 * h - 69, ORIGIN - 3 * h + 1, 3) if ok(o)][-24:]
         past = [q(s, (o + 1) // 3 - 1 + h) / rule(s, o) for o in origins]
+        n_origins[h] = len(origins)
         lo, hi = f * pct(past, .1), f * pct(past, .9); a = q(s, qo + h)
         res.append({'h': h, 'actual': a, 'forecast': round(f, 1), 'low': round(lo, 1), 'high': round(hi, 1), 'inside': lo <= a <= hi})
     return res
@@ -62,6 +67,7 @@ for name, res in (('F1_monthly_receipts', monthly(REC)), ('F2_quarterly_receipts
                   ('F3_monthly_pesos', monthly(PHP)), ('F4_quarterly_pesos', quarterly(PHP, lambda s, o: 3 * mean6(s, o)))):
     out['series'][name] = {**score(res), 'detail': res}
 s = out['series']; cov = lambda k: int(s[k]['range_coverage'].split('/')[0]) / int(s[k]['range_coverage'].split('/')[1])
+out['quarterly_origins_used_per_horizon'] = n_origins
 out['reading'] = {'accuracy_holds': s['F2_quarterly_receipts']['wape_pct'] <= 15 and s['F1_monthly_receipts']['wape_pct'] <= 20,
                   'ranges_hold': all(cov(k) >= .65 for k in ('F1_monthly_receipts', 'F3_monthly_pesos'))}
 json.dump(out, open(H / 'results.json', 'w'), indent=2)

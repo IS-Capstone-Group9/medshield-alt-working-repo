@@ -1,0 +1,303 @@
+{
+  "preregistered": true,
+  "rules_sha256": "b7f9ad5da20576c02fda298fed5585569511765b0de575fde08ae78b6b568d34",
+  "input_sha256": "a204d146d6e6e15233866520fc6ae020ce6439bff1ddcb1d2b88fcc701f6fa86",
+  "origin": "2025-09",
+  "targets": "Oct 2025 - Sep 2026",
+  "series": {
+    "F1_monthly_receipts": {
+      "wape_pct": 15.5,
+      "bias_pct": -13.2,
+      "range_coverage": "8/12",
+      "detail": [
+        {
+          "h": 1,
+          "actual": 106.0,
+          "forecast": 88.8,
+          "low": 66.4,
+          "high": 107.1,
+          "inside": true
+        },
+        {
+          "h": 2,
+          "actual": 84.0,
+          "forecast": 88.8,
+          "low": 65.0,
+          "high": 105.9,
+          "inside": true
+        },
+        {
+          "h": 3,
+          "actual": 91.0,
+          "forecast": 88.8,
+          "low": 61.9,
+          "high": 102.4,
+          "inside": true
+        },
+        {
+          "h": 4,
+          "actual": 95.0,
+          "forecast": 88.8,
+          "low": 63.0,
+          "high": 99.6,
+          "inside": true
+        },
+        {
+          "h": 5,
+          "actual": 84.0,
+          "forecast": 88.8,
+          "low": 63.0,
+          "high": 102.4,
+          "inside": true
+        },
+        {
+          "h": 6,
+          "actual": 111.0,
+          "forecast": 88.8,
+          "low": 65.3,
+          "high": 100.4,
+          "inside": false
+        },
+        {
+          "h": 7,
+          "actual": 88.0,
+          "forecast": 88.8,
+          "low": 63.8,
+          "high": 101.7,
+          "inside": true
+        },
+        {
+          "h": 8,
+          "actual": 85.0,
+          "forecast": 88.8,
+          "low": 62.4,
+          "high": 99.5,
+          "inside": true
+        },
+        {
+          "h": 9,
+          "actual": 92.0,
+          "forecast": 88.8,
+          "low": 58.4,
+          "high": 97.1,
+          "inside": true
+        },
+        {
+          "h": 10,
+          "actual": 114.0,
+          "forecast": 88.8,
+          "low": 58.7,
+          "high": 95.0,
+          "inside": false
+        },
+        {
+          "h": 11,
+          "actual": 122.0,
+          "forecast": 88.8,
+          "low": 57.8,
+          "high": 96.2,
+          "inside": false
+        },
+        {
+          "h": 12,
+          "actual": 156.0,
+          "forecast": 88.8,
+          "low": 54.7,
+          "high": 92.7,
+          "inside": false
+        }
+      ]
+    },
+    "F2_quarterly_receipts": {
+      "wape_pct": 13.4,
+      "bias_pct": -13.2,
+      "range_coverage": "3/4",
+      "detail": [
+        {
+          "h": 1,
+          "actual": 281.0,
+          "forecast": 266.5,
+          "low": 213.8,
+          "high": 308.4,
+          "inside": true
+        },
+        {
+          "h": 2,
+          "actual": 290.0,
+          "forecast": 266.5,
+          "low": 203.6,
+          "high": 317.8,
+          "inside": true
+        },
+        {
+          "h": 3,
+          "actual": 265.0,
+          "forecast": 266.5,
+          "low": 188.0,
+          "high": 334.9,
+          "inside": true
+        },
+        {
+          "h": 4,
+          "actual": 392.0,
+          "forecast": 266.5,
+          "low": 169.2,
+          "high": 349.6,
+          "inside": false
+        }
+      ]
+    },
+    "F3_monthly_pesos": {
+      "wape_pct": 42.8,
+      "bias_pct": -34.6,
+      "range_coverage": "8/12",
+      "detail": [
+        {
+          "h": 1,
+          "actual": 3466033.91,
+          "forecast": 3805394.8,
+          "low": 2189243.5,
+          "high": 5504939.7,
+          "inside": true
+        },
+        {
+          "h": 2,
+          "actual": 3168364.81,
+          "forecast": 3805394.8,
+          "low": 2111252.4,
+          "high": 6225375.8,
+          "inside": true
+        },
+        {
+          "h": 3,
+          "actual": 7357947.05,
+          "forecast": 3805394.8,
+          "low": 1767372.1,
+          "high": 6432654.7,
+          "inside": false
+        },
+        {
+          "h": 4,
+          "actual": 1906192.71,
+          "forecast": 3805394.8,
+          "low": 1515738.8,
+          "high": 6733191.0,
+          "inside": true
+        },
+        {
+          "h": 5,
+          "actual": 4868271.52,
+          "forecast": 3805394.8,
+          "low": 1447560.6,
+          "high": 7631589.4,
+          "inside": true
+        },
+        {
+          "h": 6,
+          "actual": 4362032.64,
+          "forecast": 3805394.8,
+          "low": 1563774.2,
+          "high": 7377215.8,
+          "inside": true
+        },
+        {
+          "h": 7,
+          "actual": 4853985.45,
+          "forecast": 3805394.8,
+          "low": 1516429.1,
+          "high": 7344128.7,
+          "inside": true
+        },
+        {
+          "h": 8,
+          "actual": 4300111.69,
+          "forecast": 3805394.8,
+          "low": 1445980.3,
+          "high": 6885550.0,
+          "inside": true
+        },
+        {
+          "h": 9,
+          "actual": 6043736.3,
+          "forecast": 3805394.8,
+          "low": 1621803.0,
+          "high": 6643417.1,
+          "inside": true
+        },
+        {
+          "h": 10,
+          "actual": 9515099.62,
+          "forecast": 3805394.8,
+          "low": 1609812.5,
+          "high": 6606669.7,
+          "inside": false
+        },
+        {
+          "h": 11,
+          "actual": 8632743.34,
+          "forecast": 3805394.8,
+          "low": 1539016.0,
+          "high": 7070914.5,
+          "inside": false
+        },
+        {
+          "h": 12,
+          "actual": 11347453.12,
+          "forecast": 3805394.8,
+          "low": 1558091.2,
+          "high": 7449900.5,
+          "inside": false
+        }
+      ]
+    },
+    "F4_quarterly_pesos": {
+      "wape_pct": 35.4,
+      "bias_pct": -34.6,
+      "range_coverage": "3/4",
+      "detail": [
+        {
+          "h": 1,
+          "actual": 13992345.77,
+          "forecast": 11416184.3,
+          "low": 7970437.6,
+          "high": 18948405.1,
+          "inside": true
+        },
+        {
+          "h": 2,
+          "actual": 11136496.87,
+          "forecast": 11416184.3,
+          "low": 6683514.8,
+          "high": 21613761.8,
+          "inside": true
+        },
+        {
+          "h": 3,
+          "actual": 15197833.440000001,
+          "forecast": 11416184.3,
+          "low": 4408450.0,
+          "high": 23089848.4,
+          "inside": true
+        },
+        {
+          "h": 4,
+          "actual": 29495296.08,
+          "forecast": 11416184.3,
+          "low": 4681389.0,
+          "high": 25617000.7,
+          "inside": false
+        }
+      ]
+    }
+  },
+  "quarterly_origins_used_per_horizon": {
+    "1": 21,
+    "2": 21,
+    "3": 21,
+    "4": 21
+  },
+  "reading": {
+    "accuracy_holds": true,
+    "ranges_hold": true
+  }
+}

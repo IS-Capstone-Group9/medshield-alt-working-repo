@@ -1,0 +1,73 @@
+{
+  "preregistered": true,
+  "rules_sha256": "5959fa100dea69e64baef208981d72a5a2f746c7a0ad1a853659e35fa99ed081",
+  "inputs_sha256": {
+    "doh_cases.csv": "589825384b2a63998c25c27d87dbe8db62132bcb4b0aa2e5da179d91aa8f260c",
+    "philgeps_monthly_province_summary.csv": "7d42153ddf5207cc61d31afbbc7a912220b9fc75b6fe2298c9199ed3ca994d0c"
+  },
+  "window": [
+    "2022-01",
+    "2025-09"
+  ],
+  "months": 45,
+  "dengue_cases_total": 101940,
+  "drug_award_lines_total": 10736,
+  "primary": [
+    {
+      "lag": 0,
+      "rho": 0.198,
+      "p_raw": 0.0952,
+      "rho_half1": 0.398,
+      "rho_half2": 0.061,
+      "p_holm": 0.1236,
+      "pass": false
+    },
+    {
+      "lag": 1,
+      "rho": 0.229,
+      "p_raw": 0.0618,
+      "rho_half1": 0.212,
+      "rho_half2": 0.256,
+      "p_holm": 0.1236,
+      "pass": false
+    },
+    {
+      "lag": 2,
+      "rho": 0.311,
+      "p_raw": 0.0133,
+      "rho_half1": 0.212,
+      "rho_half2": 0.418,
+      "p_holm": 0.0532,
+      "pass": false
+    },
+    {
+      "lag": 3,
+      "rho": 0.277,
+      "p_raw": 0.0236,
+      "rho_half1": 0.115,
+      "rho_half2": 0.436,
+      "p_holm": 0.0708,
+      "pass": false
+    }
+  ],
+  "verdict": "FAIL",
+  "descriptive_within_year_rho": {
+    "supplies_lines": {
+      "lag0": -0.089,
+      "lag1": 0.109,
+      "lag2": 0.169,
+      "lag3": 0.301
+    },
+    "contract_amount_php": {
+      "lag0": 0.326,
+      "lag1": 0.378,
+      "lag2": 0.373,
+      "lag3": 0.328
+    }
+  },
+  "jul_nov_share_pct": {
+    "dengue_cases": 59.5,
+    "drug_award_lines": 41.5,
+    "no_season_expected": 41.7
+  }
+}

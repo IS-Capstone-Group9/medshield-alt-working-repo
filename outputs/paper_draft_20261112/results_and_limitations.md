@@ -547,6 +547,53 @@ to a small routine base.
 7. **No data after September 2026.** September 2026 is the last month the client can provide, so no method can be tested
    on unseen months and the day-20 estimate can only be shown as a replay of past months, not used live.
 
+## 4.10 Robustness checks
+
+### Reading the forecast errors
+
+The monthly peso error (49.7% total, 32.7% routine) is the reason MedShield plans with ranges, not the measure of the
+system's forecasting value. About 45% of sales are large, irregular contract orders, and no model of 23 families
+predicted them better than the six-month average. Where the business activity is regular, accuracy is high: quarterly
+routine delivery receipts reach 9.99% error, and the quarterly peso range covered 72.7% of outcomes. The dashboard
+therefore leads with receipts and ranges, and gives large orders their own chance and size estimate.
+
+### Dress rehearsal: a forecast frozen for a year
+
+The client cannot supply October 2026 or later sales (decision 070), so the frozen September 2026 forecasts cannot be
+scored. A pre-registered rehearsal applied the same rules from September 2025, froze them, and scored them once on
+October 2025 to September 2026. Monthly receipts reached 15.5% error and quarterly receipts 13.4% (rolling benchmarks
+14.0% and 9.99%); 8 of 12 months fell inside the 80% range. Routine pesos stayed weak at 42.8%. Every miss came in
+July to September 2026, when receipts rose to 156 a month against a frozen 88.8, the growth reported in SO1. A frozen
+forecast held for about eight to nine months; the dashboard re-forecasts monthly for this reason.
+
+### The disease chain
+
+| Link | Result |
+|---|---|
+| Weather → dengue cases | Passed (case forecast 27.5% vs 47.2%) |
+| Dengue → public medicine tenders | Failed narrowly (best Holm p 0.053 at a 2-month lag; positive in every lag and both halves) |
+| Public tenders → MedShield large orders | Failed twice (29 November 2026) |
+| Dengue → MedShield sales | Failed (0 of 64 tests; 0 of 19 categories seasonal) |
+
+Disease seasons are real and partly reach public procurement, in value more than in number of awards. They do not
+reach MedShield's sales, because purchase timing follows the contracts the company receives (client, 2 December 2026).
+Disease and weather therefore inform preparedness only (decision 017).
+
+### After-the-fact checks
+
+The checks below were run after the main results, mostly when client inputs arrived. None changes a pre-registered
+pass or fail.
+
+| Check | Registered in advance? | Result | Evidence |
+|---|---|---|---|
+| Stock-policy replay with client lead time and shelf life | No (post-hoc) | 84.8–91.4% served, 1.5–3.7% simulated expiry; policy order unchanged | `outputs/so4_client_inputs_20261202/` |
+| Replay at original settings on the corrected catalog | No | 86.6% / 8.1% vs registered 87.0% / 7.8% | same |
+| Lead-time and shelf-life sweep | No | Policy order kept in all 12 cells | `outputs/so4_segment_policy_20261121/` |
+| EOQ over cost per order | No | 0.6–1.9 orders per ingredient a year | `outputs/eoq_client_inputs_20261202/` |
+| Area score against next-year sales | No | Spearman 0.841, top-5 27 of 30; coverage weight adds nothing | `outputs/area_score_backtest_20261202/` |
+| Dress-rehearsal forecast | **Yes** (`0e66254`) | Accuracy and ranges hold | `outputs/dress_rehearsal_20261202/` |
+| Dengue → public tenders | **Yes** (`0e66254`) | Fail (Holm p 0.053) | `outputs/disease_tender_test_20261202/` |
+
 ## Recommended planning decisions
 
 The evidence supports seven decisions for an institutional distributor of this kind, none of which authorizes procurement:
