@@ -191,3 +191,16 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
 | Models assessed | 52; 30 reliable in their role; 20 integrated; 10 validated offline awaiting panels |
 | Tests | 643 gateway tests; CI 12/12 |
+
+## Likely question: "Why doesn't the replay match your registered 87.0% / 7.8%?"
+
+Answer: the registered run used the product catalog as it stood on 21 November. On 30 November the catalog was
+corrected (decisions 064–065), which moved some products between ingredients (246 → 278 ingredients). Re-running the
+same rules at the same 14-day / 12-month settings on the corrected catalog gives 86.6% / ₱13.37M / 8.1%: within half a
+point, and the ranking of the policies is unchanged. The registered result stays as recorded; nothing was re-judged.
+
+## Likely question: "Where is EOQ in the dashboard?"
+
+Answer: the manual planner was removed (decision 069) because it asked for stock-on-hand and pack data the client does
+not keep. EOQ, reorder point and budget allocation remain tested in the gateway, and EOQ is reported as a sensitivity
+over the cost per order, the one input the client has not yet supplied.
