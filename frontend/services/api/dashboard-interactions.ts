@@ -514,6 +514,18 @@ export async function loadWeatherEffectView(root: HTMLElement) {
   const grain = (root.querySelector<HTMLSelectElement>('#weatherGrain')?.value ?? 'monthly') as 'daily' | 'monthly'
   const provider = (root.querySelector<HTMLSelectElement>('#weatherProvider')?.value ?? 'PAGASA') as WeatherProvider
   const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
+  let retryBtn = root.querySelector<HTMLButtonElement>('#weatherEffectRetry')
+  if (!retryBtn && status?.parentElement) {
+    retryBtn = document.createElement('button')
+    retryBtn.id = 'weatherEffectRetry'
+    retryBtn.type = 'button'
+    retryBtn.className = 'btn btn-secondary'
+    retryBtn.textContent = 'Retry'
+    retryBtn.hidden = true
+    retryBtn.addEventListener('click', () => { void loadWeatherEffectView(root) })
+    status.after(retryBtn)
+  }
+  if (retryBtn) retryBtn.hidden = true
   const table = root.querySelector<HTMLTableElement>('#weatherEffectTable')
   const wrapper = table?.parentElement
   wrapper?.setAttribute('aria-busy', 'true')
@@ -528,7 +540,7 @@ export async function loadWeatherEffectView(root: HTMLElement) {
     loadingCount.textContent = 'Loading…'
     loadingCount.classList.add('skeleton', 'skeleton-value')
   }
-  if (status) status.textContent = `Loading ${weatherProviderLabel(provider)} records from Databricks Gold…`
+  if (status) status.textContent = `Loading ${weatherProviderLabel(provider)} records…`
   try {
     const result = await getWeatherEffects({ year, area, grain, provider },{signal:controller.signal})
     if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) renderWeatherEffects(root, result)
@@ -536,6 +548,7 @@ export async function loadWeatherEffectView(root: HTMLElement) {
     if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) {
       table?.replaceChildren()
       if (status) status.textContent = error instanceof Error ? error.message : 'Weather observations unavailable.'
+      if (retryBtn) retryBtn.hidden = false
       const count = root.querySelector<HTMLElement>('#weatherEffectCount')
       if (count) count.textContent = 'Unavailable'
     }

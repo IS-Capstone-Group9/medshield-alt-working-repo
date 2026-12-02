@@ -226,19 +226,23 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
   panel.innerHTML = `<style>${SHARED_STYLE}</style>
     <div class="gv2-head">
       <div class="gv2-head-left">
-        <h2>Gold v2 Business Taxonomy: Scope, Margin &amp; Order Mix</h2>
-        <span class="gv2-badge">Decisions 064–065</span>
+        <h2>Sales by Business Category: Scope, Margin &amp; Order Mix</h2>
+        <span class="gv2-badge">Business Taxonomy v2</span>
       </div>
       <button type="button" id="gv2TaxExport" class="gv2-export" disabled>Export CSV</button>
     </div>
     <div class="gv2-body" data-summary-keep>
-      <p id="gv2TaxStatus" class="gv2-status" role="status">Loading Gold v2 business taxonomy…</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <p id="gv2TaxStatus" class="gv2-status" role="status">Loading sales by business category…</p>
+        <button type="button" id="gv2TaxRetry" class="btn btn-secondary" hidden>Retry</button>
+      </div>
       <div id="gv2TaxContent" hidden>
-        <ul id="gv2TaxScopes" class="gv2-kpis" aria-label="Gold v2 analysis scope totals"></ul>
+        <p id="gv2TaxScopeLine" class="gv2-note" style="margin:0 0 10px"></p>
+        <ul id="gv2TaxScopes" class="gv2-kpis" aria-label="Business analysis scope totals"></ul>
         <div class="gv2-controls">
-          <label for="gv2TaxYear">Period</label>
+          <label for="gv2TaxYear">Panel period</label>
           <select id="gv2TaxYear"></select>
-          <label for="gv2TaxScope">Scope</label>
+          <label for="gv2TaxScope">Panel scope</label>
           <select id="gv2TaxScope">
             <option value="all">All scopes</option>
             <option value="medical">Medical core</option>
@@ -246,29 +250,35 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
             <option value="unclassified">Unclassified</option>
           </select>
         </div>
-        <div class="gv2-scroll" tabindex="0" role="region" aria-label="Gold v2 business category breakdown">
-          <table class="gv2-table">
-            <thead>
-              <tr>
-                <th scope="col">Business category</th>
-                <th scope="col">Scope</th>
-                <th scope="col" class="gv2-num">Net sales</th>
-                <th scope="col" class="gv2-num">Share</th>
-                <th scope="col" class="gv2-num">Gross margin</th>
-                <th scope="col">Routine / ≥₱500k mix</th>
-                <th scope="col" class="gv2-num">Lines</th>
-              </tr>
-            </thead>
-            <tbody id="gv2TaxBody"></tbody>
-          </table>
-        </div>
-        <p id="gv2TaxNote" class="gv2-note"></p>
+        <details class="gv2-details" open>
+          <summary style="cursor:pointer;font-size:13px;font-weight:600;color:#0f2a44;margin-bottom:8px">Full business category table &amp; order mix</summary>
+          <div class="gv2-scroll" tabindex="0" role="region" aria-label="Business category breakdown">
+            <table class="gv2-table">
+              <thead>
+                <tr>
+                  <th scope="col">Business category</th>
+                  <th scope="col">Scope</th>
+                  <th scope="col" class="gv2-num">Net sales</th>
+                  <th scope="col" class="gv2-num">Share</th>
+                  <th scope="col" class="gv2-num">Gross margin</th>
+                  <th scope="col">Routine / ≥₱500k mix</th>
+                  <th scope="col" class="gv2-num">Lines</th>
+                </tr>
+              </thead>
+              <tbody id="gv2TaxBody"></tbody>
+            </table>
+          </div>
+        </details>
+        <details style="margin-top:10px;font-size:12px;color:#526477">
+          <summary style="cursor:pointer;font-weight:600;color:#0f2a44">Method &amp; source details</summary>
+          <p id="gv2TaxNote" class="gv2-note"></p>
+        </details>
       </div>
     </div>`
 
   products.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>(`#${id}`)!
-  const controller = new AbortController()
+  let controller = new AbortController()
   let disposed = false
   let payload: BusinessCategoryAnalyticsPayload | null = null
 
@@ -290,6 +300,7 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
   const render = () => {
     const slice = getSlice()
     if (!slice) return
+    q('gv2TaxScopeLine').textContent = `Applied to this panel: ${slice.label} · ${fmtM(slice.total)} itemized net sales · Approved analysis scope (Business Taxonomy v2)`
     q('gv2TaxScopes').innerHTML = slice.scopes
       .map(
         (s) => `<li>
@@ -331,7 +342,7 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
     const slice = getSlice()
     if (!slice) return
     downloadCsv(
-      `medshield_gold_v2_taxonomy_${slice.label.replace(/[^0-9a-zA-Z_-]/g, '_')}.csv`,
+      `medshield_business_taxonomy_${slice.label.replace(/[^0-9a-zA-Z_-]/g, '_')}.csv`,
       ['period', 'analysis_scope', 'business_category', 'net_sales_php', 'share_pct', 'gross_margin_pct', 'routine_net_php', 'large_order_net_php', 'large_order_share_pct', 'lines'],
       slice.categories.map((c) => [
         slice.label,
@@ -348,33 +359,64 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
     )
   })
 
-  q('gv2TaxYear').addEventListener('change', render)
+  q('gv2TaxYear').addEventListener('change', () => {
+    render()
+    window.dispatchEvent(new CustomEvent('medshield:product-period-sync', { detail: { source: 'gv2TaxYear', value: q<HTMLSelectElement>('gv2TaxYear').value } }))
+  })
   q('gv2TaxScope').addEventListener('change', render)
 
-  getJson<BusinessCategoryAnalyticsPayload>('/api/sales/business-category-analytics', { signal: controller.signal })
-    .then((data) => {
-      if (disposed) return
-      payload = data
-      const sel = q<HTMLSelectElement>('gv2TaxYear')
-      sel.replaceChildren(
-        new Option(`All years (${data.source.years_covered})`, 'all'),
-        ...[...data.years].reverse().map((y) => new Option(String(y.year), String(y.year))),
-      )
-      q('gv2TaxNote').textContent = `Reconciled to pinned Gold v2 (${fmtM(data.source.total_php)}, latest month ${data.source.latest_month}). Blue = routine (<₱500k DR), amber = large orders (≥₱500k DR). Zero-cost denominators show —.`
-      q('gv2TaxStatus').hidden = true
-      q('gv2TaxContent').hidden = false
-      q<HTMLButtonElement>('gv2TaxExport').disabled = false
+  const onSyncPeriod = (event: Event) => {
+    const detail = (event as CustomEvent<{ source: string; value: string }>).detail
+    if (!detail || detail.source === 'gv2TaxYear' || !payload) return
+    const sel = q<HTMLSelectElement>('gv2TaxYear')
+    if ([...sel.options].some((o) => o.value === detail.value) && sel.value !== detail.value) {
+      sel.value = detail.value
       render()
-    })
-    .catch(() => {
-      if (disposed || controller.signal.aborted) return
-      q('gv2TaxStatus').textContent = 'Gold v2 business taxonomy unavailable. No substitute values are shown.'
-      q('gv2TaxContent').hidden = true
-    })
+    }
+  }
+  window.addEventListener('medshield:product-period-sync', onSyncPeriod)
+
+  const load = () => {
+    controller.abort()
+    controller = new AbortController()
+    const signal = controller.signal
+    q('gv2TaxStatus').hidden = false
+    q('gv2TaxStatus').textContent = 'Loading sales by business category…'
+    q<HTMLButtonElement>('gv2TaxRetry').hidden = true
+    q<HTMLButtonElement>('gv2TaxExport').disabled = true
+    getJson<BusinessCategoryAnalyticsPayload>('/api/sales/business-category-analytics', { signal })
+      .then((data) => {
+        if (disposed || signal.aborted) return
+        payload = data
+        const sel = q<HTMLSelectElement>('gv2TaxYear')
+        const prev = sel.value
+        sel.replaceChildren(
+          new Option(`All years (${data.source.years_covered})`, 'all'),
+          ...[...data.years].reverse().map((y) => new Option(String(y.year), String(y.year))),
+        )
+        if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev
+        q('gv2TaxNote').textContent = `Reconciled to pinned Gold v2 (${fmtM(data.source.total_php)}, latest month ${data.source.latest_month}, Decisions 064–065). Blue = routine (<₱500k DR), amber = large orders (≥₱500k DR). Zero-cost denominators show —.`
+        q('gv2TaxStatus').hidden = true
+        q('gv2TaxContent').hidden = false
+        q<HTMLButtonElement>('gv2TaxExport').disabled = false
+        render()
+      })
+      .catch(() => {
+        if (disposed || signal.aborted) return
+        q('gv2TaxStatus').hidden = false
+        q('gv2TaxStatus').textContent = 'Sales by business category unavailable. No substitute values are shown.'
+        q<HTMLButtonElement>('gv2TaxRetry').hidden = false
+        q('gv2TaxContent').hidden = true
+        q<HTMLButtonElement>('gv2TaxExport').disabled = true
+      })
+  }
+  q('gv2TaxRetry').addEventListener('click', load)
+  load()
 
   return () => {
     disposed = true
     controller.abort()
+    window.removeEventListener('medshield:product-period-sync', onSyncPeriod)
     panel.remove()
   }
 }
@@ -394,8 +436,8 @@ export function installGoldV2CategoryDriversPanel(root: HTMLElement) {
   panel.innerHTML = `<style>${SHARED_STYLE}</style>
     <div class="gv2-head">
       <div class="gv2-head-left">
-        <h3>Matched-Period YoY Drivers by Gold v2 Category</h3>
-        <span class="gv2-badge">Diagnostic · Gold v2</span>
+        <h3>Matched-Period YoY Drivers by Business Category</h3>
+        <span class="gv2-badge">Diagnostic · Business Taxonomy v2</span>
       </div>
       <button type="button" id="gv2DrvExport" class="gv2-export" disabled>Export CSV</button>
     </div>
@@ -530,12 +572,12 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
     <div class="gv2-head">
       <div class="gv2-head-left">
         <h3>Category Stock Posture &amp; Routine/Reserve Mix</h3>
-        <span class="gv2-badge">Prescriptive · Gold v2</span>
+        <span class="gv2-badge">Prescriptive · Business Taxonomy v2</span>
       </div>
       <button type="button" id="gv2PosExport" class="gv2-export" disabled>Export CSV</button>
     </div>
     <div class="gv2-body" data-summary-keep>
-      <p id="gv2PosStatus" class="gv2-status" role="status">Loading Gold v2 category planning posture…</p>
+      <p id="gv2PosStatus" class="gv2-status" role="status">Loading category planning posture…</p>
       <div id="gv2PosContent" hidden>
         <ul id="gv2PosSummary" class="gv2-kpis" aria-label="Category planning posture counts"></ul>
         <div class="gv2-scroll" tabindex="0" role="region" aria-label="Category stock posture table">

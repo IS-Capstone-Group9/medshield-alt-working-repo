@@ -47,36 +47,50 @@ const BOTTOM_INSIGHT_PAGES = new Set(['diagnostics', 'areas', 'products', 'forec
 export const UNAVAILABLE_TEXT = 'Live data unavailable — no substitute figures shown.'
 
 const CSS = `
-.ia-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0}
-.ia-card{min-width:0;border:1px solid #E2E9F1;border-radius:16px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03),0 8px 24px rgba(15,42,68,.04);overflow:hidden;display:flex;flex-direction:column}
+.ia-board-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:0 0 12px}
+.ia-board-title{margin:0;font-size:15px;font-weight:700;color:#0F2A44;letter-spacing:-.01em}
+.ia-intro{font-size:12.5px;color:#5B7083;margin:3px 0 0;max-width:74ch;line-height:1.5}
+.ia-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#EEF5FC;color:#1D5E8A;border:1px solid #D3E4F4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ia-live-pill[data-state=all]{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
+.ia-live-pill[data-state=partial]{background:#FEF8EE;color:#9A5B13;border-color:#FDE2B8}
+.ia-live-pill[data-state=none]{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+.ia-live-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ia-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0 0 16px}
+.ia-board>.ia-card:last-child:nth-child(odd){grid-column:1 / -1}
+.ia-card{min-width:0;border:1px solid #DDE6F0;border-radius:16px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.04),0 6px 20px rgba(15,42,68,.04);overflow:hidden;display:flex;flex-direction:column;transition:border-color 160ms ease,box-shadow 160ms ease}
+.ia-card:hover{border-color:#C5D4E4;box-shadow:0 2px 6px rgba(15,42,68,.06),0 10px 26px rgba(15,42,68,.06)}
 .ia-single{margin:0 0 20px}
 .ia-page-host[data-insight-page="diagnostics"],.ia-page-host[data-insight-page="areas"],.ia-page-host[data-insight-page="products"],.ia-page-host[data-insight-page="forecast"],.ia-page-host[data-insight-page="planning"]{order:999}
 .ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="areas"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
-.ia-head{background:#0F2A44;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
-.ia-head-main{flex:1 1 16rem;min-width:0;display:grid;gap:3px}
+.ia-head{background:#0F2A44;color:#fff;padding:14px 20px 15px;display:grid;gap:6px}
+.ia-head-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .ia-step{font-size:11px;font-weight:600;letter-spacing:.07em;color:#9BB4CA;text-transform:uppercase}
 .ia-q{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:#fff}
 .ia-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto}
-.ia-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);color:#E2EEF7;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ia-badge{font-size:11px;font-weight:600;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);color:#E2EEF7;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ia-badge-retro{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.38);color:#FDE68A}
 .ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28)}.ia-dots i.on{background:#6EE7B7}
-.ia-body{padding:20px;display:grid;gap:16px;flex:1;align-content:start}
-.ia-decision{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.5;color:#0F2A44;background:#F2FAF6;border-left:3px solid #248A61}
-.ia-decision[data-light=amber]{background:#FEF8EE;border-left-color:#D9822B}.ia-decision[data-light=red]{background:#FDF3F3;border-left-color:#C53030}
+.ia-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.ia-decision{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.48;color:#0F2A44;background:#F2FAF6;border:1px solid #D3EFE1;border-left:3.5px solid #248A61}
+.ia-decision[data-light=amber]{background:#FEF8EE;border-color:#FDE2B8;border-left-color:#D9822B}.ia-decision[data-light=red]{background:#FDF3F3;border-color:#FAD2D2;border-left-color:#C53030}
 .ia-light{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px;background:#248A61}.ia-light[data-light=amber]{background:#D9822B}.ia-light[data-light=red]{background:#C53030}
-.ia-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 20px;padding:12px 0;border-top:1px solid #EEF2F6;border-bottom:1px solid #EEF2F6}
-.ia-stat{min-width:0}.ia-stat+.ia-stat{border-left:1px solid #EEF2F6;padding-left:20px}
-.ia-stat strong{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#0F2A44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ia-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 18px;padding:12px 16px;background:#F8FAFC;border:1px solid #E8EEF5;border-radius:10px}
+.ia-stat{min-width:0;display:flex;flex-direction:column;justify-content:flex-start}.ia-stat+.ia-stat{border-left:1px solid #E2E9F1;padding-left:18px}
+.ia-stat strong{display:block;font-size:clamp(20px,1.8vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.18;color:#0F2A44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;text-wrap:balance}
+.ia-stat strong.ia-stat-md{font-size:18px;line-height:1.25;letter-spacing:-.015em}
+.ia-stat strong.ia-stat-compact{font-size:14.5px;line-height:1.38;letter-spacing:-.01em}
 .ia-stat span{display:block;font-size:12px;color:#5B7083;line-height:1.4;margin-top:4px}
 .ia-copy{display:grid;gap:6px}
 .ia-answer{margin:0;font-size:13.5px;line-height:1.55;color:#0F2A44;font-weight:600}
 .ia-meaning{margin:0;font-size:13px;line-height:1.55;color:#475569}
 .ia-meaning b{color:#0F2A44;font-weight:600}
-.ia-read{margin:0;font-size:12.5px;line-height:1.5;color:#475569;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:8px;padding:8px 12px}
+.ia-read{margin:0;font-size:12.5px;line-height:1.5;color:#475569;background:#F8FAFC;border:1px solid #E8EEF5;border-left:3px solid #94A3B8;border-radius:8px;padding:8px 12px}
 .ia-read b{color:#0F2A44;font-weight:600}
-.ia-scope{font-size:11.5px;color:#64748B;display:flex;flex-wrap:wrap;gap:4px 10px}
-.ia-scope span+span:before{content:'·';margin-right:10px;color:#CBD5E1}
+.ia-meta-group{margin-top:auto;padding-top:10px;border-top:1px solid #F1F5F9;display:grid;gap:8px}
+.ia-scope{font-size:11.5px;color:#475569;display:flex;flex-wrap:wrap;gap:6px}
+.ia-scope span{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:2px 8px;line-height:1.4}
 .ia-caveats{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.ia-caveats li{font-size:11.5px;font-weight:500;color:#854D0E;background:#FEF9EC;border:1px solid #FDE68A;border-radius:6px;padding:3px 9px}
+.ia-caveats li{font-size:11.5px;font-weight:500;color:#854D0E;background:#FEF9EC;border:1px solid #FDE68A;border-radius:6px;padding:3px 9px;line-height:1.4}
 .ia-vis{display:grid;gap:8px}
 .ia-vis-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .ia-vis-title{font-size:12.5px;font-weight:600;color:#0F2A44}
@@ -109,13 +123,17 @@ const CSS = `
 .ia-lead-meter-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#475569;font-variant-numeric:tabular-nums}
 .ia-lead-meter-head strong{color:#0F2A44}
 .ia-lead-note{margin:0;font-size:11.5px;color:#64748B;padding-top:10px;border-top:1px solid #E6ECF2}
-.ia-model-bar{padding:10px 20px 0;background:#FAFBFD;border-top:1px solid #EEF2F6}
-.ia-model summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
-.ia-model summary:hover{color:#0F2A44}
-.ia-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 20px 12px;background:#FAFBFD}
-.ia-foot details{flex:1 1 12rem;min-width:0;max-width:100%}.ia-foot summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#475569}
-.ia-foot summary:hover{color:#0F2A44}
-.ia-foot table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.ia-foot th,.ia-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #EEF2F6;vertical-align:top;overflow-wrap:anywhere}
+.ia-model-bar{padding:10px 20px 8px;background:#F8FAFC;border-top:1px solid #E8EEF5}
+.ia-model summary,.ia-foot summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:#475569;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ia-model summary::-webkit-details-marker,.ia-foot summary::-webkit-details-marker{display:none}
+.ia-model summary::before,.ia-foot summary::before{content:'▸';display:inline-block;font-size:11px;color:#64748B;transition:transform 140ms ease}
+.ia-model[open]>summary::before,.ia-foot details[open]>summary::before{transform:rotate(90deg);color:#0F2A44}
+.ia-model summary:hover,.ia-foot summary:hover{color:#0F2A44}
+.ia-model-pill{font-size:11.5px;font-weight:500;color:#334155;background:#fff;border:1px solid #DCE4EE;border-radius:999px;padding:1.5px 9px;line-height:1.4}
+.ia-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 20px 13px;background:#F8FAFC;border-top:1px solid #EEF2F6}
+.ia-foot details{flex:1 1 12rem;min-width:0;max-width:100%}
+.ia-foot details[open]{flex-basis:100%}
+.ia-foot table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;margin-top:8px}.ia-foot th,.ia-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #EEF2F6;vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .ia-foot th{width:36%;color:#5B7083;font-weight:600}
 .ia-model dl{margin:8px 0 4px;display:grid;gap:6px;background:#fff;border:1px solid #E2E9F1;border-radius:8px;padding:10px 12px}
 .ia-model dt{font-size:11px;font-weight:700;color:#5B7083;text-transform:uppercase;letter-spacing:.04em}
@@ -123,17 +141,23 @@ const CSS = `
 .ia-btn{border:1px solid #CBD5E1;background:#fff;color:#0F2A44;border-radius:8px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
 .ia-btn:hover{background:#0F2A44;border-color:#0F2A44;color:#fff}
 .ia-card :is(button,summary):focus-visible{outline:2px solid #126DA1;outline-offset:2px}
-.ia-unavail .ia-body{color:#5B7083;font-size:13px}
+.ia-unavail{border-color:#DCE4EE}
+.ia-unavail .ia-head{background:#233B54}
+.ia-unavail .ia-body{color:#5B7083;font-size:13px;background:#FAFBFD;padding:16px 20px}
+.ia-unavail-msg{margin:0;display:flex;align-items:center;gap:10px;color:#475569;line-height:1.45}
+.ia-unavail-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#94A3B8}
 .ia-status{font-size:13px;color:#5B7083;margin:8px 0}
-.ia-intro{font-size:12.5px;color:#5B7083;margin:0 0 4px;max-width:78ch;line-height:1.5}
-.ia-strip{border:1px solid #E2E9F1;border-radius:14px;background:var(--bg-card,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03);padding:14px 20px;margin:0 0 16px}
-.ia-strip h3{margin:0 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B7083}
-.ia-strip ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.ia-strip li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:#0F2A44;padding-top:8px;border-top:1px solid #F1F5F9}
-.ia-strip li:first-child{padding-top:0;border-top:0}
-.ia-strip li span.ia-text{flex:1 1 16rem;min-width:0;font-weight:500}
+.ia-strip{border:1px solid #DDE6F0;border-radius:14px;background:var(--bg-card,#fff);box-shadow:0 1px 3px rgba(15,42,68,.04);padding:16px 20px;margin:0 0 18px}
+.ia-strip-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}
+.ia-strip h3{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#475569}
+.ia-strip-sub{font-size:11.5px;color:#64748B}
+.ia-strip ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ia-strip li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13.5px;color:#0F2A44;padding:9px 10px;border-radius:10px;border-top:1px solid #F1F5F9;transition:background-color 140ms ease}
+.ia-strip li:first-child{border-top:0}
+.ia-strip li:hover{background:#F8FAFC}
+.ia-strip li span.ia-text{flex:1 1 16rem;min-width:0;font-weight:500;line-height:1.45}
 .ia-strip .ia-light{margin-top:0}
-.ia-strip .ia-btn{padding:4px 11px;font-size:12px}
+.ia-strip .ia-btn{padding:5px 12px;font-size:12px;min-width:138px;text-align:center}
 .ia-bridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:94px;padding-top:4px}
 .ia-bridge div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
 .ia-bridge i{display:block;border-radius:4px 4px 0 0;background:#126DA1}.ia-bridge i.neg{background:#C53030}.ia-bridge i.pos{background:#248A61}
@@ -150,9 +174,12 @@ const CSS = `
 .ia-months span.on{background:#D9822B;color:#fff;font-weight:700}
 @media(max-width:1040px){.ia-board{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){
-  .ia-head{padding:12px 14px}.ia-body{padding:14px;gap:12px}.ia-foot{padding:10px 14px}
-  .ia-stat strong,.ia-lead-metric strong{font-size:21px}
-  .ia-stat+.ia-stat,.ia-lead-metric+.ia-lead-metric{border-left:0;padding-left:0}
+  .ia-head{padding:12px 14px}.ia-body{padding:14px;gap:12px}.ia-foot{padding:10px 14px}.ia-model-bar{padding:10px 14px 8px}
+  .ia-strip{padding:14px}.ia-strip .ia-btn{min-width:0}
+  .ia-stat strong,.ia-lead-metric strong{font-size:20px}
+  .ia-stat strong.ia-stat-md{font-size:17px}
+  .ia-stat strong.ia-stat-compact{font-size:14px}
+  .ia-stat+.ia-stat,.ia-lead-metric+.ia-lead-metric{border-left:0;padding-left:0;border-top:1px solid #E2E9F1;padding-top:10px}
   .ia-stats,.ia-lead-metrics{grid-template-columns:minmax(0,1fr);gap:10px}
   .ia-months{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
@@ -402,7 +429,7 @@ function visualHtml(v: Visual | undefined): string {
 
 function modelDetailsHtml(m: ModelExplanation | undefined): string {
   if (!m) return ''
-  return `<details class="ia-model" data-insight-model><summary>How this answer was made ▸ ${esc(m.name)}</summary><dl>
+  return `<details class="ia-model" data-insight-model><summary><span>How this answer was made</span><span class="ia-model-pill">${esc(m.name)}</span></summary><dl>
     <dt>How it works</dt><dd>${esc(m.how)}</dd><dt>Why this method</dt><dd>${esc(m.why)}</dd><dt>Evidence to defend it</dt><dd>${esc(m.defend)}</dd></dl></details>`
 }
 
@@ -417,23 +444,30 @@ export function decisionStripHtml(cards: InsightCard[]): string {
   const rank: Record<string, number> = {red: 0, amber: 1, green: 2}
   const top = cards.filter(c => c.status === 'ok' && c.decision).sort((a, b) => rank[a.decision!.light] - rank[b.decision!.light]).slice(0, 3)
   if (!top.length) return ''
-  return `<section class="ia-strip" data-insight-strip aria-label="Top decisions"><h3>Top 3 decisions now</h3><ol>${top.map(c =>
+  return `<section class="ia-strip" data-insight-strip aria-label="Top decisions"><div class="ia-strip-head"><h3>Top 3 decisions now</h3><span class="ia-strip-sub">Prioritized by urgency</span></div><ol>${top.map(c =>
     `<li><span class="ia-light" data-light="${esc(c.decision!.light)}" aria-hidden="true"></span><span class="ia-text"><span class="sr-only">${esc(LIGHT_WORD[c.decision!.light] ?? '')}: </span>${esc(c.decision!.text)}</span><button type="button" class="ia-btn" data-insight-goto="${esc(c.action.targetPage)}">${esc(c.action.label)} →</button></li>`).join('')}</ol></section>`
 }
 
+function statSizeClass(value: string): string {
+  if (value.length > 20) return ' class="ia-stat-compact"'
+  if (value.length > 12) return ' class="ia-stat-md"'
+  return ''
+}
+
 export function cardHtml(c: InsightCard, single = false): string {
-  const head = (extra: string) => `<header class="ia-head"><div class="ia-head-main"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><h3 class="ia-q">${esc(c.question)}</h3></div><div class="ia-tags">${extra}</div></header>`
+  const head = (extra: string) => `<header class="ia-head"><div class="ia-head-meta"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><div class="ia-tags">${extra}</div></div><h3 class="ia-q">${esc(c.question)}</h3></header>`
   if (c.status !== 'ok') return `<article class="ia-card ia-unavail${single ? ' ia-single' : ''}" data-insight-card="${esc(c.id)}" data-insight-status="unavailable">
-    ${head('<span class="ia-badge">Unavailable</span>')}<div class="ia-body"><p role="status">${esc(UNAVAILABLE_TEXT)}</p></div>
+    ${head('<span class="ia-badge">Unavailable</span>')}<div class="ia-body"><p class="ia-unavail-msg" role="status"><span class="ia-unavail-dot" aria-hidden="true"></span><span>${esc(UNAVAILABLE_TEXT)}</span></p></div>
     <div class="ia-foot"><button type="button" class="ia-btn" data-insight-retry>Retry</button></div></article>`
   const dots = Math.max(0, Math.min(4, c.confidence?.dots ?? 0))
   const conf = `<span class="ia-badge" title="${esc(c.confidence?.phrase ?? '')}"><span class="ia-dots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= dots ? 'on' : ''}"></i>`).join('')}</span> <span class="sr-only">Confidence ${dots} of 4:</span> ${esc(c.evidenceType)}</span>`
-  const retro = c.retrospective ? '<span class="ia-badge" data-insight-retro>Tested on past data</span>' : ''
+  const retro = c.retrospective ? '<span class="ia-badge ia-badge-retro" data-insight-retro>Tested on past data</span>' : ''
   const tags = `<span class="sr-only" data-insight-evidence>${esc(c.evidenceType)}</span>${retro}${conf}`
   const scope = c.scope ? `<div class="ia-scope" data-insight-scope><span>${esc(c.scope.period)}</span><span>${esc(c.scope.population)}</span>${c.scope.denominator ? `<span>${esc(c.scope.denominator)}</span>` : ''}</div>` : ''
-  const stats = c.visual?.kind === 'lead-time-compare' ? '' : `<div class="ia-stats">${(c.stats ?? []).map(s => `<div class="ia-stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}</div>`
+  const stats = c.visual?.kind === 'lead-time-compare' ? '' : `<div class="ia-stats">${(c.stats ?? []).map(s => `<div class="ia-stat"><strong${statSizeClass(s.value)}>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}</div>`
   const readNote = c.model ? `<p class="ia-read" data-insight-read><b>How to read it:</b> ${esc(c.model.read)}</p>` : ''
   const caveats = c.caveats.length ? `<ul class="ia-caveats" data-insight-caveats>${c.caveats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
+  const metaGroup = scope || caveats ? `<div class="ia-meta-group">${scope}${caveats}</div>` : ''
   const details = (c.details ?? []).map(d => `<tr><th scope="row">${esc(d.label)}</th><td>${esc(d.value)}</td></tr>`).join('')
   return `<article class="ia-card${single ? ' ia-single' : ''}" data-insight-card="${esc(c.id)}" data-insight-status="ok">
     ${head(tags)}
@@ -446,12 +480,11 @@ export function cardHtml(c: InsightCard, single = false): string {
         <p class="ia-meaning"><b>What it means:</b> ${esc(c.meaning ?? '')}</p>
       </div>
       ${readNote}
-      ${scope}
-      ${caveats}
+      ${metaGroup}
     </div>
     ${c.model ? `<div class="ia-model-bar">${modelDetailsHtml(c.model)}</div>` : ''}
     <div class="ia-foot">
-      <details><summary>Details ▸</summary><table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
+      <details><summary>Details</summary><table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
       ${single ? '' : `<button type="button" class="ia-btn" data-insight-goto="${esc(c.action.targetPage)}">${esc(c.action.label)} →</button>`}
     </div></article>`
 }
@@ -481,9 +514,15 @@ export function installInsightCards(root: HTMLElement): () => void {
   let disposed = false
 
   const render = (slot: Slot, cards: InsightCard[]) => {
-    slot.host.innerHTML = slot.single
-      ? cards.map(c => cardHtml(c, true)).join('')
-      : `${decisionStripHtml(cards)}<p class="ia-intro">Seven business questions answered from live sales data. Each card leads with the action, key numbers, and visual, with method details in the footer.</p><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
+    if (slot.single) {
+      slot.host.innerHTML = cards.map(c => cardHtml(c, true)).join('')
+      return
+    }
+    const okCount = cards.filter(c => c.status === 'ok').length
+    const totalCount = cards.length
+    const liveState = okCount === 0 ? 'none' : okCount === totalCount ? 'all' : 'partial'
+    const liveBadge = totalCount ? `<span class="ia-live-pill" data-state="${liveState}"><i aria-hidden="true"></i>${okCount} of ${totalCount} answers live</span>` : ''
+    slot.host.innerHTML = `${decisionStripHtml(cards)}<div class="ia-board-head"><div><h3 class="ia-board-title">Business questions</h3><p class="ia-intro">Seven business questions answered from live sales data. Each card leads with the action, key numbers, and visual, with method details in the footer.</p></div>${liveBadge}</div><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
   }
   const failAll = (slot: Slot) => {
     const pages = slot.single ? [slot.page] : Object.keys(INSIGHT_PAGE_HOSTS)

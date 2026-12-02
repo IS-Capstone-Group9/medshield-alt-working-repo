@@ -36,6 +36,7 @@ function formatManilaTimestamp(iso?: string): string {
   try {
     return new Intl.DateTimeFormat('en-PH', {
       timeZone: 'Asia/Manila',
+      year: 'numeric',
       month: 'short',
       day: '2-digit',
       hour: '2-digit',

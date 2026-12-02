@@ -2,9 +2,13 @@
 export function installPlanningGuidance(page: HTMLElement, scenario: HTMLElement, stock: HTMLElement) {
   const style = document.createElement('style')
   style.textContent = `#page-inventory[data-planning-task="scenario"]>#planningSummary{display:none!important}
-    #planningSteps{margin:12px 0;padding-left:22px;font-size:13px;line-height:1.7}
-    #planningInputHelp,#planningNextStep,#planningStockPurpose{font-size:13px;line-height:1.6;color:var(--text-secondary)}#planningStockPurpose{color:inherit}
-    #planningInputErrors{margin:16px 0;padding:12px 16px;border:1px solid #c47878;border-radius:8px;background:#fff6f6;color:#7d2929;overflow-wrap:anywhere}
+    #planningIntroBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:8px 0 10px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+    #planningSteps{margin:0;padding-left:18px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12.5px;line-height:1.5;color:#0f2a44;font-weight:500}
+    #planningHelpDetails{font-size:12px;color:var(--text-secondary)}
+    #planningHelpDetails summary{cursor:pointer;font-weight:600;color:#0f2a44}
+    #planningInputHelp,#planningNextStep,#planningStockPurpose{font-size:12.5px;line-height:1.5;color:var(--text-secondary);margin:6px 0 0}#planningStockPurpose{color:inherit}
+    #planningScenarioPanel table th:first-child,#planningScenarioPanel table td:first-child{position:sticky;left:0;background:var(--bg-card,#fff);z-index:1;box-shadow:1px 0 0 #e2e8f0}
+    #planningInputErrors{margin:14px 0;padding:12px 16px;border:1px solid #c47878;border-radius:8px;background:#fff6f6;color:#7d2929;overflow-wrap:anywhere}
     #planningInputErrors[hidden],#planningReloadSource[hidden]{display:none!important}
     #planningInputErrors p{margin:0 0 8px;font-weight:600}#planningInputErrors ul{margin:0;padding-left:20px}
     #planningInputErrors button{background:transparent;border:0;padding:4px 0;font:inherit;color:inherit;text-align:left;text-decoration:underline;cursor:pointer}
@@ -13,7 +17,8 @@ export function installPlanningGuidance(page: HTMLElement, scenario: HTMLElement
     #planningScenarioPanel button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}`
   page.append(style)
   const introduction = document.createElement('div')
-  introduction.innerHTML = '<ol id="planningSteps"><li>Choose the buyers, area and months to cover.</li><li>Enter each product’s demand, stock and pack costs.</li><li>Confirm your assumptions, calculate, then review and export.</li></ol><p id="planningInputHelp">All six product fields are required. Enter 0 for no stock, no reserve or no supplier packs; a blank is unknown. Use the same product unit for demand, stock and pack size. The starting spending limit is an editable example.</p>'
+  introduction.id = 'planningIntroBar'
+  introduction.innerHTML = '<ol id="planningSteps"><li>Set scope &amp; spending limit</li><li>Enter product demand, stock &amp; pack costs</li><li>Confirm assumptions &amp; calculate</li></ol><details id="planningHelpDetails"><summary>Input rules &amp; blank vs. zero help</summary><p id="planningInputHelp">All six product fields are required. Enter 0 for no stock, no reserve or no supplier packs; a blank is treated as unknown. Use the same unit for demand, stock and pack size. The starting spending limit is an editable example.</p></details>'
   scenario.querySelector('.chart-header')?.after(introduction)
   const stockPurpose = document.createElement('p'); stockPurpose.id = 'planningStockPurpose'
   stockPurpose.textContent = 'Review estimates from past sales. Amounts are in pesos; pack and unit references have their own review status.'

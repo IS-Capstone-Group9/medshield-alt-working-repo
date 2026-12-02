@@ -114,24 +114,28 @@ export function installCategoryForecastPanel(root: HTMLElement) {
   panel.innerHTML = `<style>${STYLE}</style>
     <div class="cf-head">
       <div class="cf-head-left">
-        <h2>Routine Forecast by Business Category (Gold v2)</h2>
-        <span class="cf-badge">Decision 066 · Candidate</span>
+        <h2>Routine Forecast by Business Category</h2>
+        <span class="cf-badge">Candidate planning</span>
       </div>
       <button type="button" id="cfExport" class="cf-export" disabled>Export CSV</button>
     </div>
     <div class="cf-body" data-summary-keep>
-      <p id="cfStatus" class="cf-status" role="status">Loading Gold v2 category forecasts…</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <p id="cfStatus" class="cf-status" role="status">Loading category forecasts…</p>
+        <button type="button" id="cfRetry" class="btn btn-secondary" hidden>Retry</button>
+      </div>
       <div id="cfContent" hidden>
+        <p id="cfScopeLine" class="cf-note" style="margin:0 0 10px"></p>
         <p id="cfBias" class="cf-bias"></p>
         <div class="cf-scroll" tabindex="0" role="region" aria-label="Forecastable business categories">
           <table>
             <thead>
               <tr>
                 <th scope="col">Series</th>
-                <th scope="col" class="cf-num" id="cfNextCol">Next month</th>
+                <th scope="col" class="cf-num" id="cfNextCol">Target month</th>
                 <th scope="col" class="cf-num">80% range</th>
-                <th scope="col" class="cf-num">Next quarter</th>
-                <th scope="col" class="cf-num">Backtest WAPE</th>
+                <th scope="col" class="cf-num">Target quarter</th>
+                <th scope="col" class="cf-num" title="Weighted absolute percentage error on past test months">Avg error (%)</th>
                 <th scope="col" class="cf-num" title="Average monthly miss in pesos over the backtest months">Avg monthly miss (₱)</th>
                 <th scope="col" class="cf-num">Bias</th>
                 <th scope="col" class="cf-num">In range</th>
@@ -149,7 +153,7 @@ export function installCategoryForecastPanel(root: HTMLElement) {
                   <th scope="col">Series</th>
                   <th scope="col" class="cf-num">Routine (last 12m)</th>
                   <th scope="col" class="cf-num">Large orders (last 12m)</th>
-                  <th scope="col" class="cf-num">Backtest WAPE</th>
+                  <th scope="col" class="cf-num" title="Weighted absolute percentage error on past test months">Avg error (%)</th>
                   <th scope="col" class="cf-num" title="Average monthly miss in pesos over the backtest months">Avg monthly miss (₱)</th>
                   <th scope="col">Status</th>
                 </tr>
@@ -158,13 +162,16 @@ export function installCategoryForecastPanel(root: HTMLElement) {
             </table>
           </div>
         </details>
-        <p id="cfNote" class="cf-note"></p>
+        <details style="margin-top:10px;font-size:12px;color:#526477">
+          <summary style="cursor:pointer;font-weight:600;color:#0f2a44">Method &amp; source details</summary>
+          <p id="cfNote" class="cf-note"></p>
+        </details>
       </div>
     </div>`
 
   target.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>(`#${id}`)!
-  const controller = new AbortController()
+  let controller = new AbortController()
   let disposed = false
   let payload: CategoryForecastsPayload | null = null
 
@@ -221,54 +228,69 @@ export function installCategoryForecastPanel(root: HTMLElement) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   })
 
-  getJson<CategoryForecastsPayload>('/api/sales/category-forecasts', { signal: controller.signal })
-    .then((data) => {
-      if (disposed) return
-      payload = data
-      q('cfNextCol').textContent = monthLabel(data.source.next_month)
-      q('cfBias').textContent = data.peso_miss_note ? `${data.bias_note} ${data.peso_miss_note}` : data.bias_note
+  const load = () => {
+    controller.abort()
+    controller = new AbortController()
+    const signal = controller.signal
+    q('cfStatus').hidden = false
+    q('cfStatus').textContent = 'Loading category forecasts…'
+    q<HTMLButtonElement>('cfRetry').hidden = true
+    q<HTMLButtonElement>('cfExport').disabled = true
+    getJson<CategoryForecastsPayload>('/api/sales/category-forecasts', { signal })
+      .then((data) => {
+        if (disposed || signal.aborted) return
+        payload = data
+        q('cfScopeLine').textContent = `Sales through ${monthLabel(data.source.latest_month)} · Target month: ${monthLabel(data.source.next_month)} (stored projection) · Routine sales under ₱500k`
+        q('cfNextCol').textContent = monthLabel(data.source.next_month)
+        q('cfBias').textContent = data.peso_miss_note ? `${data.bias_note} ${data.peso_miss_note}` : data.bias_note
 
-      q('cfForecastBody').innerHTML = data.with_peso_forecast
-        .map(
-          (r) => `<tr>
-            <td><strong>${esc(r.series)}</strong></td>
-            <td class="cf-num"><strong>${fmtM(r.forecast_next_month_php)}</strong></td>
-            <td class="cf-num">${fmtM(r.range_low_php)} – ${fmtM(r.range_high_php)}</td>
-            <td class="cf-num"><strong>${fmtM(r.forecast_quarter_php)}</strong></td>
-            <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
-            <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
-            <td class="cf-num">${fmtSignedPct(r.test_bias_pct)}</td>
-            <td class="cf-num">${fmtPct(r.range_inside_pct)}</td>
-          </tr>`,
-        )
-        .join('')
+        q('cfForecastBody').innerHTML = data.with_peso_forecast
+          .map(
+            (r) => `<tr>
+              <td><strong>${esc(r.series)}</strong></td>
+              <td class="cf-num"><strong>${fmtM(r.forecast_next_month_php)}</strong></td>
+              <td class="cf-num">${fmtM(r.range_low_php)} – ${fmtM(r.range_high_php)}</td>
+              <td class="cf-num"><strong>${fmtM(r.forecast_quarter_php)}</strong></td>
+              <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
+              <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
+              <td class="cf-num">${fmtSignedPct(r.test_bias_pct)}</td>
+              <td class="cf-num">${fmtPct(r.range_inside_pct)}</td>
+            </tr>`,
+          )
+          .join('')
 
-      q('cfIrregSummary').textContent =
-        `${data.counts.too_irregular} categories too irregular for a peso forecast (backtest WAPE > 50%)`
-      q('cfIrregBody').innerHTML = [...data.irregular_series]
-        .sort((a, b) => (b.avg_monthly_miss_php ?? -1) - (a.avg_monthly_miss_php ?? -1))
-        .map(
-          (r) => `<tr>
-            <td>${esc(r.series)}</td>
-            <td class="cf-num">${fmtM(r.routine_last_12m_php)}</td>
-            <td class="cf-num">${fmtM(r.large_orders_last_12m_php)}</td>
-            <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
-            <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
-            <td style="color:#526477">Use watchlist / sell-next-month outlook</td>
-          </tr>`,
-        )
-        .join('')
+        q('cfIrregSummary').textContent =
+          `${data.counts.too_irregular} categories too irregular for a peso forecast (average error > 50%)`
+        q('cfIrregBody').innerHTML = [...data.irregular_series]
+          .sort((a, b) => (b.avg_monthly_miss_php ?? -1) - (a.avg_monthly_miss_php ?? -1))
+          .map(
+            (r) => `<tr>
+              <td>${esc(r.series)}</td>
+              <td class="cf-num">${fmtM(r.routine_last_12m_php)}</td>
+              <td class="cf-num">${fmtM(r.large_orders_last_12m_php)}</td>
+              <td class="cf-num">${fmtPct(r.test_wape_pct)}</td>
+              <td class="cf-num" data-peso-miss>${fmtMiss(r.avg_monthly_miss_php)}</td>
+              <td style="color:#526477">Use watchlist / sell-next-month outlook</td>
+            </tr>`,
+          )
+          .join('')
 
-      q('cfNote').textContent = `${data.guardrail} Latest sales: ${monthLabel(data.source.latest_month)}. Rules SHA: ${data.source.rules_sha256.slice(0, 12)}…`
-      q('cfStatus').hidden = true
-      q('cfContent').hidden = false
-      q<HTMLButtonElement>('cfExport').disabled = false
-    })
-    .catch(() => {
-      if (disposed || controller.signal.aborted) return
-      q('cfStatus').textContent = 'Category forecasts unavailable. No substitute values are shown.'
-      q('cfContent').hidden = true
-    })
+        q('cfNote').textContent = `${data.guardrail} Reference method: Six-month sales average (mean_6, Decision 066, Gold v2). Latest sales: ${monthLabel(data.source.latest_month)}. Rules SHA: ${data.source.rules_sha256.slice(0, 12)}…`
+        q('cfStatus').hidden = true
+        q('cfContent').hidden = false
+        q<HTMLButtonElement>('cfExport').disabled = false
+      })
+      .catch(() => {
+        if (disposed || signal.aborted) return
+        q('cfStatus').hidden = false
+        q('cfStatus').textContent = 'Category forecasts unavailable. No substitute values are shown.'
+        q<HTMLButtonElement>('cfRetry').hidden = false
+        q('cfContent').hidden = true
+        q<HTMLButtonElement>('cfExport').disabled = true
+      })
+  }
+  q('cfRetry').addEventListener('click', load)
+  load()
 
   return () => {
     disposed = true
