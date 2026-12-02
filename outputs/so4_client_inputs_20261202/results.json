@@ -1,0 +1,287 @@
+{
+ "post_hoc": true,
+ "client_inputs_date": "2026-12-02",
+ "ingredients": 278,
+ "leads_days": [
+  7,
+  14,
+  30
+ ],
+ "shelf_life_months": [
+  12,
+  24,
+  36
+ ],
+ "cells": [
+  {
+   "lead_days": 7,
+   "shelf_life": 12,
+   "policy": "SINGLE",
+   "routine_fill_pct": 84.36934722015216,
+   "avg_stock_php": 10496973.29514872,
+   "expired_share_pct": 6.58280746338926,
+   "expired_php_per_year": 2950266.196215687,
+   "large_from_stock_pct": 40.13721465963219
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 12,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 64.9872614190234,
+   "avg_stock_php": 4275606.388632779,
+   "expired_share_pct": 3.261879850859579,
+   "expired_php_per_year": 700587.5445692814,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 12,
+   "policy": "COVER",
+   "routine_fill_pct": 80.32201290004207,
+   "avg_stock_php": 8776582.887320291,
+   "expired_share_pct": 5.598348660054726,
+   "expired_php_per_year": 2390958.7145098033,
+   "large_from_stock_pct": 37.396067199515215
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 24,
+   "policy": "SINGLE",
+   "routine_fill_pct": 84.80425585899881,
+   "avg_stock_php": 12313851.315117495,
+   "expired_share_pct": 2.522998345867098,
+   "expired_php_per_year": 1094821.571564705,
+   "large_from_stock_pct": 40.85296952895455
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 24,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 65.54537547990466,
+   "avg_stock_php": 4768139.624166072,
+   "expired_share_pct": 1.3815802271219273,
+   "expired_php_per_year": 293116.21865032666,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 24,
+   "policy": "COVER",
+   "routine_fill_pct": 81.15907220652878,
+   "avg_stock_php": 10903868.491764821,
+   "expired_share_pct": 2.1483371368049164,
+   "expired_php_per_year": 906521.6219607842,
+   "large_from_stock_pct": 38.62927635253034
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 36,
+   "policy": "SINGLE",
+   "routine_fill_pct": 85.29283220144309,
+   "avg_stock_php": 13847157.273721952,
+   "expired_share_pct": 1.5316461305013827,
+   "expired_php_per_year": 662000.1749542484,
+   "large_from_stock_pct": 41.68697646577345
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 36,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 65.82932411830853,
+   "avg_stock_php": 5069140.899594888,
+   "expired_share_pct": 0.6329225754580409,
+   "expired_php_per_year": 133939.3740575163,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 36,
+   "policy": "COVER",
+   "routine_fill_pct": 81.54755161240847,
+   "avg_stock_php": 12259221.857843012,
+   "expired_share_pct": 1.3318573899425268,
+   "expired_php_per_year": 560302.7843137254,
+   "large_from_stock_pct": 39.54958224278621
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 12,
+   "policy": "SINGLE",
+   "routine_fill_pct": 86.55430028530455,
+   "avg_stock_php": 13365785.53203217,
+   "expired_share_pct": 8.119107221455815,
+   "expired_php_per_year": 4028160.2978248363,
+   "large_from_stock_pct": 45.684039000048784
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 12,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 68.10977302783724,
+   "avg_stock_php": 5164254.5323492205,
+   "expired_share_pct": 4.052432130290711,
+   "expired_php_per_year": 923553.9899006536,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 12,
+   "policy": "COVER",
+   "routine_fill_pct": 80.32201290004207,
+   "avg_stock_php": 8776582.887320291,
+   "expired_share_pct": 5.598348660054726,
+   "expired_php_per_year": 2390958.7145098033,
+   "large_from_stock_pct": 37.396067199515215
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 24,
+   "policy": "SINGLE",
+   "routine_fill_pct": 87.06566408390191,
+   "avg_stock_php": 15675285.563084155,
+   "expired_share_pct": 2.985396825965127,
+   "expired_php_per_year": 1420509.4213542491,
+   "large_from_stock_pct": 46.740970798107554
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 24,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 68.76674543864819,
+   "avg_stock_php": 5791808.97905834,
+   "expired_share_pct": 1.6030920537326168,
+   "expired_php_per_year": 359119.3969908495,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 24,
+   "policy": "COVER",
+   "routine_fill_pct": 81.15907220652878,
+   "avg_stock_php": 10903868.491764821,
+   "expired_share_pct": 2.1483371368049164,
+   "expired_php_per_year": 906521.6219607842,
+   "large_from_stock_pct": 38.62927635253034
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 36,
+   "policy": "SINGLE",
+   "routine_fill_pct": 87.7697062475677,
+   "avg_stock_php": 17747361.893188003,
+   "expired_share_pct": 1.6853331323012843,
+   "expired_php_per_year": 797705.1930614379,
+   "large_from_stock_pct": 47.834295558105076
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 36,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 69.13843707805628,
+   "avg_stock_php": 6166551.3574931715,
+   "expired_share_pct": 0.7554684419642822,
+   "expired_php_per_year": 168789.70051241826,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 36,
+   "policy": "COVER",
+   "routine_fill_pct": 81.54755161240847,
+   "avg_stock_php": 12259221.857843012,
+   "expired_share_pct": 1.3318573899425268,
+   "expired_php_per_year": 560302.7843137254,
+   "large_from_stock_pct": 39.54958224278621
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 12,
+   "policy": "SINGLE",
+   "routine_fill_pct": 89.69277917924886,
+   "avg_stock_php": 19245351.964506544,
+   "expired_share_pct": 10.828277082274084,
+   "expired_php_per_year": 6278565.812196077,
+   "large_from_stock_pct": 54.20871375216419
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 12,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 73.95561295283454,
+   "avg_stock_php": 7460376.6047647,
+   "expired_share_pct": 6.457106339135783,
+   "expired_php_per_year": 1653310.9398039216,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 12,
+   "policy": "COVER",
+   "routine_fill_pct": 80.32201290004207,
+   "avg_stock_php": 8776582.887320291,
+   "expired_share_pct": 5.598348660054726,
+   "expired_php_per_year": 2390958.7145098033,
+   "large_from_stock_pct": 37.396067199515215
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 24,
+   "policy": "SINGLE",
+   "routine_fill_pct": 90.2946701699578,
+   "avg_stock_php": 22734280.70106865,
+   "expired_share_pct": 3.64909894869765,
+   "expired_php_per_year": 1985582.1315294125,
+   "large_from_stock_pct": 55.45981801679732
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 24,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 74.90103582052008,
+   "avg_stock_php": 8517842.023931332,
+   "expired_share_pct": 2.2097619657457552,
+   "expired_php_per_year": 548522.6416078429,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 24,
+   "policy": "COVER",
+   "routine_fill_pct": 81.15907220652878,
+   "avg_stock_php": 10903868.491764821,
+   "expired_share_pct": 2.1483371368049164,
+   "expired_php_per_year": 906521.6219607842,
+   "large_from_stock_pct": 38.62927635253034
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 36,
+   "policy": "SINGLE",
+   "routine_fill_pct": 91.35951731459726,
+   "avg_stock_php": 25949705.74238887,
+   "expired_share_pct": 1.9965731501734543,
+   "expired_php_per_year": 1078501.4030588232,
+   "large_from_stock_pct": 57.220953313995274
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 36,
+   "policy": "SEGMENT",
+   "routine_fill_pct": 75.43172182786832,
+   "avg_stock_php": 9133820.326771155,
+   "expired_share_pct": 1.1078316838599638,
+   "expired_php_per_year": 274098.5625882353,
+   "large_from_stock_pct": 0.0
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 36,
+   "policy": "COVER",
+   "routine_fill_pct": 81.54755161240847,
+   "avg_stock_php": 12259221.857843012,
+   "expired_share_pct": 1.3318573899425268,
+   "expired_php_per_year": 560302.7843137254,
+   "large_from_stock_pct": 39.54958224278621
+  }
+ ]
+}

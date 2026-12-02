@@ -1,5 +1,10 @@
 # Model register
 
+## SO4 replay with client operating inputs — 2 December 2026
+
+Post-hoc (not pre-registered), 278 ingredients on catalog v2. Client lead time 7–30 days and shelf life 24–36 months: SINGLE 84.8–91.4% routine fill, ₱12.3M–₱26.0M stock, 1.5–3.7% simulated expiry (₱0.66M–₱1.99M/yr; client reports ₱0.5M–₱1M actual). The 12-month assumption overstated expiry two to five times. Ordering unchanged; stock held, not expiry, is now the main cost of more coverage. Applies to routine, non-contract replenishment (buying is contract-driven). [Evidence](../outputs/so4_client_inputs_20261202/README.md).
+
+
 ## Prescriptive tools — Growth Scenario (SO4), 24 November 2026
 
 *(Removed 29 November 2026, [decision 041](DECISIONS.md#041-growth-scenario-removed-supersedes-037).)*

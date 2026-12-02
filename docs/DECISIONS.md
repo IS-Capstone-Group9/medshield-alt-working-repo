@@ -965,3 +965,15 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - Hash-pinned Gold reference table `workspace.medshield_warehouse.reference_disease_literature_benchmarks_v1_candidate` (`5` rows, SHA-256 `d3e7a0d7848e…`) is loaded and verified via `databricks_updated_2/medshield_project/load_disease_literature_benchmarks_20261201.ts`.
 - Gateway serves authenticated, fail-closed `GET /api/planning/disease-evidence` (`503` on outage/drift) and enriches `GET /api/planning/disease-medicine-outlook` with `literature_consistency` per disease.
 - Dashboard navigation separates **Sales forecast** (`Sales Forecasts`, `Inventory Planning`) from **Seasonal preparedness** (`Seasonal & Health`), and displays one concise evidence line on Track 2 pages while keeping methodology detail in the paper. Candidate planning evidence; authorizes no purchase.
+
+
+## 068. Client operating inputs replace shelf-life and lead-time assumptions for SO4
+
+**Decision (2 December 2026, Adrian):** The client's verbal answers become the reference values for SO4 scenario reporting: supplier lead time 7 days (normal) to 30 days (worst), shelf life on receipt 24–36 months, storage about ₱50,000 a month, actual expired stock ₱0.5M–₱1M a year. Buying is contract-driven, so stock-policy and EOQ/ROP results describe routine, non-contract replenishment only.
+
+**Basis:** Post-hoc replay [outputs/so4_client_inputs_20261202/](../outputs/so4_client_inputs_20261202/README.md): SINGLE simulated expiry 1.5–3.7% at the client's settings versus 6.6–10.8% at 12 months; simulated ₱0.66M–₱1.99M a year overlaps the reported ₱0.5M–₱1M. Policy ordering unchanged.
+
+**Consequences:**
+- No pre-registered verdict is re-judged; the 21 November registered reference (87.0% / ₱12.58M / 7.8%, 12-month shelf life) stays as recorded history.
+- Values stay labelled as scenario inputs (verbal, not records) in `config/planning_assumptions.json` (`client_reported_20261202`); runtime defaults stay disabled.
+- Still missing: per-order processing cost (EOQ), average stock value (holding %), months of stock kept, validation of findings, and post-turnover data. Contract-driven buying is the Chapter 4–5 explanation for weak seasonality and the absent disease–sales link. Authorizes no purchase.

@@ -1,5 +1,14 @@
 # MedShield Current State
 
+## Client operating inputs and SO4 replay re-run — 2 December 2026
+
+The client answered the business-information request (verbal): supplier lead time at least 1 week, worst about 1 month; delivery to clients 2–3 days after receipt; shelf life on receipt 2–3 years; storage about ₱50,000 a month; actual expired stock ₱0.5M–₱1M a year; buying is contract-driven (the full contract must be delivered). No per-order processing cost or average stock value was given; post-turnover data was not committed. See [Decision 068](DECISIONS.md#068-client-operating-inputs-replace-shelf-life-and-lead-time-assumptions-for-so4).
+
+- **Post-hoc replay ([outputs/so4_client_inputs_20261202/](../outputs/so4_client_inputs_20261202/README.md)):** 278 medicine ingredients (catalog v2), lead 7/14/30 days × shelf life 12/24/36 months. At the client's settings SINGLE serves 84.8–91.4%, holds ₱12.3M–₱26.0M and simulates 1.5–3.7% expiry (₱0.66M–₱1.99M a year), against 6.6–10.8% at the old 12-month assumption. Every policy stays under the SO4 ≤5% expiry target. Policy ordering unchanged; registered verdicts unchanged.
+- **System:** `config/planning_assumptions.json` A1/A2/A3/A6 carry `client_reported_20261202` notes (labels stay Assumed; runtime defaults stay disabled). `backend/src/prescriptivePolicy.ts` adds the study to the G05 validation crosswalk (shown as not evaluated for the served family cohort).
+- **Verification (2 December 2026):** register loader OK; `services.tests.test_planning_assumptions` 2/2 OK; backend `tests/prescriptivePolicy.test.ts` + `tests/baselinePlan.test.ts` 14/14 pass; `npx tsc --noEmit` clean. Full suites: fixtures PASS (73); backend `tests/*.test.ts` 824/827 (the 3 failures are the known pre-existing `http-boundaries` and `regionalCodeRollback` ones; `http-boundaries` fails identically with this change removed); Python `services/tests` 710/710 OK with system Python 3.13 (the `.venv-predictive` interpreter lacks flask/pulp/requests and is not the test environment); frontend `npm run lint` clean. Frontend build and live Databricks readback not run.
+
+
 ## Disease & weather evidence program and two-track DSS integration — 1 December 2026
 
 Completed all five phases of the Disease & Weather Evidence Program ([outputs/disease_weather_program_20261201/](../outputs/disease_weather_program_20261201/)) and formalized the strict two-track architecture in [Decision 067](DECISIONS.md#067-two-track-disease--weather-architecture-and-literature-validated-track-2) (`DOH / PAGASA / NASA POWER / PSA → Bronze → Silver → Gold → bridge views → Express gateway → Next.js dashboard`, separated into **Track 1: Sales forecast** on client sales / `mean_6` and **Track 2: Seasonal preparedness** validated against territory disease data and peer-reviewed literature):

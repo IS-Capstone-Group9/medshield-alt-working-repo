@@ -49,6 +49,8 @@ export const POLICY_STUDIES = [
     families: null, start: '2020-01', origins: 'prior-year A families', cost_basis: 'not_used', history_gates: false},
   {study: 'outputs/so4_segment_policy_20261121', claim: 'Single reference: 87.0% routine fill, 7.8% simulated expiry (12-month shelf life)', grain: 'ingredient', mapping_sha256: null,
     families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
+  {study: 'outputs/so4_client_inputs_20261202', claim: 'Client inputs (lead 7–30d, shelf life 24–36 months): single reference 84.8–91.4% routine fill, 1.5–3.7% simulated expiry (post-hoc)', grain: 'ingredient', mapping_sha256: null,
+    families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
   {study: 'outputs/v2_policy_replay_20261129', claim: '93.9% cycle service vs 91.6% target (14d); 32.8% less stock than uniform rule (23.6–42.4% across 7–30d); 3.4% simulated FEFO expiry', grain: 'family',
     mapping_sha256: '8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf',
     families: 45, start: '2020-01', origins: '2021-12..2026-07', cost_basis: 'recorded_family_tp', history_gates: true},
