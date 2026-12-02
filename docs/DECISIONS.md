@@ -977,3 +977,11 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - No pre-registered verdict is re-judged; the 21 November registered reference (87.0% / ₱12.58M / 7.8%, 12-month shelf life) stays as recorded history.
 - Values stay labelled as scenario inputs (verbal, not records) in `config/planning_assumptions.json` (`client_reported_20261202`); runtime defaults stay disabled.
 - Still missing: per-order processing cost (EOQ), average stock value (holding %), months of stock kept, validation of findings, and post-turnover data. Contract-driven buying is the Chapter 4–5 explanation for weak seasonality and the absent disease–sales link. Authorizes no purchase.
+
+## 071. Medicine Outlook needs no clinical review
+
+**Decision (2 December 2026, Adrian):** the territory Medicine Outlook does not require review by a clinician or pharmacist. It is not clinical advice. It is a planning aid that turns DOH disease-case outlooks into a reminder of which medicine groups to check stock for, and it never sets doses, treatments or purchase quantities.
+
+**Consequences:**
+- The SO3 disease-and-weather row moves from "Met with limits" to "Met". The outlook keeps its on-screen label as a planning aid, plus its sources and limits.
+- Clinical review is removed from the open gates in `docs/OBJECTIVE_EVALUATION_TABLE.md`. Decision 017 is unchanged: disease and weather inform preparedness only.
