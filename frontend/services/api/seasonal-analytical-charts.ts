@@ -111,7 +111,7 @@ function buildActionPlaybook(outlook: OutlookData): ActionBucket[] {
       badge: 'Verify SKU',
       color: '#64748b',
       bg: '#f1f5f9',
-      action: 'Low sales / unmapped; confirm pack & G04.',
+      action: 'Low sales / unmapped; confirm pack size and catalog status.',
       items: [],
     },
   }
@@ -257,7 +257,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
   <div class="sa-shell">
     <div class="sa-banner">
       <h2 id="saHubTitle">Seasonal &amp; Health · Quick Analytics</h2>
-      <span class="sa-pill">Track 2 planning only · mean_6 sales forecast unchanged</span>
+      <span class="sa-pill">Seasonal planning context · sales forecast unchanged</span>
     </div>
     <div id="saHubStatus" class="sa-status" role="status">Loading Track 2 charts…</div>
     <div id="saHubBody" class="sa-body" hidden>
@@ -393,23 +393,27 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
     const nowIdx = latestOutlook ? Number(latestOutlook.month.slice(5)) - 1 : -1
     const nowCls = (idx: number) => (idx === nowIdx ? ' sa-now' : '')
 
-    const head = `<thead><tr><th class="sa-hm-name">Signal</th>${MON.map((m, i) => `<th class="${nowCls(i).trim()}">${m}${i === nowIdx ? ' ●' : ''}</th>`).join('')}</tr></thead>`
+    const weatherClass = (v: number, high: number, mid: number) =>
+      v >= high ? 'sa-w3' : v >= mid ? 'sa-w2' : v > 0 ? 'sa-w1' : 'sa-w0'
+
+    const head = `<thead><tr><th class="sa-hm-name">Disease (× avg)</th>${MON.map((m, i) => `<th class="${nowCls(i).trim()}">${m}${i === nowIdx ? ' ●' : ''}</th>`).join('')}</tr></thead>`
     const bodyRows = rows.map(
       (r) =>
         `<tr><th class="sa-hm-name">${esc(r.disease)}</th>${r.seasonal_index
           .map((v, i) => `<td class="${cellClass(v)}${nowCls(i)}">${v === null ? '—' : v.toFixed(1) + '×'}</td>`)
           .join('')}</tr>`,
     )
+    bodyRows.push(`<tr class="sa-hm-div"><th colspan="13">Weather context (counts · separate teal scale)</th></tr>`)
     if (wetCounts) {
       bodyRows.push(
         `<tr><th class="sa-hm-name">Wet prov (/7)</th>${wetCounts
-          .map((c, i) => `<td class="${c >= 4 ? 'sa-c2' : c > 0 ? 'sa-c1' : 'sa-c0'}${nowCls(i)}">${c}</td>`)
+          .map((c, i) => `<td class="${weatherClass(c, 6, 4)}${nowCls(i)}">${c}</td>`)
           .join('')}</tr>`,
       )
     }
     bodyRows.push(
       `<tr><th class="sa-hm-name">PAR cyclones</th>${surge.weather.cyclones_entering_par_by_month
-        .map((c, i) => `<td class="${c >= 10 ? 'sa-c3' : c >= 8 ? 'sa-c2' : 'sa-c0'}${nowCls(i)}">${c}</td>`)
+        .map((c, i) => `<td class="${weatherClass(c, 12, 6)}${nowCls(i)}">${c}</td>`)
         .join('')}</tr>`,
     )
     el('saCalWrap').innerHTML = `<table class="sa-hm">${head}<tbody>${bodyRows.join('')}</tbody></table>`

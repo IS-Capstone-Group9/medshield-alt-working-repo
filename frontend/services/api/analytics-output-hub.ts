@@ -503,6 +503,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
         const target = page.querySelector<HTMLButtonElement>(output.selector)
         const enabled = ready && exportVisible(target, output.selector) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'
         setDisabled(button, !enabled)
+        if (definition.page === 'seasonal-outlook') button.hidden = !enabled
         button.title = enabled ? 'Use the existing output and its current controls.' : 'Open the relevant output panel and load its evidence first.'
       }
       for (const { section, button } of sectionButtons) setDisabled(button, !ready || !page.querySelector(section.selector))

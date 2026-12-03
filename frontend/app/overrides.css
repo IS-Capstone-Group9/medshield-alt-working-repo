@@ -2975,8 +2975,21 @@ body.nav-collapsed .nav-evidence-label {
 }
 
 :is(#page-inventory, #page-seasonal-outlook) .planning-grid--stack {
-  grid-template-areas: "main result" "detail result";
-  grid-template-rows: min-content 1fr;
+  grid-template-areas: "main result" "detail detail";
+  grid-template-rows: auto;
+}
+#page-inventory #stockPolicy > #bizCategoryPosturePanel,
+#page-inventory #stockPolicy > #largeOrderProducts {
+  grid-column: 1 / -1;
+}
+#page-inventory #medicineWatchlist .planning-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+#page-inventory #automaticBaselinePlan,
+#page-inventory #planningSummary > section:has(#psLargeOrders),
+#page-inventory #stockPolicyCrosswalk,
+#page-inventory .ia-page-host[data-insight-page="planning"] {
+  display: none !important;
 }
 
 :is(#page-inventory, #page-seasonal-outlook) .planning-main { grid-area: main; }
@@ -5344,6 +5357,20 @@ body.nav-collapsed .nav-evidence-label {
 #page-revenue :is(.table-responsive-wrap, .so1-scroll, .history-table-wrap) { max-width: 100%; overflow-x: auto; }
 #page-revenue :is(input, select, button) { font-family: inherit; }
 #page-revenue :is(.diagnostic-controls, .so1-controls, .history-controls) { gap: 12px; }
+#page-revenue #salesMarginDetails,
+.medshield-root .content #salesMarginDetails {
+  display: none !important;
+}
+.medshield-root .content #pcPanel #pcList.pc-treemap button.pc-tile {
+  height: 100% !important;
+  min-height: 100% !important;
+  padding: 14px 16px !important;
+  border-radius: 10px !important;
+  align-items: stretch !important;
+}
+.medshield-root .content #pcPanel #pcDrill:not([hidden]) {
+  display: block !important;
+}
 /* Primary Growth charts each keep the full available width. */
 @media (min-width: 1250px) {
   #page-revenue [data-sales-output-panel="growth"]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
@@ -8140,6 +8167,158 @@ body.nav-hidden .sidebar-backdrop {
 #page-seasonal-outlook > * {
   margin-block: 0 !important;
   min-width: 0;
+}
+#page-seasonal-outlook > .ia-page-host[data-insight-page="seasonal"] {
+  order: 99;
+}
+#page-seasonal-outlook #surgePrep,
+#page-seasonal-outlook article.sa-card:has(#saEvTitle),
+#page-seasonal-outlook #historicalContextReload {
+  display: none !important;
+}
+#page-seasonal-outlook .sa-grid-2,
+#page-seasonal-outlook .history-disclosures {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#page-seasonal-outlook .ew-panel .ew-head :is(p, .ew-meta, .ew-sub) {
+  color: #d5e4ef !important;
+}
+/* Chart 1: Independent stacked scales for Reported Disease Cases */
+#page-seasonal-outlook .ew-chart-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#page-seasonal-outlook .ew-chart-mini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  padding-top: 2px;
+}
+#page-seasonal-outlook .ew-chart-mini-head span:last-child {
+  font-weight: 600;
+  color: #526477;
+  font-variant-numeric: tabular-nums;
+}
+#page-seasonal-outlook .ew-chart.ew-chart-half {
+  height: 108px;
+}
+/* Chart 3: Separated teal weather rows & active month frame in 12-Month Heatmap */
+#page-seasonal-outlook .sa-hm tr.sa-hm-div th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #526477;
+  background: #f8fafc;
+  border-top: 2px solid #cbd5e1;
+  padding: 6px 8px;
+}
+#page-seasonal-outlook .sa-hm .sa-w0 { background: #f8fafc; color: #94a3b8; }
+#page-seasonal-outlook .sa-hm .sa-w1 { background: #e0f2fe; color: #0c4a6e; }
+#page-seasonal-outlook .sa-hm .sa-w2 { background: #7dd3fc; color: #0c4a6e; }
+#page-seasonal-outlook .sa-hm .sa-w3 { background: #0369a1; color: #ffffff; }
+#page-seasonal-outlook .sa-hm .sa-now {
+  box-shadow: inset 2px 0 0 #0f2a44, inset -2px 0 0 #0f2a44;
+  font-weight: 700;
+}
+/* Chart 4: Paired Medicine Price Growth vs CPI bars & table polish */
+#page-seasonal-outlook .ms-rmc-cpi-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 11.5px;
+  color: #526477;
+  margin-bottom: 8px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+#page-seasonal-outlook .ms-rmc-cpi-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 0;
+}
+#page-seasonal-outlook .ms-rmc-cpi-pair + .ms-rmc-cpi-pair {
+  border-top: 1px solid #eef2f6;
+}
+#page-seasonal-outlook .ms-rmc-cpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-delta {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-delta.is-slower {
+  background: #dcfce7;
+  color: #166534;
+}
+#page-seasonal-outlook .ms-rmc-cpi-delta.is-faster {
+  background: #fef3c7;
+  color: #92400e;
+}
+#page-seasonal-outlook .ms-rmc-cpi-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-line .ms-rmc-cpi-track {
+  flex: 1;
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#page-seasonal-outlook .ms-rmc-cpi-line .ms-rmc-cpi-track.is-sm {
+  height: 7px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-line .ms-rmc-cpi-fill {
+  height: 100%;
+  background: #0f2a44;
+  border-radius: 4px;
+}
+#page-seasonal-outlook .ms-rmc-cpi-line .ms-rmc-cpi-fill.is-cpi {
+  background: #cbd5e1;
+}
+#page-seasonal-outlook .ms-rmc-cpi-val {
+  width: 46px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #0f2a44;
+}
+#page-seasonal-outlook .ms-rmc-cpi-val.is-muted {
+  font-weight: 500;
+  color: #64748b;
+}
+#page-seasonal-outlook .ms-rmc-bud-fill {
+  display: block;
+  height: 100%;
+  background: #2f6db5 !important;
+  opacity: 0.9;
+}
+#page-seasonal-outlook .ms-rmc-watch {
+  margin-left: 6px;
 }
 #page-seasonal-outlook.seasonal-workspace > .seasonal-task-tabs {
   display: flex;

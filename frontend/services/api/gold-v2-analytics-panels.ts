@@ -572,9 +572,9 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
     <div class="gv2-head">
       <div class="gv2-head-left">
         <h3>Category Stock Posture &amp; Routine/Reserve Mix</h3>
-        <span class="gv2-badge">Prescriptive · Business Taxonomy v2</span>
+        <span class="gv2-badge">Category planning</span>
       </div>
-      <button type="button" id="gv2PosExport" class="gv2-export" disabled>Export CSV</button>
+      <button type="button" id="gv2PosExport" class="gv2-export" disabled>Export category posture CSV</button>
     </div>
     <div class="gv2-body" data-summary-keep>
       <p id="gv2PosStatus" class="gv2-status" role="status">Loading category planning posture…</p>

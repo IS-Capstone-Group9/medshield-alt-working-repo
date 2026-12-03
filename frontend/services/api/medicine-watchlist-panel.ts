@@ -20,7 +20,7 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
   panel.innerHTML = `
     <div class="planning-grid">
       <section class="chart-card planning-card" aria-labelledby="medicineWatchlistTitle">
-        <div class="planning-heading"><h2 class="chart-title" id="medicineWatchlistTitle">Which medicines sold again?</h2><span class="planning-label">Past test</span></div>
+        <div class="planning-heading"><h2 class="chart-title" id="medicineWatchlistTitle">Which medicines sold again?</h2><span class="planning-label">Historical replay</span></div>
         <p class="planning-meta" role="status">Open Inventory Planning to load the watchlist.</p>
         <div data-watchlist-result hidden>
           <div class="planning-hero"><strong data-watchlist-hit></strong><p data-watchlist-caption></p></div>
@@ -84,6 +84,7 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
       if (controller.signal.aborted) return
       const seasonOf = new Map<string, Set<string>>()
       for (const n of outlook?.territory_need ?? []) { const g = n.generic.trim().toLowerCase(); seasonOf.set(g, (seasonOf.get(g) ?? new Set()).add(n.disease)) }
+      let hasSeasonNeed = false
       for (const item of data.families) {
         const row = body.insertRow()
         const name = document.createElement('th')
@@ -93,7 +94,14 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
         row.insertCell().textContent = String(item.months_with_sales)
         row.insertCell().textContent = item.recorded_sale ? 'Yes' : 'No'
         const seasons = [...new Set((item.generics ?? []).flatMap(g => [...(seasonOf.get(g) ?? [])]))].sort()
+        if (seasons.length) hasSeasonNeed = true
         row.insertCell().textContent = !outlook ? 'Unavailable' : seasons.length ? `${seasons.join(', ')} season` : '–'
+      }
+      const seasonHeader = panel.querySelector<HTMLElement>('thead th:nth-child(4)')
+      if (seasonHeader) seasonHeader.hidden = !hasSeasonNeed
+      for (const row of [...body.rows]) {
+        const cell = row.cells[3]
+        if (cell) cell.hidden = !hasSeasonNeed
       }
       const e = data.evaluation
       find('hit').textContent = `${data.families.filter(item => item.recorded_sale).length} of ${data.families.length}`

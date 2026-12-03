@@ -48,8 +48,8 @@ test('Products shows sales by business category using approved analysis scope, a
   await expect(page.locator('#pcList > li')).toHaveCount(4)
   // Food & beverages must NOT be counted as medical (85.0% medical core, 10.0% non-medical, 5.0% unclassified).
   await expect(page.locator('#pcSummary')).toContainText('Medicines (Rx & OTC) lead with 70.0%. By approved analysis scope: medical core 85.0%, non-medical 10.0%, unclassified 5.0%.')
-  await page.locator('#pcList summary').first().click()
-  await expect(page.locator('#pcList table').first()).toContainText('Anti-infectives')
+  await page.locator('#pcList button.pc-tile').first().click()
+  await expect(page.locator('#pcDrill table')).toContainText('Anti-infectives')
   await page.locator('#pcYear').selectOption('2026')
   await expect(page.locator('#pcList > li')).toHaveCount(1)
   await expect(page.locator('#pcSummary')).toContainText('medical core 100.0%')

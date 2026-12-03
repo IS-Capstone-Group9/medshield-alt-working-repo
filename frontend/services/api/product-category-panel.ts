@@ -46,23 +46,76 @@ export function buildProductCategoryNarrative(
   return `${base} By approved analysis scope: ${parts.join(', ')}.`
 }
 
+const TILE_PALETTE: ReadonlyArray<{bg: string; fg: string}> = [
+  {bg: '#0f2a44', fg: '#ffffff'},
+  {bg: '#1c4e75', fg: '#ffffff'},
+  {bg: '#0b7a8c', fg: '#ffffff'},
+  {bg: '#3a7ca5', fg: '#ffffff'},
+  {bg: '#bae6fd', fg: '#0f2a44'},
+  {bg: '#e2e8f0', fg: '#0f2a44'},
+  {bg: '#fef3c7', fg: '#78350f'},
+  {bg: '#f1f5f9', fg: '#0f2a44'},
+]
+
+function categoryIcon(name: string): string {
+  const n = name.toLowerCase()
+  const base = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+  if (/vaccin|biolog|serum|rabies|immun/.test(n)) {
+    return `<svg ${base}><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>`
+  }
+  if (/antibact|infect|pharma|medicin|drug|prescrip|rx|therap/.test(n)) {
+    return `<svg ${base}><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>`
+  }
+  if (/critical|iv|fluid|inject|anesthe|hospital|emerg/.test(n)) {
+    return `<svg ${base}><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>`
+  }
+  if (/cardio|heart|metab|diabet/.test(n)) {
+    return `<svg ${base}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`
+  }
+  if (/respir|asthma|pulmon|cough|vitamin|supplem|nutrit/.test(n)) {
+    return `<svg ${base}><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+  }
+  if (/suppl|device|ppe|consum|diagnos|equip|surg/.test(n)) {
+    return `<svg ${base}><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5"/><path d="M9.5 13.5h5"/></svg>`
+  }
+  return `<svg ${base}><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`
+}
+
 const STYLE = `.pc-panel{min-width:0}.pc-panel .pc-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
   .pc-panel .pc-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0}
   .pc-panel .pc-scope-line{font-size:12px;color:var(--text-secondary,#526477);margin:2px 0 8px}
-  .pc-panel select,.pc-panel button{padding:8px 10px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}
+  .pc-panel select,.pc-panel button:not(.pc-tile){padding:8px 10px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}
   .pc-panel button:disabled{opacity:.5;cursor:not-allowed}
   .pc-panel :focus-visible{outline:2px solid #335f78;outline-offset:3px}
-  #pcList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  #pcList details{border:1px solid var(--border,#cad2da);border-radius:6px;padding:10px 12px}
-  #pcList summary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 8ch 6ch;gap:12px;align-items:center;cursor:pointer;font-size:14px}
-  .pc-track{height:16px;border-radius:3px;background:#e6edf4;overflow:hidden}.pc-track i{display:block;height:100%;background:#5B7FA6;border-radius:3px}
+  #pcList.pc-treemap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(106px,auto);gap:8px}
+  #pcList.pc-treemap>li{min-width:0;display:flex}
+  #pcList.pc-treemap>li.pc-span-lead{grid-column:span 3;grid-row:span 2;min-height:220px}
+  #pcList.pc-treemap>li.pc-span-wide{grid-column:span 3}
+  #pcList.pc-treemap>li.pc-span-med{grid-column:span 2}
+  #pcList.pc-treemap>li.pc-span-sm{grid-column:span 2}
+  .pc-tile{width:100%;border:0;border-radius:10px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font:inherit;transition:filter .14s ease,transform .12s ease}
+  .pc-tile:hover{filter:brightness(1.06)}
+  .pc-tile[aria-pressed="true"]{outline:3px solid #f59e0b;outline-offset:-3px;box-shadow:0 4px 12px rgba(15,42,68,.16)}
+  .pc-tile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .pc-tile-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.16);flex-shrink:0}
+  .pc-tile.is-light .pc-tile-icon{background:rgba(15,42,68,.08)}
+  .pc-tile-name{font-size:14px;font-weight:700;line-height:1.25}
+  .pc-tile-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pc-tile-pct{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .pc-tile-amt{font-size:12.5px;font-weight:600;opacity:.9;font-variant-numeric:tabular-nums}
+  .pc-drill{margin-top:14px;border:1px solid var(--border,#d5dee9);border-radius:10px;background:#f8fafc;padding:14px 16px}
+  .pc-drill-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .pc-drill-head h3{margin:0;font-size:14px;font-weight:700;color:#0f2a44;display:inline-flex;align-items:center;gap:8px}
+  .pc-drill-meta{font-size:12px;color:#526477;font-variant-numeric:tabular-nums}
+  .pc-drill table{width:100%;font-size:13px;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0}
+  .pc-drill th,.pc-drill td{padding:8px 10px;text-align:left;border-bottom:1px solid #eef2f6}
+  .pc-drill thead th{font-size:11.5px;font-weight:700;color:#526477;background:#f1f5f9}
+  .pc-drill tbody tr:last-child td{border-bottom:0}
   .pc-num{text-align:right;font-variant-numeric:tabular-nums}
-  #pcList table{width:100%;margin-top:10px;font-size:13px;border-collapse:collapse}#pcList th,#pcList td{padding:6px 8px;text-align:left;border-top:1px solid var(--border,#e3e8ee)}
-  #pcList th.pc-num,#pcList td.pc-num{text-align:right}
   .pc-details{margin-top:12px;font-size:12px;color:var(--text-secondary,#526477)}
   .pc-details summary{cursor:pointer;font-weight:600;color:#0f2a44}
   .pc-note{font-size:12px;color:var(--text-secondary);margin:8px 0 0;line-height:1.5}
-  @media(max-width:600px){#pcList summary{grid-template-columns:minmax(0,1fr) 8ch;gap:6px 12px}.pc-track{grid-column:1/-1;grid-row:2}#pcList summary .pc-share{display:none}}`
+  @media(max-width:760px){#pcList.pc-treemap{grid-template-columns:repeat(2,minmax(0,1fr))}#pcList.pc-treemap>li.pc-span-lead,#pcList.pc-treemap>li.pc-span-wide{grid-column:span 2;grid-row:span 1;min-height:110px}#pcList.pc-treemap>li.pc-span-med,#pcList.pc-treemap>li.pc-span-sm{grid-column:span 1}}`
 
 /**
  * Products page: sales by product category & subcategories (Catalog v2) with medical-scope narrative
@@ -80,7 +133,14 @@ export function installProductCategoryPanel(root: HTMLElement) {
     <p id="pcSummary" class="analytical-finding" data-summary-keep></p>
     <div class="pc-controls" id="pcControls" hidden><label for="pcYear">Panel period</label><select id="pcYear"></select>
       <button id="pcExport" class="btn btn-secondary" type="button" disabled>Export categories CSV</button></div>
-    <ol id="pcList" aria-label="Net sales by business category; open a category for its subcategories"></ol>
+    <ol id="pcList" class="pc-treemap" data-summary-keep aria-label="Net sales by product category treemap; select a category for its subcategories"></ol>
+    <div id="pcDrill" class="pc-drill" data-summary-keep hidden>
+      <div class="pc-drill-head"><h3 id="pcDrillTitle"></h3><span id="pcDrillMeta" class="pc-drill-meta"></span></div>
+      <div class="table-responsive-wrap" role="region" aria-label="Subcategory breakdown" tabindex="0">
+        <table><thead><tr><th scope="col">Subcategory</th><th scope="col" class="pc-num">Net sales</th><th scope="col" class="pc-num">Share of category</th><th scope="col" class="pc-num">Product names</th></tr></thead>
+        <tbody id="pcDrillBody"></tbody></table>
+      </div>
+    </div>
     <details class="pc-details" id="pcDetails" hidden><summary>Classification &amp; reconciliation details</summary><p class="pc-note" id="pcNote"></p></details>`
   products.prepend(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
@@ -101,18 +161,48 @@ export function installProductCategoryPanel(root: HTMLElement) {
     const taxYear = taxonomy?.years.find(row => row.year === y.year)
     return {key: String(y.year), label: String(y.year), total: y.total_php, categories: y.categories, scopeSummary: taxYear?.scope_summary ?? null}
   }
+  let selectedCategory = ''
+  const renderDrill = (cat: Cat | undefined) => {
+    const drill = q('pcDrill')
+    if (!cat) { drill.hidden = true; return }
+    selectedCategory = cat.category
+    q('pcDrillTitle').innerHTML = `${categoryIcon(cat.category)}<span>Subcategories · ${esc(cat.category)}</span>`
+    q('pcDrillMeta').textContent = `${mPeso(cat.net_php)} · ${pct(cat.share_pct)} of period sales`
+    q('pcDrillBody').innerHTML = cat.subcategories.map(s => `<tr><td>${esc(s.subcategory)}</td><td class="pc-num">${mPeso(s.net_php)}</td><td class="pc-num">${pct(s.share_of_category_pct)}</td><td class="pc-num">${s.labels.toLocaleString('en-PH')}</td></tr>`).join('')
+    drill.hidden = false
+  }
   const render = () => {
     const c = current(); if (!c) return
-    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Itemized net sales (${mPeso(c.total)}) · Subcategories from Catalog v2; medical scope from Business Taxonomy v2`
-    const max = Math.max(...c.categories.map(k => k.share_pct), 1)
-    q('pcList').innerHTML = c.categories.map(k => `<li><details><summary><span>${esc(k.category)}</span>
-        <span class="pc-track" aria-hidden="true"><i style="width:${(100 * Math.max(k.share_pct, 0) / max).toFixed(1)}%"></i></span>
-        <span class="pc-num">${mPeso(k.net_php)}</span><span class="pc-num pc-share">${pct(k.share_pct)}</span></summary>
-        <table><thead><tr><th scope="col">Subcategory</th><th scope="col" class="pc-num">Net sales</th><th scope="col" class="pc-num">Share of category</th><th scope="col" class="pc-num">Product names</th></tr></thead>
-        <tbody>${k.subcategories.map(s => `<tr><td>${esc(s.subcategory)}</td><td class="pc-num">${mPeso(s.net_php)}</td><td class="pc-num">${pct(s.share_of_category_pct)}</td><td class="pc-num">${s.labels.toLocaleString('en-PH')}</td></tr>`).join('')}</tbody></table>
-      </details></li>`).join('')
+    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Itemized net sales (${mPeso(c.total)}) · Click any tile to view subcategories`
+    const count = c.categories.length
+    const active = c.categories.find(k => k.category === selectedCategory) ?? c.categories[0]
+    selectedCategory = active?.category ?? ''
+    const spanClass = (i: number) => {
+      if (count === 1 || i === 0) return 'pc-span-lead'
+      if (i === 1 || i === 2) return 'pc-span-wide'
+      return 'pc-span-sm'
+    }
+    q('pcList').innerHTML = c.categories.map((k, i) => {
+      const tone = TILE_PALETTE[i % TILE_PALETTE.length]
+      const isLight = tone.fg !== '#ffffff'
+      const pressed = k.category === selectedCategory
+      return `<li class="${spanClass(i)}"><button type="button" class="pc-tile${isLight ? ' is-light' : ''}" data-pc-cat="${esc(k.category)}" aria-pressed="${pressed}" style="background:${tone.bg};color:${tone.fg}">
+        <div class="pc-tile-head"><span class="pc-tile-name">${esc(k.category)}</span><span class="pc-tile-icon">${categoryIcon(k.category)}</span></div>
+        <div class="pc-tile-foot"><span class="pc-tile-pct">${pct(k.share_pct)}</span><span class="pc-tile-amt">${mPeso(k.net_php)}</span></div>
+      </button></li>`
+    }).join('')
+    renderDrill(active)
     q('pcSummary').textContent = buildProductCategoryNarrative(c.label, c.total, c.categories, c.scopeSummary)
   }
+  q('pcList').addEventListener('click', event => {
+    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-pc-cat]')
+    if (!btn) return
+    const c = current()
+    const cat = c?.categories.find(k => k.category === btn.dataset.pcCat)
+    if (!cat) return
+    q('pcList').querySelectorAll<HTMLButtonElement>('[data-pc-cat]').forEach(t => t.setAttribute('aria-pressed', String(t === btn)))
+    renderDrill(cat)
+  })
   const exportCsv = () => {
     const c = current(); if (!c) return
     const lines = [['period', 'classification_version', 'category', 'subcategory', 'net_sales_php', 'share_of_period_pct', 'share_of_category_pct', 'product_names'].join(',')]
