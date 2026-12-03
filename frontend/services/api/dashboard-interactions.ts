@@ -21,7 +21,7 @@ import { installDashboardHelp } from './dashboard-help'
 
 // These controllers belong to this dashboard runtime, never to the shared API
 // client. Replacing one family must not cancel a different panel's transport.
-type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export'
+type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'gap-drivers' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export'
 const dashboardRequestControllers = new Map<DashboardRequestFamily, AbortController>()
 function beginDashboardRequest(family: DashboardRequestFamily) {
   dashboardRequestControllers.get(family)?.abort()
