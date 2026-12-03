@@ -399,15 +399,28 @@ export function installRegionalMarketContextPanel(root: HTMLElement) {
     }))
 
     const cpiEl = q('rmcCpi')
-    cpiEl.replaceChildren(...d.medicines_cpi_summary.map((c) => {
+    const cpiLegend = document.createElement('div')
+    cpiLegend.className = 'ms-rmc-cpi-legend'
+    cpiLegend.innerHTML = '<span><i style="background:#0f2a44"></i>Medicine prices</span><span><i style="background:#cbd5e1"></i>General inflation (CPI)</span>'
+    cpiEl.replaceChildren(cpiLegend, ...d.medicines_cpi_summary.map((c) => {
       const row = document.createElement('div')
-      row.className = 'ms-rmc-cpi-row'
+      row.className = 'ms-rmc-cpi-pair'
       const medVal = c.medicines_cum_change_vs_2021_01_pct ?? 0
       const allVal = c.all_items_cum_change_vs_2021_01_pct
-      const barPct = Math.min(100, Math.max(12, Math.round((medVal / 30) * 100)))
+      const maxVal = Math.max(30, medVal, allVal ?? 0)
+      const medPct = Math.min(100, Math.max(10, Math.round((medVal / maxVal) * 100)))
+      const allPct = allVal !== null ? Math.min(100, Math.max(10, Math.round((allVal / maxVal) * 100))) : 0
       const medText = c.medicines_cum_change_vs_2021_01_pct !== null ? `+${medVal.toFixed(1)}%` : '–'
-      const allText = allVal !== null ? `General inflation +${allVal.toFixed(1)}%` : `CPI ${c.medicines_cpi.toFixed(1)}`
-      row.innerHTML = `<div><div class="ms-rmc-cpi-reg">${shortRegion(c.region_code)}</div><div class="ms-rmc-cpi-pct">${medText}</div></div><div><div class="ms-rmc-cpi-track"><div class="ms-rmc-cpi-fill" style="width:${barPct}%"></div></div><div class="ms-rmc-cpi-note">${allText}</div></div>`
+      const allText = allVal !== null ? `+${allVal.toFixed(1)}%` : `CPI ${c.medicines_cpi.toFixed(1)}`
+      const delta = allVal !== null && c.medicines_cum_change_vs_2021_01_pct !== null ? medVal - allVal : null
+      const deltaHtml = delta !== null
+        ? `<span class="ms-rmc-cpi-delta ${delta <= 0 ? 'is-slower' : 'is-faster'}">${delta <= 0 ? '−' : '+'}${Math.abs(delta).toFixed(1)} pts ${delta <= 0 ? 'slower' : 'faster'}</span>`
+        : ''
+      row.innerHTML = `<div class="ms-rmc-cpi-head"><span class="ms-rmc-cpi-reg">${shortRegion(c.region_code)}</span>${deltaHtml}</div>
+        <div class="ms-rmc-cpi-bars">
+          <div class="ms-rmc-cpi-line"><div class="ms-rmc-cpi-track"><div class="ms-rmc-cpi-fill" style="width:${medPct}%"></div></div><span class="ms-rmc-cpi-val">${medText}</span></div>
+          ${allVal !== null ? `<div class="ms-rmc-cpi-line is-cpi"><div class="ms-rmc-cpi-track is-sm"><div class="ms-rmc-cpi-fill is-cpi" style="width:${allPct}%"></div></div><span class="ms-rmc-cpi-val is-muted">${allText}</span></div>` : ''}
+        </div>`
       return row
     }))
 

@@ -139,7 +139,8 @@ outlook that supports seasonal preparedness.
 **Recommendations.**
 1. *For MedShield:* use July–November as the preparedness window; review the monthly outlook before tender and stocking
    decisions for infection-related lines; approach hospitals and LGUs in April–June for pre-season supply.
-2. *For the outlook:* obtain a clinical review of the treatment map; add rabies post-exposure and diarrhoeal disease (ORS,
+2. *For the outlook:* keep it labelled as a planning aid, not clinical advice (decision 071; no clinical review is
+   required); add rabies post-exposure and diarrhoeal disease (ORS,
    zinc), which MedShield already sells; refresh monthly as DOH data arrive.
 3. *For future research:* test temperature and ENSO at three- to six-month horizons, where hydroclimate information is
    reported to help (Beal et al., 2025); evaluate ensembles (Wu et al., 2025); and, if MedShield records order dates and

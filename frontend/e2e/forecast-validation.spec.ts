@@ -464,3 +464,97 @@ test('forecast joins the adjacent last actual without inventing evidence or brid
   expect(rows.filter(row => row.evidence_type === 'Unpublished baseline estimate')).toHaveLength(3);
   await page.locator('[data-forecast-validation]').screenshot({path:testInfo.outputPath('connected-forecast.png')});
 })
+
+test('Why the forecast missed card sits directly below Predicted vs. actual, renders stacked + conclusion pie charts, handles hash anchor and unavailable state', async ({page}, testInfo) => {
+  await page.selectOption('#forecastHorizon', '3')
+  await page.evaluate(data => (window as any).setForecastValidationData(data), evidence('2026-09', '2026-10', true))
+
+  const gapFixture = {
+    available: true,
+    scope: { sector: 'All', product: '', metric: 'revenue', window: 3 },
+    origin: '2026-09',
+    training_end: '2026-06',
+    evaluation_start: '2026-07',
+    evaluation_end: '2026-09',
+    threshold_php: 500000,
+    months: [
+      { month: '2026-07', actual_total: 24686328.78, forecast_total: 12175661.36, gap_total: 12510667.42, panel_miss: -12510667.42, receipts: 114, receipts_fc: 92.5, routine_net: 9515099.62, routine_net_fc: 4389055.05, value_per_receipt: 83465.79, value_per_receipt_fc: 47449.24, large_actual: 15171229.16, large_fc: 7786606.31, COUNT: 1020158.74, VALUE: 4105885.83, LARGE: 7384622.85, jensen_correction: 0 },
+      { month: '2026-08', actual_total: 16404726.91, forecast_total: 12175661.36, gap_total: 4229065.55, panel_miss: -4229065.55, receipts: 122, receipts_fc: 92.5, routine_net: 8632743.34, routine_net_fc: 4389055.05, value_per_receipt: 70760.19, value_per_receipt_fc: 47449.24, large_actual: 7771983.57, large_fc: 7786606.31, COUNT: 1399752.69, VALUE: 2843935.60, LARGE: -14622.74, jensen_correction: 0 },
+      { month: '2026-09', actual_total: 26054378.81, forecast_total: 12175661.36, gap_total: 13878717.45, panel_miss: -13878717.45, receipts: 156, receipts_fc: 92.5, routine_net: 11347453.12, routine_net_fc: 4389055.05, value_per_receipt: 72740.08, value_per_receipt_fc: 47449.24, large_actual: 14706925.69, large_fc: 7786606.31, COUNT: 3013026.98, VALUE: 3945371.09, LARGE: 6920319.38, jensen_correction: 0 },
+    ],
+    summary: {
+      months_count: 3, start_period: '2026-07', end_period: '2026-09',
+      COUNT: 5432938.42, VALUE: 10895192.51, LARGE: 14290319.49, gap_total: 30618450.42,
+      actual_sum: 67145434.50, wape_pct: 45.6,
+      share_of_absolute_movement_pct: { COUNT: 17.73, VALUE: 35.55, LARGE: 46.72 },
+      largest_driver_months: { COUNT: 0, VALUE: 1, LARGE: 2 },
+    },
+    rolling_summary: {
+      months_count: 33, start_period: '2024-01', end_period: '2026-09',
+      COUNT: 6204205.03, VALUE: 18359472.42, LARGE: 37681370.54, gap_total: 62245047.99,
+      actual_sum: 257238502.64, wape_pct: 41.8,
+      share_of_absolute_movement_pct: { COUNT: 11.89, VALUE: 26.21, LARGE: 61.89 },
+      largest_driver_months: { COUNT: 1, VALUE: 7, LARGE: 25 },
+    },
+    routine_pvm: {
+      baseline_start: '2026-01', baseline_end: '2026-06', eval_start: '2026-07', eval_end: '2026-09',
+      routine_monthly_A: 4389055.05, routine_monthly_B: 9831765.36, change: 5442710.31,
+      PRICE: -1093566.14, VOLUME_same_products: 4364551.99, NEW_products: 4532151.62, LOST_products: -2360427.17, RESID: 0,
+      upward_shares_pct: { NEW_products: 50.94, VOLUME_same_products: 49.06, PRICE: 0 },
+      prices_rose: false,
+    },
+    evidence_path: 'outputs/gap_drivers_20261203/README.md',
+    explanation_only: true,
+    source_table: 'workspace.medshield_warehouse.release_test_fact_sales_line',
+  }
+
+  // Test hash anchor scroll + heading focus
+  await page.evaluate(() => { window.location.hash = 'forecastGapDriversCard' })
+  await page.evaluate(data => (window as any).setForecastGapDriversData(data), gapFixture)
+
+  // 1. Directly below #forecastAccuracyChartCard and before .forecast-details-group
+  const domOrder = await page.evaluate(() => {
+    const acc = document.getElementById('forecastAccuracyChartCard')
+    const gap = document.getElementById('forecastGapDriversCard')
+    const details = document.querySelector('#forecastAccuracy > .forecast-details-group')
+    return {
+      isNextSibling: acc?.nextElementSibling === gap,
+      beforeDetails: Boolean(gap && details && (gap.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      focusedHeading: document.activeElement?.id === 'forecastGapDriversHeading',
+    }
+  })
+  expect(domOrder).toEqual({ isNextSibling: true, beforeDetails: true, focusedHeading: true })
+
+  // 2. Stacked chart, conclusion pie chart, summary, and 33-month footnote render cleanly
+  await expect(page.locator('#forecastGapDriversCard')).toBeVisible()
+  await expect(page.locator('#forecastGapDriversHeadline')).toHaveText('Buyers ordered more, and of different products, not at higher prices.')
+  await expect(page.locator('#forecastGapDriversSummary')).toContainText('large orders explain 47% of the miss, bigger orders 36%, more orders 18%')
+  await expect(page.locator('#forecastGapDriversFootnote')).toContainText('Over all 33 tested months (2024-01 to 2026-09), large orders caused about 62% of the peso miss and order count about 12%')
+  await expect(page.locator('#forecastGapDriversKeyline')).toContainText('outputs/gap_drivers_20261203/README.md')
+
+  const chartsRendered = await page.evaluate(() => {
+    const barChart = (window as any).Chart.getChart(document.getElementById('forecastGapDriversChart'))
+    return {
+      stackedDatasets: barChart?.data?.datasets?.length ?? 0,
+      yMin: barChart?.options?.scales?.y?.min ?? null,
+      hasPieCanvas: Boolean(document.getElementById('forecastGapDriversPie')),
+      driverCardCount: document.querySelectorAll('#forecastGapDriversPvmCards .forecast-gap-driver-card').length,
+    }
+  })
+  expect(chartsRendered).toEqual({ stackedDatasets: 3, yMin: 0, hasPieCanvas: false, driverCardCount: 3 })
+
+  await page.locator('#forecastAccuracy').screenshot({ path: testInfo.outputPath('gap-drivers-panel.png') })
+
+  // 3. Unsupported scope hides card with one-line note
+  await page.evaluate(() => (window as any).setForecastGapDriversData({ available: false, reason: 'Not available for a single product.' }))
+  await expect(page.locator('#forecastGapDriversCard')).toBeHidden()
+  await expect(page.locator('#forecastGapDriversScopeNote')).toBeVisible()
+  await expect(page.locator('#forecastGapDriversScopeNote')).toContainText('Not available for a single product.')
+
+  // 4. API failure shows explicit unavailable state with no chart
+  await page.evaluate(() => (window as any).setForecastGapDriversData(null, 'Databricks Gold source is unavailable.'))
+  await expect(page.locator('#forecastGapDriversCard')).toBeVisible()
+  await expect(page.locator('#forecastGapDriversUnavailable')).toBeVisible()
+  await expect(page.locator('#forecastGapDriversUnavailable')).toContainText('Databricks Gold source is unavailable.')
+  await expect(page.locator('#forecastGapDriversPlotWrap')).toBeHidden()
+})

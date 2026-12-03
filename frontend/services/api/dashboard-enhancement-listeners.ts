@@ -17,6 +17,7 @@ import { isWeatherApiProvider, populateWeatherYears } from './weather-provider-h
 import { applyScenarioSafetyLabels } from './dashboard-enhancements'
 import { renderDecisionSupportCharts } from './dashboard-decision-charts'
 import { installMcdaSensitivity, renderMcdaSensitivity } from './dashboard-mcda'
+import { installDashboardDisclosureCleanup } from './dashboard-disclosure-cleanup'
 import type { User } from '@/lib/auth-tokens'
 import { installSalesScopeControl, updateSalesScopeStatus } from './sales-scope-control'
 import { installSourceRecheck } from './source-recheck'
@@ -29,7 +30,7 @@ const DASHBOARD_PAGE_META = {
   products: ['Product Sales', 'Compare product sales, check records, and review planning studies'],
   territory: ['Sales by Area', 'Regional and area sales performance, history, and territory baseline'],
   forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
-  inventory: ['Inventory Planning', 'Stock review, medicine watchlist, and scenario planner'],
+  inventory: ['Inventory Planning', 'Stock review and medicine watchlist'],
   'seasonal-outlook': [
     'Seasonal & Health',
     'Disease- and weather-informed planning context (not sales forecasts)',
@@ -114,6 +115,7 @@ export function installDashboardEnhancements(
 
   installCommonInteractions(root, activeListeners)
   installMcdaSensitivity(root, activeListeners)
+  installDashboardDisclosureCleanup(root, activeListeners)
 
   const expandEvidence = (event: Event) => {
     const details = event.target

@@ -137,7 +137,7 @@ test('regional health market v3 fails closed with no substitute values when endp
   await expect(panel.locator('#rmcExportCsv')).toBeDisabled()
 })
 
-test('growth & margin medicine inflation benchmark loads annual deflator and fails closed when unavailable', async ({ page }) => {
+test('growth & margin medicine inflation benchmark loads standalone card and annual deflator', async ({ page }) => {
   await mountDashboardHarness(page, {
     '/api/external/regional-market-context': SAMPLE_PAYLOAD,
   })
@@ -147,11 +147,10 @@ test('growth & margin medicine inflation benchmark loads annual deflator and fai
   await page.locator('[data-dashboard-page="revenue"]').click()
   const growthTab = page.locator('[data-sales-output-tab="growth"]')
   if (await growthTab.count()) await growthTab.click()
-  const details = page.locator('#growthInflationContext')
-  await expect(details).toBeVisible()
-  await details.locator('summary').click()
-  await expect(details.locator('#gicBody')).toBeVisible()
-  await expect(details.locator('#gicLead')).toContainText('+23.6%')
-  await expect(details.locator('#gicTable tbody tr')).toHaveCount(2)
-  await expect(details.locator('#gicTable')).toContainText('1.22×')
+  const card = page.locator('#growthInflationContext')
+  await expect(card).toBeVisible()
+  await expect(card.locator('#gicBody')).toBeVisible()
+  await expect(card.locator('#gicKpis')).toContainText('+23.6%')
+  await expect(card.locator('#gicTable tbody tr')).toHaveCount(2)
+  await expect(card.locator('#gicTable')).toContainText('1.22×')
 })

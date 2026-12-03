@@ -61,24 +61,6 @@ test('a region without mapped rows differs from an observed zero-sales region', 
   await expect(observed).not.toContainText('No mapped records')
 })
 
-test('planning never presents missing or unverified historical Qty as verified units', async ({page}) => {
-  await page.evaluate(() => {
-    const app = window as any
-    app.showPage('inventory')
-    app.setPlanningData({scope:{sector:'All',territory:'all'},territories:[],period_start:'2025-01',period_end:'2025-12',eligible_products:3,shortlist_share_pct:100,excluded_nonpositive_products:0,source:{file:'isolated graph-meaning fixture',checksum:'fixture',excluded:{}},products:[
-      {product:'Missing quantity',revenue:100,quantity:null,observed_months:1,revenue_share_pct:50},
-      {product:'Observed zero quantity',revenue:60,quantity:0,observed_months:1,revenue_share_pct:30},
-      {product:'Signed quantity',revenue:40,quantity:-2,observed_months:1,revenue_share_pct:20},
-    ]})
-  })
-  const rows = page.locator('#planInputs tbody tr')
-  await expect(rows.nth(0)).toContainText('Source Qty unavailable')
-  await expect(rows.nth(0)).not.toContainText('0 source Qty')
-  await expect(rows.nth(1)).toContainText('0 source Qty (unit unverified)')
-  await expect(rows.nth(2)).toContainText('-2 source Qty (unit unverified)')
-  await expect(page.locator('#planInputs tbody')).not.toContainText(' units ·')
-})
-
 test('product charts remain scannable while exact signed amounts stay available', async ({page}) => {
   await page.evaluate(() => {
     const app = window as any

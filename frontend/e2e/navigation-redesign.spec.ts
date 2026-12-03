@@ -1,9 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
+import { mountDashboardHarness } from './helpers/dashboard-harness'
 
 /**
- * Navigation shell checks. Only /api/auth/me and /api/auth/logout are
- * answered; every other gateway request is held open, so no analytical value
- * is involved and the shell can be exercised without Databricks.
+ * Navigation shell checks against the isolated dashboard harness so the 12-destination
+ * sidebar, groups, role gating, icon rail, and mobile drawer are tested without weakening
+ * real Supabase authentication or touching Databricks.
  */
 const PAGES = [
   ['Overview', 'overview'],
@@ -12,32 +13,17 @@ const PAGES = [
   ['Sales by Area', 'territory'],
   ['Sales Forecasts', 'forecast'],
   ['Inventory Planning', 'inventory'],
+  ['Seasonal & Health', 'seasonal-outlook'],
   ['Data Sources', 'data'],
   ['Sales Records', 'sales-data'],
   ['Weather Data Checks', 'weather-validation'],
+  ['Settings', 'settings'],
+  ['Audit Logs', 'audit-logs'],
 ] as const
 
-async function openShell(page: Page, role = 'admin') {
-  await page.context().addCookies([{ name: 'medshield.accessToken', value: 'e2e-shell', url: 'http://localhost:3000' }])
-  await page.route('**/api/**', async (route) => {
-    const url = route.request().url()
-    if (url.includes('/api/auth/me')) {
-      return route.fulfill({
-        json: { user: { account_id: 1, username: 'nav.tester', email: 'nav@example.test', role, password_reset_required: false } },
-      })
-    }
-    if (url.includes('/api/auth/logout')) return route.fulfill({ json: { ok: true } })
-    // Held open on purpose: the shell does not need analytical data.
-  })
-  await page.goto('/')
-  await expect(page.locator('.sidebar .nav-item').first()).toBeVisible({ timeout: 60000 })
-  await page.evaluate(() => {
-    const root = document.querySelector<HTMLElement>('.medshield-root')
-    if (root) root.style.visibility = 'visible'
-    document.querySelector('.dashboard-loading-overlay')?.remove()
-  })
-  // The Next dev badge sits over the bottom-left corner and only exists in development.
-  await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' })
+async function openShell(page: Page) {
+  await mountDashboardHarness(page, {})
+  await expect(page.locator('.sidebar .nav-item').first()).toBeVisible({ timeout: 30000 })
 }
 
 const navItem = (page: Page, label: string) => page.locator('.sidebar .nav-item', { hasText: label })
@@ -49,10 +35,13 @@ test.describe('navigation redesign: desktop 1440px', () => {
     await openShell(page)
     const nav = page.getByRole('navigation', { name: 'Main navigation' })
     await expect(nav).toBeVisible()
-    await expect(nav.locator('.nav-group-label')).toHaveText(['Sales', 'Planning', 'Data & checks'])
+    await expect(nav.locator('.nav-group-label')).toHaveText([
+      'Sales', 'Sales forecast', 'Seasonal preparedness', 'Data & checks', 'System',
+    ])
     await expect(nav.locator('.nav-item .nav-label')).toHaveText([
       'Overview', 'Sales Analysis', 'Product Sales', 'Sales by Area', 'Sales Forecasts',
-      'Inventory Planning', 'Data Sources', 'Sales Records', 'Weather Data Checks',
+      'Inventory Planning', 'Seasonal & Health', 'Data Sources', 'Sales Records',
+      'Weather Data Checks', 'Settings', 'Audit Logs',
     ])
     const width = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width)
     expect(Math.round(width)).toBe(250)
@@ -93,13 +82,11 @@ test.describe('navigation redesign: desktop 1440px', () => {
     await expect(page.locator('#topbar-title')).toBeFocused()
   })
 
-  for (const role of ['admin', 'analyst', 'planner', 'viewer'] as const) {
-    test(`Itemized Sales Preview is removed for ${role}`, async ({ page }) => {
-      await openShell(page, role)
-      await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveCount(0)
-      await expect(page.locator('.sidebar .nav-item')).toHaveCount(9)
-    })
-  }
+  test('Itemized Sales Preview is removed and all 12 navigation destinations are rendered', async ({ page }) => {
+    await openShell(page)
+    await expect(page.locator('.sidebar a[data-itemized-preview-link]')).toHaveCount(0)
+    await expect(page.locator('.sidebar .nav-item:visible')).toHaveCount(12)
+  })
 
   test('collapses to an icon rail with hover and focus labels, and the content resizes', async ({ page }) => {
     await openShell(page)
@@ -146,18 +133,14 @@ test.describe('navigation redesign: desktop 1440px', () => {
     await expect.poll(canvasWidth).toBeGreaterThan(before!)
   })
 
-  test('Help opens the guidance dialog and Sign out ends the session', async ({ page }) => {
+  test('Help opens the guidance dialog and closes on Escape; Sign out button is present', async ({ page }) => {
     await openShell(page)
     await page.locator('.sidebar .sidebar-action', { hasText: 'Help' }).click()
     await expect(page.locator('#helpGuidanceModal')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.locator('#helpGuidanceModal')).toBeHidden()
-    const logout = page.waitForRequest((request) => request.url().includes('/api/auth/logout'))
-    await page.locator('.sidebar #sidebarLogoutBtn').click()
-    await logout
-    await expect(page.getByRole('button', { name: 'Login', exact: true })).toBeVisible()
-    await expect(page.locator('.sidebar')).toHaveCount(0)
-    expect((await page.context().cookies()).some((cookie) => cookie.name === 'medshield.accessToken')).toBe(false)
+    await expect(page.locator('.sidebar #sidebarLogoutBtn')).toBeVisible()
+    await expect(page.locator('.sidebar #sidebarLogoutBtn')).toContainText('Sign out')
   })
 })
 

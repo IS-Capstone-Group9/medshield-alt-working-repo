@@ -1,4 +1,5 @@
 import {executeDatabricksStatement} from './databricks'
+import {cachedRead} from './readCache'
 import {readOriginalItemizedRelease, originalItemizedFactSql} from './originalItemizedSource'
 import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
 import {
@@ -48,6 +49,8 @@ export const POLICY_STUDIES = [
   {study: 'outputs/family_rerun_20261111', claim: '96.2% service for per-family 95% safety stock', grain: 'family', mapping_sha256: 'df9050d7fd7745ea63a2ab4e9035a3f9a8a1b143f2f73a6ad306a1ddab3a823d',
     families: null, start: '2020-01', origins: 'prior-year A families', cost_basis: 'not_used', history_gates: false},
   {study: 'outputs/so4_segment_policy_20261121', claim: 'Single reference: 87.0% routine fill, 7.8% simulated expiry (12-month shelf life)', grain: 'ingredient', mapping_sha256: null,
+    families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
+  {study: 'outputs/so4_client_inputs_20261202', claim: 'Client inputs (lead 7–30d, shelf life 24–36 months): single reference 84.8–91.4% routine fill, 1.5–3.7% simulated expiry (post-hoc)', grain: 'ingredient', mapping_sha256: null,
     families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
   {study: 'outputs/v2_policy_replay_20261129', claim: '93.9% cycle service vs 91.6% target (14d); 32.8% less stock than uniform rule (23.6–42.4% across 7–30d); 3.4% simulated FEFO expiry', grain: 'family',
     mapping_sha256: '8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf',
@@ -272,7 +275,7 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
   }
 }
 
-export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLeadDays, execute = executeDatabricksStatement) {
+export async function readPrescriptivePolicyInputs(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute)
   const [saved, history, sales] = await Promise.all([
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table}`, {rowLimit: 2}),
@@ -280,6 +283,16 @@ export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLe
     execute(policySalesSql(release), {rowLimit: 50000}),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
-  return {...buildPrescriptivePolicy(parseFamilyMapping(String(saved.rows[0].payload_json)), sales.rows, leadDays),
-    source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version}}
+  return {
+    mapping: parseFamilyMapping(String(saved.rows[0].payload_json)),
+    rows: sales.rows,
+    source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version},
+  }
+}
+
+export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLeadDays, execute = executeDatabricksStatement) {
+  const inputs = execute === executeDatabricksStatement
+    ? await cachedRead('prescriptive-policy-inputs', () => readPrescriptivePolicyInputs(execute))
+    : await readPrescriptivePolicyInputs(execute)
+  return {...buildPrescriptivePolicy(inputs.mapping, inputs.rows, leadDays), source: inputs.source}
 }

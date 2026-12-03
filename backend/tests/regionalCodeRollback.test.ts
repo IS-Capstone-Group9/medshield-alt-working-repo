@@ -61,7 +61,8 @@ test('regional PHP code upgrade, rollback and reapply preserve existing protecte
    await delay(75)
   }
   for(const actor of ['admin','viewer']){
-   const headers={authorization:'Bearer synthetic-role-'+actor}
+   // Same token shape as role-gateway-fixture.cjs and role-matrix.test.ts.
+   const headers={authorization:'Bearer fixture.'+Buffer.from(JSON.stringify({sub:actor,aal:'aal2'})).toString('base64url')+'.synthetic'}
    const old=await fetch(base+'/api/sales/tournament-research',{headers});assert.equal(old.status,503);assert.equal((await old.json() as any).code,'TOURNAMENT_RESEARCH_UNAVAILABLE')
    const regional=await fetch(base+'/api/sales/regional-php-research',{headers});assert.equal(regional.status,available?503:404)
    if(available)assert.equal((await regional.json() as any).code,'REGIONAL_PHP_RESEARCH_UNAVAILABLE')

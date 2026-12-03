@@ -96,7 +96,7 @@ const SAMPLE_READINESS = {
   },
 }
 
-test('Growth & Margin CPI disclosure computes nominal vs real 2021 pesos and labels YTD separately', async ({ page }) => {
+test('Growth & Margin CPI card renders standalone without dropdown, computes real 2021 pesos, and labels YTD separately', async ({ page }) => {
   await mountDashboardHarness(page, {
     '/api/external/regional-market-context': SAMPLE_CPI,
     '/api/sales/margin-drivers': SAMPLE_MARGIN_DRIVERS,
@@ -104,16 +104,26 @@ test('Growth & Margin CPI disclosure computes nominal vs real 2021 pesos and lab
   await page.locator('[data-dashboard-page="revenue"]').click()
   await page.locator('[data-sales-output-tab="growth"]').click()
 
-  const details = page.locator('#growthInflationContext')
-  await expect(details).toBeVisible()
-  await details.locator('summary').click()
-  await expect(details.locator('#gicBody')).toBeVisible()
-  await expect(details.locator('#gicLead')).toContainText('constant 2021 pesos')
-  await expect(details.locator('#gicTable')).toContainText('Nominal net sales')
-  await expect(details.locator('#gicTable')).toContainText('Real sales (2021 ₱)')
-  await expect(details.locator('#gicTable')).toContainText('₱88.6M')
-  await expect(details.locator('#gicTable')).toContainText('₱74.5M')
-  await expect(details.locator('#gicTable')).toContainText('YTD (9 mo)')
+  const card = page.locator('#growthInflationContext')
+  await expect(card).toBeVisible()
+  await expect(card.locator('summary')).toHaveCount(0)
+  await expect(card.locator('#gicBody')).toBeVisible()
+  await expect(card.locator('#gicKpis')).toContainText('+23.6%')
+  await expect(card.locator('#gicKpis')).toContainText('In 2021 pesos')
+  await expect(card.locator('#gicChartWrap svg rect')).not.toHaveCount(0)
+  await expect(card.locator('#gicTable')).toContainText('Recorded')
+  await expect(card.locator('#gicTable')).toContainText('Real (2021 ₱)')
+  await expect(card.locator('#gicTable')).toContainText('₱88.6M')
+  await expect(card.locator('#gicTable')).toContainText('₱74.5M')
+  await expect(card.locator('#gicTable')).toContainText('YTD 9m')
+  await expect(card.locator('#gicTable')).toContainText('Partial year')
+
+  await card.locator('#gicTechToggle').click()
+  await expect(card.locator('#gicTechPanel')).toBeVisible()
+  await expect(card.locator('#gicTechTable')).toContainText('Deflator vs 2021')
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })
 
 test('Automatic Baseline Plan synthesizes forecast, v2 policy, and readiness with zero overflow at 390px', async ({ page }) => {

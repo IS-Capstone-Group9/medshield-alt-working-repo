@@ -965,3 +965,73 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - Hash-pinned Gold reference table `workspace.medshield_warehouse.reference_disease_literature_benchmarks_v1_candidate` (`5` rows, SHA-256 `d3e7a0d7848e…`) is loaded and verified via `databricks_updated_2/medshield_project/load_disease_literature_benchmarks_20261201.ts`.
 - Gateway serves authenticated, fail-closed `GET /api/planning/disease-evidence` (`503` on outage/drift) and enriches `GET /api/planning/disease-medicine-outlook` with `literature_consistency` per disease.
 - Dashboard navigation separates **Sales forecast** (`Sales Forecasts`, `Inventory Planning`) from **Seasonal preparedness** (`Seasonal & Health`), and displays one concise evidence line on Track 2 pages while keeping methodology detail in the paper. Candidate planning evidence; authorizes no purchase.
+
+
+## 068. Client operating inputs replace shelf-life and lead-time assumptions for SO4
+
+**Decision (2 December 2026, Adrian):** The client's verbal answers become the reference values for SO4 scenario reporting: supplier lead time 7 days (normal) to 30 days (worst), shelf life on receipt 24–36 months, storage about ₱50,000 a month, actual expired stock ₱0.5M–₱1M a year. Buying is contract-driven, so stock-policy and EOQ/ROP results describe routine, non-contract replenishment only.
+
+**Basis:** Post-hoc replay [outputs/so4_client_inputs_20261202/](../outputs/so4_client_inputs_20261202/README.md): SINGLE simulated expiry 1.5–3.7% at the client's settings versus 6.6–10.8% at 12 months; simulated ₱0.66M–₱1.99M a year overlaps the reported ₱0.5M–₱1M. Policy ordering unchanged.
+
+**Consequences:**
+- No pre-registered verdict is re-judged; the 21 November registered reference (87.0% / ₱12.58M / 7.8%, 12-month shelf life) stays as recorded history.
+- Values stay labelled as scenario inputs (verbal, not records) in `config/planning_assumptions.json` (`client_reported_20261202`); runtime defaults stay disabled.
+- Still missing: per-order processing cost (EOQ), average stock value (holding %), months of stock kept, validation of findings, and post-turnover data. Contract-driven buying is the Chapter 4–5 explanation for weak seasonality and the absent disease–sales link. Authorizes no purchase.
+
+## 069. Scenario planner removed from the dashboard (supersedes the scenario-builder part of 041)
+
+**Decision (2 December 2026, Adrian):** the Inventory Planning "Scenario planner" tab (manual stock-scenario builder) and the anomaly inspector's "Build this Scenario" button are removed. Inventory Planning keeps two tasks: Stock review and Medicine watchlist.
+
+**Why:** the planner needed six typed values per product (demand, usable stock, reserve, units per pack, pack cost, supplier limit). The client has supplied no stock-on-hand or pack data, and SO4 stays in pesos (decision 029), so users were asked for numbers nobody holds. Like the Growth Scenario (decision 041), its results came from typed assumptions rather than the served forecasts, and users found it hard to follow.
+
+**Consequences:**
+- SO4 is reported through the stock-policy replay (decisions 019, 068), the readiness range and the Automatic Baseline Plan, which need no manual input.
+- Deleted from the frontend: `prescriptive-planning-runtime.ts`, `planning-drafts.ts`, `planning-guidance.ts`, `operating-input-review.ts`, the planning solve/shortlist/robustness/decision calls in `dashboard-interactions.ts`, and the planner-only e2e specs and contract scripts.
+- The gateway routes (`/api/sales/planning-shortlist`, `planning-solve`, `planning-robustness`, `planning-dated-review`, `planning-dated-select`, `/api/planning/decisions`) and their backend tests stay for now. No dashboard page calls them; removing them is a separate backend change.
+- Earlier evidence packets and figures that show the scenario planner describe a removed feature.
+
+## 070. No October 2026 data: prospective forecast scoring will not happen within the study
+
+**Decision (2 December 2026, Adrian):** the client cannot provide October 2026 or later sales. This replaces the 29 November plan that the client would load October 2026 onward after turnover.
+
+**Consequences:**
+- SO3 forecast accuracy is reported as retrospective held-out evaluation only (9.99% quarterly receipts WAPE; 49.7% monthly pesos mean_6). That is the approved objective wording ("on held-out months"), so SO3 status is unchanged.
+- The frozen, hash-locked forecasts (`outputs/frozen_forecasts_20261127/`) and `scripts/score_frozen_forecasts.py` stay as a ready-to-run capability for any future data owner. Their targets remain PENDING. Prospective accuracy is a Chapter 5 limitation and a recommendation, not a planned step.
+- The large-order calendar re-test with October–December 2026 (`outputs/so1_robustness_20261201/`) cannot run; the complete-years 2020–2025 result (p ≥ 0.12 at all cuts) stands as the final answer.
+- Margin findings use the client's 2 December confirmation that Total TP is the full landed purchase cost; likely explanations for the five families are in [outputs/margin_drivers_20261202/](../outputs/margin_drivers_20261202/README.md) and were confirmed by the client on 2 December 2026 (verbal). The confirmed SPEEDA box-versus-vial recording means the 2019 company margin is about 65.7%, not 70.7%, so the 2019–2025 fall is about −16 points (estimate; warehouse figures unchanged).
+
+## 071. Medicine Outlook needs no clinical review
+
+**Decision (2 December 2026, Adrian):** the territory Medicine Outlook does not require review by a clinician or pharmacist. It is not clinical advice. It is a planning aid that turns DOH disease-case outlooks into a reminder of which medicine groups to check stock for, and it never sets doses, treatments or purchase quantities.
+
+**Consequences:**
+- The SO3 disease-and-weather row moves from "Met with limits" to "Met". The outlook keeps its on-screen label as a planning aid, plus its sources and limits.
+- Clinical review is removed from the open gates in `docs/OBJECTIVE_EVALUATION_TABLE.md`. Decision 017 is unchanged: disease and weather inform preparedness only.
+
+## 072. Retained predictive model set (draft — awaiting Adrian's approval)
+
+**Proposed decision (3 December 2026, drafted for Adrian):** the predictive layer keeps simple references as the forecasts and keeps complex models only for the jobs where they passed a registered rule. This formalizes decisions 017, 027, 032 and 035; it changes no forecast, threshold or dashboard figure. Retrospective evidence only; no model authorizes procurement.
+
+**Retained (in use):**
+
+| Job | Model | Evidence |
+|---|---|---|
+| Headline forecast | mean_2, quarterly routine receipts | 9.99% WAPE (2024Q1–2026Q3); +4.8 to +5.3 pts over naive / seasonal naive (decision 032) |
+| Segment forecast | mean_2 by segment (Private, Quezon, Batangas) | 9.7% / 15.6% / 18.8% (decision 035) |
+| Monthly reference | mean_6 (receipts and routine pesos) | 14.0% receipts; 32.7% routine pesos, +24.7 pts over seasonal naive (decision 017) |
+| Budget planning | Quarterly 80% ranges (pesos, receipts) | Coverage 72.7% and 81.8% |
+| Current month | Day-20 estimate | 28.8% vs 41.8% WAPE, bias −2.3% |
+| What to stock | P5 family sells next month (XGBoost) | AUC 0.87; Brier 0.142 vs 0.244 |
+| Stock preparation | Activity watchlist | 301 of 320 vs 229 of 320; offline candidate until approved |
+| Large-order readiness | Large-order chance; Government large-order range | Brier 0.216 vs 0.25; coverage 78.8% |
+| Sales follow-up | Late-reorder flag (P4) | 88% vs 7% lapse |
+| Territory outlook | Dengue case forecast (NB GLM) | 27.5% vs 47.2%; never a sales input (decision 033) |
+
+**Supporting tools (not forecasts):** STL / SARIMA (seasonality description, risk calendar); seasonal naive (forecast-value-added baseline); ARIMA(1,1,1) (reported as best observed on the total, did not generalize: 17.7% vs 16.0% pooled); ABC–XYZ (planning classes); 95% safety stock (activates once units are verified).
+
+**Retired to comparison evidence:** Prophet, Ridge, HistGBDT, RF, LightGBM, global XGBoost variants, log mean_6, Theta, SES, Holt, Holt-Winters, Croston, SBA, TSB, COMBO and blends, growth-adjusted means, routine-plus-large split forecasts, bottom-up and unit forecasts, P1, P3, ABC classifiers, and all disease/weather → sales links. Their results stay in the model register and Chapter 4 as proof that the references were not cherry-picked.
+
+**Consequences:**
+- Accuracy is reported by level with forecast value added against seasonal naive, not as a single WAPE.
+- Peso error is attributed to concentrated large orders (231 documents, 44.6% of net; 20.7% floor with perfect large-order knowledge). The next improvement is dated tender/PO data, not new models (`docs/FORECAST_DATA_REQUIREMENTS.md`).
+- Retired models keep the register rule: at most one new pre-registered attempt with a stated reason. Under decision 070 no prospective test is possible within the study.

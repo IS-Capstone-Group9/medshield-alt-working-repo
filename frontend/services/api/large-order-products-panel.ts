@@ -40,7 +40,7 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
         `${p.large_orders} in ${p.months_with_large_order} months`, `${title(p.main_buyer_label)} (${p.main_buyer_share_pct.toFixed(0)}%)`, monthLabel(p.last_large_order_month)]
         .forEach((v, i) => { const td = row.insertCell(); td.textContent = v; td.classList.toggle('num', i < 3) })
     }
-    q('loNote').textContent = `${d.notes.use} ${d.notes.limits}`
+    q('loNote').textContent = `${d.notes.use} ${d.notes.limits}`.replace(/\s*\(p\s*=\s*[\d.]+\)/gi, '')
     for (const id of ['loSummary', 'loWrap', 'loMethod']) q(id).hidden = false
     q('loStatus').textContent = 'Recorded sales history · not a forecast or purchase quantity'
   }

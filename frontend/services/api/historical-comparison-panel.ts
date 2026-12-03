@@ -237,11 +237,45 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
       grad.addColorStop(1,`rgba(${rgb},0.0)`)
       fillColor=grad
     }
+    const missingGapPlugin={
+      id:'missingGapBand',
+      beforeDatasetsDraw(c:Chart){
+        const {ctx:g,chartArea:area,scales:{x}}=c
+        if(!area||!x)return
+        let runStart=-1
+        const drawBand=(start:number,end:number)=>{
+          if(end-start+1<3)return
+          const x1=Math.max(area.left,x.getPixelForValue(start))
+          const x2=Math.min(area.right,x.getPixelForValue(end))
+          if(x2-x1<14)return
+          g.save()
+          g.fillStyle='rgba(148,163,184,0.14)'
+          g.fillRect(x1,area.top,x2-x1,area.bottom-area.top)
+          g.strokeStyle='#cbd5e1'
+          g.setLineDash([3,3])
+          g.strokeRect(x1,area.top,x2-x1,area.bottom-area.top)
+          g.setLineDash([])
+          if(x2-x1>=46){
+            g.fillStyle='#64748b'
+            g.font='600 10px Inter, system-ui, sans-serif'
+            g.textAlign='center'
+            g.fillText('No report',(x1+x2)/2,(area.top+area.bottom)/2+3)
+          }
+          g.restore()
+        }
+        values.forEach((v,i)=>{
+          if(v===null){if(runStart===-1)runStart=i}
+          else if(runStart!==-1){drawBand(runStart,i-1);runStart=-1}
+        })
+        if(runStart!==-1)drawBand(runStart,values.length-1)
+      },
+    }
     charts.push(new Chart(canvas,{
       type:'line',
+      plugins:[missingGapPlugin],
       data:{labels:rows.map(row=>monthLabel(row.period)),datasets:[{
         label:metric.label,data:values,borderColor:metric.color,backgroundColor:fillColor,fill:true,borderWidth:2,tension:0.22,spanGaps:false,
-        pointRadius:({dataIndex})=>rows.length<=12||values[dataIndex-1]==null&&values[dataIndex+1]==null?2:0,
+        pointRadius:({dataIndex}: {dataIndex: number})=>rows.length<=12||values[dataIndex-1]==null&&values[dataIndex+1]==null?2:0,
       }]},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
         plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>formatted(context.parsed.y,metric.key==='sales')+(metric.key==='sales'?'':' '+metric.unit)}}},
@@ -324,7 +358,8 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
       denguePeak?`Peak: ${formatted(denguePeak.disease)} (${monthLabel(denguePeak.period)})`:undefined)
     plot(element('historicalRainfallChart'),rainMetric,rows,'Monthly rainfall',
       rainPeak?`${rain.source} · Millimetres per month`
-        :'No observations from this source in the selected period.')
+        :'No observations from this source in the selected period.',
+      rainPeak?`Peak: ${formatted(rainPeak[key])} mm (${monthLabel(rainPeak.period)})`:undefined)
     salesTrend.hidden=salesCount===0
     if(salesCount)plot(element('historicalSalesChart'),metrics[0],rows,'Monthly net sales','Quezon · Recorded net sales in pesos')
     if(salesCount&&salesTrend.open)resizePlots()

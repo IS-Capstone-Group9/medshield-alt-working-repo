@@ -60,6 +60,30 @@ test('readiness and model list sit in their Forecast tasks', async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 844 }); await fits(page)
 })
 
+test('readiness panel renders minimalist v2 layout, dark-navy header, and fails closed on outage', async ({ page }) => {
+  await mountDashboardHarness(page, { '/api/sales/readiness': readiness })
+  await open(page, 'forecast')
+  await page.getByRole('button', { name: 'Routine & large orders', exact: true }).click()
+  await page.locator('#readinessPanelContext > summary').click()
+  const r = page.locator('#readinessPanel')
+  await expect(r.locator('.rd-head')).toHaveCSS('background-color', 'rgb(15, 42, 68)')
+  await expect(r.locator('.rd-badge')).toHaveText('Candidate')
+  await expect(r.locator('#readinessTrack svg [role="listitem"]')).toHaveCount(12)
+  await expect(r.locator('#readinessGovBars svg')).toBeVisible()
+  await expect(r.locator('#readinessSource')).toContainText('Planning only, not purchase orders')
+  await fits(page)
+  await page.setViewportSize({ width: 390, height: 844 }); await fits(page)
+
+  // Fail-closed unavailable state
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await mountDashboardHarness(page)
+  await open(page, 'forecast')
+  await page.getByRole('button', { name: 'Routine & large orders', exact: true }).click()
+  await page.locator('#readinessPanelContext > summary').click()
+  await expect(r.locator('#readinessBody')).toBeHidden()
+  await expect(r.locator('#readinessStatus')).toContainText('Readiness outputs unavailable')
+})
+
 test('survey enables submit only when complete and posts all answers', async ({ page }) => {
   let posted: Record<string, unknown> | null = null
   await mountDashboardHarness(page, { '/api/acceptance/survey/questions': questions })

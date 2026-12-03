@@ -36,9 +36,9 @@ for (const width of [1440, 1024, 390]) {
       expect(bounds!.x).toBeGreaterThanOrEqual(15)
       expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width - 15)
       if (width === 390 && tab === 'trend') {
-        const card = await page.locator('#page-revenue > .kpi-grid > .kpi-card').first().boundingBox()
+        const card = await page.locator('#page-revenue .kpi-grid > .kpi-card').first().boundingBox()
         expect(card!.width).toBeGreaterThan(320)
-        const label = await page.locator('#page-revenue > .kpi-grid .kpi-label').first().boundingBox()
+        const label = await page.locator('#page-revenue .kpi-grid .kpi-label').first().boundingBox()
         expect(label!.width).toBeGreaterThan(100)
         expect(label!.height).toBeLessThan(60)
       }

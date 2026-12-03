@@ -33,7 +33,7 @@ for (const failure of ['503', 'network'] as const) {
     await expect(alert).toContainText('Databricks data is unavailable')
     await expect(alert).toContainText('Charts and values are unavailable')
     await expect(alert).toContainText('Reload this page to retry')
-    await expect(page.locator('canvas, #researchExport, #areaRankingExport, #planExport, #productPriorityTable')).toHaveCount(0)
+    await expect(page.locator('canvas, #researchExport, #areaRankingExport, #productPriorityTable')).toHaveCount(0)
     expect(injected).toBeGreaterThan(0)
     await alert.screenshot({ path: testInfo.outputPath('source-unavailable.png') })
     await page.unroute('**/api/monthly*')

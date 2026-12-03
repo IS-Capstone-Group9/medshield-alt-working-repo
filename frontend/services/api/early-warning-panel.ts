@@ -372,14 +372,19 @@ export function installEarlyWarningPanel(root: HTMLElement) {
           <div class="ew-chart-head">
             <div>
               <figcaption>Reported Disease Cases</figcaption>
-              <p class="ew-chart-sub">Cases per 100,000 people</p>
+              <p class="ew-chart-sub">Independent scales · cases per 100,000 people</p>
             </div>
             <div class="ew-legend" aria-hidden="true">
               <span class="ew-leg-item"><span class="ew-leg-swatch" style="background:#0f2a44"></span>Dengue</span>
-              <span class="ew-leg-item"><span class="ew-leg-swatch" style="background:#d97706"></span>Leptospirosis</span>
+              <span class="ew-leg-item"><span class="ew-leg-swatch" style="background:#c26d18"></span>Leptospirosis (own scale)</span>
             </div>
           </div>
-          <div class="ew-chart"><canvas id="ewChart" role="img" aria-label="Dengue and leptospirosis cases per 100,000 people on a shared scale"></canvas></div>
+          <div class="ew-chart-stack">
+            <div class="ew-chart-mini-head"><span>Dengue</span><span id="ewDenguePeak"></span></div>
+            <div class="ew-chart ew-chart-half"><canvas id="ewChart" role="img" aria-label="Dengue cases per 100,000 people"></canvas></div>
+            <div class="ew-chart-mini-head"><span>Leptospirosis (independent scale)</span><span id="ewLeptoPeak"></span></div>
+            <div class="ew-chart ew-chart-half"><canvas id="ewLeptoChart" role="img" aria-label="Leptospirosis cases per 100,000 people on independent scale"></canvas></div>
+          </div>
         </figure>
       </div>
       <div class="ew-footer-row">
@@ -396,7 +401,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController()
-  let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null, rainChart: Chart | null = null
+  let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null, leptoChart: Chart | null = null, rainChart: Chart | null = null
 
   const setBadge = (id: string, elevated: number, total: number, zeroLabel: string) => {
     const el = q(id)
@@ -472,6 +477,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     brief.hidden = brief.childElementCount === 0
 
     chart?.destroy()
+    leptoChart?.destroy()
     rainChart?.destroy()
     const labels = t.series.map(p => monthLabel(p.month))
     const threshold = isReading(t.rsi_threshold) ? t.rsi_threshold : null
@@ -514,42 +520,71 @@ export function installEarlyWarningPanel(root: HTMLElement) {
       },
     })
 
+    const dengueVals = t.series.map(p => p.dengue_dii)
+    const leptoVals = t.series.map(p => p.leptospirosis_dii)
+    const maxD = dengueVals.reduce<number | null>((m, v) => isReading(v) ? (m === null || v > m ? v : m) : m, null)
+    const maxL = leptoVals.reduce<number | null>((m, v) => isReading(v) ? (m === null || v > m ? v : m) : m, null)
+    q('ewDenguePeak').textContent = maxD !== null ? `Peak ${maxD.toFixed(1)} / 100k` : ''
+    q('ewLeptoPeak').textContent = maxL !== null ? `Peak ${maxL.toFixed(2)} / 100k` : ''
+
     const dCanvas = q<HTMLCanvasElement>('ewChart')
     const dCtx = dCanvas.getContext('2d')
-    const dGrad = dCtx ? dCtx.createLinearGradient(0, 0, 0, 200) : 'rgba(15, 42, 68, 0.08)'
+    const dGrad = dCtx ? dCtx.createLinearGradient(0, 0, 0, 110) : 'rgba(15, 42, 68, 0.10)'
     if (typeof dGrad !== 'string') {
       dGrad.addColorStop(0, 'rgba(15, 42, 68, 0.14)')
       dGrad.addColorStop(1, 'rgba(15, 42, 68, 0.0)')
     }
-
     chart = new Chart(dCanvas, {
       type: 'line',
       data: {
         labels,
-        datasets: [
-          {
-            label: 'Dengue',
-            data: t.series.map(p => p.dengue_dii),
-            borderColor: '#0f2a44',
-            backgroundColor: dGrad,
-            fill: true,
-            borderWidth: 2,
-            tension: 0.25,
-            pointRadius: 2,
-            spanGaps: false,
-          },
-          {
-            label: 'Leptospirosis',
-            data: t.series.map(p => p.leptospirosis_dii),
-            borderColor: '#d97706',
-            backgroundColor: '#d97706',
-            fill: false,
-            borderWidth: 2,
-            tension: 0.25,
-            pointRadius: 2,
-            spanGaps: false,
-          },
-        ],
+        datasets: [{
+          label: 'Dengue',
+          data: dengueVals,
+          borderColor: '#0f2a44',
+          backgroundColor: dGrad,
+          fill: true,
+          borderWidth: 2,
+          tension: 0.25,
+          pointRadius: 2,
+          spanGaps: false,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { display: false },
+          y: { min: 0, grid: { color: '#eef2f6' }, ticks: { maxTicksLimit: 4 } },
+        },
+      },
+    })
+
+    const lCanvas = q<HTMLCanvasElement>('ewLeptoChart')
+    const lCtx = lCanvas.getContext('2d')
+    const lGrad = lCtx ? lCtx.createLinearGradient(0, 0, 0, 110) : 'rgba(194, 109, 24, 0.12)'
+    if (typeof lGrad !== 'string') {
+      lGrad.addColorStop(0, 'rgba(194, 109, 24, 0.18)')
+      lGrad.addColorStop(1, 'rgba(194, 109, 24, 0.0)')
+    }
+    leptoChart = new Chart(lCanvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Leptospirosis',
+          data: leptoVals,
+          borderColor: '#c26d18',
+          backgroundColor: lGrad,
+          fill: true,
+          borderWidth: 2,
+          tension: 0.25,
+          pointRadius: 2,
+          spanGaps: false,
+        }],
       },
       options: {
         responsive: true,
@@ -559,7 +594,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 6 } },
-          y: { min: 0, grid: { color: '#eef2f6' }, title: { display: true, text: 'Cases per 100,000' } },
+          y: { min: 0, grid: { color: '#eef2f6' }, ticks: { maxTicksLimit: 4 } },
         },
       },
     })
@@ -676,6 +711,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     disposed = true
     controller.abort()
     chart?.destroy()
+    leptoChart?.destroy()
     rainChart?.destroy()
     root.removeEventListener('click', activate)
     root.removeEventListener('keydown', activate)

@@ -1,0 +1,650 @@
+{
+ "page": "all",
+ "status": "insight_cards",
+ "filters": {
+  "year": null,
+  "baseYear": null,
+  "targetYear": null
+ },
+ "cards": [
+  {
+   "id": "overview-performance",
+   "step": "01",
+   "layer": "descriptive",
+   "page": "overview",
+   "question": "How is the business doing overall?",
+   "evidenceType": "Observed",
+   "retrospective": false,
+   "action": {
+    "label": "Executive Summary",
+    "targetPage": "overview"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Exact accounting — no prediction",
+    "how": "We add up every recorded sales line in the warehouse for the period. Nothing is estimated or filled in.",
+    "why": "Before any forecast can be trusted, the totals must match the books. This card is the factual base the other cards build on.",
+    "read": "Treat these figures as fact for the months recorded. Months with no records are gaps, not zero sales.",
+    "defend": "The total is the exact sum of recorded Gold sales lines (₱638,015,351.53), checked against the warehouse control in automated tests. Routine plus large orders always equals total sales to the centavo."
+   },
+   "decision": {
+    "light": "green",
+    "rule": "Amber when the latest year’s gross margin fell more than 2 points versus the year before; otherwise green.",
+    "text": "Keep routine stock for the 55% routine flow, and prepare cash and supplier credit for large orders (74 so far in 2026)."
+   },
+   "stats": [
+    {
+     "value": "₱638.0M",
+     "label": "Net sales · 107 of 117 recorded months"
+    },
+    {
+     "value": "59.0%",
+     "label": "Gross margin · on ₱567.0M with margin data"
+    }
+   ],
+   "visual": {
+    "kind": "stacked-split",
+    "leftPct": 55.392127845883465,
+    "rightPct": 44.607872154116535,
+    "leftLabel": "Routine orders",
+    "rightLabel": "Large orders (₱500k+)",
+    "title": "Jan 2020–Sep 2026 sales mix (₱513.6M)"
+   },
+   "answer": "₱638.0M net sales across 107 recorded months (Jan 2017–Sep 2026); gross margin 59.0% on ₱567.0M of sales with margin data.",
+   "meaning": "Of Jan 2020–Sep 2026 sales (₱513.6M), 55% came from routine orders (₱284.5M) and 45% from large orders of ₱500k or more (74 large orders in Jan 2026–Sep 2026). Plan routine stock and large-order readiness separately.",
+   "scope": {
+    "period": "Jan 2017–Sep 2026",
+    "population": "Itemized net sales (contracts excluded)",
+    "denominator": "Margin: ₱567.0M with margin data"
+   },
+   "confidence": {
+    "dots": 4,
+    "phrase": "Exact count from recorded sales"
+   },
+   "caveats": [
+    "Margin uses only sales with margin data (₱567.0M of ₱638.0M).",
+    "10 of 117 months in this period have no recorded sales; they are not counted as zero."
+   ],
+   "dataThrough": "Jan 2017–Sep 2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Exact sum of recorded Gold sales lines"
+    },
+    {
+     "label": "Net sales",
+     "value": "₱638,015,351.53"
+    },
+    {
+     "label": "Margin base",
+     "value": "₱566,954,921.92"
+    },
+    {
+     "label": "Routine / large",
+     "value": "₱284,517,337.68 / ₱229,124,850.74"
+    },
+    {
+     "label": "Source",
+     "value": "Gold itemized fact · dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · version 0"
+    }
+   ]
+  },
+  {
+   "id": "diagnostics-drivers",
+   "step": "02",
+   "layer": "diagnostic",
+   "page": "diagnostics",
+   "question": "Why did sales and margin change?",
+   "evidenceType": "Derived",
+   "retrospective": false,
+   "action": {
+    "label": "Sales Analysis",
+    "targetPage": "diagnostics"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Same-month comparison and margin bridge",
+    "how": "We compare only the months both years have, so a part-year is never compared with a full year. The margin change is then split into two parts: selling a different mix of products, and price or cost changes within the same products.",
+    "why": "Management needs to know which lever moved the margin. Mix points to the product portfolio; price/cost points to supplier terms and discounts.",
+    "read": "If “product mix” is the bigger part, review which product families grew. If “price / cost” is bigger, review supplier costs and discounts.",
+    "defend": "The split is an accounting identity, not an estimate: product mix + price/cost = the total margin change exactly. Years with incomplete recording (2024–2025, decision 029) are flagged on the card."
+   },
+   "stats": [
+    {
+     "value": "+117.4%",
+     "label": "Net sales 2025 → 2026 · same months (Jan–Sep 2026)"
+    },
+    {
+     "value": "+0.7 pts",
+     "label": "Gross margin 2025 → 2026 (full years recorded)"
+    },
+    {
+     "value": "1152 → 1021",
+     "label": "Orders · average size ₱76.9k → ₱137.3k"
+    }
+   ],
+   "decision": {
+    "light": "green",
+    "rule": "Red when gross margin fell more than 5 points; amber when it fell more than 1 point; otherwise green.",
+    "text": "Margin held or improved. Keep the current product mix and pricing."
+   },
+   "visual": {
+    "kind": "margin-bridge",
+    "title": "What moved the margin",
+    "fromLabel": "2025",
+    "fromPct": 49.366026148675004,
+    "mixPts": 0.14797837095326427,
+    "ratePts": 0.5897963536344387,
+    "toLabel": "2026",
+    "toPct": 50.103800873262706
+   },
+   "answer": "Net sales were up 117.4% in 2026 versus 2025 for the same months (Jan–Sep 2026); gross margin moved +0.7 pts.",
+   "meaning": "Of the +0.7 pts margin change, +0.1 pts came from selling a different product mix and +0.6 pts from price or cost changes within products. Both parts add up to the total.",
+   "scope": {
+    "period": "2025 vs 2026, Jan–Sep 2026",
+    "population": "Itemized net sales; margin on sales with margin data",
+    "denominator": "Base: ₱64.5M in 2025"
+   },
+   "confidence": {
+    "dots": 4,
+    "phrase": "Exact count from recorded sales"
+   },
+   "caveats": [
+    "Partly reflects more complete recording, not only real growth."
+   ],
+   "dataThrough": "Sep 2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Same-month comparison; exact mix/rate margin split (product type)"
+    },
+    {
+     "label": "Base / target net",
+     "value": "₱64,499,873.14 / ₱140,199,402.67"
+    },
+    {
+     "label": "Matched months",
+     "value": "9"
+    },
+    {
+     "label": "Margin",
+     "value": "49.37% → 50.10%"
+    }
+   ]
+  },
+  {
+   "id": "areas-coverage",
+   "step": "03",
+   "layer": "descriptive",
+   "page": "areas",
+   "question": "Where are sales coming from?",
+   "evidenceType": "Observed",
+   "retrospective": false,
+   "action": {
+    "label": "Sales by Area",
+    "targetPage": "areas"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Delivery-area mapping",
+    "how": "Each sales line’s delivery label is mapped to a province using client-confirmed rules (for example, Government and Hospital deliveries are Quezon). Labels with no stated place stay “unresolved”.",
+    "why": "Area decisions need to know where medicine is delivered. Guessing a place for unknown labels would make the rankings look more certain than they are.",
+    "read": "Rankings cover itemized sales only. The unresolved share is mostly supplies and equipment, not medicine.",
+    "defend": "Mapped totals reconcile to the Gold sales total every year in the same request; unknown labels are never assigned a province (decisions 021, 022, 047)."
+   },
+   "decision": {
+    "light": "green",
+    "rule": "Amber when more than 10% of itemized sales has no known province; otherwise green.",
+    "text": "Protect Quezon deliveries first — about 81% of itemized sales."
+   },
+   "stats": [
+    {
+     "value": "93.8%",
+     "label": "Province known · of itemized sales"
+    },
+    {
+     "value": "Quezon",
+     "label": "Largest province · 80.6% of itemized sales"
+    }
+   ],
+   "visual": {
+    "kind": "stacked-split",
+    "leftPct": 93.77400451341144,
+    "rightPct": 6.225995486588559,
+    "leftLabel": "Province known",
+    "rightLabel": "Unresolved",
+    "title": "Itemized sales by known province (2017–2026)"
+   },
+   "answer": "The province is known for 93.8% of itemized sales (2017–2026); Quezon is the largest at ₱513.9M.",
+   "meaning": "The unresolved 6.2% (₱39.7M) is mostly supplies and equipment with no stated place. Area rankings cover itemized sales only.",
+   "scope": {
+    "period": "2017–2026",
+    "population": "Itemized sales (contract summaries have no area)",
+    "denominator": "₱638.0M itemized"
+   },
+   "confidence": {
+    "dots": 4,
+    "phrase": "Exact count from recorded sales"
+   },
+   "caveats": [
+    "Buyer labels are channels, not named customers."
+   ],
+   "dataThrough": "2017–2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Recorded delivery labels mapped to provinces (decisions 021, 022, 047)"
+    },
+    {
+     "label": "Itemized total",
+     "value": "₱638,015,351.53"
+    },
+    {
+     "label": "Unresolved",
+     "value": "₱39,722,806.99"
+    },
+    {
+     "label": "Source",
+     "value": "workspace.medshield_warehouse.vw_itemized_area_classified_v2"
+    }
+   ]
+  },
+  {
+   "id": "products-watchlist",
+   "step": "04",
+   "layer": "predictive",
+   "page": "products",
+   "question": "Which products should we watch next month?",
+   "evidenceType": "Forecast",
+   "retrospective": true,
+   "action": {
+    "label": "Product Sales",
+    "targetPage": "products"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Six-month activity watchlist (replay test)",
+    "how": "Each month, the watchlist picks the product families that sold most consistently over the last six months. We then check whether each pick actually sold the following month.",
+    "why": "Buyers need a short list of what to review first. The list says which products are likely to sell, not how much, because peso amounts per product are too irregular to forecast.",
+    "read": "Use it as a review order before purchasing. It is not a sales forecast or a purchase quantity.",
+    "defend": "Compared slot for slot against the simplest rule (“it sold last month”) over 32 months: 301 of 320 picks sold versus 229 of 320. The test replays history month by month, so each pick used only data available at the time."
+   },
+   "decision": {
+    "light": "green",
+    "rule": "Green when the watchlist beat the \"sold last month\" rule on past data; otherwise amber.",
+    "text": "Review these 10 product families before ordering for Sep 2026."
+   },
+   "stats": [
+    {
+     "value": "94% (301 of 320)",
+     "label": "Watchlist picks that sold next month · 32 months"
+    },
+    {
+     "value": "72% (229 of 320)",
+     "label": "\"Sold last month\" rule, same slots"
+    }
+   ],
+   "visual": {
+    "kind": "target-meter",
+    "valuePct": 94.0625,
+    "targetPct": 71.5625,
+    "title": "Watchlist hit rate vs simple rule"
+   },
+   "answer": "Over Feb 2024–Sep 2026, the 10-product watchlist picked items that sold the next month 301 of 320 times, versus 229 of 320 for the \"sold last month\" rule.",
+   "meaning": "Review these 10 product families first for Sep 2026: SHARJVAX, BUPIRIGHT, FERGLOBIN…. This is a review list, not a sales forecast or order.",
+   "scope": {
+    "period": "Feb 2024–Sep 2026",
+    "population": "Product families with recorded sales (1182 eligible)",
+    "denominator": "320 watchlist slots"
+   },
+   "confidence": {
+    "dots": 3,
+    "phrase": "Right 94% of the time on past data"
+   },
+   "caveats": [
+    "Tested on past data; not yet checked on new months."
+   ],
+   "dataThrough": "Sep 2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Monthly replay of a six-month activity watchlist (decisions 054, 064–065)"
+    },
+    {
+     "label": "Hits / slots",
+     "value": "301 / 320"
+    },
+    {
+     "label": "Baseline hits",
+     "value": "229"
+    },
+    {
+     "label": "Status",
+     "value": "Historical candidate; not approved for procurement"
+    }
+   ]
+  },
+  {
+   "id": "forecast-outlook",
+   "step": "05",
+   "layer": "predictive",
+   "page": "forecast",
+   "question": "What workload and sales should we expect next quarter?",
+   "evidenceType": "Forecast",
+   "retrospective": false,
+   "action": {
+    "label": "Sales Forecasts",
+    "targetPage": "forecast"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Average of recent periods (simple baseline)",
+    "how": "Next quarter’s routine deliveries = the average of the last two quarters. The likely range comes from how far past forecasts landed from the actual number.",
+    "why": "Pre-registered backtest: 14.0% monthly and 10.0% quarterly error; the range held the actual in 27 of 33 months and 9 of 11 quarters. No model of 23 families beat these averages (decision 031).",
+    "read": "Use the middle figure for staffing and scheduling and the range for capacity. Large orders are planned separately because they follow no calendar.",
+    "defend": "Pre-registered method, tested on 11 past quarters it never saw: average miss 10.0%. For pesos, the range held the actual in 8 of 11 quarters. A new model can replace it only if it beats this baseline on held-out months. Percent error alone misleads: Laboratory & diagnostic supplies had the highest average miss (184.4%, about ₱26.1k/month), while Medicines (Rx & OTC) cost the most in pesos (about ₱735.2k/month at 34.3% average miss)."
+   },
+   "decision": {
+    "light": "green",
+    "rule": "Green when the receipts forecast missed by 12% or less on average in its test; otherwise amber.",
+    "text": "Staff and schedule for about 329 routine deliveries in Q4 2026, with room up to 378."
+   },
+   "stats": [
+    {
+     "value": "~329",
+     "label": "Routine deliveries, Q4 2026 · likely 278–378"
+    },
+    {
+     "value": "₱15.6M–₱36.8M",
+     "label": "Routine sales range, Q4 2026"
+    }
+   ],
+   "visual": {
+    "kind": "miss-matrix",
+    "title": "Which category misses cost the most?",
+    "points": [
+     {
+      "label": "Medicines (Rx & OTC)",
+      "wapePct": 34.3,
+      "missPhp": 735218.008181818,
+      "forecastable": true
+     },
+     {
+      "label": "Supplements & nutrition",
+      "wapePct": 43.7,
+      "missPhp": 5067.626262626262,
+      "forecastable": true
+     },
+     {
+      "label": "Vaccines & biologics",
+      "wapePct": 63.7,
+      "missPhp": 346547.77979797975,
+      "forecastable": false
+     },
+     {
+      "label": "Medical & surgical supplies",
+      "wapePct": 69.3,
+      "missPhp": 248249.73090909093,
+      "forecastable": false
+     },
+     {
+      "label": "Vitamins & minerals",
+      "wapePct": 62.4,
+      "missPhp": 113257.23792929293,
+      "forecastable": false
+     },
+     {
+      "label": "Medical equipment & devices",
+      "wapePct": 122.7,
+      "missPhp": 134022.06565656565,
+      "forecastable": false
+     },
+     {
+      "label": "IV fluids & electrolytes",
+      "wapePct": 116.7,
+      "missPhp": 38402.11313131313,
+      "forecastable": false
+     },
+     {
+      "label": "Antiseptics & disinfectants",
+      "wapePct": 132.1,
+      "missPhp": 41181.43686868686,
+      "forecastable": false
+     },
+     {
+      "label": "Laboratory & diagnostic supplies",
+      "wapePct": 184.4,
+      "missPhp": 26073.77323232323,
+      "forecastable": false
+     },
+     {
+      "label": "Patient care & hygiene",
+      "wapePct": 180,
+      "missPhp": 39728.68626262626,
+      "forecastable": false
+     }
+    ],
+    "wapeLimit": 50,
+    "missMedianPhp": 77219.3373989899
+   },
+   "answer": "Expect about 329 routine deliveries in Q4 2026 (likely 278–378) and routine sales between ₱15.6M and ₱36.8M.",
+   "meaning": "Plan staffing and deliveries for about 329, with room up to 378. For pesos, plan against the range, not the middle figure (₱22.3M): past quarters landed inside the range 8 of 11 times. The costliest category to get wrong is Medicines (Rx & OTC), off by about ₱735.2k a month on average (Jan 2024–Sep 2026).",
+   "scope": {
+    "period": "Q4 2026",
+    "population": "Routine orders (delivery receipts under ₱500k); large orders excluded",
+    "denominator": null
+   },
+   "confidence": {
+    "dots": 3,
+    "phrase": "Usually within about 10%"
+   },
+   "caveats": [
+    "Large orders are not in this forecast; prepare for them separately.",
+    "Not a procurement quantity."
+   ],
+   "dataThrough": "Sep 2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Average of the last two quarters (receipts); 3 × six-month average (pesos)"
+    },
+    {
+     "label": "Average miss (receipts)",
+     "value": "10.0% over 11 quarters"
+    },
+    {
+     "label": "Peso range held",
+     "value": "8 of 11 quarters"
+    },
+    {
+     "label": "Status",
+     "value": "Registered method reproduced; forecast not approved for purchasing"
+    }
+   ]
+  },
+  {
+   "id": "seasonal-readiness",
+   "step": "06",
+   "layer": "descriptive",
+   "page": "seasonal",
+   "question": "Is there a seasonal or health surge to prepare for?",
+   "evidenceType": "Observed",
+   "retrospective": false,
+   "action": {
+    "label": "Seasonal & Health",
+    "targetPage": "seasonal"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Recorded disease and rain calendar",
+    "how": "DOH disease peaks and PAGASA / NASA POWER wet months mark the readiness months. We then compare routine sales in those months with the other months of the same years.",
+    "why": "Pre-registered tests found that disease and weather data do not improve MedShield’s sales forecasts, so they guide readiness (people, cash, suppliers), not order quantities (decision 017).",
+    "read": "Use the highlighted months as a readiness checklist. A ratio near 1.0× means sales stay about the same in peak months.",
+    "defend": "The tests were registered before running and the negative result is reported, not hidden. Comparing the same years on both sides keeps the recording gap in 2024–2025 from biasing the ratio."
+   },
+   "decision": {
+    "light": "amber",
+    "rule": "Amber when this month or next month is a readiness month; otherwise green.",
+    "text": "Readiness window is now or next month. Check supplier contacts, cash and delivery capacity; this is not a reason to add stock."
+   },
+   "visual": {
+    "kind": "month-strip",
+    "title": "Readiness months (disease and rain calendar)",
+    "months": [
+     2,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "stats": [
+    {
+     "value": "Feb, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
+     "label": "Months to check readiness (disease and rain calendar)"
+    },
+    {
+     "value": "1.04×",
+     "label": "Typical routine sales in peak months vs other months · 5 categories"
+    }
+   ],
+   "answer": "Disease and rain peak in Feb, Jun, Jul, Aug, Sep, Oct, Nov, Dec. In tests, sales showed no reliable rise in those months (typical ratio 1.04× versus other months).",
+   "meaning": "Use these months to confirm supplier contacts, cash and delivery readiness. Tests found no reliable link between disease or weather and sales, so this is not a reason to add stock.",
+   "scope": {
+    "period": "Recorded DOH and PAGASA calendar; routine sales of the same years",
+    "population": "5 product categories with disease links",
+    "denominator": null
+   },
+   "confidence": {
+    "dots": 3,
+    "phrase": "Recorded calendar; for readiness only"
+   },
+   "caveats": [
+    "Disease and weather guide readiness only; they do not change the sales forecast (decision 017).",
+    "2024–2025 itemized sales are understated (decision 029); both averages use the same years, so the comparison is fair but the peso levels are low."
+   ],
+   "dataThrough": "Recorded calendar",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Recorded surge calendar; peak vs other months of routine sales"
+    },
+    {
+     "label": "Ratio range",
+     "value": "0.92× – 1.16×"
+    },
+    {
+     "label": "Evidence",
+     "value": "Pre-registered tests found MedShield sales do not rise in disease seasons (Jul–Oct 0.99x; outputs/preseason_procurement_test_20261123). Use the peak months to check readiness, not to add stock."
+    },
+    {
+     "label": "Status",
+     "value": "Readiness checklist; not a forecast or purchase order"
+    }
+   ]
+  },
+  {
+   "id": "planning-stock",
+   "step": "07",
+   "layer": "prescriptive",
+   "page": "planning",
+   "question": "What stock level should we plan for?",
+   "evidenceType": "Scenario",
+   "retrospective": true,
+   "action": {
+    "label": "Inventory Planning",
+    "targetPage": "planning"
+   },
+   "status": "ok",
+   "model": {
+    "name": "Order-up-to stock policy (scenario)",
+    "how": "For each product family: expected demand over the supplier lead time plus a safety buffer sized from how much past forecasts missed. Steady sellers get more protection than irregular ones.",
+    "why": "This is a standard inventory method that needs only sales history. It stays a scenario because lead time, ordering cost and shelf life have not yet been supplied by the client.",
+    "read": "Read the stock level as a planning amount in sales pesos, not a purchase order or a number of boxes.",
+    "defend": "Replayed month by month on past data (4250 product-months): covered 75.0% of demand and fully covered 93.9% of product-months against a 95% target. Assumptions (14-day lead time, service targets) are stated on the card."
+   },
+   "decision": {
+    "light": "amber",
+    "rule": "Green when past product-months were fully covered at least 95% of the time; amber within 10 points; otherwise red.",
+    "text": "Plan around ₱13.8M of stock at sales value, then confirm the ordering cost with the client before any order (lead time and shelf life came from the client on 2 Dec 2026)."
+   },
+   "stats": [
+    {
+     "value": "₱13.8M",
+     "label": "Stock to hold (sales value) · 45 product families"
+    },
+    {
+     "value": "75.0%",
+     "label": "Demand covered when replayed on past months"
+    }
+   ],
+   "visual": {
+    "kind": "lead-time-compare",
+    "title": "Supplier delivery lead time vs 95% target",
+    "rows": [
+     {
+      "days": 7,
+      "stockPhp": 11628122.204058336,
+      "coveredPct": 73.75608121941272,
+      "fullyCoveredPct": 94.4235294117647
+     },
+     {
+      "days": 14,
+      "stockPhp": 13848441.612733332,
+      "coveredPct": 75.01559376785217,
+      "fullyCoveredPct": 93.85882352941177
+     },
+     {
+      "days": 30,
+      "stockPhp": 19352281.019499995,
+      "coveredPct": 74.99559921033412,
+      "fullyCoveredPct": 93.52941176470588
+     }
+    ],
+    "defaultDays": 14,
+    "targetPct": 95
+   },
+   "answer": "Hold about ₱13.8M of stock at sales value (including ₱5.8M safety stock) against about ₱5.5M of monthly demand.",
+   "meaning": "Replayed on past months, this level covered 75.0% of demand and fully covered 93.9% of product-months, below the 95% target. Holding more raises coverage but also raises expiry risk. If delivery takes 7–30 days instead of 14, the stock level moves from ₱11.6M to ₱19.4M.",
+   "scope": {
+    "period": "Origin Sep 2026; replay Dec 2021–Jul 2026",
+    "population": "Mapped product families",
+    "denominator": "4250 product-months replayed"
+   },
+   "confidence": {
+    "dots": 2,
+    "phrase": "Scenario tested on past data"
+   },
+   "caveats": [
+    "Planning scenario, not a purchase order.",
+    "Tested on past data; not yet checked on new months.",
+    "Assumes a 14-day supplier lead time; ordering cost and shelf life are not yet supplied by the client."
+   ],
+   "dataThrough": "Sep 2026",
+   "details": [
+    {
+     "label": "Method",
+     "value": "Order-up-to level by product family, service targets by demand class"
+    },
+    {
+     "label": "Stock / safety",
+     "value": "₱13,848,441.61 / ₱5,776,097.98"
+    },
+    {
+     "label": "Policy version",
+     "value": "sales_led_family_policy_v2"
+    },
+    {
+     "label": "Units",
+     "value": "Peso sales value, not purchase quantities"
+    }
+   ]
+  }
+ ],
+ "interpretation": "plain_language_summary_of_existing_evidence",
+ "forecast_approved": false,
+ "procurement_approved": false
+}

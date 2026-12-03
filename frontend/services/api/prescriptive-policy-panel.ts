@@ -44,7 +44,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     #stockPolicy th,#stockPolicy td{padding:var(--space-2) var(--space-3);font-size:12px;white-space:nowrap}
     #stockPolicy th:first-child,#stockPolicy td:first-child{min-width:180px;max-width:260px;white-space:normal;overflow-wrap:anywhere}
     #stockPolicy .policy-controls,#stockPolicy .policy-pagination{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:end;margin-top:var(--space-3)}
-    #stockPolicy .policy-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+    #stockPolicy .policy-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:var(--space-3);margin-top:var(--space-3)}
     #stockPolicy .policy-card strong,#stockPolicy .policy-card small,#stockPolicy .policy-card span{display:block}
     #stockPolicy .policy-card strong{font-size:var(--text-xl);overflow-wrap:anywhere}
     #stockPolicy .policy-hero{margin-top:var(--space-3)}
@@ -70,7 +70,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
       </div>
       <div class="policy-controls">
         <label class="planning-field">Assumed supplier delivery time<select id="stockPolicyLead"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></label>
-        <button type="button" class="btn btn-secondary" id="stockPolicyExport" disabled>Export CSV</button>
+        <button type="button" class="btn btn-secondary" id="stockPolicyExport" disabled>Export family stock CSV</button>
       </div>
     </section>
     <div class="policy-charts" id="stockPolicyCharts" hidden>
@@ -123,7 +123,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
       const tr = body.insertRow()
       const u = f.unit_reference
       const unitText = u
-        ? (u.reference_only ? `${u.badge} (${u.presentation}) · Reference only; billed unit unverified` : u.implied_order_up_to_units !== null ? `~${u.implied_order_up_to_units.toLocaleString('en-PH')} · ${u.badge} (${u.presentation})` : `${u.badge} (${u.presentation})`)
+        ? (u.reference_only ? `${u.badge} (${u.presentation}) · Reference only` : u.implied_order_up_to_units !== null ? `~${u.implied_order_up_to_units.toLocaleString('en-PH')} · ${u.badge} (${u.presentation})` : `${u.badge} (${u.presentation})`)
         : 'Peso value only'
       const cells: ReadonlyArray<readonly [string, boolean]> = hasUnitCost
         ? [[f.family, false], [`${f.xyz_class} (${CLASS_NAME[f.xyz_class]})`, false], [pct(f.service_target), true], [peso(f.monthly_demand_php), true],
@@ -160,7 +160,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     const assumptions = node('details')
     assumptions.append(node('summary', '', 'See assumptions and purchase-cost estimate'),
       node('p', '', `Recent sales averaged ${peso(t.monthly_demand_php)} per month over six months. Reserve stock uses past forecast misses.`),
-      node('p', 'planning-meta', `Classes from ${value.class_year} · Candidate family mapping ${value.mapping.sha256.slice(0, 12)}… · Catalog owner review pending`))
+      node('p', 'planning-meta', `Classes from ${value.class_year} · Catalog owner review pending`))
     if (typeof t.order_up_to_cost_php === 'number') {
       const safetyCost = typeof t.safety_stock_cost_php === 'number' ? peso(t.safety_stock_cost_php) : 'Unavailable'
       assumptions.append(node('p', 'policy-cost-summary', `Estimated acquisition cost is ${peso(t.order_up_to_cost_php)} at recorded trade price. Reserve stock at trade price is ${safetyCost}.`))
@@ -171,8 +171,12 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     if (coverage?.limited_history_families.length) hero.append(node('small', '', `${coverage.limited_history_families.length} mapped families need more history before stock estimates can be calculated.`))
     hero.append(assumptions)
     const cards = el('Cards')
-    cards.replaceChildren(...([['Product families included', String(t.families), counts],
-      ['Reserve stock included', peso(t.safety_stock_php), 'Extra stock for sales swings']] as const).map(([label, val, note]) => {
+    const cardItems: Array<readonly [string, string, string]> = [
+      ['Product families included', String(t.families), counts],
+      ['Reserve stock included', peso(t.safety_stock_php), 'Extra stock for sales swings'],
+      ...(typeof t.order_up_to_cost_php === 'number' ? [['Est. purchase cost (TP)', peso(t.order_up_to_cost_php), 'At recorded trade price'] as const] : []),
+    ]
+    cards.replaceChildren(...cardItems.map(([label, val, note]) => {
       const card = node('div', 'policy-card'); card.append(node('span', '', label), node('strong', '', val), node('small', '', note)); return card
     }))
     cards.hidden = false; el('HeroRow').hidden = false

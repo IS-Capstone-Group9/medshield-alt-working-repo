@@ -13,10 +13,46 @@ type ReceiptForecast = {latest_period: string; month: Series; quarter: Series; n
 
 const QUARTER_MONTHS = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec']
 const quarterName = (q: string) => `${QUARTER_MONTHS[Number(q.slice(5)) - 1]} ${q.slice(0, 4)}`
+const quarterShort = (q: string) => `Q${q.slice(5)} ${q.slice(0, 4)}`
 const n0 = (v: number) => Math.round(v).toLocaleString('en-PH')
-const STYLE = `.rf-panel .rf-scroll{overflow:auto;max-width:100%}.rf-panel th,.rf-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
 
-/** Forecast page: routine delivery receipts next month and next quarter with 80% ranges (decision 031). */
+/** True when a YYYY-MM target month is earlier than the current calendar month. */
+export function isPastTargetMonth(period: string, now = new Date()): boolean {
+  const m = /^(\d{4})-(\d{2})$/.exec(period)
+  if (!m) return false
+  const targetIdx = Number(m[1]) * 12 + (Number(m[2]) - 1)
+  const nowIdx = now.getFullYear() * 12 + now.getMonth()
+  return targetIdx < nowIdx
+}
+
+/** True when a YYYYQ# target quarter has already started or ended relative to `now`. */
+export function isCurrentOrPastQuarter(quarter: string, now = new Date()): boolean {
+  const m = /^(\d{4})Q([1-4])$/.exec(quarter)
+  if (!m) return false
+  const targetQ = Number(m[1]) * 4 + (Number(m[2]) - 1)
+  const nowQ = now.getFullYear() * 4 + Math.floor(now.getMonth() / 3)
+  return targetQ <= nowQ
+}
+
+export function formatReceiptMonthHeading(targetPeriod: string, latestPeriod: string, now = new Date()): string {
+  const target = monthLabel(targetPeriod)
+  const cutoff = monthLabel(latestPeriod)
+  return isPastTargetMonth(targetPeriod, now)
+    ? `${target} stored projection (from ${cutoff} sales)`
+    : `${target} outlook (from ${cutoff} sales)`
+}
+
+export function formatReceiptQuarterHeading(targetQuarter: string, latestPeriod: string, now = new Date()): string {
+  const qTitle = `${quarterShort(targetQuarter)} (${quarterName(targetQuarter)})`
+  const cutoff = monthLabel(latestPeriod)
+  return isCurrentOrPastQuarter(targetQuarter, now)
+    ? `${qTitle} outlook · issued from ${cutoff} sales`
+    : `${qTitle} outlook · from ${cutoff} sales`
+}
+
+const STYLE = `.rf-panel .rf-scroll{overflow:auto;max-width:100%}.rf-panel th,.rf-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}.rf-status-wrap{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}`
+
+/** Forecast page: routine delivery receipts target month and quarter with 80% ranges (decision 031). */
 export function installReceiptForecastPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
@@ -27,16 +63,22 @@ export function installReceiptForecastPanel(root: HTMLElement) {
         <div class="forecast-heading" style="margin-block-end:2px"><h2 class="chart-title">Order activity outlook</h2><span id="rfCandidate" class="forecast-tag" hidden>Planning figure</span></div>
         <p class="chart-subtitle">Routine delivery receipts, for workload, staffing and delivery planning</p>
       </div>
-      <p id="rfStatus" class="forecast-status-inline" role="status">Open Forecast to load the receipt forecast.</p>
+      <div class="rf-status-wrap">
+        <p id="rfStatus" class="forecast-status-inline" role="status">Open Forecast to load the receipt forecast.</p>
+        <button id="rfRetry" type="button" class="btn btn-secondary" hidden>Retry</button>
+      </div>
     </div>
     <dl id="rfMetrics" class="rf-metrics forecast-metrics forecast-inline-strip" hidden>
-      <div><dt id="rfMonthLabel">Next month</dt><dd id="rfMonth">–</dd></div>
-      <div><dt id="rfQuarterLabel">Next quarter</dt><dd id="rfQuarter">–</dd></div>
+      <div><dt id="rfMonthLabel">Target month</dt><dd id="rfMonth">–</dd></div>
+      <div><dt id="rfQuarterLabel">Target quarter</dt><dd id="rfQuarter">–</dd></div>
       <div><dt>Past error</dt><dd id="rfError">–</dd></div></dl>
     <div class="forecast-seg-section">
       <div class="forecast-heading forecast-heading-between" style="margin-block-end:4px">
-        <h3 class="forecast-sublabel" id="rfSegHeading">Next quarter by segment</h3>
-        <p id="rfSegStatus" class="forecast-status-inline" role="status">Open Forecast to load the segment forecast.</p>
+        <h3 class="forecast-sublabel" id="rfSegHeading">Quarterly outlook by segment</h3>
+        <div class="rf-status-wrap">
+          <p id="rfSegStatus" class="forecast-status-inline" role="status">Open Forecast to load the segment forecast.</p>
+          <button id="rfSegRetry" type="button" class="btn btn-secondary" hidden>Retry</button>
+        </div>
       </div>
       <dl id="rfSegments" class="rf-metrics forecast-metrics forecast-inline-strip" aria-labelledby="rfSegHeading" hidden></dl>
       <p class="chart-subtitle" id="rfSegNote" hidden></p>
@@ -57,8 +99,8 @@ export function installReceiptForecastPanel(root: HTMLElement) {
 
   const render = (d: ReceiptForecast) => {
     const m = d.month, qt = d.quarter
-    q('rfMonthLabel').textContent = `Next month · ${monthLabel(m.next.period)}`
-    q('rfQuarterLabel').textContent = `Next quarter · ${quarterName(qt.next.period)}`
+    q('rfMonthLabel').textContent = formatReceiptMonthHeading(m.next.period, d.latest_period)
+    q('rfQuarterLabel').textContent = formatReceiptQuarterHeading(qt.next.period, d.latest_period)
     q('rfMonth').replaceChildren(`${n0(m.next.low)}–${n0(m.next.high)} receipts`, small(`Estimate ${m.next.forecast.toFixed(1)} · 80% range`))
     q('rfQuarter').replaceChildren(`${n0(qt.next.low)}–${n0(qt.next.high)} receipts`, small(`Estimate ${qt.next.forecast.toFixed(1)} · 80% range`))
     q('rfError').replaceChildren(`${m.backtest.wape_pct.toFixed(1)}% · ${qt.backtest.wape_pct.toFixed(1)}%`,
@@ -70,7 +112,8 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     for (const p of m.test) { const row = body.insertRow()
       ;[monthLabel(p.period), p.forecast.toFixed(1), `${n0(p.low)}–${n0(p.high)}`, `${n0(p.actual)}${p.covered ? '' : ' (outside)'}`]
         .forEach((v, i) => { const td = row.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) }) }
-    const nx = body.insertRow(); [`${monthLabel(m.next.period)} (next)`, m.next.forecast.toFixed(1), `${n0(m.next.low)}–${n0(m.next.high)}`, 'Unavailable']
+    const targetSuffix = isPastTargetMonth(m.next.period) ? 'stored projection' : 'target'
+    const nx = body.insertRow(); [`${monthLabel(m.next.period)} (${targetSuffix})`, m.next.forecast.toFixed(1), `${n0(m.next.low)}–${n0(m.next.high)}`, 'Not yet recorded']
       .forEach((v, i) => { const td = nx.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) })
     q('rfNote').textContent = `${d.notes.method} ${d.notes.evidence} ${d.notes.limits}`
     // G10: time-local reliability from the same backtest; hidden when the gateway does not supply it.
@@ -78,7 +121,7 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     const rows = [['Monthly', m] as const, ['Quarterly', qt] as const].flatMap(([k, s]) => (s.reliability?.windows ?? []).map(w => ({k, w, unit: k === 'Monthly' ? 'months' : 'quarters'})))
     if (rows.length) {
       const rh = rt.createTHead().insertRow()
-      ;['Forecast', 'Year', 'Error (WAPE)', 'Bias', 'Range held', 'Under-forecast'].forEach((l, i) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; th.classList.toggle('num', i > 1); rh.append(th) })
+      ;['Forecast', 'Year', 'Average error', 'Bias', 'Range held', 'Under-forecast'].forEach((l, i) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; th.classList.toggle('num', i > 1); rh.append(th) })
       const rb = rt.createTBody()
       for (const {k, w, unit} of rows) { const row = rb.insertRow()
         ;[k, w.window + (w.low_count ? ' (few periods)' : ''), `${w.wape_pct.toFixed(1)}%`, `${w.bias_pct > 0 ? '+' : ''}${w.bias_pct.toFixed(1)}%`, `${w.covered} of ${w.scored} ${unit}`, `${w.under_forecast_periods} of ${w.scored}`]
@@ -87,10 +130,13 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     }
     q('rfReliability').hidden = !rows.length
     q('rfMetrics').hidden = false; q('rfDetails').hidden = false; q('rfCandidate').hidden = false
-    q('rfStatus').textContent = `Recorded sales through ${monthLabel(d.latest_period)}`
+    q('rfStatus').textContent = `Sales through ${monthLabel(d.latest_period)}`
+    q<HTMLButtonElement>('rfRetry').hidden = true
   }
   const renderSegments = (d: SegmentForecast) => {
     const list = q('rfSegments'); list.replaceChildren()
+    const segQuarter = d.segments[0]?.next.period
+    if (segQuarter) q('rfSegHeading').textContent = `${quarterShort(segQuarter)} (${quarterName(segQuarter)}) by segment`
     for (const s of d.segments) {
       const item = document.createElement('div'); item.dataset.segment = s.id
       const dt = document.createElement('dt'); dt.textContent = `${s.label} · ${quarterName(s.next.period)}`
@@ -101,31 +147,38 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     }
     q('rfSegNote').textContent = `${d.notes.method} ${d.notes.approval} ${d.notes.limits}`
     list.hidden = false; q('rfSegNote').hidden = false
-    q('rfSegStatus').textContent = `Routine receipts, recorded sales through ${monthLabel(d.latest_period)}`
+    q('rfSegStatus').textContent = `Sales through ${monthLabel(d.latest_period)}`
+    q<HTMLButtonElement>('rfSegRetry').hidden = true
   }
-  const loadSegments = () => {
-    const el = q('rfSegStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
-    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
+  const loadSegments = (force = false) => {
+    const el = q('rfSegStatus'); if ((!force && el.dataset.loaded === 'true') || el.dataset.loading === 'true') return
+    el.dataset.loading = 'true'; el.textContent = 'Loading segment forecast…'
+    q<HTMLButtonElement>('rfSegRetry').hidden = true
     getJson<SegmentForecast>('/api/sales/segment-receipt-forecast', {signal: controller.signal}).then(d => { if (disposed) return; renderSegments(d); el.dataset.loaded = 'true' })
       .catch(() => {
         if (disposed || controller.signal.aborted) return
         q('rfSegments').hidden = true; q('rfSegNote').hidden = true
-        el.textContent = 'Segment forecast unavailable. Reopen Forecast to retry.'
+        el.textContent = 'Segment forecast unavailable. No substitute figures shown.'
+        q<HTMLButtonElement>('rfSegRetry').hidden = false
       })
       .finally(() => { delete el.dataset.loading })
   }
-  const load = () => {
-    loadSegments()
-    const el = q('rfStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
-    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
+  const load = (force = false) => {
+    loadSegments(force)
+    const el = q('rfStatus'); if ((!force && el.dataset.loaded === 'true') || el.dataset.loading === 'true') return
+    el.dataset.loading = 'true'; el.textContent = 'Loading receipt forecast…'
+    q<HTMLButtonElement>('rfRetry').hidden = true
     getJson<ReceiptForecast>('/api/sales/receipt-forecast', {signal: controller.signal}).then(d => { if (disposed) return; render(d); el.dataset.loaded = 'true' })
       .catch(() => {
         if (disposed || controller.signal.aborted) return
         q('rfMetrics').hidden = true; q('rfDetails').hidden = true
-        el.textContent = 'Receipt forecast unavailable. Reopen Forecast to retry.'
+        el.textContent = 'Receipt forecast unavailable. No substitute figures shown.'
+        q<HTMLButtonElement>('rfRetry').hidden = false
       })
       .finally(() => { delete el.dataset.loading })
   }
+  q('rfRetry').addEventListener('click', () => load(true))
+  q('rfSegRetry').addEventListener('click', () => loadSegments(true))
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
     if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'forecast') load()

@@ -35,6 +35,32 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
 [data-forecast-validation] .forecast-chart-wrap { height: 300px; }
 [data-forecast-validation] .forecast-accuracy-plot { position: relative; height: 190px; max-height: 190px; width: 100%; min-width: 0; overflow: hidden; }
 [data-forecast-validation] .forecast-accuracy-plot canvas { display: block; width: 100% !important; height: 100% !important; }
+[data-forecast-validation] .forecast-gap-plot { position: relative; height: 235px; max-height: 235px; width: 100%; min-width: 0; overflow: hidden; }
+[data-forecast-validation] .forecast-gap-plot canvas { display: block; width: 100% !important; height: 100% !important; }
+[data-forecast-validation] .forecast-gap-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+[data-forecast-validation] .forecast-swatch--count { background: #6bb4db; }
+[data-forecast-validation] .forecast-swatch--value { background: #d97706; }
+[data-forecast-validation] .forecast-swatch--large { background: #163a59; }
+[data-forecast-validation] .forecast-swatch--price { background: #94a3b8; }
+[data-forecast-validation] .forecast-gap-copy-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: #fafcfe; color: var(--text-secondary); font-size: 11.5px; font-weight: 650; cursor: pointer; }
+[data-forecast-validation] .forecast-gap-copy-btn:hover { background: #eff6fc; color: var(--text-primary); }
+[data-forecast-validation] .forecast-gap-conclusion { margin: 12px 0 0; padding: 14px 16px; border-radius: 8px; background: #eff6fc; border: 1px solid #b7d2e6; border-left: 4px solid #163a59; display: flex; flex-direction: column; gap: 10px; }
+[data-forecast-validation] .forecast-gap-headline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14.5px; font-weight: 800; color: #0f2a44; line-height: 1.35; margin: 0; }
+[data-forecast-validation] .forecast-gap-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; background: #163a59; color: #ffffff; font-size: 10.5px; font-weight: 750; letter-spacing: 0.05em; text-transform: uppercase; }
+[data-forecast-validation] .forecast-gap-driver-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+[data-forecast-validation] .forecast-gap-driver-card { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; }
+[data-forecast-validation] .forecast-gap-driver-card.is-zero { background: #f8fafc; border-style: dashed; }
+[data-forecast-validation] .forecast-gap-driver-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+[data-forecast-validation] .forecast-gap-driver-title { display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); }
+[data-forecast-validation] .forecast-gap-driver-val { font-size: 15px; font-weight: 800; color: #163a59; letter-spacing: -0.015em; }
+[data-forecast-validation] .forecast-gap-driver-val span { font-size: 12px; font-weight: 650; color: var(--text-secondary); }
+[data-forecast-validation] .forecast-gap-driver-card.is-zero .forecast-gap-driver-val { color: var(--text-muted); }
+[data-forecast-validation] .forecast-gap-driver-bar { height: 5px; width: 100%; border-radius: 999px; background: #e6eef5; overflow: hidden; margin: 2px 0; }
+[data-forecast-validation] .forecast-gap-driver-fill { height: 100%; border-radius: 999px; }
+[data-forecast-validation] .forecast-gap-driver-note { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+[data-forecast-validation] .forecast-gap-summary { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); line-height: 1.45; margin: 0; padding-top: 8px; border-top: 1px solid #d5e5f2; }
+[data-forecast-validation] .forecast-gap-footnote { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--border); font-size: 11.8px; line-height: 1.5; color: var(--text-muted); }
+@media(max-width:780px){[data-forecast-validation] .forecast-gap-driver-cards{grid-template-columns:1fr}}
 </style>
 <div class="chart-card" data-forecast-validation>
   <div class="chart-header">
@@ -62,7 +88,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
     </fieldset>
     <label>Product scope<select id="forecastProduct" onchange="changeForecastScope('product')"><option value="">All products — revenue only</option></select></label>
     <label>Target measure<select id="forecastMetric" onchange="changeForecastScope('metric')"><option value="revenue">Recorded net sales (₱)</option></select></label>
-    <label>Display window<select id="forecastHorizon" onchange="renderForecastValidation()"><option value="3" selected>3 months after latest sales</option><option value="6">6 months after latest sales</option><option value="12">12 months after latest sales</option></select></label>
+    <label>Display window<select id="forecastHorizon" onchange="renderForecastValidation(); window.dispatchEvent(new CustomEvent('medshield:forecast-window-change'))"><option value="3" selected>3 months after latest sales</option><option value="6">6 months after latest sales</option><option value="12">12 months after latest sales</option></select></label>
   </div>
   <p id="forecastAvailability" role="status" hidden></p>
   <section id="forecastOutlook">
@@ -145,6 +171,32 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
         <span>Past sales only · No weather/disease inputs</span>
       </div>
     </section>
+    <section class="forecast-accuracy-chart-panel" id="forecastGapDriversCard" aria-labelledby="forecastGapDriversHeading" hidden>
+      <div class="forecast-accuracy-chart-head">
+        <div><h3 id="forecastGapDriversHeading" tabindex="-1">Why the forecast missed <span id="forecastGapDriversRange" class="forecast-accuracy-chart-range"></span></h3></div>
+        <div class="forecast-gap-head-right">
+          <div class="forecast-accuracy-legend" id="forecastGapDriversLegend" aria-hidden="true">
+            <span><i class="forecast-swatch forecast-swatch--count"></i>More / fewer orders</span>
+            <span><i class="forecast-swatch forecast-swatch--value"></i>Bigger / smaller orders</span>
+            <span><i class="forecast-swatch forecast-swatch--large"></i>Large orders (₱500k+)</span>
+          </div>
+          <button type="button" class="forecast-gap-copy-btn" id="forecastGapDriversCopyLink">Copy link</button>
+        </div>
+      </div>
+      <p id="forecastGapDriversUnavailable" class="chart-subtitle" role="status" hidden></p>
+      <div class="forecast-gap-plot" id="forecastGapDriversPlotWrap"><canvas id="forecastGapDriversChart" role="img" aria-label="Stacked breakdown of monthly forecast misses"></canvas></div>
+      <div class="forecast-gap-conclusion" id="forecastGapDriversConclusion" hidden>
+        <p class="forecast-gap-headline" id="forecastGapDriversHeadlineWrap" hidden><span class="forecast-gap-tag">Conclusion</span><span id="forecastGapDriversHeadline"></span></p>
+        <div class="forecast-gap-driver-cards" id="forecastGapDriversPvmCards" hidden></div>
+        <p class="forecast-gap-summary" id="forecastGapDriversSummary"></p>
+      </div>
+      <p class="forecast-gap-footnote" id="forecastGapDriversFootnote" hidden></p>
+      <div class="forecast-accuracy-keyline" id="forecastGapDriversKeyline">
+        <span><strong>−</strong> = forecast too low · <strong>+</strong> = forecast too high · Segments sum exactly to each month’s miss</span>
+        <span>Evidence: <strong>outputs/gap_drivers_20261203/README.md</strong></span>
+      </div>
+    </section>
+    <p id="forecastGapDriversScopeNote" class="chart-subtitle" role="status" hidden></p>
     <div class="forecast-details-group">
       <details><summary>Compare historical models</summary>
         <p class="chart-subtitle">Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.</p>
@@ -179,6 +231,340 @@ let forecastValidationState = 'idle';
 let forecastValidationMessage = '';
 let forecastValidationExport = [];
 let forecastValidationModel = '';
+let forecastGapDriversData = null;
+let forecastGapDriversError = '';
+let forecastGapDriversScrolled = false;
+
+function setForecastGapDriversData(data, error) {
+  forecastGapDriversData = data && typeof data === 'object' ? data : null;
+  forecastGapDriversError = error ? String(error) : '';
+  renderForecastGapDrivers();
+}
+
+function bindForecastGapDriversCopyButton() {
+  const btn = document.getElementById('forecastGapDriversCopyLink');
+  if (!btn || btn.dataset.bound === '1') return;
+  btn.dataset.bound = '1';
+  btn.addEventListener('click', () => {
+    const url = window.location.origin + window.location.pathname + window.location.search + '#forecastGapDriversCard';
+    const done = () => {
+      btn.textContent = 'Copied link';
+      setTimeout(() => { if (btn) btn.textContent = 'Copy link'; }, 1800);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(done, () => { window.location.hash = 'forecastGapDriversCard'; done(); });
+    } else {
+      window.location.hash = 'forecastGapDriversCard';
+      done();
+    }
+  });
+}
+
+function renderForecastGapDrivers() {
+  const el = id => document.getElementById(id);
+  const card = el('forecastGapDriversCard');
+  if (!card) return;
+  bindForecastGapDriversCopyButton();
+  const existingChart = el('forecastGapDriversChart');
+  if (existingChart) Chart.getChart(existingChart)?.destroy();
+  const scopeNote = el('forecastGapDriversScopeNote');
+  const unavail = el('forecastGapDriversUnavailable');
+  const plotWrap = el('forecastGapDriversPlotWrap');
+  const legend = el('forecastGapDriversLegend');
+  const conclusion = el('forecastGapDriversConclusion');
+  const headlineWrap = el('forecastGapDriversHeadlineWrap');
+  const pvmCards = el('forecastGapDriversPvmCards');
+  const footnote = el('forecastGapDriversFootnote');
+  const keyline = el('forecastGapDriversKeyline');
+  if (scopeNote) { scopeNote.textContent = ''; scopeNote.hidden = true; }
+  if (unavail) { unavail.textContent = ''; unavail.hidden = true; }
+  if (conclusion) conclusion.hidden = true;
+  if (headlineWrap) headlineWrap.hidden = true;
+  if (pvmCards) { pvmCards.innerHTML = ''; pvmCards.hidden = true; }
+  if (footnote) { footnote.textContent = ''; footnote.hidden = true; }
+  if (el('forecastGapDriversRange')) el('forecastGapDriversRange').textContent = '';
+  if (el('forecastGapDriversSummary')) el('forecastGapDriversSummary').textContent = '';
+  if (el('forecastGapDriversHeadline')) el('forecastGapDriversHeadline').textContent = '';
+
+  const maybeScrollToAnchor = () => {
+    if (forecastGapDriversScrolled) return;
+    if (window.location.hash === '#forecastGapDriversCard' && !card.hidden) {
+      forecastGapDriversScrolled = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const heading = el('forecastGapDriversHeading');
+      if (heading) heading.focus({ preventScroll: true });
+    }
+  };
+
+  if (forecastGapDriversError && !forecastGapDriversData) {
+    card.hidden = false;
+    if (plotWrap) plotWrap.hidden = true;
+    if (legend) legend.hidden = true;
+    if (keyline) keyline.hidden = true;
+    if (unavail) {
+      unavail.textContent = 'Unavailable: ' + forecastGapDriversError.replace(/^Unavailable[:.]?\s*/i, '');
+      unavail.hidden = false;
+    }
+    maybeScrollToAnchor();
+    return;
+  }
+
+  const gd = forecastGapDriversData;
+  if (!gd) {
+    card.hidden = true;
+    return;
+  }
+  if (gd.available === false) {
+    card.hidden = true;
+    if (scopeNote && gd.reason) {
+      scopeNote.textContent = 'Why the forecast missed: ' + gd.reason;
+      scopeNote.hidden = false;
+    }
+    return;
+  }
+  if (!Array.isArray(gd.months) || !gd.months.length) {
+    card.hidden = true;
+    return;
+  }
+
+  // Assert segment-sum identity in client code (tolerance PHP 1)
+  const identityOk = gd.months.every(m => Math.abs((Number(m.COUNT) + Number(m.VALUE) + Number(m.LARGE)) - Number(m.gap_total)) <= 1);
+  if (!identityOk) {
+    card.hidden = false;
+    if (plotWrap) plotWrap.hidden = true;
+    if (legend) legend.hidden = true;
+    if (keyline) keyline.hidden = true;
+    if (unavail) {
+      unavail.textContent = 'Unavailable: gap driver segments did not reconcile to the monthly forecast miss.';
+      unavail.hidden = false;
+    }
+    return;
+  }
+
+  const compactPeso = value => {
+    const abs = Math.abs(Number(value));
+    if (abs >= 1e6) return '₱' + (abs / 1e6).toFixed(2) + 'M';
+    if (abs >= 1e3) return '₱' + (abs / 1e3).toFixed(1) + 'k';
+    return '₱' + Math.round(abs).toLocaleString('en-PH');
+  };
+  const axisPeso = value => {
+    const num = Number(value);
+    const abs = Math.abs(num);
+    const sign = num < 0 ? '−' : '';
+    if (abs === 0) return '₱0';
+    if (abs >= 1e6) {
+      const m = abs / 1e6;
+      return sign + '₱' + (Math.abs(m - Math.round(m)) < 0.05 ? Math.round(m) : m.toFixed(1)) + 'M';
+    }
+    if (abs >= 1e3) return sign + '₱' + Math.round(abs / 1e3) + 'k';
+    return sign + '₱' + Math.round(abs);
+  };
+  const signedPanelPeso = panelVal => (panelVal < 0 ? '−' : panelVal > 0 ? '+' : '') + compactPeso(panelVal);
+  const signedDeltaPeso = val => (val < 0 ? '−' : '+') + compactPeso(val);
+
+  if (plotWrap) plotWrap.hidden = false;
+  if (legend) legend.hidden = false;
+  if (keyline) keyline.hidden = false;
+  if (el('forecastGapDriversRange')) {
+    el('forecastGapDriversRange').textContent = forecastMonthRange(gd.evaluation_start, gd.evaluation_end);
+  }
+
+  const showDetailedLabels = gd.months.length <= 6;
+  const labels = gd.months.map(m => {
+    const mText = forecastMonthText(m.month);
+    if (gd.months.length <= 4) {
+      const absTot = Math.abs(m.COUNT) + Math.abs(m.VALUE) + Math.abs(m.LARGE);
+      if (absTot > 0) {
+        const lPct = Math.round((100 * Math.abs(m.LARGE)) / absTot);
+        const vPct = Math.round((100 * Math.abs(m.VALUE)) / absTot);
+        const cPct = Math.round((100 * Math.abs(m.COUNT)) / absTot);
+        const parts = [
+          { k: 'large', v: lPct, t: (lPct === 0 ? '~0%' : lPct + '%') + ' large' },
+          { k: 'value', v: vPct, t: (vPct === 0 ? '~0%' : vPct + '%') + ' value' },
+          { k: 'count', v: cPct, t: (cPct === 0 ? '~0%' : cPct + '%') + ' count' },
+        ].sort((a, b) => b.v - a.v);
+        return [mText, parts.map(p => p.t).join(' · ')];
+      }
+    }
+    const panelMiss = typeof m.panel_miss === 'number' ? m.panel_miss : -m.gap_total;
+    const tag = panelMiss === 0 ? 'Matched' : signedPanelPeso(panelMiss) + (panelMiss < 0 ? ' low' : ' high');
+    return [mText, tag];
+  });
+
+  // Avoid creating a huge empty negative Y-axis band for tiny negative slivers (e.g. -PHP 14k on a PHP 15M chart)
+  const minVal = Math.min(...gd.months.flatMap(m => [m.COUNT, m.VALUE, m.LARGE]));
+  const maxPos = Math.max(...gd.months.map(m => Math.max(0, m.COUNT) + Math.max(0, m.VALUE) + Math.max(0, m.LARGE)));
+  const clampTinyNeg = minVal < 0 && Math.abs(minVal) < maxPos * 0.02;
+  const plotVal = v => (clampTinyNeg && v < 0 && Math.abs(v) < maxPos * 0.02 ? 0 : v);
+
+  const gapLabelsPlugin = {
+    id: 'forecastGapDriversLabels',
+    afterDatasetsDraw(chart) {
+      if (!showDetailedLabels || chart.width < 380) return;
+      const { ctx, scales } = chart;
+      const yScale = scales.y;
+      ctx.save();
+      const monthCount = gd.months.length;
+      for (let i = 0; i < monthCount; i++) {
+        const m = gd.months[i];
+        let topY = yScale.getPixelForValue(0);
+        let centerX = null;
+        let halfW = 36;
+
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          const meta = chart.getDatasetMeta(dsIdx);
+          const bar = meta.data[i];
+          const rawVal = ds.rawValues ? ds.rawValues[i] : ds.data[i];
+          const plotted = ds.data[i];
+          if (!bar || !Number.isFinite(rawVal) || Math.abs(plotted) < 1e4) return;
+          centerX = bar.x;
+          halfW = (bar.width || 72) / 2;
+          const yTop = Math.min(bar.y, bar.base);
+          const yBot = Math.max(bar.y, bar.base);
+          const segH = yBot - yTop;
+          if (yTop < topY) topY = yTop;
+
+          const labelTxt = compactPeso(rawVal);
+          ctx.font = '700 11px Inter, system-ui, sans-serif';
+          if (segH >= 19) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = dsIdx === 0 ? '#0f2a44' : '#ffffff';
+            ctx.fillText(labelTxt, bar.x, yTop + segH / 2);
+          } else if (segH >= 5 && gd.months.length <= 4) {
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = dsIdx === 0 ? '#246b99' : dsIdx === 1 ? '#8f4306' : '#0f2a44';
+            ctx.fillText(labelTxt, bar.x + halfW + 7, yTop + segH / 2);
+          }
+        });
+
+        if (centerX !== null) {
+          const panelMiss = typeof m.panel_miss === 'number' ? m.panel_miss : -m.gap_total;
+          ctx.font = '700 12px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = '#0f2a44';
+          ctx.fillText(signedPanelPeso(panelMiss), centerX, topY - 6);
+        }
+      }
+      ctx.restore();
+    }
+  };
+
+  const canvas = el('forecastGapDriversChart');
+  if (canvas) {
+    new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'More / fewer orders', data: gd.months.map(m => plotVal(m.COUNT)), rawValues: gd.months.map(m => m.COUNT), backgroundColor: '#6bb4db', borderRadius: 2, maxBarThickness: 78, barPercentage: 0.52, categoryPercentage: 0.58, stack: 'gap' },
+          { label: 'Bigger / smaller orders', data: gd.months.map(m => plotVal(m.VALUE)), rawValues: gd.months.map(m => m.VALUE), backgroundColor: '#d97706', borderRadius: 2, maxBarThickness: 78, barPercentage: 0.52, categoryPercentage: 0.58, stack: 'gap' },
+          { label: 'Large orders (₱500k+)', data: gd.months.map(m => plotVal(m.LARGE)), rawValues: gd.months.map(m => m.LARGE), backgroundColor: '#163a59', borderRadius: { topLeft: 4, topRight: 4 }, maxBarThickness: 78, barPercentage: 0.52, categoryPercentage: 0.58, stack: 'gap' },
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        layout: { padding: { top: 24, right: 16 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const raw = ctx.dataset.rawValues ? ctx.dataset.rawValues[ctx.dataIndex] : ctx.raw;
+                return ctx.dataset.label + ': ' + signedDeltaPeso(raw);
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, title: { display: false }, grid: { display: false }, ticks: { maxRotation: 0, font: { size: 11 } } },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            min: clampTinyNeg ? 0 : undefined,
+            grace: '14%',
+            title: { display: false },
+            grid: { color: 'rgba(183, 204, 216, 0.45)' },
+            ticks: { maxTicksLimit: 5, callback: v => axisPeso(v) }
+          }
+        }
+      },
+      plugins: [gapLabelsPlugin]
+    });
+  }
+
+  const shares = gd.summary?.share_of_absolute_movement_pct;
+  if (shares && el('forecastGapDriversSummary')) {
+    const largePct = Math.round(shares.LARGE);
+    const valuePct = Math.round(shares.VALUE);
+    const countPct = Math.round(shares.COUNT);
+    const pvmNote = gd.routine_pvm && Number.isFinite(gd.routine_pvm.LOST_products) && Number.isFinite(gd.routine_pvm.change)
+      ? ' (Stopped products offset ' + signedDeltaPeso(gd.routine_pvm.LOST_products) + '/mo; net routine rise ' + signedDeltaPeso(gd.routine_pvm.change) + '/mo.)'
+      : '';
+    el('forecastGapDriversSummary').textContent =
+      'Across these months, large orders explain ' + largePct + '% of the miss, bigger orders ' + valuePct + '%, more orders ' + countPct + '%.' + pvmNote;
+  }
+
+  if (conclusion) {
+    conclusion.hidden = false;
+    const pvm = gd.routine_pvm;
+    if (pvm && pvm.upward_shares_pct) {
+      const newPct = Math.round(pvm.upward_shares_pct.NEW_products);
+      const volPct = Math.round(pvm.upward_shares_pct.VOLUME_same_products);
+      const pricePct = Math.round(pvm.upward_shares_pct.PRICE);
+      if (headlineWrap) headlineWrap.hidden = false;
+      if (el('forecastGapDriversHeadline')) {
+        el('forecastGapDriversHeadline').textContent = !pvm.prices_rose && pvm.change > 0
+          ? 'Buyers ordered more, and of different products, not at higher prices.'
+          : pvm.prices_rose
+            ? 'Routine sales rose from a mix of higher prices, order volume, and product mix.'
+            : 'Routine sales shifted primarily through order volume and product mix.';
+      }
+      if (pvmCards) {
+        pvmCards.hidden = false;
+        const periodLabel = forecastMonthRange(pvm.eval_start, pvm.eval_end) + ' vs ' + forecastMonthRange(pvm.baseline_start, pvm.baseline_end);
+        pvmCards.innerHTML =
+          '<div class="forecast-gap-driver-card">'
+            + '<div class="forecast-gap-driver-top"><span class="forecast-gap-driver-title"><i class="forecast-swatch forecast-swatch--large"></i>Different products</span><span>Share of rise</span></div>'
+            + '<div class="forecast-gap-driver-val">' + newPct + '% <span>(' + signedDeltaPeso(pvm.NEW_products) + '/mo)</span></div>'
+            + '<div class="forecast-gap-driver-bar"><div class="forecast-gap-driver-fill" style="width:' + Math.min(100, newPct) + '%;background:#163a59;"></div></div>'
+            + '<div class="forecast-gap-driver-note">Products new to ' + escHtml(periodLabel) + '</div>'
+          + '</div>'
+          + '<div class="forecast-gap-driver-card">'
+            + '<div class="forecast-gap-driver-top"><span class="forecast-gap-driver-title"><i class="forecast-swatch forecast-swatch--value"></i>Ordered more</span><span>Share of rise</span></div>'
+            + '<div class="forecast-gap-driver-val">' + volPct + '% <span>(' + signedDeltaPeso(pvm.VOLUME_same_products) + '/mo)</span></div>'
+            + '<div class="forecast-gap-driver-bar"><div class="forecast-gap-driver-fill" style="width:' + Math.min(100, volPct) + '%;background:#d97706;"></div></div>'
+            + '<div class="forecast-gap-driver-note">Higher quantity on same products</div>'
+          + '</div>'
+          + '<div class="forecast-gap-driver-card' + (pricePct === 0 ? ' is-zero' : '') + '">'
+            + '<div class="forecast-gap-driver-top"><span class="forecast-gap-driver-title"><i class="forecast-swatch forecast-swatch--price"></i>Higher prices</span><span>Share of rise</span></div>'
+            + '<div class="forecast-gap-driver-val">' + pricePct + '% <span>(' + signedDeltaPeso(pvm.PRICE) + '/mo)</span></div>'
+            + '<div class="forecast-gap-driver-bar"><div class="forecast-gap-driver-fill" style="width:' + Math.min(100, pricePct) + '%;background:#94a3b8;"></div></div>'
+            + '<div class="forecast-gap-driver-note">' + (pvm.prices_rose ? 'Unit prices rose in this window' : 'Prices fell; did not drive the rise') + '</div>'
+          + '</div>';
+      }
+    }
+  }
+
+  const roll = gd.rolling_summary;
+  if (roll && roll.months_count > 0 && footnote) {
+    const rLarge = Math.round(roll.share_of_absolute_movement_pct.LARGE);
+    const rCount = Math.round(roll.share_of_absolute_movement_pct.COUNT);
+    footnote.textContent =
+      'Over all ' + roll.months_count + ' tested months (' + roll.start_period + ' to ' + roll.end_period + '), large orders caused about ' + rLarge + '% of the peso miss and order count about ' + rCount + '%. That is why receipts are forecast as a number and pesos are planned as ranges. Explanation only; not a forecast or purchase instruction.';
+    footnote.hidden = false;
+  }
+
+  card.hidden = false;
+  maybeScrollToAnchor();
+}
+function escHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
 function syncForecastBuyerScope(scope) {
   const selected = String(scope || 'All').split(',');
@@ -299,11 +685,11 @@ function renderForecastValidationContent(error) {
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const finite = value => typeof value === 'number' && Number.isFinite(value);
   const fmt = value => finite(value) ? value.toLocaleString('en-PH', {maximumFractionDigits: 2}) : 'Unavailable';
-  ['forecastChart', 'overviewForecastChart', 'forecastAccuracyChart'].forEach(id => { const canvas = el(id); if (canvas) Chart.getChart(canvas)?.destroy(); });
-  ['forecastCalendar','forecastPastError','forecastWindow','forecastPlotScope','forecastBandNote','forecastEvaluationScope','forecastCoverage','forecastBenchmarkTable','forecastLeadTable','forecastEvidenceTable','forecastSource','forecastAssumptions','forecastErrorExplanation','forecastErrorContext','forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastMonthlyErrorScope','forecastMonthlyErrorMeaning','forecastMonthlyExampleTitle','forecastMonthlyExampleEstimate','forecastMonthlyExampleActual','forecastMonthlyExampleMiss','forecastRecordedTable','forecastAccuracyChartRange'].forEach(id => { if(el(id)) el(id).textContent = ''; });
+  ['forecastChart', 'overviewForecastChart', 'forecastAccuracyChart', 'forecastGapDriversChart'].forEach(id => { const canvas = el(id); if (canvas) Chart.getChart(canvas)?.destroy(); });
+  ['forecastCalendar','forecastPastError','forecastWindow','forecastPlotScope','forecastBandNote','forecastEvaluationScope','forecastCoverage','forecastBenchmarkTable','forecastLeadTable','forecastEvidenceTable','forecastSource','forecastAssumptions','forecastErrorExplanation','forecastErrorContext','forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastMonthlyErrorScope','forecastMonthlyErrorMeaning','forecastMonthlyExampleTitle','forecastMonthlyExampleEstimate','forecastMonthlyExampleActual','forecastMonthlyExampleMiss','forecastRecordedTable','forecastAccuracyChartRange','forecastGapDriversRange','forecastGapDriversSummary','forecastGapDriversFootnote','forecastGapDriversUnavailable','forecastGapDriversScopeNote','forecastGapDriversHeadline'].forEach(id => { if(el(id)) el(id).textContent = ''; });
   el('forecastUseSummary').textContent = 'Forecast use unavailable.';
   delete el('forecastCalendar').dataset.lastActual;
-  ['forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastCandidateBadge','forecastMonthlyChartCard','forecastMonthlyErrorExample','forecastMonthlyErrorTrack','forecastMonthlyDetails','forecastRecordedDetails','forecastAvailability','forecastAccuracyChartCard','forecastBiasBadge','forecastModelBadge'].forEach(id => { if (el(id)) el(id).hidden = true; });
+  ['forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastCandidateBadge','forecastMonthlyChartCard','forecastMonthlyErrorExample','forecastMonthlyErrorTrack','forecastMonthlyDetails','forecastRecordedDetails','forecastAvailability','forecastAccuracyChartCard','forecastGapDriversCard','forecastGapDriversScopeNote','forecastGapDriversUnavailable','forecastGapDriversFootnote','forecastGapDriversConclusion','forecastBiasBadge','forecastModelBadge'].forEach(id => { if (el(id)) el(id).hidden = true; });
   el('forecastMonthlyDetails').open = false;
   el('forecastMonthlyError').textContent = 'Unavailable';
   el('forecastWapeMeaning').textContent = 'Lower is better';
@@ -706,6 +1092,7 @@ function renderForecastValidationContent(error) {
     });
     el('forecastAccuracyChartCard').hidden = false;
   }
+  renderForecastGapDrivers();
   el('forecastUseSummary').textContent = approved
     ? 'Published forecast · Review supported scope, leads and source freshness. Historical error does not guarantee future accuracy.'
     : pesoTarget

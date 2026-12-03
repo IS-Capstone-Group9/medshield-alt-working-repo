@@ -24,7 +24,7 @@ test('Growth shows comparable KPIs and two full-width charts before optional bre
   await expect(page.locator('#salesGrowthScope')).not.toContainText('ontracts')
   await expect(page.locator('.data-freshness-bar')).toContainText('Approval pending')
   await expect(page.locator('#filterBar')).toBeHidden()
-  await expect(page.locator('#page-revenue > .kpi-grid')).toBeHidden()
+  await expect(page.locator('#page-revenue .kpi-grid')).toBeHidden()
   await expect(page.locator('#salesGrowthOverview')).toBeVisible()
   await expect(page.locator('#salesSupportingEvidence')).toBeHidden()
   for (const id of ['#growthChart', '#marginChart', '#mdMarginDrivers', '#salesGrowthBreakdowns']) await expect(page.locator(id)).toBeVisible()

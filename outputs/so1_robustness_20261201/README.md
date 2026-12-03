@@ -24,8 +24,8 @@ orders hide seasonality? Is the 3.6× order-size growth an outlier artifact?
   October to December data yet. The within-year permutation cannot move 2026 values into those months, so the partial
   year inflates the January to September means. The post-hoc rerun on complete years gives p = 0.147, and p ≥ 0.12 at
   all three cuts. Over three thresholds, Holm would also give 0.095 for the original 0.032.
-- **Wording:** "No calendar pattern was detected at any cut once the incomplete 2026 year is excluded. Re-test when
-  October to December 2026 arrives."
+- **Wording:** "No calendar pattern was detected at any cut once the incomplete 2026 year is excluded." October to December 2026 will not be available
+  (decision 070), so this is the final result.
 
 ## R2. Company seasonality, total vs routine: statement TRUE
 

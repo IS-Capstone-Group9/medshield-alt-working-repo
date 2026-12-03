@@ -109,25 +109,19 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
   },
   {
     page: 'inventory', name: 'Inventory Planning', evidence: 'Planning',
-    question: 'Review stock estimates or build a scenario',
-    scope: 'Enter stock, demand, costs, lead time and expiry explicitly. Compare the no-purchase baseline with the calculated scenario.',
+    question: 'Review stock estimates and the medicine watchlist',
+    scope: 'Stock estimates come from recorded sales and served forecasts, in pesos. Check stock on hand, delivery times, costs and expiry before buying.',
     readings: [
-      { label: 'Result', selectors: ['#planTakeaway', '#planResultStatus'] },
-      { label: 'Based on', selectors: ['#planScope'] },
+      { label: 'Stock estimate', selectors: ['#stockPolicyInsight', '#stockPolicyStatus'] },
     ],
     outputs: [
       { label: 'Stock estimates CSV', selector: '#stockPolicyExport' },
-      { label: 'Calculated scenario CSV', selector: '#planExport' },
-      { label: 'Save entered draft', selector: '[data-draft-save]' },
-      { label: 'Dated review snapshot', selector: '[data-supply-export]' },
     ],
     sections: [
       { label: 'Review stock estimates', selector: '#stockPolicy' },
       { label: 'Open medicine watchlist', selector: '#medicineWatchlist' },
-      { label: 'Review entered assumptions', selector: '#planAssumptions' },
-      { label: 'Inspect feasibility', selector: '#planFeasibilityTable' },
     ],
-    interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
+    interpretation: 'Stock estimates are derived from past sales and served forecasts. They are not measured stock on hand and do not authorize purchases.',
   },
   {
     page: 'seasonal-outlook', name: 'Seasonal & Health', evidence: 'Seasonal planning context',
@@ -273,7 +267,7 @@ const ANALYTICS_GLOSSARY = [
 const PAGE_TOOLBAR_SCOPE: Partial<Record<string, { label: string; value: string }>> = {
   territory: { label: 'Area coverage', value: 'Sales rankings by delivery area' },
   forecast: { label: 'Forecast scope', value: 'Company and regional sales outlook' },
-  inventory: { label: 'Planning scope', value: 'Stock review and purchase scenarios' },
+  inventory: { label: 'Planning scope', value: 'Stock review and medicine watchlist' },
   'seasonal-outlook': { label: 'Planning context', value: 'Disease, weather & regional health outlook' },
   data: { label: 'Data source', value: 'Serving warehouse status & review gates' },
   'sales-data': { label: 'Sales ledger', value: 'Filtered source records & matching totals' },
@@ -509,6 +503,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
         const target = page.querySelector<HTMLButtonElement>(output.selector)
         const enabled = ready && exportVisible(target, output.selector) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'
         setDisabled(button, !enabled)
+        if (definition.page === 'seasonal-outlook') button.hidden = !enabled
         button.title = enabled ? 'Use the existing output and its current controls.' : 'Open the relevant output panel and load its evidence first.'
       }
       for (const { section, button } of sectionButtons) setDisabled(button, !ready || !page.querySelector(section.selector))

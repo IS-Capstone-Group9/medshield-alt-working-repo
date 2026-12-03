@@ -20,7 +20,14 @@ for (const width of [1440, 824, 390, 320]) {
     await expect(interval).toBeVisible()
     await expect(interval.locator('[aria-pressed="true"]')).toHaveText('Yearly')
     await expect(page.locator('#salesMonthlyMeasure button')).toHaveText(['Net sales', 'Gross profit'])
-    for (const index of [0, 1, 2]) await expect(page.locator('#page-revenue > .kpi-grid > .kpi-card').nth(index).locator('.kpi-sub').first()).toContainText('Jan 2017–Sep 2026')
+    for (const index of [0, 1, 2]) await expect(page.locator('#page-revenue .kpi-grid > .kpi-card').nth(index).locator('.kpi-sub').first()).toContainText('Jan 2017–Sep 2026')
+    const [tabsBox, kpiBox, chartBox] = await Promise.all([
+      page.locator('#page-revenue .sales-output-nav').boundingBox(),
+      page.locator('#page-revenue .kpi-grid').boundingBox(),
+      page.locator('#salesMonthlyPerformance').boundingBox(),
+    ])
+    expect(tabsBox!.y + tabsBox!.height).toBeLessThanOrEqual(kpiBox!.y)
+    expect(kpiBox!.y + kpiBox!.height).toBeLessThanOrEqual(chartBox!.y)
     await expect(page.locator('[data-sales-metric-period]')).toBeVisible()
     const { period, revenueCard } = await page.locator('[data-sales-metric-period]').evaluate(node => {
       const period = node.getBoundingClientRect(), card = node.closest('.kpi-card')!.getBoundingClientRect()
@@ -45,6 +52,13 @@ for (const width of [1440, 824, 390, 320]) {
     await expect(page.locator('#chartGranularitySelect')).toHaveValue('monthly')
     await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Monthly net sales')
     await expect(interval.locator('[data-interval="monthly"]')).toBeFocused()
+    const [monthlyTabsBox, monthlyKpiBox, monthlyChartBox] = await Promise.all([
+      page.locator('#page-revenue .sales-output-nav').boundingBox(),
+      page.locator('#page-revenue .kpi-grid').boundingBox(),
+      page.locator('#salesMonthlyPerformance').boundingBox(),
+    ])
+    expect(monthlyTabsBox!.y + monthlyTabsBox!.height).toBeLessThanOrEqual(monthlyKpiBox!.y)
+    expect(monthlyKpiBox!.y + monthlyKpiBox!.height).toBeLessThanOrEqual(monthlyChartBox!.y)
     const monthly = await series(page)
     expect(monthly.values.length).toBeGreaterThan(24)
     expect(monthly.type).toBe('bar')

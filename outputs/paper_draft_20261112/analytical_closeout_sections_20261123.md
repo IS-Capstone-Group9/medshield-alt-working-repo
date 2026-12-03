@@ -43,7 +43,7 @@ preparedness and the scenario calendar under decision 017.
 
 E14 supports conclusions about the observed sales and verified software behavior. Four gates remain separate.
 Prospective forecast testing requires newly observed periods after September 2026. Measured inventory outcomes
-require operational inputs and outcome records. Clinical review applies to the Medicine Outlook protocol. Client
+require operational inputs and outcome records. The Medicine Outlook is a labelled planning aid and needs no clinical review (decision 071). Client
 acceptance requires client review and recorded feedback.
 [E14 evidence](../analytical_closeout_20261123/README.md)
 

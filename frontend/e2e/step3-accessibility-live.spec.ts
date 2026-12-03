@@ -71,7 +71,7 @@ for (const failure of ['503', 'network'] as const) {
     await expect(page.locator('.medshield-root')).toHaveAttribute('data-source-state', 'unavailable', { timeout: 90000 })
     const alert = page.locator('.medshield-root [role="alert"]')
     await expect(alert).toContainText('Databricks data is unavailable')
-    await expect(page.locator('canvas, #planExport, #researchExport')).toHaveCount(0)
+    await expect(page.locator('canvas, #researchExport')).toHaveCount(0)
     expect(intercepted).toBeGreaterThan(0)
     await alert.screenshot({ path: info.outputPath('unavailable.png') })
     await page.unroute('**/api/financial/dashboard*')
@@ -101,36 +101,30 @@ async function expandForAudit(active: Locator) {
   return opened
 }
 
-test('Step 3 blank Planning expanded fields retain names and keyboard access', async ({ page }, info) => {
+test('Step 3 Inventory Planning expanded regions retain names and keyboard access', async ({ page }, info) => {
   test.setTimeout(180000)
   page.setDefaultTimeout(15000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', { name: 'Scenario planner', exact: true }).click()
-  // The builder opens by default now; only open it if it is closed.
-  if (!(await page.locator('#planningScenarioBuilder').evaluate(e => (e as HTMLDetailsElement).open))) await page.locator('#planningScenarioBuilder > summary').click()
-  await page.selectOption('#planTerritory', 'all')
-  await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
+  await expect(page.locator('#stockPolicy')).toBeVisible({ timeout: 90000 })
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
   const records: unknown[] = []
   for (const width of [1440, 824, 390]) {
     await page.setViewportSize({ width, height: 900 })
     const active = page.locator('#page-inventory')
     const opened = await expandForAudit(active)
-    const inputs = page.locator('#planInputs input')
-    expect(await inputs.evaluateAll(nodes => nodes.every(n => (n as HTMLInputElement).value === ''))).toBe(true)
-    await expect(page.locator('#planAcknowledged')).not.toBeChecked()
-    await expect(page.locator('#planExport')).toBeDisabled()
+    const tabs = page.locator('#page-inventory .planning-task-tabs [role="tab"]')
     await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
     const violations = await active.evaluate(async element => {
       const result = await (window as any).axe.run(element, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
       return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html })) }))
     })
-    await inputs.filter({ visible: true }).first().focus()
+    await tabs.first().focus()
     for (let step = 0; step < 20; step++) {
       expect(await page.evaluate(() => !!document.activeElement?.closest('#page-inventory') && !document.activeElement?.closest('[inert]'))).toBe(true)
       await page.keyboard.press('Tab')
     }
-    records.push({ width, opened, blank_inputs: await inputs.count(), focus_steps: 20, violations })
+    records.push({ width, opened, tabs: await tabs.count(), focus_steps: 20, violations })
     await writeFile(info.outputPath('planning.json'), JSON.stringify(records, null, 2))
     await page.screenshot({ path: info.outputPath(`planning-expanded-${width}.png`), animations: 'disabled' })
     expect.soft(violations, `Planning expanded at ${width}`).toEqual([])

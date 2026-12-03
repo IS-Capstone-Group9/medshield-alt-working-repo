@@ -22,6 +22,18 @@ validates the register. Offline callers must retain its policy and source hash.
 | A8 | 100% | 70, 85, 100, 115, 130% | Budget relative to scoped monthly recorded acquisition value; this is not purchase-order spend. |
 | A9 | 100% | 75, 100, 125% | Capacity relative to presentation-scoped p95 throughput; not measured warehouse space. |
 
+## Client-reported values — 2 December 2026
+
+Verbal answers from the client ([Decision 068](DECISIONS.md#068-client-operating-inputs-replace-shelf-life-and-lead-time-assumptions-for-so4)). They narrow the scenario ranges but are not records, so A1–A9 stay labelled Assumed.
+
+| ID | Client answer | Effect |
+|---|---|---|
+| A1 | Storage about ₱50,000/month; expired stock ₱0.5M–₱1M/year | No fraction yet: average stock value not given |
+| A2 | Per-order processing cost not given; delivery fee by weight; some supplier minimums | Range unchanged; still the main EOQ gap |
+| A3 | At least 1 week, worst about 1 month (+2–3 days to clients) | Use 7 and 30 days as the reporting pair |
+| A6 | 2–3 years on receipt | Use 730 and 1,095 days; 365 kept only as the old comparison |
+
+
 The plan names Silver, Pyke and Thomas, *Inventory and Production Management in
 Supply Chains*, fourth edition (CRC Press, 2017), as a general inventory-method
 reference. The numeric ranges above are researcher scenarios; this implementation

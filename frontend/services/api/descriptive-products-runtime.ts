@@ -67,8 +67,9 @@ function renderProductPerformanceTable() {
   const filtered = productExportRows.filter(row => !query || [row.name, ...row.aliases].some(value => String(value).toLocaleLowerCase().includes(query)));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize)); productTablePage = Math.min(pages, Math.max(1, productTablePage));
   const start = (productTablePage - 1) * pageSize, displayed = filtered.slice(start, start + pageSize);
+  const loading = !productTableHasSource && /^Loading/i.test(salesSectorsError || '');
   const status = document.getElementById('productTableStatus');
-  if (status) status.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + (start + displayed.length) + ' of ' + filtered.length + (query ? ' matching names' : ' selected names') + '. Export includes all ' + productExportRows.length + ' selected names.' : !productTableHasSource ? 'Product data is loading or unavailable.' : query ? 'No product names match this search. Export still includes the complete selected cohort.' : 'No observed product sales for the selected scope.';
+  if (status) status.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + (start + displayed.length) + ' of ' + filtered.length + (query ? ' matching names' : ' selected names') + '. Export includes all ' + productExportRows.length + ' selected names.' : loading ? 'Loading product sales…' : !productTableHasSource ? 'Product sales unavailable. No substitute figures shown.' : query ? 'No product names match this search. Export still includes the complete selected cohort.' : 'No observed product sales for the selected scope.';
   const previous = document.getElementById('productTablePrevious'), next = document.getElementById('productTableNext');
   if (previous) previous.disabled = productTablePage <= 1;
   if (next) next.disabled = productTablePage >= pages;
@@ -84,7 +85,6 @@ function renderProductPerformanceTable() {
     th.classList.toggle('num', numericColumns.includes(index));
     head.append(th);
   });
-  const loading = !productTableHasSource && /^Loading/i.test(salesSectorsError || '');
   table.setAttribute('aria-busy', String(loading));
   if (loading) {
     appendTableSkeletonRows(table, headings.length);
@@ -252,20 +252,24 @@ function renderProductPrioritizationTimeline() {
   }
   scope.replaceChildren();
   const finding = document.createElement('p'); finding.id = 'productFinding'; finding.className = 'analytical-finding';
-  finding.textContent = !hasSource ? 'Product data is loading or unavailable.'
+  finding.textContent = loading ? 'Loading product sales…'
+    : !hasSource ? 'Product sales unavailable. No substitute figures shown.'
     : !result.products.length ? 'No observed product sales in the selected period and category.'
       : result.missingContributionRows ? 'The product ranking is unavailable because sales and adjustments could not be reconciled.'
         : top[0]?.positiveSales > 0 ? top[0].name + ' leads with ' + (workspace ? productChartCurrency(top[0].positiveSales) : formatCurrency(top[0].positiveSales)) + ' in sales before adjustments.'
           : 'No positive sales in this selection.';
   const reviewPrompt = document.createElement('p'); reviewPrompt.id = 'productReviewPrompt'; reviewPrompt.className = 'analytical-review-prompt';
-  reviewPrompt.textContent = !hasSource || !result.products.length ? 'Select a period with observed source records to review the portfolio.'
+  reviewPrompt.textContent = loading ? 'Waiting for product sales from the warehouse…'
+    : !hasSource ? 'Retry loading product sales when the warehouse connection is ready.'
+    : !result.products.length ? 'Select a period with observed source records to review the portfolio.'
     : 'Before using this ranking for stock, check ' + (result.unresolvedCount ? result.unresolvedCount + ' product names not yet matched to a verified item' : 'that product names match real items')
       + (returnLabels ? ' and ' + returnLabels + ' products with returns or adjustments' : '') + '.';
   const note = document.createElement('p');
   const summaryNote = document.createElement('p');
   summaryNote.hidden = !hasSource;
   summaryNote.textContent = !hasSource ? '' : descriptivePeriodLabel() + ' · ' + productCategory + ' · Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names.';
-  note.textContent = !hasSource ? 'Product data is loading or unavailable. No observed sales total can be reported yet.' : descriptivePeriodLabel() + ' · Candidate source labels; medicine identities and pack conversions require review. '
+  note.textContent = loading ? 'Loading product sales… No observed sales total can be reported until loading completes.'
+    : !hasSource ? 'Product sales unavailable. No observed sales total can be reported without live warehouse records.' : descriptivePeriodLabel() + ' · Candidate source labels; medicine identities and pack conversions require review. '
     + productCategory + ' category; services remain in financial totals. Unresolved identity: ' + result.unresolvedCount + ' groups, ' + formatCurrency(result.unresolvedRevenue) + '. ' + 'Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names. '
     + result.estimatedRows + ' gap-estimated rows excluded. '
     + (salesSectorsData?.source?.release?.original_itemized ? '' : 'Historical contract/product allocations may still be present in this candidate source. ')

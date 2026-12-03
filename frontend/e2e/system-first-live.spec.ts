@@ -181,65 +181,6 @@ test('live product, area and forecast native outputs retain current source and v
   await writeFile(info.outputPath('native-output-parity.json'),JSON.stringify({source:dataset,version:0,receipts,apiStatuses,abc_source_change_reload:abcStatus.startsWith('Source changed.'),no_raw_downloads_retained:true},null,2))
 })
 
-test('live planning solve and native CSV agree for explicit synthetic assumptions',async({page},info)=>{
-  test.setTimeout(180000)
-  await signInToReadyDashboard(page)
-  await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
-  await page.locator('#planningScenarioBuilder > summary').click()
-  await page.selectOption('#planTerritory','all')
-  await expect.poll(()=>page.locator('[data-plan-field="demand"]').count(),{timeout:90000}).toBeGreaterThan(0)
-  const count=await page.locator('[data-plan-field="demand"]').count()
-  for(let i=0;i<count;i++)for(const [key,value] of Object.entries({demand:10,stock:0,reserve:0,pack:2,pack_cost:10,max_packs:5})){
-    const input=page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`)
-    await input.evaluate(node=>{for(let p=node.parentElement;p;p=p.parentElement)if(p instanceof HTMLDetailsElement)p.open=true})
-    await input.fill(String(value))
-  }
-  await page.locator('#planBudget').fill('100')
-  await page.locator('#planMinimum').fill('0')
-  await page.locator('#planAcknowledged').check()
-  const response=page.waitForResponse(r=>r.url().includes('/api/sales/planning-solve')&&r.request().method()==='POST')
-  await page.locator('#planSolve').click()
-  const reply=await response;expect(reply.status()).toBe(200);const result=await reply.json()
-  expect(result.status).toBe('scenario_allocation')
-  const decisionUrl = new URL('/api/planning/decisions', reply.url()).href
-  expect((await page.request.post(decisionUrl, { data: { decision: 'deferred' } })).status()).toBe(401)
-  const authorization = (await reply.request().allHeaders()).authorization
-  expect(Boolean(authorization)).toBe(true)
-  const noReceipt = await page.request.post(decisionUrl, { headers: { authorization }, data: { decision: 'deferred' } })
-  if (result.decision_receipt) {
-    expect(result.decision_receipt.scenario_checksum).toMatch(/^[a-f0-9]{64}$/)
-    expect(noReceipt.status()).toBe(400)
-    expect((await noReceipt.json()).code).toBe('INVALID_PLANNING_DECISION')
-    await expect(page.locator('#planDecisionPanel')).toBeVisible()
-  } else {
-    expect([403, 503]).toContain(noReceipt.status())
-    await expect(page.locator('#planDecisionPanel')).toBeHidden()
-  }
-  await expect(page.locator('#planExport')).toBeEnabled()
-  const output=await download(page,page.locator('#planExport'))
-  expect(output.rows).toHaveLength(result.rows.length)
-  let spend=0,units=0
-  for(let i=0;i<result.rows.length;i++){
-    const row=result.rows[i],exported=output.rows[i]
-    expect(Number.isInteger(row.purchase_packs)).toBe(true)
-    expect(row.purchase_units).toBe(row.purchase_packs*2)
-    expect(row.spend).toBe(row.purchase_packs*10)
-    expect(Number(exported.buy_units)).toBe(row.purchase_units)
-    expect(Number(exported.spend_pesos)).toBe(row.spend)
-    expect(exported.status).toContain('Scenario')
-    expect(exported.decision_scenario_checksum ?? '').toBe(result.decision_receipt?.scenario_checksum ?? '')
-    spend+=row.spend;units+=row.purchase_units
-  }
-  expect(spend).toBe(Math.min(100,count*50));expect(units).toBe(spend/5)
-  const chart=await page.locator('#planFulfillmentChart').evaluate(canvas=>(window as any).Chart.getChart(canvas).data.datasets[0].data)
-  expect(chart).toEqual(result.rows.map((r:any)=>r.fulfillment_pct))
-  await page.locator('#planBudget').fill('90')
-  await expect(page.locator('#planExport')).toBeDisabled()
-  await expect(page.locator('#planCalculatedResults')).not.toBeVisible()
-  await writeFile(info.outputPath('planning-parity.json'),JSON.stringify({synthetic_assumptions:true,products:count,spend,purchased_units:units,api_chart_csv:true,input_change_clears_result:true,decision_receipt_returned:Boolean(result.decision_receipt),anonymous_decision_status:401,missing_receipt_status:noReceipt.status(),download:output.receipt,no_procurement_execution:true},null,2))
-})
-
 test('live partial-year comparison uses January through September in both years',async({page},info)=>{
   test.setTimeout(150000)
   let financial:any

@@ -80,7 +80,7 @@ test('all deferred modules retry after transient failure and successful pages st
     const counts: Record<string, number> = {}
     const state: Record<string, { data: any; message?: string }> = {}
     const app = window as any
-    for (const name of ['setSalesHeatmapData', 'setSalesSectorsData', 'setForecastValidationData', 'setExternalRegressionData', 'setPlanningData', 'setPredictiveResearchData']) {
+    for (const name of ['setSalesHeatmapData', 'setSalesSectorsData', 'setForecastValidationData', 'setExternalRegressionData', 'setPredictiveResearchData']) {
       app[name] = (data: any, message?: string) => { state[name] = { data, message } }
     }
     const module = { exports: {} as any }
@@ -96,7 +96,7 @@ test('all deferred modules retry after transient failure and successful pages st
     }
     new Function('require', 'module', 'exports', script)(require, module, module.exports)
     const reports = []
-    for (const [pageName, setter] of [['territory', 'setSalesSectorsData'], ['forecast', 'setForecastValidationData'], ['inventory', 'setPlanningData']]) {
+    for (const [pageName, setter] of [['territory', 'setSalesSectorsData'], ['forecast', 'setForecastValidationData']]) {
       const failed = await module.exports.refreshDashboardModulesForPage(pageName)
       const failedDisplay = state[setter]
       const failedRegression = state.setExternalRegressionData
@@ -124,7 +124,7 @@ test('all deferred modules retry after transient failure and successful pages st
     expect(report.recoveredDisplay.data, report.pageName).toEqual({ rows: [], recovered: true })
     expect(report.cached, report.pageName).toBe(true)
   }
-  expect(result.counts).toEqual({ '/api/sales/sectors': 2, '/api/sales/forecast-validation': 4, '/api/sales/external-regression': 2, '/api/sales/planning-shortlist': 2 })
+  expect(result.counts).toEqual({ '/api/sales/sectors': 2, '/api/sales/forecast-validation': 4, '/api/sales/external-regression': 2 })
   expect(errors).toEqual([])
 })
 

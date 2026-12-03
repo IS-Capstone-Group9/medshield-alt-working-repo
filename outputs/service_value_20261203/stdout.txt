@@ -1,0 +1,12 @@
+storage upper-bound rate 0.093/yr
+B1 lumpy        n= 74 share  39.1% k= 2.8 CR base 0.964 -> 0.95 | min 0.722 -> robust None
+B1 erratic      n= 20 share  25.3% k= 1.1 CR base 0.974 -> 0.95 | min 0.806 -> robust 0.8
+B1 intermittent n= 61 share  20.5% k= 6.0 CR base 0.947 -> 0.9 | min 0.607 -> robust None
+B1 smooth       n= 15 share  13.1% k= 1.0 CR base 0.974 -> 0.95 | min 0.811 -> robust 0.8
+B1 rare         n= 34 share   2.0% k=24.0 CR base 0.546 -> None | min 0.141 -> robust None
+B3  7d/24mo best SINGLE (9/9): SINGLE net ₱ 14.75M fill 84.8% stock ₱ 5.04M exp ₱0.45M | SEGMENT net ₱ 11.82M fill 65.5% stock ₱ 1.95M exp ₱0.12M | COVER net ₱ 14.21M fill 81.2% stock ₱ 4.47M exp ₱0.37M
+B3  7d/36mo best SINGLE (9/9): SINGLE net ₱ 14.96M fill 85.3% stock ₱ 5.67M exp ₱0.27M | SEGMENT net ₱ 11.93M fill 65.8% stock ₱ 2.08M exp ₱0.05M | COVER net ₱ 14.37M fill 81.5% stock ₱ 5.02M exp ₱0.23M
+B3 14d/24mo best SINGLE (9/9): SINGLE net ₱ 14.90M fill 87.1% stock ₱ 6.42M exp ₱0.58M | SEGMENT net ₱ 12.35M fill 68.8% stock ₱ 2.37M exp ₱0.15M | COVER net ₱ 14.21M fill 81.2% stock ₱ 4.47M exp ₱0.37M
+B3 14d/36mo best SINGLE (9/9): SINGLE net ₱ 15.20M fill 87.8% stock ₱ 7.27M exp ₱0.33M | SEGMENT net ₱ 12.48M fill 69.1% stock ₱ 2.53M exp ₱0.07M | COVER net ₱ 14.37M fill 81.5% stock ₱ 5.02M exp ₱0.23M
+B3 30d/24mo best SINGLE (8/9): SINGLE net ₱ 14.98M fill 90.3% stock ₱ 9.31M exp ₱0.81M | SEGMENT net ₱ 13.30M fill 74.9% stock ₱ 3.49M exp ₱0.22M | COVER net ₱ 14.21M fill 81.2% stock ₱ 4.47M exp ₱0.37M
+B3 30d/36mo best SINGLE (9/9): SINGLE net ₱ 15.41M fill 91.4% stock ₱10.63M exp ₱0.44M | SEGMENT net ₱ 13.48M fill 75.4% stock ₱ 3.74M exp ₱0.11M | COVER net ₱ 14.37M fill 81.5% stock ₱ 5.02M exp ₱0.23M

@@ -43,7 +43,7 @@ score = normalized net-sales scale * sales weight
       + active-period coverage * coverage weight
 ```
 
-The weights are complementary and sum to 100%; the governed default is 60% sales scale and 40% coverage. Disease risk, weather risk, lead time, stock, and supplier performance do not enter this score until approved territory-level inputs are published.
+The weights are complementary and sum to 100%; the governed default is 60% sales scale and 40% coverage. A post-hoc back-test (2020–2025, `outputs/area_score_backtest_20261202/`) found the ranking stable (mean Spearman 0.841 with next-year sales, top-5 areas named 27/30), but no better than sales scale alone; coverage adds no measurable skill. Disease risk, weather risk, lead time, stock, and supplier performance do not enter this score until approved territory-level inputs are published.
 
 ## Candidate PSA geographic & socioeconomic context (unactivated)
 

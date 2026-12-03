@@ -1,0 +1,1359 @@
+{
+ "rules_sha256": "2c05027a40210a3a69d615f7205c1801c7a9122dffd17d31cf380c39343a069a",
+ "client_answer_total_tp_is_landed_cost": true,
+ "families": {
+  "SPEEDA": {
+   "generic": "purified rabies vaccine",
+   "dominant_label": "SPEEDA",
+   "last_sale_month": "2026-09",
+   "Q1_unit_economics": {
+    "2018": {
+     "lines": 19,
+     "qty": 411,
+     "price": 8655.57,
+     "cost": 2858.75,
+     "margin_pct": 67.0,
+     "median_price": 7500.0,
+     "median_cost": 3750.0,
+     "discount_pct": 0.0
+    },
+    "2019": {
+     "lines": 23,
+     "qty": 613,
+     "price": 6157.0,
+     "cost": 840.0,
+     "margin_pct": 86.4,
+     "median_price": 6500.0,
+     "median_cost": 840.0,
+     "discount_pct": 0.0
+    },
+    "2020": {
+     "lines": 2,
+     "qty": 130,
+     "price": 1338.46,
+     "cost": 820.0,
+     "margin_pct": 38.7,
+     "median_price": 1150.0,
+     "median_cost": 820.0,
+     "discount_pct": 0.0
+    },
+    "2021": {
+     "lines": 2,
+     "qty": 11,
+     "price": 4418.09,
+     "cost": 730.0,
+     "margin_pct": 83.5,
+     "median_price": 4234.9,
+     "median_cost": 730.0,
+     "discount_pct": 0.0
+    },
+    "2026": {
+     "lines": 46,
+     "qty": 12250,
+     "price": 1603.67,
+     "cost": 896.98,
+     "margin_pct": 44.1,
+     "median_price": 1600.0,
+     "median_cost": 920.0,
+     "discount_pct": 0.0
+    }
+   },
+   "Q1_split": {
+    "from_year": 2018,
+    "to_year": 2026,
+    "margin_change_pts": -22.9,
+    "price_effect_pts": -95.4,
+    "cost_effect_pts": 72.5,
+    "price_change_pct": -81.5,
+    "cost_change_pct": -68.6
+   },
+   "Q2_buyers": {
+    "2018": {
+     "net": 3560900,
+     "lines": 19,
+     "receipts": 19,
+     "large_order_share_pct": 16.8,
+     "share_of_margin_eligible_sales_pct": 7.93,
+     "margin_pct": 67.0,
+     "buyers": {
+      "CAM NORTE": 68.1,
+      "CAM SUR": 21.1,
+      "GOVERNMENT": 7.0,
+      "BATANGAS": 3.2
+     }
+    },
+    "2019": {
+     "net": 3775472,
+     "lines": 23,
+     "receipts": 23,
+     "large_order_share_pct": 3.3,
+     "share_of_margin_eligible_sales_pct": 9.16,
+     "margin_pct": 86.4,
+     "buyers": {
+      "GOVERNMENT": 52.2,
+      "CAM SUR": 20.7,
+      "CAM NORTE": 17.5,
+      "BICOL": 6.9
+     }
+    },
+    "2020": {
+     "net": 174000,
+     "lines": 2,
+     "receipts": 2,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.45,
+     "margin_pct": 38.7,
+     "buyers": {
+      "CAM NORTE": 86.2,
+      "GOVERNMENT": 13.8
+     }
+    },
+    "2021": {
+     "net": 48599,
+     "lines": 2,
+     "receipts": 2,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.06,
+     "margin_pct": 83.5,
+     "buyers": {
+      "GOVERNMENT": 100.0
+     }
+    },
+    "2023": {
+     "net": 95000,
+     "lines": 1,
+     "receipts": 1,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.16,
+     "margin_pct": 20.0,
+     "buyers": {
+      "BATANGAS": 100.0
+     }
+    },
+    "2024": {
+     "net": 767250,
+     "lines": 1,
+     "receipts": 1,
+     "large_order_share_pct": 100.0,
+     "share_of_margin_eligible_sales_pct": 2.72,
+     "margin_pct": 31.9,
+     "buyers": {
+      "GOVERNMENT": 100.0
+     }
+    },
+    "2025": {
+     "net": 2113060,
+     "lines": 3,
+     "receipts": 3,
+     "large_order_share_pct": 91.1,
+     "share_of_margin_eligible_sales_pct": 2.64,
+     "margin_pct": 33.5,
+     "buyers": {
+      "GOVERNMENT": 100.0
+     }
+    },
+    "2026": {
+     "net": 19645000,
+     "lines": 46,
+     "receipts": 45,
+     "large_order_share_pct": 55.4,
+     "share_of_margin_eligible_sales_pct": 15.51,
+     "margin_pct": 44.1,
+     "buyers": {
+      "GOVERNMENT": 84.3,
+      "HOSPITAL": 14.7,
+      "QUEZON": 1.0
+     }
+    }
+   },
+   "Q3_substitution": {
+    "2017": {
+     "family": 0,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2018": {
+     "family": 3560900,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2019": {
+     "family": 3775472,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2020": {
+     "family": 174000,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2021": {
+     "family": 48599,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2022": {
+     "family": 0,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2023": {
+     "family": 95000,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2024": {
+     "family": 767250,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2025": {
+     "family": 2113060,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2026": {
+     "family": 19645000,
+     "other_brands": 0,
+     "top_other": {}
+    }
+   }
+  },
+  "ZINACARE": {
+   "generic": "cefuroxime",
+   "dominant_label": "ZINACARE 750MG W/O DILUENT",
+   "last_sale_month": "2026-09",
+   "Q1_unit_economics": {
+    "2018": {
+     "lines": 3,
+     "qty": 60,
+     "price": 163.33,
+     "cost": 102.62,
+     "margin_pct": 37.2,
+     "median_price": 156.0,
+     "median_cost": 120.0,
+     "discount_pct": 0.0
+    },
+    "2019": {
+     "lines": 11,
+     "qty": 5200,
+     "price": 236.54,
+     "cost": 15.75,
+     "margin_pct": 93.3,
+     "median_price": 70.0,
+     "median_cost": 15.75,
+     "discount_pct": 0.0
+    },
+    "2020": {
+     "lines": 16,
+     "qty": 1460,
+     "price": 227.5,
+     "cost": 15.25,
+     "margin_pct": 93.3,
+     "median_price": 300.0,
+     "median_cost": 15.25,
+     "discount_pct": 0.0
+    },
+    "2021": {
+     "lines": 17,
+     "qty": 630,
+     "price": 277.78,
+     "cost": 15.0,
+     "margin_pct": 94.6,
+     "median_price": 300.0,
+     "median_cost": 15.0,
+     "discount_pct": 0.0
+    },
+    "2022": {
+     "lines": 4,
+     "qty": 1730,
+     "price": 120.23,
+     "cost": 15.0,
+     "margin_pct": 87.5,
+     "median_price": 275.0,
+     "median_cost": 15.0,
+     "discount_pct": 0.0
+    },
+    "2023": {
+     "lines": 2,
+     "qty": 1825,
+     "price": 96.0,
+     "cost": 15.0,
+     "margin_pct": 84.4,
+     "median_price": 96.0,
+     "median_cost": 15.0,
+     "discount_pct": 0.0
+    }
+   },
+   "Q1_split": {
+    "from_year": 2018,
+    "to_year": 2023,
+    "margin_change_pts": 47.2,
+    "price_effect_pts": -25.3,
+    "cost_effect_pts": 72.5,
+    "price_change_pct": -41.2,
+    "cost_change_pct": -85.4
+   },
+   "Q2_buyers": {
+    "2017": {
+     "net": 10000,
+     "lines": 1,
+     "receipts": 1,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.11,
+     "margin_pct": 89.0,
+     "buyers": {
+      "LAGUNA": 100.0
+     }
+    },
+    "2018": {
+     "net": 201836,
+     "lines": 25,
+     "receipts": 24,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.45,
+     "margin_pct": 79.3,
+     "buyers": {
+      "LAGUNA": 81.2,
+      "CAVITE": 18.8
+     }
+    },
+    "2019": {
+     "net": 1596800,
+     "lines": 29,
+     "receipts": 29,
+     "large_order_share_pct": 50.0,
+     "share_of_margin_eligible_sales_pct": 3.87,
+     "margin_pct": 91.8,
+     "buyers": {
+      "GOVERNMENT": 93.9,
+      "CAVITE": 5.4,
+      "LAGUNA": 0.7
+     }
+    },
+    "2020": {
+     "net": 693340,
+     "lines": 18,
+     "receipts": 18,
+     "large_order_share_pct": 54.8,
+     "share_of_margin_eligible_sales_pct": 1.79,
+     "margin_pct": 93.8,
+     "buyers": {
+      "GOVERNMENT": 63.5,
+      "HOSPITAL": 35.9,
+      "CAVITE": 2.7,
+      "LAGUNA": -2.0
+     }
+    },
+    "2021": {
+     "net": 190000,
+     "lines": 18,
+     "receipts": 18,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.24,
+     "margin_pct": 94.3,
+     "buyers": {
+      "HOSPITAL": 91.6,
+      "CAM NORTE": 6.6,
+      "CAVITE": 1.8
+     }
+    },
+    "2022": {
+     "net": 634625,
+     "lines": 6,
+     "receipts": 6,
+     "large_order_share_pct": 89.5,
+     "share_of_margin_eligible_sales_pct": 1.05,
+     "margin_pct": 88.1,
+     "buyers": {
+      "GOVERNMENT": 93.5,
+      "HOSPITAL": 6.1,
+      "BATANGAS": 0.4
+     }
+    },
+    "2023": {
+     "net": 739690,
+     "lines": 12,
+     "receipts": 12,
+     "large_order_share_pct": 45.9,
+     "share_of_margin_eligible_sales_pct": 1.24,
+     "margin_pct": 73.2,
+     "buyers": {
+      "GOVERNMENT": 100.0,
+      "BATANGAS": 0.6,
+      "CAM NORTE": -0.6
+     }
+    },
+    "2025": {
+     "net": 2195348,
+     "lines": 20,
+     "receipts": 16,
+     "large_order_share_pct": 51.3,
+     "share_of_margin_eligible_sales_pct": 2.74,
+     "margin_pct": 47.8,
+     "buyers": {
+      "GOVERNMENT": 82.5,
+      "HOSPITAL": 17.5
+     }
+    },
+    "2026": {
+     "net": 3248870,
+     "lines": 29,
+     "receipts": 29,
+     "large_order_share_pct": 59.3,
+     "share_of_margin_eligible_sales_pct": 2.56,
+     "margin_pct": 47.3,
+     "buyers": {
+      "GOVERNMENT": 74.8,
+      "HOSPITAL": 25.2
+     }
+    }
+   },
+   "Q3_substitution": {
+    "2017": {
+     "family": 10000,
+     "other_brands": 340564,
+     "top_other": {
+      "EUROXIME": 183860,
+      "ZINAXIME": 90000,
+      "ZEGECEF": 62024
+     }
+    },
+    "2018": {
+     "family": 201836,
+     "other_brands": 4587705,
+     "top_other": {
+      "PROFUREX": 2830800,
+      "CEFUSAPH": 585600,
+      "ZEGECEF": 421040
+     }
+    },
+    "2019": {
+     "family": 1596800,
+     "other_brands": 8352287,
+     "top_other": {
+      "PROFUREX": 6039040,
+      "CEFOPTI": 805805,
+      "DANOXIME": 500000
+     }
+    },
+    "2020": {
+     "family": 693340,
+     "other_brands": 4081458,
+     "top_other": {
+      "DANOXIME": 1836250,
+      "PROFUREX": 1321040,
+      "CIMEX": 435000
+     }
+    },
+    "2021": {
+     "family": 190000,
+     "other_brands": 3028713,
+     "top_other": {
+      "CEFUSAPH": 1022698,
+      "PROFUREX": 943600,
+      "CIMEX": 928700
+     }
+    },
+    "2022": {
+     "family": 634625,
+     "other_brands": 2030521,
+     "top_other": {
+      "DANOXIME": 602975,
+      "CIMEX": 551000,
+      "PROFUREX": 486143
+     }
+    },
+    "2023": {
+     "family": 739690,
+     "other_brands": 1966657,
+     "top_other": {
+      "AEROX": 860759,
+      "PROFUREX": 366872,
+      "GEMICEF": 233720
+     }
+    },
+    "2024": {
+     "family": 0,
+     "other_brands": 340379,
+     "top_other": {
+      "EROXIME": 229020,
+      "EXECORE": 94980,
+      "CARESEF": 14000
+     }
+    },
+    "2025": {
+     "family": 2195348,
+     "other_brands": 2021451,
+     "top_other": {
+      "EXECORE": 844755,
+      "CUROXIM": 650760,
+      "DANOXIME": 140800
+     }
+    },
+    "2026": {
+     "family": 3248870,
+     "other_brands": 292809,
+     "top_other": {
+      "EXECORE": 166015,
+      "SQCEF": 92654,
+      "EROXIME": 27000
+     }
+    }
+   }
+  },
+  "EVAPROST": {
+   "generic": "carboprost",
+   "dominant_label": "EVAPROST 250MCG/ML",
+   "last_sale_month": "2026-07",
+   "Q1_unit_economics": {
+    "2018": {
+     "lines": 37,
+     "qty": 158,
+     "price": 7936.2,
+     "cost": 3575.0,
+     "margin_pct": 55.0,
+     "median_price": 5500.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.0
+    },
+    "2019": {
+     "lines": 29,
+     "qty": 242,
+     "price": 9243.8,
+     "cost": 3575.0,
+     "margin_pct": 61.3,
+     "median_price": 9600.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.0
+    },
+    "2020": {
+     "lines": 37,
+     "qty": 164,
+     "price": 8720.61,
+     "cost": 3575.0,
+     "margin_pct": 59.0,
+     "median_price": 9600.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.0
+    },
+    "2021": {
+     "lines": 33,
+     "qty": 218,
+     "price": 8139.91,
+     "cost": 3575.0,
+     "margin_pct": 56.1,
+     "median_price": 9600.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.0
+    },
+    "2022": {
+     "lines": 52,
+     "qty": 254,
+     "price": 7242.9,
+     "cost": 3575.0,
+     "margin_pct": 50.6,
+     "median_price": 9600.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.7
+    },
+    "2023": {
+     "lines": 16,
+     "qty": 141,
+     "price": 6143.26,
+     "cost": 3575.0,
+     "margin_pct": 41.8,
+     "median_price": 9600.0,
+     "median_cost": 3575.0,
+     "discount_pct": 0.0
+    }
+   },
+   "Q1_split": {
+    "from_year": 2018,
+    "to_year": 2023,
+    "margin_change_pts": -13.1,
+    "price_effect_pts": -13.1,
+    "cost_effect_pts": 0.0,
+    "price_change_pct": -22.6,
+    "cost_change_pct": 0.0
+   },
+   "Q2_buyers": {
+    "2017": {
+     "net": 207996,
+     "lines": 17,
+     "receipts": 14,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 2.26,
+     "margin_pct": 56.9,
+     "buyers": {
+      "HOSPITAL": 36.5,
+      "LAGUNA": 35.3,
+      "CAVITE": 28.2
+     }
+    },
+    "2018": {
+     "net": 2448240,
+     "lines": 71,
+     "receipts": 64,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 5.45,
+     "margin_pct": 57.4,
+     "buyers": {
+      "HOSPITAL": 81.7,
+      "CAM NORTE": 17.1,
+      "LAGUNA": 0.8,
+      "QUEZON": 0.4
+     }
+    },
+    "2019": {
+     "net": 2650800,
+     "lines": 64,
+     "receipts": 53,
+     "large_order_share_pct": 43.1,
+     "share_of_margin_eligible_sales_pct": 6.43,
+     "margin_pct": 60.8,
+     "buyers": {
+      "HOSPITAL": 90.8,
+      "CAM NORTE": 5.5,
+      "LAGUNA": 2.9,
+      "CAM SUR": 0.9
+     }
+    },
+    "2020": {
+     "net": 2026060,
+     "lines": 79,
+     "receipts": 62,
+     "large_order_share_pct": 29.4,
+     "share_of_margin_eligible_sales_pct": 5.24,
+     "margin_pct": 57.9,
+     "buyers": {
+      "HOSPITAL": 79.3,
+      "CAM NORTE": 12.0,
+      "GOVERNMENT": 8.1,
+      "LAGUNA": 0.7
+     }
+    },
+    "2021": {
+     "net": 2517180,
+     "lines": 58,
+     "receipts": 43,
+     "large_order_share_pct": 3.8,
+     "share_of_margin_eligible_sales_pct": 3.24,
+     "margin_pct": 56.8,
+     "buyers": {
+      "HOSPITAL": 92.6,
+      "CAM NORTE": 6.6,
+      "EQUIPMENT": 0.6,
+      "LAGUNA": 0.2
+     }
+    },
+    "2022": {
+     "net": 2277537,
+     "lines": 79,
+     "receipts": 60,
+     "large_order_share_pct": 0.8,
+     "share_of_margin_eligible_sales_pct": 3.76,
+     "margin_pct": 51.0,
+     "buyers": {
+      "HOSPITAL": 85.6,
+      "CAM NORTE": 13.6,
+      "GOVERNMENT": 0.8
+     }
+    },
+    "2023": {
+     "net": 1921108,
+     "lines": 65,
+     "receipts": 40,
+     "large_order_share_pct": 25.7,
+     "share_of_margin_eligible_sales_pct": 3.21,
+     "margin_pct": 41.1,
+     "buyers": {
+      "HOSPITAL": 86.0,
+      "QUEZON": 8.6,
+      "LAGUNA": 2.4,
+      "PHARMA": 1.5
+     }
+    },
+    "2024": {
+     "net": 916308,
+     "lines": 40,
+     "receipts": 28,
+     "large_order_share_pct": 42.3,
+     "share_of_margin_eligible_sales_pct": 3.25,
+     "margin_pct": 41.3,
+     "buyers": {
+      "HOSPITAL": 82.3,
+      "GOVERNMENT": 10.8,
+      "ADMIN": 6.6,
+      "BATANGAS": 0.4
+     }
+    },
+    "2025": {
+     "net": 791720,
+     "lines": 15,
+     "receipts": 15,
+     "large_order_share_pct": 14.1,
+     "share_of_margin_eligible_sales_pct": 0.99,
+     "margin_pct": 26.8,
+     "buyers": {
+      "HOSPITAL": 85.0,
+      "GOVERNMENT": 14.1,
+      "BATANGAS": 0.8
+     }
+    },
+    "2026": {
+     "net": 195371,
+     "lines": 9,
+     "receipts": 9,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.15,
+     "margin_pct": 54.9,
+     "buyers": {
+      "HOSPITAL": 74.7,
+      "QUEZON": 16.6,
+      "GOVERNMENT": 8.7
+     }
+    }
+   },
+   "Q3_substitution": {
+    "2017": {
+     "family": 207996,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2018": {
+     "family": 2448240,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2019": {
+     "family": 2650800,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2020": {
+     "family": 2026060,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2021": {
+     "family": 2517180,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2022": {
+     "family": 2277537,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2023": {
+     "family": 1921108,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2024": {
+     "family": 916308,
+     "other_brands": 0,
+     "top_other": {}
+    },
+    "2025": {
+     "family": 791720,
+     "other_brands": 1698300,
+     "top_other": {
+      "ENDOPROST": 1698300
+     }
+    },
+    "2026": {
+     "family": 195371,
+     "other_brands": 107045,
+     "top_other": {
+      "ENDOPROST": 107045
+     }
+    }
+   }
+  },
+  "EUROXONE": {
+   "generic": "ceftriaxone",
+   "dominant_label": "EUROXONE 1G",
+   "last_sale_month": "2025-04",
+   "Q1_unit_economics": {
+    "2018": {
+     "lines": 82,
+     "qty": 5951,
+     "price": 300.58,
+     "cost": 73.0,
+     "margin_pct": 75.7,
+     "median_price": 264.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.0
+    },
+    "2019": {
+     "lines": 64,
+     "qty": 3953,
+     "price": 304.49,
+     "cost": 73.0,
+     "margin_pct": 76.0,
+     "median_price": 227.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.1
+    },
+    "2020": {
+     "lines": 15,
+     "qty": 1492,
+     "price": 393.3,
+     "cost": 73.0,
+     "margin_pct": 81.4,
+     "median_price": 400.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.0
+    },
+    "2021": {
+     "lines": 33,
+     "qty": 5313,
+     "price": 386.37,
+     "cost": 73.0,
+     "margin_pct": 81.1,
+     "median_price": 380.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.0
+    },
+    "2022": {
+     "lines": 30,
+     "qty": 3196,
+     "price": 383.08,
+     "cost": 73.0,
+     "margin_pct": 80.9,
+     "median_price": 390.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.0
+    },
+    "2023": {
+     "lines": 9,
+     "qty": 350,
+     "price": 384.0,
+     "cost": 73.0,
+     "margin_pct": 81.0,
+     "median_price": 380.0,
+     "median_cost": 73.0,
+     "discount_pct": 0.0
+    }
+   },
+   "Q1_split": {
+    "from_year": 2018,
+    "to_year": 2023,
+    "margin_change_pts": 5.3,
+    "price_effect_pts": 5.3,
+    "cost_effect_pts": 0.0,
+    "price_change_pct": 27.8,
+    "cost_change_pct": 0.0
+   },
+   "Q2_buyers": {
+    "2017": {
+     "net": 895800,
+     "lines": 28,
+     "receipts": 28,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 7.53,
+     "margin_pct": 77.6,
+     "buyers": {
+      "GOVERNMENT": 55.6,
+      "LAGUNA": 40.4,
+      "CAM NORTE": 4.0
+     }
+    },
+    "2018": {
+     "net": 1788778,
+     "lines": 82,
+     "receipts": 82,
+     "large_order_share_pct": 4.2,
+     "share_of_margin_eligible_sales_pct": 3.99,
+     "margin_pct": 75.7,
+     "buyers": {
+      "HOSPITAL": 43.8,
+      "LAGUNA": 31.5,
+      "BATANGAS": 21.8,
+      "CAM NORTE": 2.5
+     }
+    },
+    "2019": {
+     "net": 1203650,
+     "lines": 64,
+     "receipts": 63,
+     "large_order_share_pct": 44.2,
+     "share_of_margin_eligible_sales_pct": 2.92,
+     "margin_pct": 76.0,
+     "buyers": {
+      "HOSPITAL": 61.6,
+      "LAGUNA": 31.1,
+      "CAM NORTE": 3.8,
+      "CAM SUR": 1.9
+     }
+    },
+    "2020": {
+     "net": 583691,
+     "lines": 16,
+     "receipts": 16,
+     "large_order_share_pct": 19.5,
+     "share_of_margin_eligible_sales_pct": 1.51,
+     "margin_pct": 81.5,
+     "buyers": {
+      "HOSPITAL": 96.2,
+      "BATANGAS": 1.6,
+      "CAM SUR": 1.4,
+      "CAM NORTE": 0.8
+     }
+    },
+    "2021": {
+     "net": 2052760,
+     "lines": 33,
+     "receipts": 33,
+     "large_order_share_pct": 25.7,
+     "share_of_margin_eligible_sales_pct": 2.64,
+     "margin_pct": 81.1,
+     "buyers": {
+      "HOSPITAL": 60.7,
+      "GOVERNMENT": 36.8,
+      "CAM SUR": 1.4,
+      "BATANGAS": 1.1
+     }
+    },
+    "2022": {
+     "net": 1223436,
+     "lines": 31,
+     "receipts": 31,
+     "large_order_share_pct": 29.4,
+     "share_of_margin_eligible_sales_pct": 2.02,
+     "margin_pct": 81.0,
+     "buyers": {
+      "GOVERNMENT": 50.5,
+      "HOSPITAL": 41.5,
+      "CAM SUR": 6.2,
+      "CAVITE": 1.2
+     }
+    },
+    "2023": {
+     "net": 286400,
+     "lines": 19,
+     "receipts": 19,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.48,
+     "margin_pct": 80.9,
+     "buyers": {
+      "HOSPITAL": 66.3,
+      "QUEZON": 23.9,
+      "CAM SUR": 9.8
+     }
+    },
+    "2024": {
+     "net": 144260,
+     "lines": 12,
+     "receipts": 12,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.51,
+     "margin_pct": 76.2,
+     "buyers": {
+      "HOSPITAL": 93.9,
+      "QUEZON": 6.1
+     }
+    },
+    "2025": {
+     "net": 26700,
+     "lines": 3,
+     "receipts": 3,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.03,
+     "margin_pct": 61.7,
+     "buyers": {
+      "HOSPITAL": 100.0
+     }
+    }
+   },
+   "Q3_substitution": {
+    "2017": {
+     "family": 895800,
+     "other_brands": 57950,
+     "top_other": {
+      "FENADEF": 32450,
+      "SITIXON": 25500
+     }
+    },
+    "2018": {
+     "family": 1788778,
+     "other_brands": 170820,
+     "top_other": {
+      "SITIXON": 170820
+     }
+    },
+    "2019": {
+     "family": 1203650,
+     "other_brands": 1472060,
+     "top_other": {
+      "GAVIXONE": 739100,
+      "CEFZOX": 543840,
+      "SITIXON": 189120
+     }
+    },
+    "2020": {
+     "family": 583691,
+     "other_brands": 1764770,
+     "top_other": {
+      "SITIXON": 1573470,
+      "CEFZOX": 200300,
+      "GAVIXONE": -9000
+     }
+    },
+    "2021": {
+     "family": 2052760,
+     "other_brands": 1404039,
+     "top_other": {
+      "SITIXON": 1144325,
+      "CEFZOX": 259714
+     }
+    },
+    "2022": {
+     "family": 1223436,
+     "other_brands": 1462064,
+     "top_other": {
+      "SITIXON": 1462064
+     }
+    },
+    "2023": {
+     "family": 286400,
+     "other_brands": 763760,
+     "top_other": {
+      "SITIXON": 601880,
+      "CEFZOX": 161880
+     }
+    },
+    "2024": {
+     "family": 144260,
+     "other_brands": 83000,
+     "top_other": {
+      "SITIXON": 83000
+     }
+    },
+    "2025": {
+     "family": 26700,
+     "other_brands": 2821856,
+     "top_other": {
+      "HAIXONE": 2739946,
+      "SITIXON": 81910
+     }
+    },
+    "2026": {
+     "family": 0,
+     "other_brands": 1875030,
+     "top_other": {
+      "HAIXONE": 1282710,
+      "EFXONE": 507000,
+      "SITIXON": 59970
+     }
+    }
+   }
+  },
+  "LACTAMOX": {
+   "generic": "co-amoxiclav",
+   "dominant_label": "LACTAMOX 500MG/125MG TAB",
+   "last_sale_month": "2025-04",
+   "Q1_unit_economics": {
+    "2018": {
+     "lines": 153,
+     "qty": 319,
+     "price": 2821.8,
+     "cost": 1173.2,
+     "margin_pct": 58.4,
+     "median_price": 2800.0,
+     "median_cost": 1173.2,
+     "discount_pct": 3.7
+    },
+    "2019": {
+     "lines": 121,
+     "qty": 337,
+     "price": 3020.4,
+     "cost": 1173.2,
+     "margin_pct": 61.2,
+     "median_price": 3000.0,
+     "median_cost": 1173.2,
+     "discount_pct": 3.7
+    },
+    "2020": {
+     "lines": 64,
+     "qty": 220,
+     "price": 2971.45,
+     "cost": 1173.5,
+     "margin_pct": 60.5,
+     "median_price": 2800.2,
+     "median_cost": 1173.5,
+     "discount_pct": 3.1
+    },
+    "2021": {
+     "lines": 47,
+     "qty": 157,
+     "price": 2778.76,
+     "cost": 1047.86,
+     "margin_pct": 62.3,
+     "median_price": 2800.0,
+     "median_cost": 1047.86,
+     "discount_pct": 4.3
+    },
+    "2022": {
+     "lines": 75,
+     "qty": 243,
+     "price": 3140.56,
+     "cost": 1173.6,
+     "margin_pct": 62.6,
+     "median_price": 3600.0,
+     "median_cost": 1173.6,
+     "discount_pct": 0.3
+    },
+    "2023": {
+     "lines": 30,
+     "qty": 101,
+     "price": 3080.23,
+     "cost": 1173.6,
+     "margin_pct": 61.9,
+     "median_price": 3000.0,
+     "median_cost": 1173.6,
+     "discount_pct": 0.0
+    },
+    "2024": {
+     "lines": 6,
+     "qty": 14,
+     "price": 2800.0,
+     "cost": 1173.6,
+     "margin_pct": 58.1,
+     "median_price": 2800.0,
+     "median_cost": 1173.6,
+     "discount_pct": 0.0
+    }
+   },
+   "Q1_split": {
+    "from_year": 2018,
+    "to_year": 2024,
+    "margin_change_pts": -0.3,
+    "price_effect_pts": -0.3,
+    "cost_effect_pts": -0.0,
+    "price_change_pct": -0.8,
+    "cost_change_pct": 0.0
+   },
+   "Q2_buyers": {
+    "2017": {
+     "net": 494727,
+     "lines": 116,
+     "receipts": 105,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 4.86,
+     "margin_pct": 58.6,
+     "buyers": {
+      "BATANGAS": 44.8,
+      "CAM SUR": 19.7,
+      "GOVERNMENT": 9.5,
+      "HOSPITAL": 9.3
+     }
+    },
+    "2018": {
+     "net": 2069865,
+     "lines": 432,
+     "receipts": 262,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 4.59,
+     "margin_pct": 58.0,
+     "buyers": {
+      "CAM SUR": 34.7,
+      "BATANGAS": 25.1,
+      "HOSPITAL": 10.8,
+      "CAVITE": 8.4
+     }
+    },
+    "2019": {
+     "net": 1318724,
+     "lines": 203,
+     "receipts": 181,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 3.2,
+     "margin_pct": 63.9,
+     "buyers": {
+      "BATANGAS": 35.2,
+      "CAM SUR": 21.9,
+      "HOSPITAL": 14.7,
+      "QUEZON": 13.2
+     }
+    },
+    "2020": {
+     "net": 648293,
+     "lines": 95,
+     "receipts": 85,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 1.67,
+     "margin_pct": 60.2,
+     "buyers": {
+      "HOSPITAL": 40.6,
+      "BATANGAS": 39.6,
+      "CAVITE": 6.6,
+      "CAM SUR": 5.2
+     }
+    },
+    "2021": {
+     "net": 472844,
+     "lines": 58,
+     "receipts": 55,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.61,
+     "margin_pct": 64.2,
+     "buyers": {
+      "HOSPITAL": 45.0,
+      "BATANGAS": 20.4,
+      "ADMIN": 12.1,
+      "CAM SUR": 11.4
+     }
+    },
+    "2022": {
+     "net": 913901,
+     "lines": 98,
+     "receipts": 91,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 1.51,
+     "margin_pct": 63.2,
+     "buyers": {
+      "BATANGAS": 44.1,
+      "HOSPITAL": 30.6,
+      "CAM SUR": 23.3,
+      "GOVERNMENT": 0.8
+     }
+    },
+    "2023": {
+     "net": 1024060,
+     "lines": 103,
+     "receipts": 99,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 1.71,
+     "margin_pct": 62.8,
+     "buyers": {
+      "BATANGAS": 48.4,
+      "HOSPITAL": 39.1,
+      "QUEZON": 10.1,
+      "CAM SUR": 2.4
+     }
+    },
+    "2024": {
+     "net": 1215983,
+     "lines": 112,
+     "receipts": 107,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 4.32,
+     "margin_pct": 63.5,
+     "buyers": {
+      "BATANGAS": 47.8,
+      "HOSPITAL": 43.1,
+      "ADMIN": 6.9,
+      "QUEZON": 2.2
+     }
+    },
+    "2025": {
+     "net": 105543,
+     "lines": 11,
+     "receipts": 11,
+     "large_order_share_pct": 0.0,
+     "share_of_margin_eligible_sales_pct": 0.13,
+     "margin_pct": 63.0,
+     "buyers": {
+      "BATANGAS": 52.2,
+      "HOSPITAL": 34.5,
+      "ADMIN": 13.3
+     }
+    }
+   },
+   "Q3_substitution": {
+    "2017": {
+     "family": 494727,
+     "other_brands": 87150,
+     "top_other": {
+      "CLAVIC": 47390,
+      "CLAXIC": 25900,
+      "ALTOCLAV": 10660
+     }
+    },
+    "2018": {
+     "family": 2069865,
+     "other_brands": 263232,
+     "top_other": {
+      "CLAVIC": 81194,
+      "COMOX": 68301,
+      "CLAXIC": 56156
+     }
+    },
+    "2019": {
+     "family": 1318724,
+     "other_brands": 322512,
+     "top_other": {
+      "RAPICLAV": 123448,
+      "CLAVIC": 91876,
+      "COMOX": 63388
+     }
+    },
+    "2020": {
+     "family": 648293,
+     "other_brands": 319714,
+     "top_other": {
+      "RANICLAV": 99596,
+      "COMXICLA": 97610,
+      "AXALAV": 89000
+     }
+    },
+    "2021": {
+     "family": 472844,
+     "other_brands": 830185,
+     "top_other": {
+      "RANICLAV": 414054,
+      "COMXICLA": 215864,
+      "RAPICLAV": 189978
+     }
+    },
+    "2022": {
+     "family": 913901,
+     "other_brands": 515243,
+     "top_other": {
+      "RANICLAV": 299908,
+      "COMOX": 111260,
+      "CO AMOXISAPH": 66598
+     }
+    },
+    "2023": {
+     "family": 1024060,
+     "other_brands": 561080,
+     "top_other": {
+      "RANICLAV": 340950,
+      "NATRAVOX": 137600,
+      "CO AMOXISAPH": 61000
+     }
+    },
+    "2024": {
+     "family": 1215983,
+     "other_brands": 69888,
+     "top_other": {
+      "RANICLAV": 41888,
+      "COMOX": 28000
+     }
+    },
+    "2025": {
+     "family": 105543,
+     "other_brands": 196057,
+     "top_other": {
+      "RANICLAV": 102507,
+      "MIXCLAV": 74800,
+      "XYVEEMOX": 8670
+     }
+    },
+    "2026": {
+     "family": 0,
+     "other_brands": 401500,
+     "top_other": {
+      "ENHAMOX": 381509,
+      "RETACLAV R": 12690,
+      "AXALAV": 4800
+     }
+    }
+   }
+  }
+ }
+}

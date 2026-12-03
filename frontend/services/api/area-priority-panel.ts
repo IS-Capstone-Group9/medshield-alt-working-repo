@@ -26,9 +26,9 @@ export function installAreaPriorityPanel(root:HTMLElement){
     @media(max-width:650px){#confirmedAreaReview .area-review-metrics{grid-template-columns:1fr}}
     </style><header class="area-review-head"><div><h2 class="chart-title">Sales by confirmed area</h2>
     <p id="areaReviewStatus" role="status">Open Area Prioritization to load confirmed delivery evidence.</p></div>
-    <div class="area-review-controls"><label>Year<select id="areaReviewYear" disabled></select></label><label>Region<select id="areaReviewRegion" disabled><option value="ALL">All confirmed regions</option><option value="CALABARZON">CALABARZON</option><option value="MIMAROPA">MIMAROPA</option><option value="BICOL">Bicol</option></select></label><button id="areaReviewReload" type="button" class="btn btn-secondary">Refresh</button><button id="areaReviewExport" type="button" class="btn btn-secondary" disabled>Export CSV</button></div>
-    </header><dl class="area-review-metrics"><div><dt>Recorded net sales</dt><dd id="areaReviewCompany">Unavailable</dd></div><div><dt>Confirmed-area sales</dt><dd id="areaReviewConfirmed">Unavailable</dd></div><div><dt>Area not confirmed</dt><dd id="areaReviewUnassigned">Unavailable</dd></div></dl>
-    <p class="area-totals-scope">Year totals cover all regions. Region filters the ranking only.</p>
+    <div class="area-review-controls"><label>Panel year<select id="areaReviewYear" disabled></select></label><label>Panel region<select id="areaReviewRegion" disabled><option value="ALL">All confirmed regions</option><option value="CALABARZON">CALABARZON</option><option value="MIMAROPA">MIMAROPA</option><option value="BICOL">Bicol</option></select></label><button id="areaReviewReload" type="button" class="btn btn-secondary">Retry</button><button id="areaReviewExport" type="button" class="btn btn-secondary" disabled>Export CSV</button></div>
+    </header><dl class="area-review-metrics"><div><dt>Recorded net sales (all labels)</dt><dd id="areaReviewCompany">Unavailable</dd></div><div><dt>Confirmed delivery-area sales</dt><dd id="areaReviewConfirmed">Unavailable</dd></div><div><dt>Area not confirmed (source labels)</dt><dd id="areaReviewUnassigned">Unavailable</dd></div></dl>
+    <p class="area-totals-scope">Year totals cover all regions. Region filters the confirmed-area ranking only.</p>
     <p id="areaReviewCoverage" class="area-coverage-note" data-summary-keep></p>
     <div class="area-summary-grid"><section aria-labelledby="areaRankingHeading"><h3 id="areaRankingHeading">Area ranking</h3><p id="areaReviewTakeaway" class="analytical-finding"></p>
     <figure id="areaReviewRanking" class="area-ranking" data-summary-keep aria-label="Confirmed area sales ranking"><figcaption class="sr-only">Recorded sales by confirmed delivery area</figcaption><ol id="areaReviewBars"></ol><p id="areaReviewRankNote"></p></figure></section>
@@ -78,8 +78,8 @@ export function installAreaPriorityPanel(root:HTMLElement){
     }
     el('Share').textContent=percent(view.confirmed_share_pct)
     el('Coverage').textContent = view.confirmed_share_pct === null
-      ? 'Area coverage is unavailable. No share is assumed.'
-      : `${percent(view.confirmed_share_pct)} of sales have a confirmed area. Rankings cover those sales only.`
+      ? 'Confirmed delivery-area coverage is unavailable. No share is assumed.'
+      : `Confirmed delivery-area labels: ${percent(view.confirmed_share_pct)} of itemized sales (source-confirmed delivery labels only; rankings cover this cohort). Province-level summaries below use interpreted delivery-label rules (~99% province assigned), which is a broader derived mapping basis than source-confirmed delivery areas.`
     el('Allocation').textContent = `${view.confirmed.records.toLocaleString()} of ${view.company.records.toLocaleString()} sales records have a confirmed area. These year totals cover all regions; the chart follows the Region filter. Unassigned sales remain in company totals.`
     const bars=el('Bars'); bars.replaceChildren()
     const ranked=view.rows.filter(row=>row.net_sales_php!==null)

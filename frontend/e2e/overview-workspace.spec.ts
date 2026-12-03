@@ -9,9 +9,9 @@ const ROWS = [
   { period: '2026-02', revenue: 14 * M, income: 7 * M, margin_revenue_basis: 14 * M },
 ]
 
-async function openOverview(page: Page, width = 1440) {
+async function openOverview(page: Page, width = 1440, fixtures?: Record<string, unknown>) {
   await page.setViewportSize({ width, height: 1000 })
-  await mountDashboardHarness(page)
+  await mountDashboardHarness(page, fixtures)
   await page.evaluate((monthly) => {
     const app = window as any
     const release = {
@@ -31,12 +31,14 @@ async function openOverview(page: Page, width = 1440) {
   await expect(page.locator('#overviewMonthly')).toBeVisible()
 }
 
-test('Overview 3-tab workspace switches cleanly and falls back to Classic view on click', async ({ page }) => {
+test('Overview defaults to tabbed workspace without layout switcher and ignores stale classic localStorage', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
   await openOverview(page, 1440)
 
   const overview = page.locator('#page-overview')
   await expect(overview).toHaveAttribute('data-overview-workspace', 'tabbed')
   await expect(overview).toHaveAttribute('data-overview-tab', 'summary')
+  await expect(page.locator('.overview-layout-switch')).toHaveCount(0)
 
   const tabs = page.locator('#page-overview .overview-task-tabs button[role="tab"]')
   await expect(tabs).toHaveText(['Executive Summary', 'Business Answers', 'Sales Patterns & Calendar', 'Planning Brief'])
@@ -51,20 +53,13 @@ test('Overview 3-tab workspace switches cleanly and falls back to Classic view o
   await expect(page.locator('#ovmKpis')).toBeHidden()
   await expect(page.locator('#ovmHistory')).toBeVisible()
 
-  // Switch to Classic view fallback
-  await page.locator('.overview-layout-switch button[data-overview-layout="classic"]').click()
-  await expect(overview).toHaveAttribute('data-overview-workspace', 'classic')
-  await expect(page.locator('#page-overview .overview-task-tabs')).toBeHidden()
+  // Switch back to Executive Summary
+  await tabs.nth(0).click()
+  await expect(overview).toHaveAttribute('data-overview-tab', 'summary')
   await expect(page.locator('#ovmKpis')).toBeVisible()
-  await expect(page.locator('#ovmHistory')).toBeVisible()
-
-  // Switch back to 3-tab view
-  await page.locator('.overview-layout-switch button[data-overview-layout="tabbed"]').click()
-  await expect(overview).toHaveAttribute('data-overview-workspace', 'tabbed')
-  await expect(page.locator('#page-overview .overview-task-tabs')).toBeVisible()
 })
 
-test('Overview 3-tab view and Classic fallback have zero horizontal overflow at 390px', async ({ page }) => {
+test('Overview tabbed view has zero horizontal overflow at 390px', async ({ page }) => {
   await openOverview(page, 390)
 
   const checkNoOverflow = async () => {
@@ -75,36 +70,24 @@ test('Overview 3-tab view and Classic fallback have zero horizontal overflow at 
   await checkNoOverflow()
   await page.locator('#page-overview .overview-task-tabs button[data-overview-tab-button="patterns"]').click()
   await checkNoOverflow()
-  await page.locator('.overview-layout-switch button[data-overview-layout="classic"]').click()
+  await page.locator('#page-overview .overview-task-tabs button[data-overview-tab-button="planning"]').click()
   await checkNoOverflow()
 })
 
 test('Where sales come from docked card fills vertical space cleanly with donut total and swatches', async ({ page }) => {
-  await page.route('**/api/sales/margin-drivers', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        years: [
-          { year: 2020, months: 12, net_php: 100 * M, margin_pct: 42.1, margin_coverage_pct: 90, change: null },
-          { year: 2025, months: 12, net_php: 250 * M, margin_pct: 45.2, margin_coverage_pct: 94, change: null },
-          { year: 2026, months: 9, net_php: 163.6 * M, margin_pct: 46.8, margin_coverage_pct: 96, change: null },
-        ],
-      }),
-    })
+  await openOverview(page, 1440, {
+    '/api/sales/margin-drivers': {
+      years: [
+        { year: 2020, months: 12, net_php: 100 * M, margin_pct: 42.1, margin_coverage_pct: 90, change: null },
+        { year: 2025, months: 12, net_php: 250 * M, margin_pct: 45.2, margin_coverage_pct: 94, change: null },
+        { year: 2026, months: 9, net_php: 163.6 * M, margin_pct: 46.8, margin_coverage_pct: 96, change: null },
+      ],
+    },
+    '/api/sales/large-order-products': {
+      window: { from: '2020-01', to: '2026-09' },
+      totals: { large_orders: 174, large_order_php: 229.1 * M, months_with_large_order: 62, months: 81 },
+    },
   })
-  await page.route('**/api/sales/large-order-products', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        window: { from: '2020-01', to: '2026-09' },
-        totals: { large_orders: 174, large_order_php: 229.1 * M, months_with_large_order: 62, months: 81 },
-      }),
-    })
-  })
-
-  await openOverview(page, 1440)
   await page.evaluate(() => {
     const root = document.querySelector<HTMLElement>('.medshield-root')
     if (root) {

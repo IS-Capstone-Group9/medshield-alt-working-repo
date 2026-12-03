@@ -29,7 +29,7 @@ for (const fault of [
   await expect(alert).toContainText(fault.heading)
   await expect(alert).toContainText(fault.copy)
   await expect(alert).toContainText('Charts and values are unavailable')
-  await expect(page.locator('canvas, #researchExport, #areaRankingExport, #planExport')).toHaveCount(0)
+  await expect(page.locator('canvas, #researchExport, #areaRankingExport')).toHaveCount(0)
   expect(intercepted).toBeGreaterThan(0)
   await expect.poll(() => warnings.length).toBeGreaterThan(0)
   expect(warnings).toContainEqual(expect.stringContaining(`503 ${fault.code}; /api/financial/dashboard`))

@@ -32,6 +32,7 @@ export async function authHeaders(extra?: HeadersInit): Promise<Headers> {
 }
 
 const inFlightGet = new Map<string, Promise<unknown>>()
+export const DEFAULT_GET_TIMEOUT_MS = 35_000
 
 function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal | null): Promise<T> {
   if (!signal) return promise
@@ -46,19 +47,41 @@ function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal | null): Pr
   })
 }
 
-export async function getJson<T>(path: string, options: Pick<RequestInit, 'signal'> = {}): Promise<T> {
+export async function getJson<T>(
+  path: string,
+  options: Pick<RequestInit, 'signal'> & { timeoutMs?: number } = {},
+): Promise<T> {
   const existing = inFlightGet.get(path) as Promise<T> | undefined
   if (existing) return raceWithSignal(existing, options.signal)
 
+  const timeoutMs = options.timeoutMs ?? DEFAULT_GET_TIMEOUT_MS
   const request = (async (): Promise<T> => {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-      cache: 'no-store',
-      headers: await authHeaders(),
-    })
-    if (!response.ok) {
-      throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(() => null))
+    const fetchController = new AbortController()
+    let timedOut = false
+    const timer = timeoutMs > 0
+      ? globalThis.setTimeout(() => { timedOut = true; fetchController.abort() }, timeoutMs)
+      : null
+    try {
+      const response = await fetch(`${API_BASE_URL}${path}`, {
+        cache: 'no-store',
+        headers: await authHeaders(),
+        signal: fetchController.signal,
+      })
+      if (!response.ok) {
+        throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(() => null))
+      }
+      return (await response.json()) as T
+    } catch (error) {
+      if (timedOut) {
+        throw new ApiRequestError(path, 504, 'Request Timeout', {
+          code: 'REQUEST_TIMEOUT',
+          error: 'Request timed out waiting for the analytical source. Retry to try again.',
+        })
+      }
+      throw error
+    } finally {
+      if (timer !== null) globalThis.clearTimeout(timer)
     }
-    return (await response.json()) as T
   })()
 
   inFlightGet.set(path, request)
