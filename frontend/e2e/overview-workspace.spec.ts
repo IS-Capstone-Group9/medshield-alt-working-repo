@@ -9,9 +9,9 @@ const ROWS = [
   { period: '2026-02', revenue: 14 * M, income: 7 * M, margin_revenue_basis: 14 * M },
 ]
 
-async function openOverview(page: Page, width = 1440) {
+async function openOverview(page: Page, width = 1440, fixtures?: Record<string, unknown>) {
   await page.setViewportSize({ width, height: 1000 })
-  await mountDashboardHarness(page)
+  await mountDashboardHarness(page, fixtures)
   await page.evaluate((monthly) => {
     const app = window as any
     const release = {
@@ -80,31 +80,19 @@ test('Overview 3-tab view and Classic fallback have zero horizontal overflow at 
 })
 
 test('Where sales come from docked card fills vertical space cleanly with donut total and swatches', async ({ page }) => {
-  await page.route('**/api/sales/margin-drivers', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        years: [
-          { year: 2020, months: 12, net_php: 100 * M, margin_pct: 42.1, margin_coverage_pct: 90, change: null },
-          { year: 2025, months: 12, net_php: 250 * M, margin_pct: 45.2, margin_coverage_pct: 94, change: null },
-          { year: 2026, months: 9, net_php: 163.6 * M, margin_pct: 46.8, margin_coverage_pct: 96, change: null },
-        ],
-      }),
-    })
+  await openOverview(page, 1440, {
+    '/api/sales/margin-drivers': {
+      years: [
+        { year: 2020, months: 12, net_php: 100 * M, margin_pct: 42.1, margin_coverage_pct: 90, change: null },
+        { year: 2025, months: 12, net_php: 250 * M, margin_pct: 45.2, margin_coverage_pct: 94, change: null },
+        { year: 2026, months: 9, net_php: 163.6 * M, margin_pct: 46.8, margin_coverage_pct: 96, change: null },
+      ],
+    },
+    '/api/sales/large-order-products': {
+      window: { from: '2020-01', to: '2026-09' },
+      totals: { large_orders: 174, large_order_php: 229.1 * M, months_with_large_order: 62, months: 81 },
+    },
   })
-  await page.route('**/api/sales/large-order-products', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        window: { from: '2020-01', to: '2026-09' },
-        totals: { large_orders: 174, large_order_php: 229.1 * M, months_with_large_order: 62, months: 81 },
-      }),
-    })
-  })
-
-  await openOverview(page, 1440)
   await page.evaluate(() => {
     const root = document.querySelector<HTMLElement>('.medshield-root')
     if (root) {

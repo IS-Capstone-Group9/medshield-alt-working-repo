@@ -77,7 +77,7 @@ export function installSeasonalOutlookWorkspace(root: HTMLElement) {
   evidenceLine.className = 'planning-meta seasonal-evidence-line'
   evidenceLine.setAttribute('role', 'status')
   evidenceLine.style.cssText = 'margin:0 0 var(--space-3);padding:var(--space-2) var(--space-3);border-left:3px solid var(--accent,#1e3a5f);background:var(--bg-elevated,#f0f4f8);border-radius:var(--radius-sm,6px);font-size:var(--text-sm,13px);color:var(--text-secondary,#4a6080);'
-  evidenceLine.textContent = 'Loading Track 2 literature evidence…'
+  evidenceLine.textContent = 'Loading seasonal planning evidence…'
 
   const hub = page.querySelector(':scope > .analytics-output-hub')
   if (hub) hub.after(tabs)

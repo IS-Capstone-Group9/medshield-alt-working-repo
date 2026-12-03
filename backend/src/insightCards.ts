@@ -153,8 +153,8 @@ const SPECS: Record<InsightPage, Spec> = {
   overview: {id: 'overview-performance', step: '01', layer: 'descriptive', page: 'overview', question: 'How is the business doing overall?', evidenceType: 'Observed', retrospective: false, action: {label: 'Executive Summary', targetPage: 'overview'}},
   diagnostics: {id: 'diagnostics-drivers', step: '02', layer: 'diagnostic', page: 'diagnostics', question: 'Why did sales and margin change?', evidenceType: 'Derived', retrospective: false, action: {label: 'Sales Analysis', targetPage: 'diagnostics'}},
   areas: {id: 'areas-coverage', step: '03', layer: 'descriptive', page: 'areas', question: 'Where are sales coming from?', evidenceType: 'Observed', retrospective: false, action: {label: 'Sales by Area', targetPage: 'areas'}},
-  products: {id: 'products-watchlist', step: '04', layer: 'predictive', page: 'products', question: 'Which products should we watch next month?', evidenceType: 'Forecast', retrospective: true, action: {label: 'Product Sales', targetPage: 'products'}},
-  forecast: {id: 'forecast-outlook', step: '05', layer: 'predictive', page: 'forecast', question: 'What workload and sales should we expect next quarter?', evidenceType: 'Forecast', retrospective: false, action: {label: 'Sales Forecasts', targetPage: 'forecast'}},
+  products: {id: 'products-watchlist', step: '04', layer: 'predictive', page: 'products', question: 'Which products should we watch for the target month?', evidenceType: 'Forecast', retrospective: true, action: {label: 'Product Sales', targetPage: 'products'}},
+  forecast: {id: 'forecast-outlook', step: '05', layer: 'predictive', page: 'forecast', question: 'What workload and sales should we expect for the target quarter?', evidenceType: 'Forecast', retrospective: false, action: {label: 'Sales Forecasts', targetPage: 'forecast'}},
   seasonal: {id: 'seasonal-readiness', step: '06', layer: 'descriptive', page: 'seasonal', question: 'Is there a seasonal or health surge to prepare for?', evidenceType: 'Observed', retrospective: false, action: {label: 'Seasonal & Health', targetPage: 'seasonal'}},
   planning: {id: 'planning-stock', step: '07', layer: 'prescriptive', page: 'planning', question: 'What stock level should we plan for?', evidenceType: 'Scenario', retrospective: true, action: {label: 'Inventory Planning', targetPage: 'planning'}},
 }
@@ -295,40 +295,51 @@ export function buildAreasCard(ac: any, f: InsightFilters): InsightCard {
     read: 'Rankings cover itemized sales only. The unresolved share is mostly supplies and equipment, not medicine.',
     defend: 'Mapped totals reconcile to the Gold sales total every year in the same request; unknown labels are never assigned a province (decisions 021, 022, 047).'}
   return {...SPECS.areas, status: 'ok', model, decision,
-    stats: [{value: txt(formatPct(known), 'known'), label: 'Province known · of itemized sales'}, {value: topName, label: `Largest province · ${txt(formatPct(100 * topNet / total), 'share')} of itemized sales`}],
-    visual: {kind: 'stacked-split', leftPct: known, rightPct: 100 - known, leftLabel: 'Province known', rightLabel: 'Unresolved', title: `Itemized sales by known province (${period})`},
-    answer: `The province is known for ${txt(formatPct(known), 'known')} of itemized sales (${period}); ${topName} is the largest at ${txt(formatPeso(topNet), 'top')}.`,
-    meaning: `The unresolved ${txt(formatPct(100 - known), 'u')} (${txt(formatPeso(unresolved), 'u')}) is mostly supplies and equipment with no stated place. Area rankings cover itemized sales only.`,
-    scope: {period, population: 'Itemized sales (contract summaries have no area)', denominator: `${txt(formatPeso(total), 'total')} itemized`},
-    confidence: confidenceLevel('exact'), caveats: ['Buyer labels are channels, not named customers.'], dataThrough: period,
+    stats: [{value: txt(formatPct(known), 'known'), label: 'Province assigned (interpreted labels) · of itemized sales'}, {value: topName, label: `Largest province · ${txt(formatPct(100 * topNet / total), 'share')} of itemized sales`}],
+    visual: {kind: 'stacked-split', leftPct: known, rightPct: 100 - known, leftLabel: 'Province assigned (interpreted)', rightLabel: 'Unresolved', title: `Itemized sales by interpreted province (${period})`},
+    answer: `Province is assigned using interpreted delivery labels for ${txt(formatPct(known), 'known')} of itemized sales (${period}); ${topName} is the largest at ${txt(formatPeso(topNet), 'top')}.`,
+    meaning: `The unresolved ${txt(formatPct(100 - known), 'u')} (${txt(formatPeso(unresolved), 'u')}) is mostly supplies and equipment with no stated place. Interpreted province assignments are broader than source-confirmed delivery areas; area rankings cover itemized sales only.`,
+    scope: {period, population: 'Itemized sales (interpreted province labels; contract summaries excluded)', denominator: `${txt(formatPeso(total), 'total')} itemized`},
+    confidence: confidenceLevel('exact'), caveats: ['Buyer labels are channels, not named customers.', 'Derived province assignments differ from source-confirmed delivery areas.'], dataThrough: period,
     details: [{label: 'Method', value: 'Recorded delivery labels mapped to provinces (decisions 021, 022, 047)'}, {label: 'Itemized total', value: txt(formatPesoExact(total), 't')},
       {label: 'Unresolved', value: txt(formatPesoExact(unresolved), 'u')}, {label: 'Source', value: String(ac.source?.view ?? 'area classification view')}]}
 }
 
-export function buildProductsCard(w: any): InsightCard {
+function isPastTargetPeriod(period: unknown, now = new Date()): boolean {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(period ?? ''))
+  if (!m) return false
+  return Number(m[1]) * 12 + (Number(m[2]) - 1) < now.getFullYear() * 12 + now.getMonth()
+}
+
+export function buildProductsCard(w: any, now = new Date()): InsightCard {
   const e = w.evaluation ?? {}
   const hits = need(e.hits, 'hits'), slots = need(e.slots, 'slots'), baseHits = need(e.baseline_hits, 'baseline hits'), months = need(e.months, 'months')
   const perMonth = slots / months, rate = 100 * hits / slots
   const window = `${txt(formatPeriod(e.first_target), 'p')}–${txt(formatPeriod(e.last_target), 'p')}`
+  const targetLabel = txt(formatPeriod(w.target_month), 'target')
+  const cutoffLabel = txt(formatPeriod(e.last_target), 'cutoff')
+  const historicalReplay = isPastTargetPeriod(w.target_month, now)
   const fams: any[] = w.families ?? []
   const decision: Decision = {
     light: hits > baseHits ? 'green' : 'amber',
     rule: 'Green when the watchlist beat the "sold last month" rule on past data; otherwise amber.',
-    text: `Review these ${fams.length} product families before ordering for ${txt(formatPeriod(w.target_month), 'target')}.`}
+    text: historicalReplay
+      ? `Historical replay — ${targetLabel} (sales through ${cutoffLabel}): review these ${fams.length} product families first.`
+      : `Review these ${fams.length} product families before ordering for ${targetLabel}.`}
   const model: ModelExplanation = {name: 'Six-month activity watchlist (replay test)',
     how: 'Each month, the watchlist picks the product families that sold most consistently over the last six months. We then check whether each pick actually sold the following month.',
     why: 'Buyers need a short list of what to review first. The list says which products are likely to sell, not how much, because peso amounts per product are too irregular to forecast.',
     read: 'Use it as a review order before purchasing. It is not a sales forecast or a purchase quantity.',
     defend: `Compared slot for slot against the simplest rule (“it sold last month”) over ${months} months: ${hits} of ${slots} picks sold versus ${baseHits} of ${slots}. The test replays history month by month, so each pick used only data available at the time.`}
   return {...SPECS.products, status: 'ok', model, decision,
-    stats: [{value: txt(formatRatio(hits, slots), 'hits'), label: `Watchlist picks that sold next month · ${months} months`}, {value: txt(formatRatio(baseHits, slots), 'base'), label: '"Sold last month" rule, same slots'}],
+    stats: [{value: txt(formatRatio(hits, slots), 'hits'), label: `Watchlist picks that sold the next month · ${months} replay months`}, {value: txt(formatRatio(baseHits, slots), 'base'), label: '"Sold last month" rule, same slots'}],
     visual: {kind: 'target-meter', valuePct: rate, targetPct: 100 * baseHits / slots, title: 'Watchlist hit rate vs simple rule'},
-    answer: `Over ${window}, the ${Math.round(perMonth)}-product watchlist picked items that sold the next month ${hits} of ${slots} times, versus ${baseHits} of ${slots} for the "sold last month" rule.`,
-    meaning: `Review these ${fams.length} product families first for ${txt(formatPeriod(w.target_month), 'target')}: ${fams.slice(0, 3).map(x => String(x.family)).join(', ')}${fams.length > 3 ? '…' : ''}. This is a review list, not a sales forecast or order.`,
-    scope: {period: window, population: `Product families with recorded sales (${need(e.eligible_sellers, 'eligible')} eligible)`, denominator: `${slots} watchlist slots`},
-    confidence: confidenceLevel('hit-rate', rate), caveats: [PAST_DATA_CAVEAT], dataThrough: txt(formatPeriod(e.last_target), 'p'),
-    details: [{label: 'Method', value: 'Monthly replay of a six-month activity watchlist (decisions 054, 064–065)'}, {label: 'Hits / slots', value: `${hits} / ${slots}`},
-      {label: 'Baseline hits', value: String(baseHits)}, {label: 'Status', value: 'Historical candidate; not approved for procurement'}]}
+    answer: `Over ${window} (sales through ${cutoffLabel}), the ${Math.round(perMonth)}-product watchlist picked items that sold the next month ${hits} of ${slots} times, versus ${baseHits} of ${slots} for the "sold last month" rule.`,
+    meaning: `${historicalReplay ? `Historical replay — ${targetLabel}: review` : `Review`} these ${fams.length} product families first: ${fams.slice(0, 3).map(x => String(x.family)).join(', ')}${fams.length > 3 ? '…' : ''}. This is a review list, not a sales forecast or order.`,
+    scope: {period: historicalReplay ? `Historical replay: ${window} · target ${targetLabel}` : window, population: `Product families with recorded sales (${need(e.eligible_sellers, 'eligible')} eligible)`, denominator: `${slots} watchlist slots`},
+    confidence: confidenceLevel('hit-rate', rate), caveats: [PAST_DATA_CAVEAT], dataThrough: cutoffLabel,
+    details: [{label: 'Method', value: 'Monthly replay of a six-month activity watchlist (decisions 054, 064–065)'}, {label: 'Target month', value: `${targetLabel}${historicalReplay ? ' (historical replay)' : ''}`},
+      {label: 'Hits / slots', value: `${hits} / ${slots}`}, {label: 'Baseline hits', value: String(baseHits)}, {label: 'Status', value: 'Historical candidate; not approved for procurement'}]}
 }
 
 function medianOf(values: number[]): number {
@@ -397,15 +408,16 @@ export function buildForecastCard(rf: any, qr: any, cf?: any): InsightCard {
   const fallbackVisual: Visual = history.length
     ? {kind: 'range-history', title: `Recent quarters and the ${qLabel} range (routine deliveries)`, points: history, nextLabel: qName(quarter), low, point, high}
     : {kind: 'range-track', low: String(Math.round(low)), point: `~${Math.round(point)}`, high: String(Math.round(high)), title: `Routine deliveries expected in ${qLabel}`}
+  const cutoffLabel = txt(formatPeriod(rf.latest_period), 'p')
   return {...SPECS.forecast, status: 'ok', model, decision,
-    stats: [{value: `~${Math.round(point)}`, label: `Routine deliveries, ${qLabel} · likely ${Math.round(low)}–${Math.round(high)}`}, {value: `${txt(formatPeso(pesoLow), 'l')}–${txt(formatPeso(pesoHigh), 'h')}`, label: `Routine sales range, ${qLabel}`}],
+    stats: [{value: `~${Math.round(point)}`, label: `Routine deliveries, ${qLabel} (from ${cutoffLabel} sales) · likely ${Math.round(low)}–${Math.round(high)}`}, {value: `${txt(formatPeso(pesoLow), 'l')}–${txt(formatPeso(pesoHigh), 'h')}`, label: `Routine sales range, ${qLabel} (from ${cutoffLabel} sales)`}],
     visual: matrix ?? fallbackVisual,
-    answer: `Expect about ${Math.round(point)} routine deliveries in ${qLabel} (likely ${Math.round(low)}–${Math.round(high)}) and routine sales between ${txt(formatPeso(pesoLow), 'l')} and ${txt(formatPeso(pesoHigh), 'h')}.`,
+    answer: `Issued from sales through ${cutoffLabel}: expect about ${Math.round(point)} routine deliveries in ${qLabel} (likely ${Math.round(low)}–${Math.round(high)}) and routine sales between ${txt(formatPeso(pesoLow), 'l')} and ${txt(formatPeso(pesoHigh), 'h')}.`,
     meaning: `${baseMeaning}${costliestLine}`,
-    scope: {period: qLabel, population: 'Routine orders (delivery receipts under ₱500k); large orders excluded', denominator: null},
+    scope: {period: `${qLabel} outlook · sales through ${cutoffLabel}`, population: 'Routine orders (delivery receipts under ₱500k); large orders excluded', denominator: null},
     confidence: confidenceLevel('forecast-error', err),
     caveats: ['Large orders are not in this forecast; prepare for them separately.', 'Not a procurement quantity.'],
-    dataThrough: txt(formatPeriod(rf.latest_period), 'p'),
+    dataThrough: cutoffLabel,
     details: [{label: 'Method', value: 'Average of the last two quarters (receipts); 3 × six-month average (pesos)'}, {label: 'Average miss (receipts)', value: `${err.toFixed(1)}% over ${need(q.backtest?.scored, 'scored')} quarters`},
       {label: 'Peso range held', value: `${covered} of ${tested} quarters`}, {label: 'Status', value: 'Registered method reproduced; forecast not approved for purchasing'}]}
 }

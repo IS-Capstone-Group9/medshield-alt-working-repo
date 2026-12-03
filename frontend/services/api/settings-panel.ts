@@ -210,7 +210,7 @@ function buildSettingsMarkup(user: User | null): string {
           </div>
 
           <div class="ms-settings-card-foot">
-            Read-only boundaries: Approved Gold v0 (Sep 2026) · Reference forecast: mean_6 (locked) · Outage policy: Fail-closed (503)
+            Read-only boundaries: Approved sales baseline (Sep 2026) · Reference forecast: Six-month sales average (mean_6, locked) · Outage policy: Fail-closed (503)
           </div>
         </div>
       </section>

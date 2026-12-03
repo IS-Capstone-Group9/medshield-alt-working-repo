@@ -65,7 +65,9 @@ const CSS = `
 
 /* Band 2: Compact 3-Column Priority Decisions Strip */
 .ia-strip{border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);background:var(--ms-card-bg,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03);padding:13px 16px;margin:0 0 16px}
-.ia-strip h3{margin:0 0 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#52677d}
+.ia-strip-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}
+.ia-strip h3{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#52677d}
+.ia-strip-sub{font-size:11px;color:#64748b}
 .ia-strip ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ia-strip li{display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.45;color:#0f2a44;padding:11px 13px;border-radius:10px;background:#f8fafc;border:1px solid #e6edf4}
 .ia-strip li[data-light="amber"]{background:#fffdf7;border-color:#f3e4c3}
@@ -77,21 +79,30 @@ const CSS = `
 .ia-strip .ia-btn{align-self:flex-start;padding:4px 11px;font-size:11.5px;border-radius:999px}
 
 /* Band 3 & 4: Balanced 6-Column Bento Board (Row 1: 3+3, Row 2: 3+3, Row 3: 2+2+2 — zero orphan card) */
+.ia-board-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin:0 0 12px}
+.ia-board-title{margin:0;font-size:15px;font-weight:700;color:#0f2a44;letter-spacing:-.01em}
+.ia-intro{font-size:12.5px;color:#5b7083;margin:3px 0 0;max-width:74ch;line-height:1.5}
+.ia-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#eef5fc;color:#1d5e8a;border:1px solid #d3e4f4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ia-live-pill[data-state=all]{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.ia-live-pill[data-state=partial]{background:#fef8ee;color:#9a5b13;border-color:#fde2b8}
+.ia-live-pill[data-state=none]{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.ia-live-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .ia-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:0 0 16px}
 .ia-board > .ia-card{grid-column:span 3}
 .ia-board > .ia-card:nth-child(n+5){grid-column:span 2}
-.ia-card{min-width:0;border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);background:var(--ms-card-bg,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03),0 8px 24px -14px rgba(15,42,68,.08);overflow:hidden;display:flex;flex-direction:column}
+.ia-card{min-width:0;border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);background:var(--ms-card-bg,#fff);box-shadow:0 1px 2px rgba(15,42,68,.03),0 8px 24px -14px rgba(15,42,68,.08);overflow:hidden;display:flex;flex-direction:column;transition:border-color 160ms ease,box-shadow 160ms ease}
+.ia-card:hover{border-color:#c5d4e4;box-shadow:0 2px 6px rgba(15,42,68,.06),0 10px 26px -14px rgba(15,42,68,.12)}
 .ia-single{margin:0 0 20px}
 .ia-page-host[data-insight-page="diagnostics"],.ia-page-host[data-insight-page="areas"],.ia-page-host[data-insight-page="products"],.ia-page-host[data-insight-page="planning"]{order:999}
 .ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="areas"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
-
 /* Standardized Full-Bleed MedShield Dark-Navy Card Header Bar */
-.ia-head{background:var(--ms-navy,#0f2a44);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-.ia-head-main{flex:1 1 13rem;min-width:0;display:grid;gap:2px}
+.ia-head{background:var(--ms-navy,#0f2a44);color:#fff;padding:12px 18px 13px;display:grid;gap:5px}
+.ia-head-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .ia-step{font-size:10.5px;font-weight:600;letter-spacing:.07em;color:#a9c2d9;text-transform:uppercase}
 .ia-q{margin:0;font-size:14.5px;font-weight:700;line-height:1.3;color:#fff;letter-spacing:-.01em}
 .ia-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto}
-.ia-badge{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eef5fc;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ia-badge{font-size:10.5px;font-weight:600;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eef5fc;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ia-badge-retro{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.38);color:#fde68a}
 .ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:5.5px;height:5.5px;border-radius:50%;background:rgba(255,255,255,.28)}.ia-dots i.on{background:#6ee7b7}
 
 /* Card Body — Airy 2026 Bento Rhythm */
@@ -100,8 +111,10 @@ const CSS = `
 .ia-decision[data-light=amber]{background:#fffbeb;border-left-color:#d97706}.ia-decision[data-light=red]{background:#fef2f2;border-left-color:#dc2626}
 .ia-light{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:5px;background:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15)}.ia-light[data-light=amber]{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.16)}.ia-light[data-light=red]{background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.16)}
 .ia-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px 16px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #edf2f7}
-.ia-stat{min-width:0}.ia-stat+.ia-stat{border-left:1px solid #e2e8f0;padding-left:14px}
-.ia-stat strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:#0f2a44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ia-stat{min-width:0;display:flex;flex-direction:column;justify-content:flex-start}.ia-stat+.ia-stat{border-left:1px solid #e2e8f0;padding-left:14px}
+.ia-stat strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:#0f2a44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;text-wrap:balance}
+.ia-stat strong.ia-stat-md{font-size:17px;line-height:1.25;letter-spacing:-.015em}
+.ia-stat strong.ia-stat-compact{font-size:14px;line-height:1.35;letter-spacing:-.01em}
 .ia-stat span{display:block;font-size:11px;color:#5b7083;line-height:1.35;margin-top:3px}
 .ia-copy{display:grid;gap:5px}
 .ia-answer{margin:0;font-size:12.5px;line-height:1.5;color:#334e68;font-weight:500}
@@ -109,6 +122,7 @@ const CSS = `
 .ia-meaning b{color:#0f2a44;font-weight:600}
 .ia-read{margin:0;font-size:12px;line-height:1.45;color:#475569;background:#f8fafc;border:1px solid #e6edf4;border-radius:8px;padding:8px 11px}
 .ia-read b{color:#0f2a44;font-weight:600}
+.ia-meta-group{margin-top:auto;padding-top:8px;border-top:1px solid #f1f5f9;display:grid;gap:6px}
 .ia-scope{font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:3px 8px}
 .ia-scope span+span:before{content:'·';margin-right:8px;color:#cbd5e1}
 .ia-caveats{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
@@ -192,12 +206,16 @@ const CSS = `
 
 /* Footer & Progressive Disclosure */
 .ia-model-bar{padding:9px 18px 0;background:#f8fafc;border-top:1px solid #edf2f7}
-.ia-model summary{cursor:pointer;font-size:11.5px;font-weight:600;color:#475569}
-.ia-model summary:hover{color:#0f2a44}
+.ia-model summary,.ia-foot summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:600;color:#475569;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ia-model summary::-webkit-details-marker,.ia-foot summary::-webkit-details-marker{display:none}
+.ia-model summary::before,.ia-foot summary::before{content:'▸';display:inline-block;font-size:10.5px;color:#64748b;transition:transform 140ms ease}
+.ia-model[open]>summary::before,.ia-foot details[open]>summary::before{transform:rotate(90deg);color:#0f2a44}
+.ia-model summary:hover,.ia-foot summary:hover{color:#0f2a44}
+.ia-model-pill{font-size:11px;font-weight:500;color:#334155;background:#fff;border:1px solid #dce4ee;border-radius:999px;padding:1.5px 8px;line-height:1.35}
 .ia-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:9px 18px 11px;background:#f8fafc;margin-top:auto}
-.ia-foot details{flex:1 1 10rem;min-width:0;max-width:100%}.ia-foot summary{cursor:pointer;font-size:11.5px;font-weight:600;color:#475569}
-.ia-foot summary:hover{color:#0f2a44}
-.ia-foot table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}.ia-foot th,.ia-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #edf2f7;vertical-align:top;overflow-wrap:anywhere}
+.ia-foot details{flex:1 1 10rem;min-width:0;max-width:100%}
+.ia-foot details[open]{flex-basis:100%}
+.ia-foot table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin-top:8px}.ia-foot th,.ia-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #edf2f7;vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .ia-foot th{width:36%;color:#5b7083;font-weight:600}
 .ia-detail-notes{display:grid;gap:6px;margin-top:8px}
 .ia-model dl{margin:8px 0 4px;display:grid;gap:6px;background:#fff;border:1px solid #e2e9f1;border-radius:8px;padding:10px 12px}
@@ -206,7 +224,11 @@ const CSS = `
 .ia-btn{border:1px solid #cbd5e1;background:#fff;color:#0f2a44;border-radius:999px;padding:5px 12px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
 .ia-btn:hover{background:var(--ms-navy,#0f2a44);border-color:var(--ms-navy,#0f2a44);color:#fff}
 .ia-card :is(button,summary):focus-visible{outline:2px solid #1b6599;outline-offset:2px}
-.ia-unavail .ia-body{color:#5b7083;font-size:13px}
+.ia-unavail{border-color:#dce4ee}
+.ia-unavail .ia-head{background:#233b54}
+.ia-unavail .ia-body{color:#5b7083;font-size:13px;background:#fafbfd}
+.ia-unavail-msg{margin:0;display:flex;align-items:center;gap:10px;color:#475569;line-height:1.45}
+.ia-unavail-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#94a3b8}
 .ia-status{font-size:13px;color:#5b7083;margin:8px 0}
 
 /* Responsive Breakpoints (1440px / 1024px / 390px — zero horizontal overflow) */
@@ -227,6 +249,8 @@ const CSS = `
   .ia-matrix-summary,.ia-quad-legend{grid-template-columns:minmax(0,1fr)}
   .ia-head{padding:11px 14px}.ia-body{padding:13px 14px;gap:10px}.ia-foot{padding:9px 14px}
   .ia-stat strong,.ia-lead-metric strong,.ia-kpi-val{font-size:20px}
+  .ia-stat strong.ia-stat-md{font-size:16px}
+  .ia-stat strong.ia-stat-compact{font-size:13.5px}
   .ia-stat+.ia-stat,.ia-lead-metric+.ia-lead-metric{border-left:0;padding-left:0}
   .ia-stats,.ia-lead-metrics{grid-template-columns:minmax(0,1fr);gap:8px}
 }
@@ -578,7 +602,7 @@ function visualHtml(v: Visual | undefined, single = false): string {
 
 function modelDetailsHtml(m: ModelExplanation | undefined): string {
   if (!m) return ''
-  return `<details class="ia-model" data-insight-model><summary>How this answer was made ▸ ${esc(m.name)}</summary><dl>
+  return `<details class="ia-model" data-insight-model><summary><span>How this answer was made</span><span class="ia-model-pill">${esc(m.name)}</span></summary><dl>
     <dt>How it works</dt><dd>${esc(m.how)}</dd><dt>Why this method</dt><dd>${esc(m.why)}</dd><dt>Evidence to defend it</dt><dd>${esc(m.defend)}</dd></dl></details>`
 }
 
@@ -617,18 +641,24 @@ export function decisionStripHtml(cards: InsightCard[]): string {
   const rank: Record<string, number> = {red: 0, amber: 1, green: 2}
   const top = cards.filter(c => c.status === 'ok' && c.decision).sort((a, b) => rank[a.decision!.light] - rank[b.decision!.light]).slice(0, 3)
   if (!top.length) return ''
-  return `<section class="ia-strip" data-insight-strip aria-label="Top decisions"><h3>Top 3 decisions now</h3><ol>${top.map(c =>
+  return `<section class="ia-strip" data-insight-strip aria-label="Top decisions"><div class="ia-strip-head"><h3>Top 3 decisions now</h3><span class="ia-strip-sub">Prioritized by urgency</span></div><ol>${top.map(c =>
     `<li data-light="${esc(c.decision!.light)}"><div class="ia-strip-body"><span class="ia-light" data-light="${esc(c.decision!.light)}" aria-hidden="true"></span><span class="ia-text"><span class="sr-only">${esc(LIGHT_WORD[c.decision!.light] ?? '')}: </span>${esc(c.decision!.text)}</span></div><button type="button" class="ia-btn" data-insight-goto="${esc(c.action.targetPage)}">${esc(c.action.label)} →</button></li>`).join('')}</ol></section>`
 }
 
+function statSizeClass(value: string): string {
+  if (value.length > 20) return ' class="ia-stat-compact"'
+  if (value.length > 12) return ' class="ia-stat-md"'
+  return ''
+}
+
 export function cardHtml(c: InsightCard, single = false): string {
-  const head = (extra: string) => `<header class="ia-head"><div class="ia-head-main"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><h3 class="ia-q">${esc(c.question)}</h3></div><div class="ia-tags">${extra}</div></header>`
+  const head = (extra: string) => `<header class="ia-head"><div class="ia-head-meta"><span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span><div class="ia-tags">${extra}</div></div><h3 class="ia-q">${esc(c.question)}</h3></header>`
   if (c.status !== 'ok') return `<article class="ia-card ia-unavail${single ? ' ia-single' : ''}" data-insight-card="${esc(c.id)}" data-insight-status="unavailable">
-    ${head('<span class="ia-badge">Unavailable</span>')}<div class="ia-body"><p role="status">${esc(UNAVAILABLE_TEXT)}</p></div>
+    ${head('<span class="ia-badge">Unavailable</span>')}<div class="ia-body"><p class="ia-unavail-msg" role="status"><span class="ia-unavail-dot" aria-hidden="true"></span><span>${esc(UNAVAILABLE_TEXT)}</span></p></div>
     <div class="ia-foot"><button type="button" class="ia-btn" data-insight-retry>Retry</button></div></article>`
   const dots = Math.max(0, Math.min(4, c.confidence?.dots ?? 0))
   const conf = `<span class="ia-badge" title="${esc(c.confidence?.phrase ?? '')}"><span class="ia-dots" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= dots ? 'on' : ''}"></i>`).join('')}</span> <span class="sr-only">Confidence ${dots} of 4:</span> ${esc(c.evidenceType)}</span>`
-  const retro = c.retrospective ? '<span class="ia-badge" data-insight-retro>Tested on past data</span>' : ''
+  const retro = c.retrospective ? '<span class="ia-badge ia-badge-retro" data-insight-retro>Tested on past data</span>' : ''
   const tags = `<span class="sr-only" data-insight-evidence>${esc(c.evidenceType)}</span>${retro}${conf}`
   const scope = c.scope ? `<div class="ia-scope" data-insight-scope><span>${esc(c.scope.period)}</span><span>${esc(c.scope.population)}</span>${c.scope.denominator ? `<span>${esc(c.scope.denominator)}</span>` : ''}</div>` : ''
   const isSingleForecastMatrix = single && c.visual?.kind === 'miss-matrix'
@@ -639,8 +669,9 @@ export function cardHtml(c: InsightCard, single = false): string {
           ${(c.stats ?? []).slice(0, 2).map(s => `<div class="ia-matrix-tile"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}
           ${decisionHtml(c.decision)}
         </div>`
-      : `<div class="ia-stats">${(c.stats ?? []).map(s => `<div class="ia-stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}</div>`
+      : `<div class="ia-stats">${(c.stats ?? []).map(s => `<div class="ia-stat"><strong${statSizeClass(s.value)}>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}</div>`
   const caveats = c.caveats.length ? `<ul class="ia-caveats" data-insight-caveats>${c.caveats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
+  const metaGroup = scope || caveats ? `<div class="ia-meta-group">${scope}${caveats}</div>` : ''
   const details = (c.details ?? []).map(d => `<tr><th scope="row">${esc(d.label)}</th><td>${esc(d.value)}</td></tr>`).join('')
   const detailNotes = `<div class="ia-detail-notes">
     ${c.meaning ? `<p class="ia-meaning"><b>What it means:</b> ${esc(c.meaning)}</p>` : ''}
@@ -658,12 +689,11 @@ export function cardHtml(c: InsightCard, single = false): string {
       ${stats}
       ${visualHtml(c.visual, single)}
       ${c.answer ? `<p class="ia-answer">${esc(c.answer)}</p>` : ''}
-      ${scope}
-      ${caveats}
+      ${metaGroup}
     </div>
     ${c.model ? `<div class="ia-model-bar">${modelDetailsHtml(c.model)}</div>` : ''}
     <div class="ia-foot">
-      <details><summary>How to read &amp; Details ▸</summary>${detailNotes}<table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
+      <details><summary>How to read &amp; Details</summary>${detailNotes}<table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table></details>
       ${actionBtn}
     </div></article>`
 }
@@ -698,9 +728,15 @@ export function installInsightCards(root: HTMLElement): () => void {
   let disposed = false
 
   const render = (slot: Slot, cards: InsightCard[]) => {
-    slot.host.innerHTML = slot.single
-      ? cards.map(c => cardHtml(c, true)).join('')
-      : `${kpiStripHtml(cards)}${decisionStripHtml(cards)}<div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
+    if (slot.single) {
+      slot.host.innerHTML = cards.map(c => cardHtml(c, true)).join('')
+      return
+    }
+    const okCount = cards.filter(c => c.status === 'ok').length
+    const totalCount = cards.length
+    const liveState = okCount === 0 ? 'none' : okCount === totalCount ? 'all' : 'partial'
+    const liveBadge = totalCount ? `<span class="ia-live-pill" data-state="${liveState}"><i aria-hidden="true"></i>${okCount} of ${totalCount} answers live</span>` : ''
+    slot.host.innerHTML = `${kpiStripHtml(cards)}${decisionStripHtml(cards)}<div class="ia-board-head"><div><h3 class="ia-board-title">Business questions</h3><p class="ia-intro">Seven business questions answered from live sales data. Each card leads with the action, key numbers, and visual, with method details in the footer.</p></div>${liveBadge}</div><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
   }
   const failAll = (slot: Slot) => {
     const pages = slot.single ? [slot.page] : Object.keys(INSIGHT_PAGE_HOSTS)

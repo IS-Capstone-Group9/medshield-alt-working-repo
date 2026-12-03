@@ -134,7 +134,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
   switcher.innerHTML = `
     <span class="overview-layout-switch__label">Overview layout:</span>
     <div class="overview-layout-switch__group" role="group" aria-label="Switch Overview layout">
-      <button type="button" data-overview-layout="tabbed" aria-pressed="true">3-tab view</button>
+      <button type="button" data-overview-layout="tabbed" aria-pressed="true">Tabbed view</button>
       <button type="button" data-overview-layout="classic" aria-pressed="false">Classic view</button>
     </div>`
 
