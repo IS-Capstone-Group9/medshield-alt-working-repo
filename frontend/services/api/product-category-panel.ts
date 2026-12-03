@@ -29,7 +29,7 @@ export function buildProductCategoryNarrative(
 ): string {
   const top = categories[0]
   if (!top) return ''
-  const base = `${periodLabel}: ${mPeso(totalPhp)} itemized net sales. ${top.category} lead with ${pct(top.share_pct)}.`
+  const base = `${periodLabel}: ${mPeso(totalPhp)} recorded net sales. ${top.category} lead with ${pct(top.share_pct)}.`
   if (!scopeSummary || !scopeSummary.length) {
     return `${base} Medical vs. non-medical scope shares are shown in Sales by business category when available.`
   }
@@ -47,15 +47,41 @@ export function buildProductCategoryNarrative(
 }
 
 const TILE_PALETTE: ReadonlyArray<{bg: string; fg: string}> = [
-  {bg: '#0f2a44', fg: '#ffffff'},
-  {bg: '#1c4e75', fg: '#ffffff'},
-  {bg: '#0b7a8c', fg: '#ffffff'},
-  {bg: '#3a7ca5', fg: '#ffffff'},
-  {bg: '#bae6fd', fg: '#0f2a44'},
-  {bg: '#e2e8f0', fg: '#0f2a44'},
-  {bg: '#fef3c7', fg: '#78350f'},
-  {bg: '#f1f5f9', fg: '#0f2a44'},
+  {bg: '#0f2a44', fg: '#ffffff'}, // 1
+  {bg: '#163756', fg: '#ffffff'}, // 2
+  {bg: '#1d4468', fg: '#ffffff'}, // 3
+  {bg: '#24527a', fg: '#ffffff'}, // 4
+  {bg: '#2b5f8c', fg: '#ffffff'}, // 5
+  {bg: '#336c9c', fg: '#ffffff'}, // 6
+  {bg: '#3d79aa', fg: '#ffffff'}, // 7
+  {bg: '#4985b5', fg: '#ffffff'}, // 8
+  {bg: '#5691bf', fg: '#ffffff'}, // 9
+  {bg: '#659dc8', fg: '#ffffff'}, // 10
+  {bg: '#1f4959', fg: '#ffffff'}, // 11
+  {bg: '#2a5a6c', fg: '#ffffff'}, // 12
+  {bg: '#366b7f', fg: '#ffffff'}, // 13
+  {bg: '#447c91', fg: '#ffffff'}, // 14
+  {bg: '#548da2', fg: '#ffffff'}, // 15
+  {bg: '#334155', fg: '#ffffff'}, // 16
+  {bg: '#415064', fg: '#ffffff'}, // 17
+  {bg: '#4f5f74', fg: '#ffffff'}, // 18
+  {bg: '#5e6f84', fg: '#ffffff'}, // 19
+  {bg: '#6e7f94', fg: '#ffffff'}, // 20
+  {bg: '#c7d9ea', fg: '#0f2a44'}, // 21
+  {bg: '#d2e2f0', fg: '#0f2a44'}, // 22
+  {bg: '#ddeaf5', fg: '#0f2a44'}, // 23
+  {bg: '#d7e5eb', fg: '#0f2a44'}, // 24
+  {bg: '#e2edf2', fg: '#0f2a44'}, // 25
+  {bg: '#e5ebf2', fg: '#0f2a44'}, // 26
+  {bg: '#edf2f7', fg: '#0f2a44'}, // 27
+  {bg: '#f4f7fa', fg: '#0f2a44'}, // 28
 ]
+
+function tileTone(index: number): {bg: string; fg: string} {
+  if (index < TILE_PALETTE.length) return TILE_PALETTE[index]
+  const lightness = Math.min(97, 89 + (index - TILE_PALETTE.length) * 1.5)
+  return {bg: `hsl(210 26% ${lightness.toFixed(1)}%)`, fg: '#0f2a44'}
+}
 
 function categoryIcon(name: string): string {
   const n = name.toLowerCase()
@@ -99,10 +125,10 @@ const STYLE = `.pc-panel{min-width:0}.pc-panel .pc-controls{display:flex;gap:12p
   .pc-tile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .pc-tile-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.16);flex-shrink:0}
   .pc-tile.is-light .pc-tile-icon{background:rgba(15,42,68,.08)}
-  .pc-tile-name{font-size:14px;font-weight:700;line-height:1.25}
+  .pc-tile-name{font-size:14.5px;font-weight:700;line-height:1.3}
   .pc-tile-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .pc-tile-pct{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .pc-tile-amt{font-size:12.5px;font-weight:600;opacity:.9;font-variant-numeric:tabular-nums}
+  .pc-tile-pct{font-size:21px;font-weight:800;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+  .pc-tile-amt{font-size:13.5px;font-weight:600;opacity:1;font-variant-numeric:tabular-nums}
   .pc-drill{margin-top:14px;border:1px solid var(--border,#d5dee9);border-radius:10px;background:#f8fafc;padding:14px 16px}
   .pc-drill-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .pc-drill-head h3{margin:0;font-size:14px;font-weight:700;color:#0f2a44;display:inline-flex;align-items:center;gap:8px}
@@ -173,7 +199,7 @@ export function installProductCategoryPanel(root: HTMLElement) {
   }
   const render = () => {
     const c = current(); if (!c) return
-    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Itemized net sales (${mPeso(c.total)}) · Click any tile to view subcategories`
+    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Recorded net sales (${mPeso(c.total)}) · Click any tile to view subcategories`
     const count = c.categories.length
     const active = c.categories.find(k => k.category === selectedCategory) ?? c.categories[0]
     selectedCategory = active?.category ?? ''
@@ -183,7 +209,7 @@ export function installProductCategoryPanel(root: HTMLElement) {
       return 'pc-span-sm'
     }
     q('pcList').innerHTML = c.categories.map((k, i) => {
-      const tone = TILE_PALETTE[i % TILE_PALETTE.length]
+      const tone = tileTone(i)
       const isLight = tone.fg !== '#ffffff'
       const pressed = k.category === selectedCategory
       return `<li class="${spanClass(i)}"><button type="button" class="pc-tile${isLight ? ' is-light' : ''}" data-pc-cat="${esc(k.category)}" aria-pressed="${pressed}" style="background:${tone.bg};color:${tone.fg}">

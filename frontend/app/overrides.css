@@ -10323,6 +10323,332 @@ html[data-theme="dark"] #page-settings .ms-settings-gov-cell {
   display: block !important;
 }
 
+/* Overview -> Business Answers: System-themed zero-dropdown 4-band Bento */
+.ia-bento-board {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+}
+.ia-bento-card {
+  background: #ffffff;
+  border: 1px solid var(--ms-card-border, #d5dee9);
+  border-radius: var(--ms-card-radius, 12px);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(15 42 68 / 5%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ia-bento-head {
+  background: var(--ms-navy, #0f2a44);
+  color: #ffffff;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ia-bento-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.ia-bento-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ia-bento-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.ia-bento-sub {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: #eef5fb;
+  line-height: 1.45;
+}
+.ia-bento-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  white-space: nowrap;
+}
+.ia-bento-badge.is-amber {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fef3c7;
+}
+.ia-bento-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.medshield-root .content .ia-bento-head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto !important;
+  min-height: 34px !important;
+  padding: 6px 13px !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 7px !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.medshield-root .content .ia-bento-head-btn:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+.ia-bento-seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px;
+  border-radius: 7px;
+  gap: 3px;
+}
+.medshield-root .content .ia-bento-seg button {
+  height: auto !important;
+  min-height: 30px !important;
+  padding: 5px 11px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: #eef5fb !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.medshield-root .content .ia-bento-seg button[aria-pressed="true"] {
+  background: #ffffff !important;
+  color: var(--ms-navy, #0f2a44) !important;
+  font-weight: 700;
+}
+.ia-bento-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+.ia-bento-center { justify-content: center; }
+.ia-bento-snap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 1px minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+.ia-bento-vdiv { background: #e2e8f0; width: 1px; height: 100%; }
+.ia-bento-inline-kpis {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.ia-bento-big {
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 800;
+  color: #0f2a44;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.ia-bento-delta {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6f4ea;
+  color: #16543b;
+  vertical-align: middle;
+}
+.ia-bento-muted { font-size: 13px; color: #334155; margin-top: 4px; line-height: 1.4; }
+.ia-bento-geo { display: flex; align-items: center; gap: 16px; }
+.ia-bento-geo-meta h4 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #0f2a44; line-height: 1.35; }
+.ia-bento-geo-meta p { margin: 0 0 10px; font-size: 13px; color: #334155; }
+.medshield-root .content .ia-bento-outline-btn {
+  height: auto !important;
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f2a44 !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 7px !important;
+  cursor: pointer;
+}
+.ia-bento-row-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; }
+.ia-bento-row-even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ia-bento-foot-bar {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 11px 20px;
+  font-size: 13px;
+  color: #334155;
+}
+.ia-bento-faceoff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.ia-bento-fo {
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  background: #f4f7fa;
+  border: 1px solid #cbd5e1;
+}
+.ia-bento-fo.is-muted { background: #fafbfc; border-color: #e2e8f0; }
+.ia-bento-fo strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f2a44;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ia-bento-fo.is-muted strong { color: #475569; }
+.ia-bento-fo span { display: block; font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.4; }
+.ia-bento-vs { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+.ia-bento-ratio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ia-bento-ratio strong { font-size: 26px; font-weight: 800; color: #0f2a44; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.ia-bento-ratio span { font-size: 13px; color: #334155; line-height: 1.45; }
+.ia-bento-plan-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.ia-bento-plan-col { padding: 18px 20px; }
+.ia-bento-plan-col + .ia-bento-plan-col { border-left: 1px solid #e2e8f0; }
+.ia-bento-plan-col dt { font-size: 13px; font-weight: 600; color: #334155; }
+.ia-bento-plan-col dd { margin: 4px 0 0; font-size: 27px; font-weight: 800; color: #0f2a44; font-variant-numeric: tabular-nums; }
+.ia-bento-plan-col small { display: block; font-size: 13px; color: #475569; margin-top: 4px; line-height: 1.4; }
+.ia-layer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ia-layer-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #d5dee9;
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.ia-layer-pill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #0f2a44;
+  color: #ffffff;
+}
+.ia-layer-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f2a44;
+}
+.ia-bento-answer {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #f4f7fa;
+  border-left: 3px solid #0f2a44;
+  font-size: 13.5px;
+  color: #1e293b;
+  line-height: 1.45;
+}
+.ia-bento-answer strong {
+  color: #0f2a44;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+.ia-bento-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ia-bento-dx-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: center;
+}
+.ia-bento-dx-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ia-bento-dx-tile {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ia-bento-dx-tile strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f2a44;
+  font-variant-numeric: tabular-nums;
+}
+.ia-bento-dx-tile span {
+  display: block;
+  font-size: 12.5px;
+  color: #334155;
+  margin-top: 2px;
+}
+@media (max-width: 1120px) {
+  .ia-bento-row-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 920px) {
+  .ia-bento-snap, .ia-bento-row-2, .ia-bento-row-even, .ia-bento-plan-cols, .ia-bento-dx-split { grid-template-columns: minmax(0, 1fr); }
+  .ia-bento-vdiv { display: none; }
+  .ia-bento-plan-col + .ia-bento-plan-col { border-left: 0; border-top: 1px solid #e2e8f0; }
+}
+
 html[data-theme="dark"] .ia-kpi-tile,
 html[data-theme="dark"] .ia-strip,
 html[data-theme="dark"] .ia-card,

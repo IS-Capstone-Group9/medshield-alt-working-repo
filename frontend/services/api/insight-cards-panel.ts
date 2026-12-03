@@ -993,6 +993,200 @@ function ensureStyle() {
 
 type Slot = {page: string; host: HTMLElement; target: () => HTMLElement | null; single: boolean; controller: AbortController | null; loadedKey: string | null}
 
+function bentoUnavailableHtml(question: string, badge: string): string {
+  return `<article class="ia-bento-card ia-unavail" data-insight-status="unavailable">
+    <header class="ia-bento-head"><div class="ia-bento-head-left"><div class="ia-bento-title-row"><h3>${esc(question)}</h3><span class="ia-bento-badge">${esc(badge)}</span></div></div><button type="button" class="ia-bento-head-btn" data-insight-retry>Retry</button></header>
+    <div class="ia-bento-body"><p class="ia-unavail-msg" role="status"><span class="ia-unavail-dot" aria-hidden="true"></span><span>${esc(UNAVAILABLE_TEXT)}</span></p></div>
+  </article>`
+}
+
+function cleanActionText(text: string | undefined): string {
+  if (!text) return ''
+  return text.replace(/\s*\(lead time and shelf life came from the client[^)]*\)/gi, '').replace(/\bwith the client\b/gi, '').replace(/\s{2,}/g, ' ').trim()
+}
+
+function layerBarHtml(badge: string, label: string): string {
+  return `<div class="ia-layer-bar"><span class="ia-layer-pill">${esc(badge)}</span><span class="ia-layer-title">${esc(label)}</span></div>`
+}
+
+function answerBoxHtml(text: string | undefined): string {
+  const clean = cleanActionText(text)
+  return clean ? `<p class="ia-bento-answer"><strong>Answer:</strong> ${esc(clean)}</p>` : ''
+}
+
+export function bentoBoardHtml(cards: InsightCard[]): string {
+  const by = (page: string) => cards.find(c => c.page === page)
+  const ov = by('overview'), dx = by('diagnostics'), ar = by('areas'), pr = by('products'), fc = by('forecast'), se = by('seasonal'), pl = by('planning')
+
+  // LAYER 1 — DESCRIPTIVE · What happened (3 cards)
+  const salesDelta = dx?.status === 'ok' ? dx.stats?.[0]?.value : ''
+  const marDelta = dx?.status === 'ok' ? dx.stats?.[1]?.value : ''
+  const ovCard = ov?.status === 'ok'
+    ? `<article class="ia-bento-card" data-insight-card="${esc(ov.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(ov.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="overview">${esc(ov.action.label || 'Executive Summary')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(ov.decision?.text)}
+        <div class="ia-bento-inline-kpis">
+          <div><div class="ia-bento-big">${esc(ov.stats?.[0]?.value ?? '—')}${salesDelta ? `<span class="ia-bento-delta">${esc(salesDelta)}</span>` : ''}</div><div class="ia-bento-muted">${esc(ov.stats?.[0]?.label ?? 'Net sales')}</div></div>
+          <div><div class="ia-bento-big">${esc(ov.stats?.[1]?.value ?? '—')}${marDelta ? `<span class="ia-bento-delta">${esc(marDelta)}</span>` : ''}</div><div class="ia-bento-muted">${esc(ov.stats?.[1]?.label ?? 'Gross margin')}</div></div>
+        </div>
+        ${visualHtml(ov.visual)}
+      </div>
+    </article>`
+    : bentoUnavailableHtml('How is the business doing overall?', 'Descriptive')
+
+  let arCard = ''
+  if (ar?.status === 'ok') {
+    const arShareMatch = /(\d+(?:\.\d+)?)%/.exec(ar.stats?.[1]?.label ?? ar.stats?.[0]?.value ?? '')
+    const arSharePct = arShareMatch ? Math.max(0, Math.min(100, Number(arShareMatch[1]))) : 0
+    const arDash = ((arSharePct / 100) * 276.46).toFixed(1)
+    const arName = ar.stats?.[1]?.value ?? 'Top area'
+    arCard = `<article class="ia-bento-card" data-insight-card="${esc(ar.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(ar.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="areas">${esc(ar.action.label || 'Sales by Area')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(ar.decision?.text)}
+        <div class="ia-bento-geo">
+          <svg viewBox="0 0 110 110" width="96" height="96" role="img" aria-label="${esc(`${arSharePct}% in ${arName}`)}">
+            <circle cx="55" cy="55" r="44" fill="none" stroke="#e2e8f0" stroke-width="10" />
+            <circle cx="55" cy="55" r="44" fill="none" stroke="#0f2a44" stroke-width="10" stroke-dasharray="${arDash} 277" stroke-linecap="round" transform="rotate(-90 55 55)" />
+            <text x="55" y="53" text-anchor="middle" fill="#0f2a44" font-size="18" font-weight="800">${arSharePct ? `${arSharePct.toFixed(1)}%` : '—'}</text>
+            <text x="55" y="68" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">${esc(arName.toUpperCase().slice(0, 12))}</text>
+          </svg>
+          <div class="ia-bento-geo-meta">
+            <div class="ia-bento-big">${esc(ar.stats?.[0]?.value ?? '—')}</div>
+            <div class="ia-bento-muted">${esc(ar.stats?.[0]?.label ?? 'Province assigned')}</div>
+            <div class="ia-bento-muted" style="margin-top:6px;"><strong>${esc(arName)}</strong> · ${esc(ar.stats?.[1]?.label ?? '')}</div>
+          </div>
+        </div>
+      </div>
+    </article>`
+  } else {
+    arCard = bentoUnavailableHtml('Where are sales coming from?', 'Descriptive')
+  }
+
+  const seCard = se?.status === 'ok'
+    ? `<article class="ia-bento-card" data-insight-card="${esc(se.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(se.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="seasonal">${esc(se.action.label || 'Seasonal & Health')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(se.decision?.text)}
+        ${visualHtml(se.visual)}
+        <div class="ia-bento-ratio">
+          <strong>${esc(se.stats?.[1]?.value ?? '—')}</strong>
+          <span>${esc(se.stats?.[1]?.label ?? 'Peak-month routine sales vs. other months')} · Guides readiness only.</span>
+        </div>
+      </div>
+    </article>`
+    : bentoUnavailableHtml('Is there a seasonal or health surge to prepare for?', 'Descriptive')
+
+  // LAYER 2 — DIAGNOSTIC · Why it happened (1 full-width card)
+  const dxCard = dx?.status === 'ok'
+    ? `<article class="ia-bento-card" data-insight-card="${esc(dx.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(dx.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="diagnostics">${esc(dx.action.label || 'Sales Analysis')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(dx.decision?.text)}
+        <div class="ia-bento-dx-split">
+          <div class="ia-bento-dx-chart">${visualHtml(dx.visual)}</div>
+          <div class="ia-bento-dx-stats">
+            ${(dx.stats ?? []).map(s => `<div class="ia-bento-dx-tile"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </article>`
+    : bentoUnavailableHtml('Why did sales and margin change?', 'Diagnostic')
+
+  // LAYER 3 — PREDICTIVE · What will happen (2 cards)
+  const prCard = pr?.status === 'ok'
+    ? `<article class="ia-bento-card" data-insight-card="${esc(pr.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(pr.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="products">${esc(pr.action.label || 'Product Sales')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(pr.decision?.text)}
+        <div class="ia-bento-faceoff">
+          <div class="ia-bento-fo"><strong>${esc((pr.stats?.[0]?.value ?? '—').split(' ')[0])}</strong><span>${esc(pr.stats?.[0]?.value ?? '')}<br/>${esc(pr.stats?.[0]?.label ?? 'Watchlist')}</span></div>
+          <span class="ia-bento-vs">vs</span>
+          <div class="ia-bento-fo is-muted"><strong>${esc((pr.stats?.[1]?.value ?? '—').split(' ')[0])}</strong><span>${esc(pr.stats?.[1]?.value ?? '')}<br/>${esc(pr.stats?.[1]?.label ?? 'Simple rule')}</span></div>
+        </div>
+      </div>
+    </article>`
+    : bentoUnavailableHtml('Which products should we watch for the target month?', 'Predictive')
+
+  const fcCard = fc?.status === 'ok'
+    ? `<article class="ia-bento-card" data-insight-card="${esc(fc.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(fc.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="forecast">${esc(fc.action.label || 'Sales Forecasts')} →</button>
+      </header>
+      <div class="ia-bento-body">
+        ${answerBoxHtml(fc.decision?.text)}
+        <div class="ia-bento-inline-kpis">
+          <div><div class="ia-bento-big">${esc(fc.stats?.[0]?.value ?? '—')}</div><div class="ia-bento-muted">${esc(fc.stats?.[0]?.label ?? 'Routine deliveries')}</div></div>
+          <div><div class="ia-bento-big">${esc(fc.stats?.[1]?.value ?? '—')}</div><div class="ia-bento-muted">${esc(fc.stats?.[1]?.label ?? 'Routine sales range')}</div></div>
+        </div>
+        ${visualHtml(fc.visual)}
+      </div>
+    </article>`
+    : bentoUnavailableHtml('What workload and sales should we expect for the target quarter?', 'Predictive')
+
+  // LAYER 4 — PRESCRIPTIVE · What to do (1 full-width interactive card)
+  let plCard = ''
+  if (pl?.status === 'ok' && pl.visual?.kind === 'lead-time-compare') {
+    const v = pl.visual
+    const active = v.rows.find(r => r.days === v.defaultDays) ?? v.rows[0]
+    const btns = v.rows.map(r => {
+      const on = r.days === active.days
+      return `<button type="button" data-lead-btn="${r.days}" data-stock="${esc(fmtPeso(r.stockPhp))}" data-covered="${r.coveredPct.toFixed(1)}%" data-full="${r.fullyCoveredPct.toFixed(1)}" aria-pressed="${on ? 'true' : 'false'}">${r.days}d</button>`
+    }).join('')
+    plCard = `<article class="ia-bento-card" data-insight-card="${esc(pl.id)}" data-insight-status="ok" data-lead-compare>
+      <header class="ia-bento-head">
+        <h3>${esc(pl.question)}</h3>
+        <div class="ia-bento-head-actions">
+          <div class="ia-bento-seg" role="group" aria-label="Supplier delivery lead time">${btns}</div>
+          <button type="button" class="ia-bento-head-btn" data-insight-goto="planning">${esc(pl.action.label || 'Inventory Planning')} →</button>
+        </div>
+      </header>
+      <div class="ia-bento-body" style="padding-bottom:0;">
+        ${answerBoxHtml(pl.decision?.text)}
+      </div>
+      <dl class="ia-bento-plan-cols">
+        <div class="ia-bento-plan-col"><dt>Target stock (sales value)</dt><dd data-lead-stock>${esc(fmtPeso(active.stockPhp))}</dd><small>Draft target · Not a purchase order</small></div>
+        <div class="ia-bento-plan-col"><dt>Demand covered (replay)</dt><dd data-lead-covered>${active.coveredPct.toFixed(1)}%</dd><small>Historical demand covered</small></div>
+        <div class="ia-bento-plan-col"><dt>Months fully covered</dt><dd data-lead-full>${active.fullyCoveredPct.toFixed(1)}%</dd><small>Target ${Math.round(v.targetPct)}% · Confirm ordering cost before PO</small></div>
+      </dl>
+    </article>`
+  } else if (pl?.status === 'ok') {
+    plCard = `<article class="ia-bento-card" data-insight-card="${esc(pl.id)}" data-insight-status="ok">
+      <header class="ia-bento-head">
+        <h3>${esc(pl.question)}</h3>
+        <button type="button" class="ia-bento-head-btn" data-insight-goto="planning">${esc(pl.action.label || 'Inventory Planning')} →</button>
+      </header>
+      <div class="ia-bento-body">${answerBoxHtml(pl.decision?.text)}<div class="ia-bento-inline-kpis">${(pl.stats ?? []).map(s => `<div><div class="ia-bento-big">${esc(s.value)}</div><div class="ia-bento-muted">${esc(s.label)}</div></div>`).join('')}</div></div>
+    </article>`
+  } else {
+    plCard = bentoUnavailableHtml('What stock level should we plan for?', 'Prescriptive')
+  }
+
+  return `<div class="ia-bento-board">
+    <section class="ia-layer-group" aria-label="Descriptive: What happened">${layerBarHtml('Descriptive', 'What happened')}<div class="ia-bento-row-3">${ovCard}${arCard}${seCard}</div></section>
+    <section class="ia-layer-group" aria-label="Diagnostic: Why it happened">${layerBarHtml('Diagnostic', 'Why it happened')}${dxCard}</section>
+    <section class="ia-layer-group" aria-label="Predictive: What will happen">${layerBarHtml('Predictive', 'What will happen')}<div class="ia-bento-row-even">${prCard}${fcCard}</div></section>
+    <section class="ia-layer-group" aria-label="Prescriptive: What to do">${layerBarHtml('Prescriptive', 'What to do')}${plCard}</section>
+  </div>`
+}
+
 export function installInsightCards(root: HTMLElement): () => void {
   ensureStyle()
   const slots: Slot[] = []
@@ -1003,11 +1197,7 @@ export function installInsightCards(root: HTMLElement): () => void {
       slot.host.innerHTML = cards.map(c => cardHtml(c, true)).join('')
       return
     }
-    const okCount = cards.filter(c => c.status === 'ok').length
-    const totalCount = cards.length
-    const liveState = okCount === 0 ? 'none' : okCount === totalCount ? 'all' : 'partial'
-    const liveBadge = totalCount ? `<span class="ia-live-pill" data-state="${liveState}"><i aria-hidden="true"></i>${okCount} of ${totalCount} answers live</span>` : ''
-    slot.host.innerHTML = `${kpiStripHtml(cards)}${decisionStripHtml(cards)}<div class="ia-board-head"><div><h3 class="ia-board-title">Business questions</h3><p class="ia-intro">Seven business questions answered from live sales data. Each card leads with the action, key numbers, and visual, with method details in the footer.</p></div>${liveBadge}</div><div class="ia-board">${cards.map(c => cardHtml(c)).join('')}</div>`
+    slot.host.innerHTML = bentoBoardHtml(cards)
   }
   const failAll = (slot: Slot) => {
     const pages = slot.single ? [slot.page] : Object.keys(INSIGHT_PAGE_HOSTS)
