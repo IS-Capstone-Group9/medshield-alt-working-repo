@@ -752,7 +752,10 @@ export function installInsightCards(root: HTMLElement): () => void {
     slot.host.setAttribute('aria-busy', 'true')
     if (!slot.host.querySelector('.ia-card')) slot.host.innerHTML = '<p class="ia-status" role="status">Loading business answers…</p>'
     try {
-      const data = await getJson<InsightResponse>(url, {signal: controller.signal})
+      const data = await getJson<InsightResponse>(url, {
+        signal: controller.signal,
+        timeoutMs: slot.single ? undefined : 60_000,
+      })
       if (disposed || controller.signal.aborted) return
       render(slot, data.cards ?? [])
     } catch {

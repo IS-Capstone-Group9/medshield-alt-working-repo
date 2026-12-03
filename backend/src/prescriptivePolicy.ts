@@ -1,4 +1,5 @@
 import {executeDatabricksStatement} from './databricks'
+import {cachedRead} from './readCache'
 import {readOriginalItemizedRelease, originalItemizedFactSql} from './originalItemizedSource'
 import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
 import {
@@ -274,7 +275,7 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
   }
 }
 
-export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLeadDays, execute = executeDatabricksStatement) {
+export async function readPrescriptivePolicyInputs(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute)
   const [saved, history, sales] = await Promise.all([
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table}`, {rowLimit: 2}),
@@ -282,6 +283,16 @@ export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLe
     execute(policySalesSql(release), {rowLimit: 50000}),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
-  return {...buildPrescriptivePolicy(parseFamilyMapping(String(saved.rows[0].payload_json)), sales.rows, leadDays),
-    source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version}}
+  return {
+    mapping: parseFamilyMapping(String(saved.rows[0].payload_json)),
+    rows: sales.rows,
+    source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version},
+  }
+}
+
+export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLeadDays, execute = executeDatabricksStatement) {
+  const inputs = execute === executeDatabricksStatement
+    ? await cachedRead('prescriptive-policy-inputs', () => readPrescriptivePolicyInputs(execute))
+    : await readPrescriptivePolicyInputs(execute)
+  return {...buildPrescriptivePolicy(inputs.mapping, inputs.rows, leadDays), source: inputs.source}
 }
