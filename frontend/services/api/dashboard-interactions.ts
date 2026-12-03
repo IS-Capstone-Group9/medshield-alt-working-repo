@@ -91,6 +91,7 @@ export async function refreshForecastValidation(): Promise<boolean> {
         if (evidence) {
           if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
           apply(evidence)
+          void refreshForecastGapDrivers()
           return true
         }
         publicationNote = release.reason || 'No published model release.'
@@ -104,12 +105,44 @@ export async function refreshForecastValidation(): Promise<boolean> {
     if (publicationNote && data && typeof data === 'object') (data as any).limitations = [...((data as any).limitations || []), publicationNote]
     if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
     apply(data)
+    void refreshForecastGapDrivers()
     return true
   } catch {
     if (request === forecastRequest && (window as any).setForecastValidationData === apply) apply(null, 'Forecast evidence unavailable from Databricks Gold for the selected scope; no example forecasts were substituted.')
     return false
   } finally {
     finishDashboardRequest('forecast', controller)
+  }
+}
+
+let gapDriversRequest = 0
+
+export async function refreshForecastGapDrivers(): Promise<boolean> {
+  if (!document.getElementById('forecastGapDriversCard')) return false
+  const request = ++gapDriversRequest
+  const controller = beginDashboardRequest('gap-drivers')
+  const apply = (window as any).setForecastGapDriversData
+  if (typeof apply !== 'function') { finishDashboardRequest('gap-drivers', controller); return false }
+  const value = (id: string) => (document.getElementById(id) as HTMLSelectElement | null)?.value ?? ''
+  const params = new URLSearchParams({
+    sector: value('forecastSector') || 'All',
+    product: value('forecastProduct'),
+    metric: value('forecastMetric') || 'revenue',
+    window: value('forecastHorizon') || '3',
+  })
+  try {
+    const data = await getJson(`/api/sales/forecast-gap-drivers?${params}`, { signal: controller.signal })
+    if (request !== gapDriversRequest || (window as any).setForecastGapDriversData !== apply) return false
+    apply(data)
+    return true
+  } catch {
+    if (controller.signal.aborted) return false
+    if (request === gapDriversRequest && (window as any).setForecastGapDriversData === apply) {
+      apply(null, 'Forecast gap drivers unavailable from Databricks Gold for the selected scope. No substitute values were used.')
+    }
+    return false
+  } finally {
+    finishDashboardRequest('gap-drivers', controller)
   }
 }
 
@@ -174,6 +207,9 @@ export function installCommonInteractions(root: HTMLElement, activeListeners: an
   const refreshForecast = () => { void refreshForecastValidation() }
   window.addEventListener('medshield:forecast-change', refreshForecast)
   activeListeners.push({ target: window, type: 'medshield:forecast-change', listener: refreshForecast })
+  const refreshGapWindow = () => { void refreshForecastGapDrivers() }
+  window.addEventListener('medshield:forecast-window-change', refreshGapWindow)
+  activeListeners.push({ target: window, type: 'medshield:forecast-window-change', listener: refreshGapWindow })
   installDashboardHelp(root, activeListeners)
 }
 
@@ -189,6 +225,7 @@ export function resetDashboardDeferredLoads() {
   ++heatmapRequest
   ++sectorRequest
   ++forecastRequest
+  ++gapDriversRequest
   ++predictiveResearchRequest
   ++regressionRequest
   ++dashboardRequestRevision

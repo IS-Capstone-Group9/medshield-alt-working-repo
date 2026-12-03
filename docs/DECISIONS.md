@@ -1007,3 +1007,31 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 **Consequences:**
 - The SO3 disease-and-weather row moves from "Met with limits" to "Met". The outlook keeps its on-screen label as a planning aid, plus its sources and limits.
 - Clinical review is removed from the open gates in `docs/OBJECTIVE_EVALUATION_TABLE.md`. Decision 017 is unchanged: disease and weather inform preparedness only.
+
+## 072. Retained predictive model set (draft — awaiting Adrian's approval)
+
+**Proposed decision (3 December 2026, drafted for Adrian):** the predictive layer keeps simple references as the forecasts and keeps complex models only for the jobs where they passed a registered rule. This formalizes decisions 017, 027, 032 and 035; it changes no forecast, threshold or dashboard figure. Retrospective evidence only; no model authorizes procurement.
+
+**Retained (in use):**
+
+| Job | Model | Evidence |
+|---|---|---|
+| Headline forecast | mean_2, quarterly routine receipts | 9.99% WAPE (2024Q1–2026Q3); +4.8 to +5.3 pts over naive / seasonal naive (decision 032) |
+| Segment forecast | mean_2 by segment (Private, Quezon, Batangas) | 9.7% / 15.6% / 18.8% (decision 035) |
+| Monthly reference | mean_6 (receipts and routine pesos) | 14.0% receipts; 32.7% routine pesos, +24.7 pts over seasonal naive (decision 017) |
+| Budget planning | Quarterly 80% ranges (pesos, receipts) | Coverage 72.7% and 81.8% |
+| Current month | Day-20 estimate | 28.8% vs 41.8% WAPE, bias −2.3% |
+| What to stock | P5 family sells next month (XGBoost) | AUC 0.87; Brier 0.142 vs 0.244 |
+| Stock preparation | Activity watchlist | 301 of 320 vs 229 of 320; offline candidate until approved |
+| Large-order readiness | Large-order chance; Government large-order range | Brier 0.216 vs 0.25; coverage 78.8% |
+| Sales follow-up | Late-reorder flag (P4) | 88% vs 7% lapse |
+| Territory outlook | Dengue case forecast (NB GLM) | 27.5% vs 47.2%; never a sales input (decision 033) |
+
+**Supporting tools (not forecasts):** STL / SARIMA (seasonality description, risk calendar); seasonal naive (forecast-value-added baseline); ARIMA(1,1,1) (reported as best observed on the total, did not generalize: 17.7% vs 16.0% pooled); ABC–XYZ (planning classes); 95% safety stock (activates once units are verified).
+
+**Retired to comparison evidence:** Prophet, Ridge, HistGBDT, RF, LightGBM, global XGBoost variants, log mean_6, Theta, SES, Holt, Holt-Winters, Croston, SBA, TSB, COMBO and blends, growth-adjusted means, routine-plus-large split forecasts, bottom-up and unit forecasts, P1, P3, ABC classifiers, and all disease/weather → sales links. Their results stay in the model register and Chapter 4 as proof that the references were not cherry-picked.
+
+**Consequences:**
+- Accuracy is reported by level with forecast value added against seasonal naive, not as a single WAPE.
+- Peso error is attributed to concentrated large orders (231 documents, 44.6% of net; 20.7% floor with perfect large-order knowledge). The next improvement is dated tender/PO data, not new models (`docs/FORECAST_DATA_REQUIREMENTS.md`).
+- Retired models keep the register rule: at most one new pre-registered attempt with a stated reason. Under decision 070 no prospective test is possible within the study.

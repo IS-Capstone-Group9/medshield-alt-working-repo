@@ -1,0 +1,263 @@
+{
+ "rules_sha256": "7914c6b85fb047844f848b58490449de79853c1a2a2cca16e186b467c6d1d942",
+ "ingredients": 278,
+ "storage_rate_upper_bound": 0.09342644531276956,
+ "B1_service_targets": {
+  "smooth": {
+   "ingredients": 15,
+   "routine_share_pct": 13.11467669268331,
+   "k_months": 1.0,
+   "cr_base": 0.9741802824522762,
+   "target_base": 0.95,
+   "cr_min": 0.8112781592753121,
+   "cr_max": 0.9895047043008106,
+   "robust_target": 0.8,
+   "combos": 324
+  },
+  "erratic": {
+   "ingredients": 20,
+   "routine_share_pct": 25.33669739805422,
+   "k_months": 1.0909090909090908,
+   "cr_base": 0.9736815409358859,
+   "target_base": 0.95,
+   "cr_min": 0.8063354742429316,
+   "cr_max": 0.989272409318052,
+   "robust_target": 0.8,
+   "combos": 324
+  },
+  "intermittent": {
+   "ingredients": 61,
+   "routine_share_pct": 20.510049549700746,
+   "k_months": 6.0,
+   "cr_base": 0.947487445222842,
+   "target_base": 0.9,
+   "cr_min": 0.6067265646666685,
+   "cr_max": 0.9768884166463191,
+   "robust_target": null,
+   "combos": 324
+  },
+  "rare": {
+   "ingredients": 34,
+   "routine_share_pct": 1.9581454680255097,
+   "k_months": 24.0,
+   "cr_base": 0.5455940255467032,
+   "target_base": null,
+   "cr_min": 0.1410062723990618,
+   "cr_max": 0.9340167011617365,
+   "robust_target": null,
+   "combos": 324
+  },
+  "lumpy": {
+   "ingredients": 74,
+   "routine_share_pct": 39.08043089153621,
+   "k_months": 2.833333333333333,
+   "cr_base": 0.964220063882217,
+   "target_base": 0.95,
+   "cr_min": 0.7220231842883965,
+   "cr_max": 0.9848410730318538,
+   "robust_target": null,
+   "combos": 324
+  }
+ },
+ "B3_net_value": [
+  {
+   "lead_days": 7,
+   "shelf_life": 24,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 9,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 14750375.590068378,
+     "fill_pct": 84.80425585899881,
+     "avg_stock_cost": 5044984.883803637,
+     "expired_cost_yr": 448548.39787005965,
+     "lost_margin_yr_lam100": 2813835.0802221745,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 11821765.59883268,
+     "fill_pct": 65.54537547990466,
+     "avg_stock_cost": 1953506.8040208395,
+     "expired_cost_yr": 120089.7147810388,
+     "lost_margin_yr_lam100": 6380051.562525174,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14210301.030357055,
+     "fill_pct": 81.15907220652878,
+     "avg_stock_cost": 4467314.921076046,
+     "expired_cost_yr": 371401.9085173332,
+     "lost_margin_yr_lam100": 3488823.1255589807,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  },
+  {
+   "lead_days": 7,
+   "shelf_life": 36,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 9,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 14955353.910826389,
+     "fill_pct": 85.29283220144309,
+     "avg_stock_cost": 5673180.335043883,
+     "expired_cost_yr": 271221.4716787556,
+     "lost_margin_yr_lam100": 2723364.1405314403,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 11927227.830509571,
+     "fill_pct": 65.82932411830853,
+     "avg_stock_cost": 2076827.0265640253,
+     "expired_cost_yr": 54874.961551364424,
+     "lost_margin_yr_lam100": 6327472.061823637,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14368553.792873697,
+     "fill_pct": 81.54755161240847,
+     "avg_stock_cost": 5022603.195158281,
+     "expired_cost_yr": 229556.05073333328,
+     "lost_margin_yr_lam100": 3416887.3934181174,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 24,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 9,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 14897974.102280514,
+     "fill_pct": 87.06566408390191,
+     "avg_stock_cost": 6422164.495195578,
+     "expired_cost_yr": 581982.7099288357,
+     "lost_margin_yr_lam100": 2395084.294812067,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 12349293.735306203,
+     "fill_pct": 68.76674543864819,
+     "avg_stock_cost": 2372904.138720202,
+     "expired_cost_yr": 147131.21694715106,
+     "lost_margin_yr_lam100": 5783542.1904156,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14210301.030357055,
+     "fill_pct": 81.15907220652878,
+     "avg_stock_cost": 4467314.921076046,
+     "expired_cost_yr": 371401.9085173332,
+     "lost_margin_yr_lam100": 3488823.1255589807,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  },
+  {
+   "lead_days": 14,
+   "shelf_life": 36,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 9,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 15198613.32812036,
+     "fill_pct": 87.7697062475677,
+     "avg_stock_cost": 7271094.167639124,
+     "expired_cost_yr": 326819.81759727106,
+     "lost_margin_yr_lam100": 2264714.994059431,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 12480745.714894274,
+     "fill_pct": 69.13843707805628,
+     "avg_stock_cost": 2526436.091164952,
+     "expired_cost_yr": 69153.14029993776,
+     "lost_margin_yr_lam100": 5714715.092230268,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14368553.792873697,
+     "fill_pct": 81.54755161240847,
+     "avg_stock_cost": 5022603.195158281,
+     "expired_cost_yr": 229556.05073333328,
+     "lost_margin_yr_lam100": 3416887.3934181174,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 24,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 8,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 14975180.15558988,
+     "fill_pct": 90.2946701699578,
+     "avg_stock_cost": 9314234.803227825,
+     "expired_cost_yr": 813492.9992876,
+     "lost_margin_yr_lam100": 1797160.921340713,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 13295912.001415517,
+     "fill_pct": 74.90103582052008,
+     "avg_stock_cost": 3489759.8772046664,
+     "expired_cost_yr": 224729.7262667332,
+     "lost_margin_yr_lam100": 4647639.8411382595,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14210301.030357055,
+     "fill_pct": 81.15907220652878,
+     "avg_stock_cost": 4467314.921076046,
+     "expired_cost_yr": 371401.9085173332,
+     "lost_margin_yr_lam100": 3488823.1255589807,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  },
+  {
+   "lead_days": 30,
+   "shelf_life": 36,
+   "best_policy": "SINGLE",
+   "robust": true,
+   "wins_of_9": 9,
+   "policies": {
+    "SINGLE": {
+     "net_value_yr": 15412255.654457752,
+     "fill_pct": 91.35951731459726,
+     "avg_stock_cost": 10631594.442656718,
+     "expired_cost_yr": 441862.0248331998,
+     "lost_margin_yr_lam100": 1599980.4329843528,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "SEGMENT": {
+     "net_value_yr": 13481375.410319699,
+     "fill_pct": 75.43172182786832,
+     "avg_stock_cost": 3742126.1878781416,
+     "expired_cost_yr": 112298.18109239999,
+     "lost_margin_yr_lam100": 4549371.346341061,
+     "routine_demand_yr": 31369231.842352998
+    },
+    "COVER": {
+     "net_value_yr": 14368553.792873697,
+     "fill_pct": 81.54755161240847,
+     "avg_stock_cost": 5022603.195158281,
+     "expired_cost_yr": 229556.05073333328,
+     "lost_margin_yr_lam100": 3416887.3934181174,
+     "routine_demand_yr": 31369231.842352998
+    }
+   }
+  }
+ ],
+ "purchase_authorized": false
+}

@@ -1,5 +1,9 @@
 # Model register
 
+## Retained model set — 3 December 2026 (draft, decision 072 awaiting approval)
+
+Simple references stay the forecasts; complex models keep only the jobs they passed. **Retained:** mean_2 quarterly receipts (9.99%), segment mean_2 (9.7/15.6/18.8%), mean_6 monthly (14.0% receipts, 32.7% routine pesos), quarterly 80% ranges (72.7%, 81.8%), Day-20 estimate (28.8% vs 41.8%), P5 XGBoost (AUC 0.87), activity watchlist (offline), large-order chance and Government range, late-reorder flag P4, dengue NB GLM (outlook only). **Supporting:** STL/SARIMA, seasonal naive (FVA baseline), ARIMA(1,1,1) (best observed, did not generalize), ABC–XYZ, 95% safety stock. **Retired to comparison evidence:** every other forecast and classifier listed below. No figure or threshold changes. [Decision 072](DECISIONS.md#072-retained-predictive-model-set-draft--awaiting-adrians-approval).
+
 ## SO4 replay with client operating inputs — 2 December 2026
 
 Post-hoc (not pre-registered), 278 ingredients on catalog v2. Client lead time 7–30 days and shelf life 24–36 months: SINGLE 84.8–91.4% routine fill, ₱12.3M–₱26.0M stock, 1.5–3.7% simulated expiry (₱0.66M–₱1.99M/yr; client reports ₱0.5M–₱1M actual). The 12-month assumption overstated expiry two to five times. Ordering unchanged; stock held, not expiry, is now the main cost of more coverage. Applies to routine, non-contract replenishment (buying is contract-driven). [Evidence](../outputs/so4_client_inputs_20261202/README.md).

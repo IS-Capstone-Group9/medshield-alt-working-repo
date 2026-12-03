@@ -1658,6 +1658,19 @@ origin is newer than the stored cutoff, or current coverage is unavailable.
 No old projections are relabelled as newly trained estimates. See the
 [implementation and verification](../outputs/q4_estimates_20261024/README.md).
 
+## Forecast gap drivers — 3 December 2026
+
+Authenticated `GET /api/sales/forecast-gap-drivers` provides a post-hoc, **explanation-only** decomposition of each tested month's 6-month-average peso forecast miss (`actual_total − forecast_total`) into three additive causes:
+- **Order count (`COUNT`):** `(R_t − F(R)) × F(V)` — more or fewer routine orders (`< ₱500,000` per delivery document in the month).
+- **Value per order (`VALUE`):** `R_t × (V_t − F(V)) − (F(P) − F(R)·F(V))` — bigger or smaller routine orders, including the Jensen correction term so `COUNT + VALUE + LARGE = gap_total` within `₱1`.
+- **Large orders (`LARGE`):** `L_t − F(L)` — documents `≥ ₱500,000` in the month.
+
+- **Query parameters:** `sector` (allowlisted buyer cluster or comma-separated union, default `All`), `product` (optional string), `metric` (`revenue` or `quantity`, default `revenue`), `window` (`3`, `6`, or `12`, default `3`).
+- **Response:** Live Databricks computation from the verified itemized fact source (`originalItemizedFactSql`, `is_net_sales_eligible`, `doc_net < 500000`) with `months`, `summary`, `rolling_summary` (33-month rolling lead-1 view from `2024-01`), and aggregate `routine_pvm` (routine price/volume/mix totals and upward shares for the Conclusion driver cards — product keys are hashed in SQL and stripped before returning; zero product, customer, or contract names are exposed).
+- **Unsupported scopes:** Single-product (`product` non-empty) and quantity (`metric=quantity`) requests return `200` with `{ available: false, reason, scope, explanation_only: true }`.
+- **Errors:** Unknown/repeated/invalid query parameters return `400 INVALID_GAP_DRIVERS_SCOPE`. Unauthenticated requests return `401`. Databricks/Gold failures return `503 FORECAST_GAP_DRIVERS_UNAVAILABLE` with no local file, mock, or Supabase fallback.
+- **Governance:** Explanation only (`explanation_only: true`); does not change forecasts, thresholds, or decision 032 wording, and authorizes no procurement. Evidence packet: [outputs/gap_drivers_20261203/README.md](../outputs/gap_drivers_20261203/README.md).
+
 ## Stored predictive research — 15 October 2026
 
 Authenticated `GET /api/sales/predictive-research` exposes evaluated unpublished

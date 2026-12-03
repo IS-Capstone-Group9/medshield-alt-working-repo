@@ -75,10 +75,7 @@ export function installAreaWorkspace(root: HTMLElement) {
     }
   }
   const advanced = page.querySelector<HTMLElement>('#areaAdvancedSettings')
-  if (advanced) {
-    const wrapper = advanced.parentElement
-    move(wrapper?.parentElement === page && wrapper.classList.contains('dashboard-supporting-evidence') ? wrapper : advanced, panelByName('summary'))
-  }
+  if (advanced) advanced.remove()
 
   let selected = 0, frame = 0, disposed = false
   const select = (index: number, focus = false) => {

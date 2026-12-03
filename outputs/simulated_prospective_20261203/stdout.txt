@@ -1,0 +1,5 @@
+Quarterly routine receipts (M2, MEAN2): rolling WAPE 12.5% bias -9.2% hits 3/4 | fixed WAPE 13.4% hits 3/4 | naive 13.9% FVA +1.4 pts
+Monthly routine receipts (M1, mean_6): rolling WAPE 13.9% bias -7.6% hits 10/12 | fixed WAPE 15.5% hits 9/12 | naive 15.4% FVA +1.5 pts
+Monthly routine pesos (M3, mean_6): rolling WAPE 33.7% bias -20.2% hits 10/12 | fixed WAPE 42.8% hits 7/12 | naive 41.2% FVA +7.5 pts
+Monthly total pesos (M4, mean_6; reported only): rolling WAPE 37.0% bias -22.4% hits 11/12 | fixed WAPE 49.2% hits 9/12 | naive 60.4% FVA +23.4 pts
+gates {'G1_quarterly_receipts': True, 'G2_monthly_receipts': True, 'G3_monthly_routine_pesos_range': True}

@@ -57,6 +57,7 @@ export const DASHBOARD_GLOBAL_HANDLERS = [
   'exportExternalRegressionCSV',
   'exportExternalContextCSV',
   'setForecastValidationData',
+  'setForecastGapDriversData',
   'renderForecastValidation',
   'changeForecastScope',
   'exportForecastValidationCSV',

@@ -1,4 +1,5 @@
 import { readRegionalForecastResearch } from './regionalForecastResearch'
+import { ForecastGapDriversInputError, parseGapDriversScope, readForecastGapDrivers } from './forecastGapDrivers'
 import {createGatewayHttpServer} from './httpServer'
 import { salesIngestionRouter } from './salesIngestionRoutes'
 import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from './financialScope'
@@ -1167,6 +1168,32 @@ app.get('/api/sales/forecast-validation', requireAuth, async (req: Request, res:
     }))
   } catch (error) {
     return databricksDashboardFailure(res, error)
+  }
+})
+
+app.get('/api/sales/forecast-gap-drivers', requireAuth, async (req: Request, res: Response) => {
+  const invalid = invalidScalarQueryKey(req.query)
+  if (invalid || Object.keys(req.query).some(key => !['sector', 'product', 'metric', 'window'].includes(key))) {
+    return res.status(400).json({ code: 'INVALID_GAP_DRIVERS_SCOPE', error: 'Forecast gap driver filters must be recognized scalar values (sector, product, metric, window).' })
+  }
+  const input = {
+    sector: typeof req.query.sector === 'string' ? req.query.sector : undefined,
+    product: typeof req.query.product === 'string' ? req.query.product : undefined,
+    metric: typeof req.query.metric === 'string' ? req.query.metric : undefined,
+    window: typeof req.query.window === 'string' ? req.query.window : undefined,
+  }
+  try {
+    const scope = parseGapDriversScope(input)
+    const cacheKey = `forecast-gap-drivers:${scope.sector}:${scope.product}:${scope.metric}:${scope.window}`
+    return res.json(await cachedRead(cacheKey, () => readForecastGapDrivers(input)))
+  } catch (error) {
+    if (error instanceof ForecastGapDriversInputError) {
+      return res.status(400).json({ code: error.code, error: error.message })
+    }
+    return res.status(503).json({
+      code: 'FORECAST_GAP_DRIVERS_UNAVAILABLE',
+      error: 'Databricks Gold source is unavailable for forecast gap drivers. No substitute or cached offline values were used.',
+    })
   }
 })
 

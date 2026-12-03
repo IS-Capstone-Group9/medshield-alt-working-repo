@@ -17,6 +17,7 @@ import { isWeatherApiProvider, populateWeatherYears } from './weather-provider-h
 import { applyScenarioSafetyLabels } from './dashboard-enhancements'
 import { renderDecisionSupportCharts } from './dashboard-decision-charts'
 import { installMcdaSensitivity, renderMcdaSensitivity } from './dashboard-mcda'
+import { installDashboardDisclosureCleanup } from './dashboard-disclosure-cleanup'
 import type { User } from '@/lib/auth-tokens'
 import { installSalesScopeControl, updateSalesScopeStatus } from './sales-scope-control'
 import { installSourceRecheck } from './source-recheck'
@@ -114,6 +115,7 @@ export function installDashboardEnhancements(
 
   installCommonInteractions(root, activeListeners)
   installMcdaSensitivity(root, activeListeners)
+  installDashboardDisclosureCleanup(root, activeListeners)
 
   const expandEvidence = (event: Event) => {
     const details = event.target

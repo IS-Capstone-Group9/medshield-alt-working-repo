@@ -1,5 +1,14 @@
 # MedShield Current State
 
+## Simulated prospective test, service targets and policy net value — 3 December 2026
+
+Two pre-registered studies, each run once. The client accepted the system (reported by Adrian, 3 Dec 2026; written record to be added).
+
+- **A1, simulated prospective ([outputs/simulated_prospective_20261203/](../outputs/simulated_prospective_20261203/README.md)):** methods and 80% ranges frozen at Sep 2025, scored on Oct 2025–Sep 2026. Quarterly receipts 12.5% WAPE (3/4 in range), monthly receipts 13.9% (10/12), routine pesos range 10/12 (point 33.7%). G1–G3 all PASS; every method beat naive. Bias −8% to −22% (lags growth). Frozen-origin replay, not blind: the months were seen in earlier backtests.
+- **B1/B3, service value ([outputs/service_value_20261203/](../outputs/service_value_20261203/README.md)):** critical-ratio service targets of 95% for smooth/erratic/lumpy, 90% for intermittent, order on demand for rare (base case; the lost-sale share drives the worst case). SINGLE has the highest net value in all 6 client cells, +₱1.7M–₱3.0M a year over SEGMENT, robust in 53/54 cases. Simulated expiry at cost ₱0.27–0.81M a year, consistent with the client's ₱0.5–1M. Capital cost and lost-sale share are assumptions.
+- **Verification:** both runs completed once with recorded hashes. No system code changed; no tests run.
+- **Why the forecast missed card (3 December 2026):** Added `GET /api/sales/forecast-gap-drivers` (`backend/src/forecastGapDrivers.ts`, `backend/src/server.ts`) and `#forecastGapDriversCard` below `#forecastAccuracyChartCard` (`frontend/services/api/forecast-validation-runtime.ts`, `dashboard-engine.ts`, `dashboard-interactions.ts`) with labeled stacked monthly miss breakdown, emphasized Conclusion proportion-bar cards (aggregate routine mix/volume/price; no pie chart; zero product/customer names), Copy link + hash scroll/focus, and fail-closed unavailable state. Verified: backend `tests/*.test.ts` **833/833 passed** (including 6 new unit + oracle parity tests in `tests/forecastGapDrivers.test.ts`), `frontend/e2e/dashboard-script-bindings.cjs` PASS, frontend `npm run lint` clean, Playwright `e2e/forecast-validation.spec.ts` **15/15 passed**. `npm run build` not run.
+
 ## Scenario planner removed from Inventory Planning — 2 December 2026
 
 [Decision 069](DECISIONS.md#069-scenario-planner-removed-from-the-dashboard-supersedes-the-scenario-builder-part-of-041): the manual Scenario planner tab and the anomaly inspector's "Build this Scenario" button are removed. Inventory Planning now has two tabs, Stock review and Medicine watchlist. The planner gateway routes remain but are unused by the dashboard.

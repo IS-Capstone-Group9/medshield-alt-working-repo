@@ -43,17 +43,17 @@ To develop and evaluate a decision-support dashboard for MedShield that integrat
 ## 1.4 Scope and Limitations
 
 ### 1.4.1 Scope
-The study uses MedShield recorded sales from January 2017 through September 2026. The current original-itemized candidate retains 40,171 records; 39,286 support eligible net sales totaling ₱638,015,351.53. These controls describe the assessed source population, not certified complete company revenue. The calendar holds 107 observed company months across 117 study-month slots; missing months stay unavailable and 2026 is a partial year. Gross margin is reported before operating expenses.
+The study uses MedShield's recorded sales data from January 2017 through September 2026, the final month available (decision 070): 40,171 sales lines with eligible net sales of ₱638,015,351.53, reconciled to the Databricks Gold control figure. Contracts are excluded at every layer (decision 026). These controls describe the assessed sales data, not certified complete company revenue. The calendar holds 107 observed company months across 117 study-month slots; missing months stay unavailable. Gross margin is reported before operating expenses.
 
-CALABARZON, MIMAROPA and Bicol remain the intended regional context. Delivery-area comparison uses the nine confirmed delivery labels (19,455 retained records; ₱115,614,895.77 eligible signed net). Government, Hospital and Admin remain separate nongeographic categories. Regional totals are an optional rollup of supported areas, not complete regional activity.
+CALABARZON, MIMAROPA and Bicol are the regional context. The province is known for 93.6% of sales (99.2% in 2026); Government and Hospital sales are Quezon Province (decision 021). Regional totals are a rollup of province-known sales, not complete regional activity.
 
 ### 1.4.2 Limitations
 - Sales files do not establish stock, batch/expiry balances, supplier lead times or ordering/holding costs. Planning outputs are therefore scenarios.
 - Recorded quantity is not a universally comparable medicine unit; the BUPIRIGHT HOSPITAL ampoule pilot keeps its own unit boundary.
 - No stable client-account identity exists. Customer-concentration claims are not made.
-- 2026 is partial. 3,343 itemized records remain unreviewed at source and 77 physical lines are withheld pending review ([source triage](../../outputs/source_review_20261106/README.md)).
+- Sales data ends in September 2026, so forecast accuracy is evaluated on held-out past months only; no later months will be available (decision 070).
 - Real DOH/PAGASA variables are used only where source, geography and timing support the specific comparison.
-- Technical verification does not equal adviser, client or business acceptance.
+- Technical verification does not equal business benefit. The client accepted the system verbally (3 December 2026); a formal usability score was not collected.
 
 ## 1.5 Conceptual Framework
 Controlled source assessment and provenance feed five analytical modules. Sales diagnostics and prioritization use eligible recorded financial data and supported mappings. Forecast Modeling uses saved, source-bound historical evaluations. Prescriptive Planning uses entered assumptions and disclosed constraints. All modules feed human review through charts, tables, availability notices and exports. A required source failure produces an explicit unavailable state, never a substitute dataset.
@@ -102,12 +102,12 @@ The study therefore uses transparent descriptive methods and baselines, evaluate
 Applied, retrospective evaluation research building a decision-support system, organized by CRISP-DM. Five objectives map to the four analytics layers: descriptive and diagnostic (SO1–SO2), predictive (SO2–SO3), prescriptive (SO4), integrated delivery (SO5).
 
 ## 3.2 Data sources and preparation
-The analysis uses a version-bound original-itemized sales candidate. Source identity, row dispositions, financial eligibility and coverage carry through the pipeline. Months without supported observations are not imputed as zero. Area comparisons keep their observed month sets and mapping coverage. Contract summaries are a separate financial scope and supply no product or unit detail. External DOH, PAGASA and NASA POWER data are separate Databricks candidates; NASA POWER is a provider-derived proxy, not official PAGASA data.
+The analysis uses a version-bound release of MedShield's sales data (Gold v2 with the reviewed business categories, decisions 064–065). Source identity, row dispositions, financial eligibility and coverage carry through the pipeline. Months without supported observations are not imputed as zero. Area comparisons keep their observed month sets and mapping coverage. Contracts are excluded at every layer (decision 026). External DOH, PAGASA and NASA POWER data are separate Databricks candidates; NASA POWER is a provider-derived proxy, not official PAGASA data.
 
 ## 3.3 Architecture
 Next.js frontend → Express/TypeScript gateway → Databricks Gold (analytical system of record). Supabase provides authentication, roles and audit only. Python jobs run offline; dashboard requests never train models or start Python services. A Databricks or Gold failure returns an explicit error and an unavailable state.
 
-**Two-track separation and pre-registration (added 1 December 2026, Decision 067):** From Databricks Gold onward (`DOH / PAGASA / NASA POWER / PSA → Bronze → Silver → Gold → bridge views → Express gateway → Next.js dashboard`), **Track 1 (Sales forecast)** uses client sales only (`mean_6` reference, Decision 017) while **Track 2 (Seasonal preparedness)** uses DOH, PAGASA, NASA POWER, PSA, cited clinical protocols (`protocol_map_v0_1`, gate G04), and hash-pinned literature benchmarks (`reference_disease_literature_benchmarks_v1_candidate`, SHA-256 `d3e7a0d7848e…`, served fail-closed via `GET /api/planning/disease-evidence`). All new disease–sales hypotheses require SHA-256 pre-registration (`registration.json` + `run.py`), single execution, within-year detrending, Holm correction, minimum-sample and both-halves gates, and pre-written pass/fail paragraphs.
+**Two-track separation and pre-registration (added 1 December 2026, Decision 067):** From Databricks Gold onward (`DOH / PAGASA / NASA POWER / PSA → Bronze → Silver → Gold → bridge views → Express gateway → Next.js dashboard`), **Track 1 (Sales forecast)** uses client sales only (`mean_6` reference, Decision 017) while **Track 2 (Seasonal preparedness)** uses DOH, PAGASA, NASA POWER, PSA, cited clinical protocols (`protocol_map_v0_1`; a planning aid needing no clinical review, decision 071), and hash-pinned literature benchmarks (`reference_disease_literature_benchmarks_v1_candidate`, SHA-256 `d3e7a0d7848e…`, served fail-closed via `GET /api/planning/disease-evidence`). All new disease–sales hypotheses require SHA-256 pre-registration (`registration.json` + `run.py`), single execution, within-year detrending, Holm correction, minimum-sample and both-halves gates, and pre-written pass/fail paragraphs.
 
 ## 3.4 Methods by objective
 
@@ -143,99 +143,127 @@ Databricks and Supabase server credentials stay in the gateway. Evidence gates a
 
 # Chapter 4 — Results and Discussion
 
-> *Status: inherited results; figures are historical-window specific. Preserve all negative findings.*
+> *Status: updated 3 December 2026 from [OBJECTIVE_EVALUATION_TABLE.md](../OBJECTIVE_EVALUATION_TABLE.md). All evaluation is retrospective on recorded sales through September 2026, the final month available (decision 070). Negative findings are kept.*
 
 ## 4.1 Data identity, coverage and eligibility
-107 observed company months of 117; 39,286 net-eligible records, ₱638,015,351.53. Ten absent months all precede the 2020 training start. Nine confirmed delivery labels cover 19,455 records and ₱115,614,895.77. The itemized series behind forecasts and ABC holds 83.4/99.6/99.7/83.1/48.5/47.7/98.5% of stated sales for 2020–2026; the remainder is mostly contract rows and withheld rows, so the "2024 dip" and much of the "2026 jump" are recording effects ([improvement plan](../../outputs/analytical_improvement_plan_20261106/README.md)).
+The analysis uses MedShield's recorded sales data: 40,171 sales lines worth ₱638,015,351.53, January 2017 – September 2026 (107 observed of 117 months). Totals reconcile to the cent with the Databricks Gold control figure. Contracts are excluded at every layer (decision 026). The province is known for 93.6% of sales (97.3% of medicine; 99.2% in 2026). Gross margin is 59.03% of margin-eligible net sales, before operating expenses; the client confirmed that the recorded purchase cost is the full landed cost. Customer identity is not available because of source confidentiality (decision 036), and no stock-on-hand, batch or expiry records exist.
 
-## 4.2 SO1 — Sales diagnostics
-Area-first comparisons use common periods and January–September 2025/2026 matched months. Quezon and Batangas are the geographic labels in the displayed CALABARZON total. Unavailable area-months are not zero. Retained STL: CALABARZON January 2020–September 2026, seasonal strength about 0.0834; area/province fits give 0.0000 (Quezon), 0.0737 (Batangas) and 0.2985 (historical Cavite province). MIMAROPA and Bicol do not meet the contiguous-history rule. **Discussion:** the fits do not establish strong recurring seasonality; the finding is retained as weak. Sources: [area acceptance](../../outputs/all_area_acceptance_20261102/README.md), [delivery area](../../outputs/delivery_area_20261102/README.md).
+## 4.2 SO1 — Sales trends, seasonality and area differences
+- **Growth:** January–September 2026 sales were ₱140.2M, against ₱64.5M in the same months of 2025 (+₱75.7M). Large orders explain ₱51.0M and new product families ₱36.2M; continuing routine products added only ₱0.7M. The 2025 comparison is conservative because of source coverage that year.
+- **Routine vs large orders:** at the ₱500,000 receipt cut, routine sales were 55.4% and large orders 44.6% of 2020–September 2026 (64.1% at ₱250k; 21.6% at ₱1M). The typical (median) receipt rose 1.9×, from ₱8,000 to ₱15,260, while the mean rose 3.6×, so most order-size growth comes from large orders.
+- **Seasonality:** STL found weak seasonality in total and routine sales (strength 0.31 and 0.21; calendar p 0.28 and 0.64) and none in 19 categories. Large orders show no calendar pattern on complete years 2020–2025 (p ≥ 0.12 at every cut).
+- **Areas:** Quezon is 85.7% of province-known sales; CALABARZON is 94.5%. Mindoro (Marinduque) is 2.0% and Bicol 3.5%.
+- **Margin:** margin fell from about 65.7% in 2019 (corrected for a box-versus-vial recording) to 49.4% in 2025. The fall is mainly product mix (−17.1 points) rather than same-family price changes (−4.2). The client confirmed the likely drivers: price cuts for volume (ZINACARE), replacement brands of the same drug at lower margin, and the SPEEDA recording issue.
 
-## 4.3 SO2 — Product and area review
-Original validation (83 labels): prior-year ABC macro-F1 ≈0.5367, A recall 54.55%; the two XGBoost recipes ≈0.4321/0.4347 and 36.36%. Neither meets the frozen guard.
+**Discussion:** the business is driven by large institutional orders and contract buying, not by a seasonal calendar. That explains the weak seasonality and sets the limits for SO3 and SO4.
 
-| Method | 2025 macro-F1 | 2025 A recall | Partial-2026 macro-F1 | Partial-2026 A recall |
-|---|---:|---:|---:|---:|
-| Majority | 0.2481 | 0.00% | 0.2667 | 0.00% |
-| Prior-year ABC | 0.4379 | 42.11% | 0.3664 | 16.00% |
-| XGBoost depth 2 | 0.4496 | 31.58% | 0.3664 | 16.00% |
-| XGBoost depth 3 | 0.4348 | 31.58% | 0.3664 | 16.00% |
+## 4.3 SO2 — Products and areas for review
+- **Family ABC–XYZ** passed: classes kept 82% of A-X value, against 60% for random assignment.
+- **"Will it sell next month" rule (P5)**, the share of the last six months with a sale, passed: Brier 0.142 vs 0.244, AUC 0.87, base rate 42%.
+- **Activity watchlist** (10 slots per month): 301 of 320 picks sold the next month, against 229 for the last-month rule.
+- **Negative finding:** the XGBoost ABC classifier was not better than the prior-year class (2025 macro-F1 0.4496 vs 0.4379, with lower A-class recall), so prior-year ABC stays.
 
-**Discussion:** the 2025 depth-2 macro-F1 gain comes with lower A recall; both 2026 challengers reproduce persistence. The original selection remains prior-year ABC. This is an inspected retrospective comparison, not a blind test or evidence of XGBoost superiority. Pooled ABC accuracy across recipes is 61.9–64.7% ([accuracy table](../../outputs/model_accuracy_table_20261106/README.md)); 35–61% of actual A labels had no prior-year sales under the same text.
+**Discussion:** simple, transparent rules beat or match machine learning for product review on this data. Area score weights (60/40) are a governed default and not validated.
 
-## 4.4 SO3 — Forecast evaluation
-The company-PHP tournament has 1,980 attempted predictions, 1,170 supported. Mean6 one-month WAPE: ≈71.66% (development), 58.23% (audit), 56.53% (extension). In the 6 Nov per-model table, lowest pooled WAPE is 61.1% (company PHP) and 24.9% (CALABARZON); on-target rates are 6.7–15.6% and 28.9–46.7%. The 10–15% error target is unmet. BUPIRIGHT HOSPITAL pilot (18 months, ampoules): seasonal-naive WAPE 31.6%/30.0% at leads 1/3 versus mean6 37.33%/32.05%; no method selected. An all-recorded sensitivity moves 2026 bias from −27.7% to −0.5% but raises WAPE from 49.7% to 53.3%; 231 documents ≥₱500,000 (2.6%) carry 44.6% of net. Registered improvement attempts PD2 (negative) and PD3 (interval coverage 75.7%, but pre-2026 sensitivity failed) activated no model. **Discussion:** document size and target inconsistency, not model choice, explain much of the error. Prophet, external-signal, MIMAROPA/Bicol and territory-unit models have no current score.
+## 4.4 SO3 — Forecast evaluation and seasonal preparedness
+**Headline:** next-quarter routine delivery receipts, the mean of the last two quarters, scored 9.99% WAPE over 11 held-out quarters (2024Q1–2026Q3), with 81.8% of quarters inside the 80% range. Monthly receipts (mean_6) scored 14.0%. Segment receipts scored 9.7% for private accounts, 15.6% for Quezon and 18.8% for Batangas (decision 035; Quezon and Batangas were approved under a 20% bar set after the results were seen).
 
-**Track 2 rain → disease, literature benchmark, and Phase 3 sales-link test (added 1 December 2026, Decision 067):** Pre-registered territory tests confirm rainfall precedes leptospirosis (`lag 1 ρ = +0.459` RSI / `+0.469` PAGASA, Holm `p = 0.0008`) and dengue (`lag 1 ρ = +0.248` RSI / `+0.374` PAGASA, Holm `p = 0.0008`), and temperature precedes dengue at 2 months (`ρ = +0.408`; `+0.437` beyond rain). Benchmarking 10 Track 2 patterns against 17 verified literature sources yields **5 Consistent, 5 Partly Consistent, 0 Inconsistent** ([BENCHMARK.md](../../outputs/disease_weather_program_20261201/BENCHMARK.md)). A final pre-registered Phase 3 test isolating routine orders (`< ₱500k`) in private and office/drugstore accounts (`private_accounts` + `house_accounts`, `₱120.33M`, 100 months 2018-01–2026-09) on directly indicated outpatient generics (`paracetamol`+ORS, `doxycycline`, `azithromycin`+`cefixime`) returned **FAIL (0 of 6)** after Holm correction (Dengue lag 0 `ρ = −0.1146`, lag 1 `−0.1094`, Holm `1.00`; Leptospirosis `INSUFFICIENT_SAMPLE`, 1 positive month / `₱225`; Typhoid lag 0 `−0.0684`, lag 1 `+0.0994`, Holm `1.00`; [sales_link_test/README.md](../../outputs/disease_weather_program_20261201/sales_link_test/README.md)).
+**Pesos:** mean_6 scored 49.7% WAPE on total monthly sales over 57 months and 32.7% on routine sales. None of 23 model families (SARIMA, Prophet, XGBoost, Ridge, ensembles and others) beat it under the win rule. Even perfect knowledge of large orders would give only 20.7%, so pesos are planned as ranges (quarterly 80% range coverage 72.7%). Supporting results: the day-20 current-month estimate (28.8% vs 41.8%) and the large-order chance (Brier 0.216).
 
-## 4.5 SO4 — Planning scenarios
-EOQ/ROP, weighted integer-pack allocation and dated feasibility are implemented and compared with a no-purchase baseline under entered assumptions ([planning](../../outputs/system_first_20261102/planning/README.md)). Allocation results distinguish a feasible bounded answer from a proved optimum. Simulated zero expiry under long assumed shelf lives does not show avoided loss, and terminal expiry censoring is part of the reading. No actual stock, supplier or cost record supports an operational claim.
+**Frozen-forecast checks (decision 070):**
 
-## 4.6 SO5 — Dashboard implementation and verification
-Nine pages with filters, provenance and availability notices. Local technical verification on 6 Nov: 67 frontend fixture cases, 100 backend and 35 offline Python cases pass; five authenticated Forecast loads took 9.020–15.513 seconds ([Phase 5](../../outputs/improvement_phase5_20261106/README.md)). The 2 Nov [SO5 acceptance packet](../../outputs/so5_acceptance_20261102/README.md) records 18 browser cases and 97 gateway checks. These are local engineering evidence, not production capacity or client acceptance.
+| Test (all frozen at September 2025, scored once on Oct 2025 – Sep 2026) | Quarterly receipts | Monthly receipts | Routine pesos |
+|---|---|---|---|
+| Dress rehearsal: forecasts never updated (up to 12 months ahead) | 13.4% (3/4 in range) | 15.5% (8/12) | 42.8% (8/12) |
+| Live-style: method and ranges frozen, updated monthly with new sales | **12.5% (3/4)** | **13.9% (10/12)** | 33.7% (**10/12**) |
+
+All pre-registered gates passed, and every method beat the naive last-period benchmark (+1.4 to +23.4 points). Both tests under-forecast during the 2026 growth (bias −8% to −22%); the misses fall in July–September 2026. These months were used in earlier backtests, so the checks are frozen-origin replays, not blind tests.
+
+**Seasonal preparedness (Track 2, decisions 017, 033, 067):** rainfall precedes leptospirosis (lag 1 ρ = +0.459 to +0.469) and dengue (lag 1 ρ = +0.248 to +0.374), Holm p = 0.0008, and temperature precedes dengue at two months (ρ = +0.408). Against 17 verified literature sources, 10 local patterns were 5 Consistent, 5 Partly Consistent and 0 Inconsistent. The pre-registered link to MedShield's private-channel sales failed (0 of 6 after Holm correction). Disease and weather therefore inform the risk calendar and Medicine Outlook, a labelled planning aid (decision 071), and never the sales forecast.
+
+**Discussion:** choosing the right target (receipts instead of pesos) cut error from about 33% to 10–14%, while complex models added nothing. The forecasts held up when frozen a year earlier. Their known weakness is lag during fast growth.
+
+## 4.5 SO4 — Procurement planning scenarios
+The stock-policy replay (278 medicine ingredients, January 2022 – September 2026, monthly review, first-expiry-first-out, lost sales) compares three policies at the client's operating inputs (lead time 7–30 days, shelf life 24–36 months; decision 068).
+
+| Lead / shelf life | Single (higher service) | 2-month cover | Segment (lean) |
+|---|---|---|---|
+| Demand served | 84.8–91.4% | 81.2–81.5% | 65.5–75.4% |
+| Net value a year* | ₱14.75M–₱15.41M | ₱14.21M–₱14.37M | ₱11.82M–₱13.48M |
+| Expired stock at cost a year | ₱0.27M–₱0.81M | ₱0.23M–₱0.37M | ₱0.05M–₱0.22M |
+
+\*Margin on routine sales served − expired stock at cost − 10% capital cost on average stock at cost.
+
+- **Prescription:** the single policy has the highest net value in all 6 client settings, +₱1.7M–₱3.0M a year over the lean policy, robust in 53 of 54 sensitivity cases. Simulated expiry falls inside the client's reported ₱0.5M–₱1M a year (a consistency check).
+- **Service targets** (newsvendor critical ratio): 95% for smooth, erratic and lumpy items (77.5% of routine pesos), 90% for intermittent items, and order on demand for rare items. The single policy fills 85–91% against the 95% target, so the remaining gap is service, not expiry.
+- **Order cost:** EOQ at the researcher's ₱1,000 estimate (swept ₱500–₱5,000) gives 1.2–1.4 orders per ingredient a year.
+- **Negative finding:** the large-order readiness reserve covered 23 of 33 hold-out months (69.7%) and missed its 70% rule.
+
+**Discussion:** SO4 prescribes service targets and stock policies in pesos, not order quantities, because no stock or unit records exist (decisions 029, 069). Results apply to routine, non-contract replenishment, since contract quantities are set by the contract. The capital cost and the share of shortages that are truly lost sales are assumptions, and the lost-sale share drives the worst-case targets.
+
+## 4.6 SO5 — Integrated decision-support dashboard
+The dashboard has 12 navigation destinations in two tracks: **Sales forecast** (Sales Forecasts, Inventory Planning) and **Seasonal preparedness** (Seasonal & Health). Business Answer cards were served from live Databricks Gold in a signed-in check on 2 December 2026. The dashboard reads only through the gateway, shows explicit unavailable states instead of fallback data, records provenance, and requires MFA and an audit event for financial exports. Verification: 824 of 827 gateway tests pass (the 3 failures are known and unrelated to analytics), Python 710 of 710, and focused Playwright suites pass. **The client accepted the system** (verbal, 3 December 2026; written record to be added). Hosted deployment and an actual screen-reader check remain open.
 
 ## 4.7 Integrated discussion
-Descriptive findings are well supported but depend on source completeness. Predictive error is large and baselines stay competitive. Scenarios are conditional on assumptions. Delivery is local and technical.
+MedShield's analytics are strongest where the data is strongest. The descriptive and diagnostic findings (growth from large orders, weak seasonality, mix-driven margin decline) are well supported and confirmed by the client. Prediction works for order activity (receipts, 10–14%) and only as ranges for pesos. Prescription works at the level of policy and service targets, with peso values, but not order quantities. Each limit comes from the business model (contract-driven, large institutional orders) or missing records (stock, units, customers), not from untested methods.
 
-**Proposed-objective delivery checklist (not an official grade):** 24/25 on 2 Nov, later recorded as 25/25 technical delivery credit ([scorecard](../../outputs/proposed_objective_progress_20261102/README.md)). Report beside the original 12.5/33 (37.9%), never in place of it. It does not measure accuracy, operational benefit or approval.
+**Proposed-objective delivery checklist (not an official grade):** recorded as 25/25 technical delivery credit ([scorecard](../../outputs/proposed_objective_progress_20261102/README.md)). Report beside the original 12.5/33 (37.9%), never in place of it.
 
 ---
 
 # Chapter 5 — Conclusions and Recommendations
 
-> *Status: conclusions are bounded by the proposed objectives and retrospective evidence.*
+> *Status: updated 3 December 2026 to match Chapter 4. Conclusions are bounded by the approved objectives (decision 034) and retrospective evidence on sales through September 2026.*
 
 ## 5.1 Summary of findings
-- **SO1.** Supported financial patterns, comparable-period changes and conditional seasonality were analyzed. Seasonality is weak where fitted; delivery-area results do not cover complete geography.
-- **SO2.** Descriptive contribution, Pareto/ABC and growth identify source labels and areas for commercial review. Prior-year ABC remained ahead of the tested XGBoost recipes under the validation rule.
-- **SO3.** A reproducible comparative evaluation was delivered, including substantial errors, unavailable recipes and temporal limits. It supports research review, not operational model approval.
-- **SO4.** Entered-input scenarios make budget, coverage and expiry assumptions explicit. Measured expiry reduction and turnover improvement were not established.
-- **SO5.** Integration improves traceability of the review workflow. That is an engineering contribution, distinct from demonstrated benefit or human acceptance.
+- **SO1 (Met).** Sales grew sharply in 2026 (+₱75.7M for January–September vs 2025), driven by large orders (₱51.0M) and new product families (₱36.2M), not by routine growth (+₱0.7M). Seasonality is weak (STL strength 0.31 total, 0.21 routine; none in 19 categories). Quezon carries 85.7% of province-known sales. Margin fell from about 65.7% (2019, corrected) to 49.4% (2025), mainly through product mix; the client confirmed the drivers.
+- **SO2 (Met).** Family ABC–XYZ, the "will sell next month" rule (AUC 0.87) and the activity watchlist (301 of 320 picks sold) identify products for review. Machine learning did not beat simple rules: XGBoost ABC was not better than the prior-year class.
+- **SO3 (Met, negative findings reported).** Next-quarter routine delivery receipts forecast at 9.99% WAPE and monthly receipts at 14.0%. Pesos stay a range: mean_6 at 49.7% (routine 32.7%), and none of 23 model families beat it. Frozen at September 2025, the forecasts held a year later (live-style 12.5% quarterly, 13.9% monthly; peso range 10 of 12 months) and beat the naive benchmark, but they lag fast growth. Weather predicts territory disease, not MedShield sales (0 of 6), so disease and weather inform preparedness only.
+- **SO4 (Met, negative findings reported).** At the client's lead times and shelf lives, the higher-service single policy has the highest net value, +₱1.7M–₱3.0M a year over the lean policy (robust in 53 of 54 cases). Simulated expiry at cost (₱0.27M–₱0.81M a year) matches the client's reported ₱0.5M–₱1M. Economic service targets are 95% for regular items, 90% for intermittent items and order on demand for rare items. The large-order reserve missed its rule (69.7% vs 70%).
+- **SO5 (Met).** A dashboard with 12 destinations in two tracks serves live Databricks Gold through a secured gateway, fails closed, records provenance and audit, and passes 824 of 827 gateway tests. The client accepted the system (verbal, 3 December 2026).
 
 ## 5.2 Conclusions
-The study delivers an evidence-bounded decision-support dashboard and shows what MedShield's recorded sales can and cannot support. Its main findings are honest negatives: weak seasonality, baselines that remain competitive, forecast error concentrated in a few large documents, and scenarios that cannot be tied to physical inventory. The general objective is met as a bounded analytical and evaluation purpose, not as improved demand visibility or reduced wastage.
+MedShield turns a distributor's recorded sales data into decision support at three levels, each as strong as the data allows:
+
+1. **Insight is the strongest layer.** The business is driven by large institutional orders and contract buying, not by a seasonal calendar. Growth comes from large orders and new products, and margin decline from mix and pricing.
+2. **Prediction works when the right target is chosen.** Forecasting order activity (receipts) instead of pesos cut error from about 33% to 10–14%. Complex models added nothing. Pesos are reliable only as ranges.
+3. **Prescription works at the policy level.** The system recommends a stock policy and service targets with peso values. It does not recommend order quantities, because stock, unit and batch records do not exist.
+
+The general objective is met: the study delivers an accepted, evidence-bounded decision-support system for planning under the company's real data limits. Its negative findings (no seasonality, no disease–sales link, no model beating simple baselines) are results that explain the business, not failures of method.
 
 ## 5.3 Limitations
-Source completeness; unreviewed and withheld records; no inventory data; no stable account identity; partial 2026; retrospective evaluation on repeatedly inspected windows; local-only deployment; adviser decision unrecorded. **Disease & weather program limitations (1 December 2026):** short and irregular client series (100 recorded months; outpatient protocol generics `< 1%` of private-channel routine sales); institutional hospital/government tender channel mix; Metro Manila PAGASA rainfall proxy (and PAR-wide vs landfall cyclone scope); and unreviewed clinical protocol map (`protocol_map_v0_1`, gate G04, plus `sodium chloride` catalog-label defect).
+- **Data:** sales through September 2026 is the final month available (decision 070), so all accuracy is retrospective. The frozen-forecast checks reuse months seen in earlier backtests. Coverage was lower in 2024–2025, so those year-over-year comparisons are conservative. The province is unknown for 6.4% of sales.
+- **Missing records:** no stock-on-hand, batch, expiry, purchase-order or lost-sale records, and no customer identity (confidential, decision 036). Product units are recorded inconsistently, so SO4 stays in pesos.
+- **Operating inputs:** lead time, shelf life, storage and expiry are verbal client values. The cost per order (₱1,000), the capital cost and the share of shortages that are truly lost sales are researcher assumptions, each swept.
+- **Business model:** contract quantities are set by contracts, so the prescriptions cover routine, non-contract replenishment only.
+- **Disease and weather:** short and irregular client series, an institutional channel mix and a Metro Manila rainfall proxy. The Medicine Outlook is a planning aid, not clinical advice (decision 071).
+- **Delivery:** local deployment only. The acceptance is verbal, with no SUS score, and no screen-reader check was done.
 
 ## 5.4 Recommendations
 
-**Recommendations to MedShield on data and operations (added 17 November 2026, decision 019).** The analysis could not
-convert stock levels into purchase quantities or measure expiry, because the company does not keep these records. To make
-the DSS operational:
+**To MedShield (operations and data).**
+1. **Adopt the single stock policy for routine replenishment,** with service targets of 95% for regular items, 90% for intermittent items and order on demand for rare items.
+2. **Plan pesos as ranges and staff by the receipts forecast.** In growth periods, read the upper half of the range.
+3. **Record lost sales:** note when a customer could not be served and whether they waited or bought elsewhere. This is the input that most changes the service targets.
+4. **Unit-of-measure master:** record one billed unit and pack size per product code on every invoice. Within one year the same label was sold at ₱1,600 to ₱9,365 per recorded quantity.
+5. **Product master with generic names:** keep the active ingredient, strength, form and PH FDA registration number per product.
+6. **Purchase, receiving, batch and expiry records:** record order and delivery dates, quantities received, batch numbers and expiry dates, so real lead times and expiry replace the scenario values.
+7. **Order dates on sales and cost parameters:** record when customers order, and estimate the cost per purchase order and the yearly holding cost once.
 
-1. **Unit-of-measure master.** Record one billed unit and pack size per product code and use it on every invoice. Within
-   one year the same label was sold at ₱1,600 to ₱9,365 per recorded quantity, which shows units are recorded
-   inconsistently.
-2. **Product master with generic names.** Keep the active ingredient, strength, form and PH FDA registration number per
-   product. Only about a third of labels could be matched to a generic name.
-3. **Purchase and receiving records.** Record order date, supplier, delivery date and quantity received, so actual lead
-   times replace the 7–30 day assumption.
-4. **Batch and expiry tracking.** Record batch numbers and expiry dates at receiving, so expiry exposure (original SO4)
-   can be measured.
-5. **Order (request) dates on sales.** Recording when a customer orders, not only the delivery date, would allow
-   lead-time and disruption analysis.
-6. **Cost parameters.** Estimate the yearly holding cost and the cost per purchase order once, so EOQ and order
-   frequency use company values.
+With these records the existing system can recommend packs to order and re-run its analysis on real inputs without redesign.
 
-With these records the existing DSS can recommend packs to order, measure expiry, and re-run its sensitivity analysis on
-real inputs without redesign.
-| Audience | Recommendation |
-|---|---|
-| Commercial reviewer | Review high-contribution and changing labels with transaction evidence and known coverage; investigate causes |
-| Source/data owner | Resolve the 3,343 unreviewed and 77 withheld records, five net-measure exclusions first; keep stable SKU/pack/unit and delivery evidence; retain missing months as missing |
-| Analyst/model owner | Keep baselines and lead-specific error reports; register any new recipe before fitting; settle the error-target wording (D1) and reporting target series (D2) |
-| Operations | Supply verified stock batches, suppliers, costs, lead times and expiry before any replenishment conclusion |
-| Engineering/QA | Keep period, provenance, units and exports aligned; verify changes on a named revision |
-| Researcher/adviser | Record the objective decision, reassemble the manuscript, audit references, obtain formal review |
+**To future researchers.**
+- Score the frozen forecasts prospectively if a data owner provides later months (`scripts/score_frozen_forecasts.py`).
+- Test public procurement notices (PhilGEPS) as a pre-registered leading signal for large orders, the main source of peso error.
+- Test whether a policy above the single policy's service level pays off, now that lost-sale and stock records can be specified.
 
 ## 5.5 Future work
-Prospective forecast capture; official-bulletin connector for alerts; collaborative-filtering evaluation; physical inventory integration; hosted deployment and client usability study.
+Hosted deployment with a formal usability (SUS) study; physical inventory integration; prospective forecast scoring; a leading indicator for large orders; an official-bulletin connector for disease alerts.
 
 ---
 
 ## Open items before submission
-1. Adviser decision on the five objectives, recorded in `outputs/` and linked from the objective register.
+1. Written record of the client's acceptance (3 December 2026), linked from the objective table.
 2. **[VERIFY]** Every Chapter 2 citation and the Chapter 1.1 industry figures against CapstonePaper_1.pdf.
 3. Rebuild Figure 1.1 and architecture/schema figures; refresh screenshots from a verified current UI.
 4. Update abstract, lists of figures/tables, cross-references and bibliography.

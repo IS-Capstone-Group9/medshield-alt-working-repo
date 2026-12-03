@@ -33,6 +33,7 @@ import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
 import { installReceiptForecastPanel } from '@/services/api/receipt-forecast-panel'
+import { installReceiptAccuracyPanel } from '@/services/api/receipt-accuracy-panel'
 import { installPesoPlanPanel } from '@/services/api/peso-plan-panel'
 import { installLargeOrderProductsPanel } from '@/services/api/large-order-products-panel'
 import { installSummaryHeadlines } from '@/services/api/summary-headlines'
@@ -304,11 +305,12 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
+        const disposeReceiptAccuracy = installReceiptAccuracyPanel(root)
         const disposeGoldV2Taxonomy = installGoldV2TaxonomyPanel(root)
         const disposeGoldV2Drivers = installGoldV2CategoryDriversPanel(root)
         const disposeCategoryForecast = installCategoryForecastPanel(root)
         const disposeGoldV2Posture = installGoldV2CategoryPosturePanel(root)
-        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub(); disposeGoldV2Posture(); disposeCategoryForecast(); disposeGoldV2Drivers(); disposeGoldV2Taxonomy() } }
+        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub(); disposeGoldV2Posture(); disposeCategoryForecast(); disposeGoldV2Drivers(); disposeGoldV2Taxonomy(); disposeReceiptAccuracy() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
         disposeSeasonalOutlook = installSeasonalOutlookWorkspace(root)
         const disposeSettings = installSettings(root)
