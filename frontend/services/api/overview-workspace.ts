@@ -1,10 +1,9 @@
 /**
- * Overview 3-tab workspace with an instant, zero-loss fallback to the classic single-page layout.
+ * Overview tabbed workspace (default layout).
  *
- * Fallback options:
+ * Diagnostic fallback options:
  * 1. Code default: set OVERVIEW_TABBED_DEFAULT = false below to revert globally.
  * 2. Runtime URL: append ?overview=classic (or ?overview=tabbed) to compare live.
- * 3. UI switcher: click "Classic view" / "3-tab view" in the subtle footer switch on Overview.
  */
 
 export const OVERVIEW_TABBED_DEFAULT = true
@@ -12,7 +11,6 @@ export const OVERVIEW_TABBED_DEFAULT = true
 type OverviewTab = 'summary' | 'answers' | 'patterns' | 'planning'
 type OverviewLayoutMode = 'tabbed' | 'classic'
 
-const STORAGE_KEY = 'medshield_overview_layout'
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const installations = new WeakMap<HTMLElement, () => void>()
 
@@ -28,20 +26,10 @@ function resolveInitialMode(): OverviewLayoutMode {
     const params = new URLSearchParams(window.location.search)
     const param = params.get('overview')
     if (param === 'classic' || param === 'tabbed') return param
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === 'classic' || saved === 'tabbed') return saved
   } catch {
-    // Ignore storage/URL access issues in restricted contexts.
+    // Ignore URL access issues in restricted contexts.
   }
   return OVERVIEW_TABBED_DEFAULT ? 'tabbed' : 'classic'
-}
-
-function saveMode(mode: OverviewLayoutMode) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, mode)
-  } catch {
-    // Ignore storage write errors.
-  }
 }
 
 export function installOverviewWorkspace(root: HTMLElement): () => void {
@@ -49,7 +37,7 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
   const page = root.querySelector<HTMLElement>('#page-overview')
   if (!page) return () => {}
 
-  let mode: OverviewLayoutMode = resolveInitialMode()
+  const mode: OverviewLayoutMode = resolveInitialMode()
   let activeTab: OverviewTab = 'summary'
   let frame = 0
   let disposed = false
@@ -126,28 +114,6 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
   answersHost.setAttribute('role', 'tabpanel')
   answersHost.setAttribute('aria-label', 'Business Answers')
 
-  // Subtle footer layout switcher so groupmates can toggle back to the classic scrolling view anytime.
-  const switcher = document.createElement('div')
-  switcher.className = 'overview-layout-switch'
-  switcher.setAttribute('role', 'region')
-  switcher.setAttribute('aria-label', 'Overview layout mode')
-  switcher.innerHTML = `
-    <span class="overview-layout-switch__label">Overview layout:</span>
-    <div class="overview-layout-switch__group" role="group" aria-label="Switch Overview layout">
-      <button type="button" data-overview-layout="tabbed" aria-pressed="true">Tabbed view</button>
-      <button type="button" data-overview-layout="classic" aria-pressed="false">Classic view</button>
-    </div>`
-
-  switcher.addEventListener('click', (event) => {
-    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-overview-layout]')
-    if (!btn) return
-    const next = btn.dataset.overviewLayout as OverviewLayoutMode
-    if (next === mode) return
-    mode = next
-    saveMode(mode)
-    applyLayout()
-  })
-
   const resizeCharts = () => {
     const ChartCtor = (window as unknown as { Chart?: { getChart?: (c: HTMLCanvasElement) => { resize: () => void } | undefined } }).Chart
     if (!ChartCtor?.getChart) return
@@ -170,12 +136,6 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     syncTabButtons()
     window.requestAnimationFrame(resizeCharts)
     window.dispatchEvent(new CustomEvent('medshield:overview-tab', { detail: next }))
-  }
-
-  const syncSwitcher = () => {
-    for (const btn of switcher.querySelectorAll<HTMLButtonElement>('button[data-overview-layout]')) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.overviewLayout === mode))
-    }
   }
 
   const convertPieToDonut = (mixCard: HTMLElement) => {
@@ -311,16 +271,11 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
       tabBar.hidden = true
       answersHost.hidden = true
     }
-
-    if (switcher.parentElement !== page || page.lastElementChild !== switcher) {
-      page.append(switcher)
-    }
   }
 
   const applyLayout = () => {
     if (disposed) return
     page.dataset.overviewWorkspace = mode
-    syncSwitcher()
 
     if (mode === 'classic') {
       delete page.dataset.overviewTab
@@ -368,7 +323,6 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     restoreTexts()
     tabBar.remove()
     answersHost.remove()
-    switcher.remove()
     delete page.dataset.overviewWorkspace
     delete page.dataset.overviewTab
   }

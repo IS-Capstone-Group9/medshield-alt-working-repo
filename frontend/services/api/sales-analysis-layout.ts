@@ -30,6 +30,8 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
   const arrangeTrend = () => {
     const panel = page.querySelector('[data-sales-output-panel="trend"]')
     if (!panel) return
+    const kpiGrid = page.querySelector(':scope > .kpi-grid')
+    if (kpiGrid) panel.prepend(kpiGrid)
     const movement = page.querySelector('#salesMovementCard')
     if (movement) {
       keepIn(movement, panel)

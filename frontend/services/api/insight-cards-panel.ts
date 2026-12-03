@@ -155,8 +155,63 @@ const CSS = `
 .ia-hbar-fill[data-tone="amber"]{background:#d97706}
 .ia-hbar-fill[data-tone="muted"]{background:#94a3b8}
 
-/* Zoomed SVG Waterfall Margin Bridge */
+/* Zoomed Horizontal Margin Bridge & v4 Diagnostic Split Card */
 .ia-bridge-svg{width:100%;height:auto;display:block}
+.ia-dx-card .ia-head{padding:17px 24px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.ia-dx-head-left{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ia-dx-card .ia-q{font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.ia-dx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);background:#fff}
+.ia-dx-pane{padding:24px 26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+.ia-dx-pane+.ia-dx-pane{border-left:1px solid #edf2f7}
+.ia-dx-top{display:flex;flex-direction:column;gap:5px}
+.ia-dx-kicker-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.ia-dx-kicker{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.ia-dx-meta{font-size:11.5px;font-weight:500;color:#64748b;font-variant-numeric:tabular-nums}
+.ia-dx-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 10px;margin-top:2px}
+.ia-dx-val{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#0f2a44;font-variant-numeric:tabular-nums}
+.ia-dx-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ia-dx-delta[data-tone="up"]{background:#ecfdf5;color:#047857}
+.ia-dx-delta[data-tone="down"]{background:#fef2f2;color:#b91c1c}
+.ia-dx-delta[data-tone="neutral"]{background:#f1f5f9;color:#475569}
+.ia-dx-sub{margin:0;font-size:12.5px;color:#64748b;line-height:1.4}
+.ia-dx-caveats{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ia-dx-caveats li{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:3px 9px;line-height:1.35}
+.ia-dx-decomp{display:flex;flex-direction:column;gap:16px;padding:4px 0}
+.ia-dx-ditem{display:flex;flex-direction:column;gap:7px}
+.ia-dx-dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.ia-dx-dname{font-size:13px;font-weight:700;color:#0f2a44}
+.ia-dx-dnums{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}
+.ia-dx-dfrom{font-size:12px;color:#64748b;font-weight:500}
+.ia-dx-darr{font-size:11px;color:#94a3b8}
+.ia-dx-dto{font-size:13px;font-weight:700;color:#0f2a44}
+.ia-dx-pbars{display:flex;flex-direction:column;gap:5px}
+.ia-dx-bline{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:9px}
+.ia-dx-byr{font-size:11px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums}
+.ia-dx-byr.is-target{color:#0f2a44}
+.ia-dx-btrack{height:9px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+.ia-dx-bfill{height:100%;border-radius:999px;background:#8bb8d9}
+.ia-dx-bfill[data-tone="up"]{background:#059669}
+.ia-dx-bfill[data-tone="down"]{background:#64748b}
+.ia-dx-takeaway{margin:0;padding-top:13px;border-top:1px solid #edf2f7;font-size:12.5px;color:#475569;line-height:1.4}
+.ia-dx-takeaway strong{color:#0f2a44;font-weight:700}
+.ia-dx-foot{background:#f8fafc;border-top:1px solid #edf2f7;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.ia-dx-action{margin:0;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#0f2a44;line-height:1.4}
+.ia-dx-action .ia-light{margin-top:0}
+.ia-dx-foot details{flex:0 1 auto;min-width:0;max-width:100%}
+.ia-dx-foot details[open]{flex:1 0 100%;padding-top:6px}
+.ia-dx-foot summary{list-style:none;cursor:pointer;font-size:12px;font-weight:600;color:#334e68;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ia-dx-foot summary::-webkit-details-marker{display:none}
+.ia-dx-foot summary::before{content:'▸';display:inline-block;font-size:10.5px;color:#64748b;transition:transform 140ms ease}
+.ia-dx-foot details[open]>summary::before{transform:rotate(90deg);color:#0f2a44}
+.ia-dx-foot summary:hover{color:#0f2a44}
+.ia-dx-foot-date{font-size:11.5px;font-weight:500;color:#64748b;font-variant-numeric:tabular-nums}
+.ia-dx-details-body{margin-top:10px;display:grid;gap:8px;padding-top:10px;border-top:1px solid #e8eef4}
+.ia-dx-details-body dl{margin:0;display:grid;gap:6px;background:#fff;border:1px solid #e2e9f1;border-radius:8px;padding:10px 12px}
+.ia-dx-details-body dt{font-size:10.5px;font-weight:700;color:#5b7083;text-transform:uppercase;letter-spacing:.04em}
+.ia-dx-details-body dd{margin:0;font-size:12px;line-height:1.5;color:#0f2a44}
+.ia-dx-foot table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px}
+.ia-dx-foot th,.ia-dx-foot td{text-align:left;padding:5px 6px;border-bottom:1px solid #e8eef4;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.ia-dx-foot th{width:34%;color:#5b7083;font-weight:600}
 
 /* Full-Width Redesigned Category Forecast Miss Matrix (Sales Forecasts → Past accuracy) */
 .ia-matrix-summary{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:12px}
@@ -242,12 +297,18 @@ const CSS = `
   .ia-matrix-summary > :last-child{grid-column:1 / -1}
   .ia-quad-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:900px){
+  .ia-dx-grid{grid-template-columns:minmax(0,1fr)}
+  .ia-dx-pane+.ia-dx-pane{border-left:0;border-top:1px solid #edf2f7}
+}
 @media(max-width:680px){
   .ia-kpi-grid{grid-template-columns:minmax(0,1fr)}
   .ia-board{grid-template-columns:minmax(0,1fr)}
   .ia-board > .ia-card,.ia-board > .ia-card:nth-child(n+5),.ia-board > .ia-card:last-child:nth-child(odd){grid-column:span 1}
   .ia-matrix-summary,.ia-quad-legend{grid-template-columns:minmax(0,1fr)}
   .ia-head{padding:11px 14px}.ia-body{padding:13px 14px;gap:10px}.ia-foot{padding:9px 14px}
+  .ia-dx-card .ia-head{padding:13px 16px}.ia-dx-pane{padding:18px 16px;gap:14px}.ia-dx-foot{padding-left:16px;padding-right:16px}
+  .ia-dx-val{font-size:28px}.ia-dx-card .ia-q{font-size:16px}
   .ia-stat strong,.ia-lead-metric strong,.ia-kpi-val{font-size:20px}
   .ia-stat strong.ia-stat-md{font-size:16px}
   .ia-stat strong.ia-stat-compact{font-size:13.5px}
@@ -467,63 +528,270 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
   </div>`
 }
 
-/** Properly scaled zoomed SVG Waterfall Margin Bridge (replaces unreadable flat slivers). */
-function marginBridgeSvgHtml(v: Extract<Visual, {kind: 'margin-bridge'}>): string {
+/** Clean 1:1 horizontal step-by-step Margin Bridge SVG (handles positive & negative steps cleanly). */
+function marginBridgeSvgHtml(v: Extract<Visual, {kind: 'margin-bridge'}>, hideHead = false): string {
   const mid = v.fromPct + v.mixPts
   const vals = [v.fromPct, mid, v.toPct]
   const rawMin = Math.min(...vals), rawMax = Math.max(...vals)
   const pad = Math.max(0.45, (rawMax - rawMin) * 0.45)
-  const yMin = Math.max(0, Math.floor((rawMin - pad) * 2) / 2)
-  const yMax = Math.ceil((rawMax + pad) * 2) / 2
-  const span = Math.max(0.5, yMax - yMin)
+  const xMin = Math.max(0, Math.floor((rawMin - pad) * 2) / 2)
+  const xMax = Math.ceil((rawMax + pad) * 2) / 2
+  const span = Math.max(0.5, xMax - xMin)
 
-  const W = 520, H = 166, L = 48, R = 508, T = 22, B = 136
-  const plotH = B - T
-  const yOf = (p: number) => B - ((Math.max(yMin, Math.min(yMax, p)) - yMin) / span) * plotH
+  const W = 560, H = 198, L = 104, R = 472
+  const plotW = R - L
+  const xOf = (p: number) => L + ((Math.max(xMin, Math.min(xMax, p)) - xMin) / span) * plotW
   const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`
 
-  const yFrom = yOf(v.fromPct), yMid = yOf(mid), yTo = yOf(v.toPct)
-  const mixTop = Math.min(yFrom, yMid), mixH = Math.max(5, Math.abs(yMid - yFrom))
-  const rateTop = Math.min(yMid, yTo), rateH = Math.max(5, Math.abs(yTo - yMid))
-  const gridTicks = [0, 0.33, 0.67, 1].map(f => {
-    const val = yMin + span * f
-    return {val, y: yOf(val)}
-  })
-  const cols = [
-    {x: 72, w: 76, label: v.fromLabel},
-    {x: 186, w: 76, label: 'Product Mix'},
-    {x: 300, w: 76, label: 'Price / Cost'},
-    {x: 414, w: 76, label: v.toLabel},
-  ]
+  const xFrom = xOf(v.fromPct), xMid = xOf(mid), xTo = xOf(v.toPct)
+  const mixLeft = Math.min(xFrom, xMid), mixW = Math.max(6, Math.abs(xMid - xFrom))
+  const rateLeft = Math.min(xMid, xTo), rateW = Math.max(6, Math.abs(xTo - xMid))
+  const mixRight = Math.max(xFrom, xMid), rateRight = Math.max(xMid, xTo)
 
-  return `<div class="ia-vis">
-    <div class="ia-vis-head">
-      <div class="ia-vis-title">${esc(v.title)}</div>
-      <span style="font-size:11px;color:#64748b">Zoomed axis: ${yMin.toFixed(1)}%–${yMax.toFixed(1)}%</span>
-    </div>
+  const absSum = Math.abs(v.mixPts) + Math.abs(v.ratePts)
+  const showShare = absSum > 0.05 && Math.sign(v.mixPts) === Math.sign(v.ratePts) && v.mixPts !== 0 && v.ratePts !== 0
+  const mixShare = showShare ? Math.round((Math.abs(v.mixPts) / absSum) * 100) : null
+  const rateShare = showShare ? (100 - (mixShare ?? 0)) : null
+  const mixPrimary = Math.abs(v.mixPts) > Math.abs(v.ratePts)
+
+  const mixFill = v.mixPts < 0 ? '#f87171' : (mixPrimary ? '#059669' : '#34d399')
+  const mixText = v.mixPts < 0 ? '#b91c1c' : '#047857'
+  const rateFill = v.ratePts < 0 ? '#dc2626' : (mixPrimary ? '#34d399' : '#059669')
+  const rateText = v.ratePts < 0 ? '#b91c1c' : '#047857'
+
+  const tickCount = 5
+  const ticks = Array.from({length: tickCount + 1}, (_, i) => {
+    const val = xMin + (span * i) / tickCount
+    return {val, x: xOf(val)}
+  })
+
+  const head = hideHead
+    ? ''
+    : `<div class="ia-vis-head">
+        <div class="ia-vis-title">${esc(v.title)}</div>
+        <span style="font-size:11px;color:#64748b">Scale: ${xMin.toFixed(1)}%–${xMax.toFixed(1)}%</span>
+      </div>`
+
+  return `<div class="ia-vis ia-bridge">
+    ${head}
     <svg class="ia-bridge-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Margin ${v.fromLabel} ${v.fromPct.toFixed(1)}%, product mix ${sign(v.mixPts)} points, price or cost ${sign(v.ratePts)} points, margin ${v.toLabel} ${v.toPct.toFixed(1)}%`)}">
-      ${gridTicks.map(g => `<line x1="${L}" y1="${g.y.toFixed(1)}" x2="${R}" y2="${g.y.toFixed(1)}" stroke="#edf2f7" stroke-width="1" />
-        <text x="${L - 7}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${g.val.toFixed(1)}%</text>`).join('')}
-      <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#cbd5e1" stroke-width="1.2" />
-      ${yMin > 0 ? `<text x="${L + 3}" y="${B - 4}" font-size="9" font-weight="700" fill="#94a3b8">//</text>` : ''}
-      <!-- 2025 Base -->
-      <rect x="${cols[0].x}" y="${yFrom.toFixed(1)}" width="${cols[0].w}" height="${Math.max(4, B - yFrom).toFixed(1)}" rx="6" fill="#7eb2d8" />
-      <text x="${cols[0].x + cols[0].w / 2}" y="${(yFrom - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2a44">${v.fromPct.toFixed(1)}%</text>
-      <line x1="${cols[0].x + cols[0].w}" y1="${yFrom.toFixed(1)}" x2="${cols[1].x}" y2="${yFrom.toFixed(1)}" stroke="#cbd5e1" stroke-dasharray="3 3" />
-      <!-- Product Mix -->
-      <rect x="${cols[1].x}" y="${mixTop.toFixed(1)}" width="${cols[1].w}" height="${mixH.toFixed(1)}" rx="3" fill="${v.mixPts < 0 ? '#dc2626' : '#059669'}" />
-      <text x="${cols[1].x + cols[1].w / 2}" y="${(mixTop - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${v.mixPts < 0 ? '#b91c1c' : '#059669'}">${sign(v.mixPts)} pts</text>
-      <line x1="${cols[1].x + cols[1].w}" y1="${yMid.toFixed(1)}" x2="${cols[2].x}" y2="${yMid.toFixed(1)}" stroke="#cbd5e1" stroke-dasharray="3 3" />
-      <!-- Price / Cost -->
-      <rect x="${cols[2].x}" y="${rateTop.toFixed(1)}" width="${cols[2].w}" height="${rateH.toFixed(1)}" rx="5" fill="${v.ratePts < 0 ? '#dc2626' : '#059669'}" />
-      <text x="${cols[2].x + cols[2].w / 2}" y="${(rateTop - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${v.ratePts < 0 ? '#b91c1c' : '#059669'}">${sign(v.ratePts)} pts</text>
-      <line x1="${cols[2].x + cols[2].w}" y1="${yTo.toFixed(1)}" x2="${cols[3].x}" y2="${yTo.toFixed(1)}" stroke="#cbd5e1" stroke-dasharray="3 3" />
-      <!-- 2026 Target -->
-      <rect x="${cols[3].x}" y="${yTo.toFixed(1)}" width="${cols[3].w}" height="${Math.max(4, B - yTo).toFixed(1)}" rx="6" fill="#0f4c81" />
-      <text x="${cols[3].x + cols[3].w / 2}" y="${(yTo - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f4c81">${v.toPct.toFixed(1)}%</text>
-      ${cols.map((c, idx) => `<text x="${c.x + c.w / 2}" y="${B + 18}" text-anchor="middle" font-size="11" font-weight="${idx === 3 ? '700' : '600'}" fill="${idx === 3 ? '#0f2a44' : '#52677d'}">${esc(c.label)}</text>`).join('')}
+      ${ticks.map((t, i) => `<line x1="${t.x.toFixed(1)}" y1="8" x2="${t.x.toFixed(1)}" y2="168" stroke="${i === 0 ? '#cbd5e1' : '#f1f5f9'}" stroke-width="${i === 0 ? '1.15' : '1'}" />`).join('')}
+      <rect x="0" y="126" width="${W}" height="36" rx="8" fill="#f4f8fc" />
+
+      <text x="${L - 12}" y="31" text-anchor="end" font-size="12.5" font-weight="600" fill="#475569">${esc(v.fromLabel)}</text>
+      <rect x="${L}" y="14" width="${Math.max(8, xFrom - L).toFixed(1)}" height="26" rx="6" fill="#82b4d9" />
+      <text x="${(xFrom + 10).toFixed(1)}" y="31.5" font-size="12.5" font-weight="700" fill="#0f2a44">${v.fromPct.toFixed(1)}%</text>
+      <line x1="${xFrom.toFixed(1)}" y1="40" x2="${xFrom.toFixed(1)}" y2="52" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3" />
+
+      <text x="${L - 12}" y="69" text-anchor="end" font-size="12.5" font-weight="${mixPrimary ? '700' : '600'}" fill="${mixPrimary ? '#0f2a44' : '#475569'}">Product Mix</text>
+      <rect x="${mixLeft.toFixed(1)}" y="52" width="${mixW.toFixed(1)}" height="26" rx="5" fill="${mixFill}" />
+      <text x="${(mixRight + 10).toFixed(1)}" y="69.5" font-size="12.5" font-weight="700" fill="${mixText}">${sign(v.mixPts)} pts${mixShare !== null ? ` (${mixShare}%)` : ''}</text>
+      <line x1="${xMid.toFixed(1)}" y1="78" x2="${xMid.toFixed(1)}" y2="90" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3" />
+
+      <text x="${L - 12}" y="107" text-anchor="end" font-size="12.5" font-weight="${mixPrimary ? '600' : '700'}" fill="${mixPrimary ? '#475569' : '#0f2a44'}">Price / Cost</text>
+      <rect x="${rateLeft.toFixed(1)}" y="90" width="${rateW.toFixed(1)}" height="26" rx="6" fill="${rateFill}" />
+      <text x="${(rateRight + 10).toFixed(1)}" y="107.5" font-size="12.5" font-weight="700" fill="${rateText}">${sign(v.ratePts)} pts${rateShare !== null ? ` (${rateShare}%)` : ''}</text>
+      <line x1="${xTo.toFixed(1)}" y1="116" x2="${xTo.toFixed(1)}" y2="131" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+
+      <text x="${L - 12}" y="148" text-anchor="end" font-size="13" font-weight="800" fill="#0f2a44">${esc(v.toLabel)}</text>
+      <rect x="${L}" y="131" width="${Math.max(8, xTo - L).toFixed(1)}" height="26" rx="6" fill="#0f4c81" />
+      <text x="${(xTo + 10).toFixed(1)}" y="148.5" font-size="13.5" font-weight="800" fill="#0f2a44">${v.toPct.toFixed(1)}%</text>
+
+      <line x1="${L}" y1="168" x2="${R}" y2="168" stroke="#cbd5e1" stroke-width="1.15" />
+      ${xMin > 0 ? `<text x="${L + 8}" y="164" font-size="9" font-weight="700" fill="#94a3b8">//</text>` : ''}
+      ${ticks.map(t => `<text x="${t.x.toFixed(1)}" y="186" text-anchor="middle" font-size="11" font-weight="500" fill="#64748b">${t.val.toFixed(1)}%</text>`).join('')}
     </svg>
   </div>`
+}
+
+function parsePesoShort(raw: string): number | null {
+  const m = raw.replace(/,/g, '').trim().match(/^([−-]?)₱?\s*(\d+(?:\.\d+)?)\s*([kKmMbB]?)$/)
+  if (!m) return null
+  const num = Number(m[2])
+  if (!Number.isFinite(num)) return null
+  const unit = m[3].toLowerCase()
+  const mult = unit === 'b' ? 1e9 : unit === 'm' ? 1e6 : unit === 'k' ? 1e3 : 1
+  return (m[1] ? -1 : 1) * num * mult
+}
+
+function parseOrderDecomposition(stat: {value: string; label: string} | undefined) {
+  if (!stat) return null
+  const countMatch = stat.value.match(/([\d,]+)\s*→\s*([\d,]+)/)
+  const sizeMatch = stat.label.match(/(₱[\d.,]+[kKmMbB]?)\s*→\s*(₱[\d.,]+[kKmMbB]?)/)
+  if (!countMatch && !sizeMatch) return null
+  const fromCount = countMatch ? Number(countMatch[1].replace(/,/g, '')) : null
+  const toCount = countMatch ? Number(countMatch[2].replace(/,/g, '')) : null
+  const fromSize = sizeMatch ? parsePesoShort(sizeMatch[1]) : null
+  const toSize = sizeMatch ? parsePesoShort(sizeMatch[2]) : null
+  return {
+    orders: fromCount !== null && toCount !== null && fromCount > 0
+      ? {
+          fromLabel: fromCount.toLocaleString('en-US'),
+          toLabel: toCount.toLocaleString('en-US'),
+          fromVal: fromCount,
+          toVal: toCount,
+          pctChange: ((toCount - fromCount) / fromCount) * 100,
+        }
+      : null,
+    avgSize: sizeMatch && fromSize !== null && toSize !== null && fromSize > 0
+      ? {
+          fromLabel: sizeMatch[1],
+          toLabel: sizeMatch[2],
+          fromVal: fromSize,
+          toVal: toSize,
+          pctChange: ((toSize - fromSize) / fromSize) * 100,
+        }
+      : null,
+  }
+}
+
+function diagnosticsSplitCardHtml(
+  c: InsightCard,
+  v: Extract<Visual, {kind: 'margin-bridge'}>,
+  tags: string,
+  detailNotes: string,
+  details: string,
+): string {
+  const salesStat = c.stats?.[0]
+  const marginStat = c.stats?.[1]
+  const orderDecomp = parseOrderDecomposition(c.stats?.[2])
+
+  const periodPill = c.scope?.period ? `<span class="ia-badge">${esc(c.scope.period.replace(/,\s*/, ' · '))}</span>` : ''
+  const salesVal = salesStat?.value ?? '—'
+  const salesNeg = salesVal.trim().startsWith('-') || salesVal.trim().startsWith('−')
+  const baseLabel = c.scope?.denominator ? c.scope.denominator.replace(/^Base:\s*/i, 'Base ').replace(/\s+in\s+\d{4}$/, '') : ''
+
+  const marginDiff = v.toPct - v.fromPct
+  const marginTone = marginDiff > 0.04 ? 'up' : marginDiff < -0.04 ? 'down' : 'neutral'
+  const marginArrow = marginDiff > 0.04 ? '↗ ' : marginDiff < -0.04 ? '↘ ' : ''
+  const marginDeltaText = marginStat?.value ?? `${marginDiff >= 0 ? '+' : '−'}${Math.abs(marginDiff).toFixed(1)} pts`
+
+  const rawMin = Math.min(v.fromPct, v.fromPct + v.mixPts, v.toPct)
+  const rawMax = Math.max(v.fromPct, v.fromPct + v.mixPts, v.toPct)
+  const pad = Math.max(0.45, (rawMax - rawMin) * 0.45)
+  const scaleMin = Math.max(0, Math.floor((rawMin - pad) * 2) / 2).toFixed(1)
+  const scaleMax = (Math.ceil((rawMax + pad) * 2) / 2).toFixed(1)
+
+  const fmtPctDelta = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(1)}%`
+  const renderPairRow = (
+    name: string,
+    item: {fromLabel: string; toLabel: string; fromVal: number; toVal: number; pctChange: number},
+  ) => {
+    const maxV = Math.max(item.fromVal, item.toVal, 1)
+    const wFrom = Math.max(8, (item.fromVal / maxV) * 100)
+    const wTo = Math.max(8, (item.toVal / maxV) * 100)
+    const tone = item.pctChange >= 0 ? 'up' : 'down'
+    return `<div class="ia-dx-ditem">
+      <div class="ia-dx-dhead">
+        <span class="ia-dx-dname">${esc(name)}</span>
+        <div class="ia-dx-dnums">
+          <span class="ia-dx-dfrom">${esc(item.fromLabel)}</span>
+          <span class="ia-dx-darr" aria-hidden="true">→</span>
+          <span class="ia-dx-dto">${esc(item.toLabel)}</span>
+          <span class="ia-dx-delta" data-tone="${tone}">${esc(fmtPctDelta(item.pctChange))}</span>
+        </div>
+      </div>
+      <div class="ia-dx-pbars" aria-hidden="true">
+        <div class="ia-dx-bline"><span class="ia-dx-byr">${esc(v.fromLabel)}</span><div class="ia-dx-btrack"><div class="ia-dx-bfill" style="width:${wFrom.toFixed(1)}%"></div></div></div>
+        <div class="ia-dx-bline"><span class="ia-dx-byr is-target">${esc(v.toLabel)}</span><div class="ia-dx-btrack"><div class="ia-dx-bfill" data-tone="${tone}" style="width:${wTo.toFixed(1)}%"></div></div></div>
+      </div>
+    </div>`
+  }
+
+  const decompHtml = orderDecomp && (orderDecomp.avgSize || orderDecomp.orders)
+    ? `<div class="ia-dx-decomp">
+        ${orderDecomp.avgSize ? renderPairRow('Avg. order size', orderDecomp.avgSize) : ''}
+        ${orderDecomp.orders ? renderPairRow('Order count', orderDecomp.orders) : ''}
+      </div>`
+    : (salesStat?.label ? `<p class="ia-dx-sub">${esc(salesStat.label)}</p>` : '')
+
+  const salesTakeaway = orderDecomp?.avgSize && orderDecomp?.orders
+    ? orderDecomp.orders.pctChange < 0 && orderDecomp.avgSize.pctChange > 0
+      ? `<strong>Sales driver:</strong> Fewer orders, offset by <strong>${esc(fmtPctDelta(orderDecomp.avgSize.pctChange))} larger</strong> average order size.`
+      : orderDecomp.orders.pctChange > 0 && orderDecomp.avgSize.pctChange > 0
+        ? `<strong>Sales driver:</strong> Both order count (<strong>${esc(fmtPctDelta(orderDecomp.orders.pctChange))}</strong>) and average order size (<strong>${esc(fmtPctDelta(orderDecomp.avgSize.pctChange))}</strong>) grew.`
+        : `<strong>Sales driver:</strong> Orders moved <strong>${esc(fmtPctDelta(orderDecomp.orders.pctChange))}</strong> while average order size moved <strong>${esc(fmtPctDelta(orderDecomp.avgSize.pctChange))}</strong>.`
+    : (salesStat?.label ? `<strong>Scope:</strong> ${esc(salesStat.label)}` : '')
+
+  const absSum = Math.abs(v.mixPts) + Math.abs(v.ratePts)
+  const sameSign = absSum > 0.05 && Math.sign(v.mixPts) === Math.sign(v.ratePts) && v.mixPts !== 0 && v.ratePts !== 0
+  const rateDominant = Math.abs(v.ratePts) >= Math.abs(v.mixPts)
+  const dominantPct = sameSign ? Math.round((Math.abs(rateDominant ? v.ratePts : v.mixPts) / absSum) * 100) : null
+  const dominantPts = `${(rateDominant ? v.ratePts : v.mixPts) >= 0 ? '+' : '−'}${Math.abs(rateDominant ? v.ratePts : v.mixPts).toFixed(1)} pts`
+  const marginTakeaway = rateDominant
+    ? `<strong>Margin driver:</strong> ${dominantPct !== null ? `<strong>${dominantPct}%</strong> came from ` : 'Led by '}unit pricing &amp; product cost (${esc(dominantPts)}).`
+    : `<strong>Margin driver:</strong> ${dominantPct !== null ? `<strong>${dominantPct}%</strong> came from ` : 'Led by '}product mix shifts (${esc(dominantPts)}).`
+
+  const caveatsHtml = c.caveats.length
+    ? `<ul class="ia-dx-caveats" data-insight-caveats>${c.caveats.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : ''
+
+  const scopeHtml = c.scope
+    ? `<div class="ia-scope" data-insight-scope><span>${esc(c.scope.period)}</span><span>${esc(c.scope.population)}</span>${c.scope.denominator ? `<span>${esc(c.scope.denominator)}</span>` : ''}</div>`
+    : ''
+
+  const modelDl = c.model
+    ? `<dl data-insight-model><dt>Method</dt><dd>${esc(c.model.name)}</dd><dt>How it works</dt><dd>${esc(c.model.how)}</dd><dt>Why this method</dt><dd>${esc(c.model.why)}</dd><dt>Evidence to defend it</dt><dd>${esc(c.model.defend)}</dd></dl>`
+    : ''
+
+  const actionHtml = c.decision
+    ? `<p class="ia-dx-action" data-light="${esc(c.decision.light)}" data-insight-decision title="${esc(c.decision.rule)}"><span class="ia-light" data-light="${esc(c.decision.light)}" aria-hidden="true"></span><span><span class="sr-only">${esc(LIGHT_WORD[c.decision.light] ?? '')}: </span>${esc(c.decision.text)}</span></p>`
+    : ''
+
+  return `<article class="ia-card ia-single ia-dx-card" data-insight-card="${esc(c.id)}" data-insight-status="ok">
+    <header class="ia-head">
+      <div class="ia-dx-head-left">
+        <span class="ia-step">${esc(c.step)} · ${esc(LAYER_LABEL[c.layer] ?? c.layer)}</span>
+        <h3 class="ia-q">${esc(c.question)}</h3>
+      </div>
+      <div class="ia-tags">${periodPill}${tags}</div>
+    </header>
+    <div class="ia-dx-grid">
+      <section class="ia-dx-pane" aria-label="Sales change">
+        <div class="ia-dx-top">
+          <div class="ia-dx-kicker-row">
+            <span class="ia-dx-kicker">1. Sales Change</span>
+            ${baseLabel ? `<span class="ia-dx-meta">${esc(baseLabel)}</span>` : ''}
+          </div>
+          <div class="ia-dx-hero">
+            <span class="ia-dx-val">${esc(salesVal)}</span>
+            <span class="ia-dx-delta" data-tone="${salesNeg ? 'down' : 'up'}">Same months</span>
+          </div>
+          ${caveatsHtml}
+        </div>
+        ${decompHtml}
+        ${salesTakeaway ? `<p class="ia-dx-takeaway">${salesTakeaway}</p>` : ''}
+      </section>
+      <section class="ia-dx-pane" aria-label="Gross margin change">
+        <div class="ia-dx-top">
+          <div class="ia-dx-kicker-row">
+            <span class="ia-dx-kicker">2. Gross Margin Change</span>
+            <span class="ia-dx-meta">Scale: ${scaleMin}%–${scaleMax}%</span>
+          </div>
+          <div class="ia-dx-hero">
+            <span class="ia-dx-val">${v.toPct.toFixed(1)}%</span>
+            <span class="ia-dx-delta" data-tone="${marginTone}">${marginArrow}${esc(marginDeltaText)}</span>
+          </div>
+          <p class="ia-dx-sub">${marginDiff >= 0 ? 'Up' : 'Down'} from ${v.fromPct.toFixed(1)}% in ${esc(v.fromLabel)} (full years recorded)</p>
+        </div>
+        ${marginBridgeSvgHtml(v, true)}
+        <p class="ia-dx-takeaway">${marginTakeaway}</p>
+      </section>
+    </div>
+    <div class="ia-dx-foot ia-foot">
+      ${actionHtml}
+      <details>
+        <summary>Method &amp; details${c.dataThrough ? `<span class="ia-dx-foot-date">· Through ${esc(c.dataThrough)}</span>` : ''}</summary>
+        <div class="ia-dx-details-body">
+          ${c.answer ? `<p class="ia-answer">${esc(c.answer)}</p>` : ''}
+          ${scopeHtml}
+          ${detailNotes}
+          ${modelDl}
+          <table>${details}${c.dataThrough ? `<tr><th scope="row">Data through</th><td>${esc(c.dataThrough)}</td></tr>` : ''}</table>
+        </div>
+      </details>
+    </div>
+  </article>`
 }
 
 function leadTimeCompareHtml(v: Extract<Visual, {kind: 'lead-time-compare'}>): string {
@@ -677,6 +945,9 @@ export function cardHtml(c: InsightCard, single = false): string {
     ${c.meaning ? `<p class="ia-meaning"><b>What it means:</b> ${esc(c.meaning)}</p>` : ''}
     ${c.model ? `<p class="ia-read" data-insight-read><b>How to read it:</b> ${esc(c.model.read)}</p>` : ''}
   </div>`
+  if (single && c.page === 'diagnostics' && c.visual?.kind === 'margin-bridge' && visualIsDrawable(c.visual)) {
+    return diagnosticsSplitCardHtml(c, c.visual, tags, detailNotes, details)
+  }
   const actionBtn = single
     ? ''
     : c.page === 'forecast'

@@ -83,7 +83,7 @@ test('headline sales use matched months while margin keeps its own eligible cost
   })
   await page.locator('[data-sales-output-tab="trend"]').click()
   await expect(page.locator('#salesGrowthOverview')).toHaveCount(0)
-  await expect(page.locator('#page-revenue > .kpi-grid')).toBeVisible()
+  await expect(page.locator('#page-revenue .kpi-grid')).toBeVisible()
   await expect(page.locator('#salesTrendEvidence #salesSupportingEvidence')).toHaveCount(1)
   for (const id of ['salesNetRevenue', 'salesGrossProfit', 'salesGrossMargin']) await expect(page.locator('#' + id).locator('..').locator('.kpi-sub').first()).toContainText('Jan 2025–Mar 2025')
 })

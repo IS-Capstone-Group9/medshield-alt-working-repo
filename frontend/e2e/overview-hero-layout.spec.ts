@@ -3,7 +3,7 @@ import { fixtureDashboard, mountDashboardHarness } from './helpers/dashboard-har
 
 // These specs cover the classic single-page Overview; the 3-tab workspace is covered by overview-workspace.spec.ts.
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
+  await page.addInitScript(() => window.history.replaceState(null, '', '?overview=classic'))
 })
 
 // Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.

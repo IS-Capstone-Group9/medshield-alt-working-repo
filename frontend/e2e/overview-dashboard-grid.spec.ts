@@ -5,7 +5,7 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 
 // These specs cover the classic single-page Overview; the 3-tab workspace is covered by overview-workspace.spec.ts.
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
+  await page.addInitScript(() => window.history.replaceState(null, '', '?overview=classic'))
 })
 
 // Synthetic observations test the layout and existing annual aggregation only.

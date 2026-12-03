@@ -31,12 +31,14 @@ async function openOverview(page: Page, width = 1440, fixtures?: Record<string, 
   await expect(page.locator('#overviewMonthly')).toBeVisible()
 }
 
-test('Overview 3-tab workspace switches cleanly and falls back to Classic view on click', async ({ page }) => {
+test('Overview defaults to tabbed workspace without layout switcher and ignores stale classic localStorage', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('medshield_overview_layout', 'classic'))
   await openOverview(page, 1440)
 
   const overview = page.locator('#page-overview')
   await expect(overview).toHaveAttribute('data-overview-workspace', 'tabbed')
   await expect(overview).toHaveAttribute('data-overview-tab', 'summary')
+  await expect(page.locator('.overview-layout-switch')).toHaveCount(0)
 
   const tabs = page.locator('#page-overview .overview-task-tabs button[role="tab"]')
   await expect(tabs).toHaveText(['Executive Summary', 'Business Answers', 'Sales Patterns & Calendar', 'Planning Brief'])
@@ -51,20 +53,13 @@ test('Overview 3-tab workspace switches cleanly and falls back to Classic view o
   await expect(page.locator('#ovmKpis')).toBeHidden()
   await expect(page.locator('#ovmHistory')).toBeVisible()
 
-  // Switch to Classic view fallback
-  await page.locator('.overview-layout-switch button[data-overview-layout="classic"]').click()
-  await expect(overview).toHaveAttribute('data-overview-workspace', 'classic')
-  await expect(page.locator('#page-overview .overview-task-tabs')).toBeHidden()
+  // Switch back to Executive Summary
+  await tabs.nth(0).click()
+  await expect(overview).toHaveAttribute('data-overview-tab', 'summary')
   await expect(page.locator('#ovmKpis')).toBeVisible()
-  await expect(page.locator('#ovmHistory')).toBeVisible()
-
-  // Switch back to 3-tab view
-  await page.locator('.overview-layout-switch button[data-overview-layout="tabbed"]').click()
-  await expect(overview).toHaveAttribute('data-overview-workspace', 'tabbed')
-  await expect(page.locator('#page-overview .overview-task-tabs')).toBeVisible()
 })
 
-test('Overview 3-tab view and Classic fallback have zero horizontal overflow at 390px', async ({ page }) => {
+test('Overview tabbed view has zero horizontal overflow at 390px', async ({ page }) => {
   await openOverview(page, 390)
 
   const checkNoOverflow = async () => {
@@ -75,7 +70,7 @@ test('Overview 3-tab view and Classic fallback have zero horizontal overflow at 
   await checkNoOverflow()
   await page.locator('#page-overview .overview-task-tabs button[data-overview-tab-button="patterns"]').click()
   await checkNoOverflow()
-  await page.locator('.overview-layout-switch button[data-overview-layout="classic"]').click()
+  await page.locator('#page-overview .overview-task-tabs button[data-overview-tab-button="planning"]').click()
   await checkNoOverflow()
 })
 

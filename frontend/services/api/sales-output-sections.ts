@@ -77,6 +77,8 @@ export function installSalesOutputSections(root: Element) {
   const move = (node: Element | null | undefined, name: string) => {
     if (node && !panel(name).contains(node)) panel(name).append(node)
   }
+  const kpiGrid = page.querySelector<HTMLElement>(':scope > .kpi-grid')
+  if (kpiGrid) panel('trend').prepend(kpiGrid)
   move(root.querySelector('#revenueDetailChart')?.closest('.chart-card'), 'trend')
   move(root.querySelector('#salesMovementCard'), 'trend')
   move(root.querySelector('#growthChart')?.closest('.chart-card'), 'growth')
