@@ -78,7 +78,7 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
     heading.textContent = title
     guide.append(summary, heading)
     const lines = [['Evidence type', kind], ['Use this page to', meaning], ['Where to check', evidence]]
-    if (financialPages.has(id)) lines.push(['Financial scope', 'Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.'])
+    if (financialPages.has(id)) lines.push(['Financial scope', 'Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain limited to recorded product lines.'])
     for (const [label, value] of lines) {
       const paragraph = document.createElement('p')
       paragraph.className = 'chart-subtitle'

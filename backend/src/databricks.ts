@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { currentRequestSignal, recordRequestMetric } from './requestContext'
-import { OperationDeadline, StatementAdmission, isSafelyCancellableRead, runtimeClock, type RuntimeClock } from './databricksRuntime'
+import { OperationDeadline, StatementAdmission, isConnectRetryableRead, isSafelyCancellableRead, runtimeClock, type RuntimeClock } from './databricksRuntime'
 
 const YEARLY_DASHBOARD_VIEW = 'vw_dashboard_yearly_sales_candidate'
 const EXTERNAL_SIGNALS_VIEW = 'vw_dss_external_signals_candidate'
@@ -272,6 +272,13 @@ export interface StatementExecutorDependencies {
   fetch?: typeof fetch
   clock?: RuntimeClock
   admission?: StatementAdmission
+  connectRetries?: number
+}
+
+/** Connection-establishment retries for conservative reads; 1 restores the previous single retry. */
+export function databricksConnectRetries(env = process.env): number {
+  const value = Number(env.DATABRICKS_CONNECT_RETRIES)
+  return env.DATABRICKS_CONNECT_RETRIES?.trim() && Number.isInteger(value) && value >= 0 && value <= 3 ? value : 2
 }
 
 /** The factory makes real request sequencing testable without a live warehouse. */
@@ -284,6 +291,9 @@ export function createDatabricksStatementExecutor(dependencies: StatementExecuto
     const rowLimit = Math.min(Math.max(options.rowLimit ?? 100, 1), 50_000)
     const timeoutMs = Math.min(Math.max(options.timeoutMs ?? 60_000, 5_000), 120_000)
     const canCancel = options.cancellation !== 'never' && isSafelyCancellableRead(statement)
+    const canRetryConnect = options.cancellation !== 'never' && isConnectRetryableRead(statement)
+    // Read per statement: the shared executor is created before the gateway loads its environment.
+    const maxConnectRetries = dependencies.connectRetries ?? databricksConnectRetries()
     const operation = new OperationDeadline(timeoutMs, clock, options.signal ?? (canCancel ? currentRequestSignal() : undefined))
     const admission = dependencies.admission ?? statementAdmission()
     let release: (() => void) | undefined
@@ -303,10 +313,11 @@ export function createDatabricksStatementExecutor(dependencies: StatementExecuto
           break
         } catch (error) {
           const code = (error as {cause?: {code?: string}})?.cause?.code
-          // Connection establishment failed before a response; retry only a
-          // conservative read, once per statement, inside the original budget.
-          // Resets, response/body failures, HTTP errors and mutations are not retried.
-          if (!canCancel || code !== 'UND_ERR_CONNECT_TIMEOUT' || connectionRetries >= 1) throw error
+          // Connection establishment failed before any request bytes reached the
+          // provider; retry only a conservative read, a bounded number of times,
+          // inside the original budget. Resets, response/body failures, HTTP
+          // errors and mutations are never retried.
+          if (!canRetryConnect || code !== 'UND_ERR_CONNECT_TIMEOUT' || connectionRetries >= maxConnectRetries) throw error
           operation.check()
           connectionRetries++
           recordRequestMetric('connectionRetries')

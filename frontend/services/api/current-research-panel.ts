@@ -48,7 +48,7 @@ export function installCurrentResearchPanel(root:HTMLElement,options:{rolling?:b
   const panel=document.createElement('section');panel.className='chart-card current-research';panel.setAttribute('aria-label','Current-source financial research')
   panel.innerHTML=`<style>.current-research{min-width:0;overflow-wrap:anywhere}.current-research p{line-height:1.6}.current-research .research-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}.current-research label{font-size:12px;font-weight:600}.current-research select{display:block;margin-top:6px;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text-primary)}.current-research .research-scroll{overflow-x:auto;max-width:100%}.current-research .research-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.current-research .research-chart{height:290px;position:relative;margin:20px 0}.current-research th,.current-research td{padding:10px;font-size:12px}.current-research button:focus-visible,.current-research select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:600px){.current-research{padding:14px}.current-research label{width:100%}.current-research select{width:100%}.current-research .research-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.current-research .research-chart{height:240px}}</style>
   <h2 id="currentResearchTitle" class="chart-title">Current-source financial research · Unpublished</h2>
-  <p>Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Itemized-product evidence does not establish complete company sales.</p>
+  <p>Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Product-level evidence does not establish complete company sales.</p>
   <p id="currentResearchStatus" role="status">Open Forecast to load current-source research.</p>
   <p id="currentResearchNotice"></p>
   <p id="currentResearchSelection"></p>
@@ -57,7 +57,7 @@ export function installCurrentResearchPanel(root:HTMLElement,options:{rolling?:b
   <details><summary>Exact monthly values</summary><div class="research-scroll" tabindex="0" role="region" aria-label="${rolling?'Monthly-refresh':'Fixed-origin'} research monthly values"><table id="currentResearchPoints" class="product-table"></table></div></details>
   <details><summary>Compare all frozen models</summary><p>Each column uses matching targets within that window. Extension rankings cannot replace the development-selected model. The two windows cover different years.</p><div class="research-scroll" tabindex="0" role="region" aria-label="${rolling?'Monthly-refresh':'Fixed-origin'} research model comparison"><table id="currentResearchComparison" class="product-table"></table></div></details>
   <details><summary>Source and limitations</summary><p id="currentResearchSource"></p><p id="currentResearchLimits"></p><p>No supported prediction interval is claimed. Recorded sales in pesos do not supply medicine quantities or approved purchase instructions.</p></details>`
-  if(rolling){panel.innerHTML=panel.innerHTML.replaceAll('currentResearch','rollingResearch');panel.setAttribute('aria-label','Monthly-refresh itemized financial research')}
+  if(rolling){panel.innerHTML=panel.innerHTML.replaceAll('currentResearch','rollingResearch');panel.setAttribute('aria-label','Monthly-refresh recorded-sales financial research')}
   existing.before(panel)
   const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#'+(rolling?id.replace('currentResearch','rollingResearch'):id))!
   const model=el<HTMLSelectElement>('currentResearchModel'),stage=el<HTMLSelectElement>('currentResearchStage'),download=el<HTMLButtonElement>('currentResearchExport')
@@ -71,7 +71,7 @@ export function installCurrentResearchPanel(root:HTMLElement,options:{rolling?:b
     if(!data)return
     if(!stagesFor(data).includes(stage.value as Stage))stage.value=stagesFor(data)[0]
     const itemized=data.scope.contracts_excluded===true
-    el('currentResearchTitle').textContent=rolling?'Monthly-refresh forecast research · Unpublished':itemized?'Itemized sales forecast research · Unpublished':'Current-source financial research · Unpublished'
+    el('currentResearchTitle').textContent=rolling?'Monthly-refresh forecast research · Unpublished':itemized?'Recorded sales forecast research · Unpublished':'Current-source financial research · Unpublished'
     el('currentResearchNotice').textContent=rolling?'Monthly refits · '+lead.value+' month(s) ahead · All buyers. Independent of Analysis filters. Substantial errors and underprediction remain; no operational activation.':itemized?'Contracts excluded · All buyers · Independent of Analysis filters. Errors are substantial; this reference is not approved for operational forecasting. No future projections were generated.':'Research only. Publication and operational activation are not approved.'
     if(stage.value==='future')model.value=data.selection.model_id
     model.disabled=stage.value==='future'

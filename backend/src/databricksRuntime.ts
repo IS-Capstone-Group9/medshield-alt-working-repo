@@ -33,6 +33,19 @@ export function isSafelyCancellableRead(statement: string): boolean {
   return !/\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|REPLACE|OPTIMIZE|VACUUM|RESTORE|COPY|SET|USE|CALL|REFRESH|ANALYZE)\b/i.test(sql)
 }
 
+/**
+ * Connection-establishment retry eligibility. A connect timeout means no request bytes reached
+ * the provider, so a read-only CTE is as safe to resend as a plain SELECT. Cancellation stays
+ * governed by isSafelyCancellableRead; mutations and multi-statement SQL are never retried.
+ */
+export function isConnectRetryableRead(statement: string): boolean {
+  if (isSafelyCancellableRead(statement)) return true
+  const sql = statement.replace(/^(?:\s|--[^\r\n]*(?:\r?\n|$)|\/\*[\s\S]*?\*\/)+/, '').trim()
+  if (!/^WITH\b/i.test(sql) || !/\bSELECT\b/i.test(sql)) return false
+  if (sql.replace(/;\s*$/, '').includes(';')) return false
+  return !/\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|REPLACE|OPTIMIZE|VACUUM|RESTORE|COPY|SET|USE|CALL|REFRESH|ANALYZE)\b/i.test(sql)
+}
+
 /** One monotonic budget, including admission and response-body/chunk reads. */
 export class OperationDeadline {
   readonly signal: AbortSignal

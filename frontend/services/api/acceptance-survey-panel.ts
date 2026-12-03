@@ -12,6 +12,11 @@ export function installAcceptanceSurveyPanel(root: HTMLElement) {
   const panel = document.createElement('section')
   panel.className = 'chart-card'; panel.id = 'acceptanceSurvey'
   panel.innerHTML = `<style>${PANEL_CSS('acceptanceSurvey')}
+    #acceptanceSurvey{padding:0!important;overflow:hidden;border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);background:var(--ms-card-bg,#fff)}
+    #acceptanceSurvey .sv-head{background:#0f2a44;color:#fff;padding:16px 20px}
+    #acceptanceSurvey .sv-head h2{margin:0;font-size:16px;font-weight:700;color:#fff!important;line-height:1.3}
+    #acceptanceSurvey .sv-head .sv-sub{margin:4px 0 0;font-size:12.5px;color:#d5e4ef;line-height:1.45}
+    #acceptanceSurvey .sv-body{padding:16px 20px}
     #acceptanceSurvey fieldset{border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-3) var(--space-4);margin:var(--space-2) 0;min-width:0}
     #acceptanceSurvey legend{font-size:13px;font-weight:600;padding:0 4px;color:var(--text-primary)}
     #acceptanceSurvey .sv-q{padding:var(--space-2) 0;border-bottom:1px solid var(--border)}#acceptanceSurvey .sv-q:last-child{border-bottom:0}
@@ -22,11 +27,14 @@ export function installAcceptanceSurveyPanel(root: HTMLElement) {
     #acceptanceSurvey .sv-progress{height:6px;border-radius:3px;background:color-mix(in srgb,var(--text-secondary) 12%,transparent);overflow:hidden;margin:var(--space-2) 0}
     #acceptanceSurvey .sv-progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
     #acceptanceSurvey .sv-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-    #acceptanceSurvey .sv-done{padding:var(--space-3) var(--space-4);border-radius:var(--radius-card);border:1px solid color-mix(in srgb,#2f7d5b 45%,transparent);background:color-mix(in srgb,#2f7d5b 8%,transparent)}
+    #acceptanceSurvey .sv-done{padding:var(--space-3) var(--space-4);border-radius:var(--radius-card);border:1px solid #cbd9e6;background:#e8eff6;color:#0f2a44}
     @media(max-width:650px){#acceptanceSurvey .sv-scale label{font-size:10px}}
     @media(prefers-reduced-motion:reduce){#acceptanceSurvey .sv-progress span{transition:none}}</style>
-    <h2 class="chart-title">Client feedback survey</h2>
-    <p class="pk-lead">Takes about 3 minutes after the walkthrough. Answers are saved with your login as an audit record and used to evaluate the system (System Usability Scale plus three usefulness questions).</p>
+    <header class="sv-head">
+      <h2 class="chart-title">Client feedback survey</h2>
+      <p class="sv-sub">Takes about 3 minutes after the walkthrough. Answers are saved with your login as an audit record and used to evaluate the system (System Usability Scale plus three usefulness questions).</p>
+    </header>
+    <div class="sv-body">
     <p id="acceptanceSurveyStatus" role="status">Open Data Source to load the survey.</p>
     <form id="acceptanceSurveyForm" hidden novalidate>
       <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:inline-grid;gap:4px">Your role<select id="acceptanceSurveyRole" required><option value="">Choose…</option></select></label>
@@ -35,9 +43,10 @@ export function installAcceptanceSurveyPanel(root: HTMLElement) {
       <fieldset><legend>Ease of use</legend><div id="acceptanceSurveySus"></div></fieldset>
       <fieldset><legend>Usefulness for MedShield</legend><div id="acceptanceSurveyUse"></div></fieldset>
       <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:grid;gap:4px">Anything to improve? (optional)<textarea id="acceptanceSurveyComment" rows="3" maxlength="1000"></textarea></label>
-      <div class="sv-actions"><button type="submit" class="btn btn-primary" id="acceptanceSurveySubmit" disabled>Submit feedback</button><span id="acceptanceSurveyError" role="alert" style="color:#b23b3b;font-size:13px"></span></div>
+      <div class="sv-actions"><button type="submit" class="btn btn-primary" id="acceptanceSurveySubmit" disabled>Submit feedback</button><span id="acceptanceSurveyError" role="alert" style="color:#475569;font-size:13px"></span></div>
     </form>
-    <div id="acceptanceSurveyDone" class="sv-done" hidden></div>`
+    <div id="acceptanceSurveyDone" class="sv-done" hidden></div>
+    </div>`
   host.append(panel)
   const el = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#acceptanceSurvey' + id)!
   const form = el<HTMLFormElement>('Form'), role = el<HTMLSelectElement>('Role')

@@ -4,7 +4,7 @@ import {selectFinancialScope} from './financial-scope'
 
 /** Decision 026: contract lines are NDA extra sales and are excluded everywhere; the scope is fixed, not selectable. */
 export const SALES_SCOPE_LABEL='Sales'
-const SCOPE_GUIDANCE='Itemized sales · 2017–2026 · Excl. NDA contracts'
+const SCOPE_GUIDANCE='Recorded sales · 2017–2026 · Excl. NDA contracts'
 
 /** Keep both presentations and the persistent KPI context on the same request state. */
 export function updateSalesScopeStatus(root:HTMLElement,message:string,state:'loading'|'ready'|'unavailable'='ready') {

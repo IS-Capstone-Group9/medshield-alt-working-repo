@@ -21,7 +21,7 @@ import { installDashboardHelp } from './dashboard-help'
 
 // These controllers belong to this dashboard runtime, never to the shared API
 // client. Replacing one family must not cancel a different panel's transport.
-type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export'
+type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export' | 'gap-drivers'
 const dashboardRequestControllers = new Map<DashboardRequestFamily, AbortController>()
 function beginDashboardRequest(family: DashboardRequestFamily) {
   dashboardRequestControllers.get(family)?.abort()
@@ -135,8 +135,9 @@ export async function refreshForecastGapDrivers(): Promise<boolean> {
     if (request !== gapDriversRequest || (window as any).setForecastGapDriversData !== apply) return false
     apply(data)
     return true
-  } catch {
+  } catch (error) {
     if (controller.signal.aborted) return false
+    console.warn('[MedShield] Forecast gap drivers request failed', error)
     if (request === gapDriversRequest && (window as any).setForecastGapDriversData === apply) {
       apply(null, 'Forecast gap drivers unavailable from Databricks Gold for the selected scope. No substitute values were used.')
     }

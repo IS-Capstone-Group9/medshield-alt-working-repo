@@ -20,7 +20,7 @@ function card(page: string, i: number, year: string | null) {
     decision: { text: `Fixture decision for ${page}.`, light: page === 'planning' ? 'red' : page === 'diagnostics' ? 'amber' : 'green', rule: 'Fixture rule.' },
     visual: VISUALS[page] ?? { kind: 'stacked-split', leftPct: 55.4, rightPct: 44.6, leftLabel: 'Routine orders', rightLabel: 'Large orders (₱500k+)', title: 'Jan 2020–Sep 2026 sales mix' },
     answer: `Fixture answer for ${page} (${year ?? 'all years'}).`, meaning: 'Fixture meaning.',
-    scope: { period: year ?? 'Jan 2017–Sep 2026', population: 'Itemized net sales', denominator: 'Margin: ₱567.0M with margin data' },
+    scope: { period: year ?? 'Jan 2017–Sep 2026', population: 'Recorded net sales', denominator: 'Margin: ₱567.0M with margin data' },
     confidence: { dots: 3, phrase: 'Usually within about 10%' }, evidenceType: page === 'planning' ? 'Scenario' : 'Observed', retrospective: retro,
     caveats: [...(page === 'planning' ? ['Planning scenario, not a purchase order.'] : []), ...(retro ? ['Tested on past data; not yet checked on new months.'] : [])],
     model: { name: `Fixture method for ${page}`, how: 'Fixture how.', why: 'Fixture why.', read: 'Fixture read.', defend: 'Fixture evidence.' },
@@ -56,7 +56,7 @@ test('Overview → Business Answers renders all seven cards with scope, tags and
   await expect(cards).toHaveCount(7)
   await expect(page.locator('#overviewMonthly')).toBeHidden()
   await expect(cards.first()).toContainText('₱638.0M')
-  await expect(page.locator('#overviewAnswersPanel [data-insight-scope]').first()).toContainText('Itemized net sales')
+  await expect(page.locator('#overviewAnswersPanel [data-insight-scope]').first()).toContainText('Recorded net sales')
   await expect(page.locator('#overviewAnswersPanel [data-insight-card="products-card"] [data-insight-retro]')).toHaveText('Tested on past data')
   await expect(page.locator('#overviewAnswersPanel [data-insight-card="planning-card"] [data-insight-caveats]')).toContainText('Planning scenario, not a purchase order.')
   const summary = cards.first().locator('.ia-foot summary')

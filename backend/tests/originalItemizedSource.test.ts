@@ -6,6 +6,7 @@ import type {Request, Response as ExpressResponse, NextFunction} from 'express'
 import {ITEMIZED_CLASSIFICATION_BINDING as classificationPin, ITEMIZED_PREVIEW_BINDING as pin} from '../src/itemizedPreviewBinding'
 import {descriptiveBinding,readDescriptiveRelease} from '../src/descriptiveSource'
 import {originalItemizedFactSql,readOriginalItemizedRelease} from '../src/originalItemizedSource'
+import {validationOverlapEnabled} from '../src/itemizedPreview'
 import {requestContextMiddleware,withoutRequestCancellation} from '../src/requestContext'
 import {catalogProjection} from '../src/catalogContract'
 import {requireUncorrectedResearchEligible} from '../src/analyticalTruth'
@@ -98,11 +99,13 @@ test('overlapping HTTP readers share fresh original validation across a caller d
     unavailable = true
     const failed = await Promise.allSettled([request().release,request().release])
     assert.ok(failed.every(r => r.status === 'rejected' && /HTTP 503/.test(String(r.reason))))
-    assert.equal(f.calls.length, 6, 'A completed success cannot substitute for a failed fresh read')
+    // Sequential checks stop after the two history reads; overlapped checks issue all four independent reads.
+    const failedReads = validationOverlapEnabled() ? 4 : 2
+    assert.equal(f.calls.length, 4 + failedReads, 'A completed success cannot substitute for a failed fresh read')
 
     unavailable = false
     assert.equal((await request().release).dataset_id, pin.datasetId)
-    assert.equal(f.calls.length, 10, 'A failed shared read must be evicted')
+    assert.equal(f.calls.length, 8 + failedReads, 'A failed shared read must be evicted')
   } finally {
     proceed()
     globalThis.fetch = savedFetch

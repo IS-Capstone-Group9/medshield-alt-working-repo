@@ -64,7 +64,7 @@ export function installForecastGlancePanel(root: HTMLElement) {
     </div>
     <p id="fgFinding" class="analytical-finding"></p>
     <dl class="fg-metrics forecast-metrics forecast-ledger-strip forecast-ledger-r" id="fgMetrics" hidden>
-      <div class="forecast-ledger-cell"><dt>Routine sales estimate <span class="forecast-tag">Itemized</span></dt><dd><span id="fgRoutine">–</span><small>Excludes ₱500k+ large orders</small></dd></div>
+      <div class="forecast-ledger-cell"><dt>Routine sales estimate <span class="forecast-tag">Recorded</span></dt><dd><span id="fgRoutine">–</span><small>Excludes ₱500k+ large orders</small></dd></div>
       <div class="forecast-ledger-cell"><dt>Past sales-weighted error</dt><dd><span id="fgError">–</span><small id="fgErrorScope"></small></dd></div>
       <div class="forecast-ledger-cell forecast-ledger-subtle"><dt>Months with a large order</dt><dd><span id="fgChance">–</span><small id="fgChanceScope"></small></dd><dd id="fgChanceTicks" class="forecast-scale-block" hidden></dd></div>
     </dl></div>
@@ -268,7 +268,7 @@ export function installForecastGlancePanel(root: HTMLElement) {
     }
     const mismatch = (b && !chanceMatches) || (r && !readinessMatches)
     const missing = [!s && 'routine sales', rate === null && 'large-order rate', !range && 'government large-order range'].filter(Boolean)
-    st.textContent = `Candidate · Itemized sales${missing.length ? ` · Unavailable: ${missing.join(', ')}` : ''}${mismatch ? ' · Sources or periods differ' : ''}`
+    st.textContent = `Candidate · Recorded sales${missing.length ? ` · Unavailable: ${missing.join(', ')}` : ''}${mismatch ? ' · Sources or periods differ' : ''}`
     st.dataset.loaded = missing.length ? 'partial' : 'true'
   }
   const activate = (event: Event) => {

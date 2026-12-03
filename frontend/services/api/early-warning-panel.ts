@@ -162,9 +162,9 @@ const STYLE = `
   font-weight: 650;
   white-space: nowrap;
 }
-.ew-panel .ew-pill-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-.ew-panel .ew-pill-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-.ew-panel .ew-pill-red   { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.ew-panel .ew-pill-green { background: #e8eff6; color: #0f2a44; border: 1px solid #cbd9e6; }
+.ew-panel .ew-pill-amber { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.ew-panel .ew-pill-red   { background: #f8fafc; color: #334155; border: 1px solid #94a3b8; }
 .ew-panel .ew-pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 .ew-panel .ew-brief-strip {
   display: grid;

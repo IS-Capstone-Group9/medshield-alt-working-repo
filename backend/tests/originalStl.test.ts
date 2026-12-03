@@ -8,6 +8,7 @@ import type {AddressInfo} from 'node:net'
 import ts from 'typescript'
 import {readOriginalStl,ORIGINAL_STL_BINDING,originalStlCanonical} from '../src/originalStl'
 import {ITEMIZED_PREVIEW_BINDING as binding} from '../src/itemizedPreviewBinding'
+import {validationOverlapEnabled} from '../src/itemizedPreview'
 import {withFinancialScope,currentFinancialScope} from '../src/financialScope'
 import {readOriginalItemizedRelease} from '../src/originalItemizedSource'
 import type {DatabricksStatementOptions,DatabricksStatementResult} from '../src/databricks'
@@ -84,8 +85,10 @@ test('live monthly changes in money, matched margin basis, counts or coverage fa
 test('required warehouse failure has no previous-source or local-value fallback',async()=>{
   const release=await activeRelease();const calls:string[]=[]
   await assert.rejects(readOriginalStl(release,async sql=>{calls.push(sql);throw new Error('warehouse offline')}),/warehouse offline/)
-  assert.equal(calls.length,2) // The two source-history reads start together.
-  assert.ok(calls.every(sql=>sql.startsWith('DESCRIBE HISTORY')&&!sql.includes('medshield_original_stl_')))
+  // Sequential checks stop after the two history reads; overlapped checks start all four independent source reads.
+  assert.equal(calls.length,validationOverlapEnabled()?4:2)
+  assert.ok(calls.every(sql=>!sql.includes('medshield_original_stl_')),'No STL artifact is read after a required source failure')
+  assert.equal(calls.filter(sql=>sql.startsWith('DESCRIBE HISTORY')).length,2)
 })
 
 test('financial scope context never changes the independent itemized STL population',async()=>{

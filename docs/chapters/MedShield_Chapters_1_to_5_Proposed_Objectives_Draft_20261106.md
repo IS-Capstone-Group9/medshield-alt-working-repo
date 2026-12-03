@@ -36,7 +36,7 @@ To develop and evaluate a decision-support dashboard for MedShield that integrat
 |---|---|---|---|
 | SO1 | 2021–2025 regional baseline | 2017–Sept 2026 recorded sales, supported delivery areas | Longer history is available; area labels are what the source supports |
 | SO2 | Territories/accounts, predictive XGBoost ABC | Products and areas for review; descriptive ABC plus baseline-vs-XGBoost evaluation | No stable account IDs; classifier is evaluated, not assumed superior |
-| SO3 | Demand forecast from Dec 2026 with Prophet + DII/RSI | Time-ordered model evaluation; disease and weather data inform seasonal preparedness rather than drive forecasts | Prospective accuracy cannot be measured yet; disease/weather links were tested and not supported (decision 017) |
+| SO3 | Demand forecast from Dec 2026 with Prophet + DII/RSI | Time-ordered model evaluation; disease and weather data inform seasonal preparedness rather than drive forecasts | Prospective accuracy cannot be measured within the study: the client cannot provide October 2026 onward (decision 070); disease/weather links were tested and not supported (decision 017) |
 | SO4 | Reduce expiry wastage ≤5% | Entered-assumption EOQ/ROP, integer-pack and dated-feasibility scenarios | No physical stock, batch or expiry records exist |
 | SO5 | CSV workflow, Signal-2 alerts, collaborative filtering | Filters, provenance, availability notices, exports, review recommendations | Alerts and recommender are not implemented as verified outputs |
 

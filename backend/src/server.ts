@@ -129,12 +129,14 @@ import { filterMonthlyYear, parseMonthlyYear } from './monthlyQuery'
 import {
   completeRequiredPasswordReset,
   getLinkedAccount,
+  identityFailureStage,
   signInWithIdentifier,
   SupabaseServerSecretMissingError,
 } from './supabaseIdentity'
 import { createSupabaseAuthCache } from './supabaseAuthCache'
 import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
-import { requestContextMiddleware } from './requestContext'
+import { currentRequestId, requestContextMiddleware, timeRequestStage } from './requestContext'
+import { classifyAnalyticalFailure } from './analyticalFailure'
 
 function loadEnvironment(): void {
   const candidates = [
@@ -159,6 +161,8 @@ loadEnvironment()
 const authenticationMode = resolveAuthenticationMode()
 
 const app = express()
+// Do not advertise the server framework to clients.
+app.disable('x-powered-by')
 const port = Number(process.env.PORT ?? '5000')
 app.use(requestContextMiddleware)
 
@@ -370,11 +374,18 @@ async function authenticateRequest(
 
   let user: SessionUser | null
   try {
-    user = await authenticateSelectedMode(authenticationMode, token, {
+    user = await timeRequestStage('auth', () => authenticateSelectedMode(authenticationMode, token, {
       local: verifySessionToken, supabase: getSupabaseAuthUser,
-    })
+    }))
   } catch (error) {
-    console.error('Authentication token validation failed:', error)
+    // Sanitized: stage, error class and transport code only — never the token, identity or response body.
+    const failure = identityFailureStage(error)
+    const cause = (error as { cause?: { code?: unknown } } | undefined)?.cause?.code
+    console.error(JSON.stringify({ event: 'authentication_unavailable', request_id: currentRequestId(),
+      stage: failure?.stage ?? 'unknown', attempts: failure?.attempts ?? null,
+      error_name: error instanceof Error ? error.name : 'Error', cause_code: typeof cause === 'string' ? cause : undefined,
+      category: classifyAnalyticalFailure(error) === 'network' ? 'network' : 'service' }))
+    res.locals.failureCategory = 'authentication'
     return res.status(503).json({ error: 'Authentication service is unavailable', code: 'AUTHENTICATION_UNAVAILABLE' })
   }
 
@@ -434,13 +445,18 @@ function databricksDashboardFailure(res: Response, error: unknown): Response {
   if (error instanceof DatabricksDashboardInputError || error instanceof CatalogInputError || error instanceof SalesDiagnosticInputError) {
     return res.status(400).json({ error: error.message, code: 'INVALID_DATABRICKS_QUERY' })
   }
+  // Additive, sanitized category; status codes and error codes are unchanged.
+  const failureCategory = classifyAnalyticalFailure(error)
+  res.locals.failureCategory = failureCategory
   if (error instanceof DatabricksSourceUnavailableError) {
-    return res.status(503).json({ error: error.message, code: 'DATABRICKS_SOURCE_UNAVAILABLE' })
+    return res.status(503).json({ error: error.message, code: 'DATABRICKS_SOURCE_UNAVAILABLE', failure_category: failureCategory })
   }
-  console.error('Databricks dashboard query failed:', error)
+  console.error(JSON.stringify({ event: 'databricks_dashboard_failure', request_id: currentRequestId(),
+    failure_category: failureCategory, error_name: error instanceof Error ? error.name : 'Error' }))
   return res.status(502).json({
     error: 'Live Databricks dashboard data is unavailable. No local or mock fallback was used.',
     code: 'DATABRICKS_QUERY_FAILED',
+    failure_category: failureCategory,
   })
 }
 
@@ -626,7 +642,9 @@ app.get('/api/financial/dashboard', requireAuth, async (req:Request,res:Response
     if(Object.keys(req.query).some(key=>key!=='financial_scope')) throw new FinancialScopeError('The financial dashboard snapshot accepts financial_scope only; date/year display filters are applied to its matching daily series.')
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
     const result=await withFinancialScope(scope,async()=>{
-      const [snapshot,sectors]=await Promise.all([loadSnapshot(),getDatabricksSectorTrend()])
+      // Shared, process-retained validation; ~0 ms once validated. Timed separately from the measure reads.
+      if(process.env.DATABRICKS_DESCRIPTIVE_ADAPTER==='original_itemized_v1') await timeRequestStage('sourceValidation',descriptiveRelease)
+      const [snapshot,sectors]=await Promise.all([timeRequestStage('snapshot',loadSnapshot),timeRequestStage('sectors',getDatabricksSectorTrend)])
       return {snapshot,sectors}
     })
     return res.json(result)
@@ -1184,7 +1202,10 @@ app.get('/api/sales/forecast-gap-drivers', requireAuth, async (req: Request, res
   }
   try {
     const scope = parseGapDriversScope(input)
-    const cacheKey = `forecast-gap-drivers:${scope.sector}:${scope.product}:${scope.metric}:${scope.window}`
+    // Product-scoped and non-peso scopes return a fixed "not available" answer without a Databricks read.
+    // Keep them out of the shared cache so free-text product names cannot evict other entries.
+    if (scope.product || scope.metric !== 'revenue') return res.json(await readForecastGapDrivers(input))
+    const cacheKey = `forecast-gap-drivers:${scope.sector}:${scope.metric}:${scope.window}`
     return res.json(await cachedRead(cacheKey, () => readForecastGapDrivers(input)))
   } catch (error) {
     if (error instanceof ForecastGapDriversInputError) {
@@ -1684,6 +1705,8 @@ createGatewayHttpServer(app).listen(port, () => {
     void descriptiveRelease().then(release=>console.log(JSON.stringify({event:'original_itemized_source_validated',
       dataset_id:release.dataset_id,source_table:release.source_table,delta_version:release.fact_delta_version,
       itemized_classification:release.itemized_classification,candidate_only:true})))
-      .catch(()=>console.warn('Original Gold source validation unavailable; analytical requests fail closed.'))
+      .catch(error=>console.warn(JSON.stringify({event:'original_itemized_source_validation_failed',
+        failure_category:classifyAnalyticalFailure(error),error_name:error instanceof Error?error.name:'Error',
+        note:'Analytical requests fail closed; the next request retries validation.'})))
   }
 })

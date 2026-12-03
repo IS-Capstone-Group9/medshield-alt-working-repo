@@ -150,7 +150,7 @@ for (const width of [1440, 390]) {
       if (id === 'sales-data') {
         const scopePill = toolbar.locator('#salesScopeLedgerDescription')
         await expect(scopePill).toBeVisible()
-        await expect(scopePill).toContainText('Itemized sales')
+        await expect(scopePill).toContainText('Recorded sales')
         const tabsBox = (await active.locator('.sales-records-tabs').boundingBox())!
         const gap = tabsBox.y - (toolbarBox!.y + toolbarBox!.height)
         expect(gap, `Sales Records toolbar-to-tabs gap at ${width}px`).toBeLessThanOrEqual(28)

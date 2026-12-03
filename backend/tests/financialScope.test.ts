@@ -69,7 +69,8 @@ test('actual financial route handlers enforce auth, reject retired contract scop
     requireSalesExportRole:(req:any,res:any,next:any)=>['admin','manager'].includes(req.user.role)?next():res.sendStatus(403),
     requireMfa:(_req:any,_res:any,next:any)=>next(),
     auditSalesExport:async(_req:unknown, filename:string)=>{if(auditOutage)throw new Error('offline');auditEvents.push(filename)},
-    loadSnapshot:read,getDatabricksSectorTrend:read,getDatabricksSalesStatus:read,getDatabricksSalesSummary:read,getDatabricksSalesTransactions:read,
+    loadSnapshot:read,getDatabricksSectorTrend:read,descriptiveRelease:read,timeRequestStage:(_stage:string,work:()=>Promise<unknown>)=>work(),
+    process:{env:{DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}},getDatabricksSalesStatus:read,getDatabricksSalesSummary:read,getDatabricksSalesTransactions:read,
     getDatabricksFinancialLedgerCsv:async(input:unknown)=>({filename:'ledger.csv',csv:JSON.stringify(await read(input))}),
     salesEvidenceQuery:(req:any)=>({startDate:req.query.start_date,endDate:req.query.end_date}),
     databricksDashboardFailure:(res:any)=>res.status(503).json({error:'Required Gold unavailable; no fallback'})})

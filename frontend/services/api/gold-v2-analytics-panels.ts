@@ -149,7 +149,7 @@ const SHARED_STYLE = `
 .gv2-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0f2a44;color:#fff;padding:14px 20px}
 .gv2-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .gv2-head h2,.gv2-head h3{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#fff}
-.gv2-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#fde68a}
+.gv2-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#e2ecf5}
 .gv2-export{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .gv2-export:hover:not(:disabled){background:rgba(255,255,255,.22)}
 .gv2-export:disabled{opacity:.45;cursor:not-allowed}
@@ -171,20 +171,20 @@ const SHARED_STYLE = `
 .gv2-table thead th{background:#f8fafc;color:#334155;font-weight:700;font-size:12px;white-space:nowrap}
 .gv2-table tbody tr:last-child td{border-bottom:0}
 .gv2-num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gv2-pos{color:#166534;font-weight:600}
-.gv2-neg{color:#991b1b;font-weight:600}
-.gv2-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
-.gv2-pill-med{background:#e0f2fe;color:#075985}
-.gv2-pill-nonmed{background:#f1f5f9;color:#334155}
-.gv2-pill-unclass{background:#fef3c7;color:#92400e}
-.gv2-pill-routine{background:#dcfce7;color:#166534}
-.gv2-pill-tender{background:#fef3c7;color:#92400e}
-.gv2-pill-ondemand{background:#e0e7ff;color:#3730a3}
-.gv2-pill-sep{background:#f1f5f9;color:#334155}
+.gv2-pos{color:#0f2a44;font-weight:600}
+.gv2-neg{color:#475569;font-weight:600}
+.gv2-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.gv2-pill-med{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+.gv2-pill-nonmed{background:#f8fafc;color:#475569;border-color:#e2e8f0}
+.gv2-pill-unclass{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+.gv2-pill-routine{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+.gv2-pill-tender{background:#f1f5f9;color:#1e3a5f;border-color:#cbd5e1}
+.gv2-pill-ondemand{background:#f8fafc;color:#334155;border-color:#d5dee9}
+.gv2-pill-sep{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
 .gv2-bar-wrap{display:flex;align-items:center;gap:6px;min-width:92px}
 .gv2-bar{flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;display:flex}
-.gv2-bar-r{background:#1d4ed8;height:100%}
-.gv2-bar-l{background:#b45309;height:100%}
+.gv2-bar-r{background:#0f2a44;height:100%}
+.gv2-bar-l{background:#94a3b8;height:100%}
 .gv2-note{margin:12px 0 0;font-size:12px;line-height:1.5;color:#526477}
 @media(max-width:600px){.gv2-head{padding:12px 14px}.gv2-body{padding:12px 14px}}
 `
@@ -300,7 +300,7 @@ export function installGoldV2TaxonomyPanel(root: HTMLElement) {
   const render = () => {
     const slice = getSlice()
     if (!slice) return
-    q('gv2TaxScopeLine').textContent = `Applied to this panel: ${slice.label} · ${fmtM(slice.total)} itemized net sales · Approved analysis scope (Business Taxonomy v2)`
+    q('gv2TaxScopeLine').textContent = `Applied to this panel: ${slice.label} · ${fmtM(slice.total)} recorded net sales · Approved analysis scope (Business Taxonomy v2)`
     q('gv2TaxScopes').innerHTML = slice.scopes
       .map(
         (s) => `<li>

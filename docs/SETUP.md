@@ -10,6 +10,10 @@
    `queue` measurement tracks gateway admission, `warehouse` adds elapsed time
    across the request's SQL statements, and `app` tracks the HTTP request.
    Parallel statements can make the warehouse total exceed the request time.
+   `Server-Timing` also names the stages of the initial snapshot request:
+   `auth`, `validation`, `snapshot` and `sectors`. A failed analytical response
+   carries `failure_category` (`network`, `deadline`, `queue`, `provider`,
+   `source_integrity`, `configuration`, `cancelled` or `unknown`).
 3. If the first request is slow after idle, run
    `node --import tsx scripts/inspect-forecast-warehouse.ts` from `backend/` to
    check warehouse state and recent query timings. In Databricks Query History,
@@ -17,6 +21,15 @@
    Before a demo, open Overview once and confirm the Gold data loads.
    For recurring slowness with a running warehouse, investigate the longest
    query before changing admission limits or warehouse sizing.
+4. To time the gateway-side critical path without touching the running gateway,
+   run `node --import tsx scripts/measure-dashboard-load.ts --label <name> --repeat 2`
+   from `backend/`. It runs source validation, then the snapshot and sector reads,
+   in its own process and prints per-stage and per-statement timings (statement
+   hashes only, no SQL, rows or credentials). It excludes Supabase auth and browser time.
+5. If statements fail with `UND_ERR_CONNECT_TIMEOUT` (category `network`), the
+   machine's connection to the Databricks host is dropping TCP connects. Check the
+   network, VPN or firewall first; gateway retries only shorten the damage. The
+   3 December 2026 diagnosis is in [loading latency evidence](../outputs/loading_latency_20261203/README.md).
 
 Overview loads its core Gold response first. The headline summary and buyer-sector
 contribution begin once that response has been validated and applied. A failed
@@ -63,13 +76,15 @@ startup. Defaults apply when values are absent or invalid.
 
 | Setting | Default | Controls |
 |---|---:|---|
-| `DATABRICKS_QUERY_CONCURRENCY` | 3 | Active statement operations per process |
+| `DATABRICKS_QUERY_CONCURRENCY` | 6 | Active statement operations per process |
 | `DATABRICKS_QUERY_MAX_QUEUED` | 100 | Waiting statement operations per process |
 | `DATABRICKS_QUERY_QUEUE_TIMEOUT_MS` | 30000 | Queue wait limit, subject to the statement budget |
-| `DATABRICKS_QUERY_CACHE_TTL_MS` | 60000 | Descriptive query result retention |
+| `DATABRICKS_QUERY_CACHE_TTL_MS` | 300000 | Descriptive query result retention |
 | `DATABRICKS_QUERY_CACHE_MAX_ENTRIES` | 256 | Cached results per process |
 | `DATABRICKS_QUERY_CACHE_MAX_BYTES` | 33554432 | Serialized key and result byte budget |
 | `DATABRICKS_QUERY_CACHE_MAX_PENDING` | 128 | Distinct pending descriptive queries |
+| `DATABRICKS_CONNECT_RETRIES` | 2 | Connection-establishment retries (0–3) for conservative reads; `1` restores the pre-3 Dec 2026 behaviour |
+| `DATABRICKS_VALIDATION_OVERLAP` | on | `0` runs the original-source checks strictly in sequence (rollback switch) |
 
 Set `GATEWAY_REQUEST_METRICS=1` to emit one timing event per completed HTTP
 request. Events contain the generated request ID, method, route template,

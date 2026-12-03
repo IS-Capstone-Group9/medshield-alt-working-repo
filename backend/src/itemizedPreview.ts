@@ -95,46 +95,61 @@ async function validateSourceHistory(table:string,latest:DatabricksStatementResu
   assertMetadataOnlySourceHistory(complete.rows,version)
 }
 
+/** DATABRICKS_VALIDATION_OVERLAP=0 restores strictly sequential source checks (rollback switch). */
+export function validationOverlapEnabled(env = process.env): boolean {
+  return env.DATABRICKS_VALIDATION_OVERLAP?.trim() !== '0'
+}
+
 /** Pins are guard values only. Every measure is read from Gold; failures never return them. */
 export async function readItemizedPreviewSource(execute: Execute = executeDatabricksStatement, binding: ItemizedBinding = ITEMIZED_PREVIEW_BINDING) {
   validateBinding(binding)
   const fact = tableSql(binding.itemizedTable), receipt = tableSql(binding.receiptTable)
-  const histories = await Promise.all([fact, receipt].map(table => execute(`DESCRIBE HISTORY ${table} LIMIT 1`, {rowLimit: 1})))
-  await Promise.all([fact,receipt].map((table,index)=>validateSourceHistory(table,histories[index],execute)))
-  const envelope = (await execute(`SELECT dataset_id, record_id, payload_sha256, payload_b64 FROM ${receipt} VERSION AS OF 0`, {rowLimit: 2})).rows
-  assert.equal(envelope.length, 1, 'Ambiguous original Gold receipt')
-  assert.equal(envelope[0].dataset_id, binding.datasetId)
-  assert.equal(envelope[0].record_id, 'gold_receipt')
-  assert.equal(envelope[0].payload_sha256, binding.receiptSha256)
-  const body = inflateSync(Buffer.from(envelope[0].payload_b64 ?? '', 'base64'), {maxOutputLength: 2 * 1024 * 1024})
-  assert.equal(createHash('sha256').update(body).digest('hex'), binding.receiptSha256, 'Original Gold receipt checksum differs')
-  assert.deepEqual(JSON.parse(body.toString('utf8')), binding.expectedGoldReceipt, 'Original Gold receipt identity differs')
-  const validation = (await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT source_record_id) AS unique_records,
-    COUNT(DISTINCT dataset_id) AS dataset_count, MIN(dataset_id) AS dataset_id,
-    COUNT(DISTINCT policy_version) AS policy_count, MIN(policy_version) AS policy_version,
-    SHA2(CONCAT_WS('|', SORT_ARRAY(COLLECT_LIST(source_record_id))), 256) AS keys_sha256,
-    SUM(CASE WHEN is_net_sales_technically_eligible THEN 1 ELSE 0 END) AS eligible_records,
-    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS eligible_net,
-    SUM(CASE WHEN record_kind IS NULL OR record_kind <> 'itemized_sale' OR product_key IS NULL
-      OR normalized_product IS NULL OR category_status IS NULL OR category_status <> 'approved'
-      OR product_category IS NULL OR product_category NOT IN ('medicine','medical_supply','medical_equipment','non_medical','unclassified')
-      OR is_net_sales_technically_eligible IS NULL
-      OR (is_net_sales_technically_eligible AND net_sales IS NULL)
-      OR is_gross_margin_technically_eligible IS NULL
-      OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))
-      OR NOT (forecast_eligible <=> FALSE) OR NOT (source_unit_approved <=> FALSE)
-      OR NOT (financial_release_approved <=> FALSE) THEN 1 ELSE 0 END) AS invalid_rows
-    FROM ${fact} VERSION AS OF 0`, {rowLimit: 1})).rows
-  assert.equal(validation.length, 1)
-  const row = validation[0]
-  assert.equal(row.records, String(binding.expectedRecords), 'Original itemized record count differs')
-  assert.equal(row.unique_records, row.records, 'Duplicate itemized source keys')
-  assert.equal(row.dataset_count, '1'); assert.equal(row.dataset_id, binding.datasetId)
-  assert.equal(row.policy_count, '1'); assert.equal(row.policy_version, binding.policy)
-  assert.equal(row.keys_sha256, binding.keysSha256, 'Original itemized source keys differ')
-  assert.equal(row.eligible_records, String(binding.expectedEligibleRecords))
-  assert.equal(decimalMicros(row.eligible_net ?? ''), decimalMicros(binding.expectedNet), 'Original itemized eligible net differs')
-  assert.equal(row.invalid_rows, '0', 'Contracts, unaccepted categories or unexpected approvals entered itemized source')
+  const historyCheck = async () => {
+    const histories = await Promise.all([fact, receipt].map(table => execute(`DESCRIBE HISTORY ${table} LIMIT 1`, {rowLimit: 1})))
+    await Promise.all([fact,receipt].map((table,index)=>validateSourceHistory(table,histories[index],execute)))
+  }
+  const receiptCheck = async () => {
+    const envelope = (await execute(`SELECT dataset_id, record_id, payload_sha256, payload_b64 FROM ${receipt} VERSION AS OF 0`, {rowLimit: 2})).rows
+    assert.equal(envelope.length, 1, 'Ambiguous original Gold receipt')
+    assert.equal(envelope[0].dataset_id, binding.datasetId)
+    assert.equal(envelope[0].record_id, 'gold_receipt')
+    assert.equal(envelope[0].payload_sha256, binding.receiptSha256)
+    const body = inflateSync(Buffer.from(envelope[0].payload_b64 ?? '', 'base64'), {maxOutputLength: 2 * 1024 * 1024})
+    assert.equal(createHash('sha256').update(body).digest('hex'), binding.receiptSha256, 'Original Gold receipt checksum differs')
+    assert.deepEqual(JSON.parse(body.toString('utf8')), binding.expectedGoldReceipt, 'Original Gold receipt identity differs')
+  }
+  const populationCheck = async () => {
+    const validation = (await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT source_record_id) AS unique_records,
+      COUNT(DISTINCT dataset_id) AS dataset_count, MIN(dataset_id) AS dataset_id,
+      COUNT(DISTINCT policy_version) AS policy_count, MIN(policy_version) AS policy_version,
+      SHA2(CONCAT_WS('|', SORT_ARRAY(COLLECT_LIST(source_record_id))), 256) AS keys_sha256,
+      SUM(CASE WHEN is_net_sales_technically_eligible THEN 1 ELSE 0 END) AS eligible_records,
+      CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS eligible_net,
+      SUM(CASE WHEN record_kind IS NULL OR record_kind <> 'itemized_sale' OR product_key IS NULL
+        OR normalized_product IS NULL OR category_status IS NULL OR category_status <> 'approved'
+        OR product_category IS NULL OR product_category NOT IN ('medicine','medical_supply','medical_equipment','non_medical','unclassified')
+        OR is_net_sales_technically_eligible IS NULL
+        OR (is_net_sales_technically_eligible AND net_sales IS NULL)
+        OR is_gross_margin_technically_eligible IS NULL
+        OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))
+        OR NOT (forecast_eligible <=> FALSE) OR NOT (source_unit_approved <=> FALSE)
+        OR NOT (financial_release_approved <=> FALSE) THEN 1 ELSE 0 END) AS invalid_rows
+      FROM ${fact} VERSION AS OF 0`, {rowLimit: 1})).rows
+    assert.equal(validation.length, 1)
+    const row = validation[0]
+    assert.equal(row.records, String(binding.expectedRecords), 'Original itemized record count differs')
+    assert.equal(row.unique_records, row.records, 'Duplicate itemized source keys')
+    assert.equal(row.dataset_count, '1'); assert.equal(row.dataset_id, binding.datasetId)
+    assert.equal(row.policy_count, '1'); assert.equal(row.policy_version, binding.policy)
+    assert.equal(row.keys_sha256, binding.keysSha256, 'Original itemized source keys differ')
+    assert.equal(row.eligible_records, String(binding.expectedEligibleRecords))
+    assert.equal(decimalMicros(row.eligible_net ?? ''), decimalMicros(binding.expectedNet), 'Original itemized eligible net differs')
+    assert.equal(row.invalid_rows, '0', 'Contracts, unaccepted categories or unexpected approvals entered itemized source')
+  }
+  // History, receipt and population checks read independent pinned objects (VERSION AS OF 0 or metadata).
+  // They may overlap; the source is returned only after every check succeeds.
+  if (validationOverlapEnabled()) await Promise.all([historyCheck(), receiptCheck(), populationCheck()])
+  else { await historyCheck(); await receiptCheck(); await populationCheck() }
   return {batch_id: binding.batchId, dataset_id: binding.datasetId, policy_version: binding.policy,
     source_table: binding.itemizedTable, delta_version: 0, receipt_sha256: binding.receiptSha256,
     source_keys_sha256: binding.keysSha256, scope: 'original_itemized_sales_contracts_excluded',

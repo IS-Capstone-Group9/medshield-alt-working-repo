@@ -81,17 +81,17 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     #medicineOutlook .mo-head-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
     #medicineOutlook .mo-export-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#f8fafc;border-radius:6px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer}
     #medicineOutlook .mo-export-btn:hover{background:rgba(255,255,255,.18)}
-    #medicineOutlook .planning-heading .planning-label{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.35);white-space:nowrap}
+    #medicineOutlook .planning-heading .planning-label{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.12);color:#e2ecf5;border:1px solid rgba(255,255,255,.24);white-space:nowrap}
     #medicineOutlook .mo-inner{padding:20px 22px;display:grid;gap:18px}
     #medicineOutlook .planning-meta{margin:0;font-size:12.5px;color:#4a6080;line-height:1.45}
     #medicineOutlook #medicineOutlookStatus{margin:0;font-size:12.5px;color:#4a6080}
     #medicineOutlook .mo-note{margin:0;font-size:11.5px;color:#64748b;line-height:1.45}
-    #medicineOutlook .mo-season-bar{padding:8px 14px;border-left:3px solid #0284c7;background:#f0f9ff;border-radius:6px;color:#0c4a6e;font-size:12px}
+    #medicineOutlook .mo-season-bar{padding:8px 14px;border-left:3px solid #1e3a5f;background:#f4f7fb;border-radius:6px;color:#1e3a5f;font-size:12px}
     #medicineOutlook .mo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:14px}
-    #medicineOutlook .mo-card{padding:14px 16px;border:1px solid #e2e8f0;border-left:4px solid #1e3a5f;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-    #medicineOutlook .mo-card--dengue{border-left-color:#1e3a5f}
-    #medicineOutlook .mo-card--lepto{border-left-color:#d97706}
-    #medicineOutlook .mo-card--typhoid{border-left-color:#0284c7}
+    #medicineOutlook .mo-card{padding:14px 16px;border:1px solid #e2e8f0;border-left:4px solid #0f2a44;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+    #medicineOutlook .mo-card--dengue{border-left-color:#0f2a44}
+    #medicineOutlook .mo-card--lepto{border-left-color:#335c81}
+    #medicineOutlook .mo-card--typhoid{border-left-color:#64748b}
     #medicineOutlook .mo-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
     #medicineOutlook .mo-card-top span{font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:#334155}
     #medicineOutlook .mo-card-val{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -100,10 +100,10 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     #medicineOutlook .mo-share-track{height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden}
     #medicineOutlook .mo-share-fill{height:100%;border-radius:999px}
     #medicineOutlook .mo-card small{display:block;font-size:11.5px;color:#64748b;line-height:1.35}
-    #medicineOutlook .mo-lit{display:inline-block!important;width:fit-content;padding:2px 8px;border-radius:999px;font-size:10.5px!important;font-weight:700}
-    #medicineOutlook .mo-lit--ok{background:#dcfce7;color:#166534!important}
-    #medicineOutlook .mo-lit--part{background:#fef3c7;color:#92400e!important}
-    #medicineOutlook .mo-lit--muted{background:#f1f5f9;color:#475569!important}
+    #medicineOutlook .mo-lit{display:inline-block!important;width:fit-content;padding:2px 8px;border-radius:999px;font-size:10.5px!important;font-weight:600;border:1px solid transparent}
+    #medicineOutlook .mo-lit--ok{background:#e8eff6;color:#0f2a44!important;border-color:#cbd9e6}
+    #medicineOutlook .mo-lit--part{background:#f1f5f9;color:#334155!important;border-color:#cbd5e1}
+    #medicineOutlook .mo-lit--muted{background:#f8fafc;color:#64748b!important;border-color:#e2e8f0}
     #medicineOutlook .mo-table-card{border:1px solid #d5dfe9;border-radius:8px;overflow:hidden;background:#fff}
     #medicineOutlook .mo-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
     #medicineOutlook .mo-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -123,18 +123,18 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     #medicineOutlook .mo-need-bar{display:block;height:4px;background:#e2e8f0;border-radius:999px;overflow:hidden;width:88px}
     #medicineOutlook .mo-need-fill{display:block;height:100%;background:#1e3a5f;border-radius:999px}
     #medicineOutlook .mo-range{color:#64748b;font-size:12px}
-    #medicineOutlook .mo-group-row th{background:#f4f7fb;color:#0f2a44;font-weight:750;font-size:12px;padding:8px 14px;border-top:1px solid #d5dfe9;border-left:3px solid #1e3a5f}
-    #medicineOutlook tbody[data-group="rehydration"] .mo-group-row th{border-left-color:#0284c7}
-    #medicineOutlook tbody[data-group="typhoid"] .mo-group-row th{border-left-color:#0d7045}
-    #medicineOutlook tbody[data-group="lepto"] .mo-group-row th{border-left-color:#d97706}
+    #medicineOutlook .mo-group-row th{background:#f4f7fb;color:#0f2a44;font-weight:750;font-size:12px;padding:8px 14px;border-top:1px solid #d5dfe9;border-left:3px solid #0f2a44}
+    #medicineOutlook tbody[data-group="rehydration"] .mo-group-row th{border-left-color:#2c5282}
+    #medicineOutlook tbody[data-group="typhoid"] .mo-group-row th{border-left-color:#475569}
+    #medicineOutlook tbody[data-group="lepto"] .mo-group-row th{border-left-color:#64748b}
     #medicineOutlook .mo-group-row small{display:inline;margin-left:8px;font-weight:400;color:#64748b;font-size:11.5px}
     #medicineOutlook th.mo-product{font-weight:600;color:#0f172a;padding-left:20px}
-    #medicineOutlook .mo-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-    #medicineOutlook .mo-pill--green{background:#dcfce7;color:#166534}
-    #medicineOutlook .mo-pill--amber{background:#fef3c7;color:#92400e}
-    #medicineOutlook .mo-pill--navy{background:#dbeafe;color:#1e3a5f}
-    #medicineOutlook .mo-pill--slate{background:#f1f5f9;color:#475569}
-    #medicineOutlook .mo-pill--red{background:#fee2e2;color:#991b1b}
+    #medicineOutlook .mo-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+    #medicineOutlook .mo-pill--green{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+    #medicineOutlook .mo-pill--amber{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+    #medicineOutlook .mo-pill--navy{background:#edf2f7;color:#1e3a5f;border-color:#c5d5e6}
+    #medicineOutlook .mo-pill--slate{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+    #medicineOutlook .mo-pill--red{background:#f8fafc;color:#334155;border-color:#94a3b8}
     #medicineOutlook details{border:1px solid #d5dfe9;border-radius:8px;background:#f8fafc;overflow:hidden}
     #medicineOutlook details summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#0f2a44;padding:10px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
     #medicineOutlook details summary::after{content:'▾';color:#64748b;font-size:12px}
@@ -261,9 +261,9 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
       : c === 'unavailable' ? { label: 'Literature: unavailable', cls: 'mo-lit--muted' }
       : null
     const cardTone = (disease: string) =>
-      disease === 'Dengue' ? { cls: 'mo-card--dengue', fill: '#1e3a5f' }
-      : disease === 'Leptospirosis' ? { cls: 'mo-card--lepto', fill: '#d97706' }
-      : { cls: 'mo-card--typhoid', fill: '#0284c7' }
+      disease === 'Dengue' ? { cls: 'mo-card--dengue', fill: '#0f2a44' }
+      : disease === 'Leptospirosis' ? { cls: 'mo-card--lepto', fill: '#335c81' }
+      : { cls: 'mo-card--typhoid', fill: '#64748b' }
 
     el('Cards').innerHTML = v.diseases.map(d => {
       const lit = consistencyMeta(d.literature_consistency)

@@ -79,7 +79,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
     el('Share').textContent=percent(view.confirmed_share_pct)
     el('Coverage').textContent = view.confirmed_share_pct === null
       ? 'Confirmed delivery-area coverage is unavailable. No share is assumed.'
-      : `Confirmed delivery-area labels: ${percent(view.confirmed_share_pct)} of itemized sales (source-confirmed delivery labels only; rankings cover this cohort). Province-level summaries below use interpreted delivery-label rules (~99% province assigned), which is a broader derived mapping basis than source-confirmed delivery areas.`
+      : `Confirmed delivery-area labels: ${percent(view.confirmed_share_pct)} of recorded sales (source-confirmed delivery labels only; rankings cover this cohort). Province-level summaries below use interpreted delivery-label rules (~99% province assigned), which is a broader derived mapping basis than source-confirmed delivery areas.`
     el('Allocation').textContent = `${view.confirmed.records.toLocaleString()} of ${view.company.records.toLocaleString()} sales records have a confirmed area. These year totals cover all regions; the chart follows the Region filter. Unassigned sales remain in company totals.`
     const bars=el('Bars'); bars.replaceChildren()
     const ranked=view.rows.filter(row=>row.net_sales_php!==null)

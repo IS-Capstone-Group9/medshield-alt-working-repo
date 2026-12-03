@@ -142,7 +142,7 @@ export function installReadinessPanel(root: HTMLElement) {
     #readinessPanel .rd-head{background:var(--ms-navy,#0f2a44);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
     #readinessPanel .rd-head h2{margin:0;color:#fff!important;font-size:17px;font-weight:600;letter-spacing:-0.015em;line-height:1.25}
     #readinessPanel .rd-sub{margin:3px 0 0;color:#cbd8e6;font-size:13px;line-height:1.4}
-    #readinessPanel .rd-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:500;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fde68a;white-space:nowrap}
+    #readinessPanel .rd-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:500;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);color:#e2ecf5;white-space:nowrap}
     #readinessPanel #readinessStatus{margin:0;padding:18px 24px;font-size:13px;color:var(--text-secondary)}
     #readinessPanel .pk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border-bottom:1px solid #e6edf4}
     #readinessPanel .pk-card{padding:22px 24px;border:0;border-radius:0;background:transparent;min-width:0}

@@ -78,7 +78,7 @@ Detailed traceability lives in [ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE
 | SO5 | Dashboard integration (12 navigation destinations) | Live Gold only, explicit unavailable states | Implemented; no analytical fallbacks | Met | `docs/ARCHITECTURE.md` |
 | SO5 | Provenance, exports, availability notices | Dataset IDs, hashes, CSV per panel | Implemented | Met | `docs/API.md` |
 | SO5 | Automated verification | Gateway and browser suites | 782 gateway tests pass (latest full run); focused Playwright suites pass | Met | `docs/TESTING.md` |
-| SO5 | Client acceptance (SUS + usefulness) | SUS ≥ 68 (average usability) | The client accepted the system (verbal, reported by the researcher on 3 Dec 2026). In-app SUS responses were not collected, so no SUS score is reported | Met (verbal acceptance; written record pending) | Survey panel (Data Source page); written record to be added |
+| SO5 | Client acceptance (SUS + usefulness) | SUS ≥ 68 (average usability) | The client accepted the system (verbal, reported by the researcher on 3 Dec 2026). In-app SUS responses were not collected, so no SUS score is reported | Open: SUS not measured (verbal acceptance only; written record pending) | Survey panel (Data Source page); written record to be added |
 | SO5 | Hosted deployment, actual screen-reader check | Release checks | Not done | Open | `docs/DEPLOYMENT.md` |
 
 ## Unit of analysis: why forecasts and stock levels are in pesos

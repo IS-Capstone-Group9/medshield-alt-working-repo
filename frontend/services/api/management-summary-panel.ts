@@ -24,21 +24,21 @@ function scale(max: number) {
 const axisLabel = (v: number) => v >= 1e6 ? `₱${+(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `₱${+(v / 1e3).toFixed(1)}K` : `₱${v}`
 
 const CSS = `
-  #mgmtSummary{--ms-ink:#0f172a;--ms-line:#dbe4ee;--ms-hair:#e2e8f0;--ms-accent:#1e3a5f;--ms-bar:#1e3a5f;--ms-bar2:#7c9cbe;--ms-stone:#9a7b4f;--ms-muted:#526477;--ms-soft:#f8fafc;
-    padding:20px!important;border:1px solid var(--ms-line);border-radius:12px;background:#fff;color:var(--ms-ink);min-width:0}
+  #mgmtSummary{--ms-ink:#0f172a;--ms-line:#dbe4ee;--ms-hair:#e2e8f0;--ms-accent:#1e3a5f;--ms-bar:#1e3a5f;--ms-bar2:#7c9cbe;--ms-stone:#64748b;--ms-muted:#526477;--ms-soft:#f8fafc;
+    padding:0!important;border:1px solid var(--ms-line);border-radius:12px;background:#fff;color:var(--ms-ink);min-width:0;overflow:hidden}
   #mgmtSummary p{margin:0;line-height:1.5}
-  #mgmtSummary .ms-banner{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;padding:0 0 16px;border-bottom:1px solid var(--ms-hair);background:#fff;color:var(--ms-ink)}
+  #mgmtSummary .ms-banner{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;padding:16px 20px;border-bottom:0;background:#0f2a44;color:#fff}
   #mgmtSummary .ms-banner>div{flex:1;min-width:0}
   #mgmtSummary .ms-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-  #mgmtSummary .ms-banner h2{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.015em;color:var(--ms-ink)}
-  #mgmtSummary .ms-tag{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--ms-line);border-radius:999px;background:var(--ms-soft);color:#475569;font-size:11px;font-weight:600;line-height:1.4;white-space:nowrap}
-  #mgmtSummary .ms-purpose{margin-top:6px;max-width:74ch;font-size:13px;color:var(--ms-muted)}
-  #mgmtSummary .ms-date{margin-top:6px;font-size:12px;color:#64748b}
-  #mgmtSummary .ms-print{min-height:38px;padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ms-ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
-  #mgmtSummary .ms-print:hover:not(:disabled){background:var(--ms-soft);border-color:#94a3b8}
+  #mgmtSummary .ms-banner h2{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.015em;color:#fff!important}
+  #mgmtSummary .ms-tag{display:inline-flex;align-items:center;padding:2px 9px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.12);color:#e2ecf5;font-size:11px;font-weight:600;line-height:1.4;white-space:nowrap}
+  #mgmtSummary .ms-purpose{margin-top:6px;max-width:74ch;font-size:13px;color:#d5e4ef}
+  #mgmtSummary .ms-date{margin-top:5px;font-size:12px;color:#b8cfe3}
+  #mgmtSummary .ms-print{min-height:38px;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+  #mgmtSummary .ms-print:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45)}
   #mgmtSummary :is(button,summary):focus-visible{outline:3px solid #2f6db5;outline-offset:3px}
   #mgmtSummary .ms-print:disabled{opacity:.55;cursor:not-allowed}
-  #mgmtSummary .ms-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;min-width:0}
+  #mgmtSummary .ms-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 20px 20px;margin-top:0;min-width:0}
   #mgmtSummary [hidden]{display:none!important}
   #mgmtSummary .ms-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
   #mgmtSummary .ms-strip,#mgmtSummary .ms-card{display:block;border:1px solid var(--ms-line);border-radius:10px;padding:16px 18px;min-width:0;background:#fff}
@@ -54,7 +54,7 @@ const CSS = `
   #mgmtSummary .ms-season>div+div{border-left:1px solid var(--ms-hair);padding-left:24px}
   #mgmtSummary .ms-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
   #mgmtSummary .ms-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-  #mgmtSummary .lv-high{background:#fef2f2;border-color:#fecaca;color:#991b1b}#mgmtSummary .lv-medium{background:#fffbeb;border-color:#fde68a;color:#92400e}#mgmtSummary .lv-low{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  #mgmtSummary .lv-high{background:#f1f5f9;border-color:#94a3b8;color:#0f2a44}#mgmtSummary .lv-medium{background:#f8fafc;border-color:#cbd5e1;color:#334155}#mgmtSummary .lv-low{background:#e8eff6;border-color:#cbd9e6;color:#1e3a5f}
   #mgmtSummary .ms-peaks{font-size:15.5px;font-weight:700;color:var(--ms-ink);margin-top:3px;letter-spacing:-.01em}
   #mgmtSummary .ms-season .ms-sub{margin-top:4px}
   #mgmtSummary .ms-cards{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.15fr);gap:16px;min-width:0;align-items:stretch}

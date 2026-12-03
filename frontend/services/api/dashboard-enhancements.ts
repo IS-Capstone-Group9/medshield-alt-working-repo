@@ -193,7 +193,7 @@ export function updateDashboardProvenance(
   if (review) {
     const values = {
       sourceLatestPeriod: latestRecordedPeriod ?? 'Unavailable',
-      sourceTechnicalReview: original?.receipt_sha256 ? 'Pinned itemized source reconciled to its receipt' : 'No reconciliation receipt shown for this source',
+      sourceTechnicalReview: original?.receipt_sha256 ? 'Pinned recorded-sales source reconciled to its receipt' : 'No reconciliation receipt shown for this source',
       sourceCompleteness: original?.complete_company_sales === true ? 'Complete company sales recorded in source evidence' : 'Source-owner completeness unverified',
       sourcePublicationReview: salesApproval ? `Sales approved (decision ${salesApproval.decision}, ${salesApproval.approved_on})`
         : financialApproved || original?.financial_release_approved === true
@@ -208,10 +208,10 @@ export function updateDashboardProvenance(
   }
   root.dataset.financialPublication = financialApproved ? 'approved' : 'candidate'
   const financialLabel = root.querySelector<HTMLElement>('[data-financial-status]')
-  if (financialLabel) financialLabel.textContent = salesApproval ? 'Sales · Approved' : original ? 'Sales · Candidate' : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
+  if (financialLabel) financialLabel.textContent = salesApproval ? 'Sales · Approved' : original ? 'Sales · Candidate' : truth ? 'Sales · Original recorded sales' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
   const publicationLimits = root.querySelector<HTMLElement>('[data-publication-limits]')
   if (publicationLimits) publicationLimits.textContent = original ? (scope?.note??'Recorded sales.')+(salesApproval ? ' Sales approved (decision 030); forecasts, stock rules, units and mappings keep their own review status.' : ' Financial publication, units, mappings and models retain independent review.') : truth
-    ? 'Itemized product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored research remains unavailable until correction-bound results are published. Current monthly STL uses this corrected population. Product units and planning inputs retain their separate review requirements.'
+    ? 'Recorded product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored research remains unavailable until correction-bound results are published. Current monthly STL uses this corrected population. Product units and planning inputs retain their separate review requirements.'
     : (financialApproved
     ? 'Descriptive financial reporting is approved. Product identity and derived mappings retain their separate review status. '
     : 'Sales business approval is pending. ') + 'Historical DOH and PAGASA observations and NASA POWER monthly proxies are available in Sales Diagnostics. Forecast research remains unpublished; external model joins require a separate supported methodology. Planning uses reviewed scenario assumptions and does not execute purchases.'
@@ -235,7 +235,7 @@ export function updateDashboardProvenance(
 
     statusBar.replaceChildren()
     const summary = document.createElement('div')
-    summary.textContent = `${salesApproval ? 'Sales approved' : original ? 'Candidate data' : truth ? 'Itemized sales · Original-source correction' : financialApproved ? 'Financial scope approved' : 'Candidate data'} · ${years.length ? `${years[years.length - 1]}–${years[0]}` : 'Years unavailable'}${truth || financialApproved ? '' : ' · Approval pending'}`
+    summary.textContent = `${salesApproval ? 'Sales approved' : original ? 'Candidate data' : truth ? 'Recorded sales · Original-source correction' : financialApproved ? 'Financial scope approved' : 'Candidate data'} · ${years.length ? `${years[years.length - 1]}–${years[0]}` : 'Years unavailable'}${truth || financialApproved ? '' : ' · Approval pending'}`
     summary.title = summary.textContent.includes('Approval pending') ? 'Approval pending: the required reviewer has not recorded acceptance; technical checks do not grant approval.' : 'Review source details for coverage and publication limits.'
     const details = document.createElement('div')
     details.textContent = `Loaded: ${loadedLabel} PHT${truth ? ` · ${truth.removed_rows.toLocaleString()} unmatched replacement rows excluded` : ''}`
@@ -249,7 +249,7 @@ export function updateDashboardProvenance(
     sourceDetails.append(sourceSummary, details, sourceMessage)
     if (status.release) {
       const label = document.createElement('p'); label.textContent = truth
-        ? `Original-source correction ${truth.id} · ${truth.kept_rows.toLocaleString()} retained itemized records · Correction approval remains separate from the predecessor financial release`
+        ? `Original-source correction ${truth.id} · ${truth.kept_rows.toLocaleString()} retained recorded sales lines · Correction approval remains separate from the predecessor financial release`
         : salesApproval
         ? `Sales approved · decision ${salesApproval.decision} · ${salesApproval.approved_on} · Source fact version ${status.release.fact_delta_version}`
         : financialApproved
@@ -262,7 +262,7 @@ export function updateDashboardProvenance(
     const sourcePageStatus = root.querySelector<HTMLElement>('#sourcePageStatus')
     if (sourcePageStatus) sourcePageStatus.textContent = summary.textContent
     const sourcePageEvidence = root.querySelector<HTMLElement>('#sourcePageEvidence')
-    if (sourcePageEvidence) sourcePageEvidence.textContent = `${sourceMessage.textContent} ${details.textContent}. ${truth ? `Correction: ${truth.id}. ${truth.kept_rows.toLocaleString()} retained itemized records. ` : ''}${status.release ? `Fact version ${status.release.fact_delta_version}. Dataset: ${status.release.dataset_id}. Policy: ${status.release.policy_version}.` : 'Release identity unavailable.'}`
+    if (sourcePageEvidence) sourcePageEvidence.textContent = `${sourceMessage.textContent} ${details.textContent}. ${truth ? `Correction: ${truth.id}. ${truth.kept_rows.toLocaleString()} retained recorded sales lines. ` : ''}${status.release ? `Fact version ${status.release.fact_delta_version}. Dataset: ${status.release.dataset_id}. Policy: ${status.release.policy_version}.` : 'Release identity unavailable.'}`
     statusBar.dataset.source = status.source
     statusBar.dataset.mode = status.mode
   }

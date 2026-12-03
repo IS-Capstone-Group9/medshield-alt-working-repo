@@ -1,5 +1,13 @@
 # MedShield Current State
 
+## Analytical loading latency and failure categories — 3 December 2026
+
+Diagnosis: on the development machine, about two-thirds of new TCP connects to the Databricks host are blackholed, against 30/30 for a control host. This, not SQL, queue or concurrency, drives the intermittent failures. A cold warehouse adds about 12 s; cold source validation measured 18.9 s and warm sequential validation 5.8–6.3 s. Gateway changes: `Server-Timing` stages `auth`, `validation`, `snapshot`, `sectors`; additive `failure_category` on analytical failures; connect retries default 2 (`DATABRICKS_CONNECT_RETRIES`); read-only CTE statements now receive connect retries; independent source checks overlap (`DATABRICKS_VALIDATION_OVERLAP=0` restores sequential order); all checks are still required. The frontend gives only the initial snapshot call a 90 s budget. Checks: backend 837/838 (1 environmental 8.3-path failure), frontend budget contract PASS. Live runs after the change still failed 3 of 4 on connect timeouts, so no latency improvement is claimed until the network is stable. Open: network fix by the operator; signed-in live timings; `next build`. Evidence: [loading latency](../outputs/loading_latency_20261203/README.md). Record: `turns/2026-12-03-221500-loading-latency-fix.md`.
+
+## QA remediation — 3 December 2026
+
+Build type error fixed (`gap-drivers` request family). Disclosure cleanup no longer hides drop-downs that hold controls or provenance. SO5 SUS marked Open (not measured). A2 ordering cost base is the approved ₱1,000; register policy `sales_external_scenario_v2_candidate_only`. "Itemized" UI wording replaced (decision 030); October 2026 wording aligned with decision 070. Gateway sends no `X-Powered-By`; product-scoped gap-driver requests skip the shared cache. Checks: backend 833 tests, frontend tsc/lint clean, tournament-opening 3/3. Record: `turns/2026-12-03-qa-remediation.md`.
+
 ## Simulated prospective test, service targets and policy net value — 3 December 2026
 
 Two pre-registered studies, each run once. The client accepted the system (reported by Adrian, 3 Dec 2026; written record to be added).

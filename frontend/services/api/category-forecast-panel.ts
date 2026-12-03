@@ -82,14 +82,14 @@ const STYLE = `
 #catForecastPanel .cf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0f2a44;color:#fff;padding:14px 20px}
 #catForecastPanel .cf-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #catForecastPanel .cf-head h2{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#fff}
-#catForecastPanel .cf-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#fde68a}
+#catForecastPanel .cf-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#e2ecf5}
 #catForecastPanel .cf-export{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 #catForecastPanel .cf-export:hover:not(:disabled){background:rgba(255,255,255,.22)}
 #catForecastPanel .cf-export:disabled{opacity:.45;cursor:not-allowed}
 #catForecastPanel .cf-body{padding:16px 20px}
 #catForecastPanel .cf-status{margin:0;font-size:13.5px;color:#526477}
 #catForecastPanel .cf-status[hidden]{display:none}
-#catForecastPanel .cf-bias{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px;line-height:1.45}
+#catForecastPanel .cf-bias{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-size:13px;line-height:1.45}
 #catForecastPanel .cf-scroll{overflow-x:auto;border:1px solid #e2e8f0;border-radius:8px}
 #catForecastPanel .cf-scroll:focus-visible{outline:2px solid #2f6db5;outline-offset:2px}
 #catForecastPanel table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}

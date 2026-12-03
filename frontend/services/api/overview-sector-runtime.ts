@@ -98,7 +98,7 @@ function renderOverviewSectorScope() {
   const buyer=document.getElementById('overviewBuyerSector');
   if(buyer) {buyer.disabled=overviewSectorData?.source?.release?.financial_scope?.id!=='itemized';buyer.value=overviewBuyerSector;}
   const status=document.getElementById('overviewSectorScope');
-  if(status) status.textContent=(overviewSectorData?.source?.release?.financial_scope?.label || 'Itemized')+' · '+overviewBuyerSector+' · '+descriptivePeriodLabel()+' · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.';
+  if(status) status.textContent=(overviewSectorData?.source?.release?.financial_scope?.label || 'Recorded sales')+' · '+overviewBuyerSector+' · '+descriptivePeriodLabel()+' · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.';
   const button=document.getElementById('overviewTrendExport'); if(button)button.disabled=!overviewSectorData;
   const scope = getOverviewComparisonScope();
   if(scope) window.dispatchEvent(new CustomEvent('medshield:overview-scope',{detail:scope}));

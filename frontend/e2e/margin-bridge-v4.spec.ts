@@ -32,7 +32,7 @@ const DIAGNOSTICS_LIVE_SHAPE = {
   meaning: 'Of the +0.7 pts margin change, +0.1 pts came from product mix and +0.6 pts from price or cost changes.',
   scope: {
     period: '2025 vs 2026, Jan–Sep 2026',
-    population: 'Itemized net sales; margin on sales with margin data',
+    population: 'Recorded net sales; margin on sales with margin data',
     denominator: 'Base: ₱64.5M in 2025',
   },
   confidence: { dots: 4, phrase: 'Exact arithmetic from recorded rows' },

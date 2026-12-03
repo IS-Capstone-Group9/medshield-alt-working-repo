@@ -23,7 +23,7 @@ test('Forecast dates the estimate and shows historical error as a score', async 
   await page.clock.setFixedTime(new Date('2026-03-15T00:00:00Z'))
   await mountDashboardHarness(page, feeds)
   await openForecast(page)
-  await expect(page.locator('#fgStatus')).toHaveText('Candidate · Itemized sales')
+  await expect(page.locator('#fgStatus')).toHaveText('Candidate · Recorded sales')
   await expect(page.locator('#fgFinding')).toHaveText('March 2026 estimate · Sales recorded through February 2026')
   await expect(page.locator('#fgGlance')).toContainText('Past sales-weighted error')
   await expect(page.locator('#fgError')).toHaveText('36.7%')

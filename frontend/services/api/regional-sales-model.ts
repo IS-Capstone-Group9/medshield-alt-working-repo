@@ -3,7 +3,7 @@ export type RegionalData={status:string;scope:{unit:string;contracts_excluded:bo
   source:{dataset_id:string;fact_table:string;fact_version:number;policy_version:string;receipt_sha256:string;mapping_sha256:string;mapping_table:string;current_monthly_sha256:string;calendar_start:string;calendar_end:string;source_months:number};
   mappings:Array<{recorded_label:string;province:string;region:string;delivery_meaning:string}>;unallocated_labels:string[];company:RegionalMonth;summaries:RegionalMonth[];months:RegionalMonth[];
   coverage:{confirmed_labels:number;total_labels:number;mapped_records:number;retained_records:number;mapped_record_pct:number;mapped_signed_net_sales_php:string};limitations:string[]}
-export const REGION_NAMES:Record<string,string>={ALL:'All recorded itemized sales',CALABARZON:'CALABARZON',MIMAROPA:'MIMAROPA',BICOL:'Bicol',UNALLOCATED:'Unallocated labels'}
+export const REGION_NAMES:Record<string,string>={ALL:'All recorded sales',CALABARZON:'CALABARZON',MIMAROPA:'MIMAROPA',BICOL:'Bicol',UNALLOCATED:'Unallocated labels'}
 /** Fixed-period review, shown only in its own confirmed regional/year scope. */
 export function regionalJuneReview(data:RegionalData,region:string,year:string){
   if(region!=='CALABARZON'||!['all','2026'].includes(year))return null

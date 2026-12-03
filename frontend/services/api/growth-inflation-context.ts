@@ -61,7 +61,7 @@ const fmtSignedPct = (v: number | null) =>
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function fmtMonthLabel(ym?: string) {
-  if (!ym) return 'Oct 2026'
+  if (!ym) return 'latest available month'
   const m = /^(\d{4})-(\d{2})$/.exec(ym.trim())
   if (!m) return ym
   const idx = Number(m[2]) - 1
@@ -217,19 +217,19 @@ const STYLE = `
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 #growthInflationContext .gic-kpi-pill.up {
-  background: #ecfdf5;
-  color: #047857;
-  border-color: #bbf7d0;
+  background: #e8eff6;
+  color: #0f2a44;
+  border-color: #cbd9e6;
 }
 #growthInflationContext .gic-kpi-pill.down {
-  background: #fef2f2;
-  color: #b91c1c;
-  border-color: #fecaca;
+  background: #f8fafc;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 #growthInflationContext .gic-kpi-sub {
   font-size: 12.5px;
@@ -385,9 +385,9 @@ const STYLE = `
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 5px;
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 #growthInflationContext .gic-val-nom { font-weight: 700; color: #0f2a44; }
 #growthInflationContext .gic-val-real { font-weight: 600; color: #126da1; }
@@ -403,14 +403,14 @@ const STYLE = `
   min-width: 66px;
 }
 #growthInflationContext .gic-delta.up {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #bbf7d0;
+  background: #e8eff6;
+  color: #0f2a44;
+  border: 1px solid #cbd9e6;
 }
 #growthInflationContext .gic-delta.down {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #cbd5e1;
 }
 #growthInflationContext .gic-delta.muted {
   background: #f1f5f9;

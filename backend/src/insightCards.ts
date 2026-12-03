@@ -215,7 +215,7 @@ export function buildOverviewCard(md: any, streams: any, f: InsightFilters): Ins
     visual: {kind: 'stacked-split', leftPct: 100 * base / splitTotal, rightPct: 100 * large / splitTotal, leftLabel: 'Routine orders', rightLabel: 'Large orders (₱500k+)', title: `${splitWindow} sales mix (${txt(formatPeso(splitTotal), 'split total')})`},
     answer: `${netS} net sales across ${observed} recorded months (${period}); gross margin ${txt(formatPct(margin), 'margin')} on ${gmNetS} of sales with margin data.`,
     meaning: `Of ${splitWindow} sales (${txt(formatPeso(splitTotal), 'split')}), ${Math.round(100 * base / splitTotal)}% came from routine orders (${txt(formatPeso(base), 'base')}) and ${Math.round(100 * large / splitTotal)}% from large orders of ₱500k or more (${largeCount} large orders in ${latestWindow}). Plan routine stock and large-order readiness separately.`,
-    scope: {period, population: 'Itemized net sales (contracts excluded)', denominator: `Margin: ${gmNetS} with margin data`},
+    scope: {period, population: 'Recorded net sales', denominator: `Margin: ${gmNetS} with margin data`},
     confidence: confidenceLevel('exact'), caveats, dataThrough: period,
     details: [{label: 'Method', value: 'Exact sum of recorded Gold sales lines'}, {label: 'Net sales', value: txt(formatPesoExact(net), 'net')},
       {label: 'Margin base', value: txt(formatPesoExact(gmNet), 'margin base')}, {label: 'Routine / large', value: `${txt(formatPesoExact(base), 'b')} / ${txt(formatPesoExact(large), 'l')}`},
@@ -267,7 +267,7 @@ export function buildDiagnosticsCard(md: any, streams: any, ext: any, f: Insight
   return {...SPECS.diagnostics, status: 'ok', model, stats, decision,
     visual: consecutive ? {kind: 'margin-bridge', title: 'What moved the margin', fromLabel: String(base), fromPct: mb, mixPts: mix!, ratePts: rate!, toLabel: String(target), toPct: mt} : undefined,
     answer: `Net sales were ${changePct >= 0 ? 'up' : 'down'} ${txt(formatPct(Math.abs(changePct)), 'change')} in ${target} versus ${base} for the same months (${window}); gross margin moved ${txt(formatPts(marginChange), 'm')}.`,
-    meaning, scope: {period: `${base} vs ${target}, ${window}`, population: 'Itemized net sales; margin on sales with margin data', denominator: `Base: ${txt(formatPeso(bNet), 'base')} in ${base}`},
+    meaning, scope: {period: `${base} vs ${target}, ${window}`, population: 'Recorded net sales; margin on sales with margin data', denominator: `Base: ${txt(formatPeso(bNet), 'base')} in ${base}`},
     confidence: confidenceLevel('exact'), caveats, dataThrough: txt(formatPeriod(months.at(-1)?.period), 'p'),
     details: [{label: 'Method', value: 'Same-month comparison; exact mix/rate margin split (product type)'}, {label: 'Base / target net', value: `${txt(formatPesoExact(bNet), 'b')} / ${txt(formatPesoExact(tNet), 't')}`},
       {label: 'Matched months', value: String(matched.length)}, {label: 'Margin', value: `${txt(formatPct(mb, 2), 'mb')} → ${txt(formatPct(mt, 2), 'mt')}`}]}
@@ -287,21 +287,21 @@ export function buildAreasCard(ac: any, f: InsightFilters): InsightCard {
   const topShare = 100 * topNet / total
   const decision: Decision = {
     light: 100 - known > 10 ? 'amber' : 'green',
-    rule: 'Amber when more than 10% of itemized sales has no known province; otherwise green.',
-    text: `Protect ${topName} deliveries first — about ${Math.round(topShare)}% of itemized sales.`}
+    rule: 'Amber when more than 10% of recorded sales has no known province; otherwise green.',
+    text: `Protect ${topName} deliveries first — about ${Math.round(topShare)}% of recorded sales.`}
   const model: ModelExplanation = {name: 'Delivery-area mapping',
     how: 'Each sales line’s delivery label is mapped to a province using client-confirmed rules (for example, Government and Hospital deliveries are Quezon). Labels with no stated place stay “unresolved”.',
     why: 'Area decisions need to know where medicine is delivered. Guessing a place for unknown labels would make the rankings look more certain than they are.',
     read: 'Rankings cover itemized sales only. The unresolved share is mostly supplies and equipment, not medicine.',
     defend: 'Mapped totals reconcile to the Gold sales total every year in the same request; unknown labels are never assigned a province (decisions 021, 022, 047).'}
   return {...SPECS.areas, status: 'ok', model, decision,
-    stats: [{value: txt(formatPct(known), 'known'), label: 'Province assigned (interpreted labels) · of itemized sales'}, {value: topName, label: `Largest province · ${txt(formatPct(100 * topNet / total), 'share')} of itemized sales`}],
-    visual: {kind: 'stacked-split', leftPct: known, rightPct: 100 - known, leftLabel: 'Province assigned (interpreted)', rightLabel: 'Unresolved', title: `Itemized sales by interpreted province (${period})`},
-    answer: `Province is assigned using interpreted delivery labels for ${txt(formatPct(known), 'known')} of itemized sales (${period}); ${topName} is the largest at ${txt(formatPeso(topNet), 'top')}.`,
+    stats: [{value: txt(formatPct(known), 'known'), label: 'Province assigned (interpreted labels) · of recorded sales'}, {value: topName, label: `Largest province · ${txt(formatPct(100 * topNet / total), 'share')} of recorded sales`}],
+    visual: {kind: 'stacked-split', leftPct: known, rightPct: 100 - known, leftLabel: 'Province assigned (interpreted)', rightLabel: 'Unresolved', title: `Recorded sales by interpreted province (${period})`},
+    answer: `Province is assigned using interpreted delivery labels for ${txt(formatPct(known), 'known')} of recorded sales (${period}); ${topName} is the largest at ${txt(formatPeso(topNet), 'top')}.`,
     meaning: `The unresolved ${txt(formatPct(100 - known), 'u')} (${txt(formatPeso(unresolved), 'u')}) is mostly supplies and equipment with no stated place. Interpreted province assignments are broader than source-confirmed delivery areas; area rankings cover itemized sales only.`,
-    scope: {period, population: 'Itemized sales (interpreted province labels; contract summaries excluded)', denominator: `${txt(formatPeso(total), 'total')} itemized`},
+    scope: {period, population: 'Recorded sales (interpreted province labels; contract summaries excluded)', denominator: `${txt(formatPeso(total), 'total')} recorded`},
     confidence: confidenceLevel('exact'), caveats: ['Buyer labels are channels, not named customers.', 'Derived province assignments differ from source-confirmed delivery areas.'], dataThrough: period,
-    details: [{label: 'Method', value: 'Recorded delivery labels mapped to provinces (decisions 021, 022, 047)'}, {label: 'Itemized total', value: txt(formatPesoExact(total), 't')},
+    details: [{label: 'Method', value: 'Recorded delivery labels mapped to provinces (decisions 021, 022, 047)'}, {label: 'Recorded total', value: txt(formatPesoExact(total), 't')},
       {label: 'Unresolved', value: txt(formatPesoExact(unresolved), 'u')}, {label: 'Source', value: String(ac.source?.view ?? 'area classification view')}]}
 }
 

@@ -53,14 +53,14 @@ const CSS = `
 .ia-kpi-tile{background:var(--ms-card-bg,#fff);border:1px solid var(--ms-card-border,#d5dee9);border-radius:var(--ms-card-radius,12px);padding:15px 17px;box-shadow:0 1px 2px rgba(15,42,68,.03),0 6px 18px -12px rgba(15,42,68,.08);display:flex;flex-direction:column;gap:6px;min-width:0}
 .ia-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ia-kpi-lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#52677d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ia-ev-pill{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#eff6ff;color:#0f4c81;border:1px solid #cfe0f2}
-.ia-ev-pill[data-ev="Forecast"]{background:#f0f9ff;color:#0369a1;border-color:#bae6fd}
-.ia-ev-pill[data-ev="Scenario"]{background:#fffbeb;color:#92400e;border-color:#fde68a}
-.ia-ev-pill[data-ev="Unavailable"]{background:#f1f5f9;color:#64748b;border-color:#cbd5e1}
+.ia-ev-pill{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#f1f5f9;color:#0f2a44;border:1px solid #cbd5e1}
+.ia-ev-pill[data-ev="Forecast"]{background:#e8eff6;color:#1e3a5f;border-color:#cbd9e6}
+.ia-ev-pill[data-ev="Scenario"]{background:#f8fafc;color:#334155;border-color:#cbd5e1}
+.ia-ev-pill[data-ev="Unavailable"]{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
 .ia-kpi-val-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
 .ia-kpi-val{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#0f2a44;font-variant-numeric:tabular-nums}
-.ia-kpi-delta{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#059669;white-space:nowrap}
-.ia-kpi-delta[data-sign="neg"]{background:#fef2f2;color:#b91c1c}
+.ia-kpi-delta{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8eff6;color:#0f2a44;border:1px solid #cbd9e6;white-space:nowrap}
+.ia-kpi-delta[data-sign="neg"]{background:#f8fafc;color:#475569;border-color:#cbd5e1}
 .ia-kpi-sub{font-size:11.5px;color:#5b7083;line-height:1.35;overflow-wrap:anywhere}
 
 /* Band 2: Compact 3-Column Priority Decisions Strip */
@@ -70,9 +70,9 @@ const CSS = `
 .ia-strip-sub{font-size:11px;color:#64748b}
 .ia-strip ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ia-strip li{display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.45;color:#0f2a44;padding:11px 13px;border-radius:10px;background:#f8fafc;border:1px solid #e6edf4}
-.ia-strip li[data-light="amber"]{background:#fffdf7;border-color:#f3e4c3}
-.ia-strip li[data-light="red"]{background:#fef8f8;border-color:#fecaca}
-.ia-strip li[data-light="green"]{background:#f7fdfb;border-color:#d1fae5}
+.ia-strip li[data-light="amber"]{background:#f8fafc;border-color:#cbd5e1}
+.ia-strip li[data-light="red"]{background:#f8fafc;border-color:#cbd5e1}
+.ia-strip li[data-light="green"]{background:#f8fafc;border-color:#d5dee9}
 .ia-strip-body{display:flex;align-items:flex-start;gap:9px;min-width:0}
 .ia-strip li span.ia-text{flex:1 1 auto;min-width:0;font-weight:500}
 .ia-strip .ia-light{margin-top:5px}
@@ -83,8 +83,8 @@ const CSS = `
 .ia-board-title{margin:0;font-size:15px;font-weight:700;color:#0f2a44;letter-spacing:-.01em}
 .ia-intro{font-size:12.5px;color:#5b7083;margin:3px 0 0;max-width:74ch;line-height:1.5}
 .ia-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#eef5fc;color:#1d5e8a;border:1px solid #d3e4f4;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ia-live-pill[data-state=all]{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
-.ia-live-pill[data-state=partial]{background:#fef8ee;color:#9a5b13;border-color:#fde2b8}
+.ia-live-pill[data-state=all]{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+.ia-live-pill[data-state=partial]{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
 .ia-live-pill[data-state=none]{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 .ia-live-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .ia-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:0 0 16px}
@@ -94,7 +94,8 @@ const CSS = `
 .ia-card:hover{border-color:#c5d4e4;box-shadow:0 2px 6px rgba(15,42,68,.06),0 10px 26px -14px rgba(15,42,68,.12)}
 .ia-single{margin:0 0 20px}
 .ia-page-host[data-insight-page="diagnostics"],.ia-page-host[data-insight-page="areas"],.ia-page-host[data-insight-page="products"],.ia-page-host[data-insight-page="planning"]{order:999}
-.ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="areas"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
+.ia-page-host[data-insight-page="diagnostics"] .ia-single,.ia-page-host[data-insight-page="products"] .ia-single,.ia-page-host[data-insight-page="forecast"] .ia-single,.ia-page-host[data-insight-page="planning"] .ia-single{margin:var(--space-4,16px) 0 0}
+.ia-page-host[data-insight-page="areas"] .ia-single{margin:0}
 /* Standardized Full-Bleed MedShield Dark-Navy Card Header Bar */
 .ia-head{background:var(--ms-navy,#0f2a44);color:#fff;padding:12px 18px 13px;display:grid;gap:5px}
 .ia-head-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
@@ -102,14 +103,14 @@ const CSS = `
 .ia-q{margin:0;font-size:14.5px;font-weight:700;line-height:1.3;color:#fff;letter-spacing:-.01em}
 .ia-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 1 auto}
 .ia-badge{font-size:10.5px;font-weight:600;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eef5fc;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-.ia-badge-retro{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.38);color:#fde68a}
-.ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:5.5px;height:5.5px;border-radius:50%;background:rgba(255,255,255,.28)}.ia-dots i.on{background:#6ee7b7}
+.ia-badge-retro{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#e2ecf5}
+.ia-dots{display:inline-flex;gap:3px;align-items:center}.ia-dots i{width:5.5px;height:5.5px;border-radius:50%;background:rgba(255,255,255,.28)}.ia-dots i.on{background:#cbd9e6}
 
 /* Card Body — Airy 2026 Bento Rhythm */
 .ia-body{padding:16px 18px 14px;display:flex;flex-direction:column;gap:12px;flex:1}
-.ia-decision{display:flex;gap:9px;align-items:flex-start;margin:0;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.45;color:#0f2a44;background:#f2faf6;border-left:3px solid #059669}
-.ia-decision[data-light=amber]{background:#fffbeb;border-left-color:#d97706}.ia-decision[data-light=red]{background:#fef2f2;border-left-color:#dc2626}
-.ia-light{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:5px;background:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15)}.ia-light[data-light=amber]{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.16)}.ia-light[data-light=red]{background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.16)}
+.ia-decision{display:flex;gap:9px;align-items:flex-start;margin:0;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.45;color:#0f2a44;background:#f8fafc;border-left:3px solid #0f2a44}
+.ia-decision[data-light=amber]{background:#f8fafc;border-left-color:#475569}.ia-decision[data-light=red]{background:#f8fafc;border-left-color:#334155}
+.ia-light{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:5px;background:#0f2a44;box-shadow:0 0 0 3px rgba(15,42,68,.12)}.ia-light[data-light=amber]{background:#475569;box-shadow:0 0 0 3px rgba(71,85,105,.14)}.ia-light[data-light=red]{background:#334155;box-shadow:0 0 0 3px rgba(51,65,85,.14)}
 .ia-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px 16px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #edf2f7}
 .ia-stat{min-width:0;display:flex;flex-direction:column;justify-content:flex-start}.ia-stat+.ia-stat{border-left:1px solid #e2e8f0;padding-left:14px}
 .ia-stat strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:#0f2a44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;text-wrap:balance}
@@ -126,7 +127,7 @@ const CSS = `
 .ia-scope{font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:3px 8px}
 .ia-scope span+span:before{content:'·';margin-right:8px;color:#cbd5e1}
 .ia-caveats{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.ia-caveats li{font-size:11px;font-weight:500;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:3px 10px;line-height:1.35}
+.ia-caveats li{font-size:11px;font-weight:500;color:#475569;background:#f8fafc;border:1px solid #d5dee9;border-radius:999px;padding:3px 10px;line-height:1.35}
 
 /* Charts & Analytical Visuals */
 .ia-vis{display:grid;gap:7px}
@@ -140,7 +141,7 @@ const CSS = `
 .ia-track b{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#0f2a44;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #0f2a44;left:50%}
 .ia-track-l{display:flex;justify-content:space-between;font-size:11.5px;color:#52677d;font-variant-numeric:tabular-nums}
 .ia-meter{position:relative;height:9px;border-radius:999px;background:#e6edf4;overflow:visible}.ia-meter span{display:block;height:100%;border-radius:999px;background:#1b6599;transition:width 220ms ease}
-.ia-meter i{position:absolute;top:-4px;width:2.5px;height:17px;border-radius:2px;background:#dc2626}
+.ia-meter i{position:absolute;top:-4px;width:2.5px;height:17px;border-radius:2px;background:#0f2a44}
 
 /* Compact Paired & Ranked Horizontal Capsule Bars */
 .ia-hbar-list{display:grid;gap:9px}
@@ -152,7 +153,7 @@ const CSS = `
 .ia-hbar-track{height:8px;border-radius:999px;background:#eaf0f6;overflow:hidden}
 .ia-hbar-fill{height:100%;border-radius:999px;background:#1b6599}
 .ia-hbar-fill[data-tone="navy"]{background:#0f4c81}
-.ia-hbar-fill[data-tone="amber"]{background:#d97706}
+.ia-hbar-fill[data-tone="amber"]{background:#4a6f91}
 .ia-hbar-fill[data-tone="muted"]{background:#94a3b8}
 
 /* Zoomed Horizontal Margin Bridge & v4 Diagnostic Split Card */
@@ -169,13 +170,13 @@ const CSS = `
 .ia-dx-meta{font-size:11.5px;font-weight:500;color:#64748b;font-variant-numeric:tabular-nums}
 .ia-dx-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 10px;margin-top:2px}
 .ia-dx-val{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#0f2a44;font-variant-numeric:tabular-nums}
-.ia-dx-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ia-dx-delta[data-tone="up"]{background:#ecfdf5;color:#047857}
-.ia-dx-delta[data-tone="down"]{background:#fef2f2;color:#b91c1c}
-.ia-dx-delta[data-tone="neutral"]{background:#f1f5f9;color:#475569}
+.ia-dx-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ia-dx-delta[data-tone="up"]{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+.ia-dx-delta[data-tone="down"]{background:#f8fafc;color:#475569;border-color:#cbd5e1}
+.ia-dx-delta[data-tone="neutral"]{background:#f8fafc;color:#475569;border-color:#e2e8f0}
 .ia-dx-sub{margin:0;font-size:12.5px;color:#64748b;line-height:1.4}
 .ia-dx-caveats{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.ia-dx-caveats li{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:3px 9px;line-height:1.35}
+.ia-dx-caveats li{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#475569;background:#f8fafc;border:1px solid #d5dee9;border-radius:999px;padding:3px 9px;line-height:1.35}
 .ia-dx-decomp{display:flex;flex-direction:column;gap:16px;padding:4px 0}
 .ia-dx-ditem{display:flex;flex-direction:column;gap:7px}
 .ia-dx-dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
@@ -189,8 +190,8 @@ const CSS = `
 .ia-dx-byr{font-size:11px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums}
 .ia-dx-byr.is-target{color:#0f2a44}
 .ia-dx-btrack{height:9px;background:#f1f5f9;border-radius:999px;overflow:hidden}
-.ia-dx-bfill{height:100%;border-radius:999px;background:#8bb8d9}
-.ia-dx-bfill[data-tone="up"]{background:#059669}
+.ia-dx-bfill{height:100%;border-radius:999px;background:#94b4cf}
+.ia-dx-bfill[data-tone="up"]{background:#0f2a44}
 .ia-dx-bfill[data-tone="down"]{background:#64748b}
 .ia-dx-takeaway{margin:0;padding-top:13px;border-top:1px solid #edf2f7;font-size:12.5px;color:#475569;line-height:1.4}
 .ia-dx-takeaway strong{color:#0f2a44;font-weight:700}
@@ -221,8 +222,8 @@ const CSS = `
 .ia-matrix-wrap{border:1px solid #e6edf4;border-radius:12px;background:#fff;padding:12px 14px 8px}
 .ia-matrix-svg{width:100%;height:auto;display:block}
 .ia-matrix-readout{font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:#f1f5f9;color:#334155;font-variant-numeric:tabular-nums}
-.ia-matrix-readout[data-risk=high]{background:#fef2f2;color:#b91c1c}
-.ia-matrix-readout[data-risk=forecast]{background:#eff6ff;color:#1d4ed8}
+.ia-matrix-readout[data-risk=high]{background:#f1f5f9;color:#0f2a44;border:1px solid #94a3b8}
+.ia-matrix-readout[data-risk=forecast]{background:#e8eff6;color:#0f2a44;border:1px solid #cbd9e6}
 .ia-matrix-pt{cursor:pointer;outline:none}
 .ia-matrix-pt:focus-visible circle:not([fill-opacity]){stroke:#0f2a44;stroke-width:2.5}
 .ia-matrix-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
@@ -249,7 +250,7 @@ const CSS = `
 /* 12-Month Readiness Capsule Strip */
 .ia-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .ia-months span{font-size:11px;text-align:center;padding:6px 0;border-radius:999px;background:#f1f5f9;color:#64748b;overflow:hidden;font-weight:600}
-.ia-months span.on{background:#d97706;color:#fff;font-weight:700}
+.ia-months span.on{background:#0f2a44;color:#fff;font-weight:700}
 
 /* Range History */
 .ia-hist{position:relative;height:96px;display:grid;gap:6px;align-items:end}
@@ -474,7 +475,7 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
   const dots = pts.map(({p, cx, cy, isTop}) => {
     const isCostly = p.missPhp >= v.missMedianPhp
     const isHighRisk = isCostly && !p.forecastable
-    const fill = isHighRisk ? '#DC2626' : isCostly ? '#0F4C81' : '#64748B'
+    const fill = isHighRisk ? '#0F2A44' : isCostly ? '#335C81' : '#64748B'
     const risk = isHighRisk ? 'high' : isCostly ? 'forecast' : 'low'
     const tip = `${p.label}: off by ${fmtPeso(p.missPhp)}/month (${Math.round(p.wapePct)}% average miss)`
     const pos = placed.get(p.label)!
@@ -495,8 +496,8 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
       <svg class="ia-matrix-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Category forecast miss matrix: ${v.points.length} categories split at ${v.wapeLimit}% average miss and ${fmtPeso(v.missMedianPhp)} monthly median`)}">
         <defs><clipPath id="iaMissPlotClip"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" rx="10" /></clipPath></defs>
         <g clip-path="url(#iaMissPlotClip)">
-          <rect x="${L}" y="${T}" width="${(sx - L).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#F2F8FE" />
-          <rect x="${sx.toFixed(1)}" y="${T}" width="${(R - sx).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#FFF6F6" />
+          <rect x="${L}" y="${T}" width="${(sx - L).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#F4F7FB" />
+          <rect x="${sx.toFixed(1)}" y="${T}" width="${(R - sx).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#EEF2F7" />
           <rect x="${L}" y="${sy.toFixed(1)}" width="${(sx - L).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FAFBFD" />
           <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${(R - sx).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
         </g>
@@ -504,10 +505,10 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
         <rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" rx="10" fill="none" stroke="#DCE4EE" stroke-width="1.2" />
         <line x1="${sx.toFixed(1)}" y1="${T}" x2="${sx.toFixed(1)}" y2="${B}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5" />
         <line x1="${L}" y1="${sy.toFixed(1)}" x2="${R}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5" />
-        <rect x="${L + 12}" y="${T + 10}" width="212" height="24" rx="12" fill="#E0EEFC" />
-        <text x="${L + 118}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F4C81">Costly &amp; predictable — forecast</text>
-        <rect x="${R - 294}" y="${T + 10}" width="282" height="24" rx="12" fill="#FEE2E2" />
-        <text x="${R - 153}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Costly &amp; unpredictable — hold cash buffer</text>
+        <rect x="${L + 12}" y="${T + 10}" width="212" height="24" rx="12" fill="#E8EFF6" />
+        <text x="${L + 118}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A5F">Costly &amp; predictable — forecast</text>
+        <rect x="${R - 294}" y="${T + 10}" width="282" height="24" rx="12" fill="#E2E8F0" />
+        <text x="${R - 153}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A44">Costly &amp; unpredictable — hold cash buffer</text>
         <text x="${L + 14}" y="${B - 10}" font-size="11" font-weight="600" fill="#64748B">Predictable &amp; cheap</text>
         <text x="${R - 14}" y="${B - 10}" text-anchor="end" font-size="11" font-weight="600" fill="#64748B">Unpredictable &amp; cheap — low priority</text>
         <rect x="${L + 10}" y="${(sy - 23).toFixed(1)}" width="102" height="19" rx="9.5" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1" />
@@ -520,8 +521,8 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
       </svg>
     </div>
     <div class="ia-quad-legend">
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#0F4C81"></span>Costly &amp; predictable</div>High ₱ stakes, low % error — prioritize baseline forecasting.</div>
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#DC2626"></span>Costly &amp; unpredictable</div>High ₱ stakes &amp; high miss — hold cash buffer over point orders.</div>
+      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#335C81"></span>Costly &amp; predictable</div>High ₱ stakes, low % error — prioritize baseline forecasting.</div>
+      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#0F2A44"></span>Costly &amp; unpredictable</div>High ₱ stakes &amp; high miss — hold cash buffer over point orders.</div>
       <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#64748B"></span>Predictable &amp; cheap</div>Low ₱ impact and steady — routine monitoring is enough.</div>
       <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#94A3B8"></span>Unpredictable &amp; cheap</div>High % variance, low ₱ exposure — low planning priority.</div>
     </div>
@@ -554,10 +555,10 @@ function marginBridgeSvgHtml(v: Extract<Visual, {kind: 'margin-bridge'}>, hideHe
   const rateShare = showShare ? (100 - (mixShare ?? 0)) : null
   const mixPrimary = Math.abs(v.mixPts) > Math.abs(v.ratePts)
 
-  const mixFill = v.mixPts < 0 ? '#f87171' : (mixPrimary ? '#059669' : '#34d399')
-  const mixText = v.mixPts < 0 ? '#b91c1c' : '#047857'
-  const rateFill = v.ratePts < 0 ? '#dc2626' : (mixPrimary ? '#34d399' : '#059669')
-  const rateText = v.ratePts < 0 ? '#b91c1c' : '#047857'
+  const mixFill = v.mixPts < 0 ? '#94a3b8' : (mixPrimary ? '#2c5282' : '#6488a8')
+  const mixText = v.mixPts < 0 ? '#475569' : '#0f2a44'
+  const rateFill = v.ratePts < 0 ? '#64748b' : (mixPrimary ? '#6488a8' : '#2c5282')
+  const rateText = v.ratePts < 0 ? '#475569' : '#0f2a44'
 
   const tickCount = 5
   const ticks = Array.from({length: tickCount + 1}, (_, i) => {
@@ -579,7 +580,7 @@ function marginBridgeSvgHtml(v: Extract<Visual, {kind: 'margin-bridge'}>, hideHe
       <rect x="0" y="126" width="${W}" height="36" rx="8" fill="#f4f8fc" />
 
       <text x="${L - 12}" y="31" text-anchor="end" font-size="12.5" font-weight="600" fill="#475569">${esc(v.fromLabel)}</text>
-      <rect x="${L}" y="14" width="${Math.max(8, xFrom - L).toFixed(1)}" height="26" rx="6" fill="#82b4d9" />
+      <rect x="${L}" y="14" width="${Math.max(8, xFrom - L).toFixed(1)}" height="26" rx="6" fill="#94b4cf" />
       <text x="${(xFrom + 10).toFixed(1)}" y="31.5" font-size="12.5" font-weight="700" fill="#0f2a44">${v.fromPct.toFixed(1)}%</text>
       <line x1="${xFrom.toFixed(1)}" y1="40" x2="${xFrom.toFixed(1)}" y2="52" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3" />
 
@@ -594,7 +595,7 @@ function marginBridgeSvgHtml(v: Extract<Visual, {kind: 'margin-bridge'}>, hideHe
       <line x1="${xTo.toFixed(1)}" y1="116" x2="${xTo.toFixed(1)}" y2="131" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
 
       <text x="${L - 12}" y="148" text-anchor="end" font-size="13" font-weight="800" fill="#0f2a44">${esc(v.toLabel)}</text>
-      <rect x="${L}" y="131" width="${Math.max(8, xTo - L).toFixed(1)}" height="26" rx="6" fill="#0f4c81" />
+      <rect x="${L}" y="131" width="${Math.max(8, xTo - L).toFixed(1)}" height="26" rx="6" fill="#0f2a44" />
       <text x="${(xTo + 10).toFixed(1)}" y="148.5" font-size="13.5" font-weight="800" fill="#0f2a44">${v.toPct.toFixed(1)}%</text>
 
       <line x1="${L}" y1="168" x2="${R}" y2="168" stroke="#cbd5e1" stroke-width="1.15" />

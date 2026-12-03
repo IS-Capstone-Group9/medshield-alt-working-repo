@@ -154,7 +154,7 @@ export function installMarginDriversPanel(root: HTMLElement) {
     q('mdCoverageWarn').textContent = shifted.length ? `Read margin changes in ${shifted.map(y => y.year).join(', ')} with care: the share of sales with a usable cost moved more than 5 points from the year before (${shifted.map(y => `${y.year}: ${y.margin_coverage_pct?.toFixed(0)}%`).join(', ')}), so part of the change may reflect which sales have costs.` : ''
     q('mdCoverageWarn').hidden = !shifted.length
     q('mdNotes').textContent = `${d.notes.margin} ${d.notes.coverage ?? ''} ⚠ marks a flagged coverage change. ${d.notes.split} ${d.notes.labels} Source: dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version}. Description only; not a purchase instruction.`
-    q('mdStatus').textContent = `Itemized sales with usable recorded costs · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
+    q('mdStatus').textContent = `Recorded sales with usable costs · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
   }
   const onSelect = () => renderSegments()
   q('mdYear').addEventListener('change', onSelect); q('mdDim').addEventListener('change', onSelect)

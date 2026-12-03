@@ -83,7 +83,7 @@ export function installStlPanel(root: HTMLElement): () => void {
       },
     }
     const scope = document.createElement('p'); scope.className = 'stl-scope'; scope.id = 'stlScope'
-    scope.textContent = data.candidate?'Itemized sales · Contracts excluded · Full qualifying history · Independent of date and financial filters':'Full qualifying history · Independent of the date filter'
+    scope.textContent = data.candidate?'Recorded sales · Full qualifying history · Independent of date and financial filters':'Full qualifying history · Independent of the date filter'
     section.insertBefore(scope, status)
     status.id = 'stlStatus'
     status.textContent = `${view.rows.length} months analyzed · ${month(view.rows[0].period)}–${month(view.latest.period)}. Missing months are not filled.`+(data.coverage?.missing_source_months.length?` ${data.coverage.missing_source_months.length} gaps in the source history.`:'')
@@ -92,7 +92,7 @@ export function installStlPanel(root: HTMLElement): () => void {
     const methodology = document.createElement('details'); methodology.className = 'chart-method'
     const methodologyHeading = document.createElement('summary'); methodologyHeading.textContent = 'Seasonal-trend decomposition (STL) scope and method'
     const methodologyText = document.createElement('p')
-    methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Itemized sales only; contracts excluded. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
+    methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Recorded sales only. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
     methodology.append(methodologyHeading, methodologyText)
     methodologyText.textContent += ' Breaks separate missing months or independently fitted segments; no change across a break is inferred.'
     const intro = document.createElement('p'); intro.id = 'stlReadingGuide'
