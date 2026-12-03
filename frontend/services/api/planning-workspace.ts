@@ -1,44 +1,40 @@
-import {installPlanningGuidance} from './planning-guidance'
-
 const installations = new WeakMap<HTMLElement, () => void>()
 
-/** Keep source-derived stock estimates separate from user-entered scenarios. */
+/**
+ * Inventory Planning task tabs: Stock review and Medicine watchlist.
+ * The manual scenario planner was removed (decision 069); stock estimates come from served sources only.
+ */
 export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-inventory')
   const stock = page?.querySelector<HTMLElement>('#stockPolicy')
   const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
   const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
-  const scenario = page?.querySelector<HTMLElement>('[data-planning]')
-  if (!page || !stock || !watchlist || !seasonal || !scenario) return () => {}
+  if (!page || !stock || !watchlist) return () => {}
   let disposed = false
   const previousTask = page.dataset.planningTask
-  const disposeGuidance = installPlanningGuidance(page, scenario, stock)
 
+  const style = document.createElement('style')
+  style.textContent = `#page-inventory[data-planning-task="other"]>#planningSummary{display:none!important}
+    #planningStockPurpose{font-size:13px;line-height:1.6}`
+  page.append(style)
+  const stockPurpose = document.createElement('p')
+  stockPurpose.id = 'planningStockPurpose'
+  stockPurpose.textContent = 'Review estimates from past sales. Amounts are in pesos; pack and unit references have their own review status.'
+  stock.querySelector('h2')?.after(stockPurpose)
+
+  // Without a Seasonal & Health page, the seasonal plan stays reachable as a third task.
   const hasSeasonalPage = Boolean(root.querySelector('#page-seasonal-outlook'))
-  const seasonalTask = document.createElement('div')
-  seasonalTask.id = hasSeasonalPage ? 'planningScenarioPanel' : 'planningSeasonalPanel'
-  const builder = document.createElement('details')
-  builder.id = 'planningScenarioBuilder'
-  builder.className = 'planning-builder chart-card'
-  if (hasSeasonalPage) builder.open = true
-  const builderTitle = document.createElement('summary')
-  builderTitle.textContent = 'Build a scenario'
-  const scenarioPosition = document.createComment('scenario position')
-  scenario.before(scenarioPosition)
-  builder.append(builderTitle, scenario)
-  if (hasSeasonalPage) {
-    scenarioPosition.after(seasonalTask)
-    seasonalTask.append(builder)
-  } else {
+  let seasonalTask: HTMLElement | null = null
+  if (!hasSeasonalPage && seasonal) {
+    seasonalTask = document.createElement('div')
+    seasonalTask.id = 'planningSeasonalPanel'
     seasonal.before(seasonalTask)
-    seasonalTask.append(seasonal, builder)
+    seasonalTask.append(seasonal)
   }
 
-  const panels = [stock, watchlist, seasonalTask]
-  const labels = hasSeasonalPage
-    ? ['Stock review', 'Medicine watchlist', 'Scenario planner']
-    : ['Stock review', 'Medicine watchlist', 'Seasonal plan']
+  const panels = seasonalTask ? [stock, watchlist, seasonalTask] : [stock, watchlist]
+  const labels = ['Stock review', 'Medicine watchlist', 'Seasonal plan']
   const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabIndex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
   const tabs = document.createElement('div')
   tabs.className = 'planning-task-tabs'
@@ -59,7 +55,7 @@ export function installPlanningWorkspace(root: HTMLElement) {
   })
   stock.before(tabs)
   const select = (index: number, focus = false) => {
-    page.dataset.planningTask = index === 0 ? 'stock' : 'scenario'
+    page.dataset.planningTask = index === 0 ? 'stock' : 'other'
     panels.forEach((panel, i) => { panel.hidden = i !== index })
     buttons.forEach((button, i) => {
       button.setAttribute('aria-selected', String(i === index))
@@ -81,50 +77,18 @@ export function installPlanningWorkspace(root: HTMLElement) {
   }
   tabs.addEventListener('click', click)
   tabs.addEventListener('keydown', keydown)
-
-  const examples = scenario.querySelector<HTMLElement>('.scenario-bar')
-  const examplesDetails = document.createElement('details')
-  examplesDetails.id = 'planningExampleInputs'
-  const exampleTitle = document.createElement('summary')
-  exampleTitle.textContent = 'Try example inputs'
-  examplesDetails.append(exampleTitle)
-  if (examples) { examples.before(examplesDetails); examplesDetails.append(examples) }
-  const repeatedExample = scenario.querySelector<HTMLElement>('#planResetInputs')
-  const resetWasHidden = repeatedExample?.hidden ?? false
-  if (repeatedExample) repeatedExample.hidden = true
-
-  const weights = scenario.querySelector<HTMLElement>('#planWeights')
-  const metrics = scenario.querySelector<HTMLElement>('.plan-hero-grid')
-  const refresh = () => {
-    const weighted = scenario.querySelector<HTMLSelectElement>('#planAllocationMethod')?.value === 'weighted'
-    if (weights) weights.hidden = !weighted
-    scenario.querySelectorAll<HTMLElement>('[data-plan-weighted]').forEach(element => { element.hidden = !weighted })
-    const shared = Boolean(scenario.querySelector<HTMLInputElement>('#planPurchaseCapacity')?.value.trim())
-    scenario.querySelectorAll<HTMLElement>('[data-plan-shared-unit]').forEach(element => { element.hidden = !shared })
-    if (metrics) metrics.hidden = scenario.querySelector<HTMLButtonElement>('#planExport')?.disabled !== false
-  }
-  scenario.addEventListener('input', refresh)
-  scenario.addEventListener('change', refresh)
-  const observer = new MutationObserver(refresh)
-  observer.observe(scenario, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] })
   select(0)
-  refresh()
+
   const dispose = () => {
     if (disposed) return
     disposed = true
-    disposeGuidance()
     if (previousTask === undefined) delete page.dataset.planningTask
     else page.dataset.planningTask = previousTask
-    observer.disconnect()
-    scenario.removeEventListener('input', refresh)
-    scenario.removeEventListener('change', refresh)
     tabs.removeEventListener('click', click)
     tabs.removeEventListener('keydown', keydown)
     tabs.remove()
-    if (examples?.parentElement === examplesDetails) examplesDetails.before(examples)
-    examplesDetails.remove()
-    if (repeatedExample) repeatedExample.hidden = resetWasHidden
-    for (const element of [weights, metrics, ...scenario.querySelectorAll<HTMLElement>('[data-plan-weighted], [data-plan-shared-unit]')]) if (element) element.hidden = false
+    stockPurpose.remove()
+    style.remove()
     panels.forEach((panel, i) => {
       panel.hidden = previous[i].hidden
       for (const [name, value] of [['role', previous[i].role], ['aria-labelledby', previous[i].label], ['tabindex', previous[i].tabIndex]]) {
@@ -132,8 +96,7 @@ export function installPlanningWorkspace(root: HTMLElement) {
         else panel.setAttribute(name!, value!)
       }
     })
-    scenarioPosition.replaceWith(scenario)
-    seasonalTask.replaceWith(seasonal)
+    if (seasonalTask && seasonal) seasonalTask.replaceWith(seasonal)
     if (installations.get(root) === dispose) installations.delete(root)
   }
   installations.set(root, dispose)

@@ -110,15 +110,6 @@ const STYLE = `
 .ms-eap-action-box { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; }
 .ms-eap-action { margin: 0; font-size: 12px; color: #0f2a44; line-height: 1.45; }
 .ms-eap-action strong { color: #0d7045; }
-.ms-eap-build-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  width: 100%; padding: 9px 14px; border-radius: 8px;
-  background: #0f2a44; color: #ffffff; border: 1px solid #0f2a44;
-  font-size: 12.5px; font-weight: 700; cursor: pointer;
-  transition: background 0.15s ease;
-}
-.ms-eap-build-btn:hover { background: #173a5c; }
-.ms-eap-build-btn:focus-visible { outline: 2px solid #2f6db5; outline-offset: 2px; }
 .ms-eap-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
 .ms-eap-find { padding: 0 16px; border-left: 1px solid #e2e8f0; }
 .ms-eap-find:first-child { padding-left: 0; border-left: 0; }
@@ -251,10 +242,6 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
             ? 'Keep ₱500k+ bids out of monthly safety stock. Pre-position bid items only for confirmed tenders.'
             : 'This month reflects steady everyday pharmacy demand and safely informs the routine baseline.'
         }</p>
-        <button type="button" id="eapBuildScenario" class="ms-eap-build-btn" data-build-period="${chosen.period}">
-          <span>Build this Scenario</span>
-          <span aria-hidden="true">→</span>
-        </button>
       </div>`
   }
 
@@ -635,43 +622,8 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
     }
   }
 
-  const openScenarioForSelected = () => {
-    if (!streamData) return
-    const months = streamData.months
-    const chosen = months.find((m) => m.period === selectedPeriod) ?? months[months.length - 1]
-    if (!chosen) return
-    const isBig = chosen.large_documents > 0 && chosen.large_php > 0
-    const detail = {
-      period: chosen.period,
-      label: monthLabel(chosen.period),
-      isBig,
-      base_php: chosen.base_php,
-      large_php: chosen.large_php,
-      total_php: chosen.total_php,
-      large_documents: chosen.large_documents,
-      threshold_php: streamData.threshold_php,
-      basis: isBig ? 'tender' : 'routine',
-    }
-    ;(window as unknown as { __medshieldPendingAnomalyScenario?: typeof detail }).__medshieldPendingAnomalyScenario = detail
-    const navBtn = root.querySelector<HTMLElement>('[data-dashboard-page="inventory"]')
-    if (navBtn) navBtn.click()
-    else (window as unknown as { showPage?: (id: string) => void }).showPage?.('inventory')
-    const scenarioTab =
-      root.querySelector<HTMLButtonElement>('#planningTask-2') ??
-      Array.from(root.querySelectorAll<HTMLButtonElement>('#page-inventory [role="tab"]')).find((b) => /scenario/i.test(b.textContent || ''))
-    scenarioTab?.click()
-    const builder = root.querySelector<HTMLDetailsElement>('#planningScenarioBuilder')
-    if (builder) builder.open = true
-    window.dispatchEvent(new CustomEvent('medshield:build-anomaly-scenario', { detail }))
-    root.querySelector<HTMLElement>('#planAnomalyBanner, [data-planning]')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
-  }
-
   panel.addEventListener('click', (e) => {
     const target = e.target as Element | null
-    if (target?.closest?.('#eapBuildScenario')) {
-      openScenarioForSelected()
-      return
-    }
     const pt = target?.closest?.('[data-period]') as SVGCircleElement | null
     const period = pt?.getAttribute('data-period')
     if (period) selectMonth(period)

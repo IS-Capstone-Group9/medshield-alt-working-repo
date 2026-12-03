@@ -14,7 +14,7 @@ import { appendTableSkeletonRows } from './dashboard-loading'
 import { isWeatherApiProvider, weatherRefreshPeriod, WeatherProvider } from './weather-provider-helpers'
 import { updateDashboardProvenance } from './dashboard-enhancements'
 import { setDecisionSupportChartData } from './dashboard-decision-charts'
-import { getJson, authenticatedJson } from './api-client'
+import { getJson } from './api-client'
 import { publishedForecastEvidence } from './published-forecast-adapter'
 import {getSalesLedgerExport} from './sales.service'
 import { installDashboardHelp } from './dashboard-help'
@@ -167,155 +167,7 @@ export async function refreshExternalRegression(): Promise<boolean> {
   }
 }
 
-let planningRequest = 0, planningSolve = 0
-let planningLoadController: AbortController | null = null
-let planningSolveController: AbortController | null = null
-let planningDecisionReceipt: { token: string; scenario_checksum: string } | null = null
-
-function cancelPlanningSolve() {
-  planningDecisionReceipt = null
-  ++planningSolve
-  planningSolveController?.abort()
-  planningSolveController = null
-}
-
-export async function refreshPlanning(): Promise<boolean> {
-  const request = ++planningRequest
-  planningLoadController?.abort()
-  cancelPlanningSolve()
-  const apply = (window as any).setPlanningData
-  if (typeof apply !== 'function') return false
-  const controller = new AbortController()
-  planningLoadController = controller
-  const value = (id: string) => (document.getElementById(id) as HTMLSelectElement)?.value
-  const params = new URLSearchParams({ sector: value('planSector') || 'All', territory: value('planTerritory') || 'all' })
-  apply(null, 'Loading source-ranked products…')
-  try {
-    const data = await getJson(`/api/sales/planning-shortlist?${params}`, { signal: controller.signal })
-    if (request !== planningRequest || (window as any).setPlanningData !== apply) return false
-    apply(data)
-    return true
-  } catch {
-    if (request === planningRequest && (window as any).setPlanningData === apply) apply(null, 'Shortlist unavailable from Databricks Gold; no demonstration products were substituted.')
-    return false
-  } finally {
-    if (planningLoadController === controller) planningLoadController = null
-  }
-}
-
-type RobustRow = { label: string; status: string; spend_php: number | null; mean_fulfillment_pct: number | null; unmet_units: number | null; products_exceeding_shelf_screen: number | null; decision_changed: boolean }
-type Robust = { status: string; rows: RobustRow[]; thresholds: { dimension: string; changes_at: (number | null)[]; robust_across_tested_range: boolean }[]; note: string }
-let robustCsv: string | null = null
-function robustnessPanel() {
-  let panel = document.getElementById('planRobustness') as HTMLDetailsElement | null
-  if (!panel) {
-    const anchor = document.getElementById('planSummary')
-    if (!anchor) return null
-    panel = document.createElement('details'); panel.id = 'planRobustness'; panel.hidden = true
-    panel.innerHTML = '<summary>Does the plan hold if assumptions change?</summary><p id="planRobustnessStatus" role="status"></p>'
-      + '<div class="table-responsive-wrap" tabindex="0" role="region" aria-label="Scenario outcomes as one assumption changes"><table id="planRobustnessTable" class="product-table"></table></div>'
-      + '<p id="planRobustnessNote" class="chart-subtitle"></p><button type="button" class="btn btn-secondary" id="planRobustnessExport" disabled>Download sensitivity CSV</button>'
-    anchor.after(panel)
-    panel.querySelector('#planRobustnessExport')!.addEventListener('click', () => {
-      if (!robustCsv) return
-      const url = URL.createObjectURL(new Blob([robustCsv], { type: 'text/csv;charset=utf-8' }))
-      const a = Object.assign(document.createElement('a'), { href: url, download: 'medshield-planning-robustness.csv' }); a.click(); URL.revokeObjectURL(url)
-    })
-  }
-  return panel
-}
-function clearRobustness() {
-  robustCsv = null
-  const panel = document.getElementById('planRobustness')
-  if (panel) { panel.hidden = true; (panel.querySelector('#planRobustnessTable') as HTMLTableElement | null)?.replaceChildren(); (panel.querySelector('#planRobustnessExport') as HTMLButtonElement).disabled = true }
-}
-const DIMENSION: Record<string, string> = { budget: 'Budget', lead_days: 'Lead time', shelf_life_days: 'Shelf life' }
-/** G09: re-solve the identical entered request across the fixed assumption grid; scenario rows only. */
-async function runRobustness(body: unknown, request: number, signal: AbortSignal) {
-  const panel = robustnessPanel(); if (!panel) return
-  const status = panel.querySelector('#planRobustnessStatus')!
-  panel.hidden = false; status.textContent = 'Testing the plan against other assumptions…'
-  try {
-    const r = await authenticatedJson<Robust>('/api/sales/planning-robustness', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
-    if (request !== planningSolve) return
-    if (r.status !== 'planning_robustness') { status.textContent = 'The entered scenario could not be solved, so no sensitivity was calculated.'; return }
-    const t = panel.querySelector('#planRobustnessTable') as HTMLTableElement; t.replaceChildren()
-    const h = t.createTHead().insertRow()
-    ;['Assumption', 'Result', 'Spend', 'Average coverage', 'Unmet units', 'Over shelf-life screen', 'Purchase changes?'].forEach(l => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; h.append(th) })
-    const b = t.createTBody(), peso = (v: number | null) => v === null ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
-    for (const x of r.rows) { const row = b.insertRow()
-      ;[x.label, x.status === 'scenario_allocation' ? 'Feasible' : x.status === 'infeasible' ? 'Not feasible' : x.status, peso(x.spend_php),
-        x.mean_fulfillment_pct === null ? '–' : x.mean_fulfillment_pct.toFixed(1) + '%', x.unmet_units === null ? '–' : x.unmet_units.toLocaleString('en-PH'),
-        x.products_exceeding_shelf_screen === null ? '–' : String(x.products_exceeding_shelf_screen), x.decision_changed ? 'Yes' : 'No'].forEach(v => { row.insertCell().textContent = v }) }
-    const fragile = r.thresholds.filter(x => !x.robust_across_tested_range).map(x => `${DIMENSION[x.dimension] ?? x.dimension} (changes at ${x.changes_at.join(', ')})`)
-    status.textContent = fragile.length ? `The purchase plan changes with: ${fragile.join('; ')}.` : 'The purchase plan stays the same across every tested assumption.'
-    panel.querySelector('#planRobustnessNote')!.textContent = r.note
-    robustCsv = [['Assumption', 'Result', 'Spend PHP', 'Average coverage %', 'Unmet units', 'Over shelf-life screen', 'Purchase changes'].join(','),
-      ...r.rows.map(x => [x.label, x.status, x.spend_php ?? '', x.mean_fulfillment_pct?.toFixed(2) ?? '', x.unmet_units ?? '', x.products_exceeding_shelf_screen ?? '', x.decision_changed].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n')
-    ;(panel.querySelector('#planRobustnessExport') as HTMLButtonElement).disabled = false
-  } catch (error) {
-    if (request === planningSolve && !signal.aborted) status.textContent = 'Sensitivity unavailable: ' + (error instanceof Error ? error.message : 'request failed') + '. The plan above is unchanged.'
-  }
-}
-
-async function solvePlanning() {
-  cancelPlanningSolve()
-  const request = planningSolve
-  const apply = (window as any).setPlanningResult
-  if (typeof apply !== 'function') return
-  const controller = new AbortController()
-  planningSolveController = controller
-  try {
-    const body = (window as any).getPlanningRequest()
-    const result = await authenticatedJson<{ decision_receipt?: typeof planningDecisionReceipt }>('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal })
-    if (request === planningSolve && (window as any).setPlanningResult === apply) {
-      apply(result)
-      const panel = document.getElementById('planDecisionPanel')
-      if (panel && !panel.hidden) planningDecisionReceipt = result.decision_receipt ?? null
-      if ((result as { status?: string }).status === 'scenario_allocation') void runRobustness(body, request, controller.signal)
-    }
-  } catch (error) { if (request === planningSolve && (window as any).setPlanningResult === apply) apply(null, error instanceof Error ? error.message : 'Planning failed') }
-  finally { if (planningSolveController === controller) planningSolveController = null }
-}
-
-async function recordPlanningDecision(form: HTMLFormElement) {
-  const receipt = planningDecisionReceipt
-  const panel = form.closest('details')
-  const button = form.querySelector('button')
-  const status = form.querySelector('[role="status"]')
-  if (!receipt || !panel || panel.hidden || !button || button.disabled || !status) return
-  const data = new FormData(form)
-  button.disabled = true
-  status.textContent = 'Saving decision…'
-  try {
-    const result = await authenticatedJson<{ id: string; scenario_checksum: string; decision: string }>('/api/planning/decisions', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ receipt: receipt.token, decision: data.get('decision'), note: data.get('note') }),
-    })
-    if (planningDecisionReceipt !== receipt || !form.isConnected) return
-    if (!result?.id || result.scenario_checksum !== receipt.scenario_checksum || result.decision !== data.get('decision')) {
-      throw new Error('The decision receipt did not match this scenario. Try saving the same decision again.')
-    }
-    status.textContent = 'Decision recorded.'
-  } catch (error) {
-    if (planningDecisionReceipt !== receipt || !form.isConnected) return
-    status.textContent = error instanceof Error ? error.message : 'The decision could not be confirmed.'
-    button.disabled = false
-  }
-}
-
 export function installCommonInteractions(root: HTMLElement, activeListeners: any[] = []) {
-  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': () => { cancelPlanningSolve(); clearRobustness() } })) {
-    window.addEventListener(type, listener)
-    activeListeners.push({ target: window, type, listener })
-  }
-  const submitDecision = (event: Event) => {
-    if (!(event.target instanceof HTMLFormElement) || event.target.id !== 'planDecisionForm') return
-    event.preventDefault()
-    void recordPlanningDecision(event.target)
-  }
-  root.addEventListener('submit', submitDecision)
-  activeListeners.push({ target: root, type: 'submit', listener: submitDecision })
   const refreshRegression = () => { void refreshExternalRegression() }
   window.addEventListener('medshield:regression-change', refreshRegression)
   activeListeners.push({ target: window, type: 'medshield:regression-change', listener: refreshRegression })
@@ -339,10 +191,6 @@ export function resetDashboardDeferredLoads() {
   ++forecastRequest
   ++predictiveResearchRequest
   ++regressionRequest
-  ++planningRequest
-  planningLoadController?.abort()
-  planningLoadController = null
-  cancelPlanningSolve()
   ++dashboardRequestRevision
   for (const controller of dashboardRequestControllers.values()) controller.abort()
   dashboardRequestControllers.clear()
@@ -358,7 +206,6 @@ export function refreshDashboardModulesForPage(pageName: string): Promise<boolea
   if (pageName === 'products') loaders = [refreshSalesSectors]
   if (pageName === 'territory') loaders = [refreshSalesSectors]
   if (pageName === 'forecast') loaders = [refreshForecastValidation, refreshExternalRegression]
-  if (pageName === 'inventory') loaders = [refreshPlanning]
   if (!loaders.length) return Promise.resolve(false)
 
   const generation = deferredLoadGeneration

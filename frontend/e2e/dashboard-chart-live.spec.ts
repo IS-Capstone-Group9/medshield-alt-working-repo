@@ -43,7 +43,7 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
       if (name==='products'||name==='territory') await expect(page.locator('#sectorRegion')).toBeEnabled({timeout:90000})
       if (name==='revenue') await expect(page.locator('#heatmapProduct')).toBeEnabled({timeout:90000})
       if (name==='forecast') await expect.poll(()=>page.locator('#forecastStatus').textContent(),{timeout:90000}).not.toMatch(/Loading/)
-      if (name==='inventory') await expect(page.locator('#planInputs tbody tr')).toHaveCount(5,{timeout:90000})
+      if (name==='inventory') await expect(page.locator('#stockPolicy')).toBeVisible({timeout:90000})
       await page.evaluate(()=>window.scrollTo(0,0))
       await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),{message:name+' must fit '+width+'px'}).toBe(true)
       const charts=await page.locator('.page.active canvas').evaluateAll(canvases=>canvases.filter(c=>c.getBoundingClientRect().height>0 && !c.closest('details:not([open])')).map(c=>{

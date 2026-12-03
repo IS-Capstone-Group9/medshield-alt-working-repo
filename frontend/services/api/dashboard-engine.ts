@@ -1,4 +1,3 @@
-import { PLANNING_SCRIPT } from './prescriptive-planning-runtime'
 import { analyticalScopeCsv } from './analytical-scope-csv'
 import { appendTableSkeletonRows } from './dashboard-loading'
 import { DIAGNOSTIC_DRILLDOWN_SCRIPT } from './diagnostic-drilldown-runtime'
@@ -52,7 +51,6 @@ export const DASHBOARD_GLOBAL_HANDLERS = [
   'buildCharts',
   'downloadTableAsCSV',
   'exportSalesGrowthCSV',
-  'setPlanningData', 'setPlanningResult', 'getPlanningRequest', 'invalidatePlan', 'changePlanningScope', 'requestPlanSolve', 'exportPlanningCSV', 'setPrescriptivePreset', 'resetPlanningDefaults',
   'setExternalRegressionData',
   'renderExternalRegression',
   'changeRegressionScope',
@@ -417,7 +415,6 @@ ${SALES_SECTORS_SCRIPT}
 ${FORECAST_VALIDATION_SCRIPT}
 ${PREDICTIVE_RESEARCH_SCRIPT}
 ${EXTERNAL_REGRESSION_SCRIPT}
-${PLANNING_SCRIPT}
 ${patchedScript}
 \n${globalHandlerBridge}
 `

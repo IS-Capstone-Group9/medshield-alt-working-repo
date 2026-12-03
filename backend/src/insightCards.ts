@@ -247,7 +247,7 @@ export function buildDiagnosticsCard(md: any, streams: any, ext: any, f: Insight
   const coverageShift = ty.margin_coverage_pct !== null && by.margin_coverage_pct !== null && Math.abs(ty.margin_coverage_pct - by.margin_coverage_pct) > COVERAGE_SHIFT_PTS
   if (PARTIAL_ITEMIZATION_YEARS.includes(base) || PARTIAL_ITEMIZATION_YEARS.includes(target) || coverageShift || ty.coverage?.cohort_shift_flag) caveats.push(RECORDING_CAVEAT)
   if (!consecutive) caveats.push('Mix and rate split is shown only for back-to-back years.')
-  const stats = [{value: txt(formatPct(changePct), 'change'), label: `Net sales ${base} → ${target} · same months (${window})`}, {value: txt(formatPts(marginChange), 'margin change'), label: `Gross margin ${base} → ${target} (full years recorded)`}]
+  const stats = [{value: `${changePct > 0 ? '+' : ''}${txt(formatPct(changePct), 'change')}`, label: `Net sales ${base} → ${target} · same months (${window})`}, {value: txt(formatPts(marginChange), 'margin change'), label: `Gross margin ${base} → ${target} (full years recorded)`}]
   if (et && eb) stats.push({value: `${need(eb.documents, 'orders')} → ${need(et.documents, 'orders')}`, label: `Orders · average size ${txt(formatPeso(eb.mean_php), 'size')} → ${txt(formatPeso(et.mean_php), 'size')}`})
   const meaning = consecutive
     ? `Of the ${txt(formatPts(marginChange), 'm')} margin change, ${txt(formatPts(mix), 'mix')} came from selling a different product mix and ${txt(formatPts(rate), 'rate')} from price or cost changes within products. Both parts add up to the total.`
@@ -266,7 +266,7 @@ export function buildDiagnosticsCard(md: any, streams: any, ext: any, f: Insight
     defend: 'The split is an accounting identity, not an estimate: product mix + price/cost = the total margin change exactly. Years with incomplete recording (2024–2025, decision 029) are flagged on the card.'}
   return {...SPECS.diagnostics, status: 'ok', model, stats, decision,
     visual: consecutive ? {kind: 'margin-bridge', title: 'What moved the margin', fromLabel: String(base), fromPct: mb, mixPts: mix!, ratePts: rate!, toLabel: String(target), toPct: mt} : undefined,
-    answer: `Net sales were ${txt(formatPct(changePct), 'change')} in ${target} versus ${base} for the same months (${window}); gross margin moved ${txt(formatPts(marginChange), 'm')}.`,
+    answer: `Net sales were ${changePct >= 0 ? 'up' : 'down'} ${txt(formatPct(Math.abs(changePct)), 'change')} in ${target} versus ${base} for the same months (${window}); gross margin moved ${txt(formatPts(marginChange), 'm')}.`,
     meaning, scope: {period: `${base} vs ${target}, ${window}`, population: 'Itemized net sales; margin on sales with margin data', denominator: `Base: ${txt(formatPeso(bNet), 'base')} in ${base}`},
     confidence: confidenceLevel('exact'), caveats, dataThrough: txt(formatPeriod(months.at(-1)?.period), 'p'),
     details: [{label: 'Method', value: 'Same-month comparison; exact mix/rate margin split (product type)'}, {label: 'Base / target net', value: `${txt(formatPesoExact(bNet), 'b')} / ${txt(formatPesoExact(tNet), 't')}`},
@@ -475,7 +475,7 @@ export function buildPlanningCard(pp: any, extraPolicies: any[] = []): InsightCa
   const decision: Decision = {
     light: service >= target ? 'green' : service >= target - 10 ? 'amber' : 'red',
     rule: `Green when past product-months were fully covered at least ${target}% of the time; amber within 10 points; otherwise red.`,
-    text: `Plan around ${txt(formatPeso(orderUpTo), 'stock')} of stock at sales value, then confirm lead time, ordering cost and shelf life with the client before any order.`}
+    text: `Plan around ${txt(formatPeso(orderUpTo), 'stock')} of stock at sales value, then confirm the ordering cost with the client before any order (lead time and shelf life came from the client on 2 Dec 2026).`}
   const model: ModelExplanation = {name: 'Order-up-to stock policy (scenario)',
     how: 'For each product family: expected demand over the supplier lead time plus a safety buffer sized from how much past forecasts missed. Steady sellers get more protection than irregular ones.',
     why: 'This is a standard inventory method that needs only sales history. It stays a scenario because lead time, ordering cost and shelf life have not yet been supplied by the client.',

@@ -155,6 +155,7 @@ export function installForecastWorkspace(root: HTMLElement) {
     })
     slots.forEach(slot => { slot.hidden = slot.dataset.forecastSlot !== view })
     outlookButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.forecastOutlook === view)))
+    window.dispatchEvent(new CustomEvent('medshield:forecast-tab', { detail: { task } }))
     focus?.focus()
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))

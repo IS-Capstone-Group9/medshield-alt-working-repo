@@ -34,24 +34,7 @@ async function main(){
   let releaseAuth;const heldAuth=new Promise(resolve=>releaseAuth=resolve),authApi=client(base,{configured:true,auth:()=>heldAuth}),controller=new AbortController(),count=arrivals.length
   const pending=authApi.getJson('/never-sent',{signal:controller.signal});controller.abort();releaseAuth('synthetic QA token')
   await assert.rejects(timeout(pending,'pre-auth abort'),error=>error.name==='AbortError');assert.equal(arrivals.length,count);receipts.push('abort while awaiting auth sends no HTTP')
-  // Production Planning events own only their requests; no global client registry.
-  const window=new EventTarget(),applies=[],results=[],nodes={planSector:{value:'All'},planTerritory:{value:'all'}}
-  window.setPlanningData=(...args)=>applies.push(args);window.setPlanningResult=(...args)=>results.push(args);window.getPlanningRequest=()=>({synthetic_qa:true})
-  const document={getElementById:id=>nodes[id],querySelector:()=>null},interactions={}
-  vm.runInNewContext(transpile('dashboard-interactions'),{exports:interactions,require:name=>name==='./api-client'?api:new Proxy({},{get:()=>()=>{}}),window,document,AbortController,URLSearchParams,console})
-  const listeners=[];interactions.installCommonInteractions({querySelector:()=>null},listeners)
-  let index=arrivals.length,first=interactions.refreshPlanning(),old=await nextArrival(index);nodes.planTerritory.value='synthetic-new-scope'
-  index=arrivals.length;const second=interactions.refreshPlanning(),newer=await nextArrival(index);await timeout(first,'replaced shortlist');await closed(old)
-  // Settle the current request with an explicit synthetic shape; renderer is a spy.
-  responses[index].end(JSON.stringify({synthetic_scope:'new'}));assert.equal(await second,true);assert.equal(applies.at(-1)[0].synthetic_scope,'new');receipts.push('scope replacement aborts old shortlist and permits recovery')
-  index=arrivals.length;window.dispatchEvent(new Event('medshield:planning-solve'));const solve=await nextArrival(index);window.dispatchEvent(new Event('medshield:plan-invalidated'));await closed(solve);assert.equal(results.length,0);receipts.push('input invalidation aborts solve without result restoration')
-  index=arrivals.length;const load=interactions.refreshPlanning(),teardown=await nextArrival(index);interactions.resetDashboardDeferredLoads();await timeout(load,'teardown shortlist');await closed(teardown);receipts.push('dashboard reset aborts owned shortlist')
-  index=arrivals.length;window.dispatchEvent(new Event('medshield:planning-solve'));const closingSolve=await nextArrival(index);interactions.resetDashboardDeferredLoads();await closed(closingSolve);assert.equal(results.length,0);receipts.push('dashboard reset aborts owned solve')
-  index=arrivals.length;const unowned=api.getJson('/unrelated-panel');const unownedRecord=await nextArrival(index),unownedIndex=index
-  index=arrivals.length;const owned=interactions.refreshPlanning(),ownedRecord=await nextArrival(index);interactions.resetDashboardDeferredLoads();await owned;await closed(ownedRecord)
-  assert.equal(unownedRecord.closed,false,'Planning reset cannot cancel another panel request');responses[unownedIndex].end(JSON.stringify({other_panel:true}));assert.equal((await unowned).other_panel,true);receipts.push('unrelated panel transport survives Planning reset')
-  for(const record of listeners)record.target.removeEventListener(record.type,record.listener,record.options)
-  const report={status:'PASS_REAL_LOOPBACK_REQUEST_CANCELLATION',checks:receipts,requests:arrivals.map(({path,closed,complete})=>({path,closed,complete})),scope:'actual Node fetch/HTTP and compiled production client/Planning events; synthetic local auth/source only; not browser/warehouse job cancellation or hosted rollback'}
+  const report={status:'PASS_REAL_LOOPBACK_REQUEST_CANCELLATION',checks:receipts,requests:arrivals.map(({path,closed,complete})=>({path,closed,complete})),scope:'actual Node fetch/HTTP and compiled production client; synthetic local auth/source only; not browser/warehouse job cancellation or hosted rollback'}
   if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))
  }finally{for(const res of responses)res.destroy();server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
 }

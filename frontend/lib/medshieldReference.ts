@@ -1,4 +1,3 @@
-import { PLANNING_MARKUP } from '../services/api/prescriptive-planning-runtime'
 import { EXTERNAL_REGRESSION_MARKUP } from '../services/api/external-regression-runtime'
 import { FORECAST_VALIDATION_MARKUP } from '../services/api/forecast-validation-runtime'
 import { SALES_SECTORS_MARKUP } from '../services/api/sales-sectors-runtime'
@@ -348,7 +347,7 @@ export const MEDSHIELD_MARKUP = LEGACY_MEDSHIELD_MARKUP
   .replace('<!-- SALES_SECTORS -->', SALES_SECTORS_MARKUP)
   .replace('<!-- FORECAST_VALIDATION -->', FORECAST_VALIDATION_MARKUP)
   .replace('<!-- EXTERNAL_REGRESSION -->', '<details class="analytical-section" id="externalRegressionDetails"><summary>Disease and weather analysis · Mapping review required</summary>' + EXTERNAL_REGRESSION_MARKUP + '</details>')
-  .replace('<!-- PLANNING_SCENARIO -->', PLANNING_MARKUP)
+  .replace('<!-- PLANNING_SCENARIO -->', '')
   .replace(
     /<div class="sidebar-user">[\s\S]*?(?=\s*<div class="sidebar-footer-actions)/,
     `<div class="sidebar-user">

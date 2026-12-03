@@ -115,11 +115,9 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning');
     await expectOnlyPageActive(page, 'page-inventory');
     await expect(salesDeepDive).not.toBeVisible();
-    await page.selectOption('#planSector', 'Private');
-    await expect(page.locator('#planInputs tbody tr')).toHaveCount(5, { timeout: 20000 });
-    await page.locator('#planSalesContribution > summary').click();
-    await expectChartRendered(page, 'planParetoChart');
-    await expect(page.locator('#planExport')).toBeDisabled();
+    await expect(page.getByRole('tab', { name: 'Stock review', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#stockPolicy')).toBeVisible({ timeout: 20000 });
+    await expect(page.locator('[data-planning]')).toHaveCount(0);
 
     // 2.6 Data Upload
     await page.locator('.nav-item', { hasText: 'Data Sources' }).click();

@@ -88,58 +88,17 @@ test('exploratory anomaly inspector renders clickable spikes, explains items/act
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })
 
-test('Build this Scenario links selected anomaly to Scenario Planner with exact numbers and safeguards', async ({ page }) => {
+test('selected anomaly shows guidance only; no scenario builder link (decision 069)', async ({ page }) => {
   await mountDashboardHarness(page, {
     '/api/sales/sales-streams': SAMPLE_STREAMS,
     '/api/sales/large-order-products': SAMPLE_LARGE_PRODUCTS,
     '/api/sales/margin-drivers': SAMPLE_MARGIN_DRIVERS,
-    '/api/sales/planning-shortlist': {
-      scope: { sector: 'All', territory: 'all' },
-      territories: ['Quezon', 'Batangas'],
-      period_start: '2025-10',
-      period_end: '2026-09',
-      eligible_products: 2,
-      excluded_nonpositive_products: 0,
-      shortlist_share_pct: 100,
-      months_stale: 0,
-      source: { file: 'fixture', checksum: 'abc123', excluded: [] },
-      products: [
-        { product: 'SPEEDA', revenue: 12000000, revenue_share_pct: 60, quantity: 1200, observed_months: 12 },
-        { product: 'SEROALBUMIN', revenue: 8000000, revenue_share_pct: 40, quantity: 600, observed_months: 12 },
-      ],
-    },
   })
   await openInvestigateChanges(page)
-
-  // Default selected anomaly is Sep 2025 (large_php: 9,400,000, base_php: 5,800,000, total_php: 15,200,000)
-  const buildBtn = page.locator('#eapBuildScenario')
-  await expect(buildBtn).toHaveText(/Build this Scenario/)
-  await buildBtn.click()
-
-  await expect(page.locator('#page-inventory')).toHaveClass(/active/)
-  await expect(page.getByRole('tab', { name: 'Scenario planner', exact: true })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('#planAnomalyBanner')).toBeVisible()
-  await expect(page.locator('#planAnomalySummary')).toContainText('Sep 2025')
-  await expect(page.locator('#planHorizon')).toHaveValue('1')
-  await expect(page.locator('#planBudget')).toHaveValue('9400000')
-  await expect(page.locator('#planMinimum')).toHaveValue('85')
-  await expect(page.locator('#planAcknowledged')).not.toBeChecked()
-  // 1-month base qty for SPEEDA is 1200/12 = 100; scaled by 9.4M / 5.8M ≈ 1.6207 => 162
-  await expect(page.locator('[data-plan-index="0"][data-plan-field="demand"]')).toHaveValue('162')
-
-  // Switching to Full month updates budget to exact total_php (15,200,000) and scales demand to 15.2M / 5.8M => 262
-  await page.locator('#planAnomalyBasis button[data-anomaly-basis="full"]').click()
-  await expect(page.locator('#planBudget')).toHaveValue('15200000')
-  await expect(page.locator('[data-plan-index="0"][data-plan-field="demand"]')).toHaveValue('262')
-
-  // Routine month (Feb 2025, base_php: 5,100,000) sets exact everyday budget, 0% min, and hides Big-bid basis toggle
-  await openInvestigateChanges(page)
-  await page.locator('#eapSvg circle[data-period="2025-02"]').click()
-  await page.locator('#eapBuildScenario').click()
-  await expect(page.locator('#planBudget')).toHaveValue('5100000')
-  await expect(page.locator('#planMinimum')).toHaveValue('0')
-  await expect(page.locator('#planAnomalyBasis')).toBeHidden()
-  await expect(page.locator('[data-plan-index="0"][data-plan-field="demand"]')).toHaveValue('100')
+  const panel = page.locator('#exploratoryAnomalyPanel')
+  await expect(panel.locator('.ms-eap-action')).toContainText('What to do:')
+  await expect(panel.locator('#eapBuildScenario')).toHaveCount(0)
+  await expect(panel.getByRole('button', { name: /Build this Scenario/ })).toHaveCount(0)
 })
 
 test('exploratory anomaly inspector fails closed with no substitute values when sales-streams is unavailable', async ({ page }) => {

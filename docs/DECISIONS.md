@@ -978,6 +978,28 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - Values stay labelled as scenario inputs (verbal, not records) in `config/planning_assumptions.json` (`client_reported_20261202`); runtime defaults stay disabled.
 - Still missing: per-order processing cost (EOQ), average stock value (holding %), months of stock kept, validation of findings, and post-turnover data. Contract-driven buying is the Chapter 4–5 explanation for weak seasonality and the absent disease–sales link. Authorizes no purchase.
 
+## 069. Scenario planner removed from the dashboard (supersedes the scenario-builder part of 041)
+
+**Decision (2 December 2026, Adrian):** the Inventory Planning "Scenario planner" tab (manual stock-scenario builder) and the anomaly inspector's "Build this Scenario" button are removed. Inventory Planning keeps two tasks: Stock review and Medicine watchlist.
+
+**Why:** the planner needed six typed values per product (demand, usable stock, reserve, units per pack, pack cost, supplier limit). The client has supplied no stock-on-hand or pack data, and SO4 stays in pesos (decision 029), so users were asked for numbers nobody holds. Like the Growth Scenario (decision 041), its results came from typed assumptions rather than the served forecasts, and users found it hard to follow.
+
+**Consequences:**
+- SO4 is reported through the stock-policy replay (decisions 019, 068), the readiness range and the Automatic Baseline Plan, which need no manual input.
+- Deleted from the frontend: `prescriptive-planning-runtime.ts`, `planning-drafts.ts`, `planning-guidance.ts`, `operating-input-review.ts`, the planning solve/shortlist/robustness/decision calls in `dashboard-interactions.ts`, and the planner-only e2e specs and contract scripts.
+- The gateway routes (`/api/sales/planning-shortlist`, `planning-solve`, `planning-robustness`, `planning-dated-review`, `planning-dated-select`, `/api/planning/decisions`) and their backend tests stay for now. No dashboard page calls them; removing them is a separate backend change.
+- Earlier evidence packets and figures that show the scenario planner describe a removed feature.
+
+## 070. No October 2026 data: prospective forecast scoring will not happen within the study
+
+**Decision (2 December 2026, Adrian):** the client cannot provide October 2026 or later sales. This replaces the 29 November plan that the client would load October 2026 onward after turnover.
+
+**Consequences:**
+- SO3 forecast accuracy is reported as retrospective held-out evaluation only (9.99% quarterly receipts WAPE; 49.7% monthly pesos mean_6). That is the approved objective wording ("on held-out months"), so SO3 status is unchanged.
+- The frozen, hash-locked forecasts (`outputs/frozen_forecasts_20261127/`) and `scripts/score_frozen_forecasts.py` stay as a ready-to-run capability for any future data owner. Their targets remain PENDING. Prospective accuracy is a Chapter 5 limitation and a recommendation, not a planned step.
+- The large-order calendar re-test with October–December 2026 (`outputs/so1_robustness_20261201/`) cannot run; the complete-years 2020–2025 result (p ≥ 0.12 at all cuts) stands as the final answer.
+- Margin findings use the client's 2 December confirmation that Total TP is the full landed purchase cost; likely explanations for the five families are in [outputs/margin_drivers_20261202/](../outputs/margin_drivers_20261202/README.md) and were confirmed by the client on 2 December 2026 (verbal). The confirmed SPEEDA box-versus-vial recording means the 2019 company margin is about 65.7%, not 70.7%, so the 2019–2025 fall is about −16 points (estimate; warehouse figures unchanged).
+
 ## 071. Medicine Outlook needs no clinical review
 
 **Decision (2 December 2026, Adrian):** the territory Medicine Outlook does not require review by a clinician or pharmacist. It is not clinical advice. It is a planning aid that turns DOH disease-case outlooks into a reminder of which medicine groups to check stock for, and it never sets doses, treatments or purchase quantities.

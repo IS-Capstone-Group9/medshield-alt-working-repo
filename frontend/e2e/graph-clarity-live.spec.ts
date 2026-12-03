@@ -49,13 +49,11 @@ test('capture loaded graph meaning and geometry across dashboard pages', async (
       await expect(page.locator('#kpiForecastMae')).not.toHaveText('Unavailable', { timeout: 90000 })
     }
     if (name === 'territory') await expect(page.locator('#sectorStatus')).not.toContainText(/Loading|unavailable/i, {timeout: 90000})
-    if (name === 'inventory') await expect(page.locator('#planSourceStatus')).toContainText('Source-ranked shortlist', {timeout: 90000})
     await settleCharts(page, name)
     if (phase === 'after') {
       if (name === 'overview') await expect(page.locator('#overviewTrendReading')).toContainText('Totals use client-provided records')
       if (name === 'products') await expect(page.locator('#productSalesValues')).not.toBeVisible()
       if (name === 'territory') await expect(page.locator('[data-rollup-region="Bicol"]')).toContainText('No mapped records')
-      if (name === 'inventory') await expect(page.locator('#planInputs tbody')).toContainText('source Qty (unit unverified)')
       if (name === 'forecast') {
         await expect(page.locator('#forecastPlotScope')).toContainText('Historical chart only')
         expect(await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('forecastChart')).data.datasets.some((d: any) => d.label.includes('future prediction')))).toBe(false)

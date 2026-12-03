@@ -67,12 +67,10 @@ import { installResearchOutcomesPanel } from '@/services/api/research-outcomes-p
 import { installHistoricalModelPanel } from '@/services/api/historical-model-panel'
 import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-panel'
 import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
-import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installPlanningWorkspace } from '@/services/api/planning-workspace'
 import { installPlanningSummaryPanel } from '@/services/api/planning-summary-panel'
 import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
-import { installOperatingInputReview } from '@/services/api/operating-input-review'
 import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
 import { installSalesOutputSections } from '@/services/api/sales-output-sections'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
@@ -139,10 +137,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeStockPolicy = () => {}
     let disposeSurgePrep = () => {}
     let disposeCapstonePanels = () => {}
-    let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeCsvPreview = () => {}
-    let disposeOperatingInputs = () => {}
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
@@ -303,10 +299,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           const disposeSalesLayout = installSalesAnalysisLayout(root)
           disposePageLayout = () => { disposeSalesLayout(); disposeSummary(); disposeLayout() }
         }
-        disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeCsvPreview = installLocalCsvPreview(root)
-        disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
@@ -377,10 +371,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeRegionalForecastResearch()
       disposeAbcResearch()
       disposeUnitResearch()
-      disposePlanningDrafts()
       disposeSalesIntake()
       disposeCsvPreview()
-      disposeOperatingInputs()
       disposeDiagnostics()
       disposeOverviewComparison()
       disposeAnalyticsOutputs()

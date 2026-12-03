@@ -1,5 +1,11 @@
 # MedShield Current State
 
+## Scenario planner removed from Inventory Planning — 2 December 2026
+
+[Decision 069](DECISIONS.md#069-scenario-planner-removed-from-the-dashboard-supersedes-the-scenario-builder-part-of-041): the manual Scenario planner tab and the anomaly inspector's "Build this Scenario" button are removed. Inventory Planning now has two tabs, Stock review and Medicine watchlist. The planner gateway routes remain but are unused by the dashboard.
+
+- **Verification (2 December 2026):** frontend `npm run lint` clean; `npx tsc --noEmit` clean apart from stale `.next/types` entries for a missing `app/security/mfa` page; Playwright `planning-workspace`, `exploratory-anomaly-panel`, `dashboard-recovery`, `graph-clarity` 18/19 pass. The one failure (`graph-clarity` annual-totals copy, `#salesTrendReading`) is in sales-trend code this change does not touch. `e2e/dashboard-script-bindings.cjs` PASS. `e2e/request-cancellation-contracts.cjs` fails at its api-client abort check (line 32); the committed version fails at the same line. `next build` not run because `next dev` was running.
+
 ## Client operating inputs and SO4 replay re-run — 2 December 2026
 
 The client answered the business-information request (verbal): supplier lead time at least 1 week, worst about 1 month; delivery to clients 2–3 days after receipt; shelf life on receipt 2–3 years; storage about ₱50,000 a month; actual expired stock ₱0.5M–₱1M a year; buying is contract-driven (the full contract must be delivered). No per-order processing cost or average stock value was given; post-turnover data was not committed. See [Decision 068](DECISIONS.md#068-client-operating-inputs-replace-shelf-life-and-lead-time-assumptions-for-so4).
@@ -31,6 +37,10 @@ Extended the Business Answers cards ([INSIGHT_CARDS.md](INSIGHT_CARDS.md), [API.
   - Frontend `npm run lint`: clean (0 errors/warnings). `npx tsc --noEmit`: 0 errors in changed files (only 4 pre-existing `.next/types` references to deleted `app/security/mfa/page.tsx`).
   - Playwright `e2e/insight-cards.spec.ts`: **10 / 10 passed** (including `miss-matrix` on Business Answers & Sales Forecasts, client-side lead-time toggle, missing-visual resilience, and zero horizontal overflow at `1440px`, `390px`, `320px`). `e2e/overview-workspace.spec.ts`: **2 / 3 passed** (same pre-existing docked-card failure noted on 30 November).
   - Not run: `npm run build` (not executed per shared dev-server guard); live Databricks readback and client sign-off remain open.
+
+## Margin drivers and no post-September data — 2 December 2026
+
+The client confirmed that Total TP is the full landed purchase cost, so the 59.03% margin stands as transaction gross margin before operating expenses. The client did not know why the margins fell or why the families shrank. [outputs/margin_drivers_20261202/](../outputs/margin_drivers_20261202/README.md) gives the likely explanations from the records: recorded unit costs barely change for years, so same-product margin falls come from lower selling prices. ZINACARE's price fell about 80% for about 9× government volume, and its gross profit in pesos held. SPEEDA's fall is mostly price, possibly a box-versus-vial recording issue, and it is no longer shrinking (₱19.6M in Jan–Sep 2026). EVAPROST, EUROXONE and LACTAMOX were replaced by other brands of the same drug (ENDOPROST, HAIXONE/EFXONE, ENHAMOX). The first two replacements carry about 49% margin, compared with 60–81% for the brands they replaced. The client confirmed these explanations the same day. Because SPEEDA 2019 was priced per box but costed per vial, the true 2019 margin is about 65.7% (fall about −16 points instead of −21.3; estimate, warehouse unchanged). Live check of the Business Answer cards, signed in (non-MFA): all seven served from live Gold and rendered ([outputs/insight_cards_live_20261202/](../outputs/insight_cards_live_20261202/insights.json)). Two wording fixes: the Y/Y answer now says "up 117.4%" instead of "were 117.4%", and the planning decision no longer asks for lead time and shelf life, which the client already gave. Insight-card tests 22/22, `tsc` clean. Cold-cache panel load took about a minute after a gateway restart. Decision 070: the client cannot provide October 2026 onward, so SO3 stays retrospective and the frozen forecasts stay PENDING.
 
 ## SO1 robustness checks — 1 December 2026
 
@@ -98,7 +108,7 @@ Completed all four code-ready analytics enhancements on existing Gold and extern
 
 ## Objective closeout workarounds, prospective scorer and analytics rescore — 29 November 2026
 
-Defense-week closeout. The client will load October 2026 onward after turnover, so prospective accuracy is a post-turnover step.
+Defense-week closeout. *Superseded 2 Dec (decision 070): the client cannot provide October 2026 onward, so prospective scoring is not expected; the scorer stays as a ready capability.*
 - **Prospective scorer:** `scripts/score_frozen_forecasts.py` scores the 29 frozen September-cutoff targets ([packet](../outputs/frozen_forecasts_20261127/README.md), SHA-256 `a4d0d39d…`) once actuals arrive. It refuses to run if the hash fails and keeps targets without actuals as PENDING. Tests 4/4.
 - **SO4 sensitivity (post-hoc):** lead time 7–30 days × shelf life 6–24 months. The policy ordering holds in 12/12 cells, and the 14-day / 12-month cell reproduces the registered 87.0% / ₱12.58M / 7.8% ([README](../outputs/so4_segment_policy_20261121/README.md#post-hoc-sensitivity-lead-time--shelf-life-29-november-2026)).
 - **Rescore:** [analytics completion 26/40 = 65.0%](ANALYTICS_COMPLETION_ASSESSMENT_20261129.md) (was 57.5%). G8, F7 and F8 are newly earned. The 14 open checkpoints need client data, reviewers or post-turnover time.
