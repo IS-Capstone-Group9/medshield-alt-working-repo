@@ -116,7 +116,7 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
     const request=++revision; current={...scope}; find('overviewComparisonScope').textContent=''; delete status.dataset.state; find('overviewComparisonNotes').hidden=true; exportRows=[]; exportButton.disabled=true; table.replaceChildren(); find('overviewContributionVisual').replaceChildren(); find('overviewContributionVisual').hidden=true; finding.textContent=''; method.textContent=''; retry.hidden=true
     const year=Number(scope.end_date.slice(0,4)), selected=scope.sector||'All'
     const spansYears=scope.start_date.slice(0,4)!==scope.end_date.slice(0,4)
-    find('overviewComparisonTitle').textContent='Itemized sales · '+(spansYears?'Which sector contributed most to the selected-period change?':`Which sector contributed most to the ${year} change?`)
+    find('overviewComparisonTitle').textContent='Recorded sales · '+(spansYears?'Which sector contributed most to the selected-period change?':`Which sector contributed most to the ${year} change?`)
     status.textContent=`Loading ${selected}: ${scope.start_date} – ${scope.end_date} versus the same dates one year earlier…`
     const allScope={...scope,sector:'All'}, key=JSON.stringify({...allScope,label:undefined})
     for(const [old,controller] of controllers){if(force||old!==key){controller.abort();controllers.delete(old);pending.delete(old)}}

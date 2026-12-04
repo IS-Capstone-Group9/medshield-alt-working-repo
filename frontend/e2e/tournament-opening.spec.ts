@@ -6,7 +6,13 @@ import { MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import type { TournamentResearch } from '../services/api/tournament-research'
 
 // Saved gateway capture replay. These tests do not establish a new live Gold read.
-const captured = JSON.parse(fs.readFileSync(path.resolve('../outputs/current_integration_20261105/final/source-tournament.json'), 'utf8')) as TournamentResearch
+// The original current_integration_20261105 capture was never committed; this tracked copy from the same day
+// is byte-identical to outputs/operational_steps_20261105/live/source-tournament.json.
+const capturePath = path.resolve('../outputs/fresh_full_qa_20261105/full/source-tournament.json')
+// A missing capture skips this file instead of failing at module load, which would abort the whole Playwright run.
+const hasCapture = fs.existsSync(capturePath)
+const captured = (hasCapture ? JSON.parse(fs.readFileSync(capturePath, 'utf8').replace(/^﻿/, '')) : null) as TournamentResearch
+test.skip(!hasCapture, `Saved tournament capture missing: ${capturePath}`)
 const compiled = ts.transpileModule(fs.readFileSync(path.resolve('services/api/tournament-research.ts'), 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText

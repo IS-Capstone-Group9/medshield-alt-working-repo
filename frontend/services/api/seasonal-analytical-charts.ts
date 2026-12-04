@@ -82,8 +82,8 @@ function buildActionPlaybook(outlook: OutlookData): ActionBucket[] {
       id: 'buffer',
       title: 'Buffer stock',
       badge: 'Keep safety stock',
-      color: '#0d7045',
-      bg: '#ecfdf5',
+      color: '#0f2a44',
+      bg: '#e8eff6',
       action: 'Check safety stock & lead time before peak.',
       items: [],
     },
@@ -91,8 +91,8 @@ function buildActionPlaybook(outlook: OutlookData): ActionBucket[] {
       id: 'readiness',
       title: 'Tender ready',
       badge: 'Stage pricing',
-      color: '#d97706',
-      bg: '#fffbeb',
+      color: '#335c81',
+      bg: '#f1f5f9',
       action: 'Prep LGU/hospital bid pricing; no speculative stock.',
       items: [],
     },
@@ -190,14 +190,14 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
     #seasonalAnalyticsHub .sa-shell{background:#fff;border:1px solid #d5dfe9;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(26,43,60,.05)}
     #seasonalAnalyticsHub .sa-banner{background:#0f2a44;color:#f8fafc;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
     #seasonalAnalyticsHub .sa-banner h2{margin:0;font-size:14px;font-weight:700;color:#f8fafc}
-    #seasonalAnalyticsHub .sa-pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.35);white-space:nowrap}
+    #seasonalAnalyticsHub .sa-pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.12);color:#e2ecf5;border:1px solid rgba(255,255,255,.24);white-space:nowrap}
     #seasonalAnalyticsHub .sa-status{padding:12px 14px;font-size:12.5px;color:#4a6080}
-    #seasonalAnalyticsHub .sa-status--err{border-left:3px solid #c0392b;background:#fef7f6;color:#991b1b}
+    #seasonalAnalyticsHub .sa-status--err{border-left:3px solid #475569;background:#f8fafc;color:#334155}
     #seasonalAnalyticsHub .sa-body{padding:12px 14px;display:grid;gap:12px}
     #seasonalAnalyticsHub .sa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:8px}
-    #seasonalAnalyticsHub .sa-kpi{border:1px solid #e2e8f0;border-left:4px solid #1e3a5f;border-radius:7px;padding:8px 10px;background:#f8fafc}
-    #seasonalAnalyticsHub .sa-kpi--amber{border-left-color:#d97706}
-    #seasonalAnalyticsHub .sa-kpi--green{border-left-color:#0d7045}
+    #seasonalAnalyticsHub .sa-kpi{border:1px solid #e2e8f0;border-left:4px solid #0f2a44;border-radius:7px;padding:8px 10px;background:#f8fafc}
+    #seasonalAnalyticsHub .sa-kpi--amber{border-left-color:#335c81}
+    #seasonalAnalyticsHub .sa-kpi--green{border-left-color:#1e3a5f}
     #seasonalAnalyticsHub .sa-kpi--slate{border-left-color:#64748b}
     #seasonalAnalyticsHub .sa-kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#4a6080}
     #seasonalAnalyticsHub .sa-kpi-val{font-size:18px;font-weight:750;color:#0f2a44;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -222,21 +222,23 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
     #seasonalAnalyticsHub .sa-ev-row{display:grid;grid-template-columns:minmax(6.2rem,7.2rem) 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:5px;background:#f8fafc;border:1px solid #eef2f7;font-size:11.5px}
     #seasonalAnalyticsHub .sa-ev-row strong{color:#0f2a44;white-space:nowrap}
     #seasonalAnalyticsHub .sa-ev-sig{color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #seasonalAnalyticsHub .sa-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
-    #seasonalAnalyticsHub .sa-badge--ok{background:#dcfce7;color:#166534}
-    #seasonalAnalyticsHub .sa-badge--part{background:#fef3c7;color:#92400e}
-    #seasonalAnalyticsHub .sa-badge--fail{background:#fee2e2;color:#991b1b}
+    #seasonalAnalyticsHub .sa-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+    #seasonalAnalyticsHub .sa-badge--ok{background:#e8eff6;color:#0f2a44;border-color:#cbd9e6}
+    #seasonalAnalyticsHub .sa-badge--part{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+    #seasonalAnalyticsHub .sa-badge--fail{background:#f8fafc;color:#475569;border-color:#94a3b8}
     #seasonalAnalyticsHub .sa-hm-wrap{overflow-x:auto;max-width:100%}
     #seasonalAnalyticsHub .sa-hm{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
     #seasonalAnalyticsHub .sa-hm th,#seasonalAnalyticsHub .sa-hm td{padding:4px 3px;text-align:center;border:1px solid #e6edf5}
     #seasonalAnalyticsHub .sa-hm th.sa-hm-name{text-align:left;padding-left:7px;font-weight:600;color:#1e293b;white-space:nowrap;background:#f8fafc}
     #seasonalAnalyticsHub .sa-hm thead th{background:#f1f5f9;color:#334155;font-weight:700}
     #seasonalAnalyticsHub .sa-c0{background:#f8fafc;color:#94a3b8}
-    #seasonalAnalyticsHub .sa-c1{background:#e0f2fe;color:#0c4a6e}
-    #seasonalAnalyticsHub .sa-c2{background:#fef3c7;color:#92400e;font-weight:700}
-    #seasonalAnalyticsHub .sa-c3{background:#fecaca;color:#991b1b;font-weight:750}
+    #seasonalAnalyticsHub .sa-c1{background:#edf2f7;color:#334e68}
+    #seasonalAnalyticsHub .sa-c2{background:#cbd9e6;color:#0f2a44;font-weight:700}
+    #seasonalAnalyticsHub .sa-c3{background:#1e3a5f;color:#ffffff;font-weight:750}
+    #seasonalAnalyticsHub .sa-hm tbody tr:hover th.sa-hm-name{background:#edf2f7;color:#0f2a44}
+    #seasonalAnalyticsHub .sa-hm tbody tr:hover td{box-shadow:inset 0 1px 0 #94a3b8,inset 0 -1px 0 #94a3b8}
     #seasonalAnalyticsHub .sa-hm .sa-now{box-shadow:inset 0 0 0 2px #0f2a44;position:relative}
-    #seasonalAnalyticsHub .sa-hm thead th.sa-now{background:#0f2a44;color:#fcd34d}
+    #seasonalAnalyticsHub .sa-hm thead th.sa-now{background:#0f2a44;color:#ffffff}
     #seasonalAnalyticsHub .sa-playbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13.5rem,100%),1fr));gap:8px}
     #seasonalAnalyticsHub .sa-bucket{border:1px solid #e2e8f0;border-top:3px solid #1e3a5f;border-radius:7px;padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:5px}
     #seasonalAnalyticsHub .sa-bucket-head{display:flex;justify-content:space-between;align-items:center;gap:4px}
@@ -272,9 +274,9 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
             </div>
           </div>
           <div class="sa-legend">
-            <span><i class="sa-dot" style="background:#1e3a5f"></i>Dengue</span>
-            <span><i class="sa-dot" style="background:#0284c7"></i>Typhoid</span>
-            <span><i class="sa-dot" style="background:#d97706"></i>Leptospirosis</span>
+            <span><i class="sa-dot" style="background:#0f2a44"></i>Dengue</span>
+            <span><i class="sa-dot" style="background:#4a6f91"></i>Typhoid</span>
+            <span><i class="sa-dot" style="background:#94a3b8"></i>Leptospirosis</span>
           </div>
           <div id="saProvBars" class="sa-bars"></div>
           <p id="saProvTakeaway" class="sa-card-sub"></p>
@@ -284,9 +286,9 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
           <div class="sa-card-head">
             <h3 id="saEvTitle" class="sa-card-title">Evidence gate (Track 2 vs Track 1)</h3>
             <div class="sa-legend">
-              <span><i class="sa-dot" style="background:#16a34a"></i>Consistent</span>
-              <span><i class="sa-dot" style="background:#d97706"></i>Partly</span>
-              <span><i class="sa-dot" style="background:#dc2626"></i>No sales link</span>
+              <span><i class="sa-dot" style="background:#0f2a44"></i>Consistent</span>
+              <span><i class="sa-dot" style="background:#64748b"></i>Partly</span>
+              <span><i class="sa-dot" style="background:#cbd5e1"></i>No sales link</span>
             </div>
           </div>
           <div id="saEvList" class="sa-ev-list"></div>
@@ -297,9 +299,9 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
         <div class="sa-card-head">
           <h3 id="saCalTitle" class="sa-card-title">12-month surge &amp; rain calendar</h3>
           <div class="sa-legend">
-            <span><i class="sa-dot" style="background:#e0f2fe;border:1px solid #bae6fd"></i>1.0–1.2×</span>
-            <span><i class="sa-dot" style="background:#fef3c7;border:1px solid #fde68a"></i>Surge ≥ 1.2×</span>
-            <span><i class="sa-dot" style="background:#fecaca;border:1px solid #fca5a5"></i>Peak ≥ 1.5×</span>
+            <span><i class="sa-dot" style="background:#edf2f7;border:1px solid #cbd5e1"></i>1.0–1.2×</span>
+            <span><i class="sa-dot" style="background:#cbd9e6;border:1px solid #94b4cf"></i>Surge ≥ 1.2×</span>
+            <span><i class="sa-dot" style="background:#1e3a5f"></i>Peak ≥ 1.5×</span>
           </div>
         </div>
         <div id="saCalWrap" class="sa-hm-wrap" tabindex="0" role="region" aria-label="12-month disease and rainfall preparedness heatmap"></div>
@@ -356,9 +358,9 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
         return `<div class="sa-bar-row">
           <span class="sa-bar-lbl" title="${esc(r.province)}">${esc(r.province)}</span>
           <div class="sa-bar-track" aria-label="${esc(r.province)}: ${esc(valText)}">
-            <span class="sa-seg" style="width:${wD.toFixed(1)}%;background:#1e3a5f"></span>
-            <span class="sa-seg" style="width:${wT.toFixed(1)}%;background:#0284c7"></span>
-            <span class="sa-seg" style="width:${wL.toFixed(1)}%;background:#d97706"></span>
+            <span class="sa-seg" style="width:${wD.toFixed(1)}%;background:#0f2a44"></span>
+            <span class="sa-seg" style="width:${wT.toFixed(1)}%;background:#4a6f91"></span>
+            <span class="sa-seg" style="width:${wL.toFixed(1)}%;background:#94a3b8"></span>
           </div>
           <span class="sa-bar-val">${esc(valText)}</span>
         </div>`

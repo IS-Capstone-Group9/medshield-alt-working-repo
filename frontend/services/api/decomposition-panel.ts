@@ -66,7 +66,7 @@ export function installDecompositionPanel(root: HTMLElement) {
     const change = pv.total_change_php_m
     q('dcFinding').textContent = change === 0 ? 'Net sales held steady in the study scope.'
       : `Net sales ${change > 0 ? 'rose' : 'fell'} by ${exactPeso(Math.abs(change))} in the study scope.`
-    q('dcStatus').textContent = `Fixed itemized study · ${pairLabel(pv.pair)} · Estimated pieces`
+    q('dcStatus').textContent = `Fixed recorded-sales study · ${pairLabel(pv.pair)} · Estimated pieces`
     const allBuyers = Object.entries(pv.by_buyer_php_m)
       .sort((a, b) => Object.values(b[1]).reduce((n, v) => n + Math.abs(v), 0) - Object.values(a[1]).reduce((n, v) => n + Math.abs(v), 0))
     const buyers = allBuyers.filter(([, c]) => Object.values(c).some(v => Math.abs(v) >= 0.05))
@@ -92,7 +92,7 @@ export function installDecompositionPanel(root: HTMLElement) {
     const body = dt.createTBody(); for (const [p, v] of m.top_negative_rate.slice(0, 5)) { const r = body.insertRow(); [productName(p), pts(v)].forEach((x, i) => { const td = r.insertCell(); td.textContent = x; td.classList.toggle('num', i > 0) }) }
     const sel = q<HTMLSelectElement>('dcPair'); sel.replaceChildren(...d.price_volume.map(p => new Option(pairLabel(p.pair), p.pair))); sel.value = last.pair
     renderPair()
-    q('dcNote').textContent = `The sales breakdown includes groups with positive net itemized sales by product, month and buyer. ${d.notes.reading} ${d.notes.units} ${d.notes.costs} The chart omits buyers whose components are all below ₱50,000 in absolute value. The table includes them.`
+    q('dcNote').textContent = `The sales breakdown includes groups with positive net recorded sales by product, month and buyer. ${d.notes.reading} ${d.notes.units} ${d.notes.costs} The chart omits buyers whose components are all below ₱50,000 in absolute value. The table includes them.`
   }
   q<HTMLSelectElement>('dcPair').addEventListener('change', renderPair)
   const load = () => {

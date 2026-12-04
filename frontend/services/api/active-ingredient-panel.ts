@@ -15,7 +15,7 @@ const STYLE = `.ai-panel .ai-metrics:not([hidden]){display:grid;grid-template-co
   .ai-panel .ai-scroll{overflow:auto;max-width:100%}.ai-panel th,.ai-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}
   .ai-panel td:first-child,.ai-panel th:first-child{min-width:130px;white-space:normal;overflow-wrap:anywhere}`
 
-/** Ranked itemized net sales by candidate catalog ingredient (decision 022). */
+/** Ranked recorded net sales by candidate catalog ingredient (decision 022). */
 export function installActiveIngredientPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-products')
   if (!page) return () => {}
@@ -48,7 +48,7 @@ export function installActiveIngredientPanel(root: HTMLElement) {
     q('aiFinding').textContent = top ? `${cap(top.generic_inn)} leads at ${productChartCurrency(top.net_php_all_years)} in net sales.` : 'No sales with mapped ingredients in this period.'
     q('aiMetrics').hidden = false
     q('aiNote').textContent = `${d.notes.basis} ${d.notes.excluded} Year totals use the recorded rows available for each year. Catalog v2 · decision 022.`
-    q('aiStatus').textContent = `Itemized sales · ${period} · Candidate mapping`
+    q('aiStatus').textContent = `Recorded sales · ${period} · Candidate mapping`
     if (!top) return
 
     const ranking = q('aiRankingList')

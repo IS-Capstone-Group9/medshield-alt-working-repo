@@ -2452,8 +2452,8 @@ body.nav-collapsed .nav-evidence-label {
   letter-spacing: normal !important;
 }
 
-.medshield-root .content tbody tr:hover,
-.medshield-root .content tbody tr:hover td {
+.medshield-root .content table:not(.sa-hm):not(.heatmap-table) tbody tr:hover,
+.medshield-root .content table:not(.sa-hm):not(.heatmap-table) tbody tr:hover td {
   background: #f1f6fa !important;
 }
 
@@ -6365,7 +6365,7 @@ body.nav-hidden .sidebar-backdrop {
   #page-territory .area-rank-value { font-size: 12px; }
 }
 
-.medshield-root .content #page-territory > :has(#areaAdvancedSettings) { order: 4; padding: 0 !important; background: transparent; border: 0; box-shadow: none !important; }
+.medshield-root .content #page-territory > :has(#areaAdvancedSettings) { display: none !important; }
 
 /* Area workspace: one question per tab, supporting evidence closed. */
 #page-territory.area-workspace > .area-task-tabs { order: 1; margin: 0; }
@@ -9306,6 +9306,10 @@ body.nav-hidden .sidebar-backdrop {
   right: 0;
   top: calc(100% + 8px);
   width: min(560px, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
   z-index: 30;
   background: #ffffff;
   border: 1px solid #cbd5e1;

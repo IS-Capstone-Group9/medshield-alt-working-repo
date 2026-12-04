@@ -99,8 +99,8 @@ const STYLE = `
 .ms-eap-pt:focus-visible { stroke: #0f2a44; stroke-width: 2.5; }
 .ms-eap-axis[hidden] { display: none; }
 .ms-eap-inspect { padding: 16px 18px 14px; background: #fafbfd; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-.ms-eap-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; width: fit-content; }
-.ms-eap-tag.routine { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.ms-eap-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; width: fit-content; }
+.ms-eap-tag.routine { background: #e8eff6; border-color: #cbd9e6; color: #0f2a44; }
 .ms-eap-insp-title { margin: 8px 0 2px; font-size: 16.5px; font-weight: 700; color: #0f172a; letter-spacing: -0.015em; }
 .ms-eap-insp-sub { margin: 0 0 12px; font-size: 12px; color: #64748b; }
 .ms-eap-rows { margin: 0; padding: 0; list-style: none; }

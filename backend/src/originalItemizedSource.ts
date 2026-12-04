@@ -1,11 +1,12 @@
 import {executeDatabricksStatement} from './databricks'
 import type {DescriptiveRelease} from './descriptiveSource'
-import {readItemizedPreviewSource} from './itemizedPreview'
+import {readItemizedPreviewSource, validationOverlapEnabled} from './itemizedPreview'
 import {itemizedClassificationBinding, ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 import type {FinancialScope} from './financialScope'
 import {salesApprovalFor} from './salesApproval'
 import {decimalMicros} from './itemizedPreview'
 import {currentRequestSignal, recordRequestMetric, withoutRequestCancellation} from './requestContext'
+import {sourceIntegrityError} from './analyticalFailure'
 
 /** Where the itemized fact rows are read from. 'warehouse' reads exact copies stored with a warehouse release (decision 014); 'warehouse_head' dynamically resolves the current promoted head of workspace.medshield_warehouse.release_pointer for post-turnover monthly refreshes. */
 export function itemizedFactSource(env=process.env):{mode:'gold'}|{mode:'warehouse';releaseId:string}|{mode:'warehouse_head'}{
@@ -28,7 +29,7 @@ let copyVerification:{key:string;check:Promise<void>}|undefined
 async function requireCurrentWarehouseRelease(releaseId:string,execute:typeof executeDatabricksStatement){
   const head=(await execute(`SELECT release_id FROM workspace.medshield_warehouse.release_pointer p
     WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)`,{rowLimit:2})).rows
-  if(head.length!==1||head[0].release_id!==releaseId) throw new Error('Configured warehouse release is not the current release; refresh its copies before serving')
+  if(head.length!==1||head[0].release_id!==releaseId) throw sourceIntegrityError('Configured warehouse release is not the current release; refresh its copies before serving')
 }
 
 /** The copies must equal pinned Gold row for row (count, keys, eligible net, row-hash sum); otherwise fail closed, never fall back. */
@@ -42,7 +43,7 @@ export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabr
   await requireCurrentWarehouseRelease(releaseId,execute)
   for(const [source,copy] of pairs){
     const rows=(await execute(`SELECT a.n=b.n AND a.ids=b.ids AND a.net<=>b.net AND a.h=b.h AS same FROM (${profile(source,' VERSION AS OF 0')}) a CROSS JOIN (${profile(quote(copy),' VERSION AS OF 0')}) b`,{rowLimit:1})).rows
-    if(rows.length!==1||String(rows[0].same)!=='true') throw new Error('Warehouse copy differs from pinned Gold; refusing to serve it')
+    if(rows.length!==1||String(rows[0].same)!=='true') throw sourceIntegrityError('Warehouse copy differs from pinned Gold; refusing to serve it')
   }
 }
 
@@ -66,19 +67,19 @@ async function validateWarehouseHeadRelease(execute: typeof executeDatabricksSta
     declared_first_month, declared_last_month, CAST(records AS STRING) AS records, CAST(net_sales AS STRING) AS net_sales
     FROM workspace.medshield_warehouse.release_pointer p
     WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)`,{rowLimit:2})).rows
-  if(heads.length!==1) throw new Error('Ambiguous or missing warehouse release_pointer head')
+  if(heads.length!==1) throw sourceIntegrityError('Ambiguous or missing warehouse release_pointer head')
   const head=heads[0]
   const releaseId=head.release_id?.trim()??''
-  if(!/^[a-f0-9]{16}$/.test(releaseId)) throw new Error('Invalid warehouse head release_id')
+  if(!/^[a-f0-9]{16}$/.test(releaseId)) throw sourceIntegrityError('Invalid warehouse head release_id')
   const expectedRecords=head.records?.trim()??''
   const expectedNet=head.net_sales?.trim()??''
-  if(!/^\d+$/.test(expectedRecords)||!expectedNet) throw new Error('Incomplete warehouse release_pointer controls')
+  if(!/^\d+$/.test(expectedRecords)||!expectedNet) throw sourceIntegrityError('Incomplete warehouse release_pointer controls')
   const servingTable=`workspace.medshield_warehouse.release_${releaseId}_fact_sales_line`
   const check=(await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT sales_line_id) AS unique_records,
     CAST(SUM(net_sales) AS STRING) AS net_sales FROM ${quote(servingTable)} VERSION AS OF 0`,{rowLimit:1})).rows
   if(check.length!==1||check[0].records!==expectedRecords||check[0].unique_records!==expectedRecords||
     decimalMicros(check[0].net_sales??'')!==decimalMicros(expectedNet))
-    throw new Error('Warehouse head fact table does not reconcile to release_pointer')
+    throw sourceIntegrityError('Warehouse head fact table does not reconcile to release_pointer')
   const planSha=head.plan_sha256?.trim()||''
   const sourceSha=head.source_sha256?.trim()||''
   const datasetId=planSha||sourceSha||releaseId
@@ -144,7 +145,7 @@ async function readItemizedClassification(factSource: ReturnType<typeof itemized
     FROM ${quote(servingTable)} VERSION AS OF 0`, {rowLimit:1})).rows
   const expectedRecords = String(ITEMIZED_PREVIEW_BINDING.expectedRecords)
   if (rows.length !== 1 || rows[0].records !== expectedRecords || rows[0].unique_records !== expectedRecords || rows[0].row_hash_sum !== pin.rowHashSum)
-    throw new Error('Itemized classification snapshot differs from approved Gold')
+    throw sourceIntegrityError('Itemized classification snapshot differs from approved Gold')
   return {id:pin.id,gold_table:pin.goldTable,serving_table:servingTable,delta_version:0}
 }
 
@@ -152,8 +153,10 @@ async function readItemizedClassification(factSource: ReturnType<typeof itemized
 async function validateOriginalItemizedRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
   const factSource=itemizedFactSource()
   if(factSource.mode==='warehouse_head') return validateWarehouseHeadRelease(execute)
-  const source=await readItemizedPreviewSource(execute)
-  const classification=await readItemizedClassification(factSource,execute)
+  // Source and classification checks are independent pinned reads; both must succeed before any release is returned.
+  const [source,classification]=validationOverlapEnabled()
+    ? await Promise.all([readItemizedPreviewSource(execute),readItemizedClassification(factSource,execute)])
+    : [await readItemizedPreviewSource(execute),await readItemizedClassification(factSource,execute)]
   if(!classification&&factSource.mode==='warehouse') await ensureWarehouseCopy(factSource.releaseId,execute)
   const {note:_previewNote,live_serving_changed:_previewFlag,...identity}=source
   return {fact_delta_version:0,dataset_id:source.dataset_id,policy_version:source.policy_version,

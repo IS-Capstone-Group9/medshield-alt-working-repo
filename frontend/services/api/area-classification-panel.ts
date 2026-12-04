@@ -16,7 +16,7 @@ const STYLE = `.ac-panel .ac-metrics{display:grid;grid-template-columns:repeat(a
   .ac-panel dt{font-size:12px;color:var(--text-secondary)}.ac-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}
   .ac-panel .ac-scroll{overflow:auto;max-width:100%}.ac-panel th,.ac-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
 
-/** Area Prioritization lead card: recorded itemized net sales by classified delivery province. */
+/** Area Prioritization lead card: recorded net sales by classified delivery province. */
 export function installAreaClassificationPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-territory')
   if (!page) return () => {}

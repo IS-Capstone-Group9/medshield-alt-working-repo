@@ -87,9 +87,9 @@ test('diagnostics compares matched months, shows both margin parts and flags par
   assert.throws(() => buildDiagnosticsCard(marginDrivers, {months: [...months(2019, 12, 1e8, 0, 0), ...streams.months]}, ext, {year: null, baseYear: 2019, targetYear: 2026}), /Margin years missing/)
 })
 
-test('area coverage is stated as a share of itemized sales (fix 4)', async () => {
+test('area coverage is stated as a share of recorded sales (fix 4)', async () => {
   const c = (await byId()).areas
-  assert.match(c.stats![0].label, /of itemized sales/); assert.match(c.answer!, /93\.6% of itemized sales/)
+  assert.match(c.stats![0].label, /of recorded sales/); assert.match(c.answer!, /93\.6% of recorded sales/)
 })
 
 test('null test results are never stated as proof (fix 6)', async () => {

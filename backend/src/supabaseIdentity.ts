@@ -96,6 +96,20 @@ function retryableIdentityRead(error: unknown): boolean {
   return ['ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_SOCKET', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code ?? '')
 }
 
+export type IdentityStage = IdentityReadHttpError['stage']
+const IDENTITY_FAILURE = Symbol('medshield.identityFailure')
+
+/** Keeps the original error (and message) while recording which identity read failed, for sanitized logs. */
+function tagIdentityStage(error: unknown, stage: IdentityStage, attempts: number): unknown {
+  if (error !== null && typeof error === 'object' && Object.isExtensible(error))
+    Object.defineProperty(error, IDENTITY_FAILURE, { value: { stage, attempts }, enumerable: false, configurable: true })
+  return error
+}
+
+export function identityFailureStage(error: unknown): { stage: IdentityStage; attempts: number } | undefined {
+  return error !== null && typeof error === 'object' ? (error as Record<symbol, { stage: IdentityStage; attempts: number }>)[IDENTITY_FAILURE] : undefined
+}
+
 // The login identifier RPC is a stable SELECT. Password exchange and writes
 // stay outside this retry policy.
 async function readIdentityJson<T>(
@@ -116,7 +130,7 @@ async function readIdentityJson<T>(
       }
       return await response.json() as T
     } catch (error) {
-      if (attempt >= 2 || !retryableIdentityRead(error)) throw error
+      if (attempt >= 2 || !retryableIdentityRead(error)) throw tagIdentityStage(error, stage, attempt + 1)
       await delay(250 * (attempt + 1))
     }
   }

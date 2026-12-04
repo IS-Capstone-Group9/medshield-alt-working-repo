@@ -320,7 +320,7 @@ function renderOverviewAnalyticsSections(page, summary) {
     ? monthSpan(largest.from.period, largest.to.period)
     : 'No adjacent closed-month observations to compare in this selection.';
   output('diagnostic').title = largest ? 'Adjacent closed months ' + largest.from.period + ' → ' + largest.to.period : '';
-  limit('diagnostic').textContent = scope + '. This localizes a recorded change, not its business cause. Investigate itemized product and area contributions; contract amounts cannot establish itemized drivers. Partial boundary months can affect comparisons.';
+  limit('diagnostic').textContent = scope + '. This localizes a recorded change, not its business cause. Investigate product and area contributions; contract amounts cannot establish product-level drivers. Partial boundary months can affect comparisons.';
 
   renderOverviewPredictiveSummary();
 
@@ -374,15 +374,15 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
     : 'Sales business approval is pending. ') + 'Historical DOH and PAGASA observations and NASA POWER monthly proxies are available in Sales Diagnostics. Forecast research remains unpublished; external model joins require a separate supported methodology. Planning uses reviewed scenario assumptions and does not execute purchases.';
   page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent = 'Net sales';
   if (page.closest('.medshield-root')?.dataset.analyticalScope === 'itemized_product_sales') {
-    page.querySelector('[data-financial-status]').textContent = 'Sales · Original itemized records';
-    page.querySelector('[data-publication-limits]').textContent = 'Itemized product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored forecasts and STL require reevaluation on this corrected population. Product units and planning inputs retain their separate review requirements.';
-    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent = 'Itemized net sales';
+    page.querySelector('[data-financial-status]').textContent = 'Sales · Original recorded sales';
+    page.querySelector('[data-publication-limits]').textContent = 'Recorded product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored forecasts and STL require reevaluation on this corrected population. Product units and planning inputs retain their separate review requirements.';
+    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent = 'Recorded net sales';
   }
   const finance=DATA.release?.financial_scope;
   if(finance) {
     page.querySelector('[data-financial-status]').textContent='Financial scope · '+finance.label;
-    page.querySelector('[data-publication-limits]').textContent=finance.note+' Product, area, diagnostic and model analyses retain their itemized population and independent acceptance requirements.';
-    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent='Itemized net sales';
+    page.querySelector('[data-publication-limits]').textContent=finance.note+' Product, area, diagnostic and model analyses retain their recorded-sales population and independent acceptance requirements.';
+    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent='Recorded net sales';
     page.querySelector('#kpiOverviewGrossProfit').closest('.kpi-card').querySelector('.kpi-label').textContent='Gross profit';
   }
   const observed = getDescriptiveMonthlyRows().filter(row => !descriptiveIsFuturePeriod(row.period) && row.revenue != null && Number.isFinite(Number(row.revenue)));

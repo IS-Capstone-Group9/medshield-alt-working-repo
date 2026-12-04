@@ -168,8 +168,8 @@ export class DatabricksDashboardInputError extends Error {
 export class DatabricksSourceUnavailableError extends Error {
   readonly status = 503
   readonly code = 'DATABRICKS_SOURCE_UNAVAILABLE'
-  constructor(message: string) {
-    super(message)
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options)
     this.name = 'DatabricksSourceUnavailableError'
   }
 }
@@ -219,7 +219,8 @@ async function query(statement: string, rowLimit = 1000, parameters?: Diagnostic
       return (await executeDatabricksStatement(statement, { rowLimit, parameters, signal })).rows
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown Databricks error'
-      throw new DatabricksSourceUnavailableError(message)
+      // Keep the cause so failures can be categorised (network, deadline, queue, provider).
+      throw new DatabricksSourceUnavailableError(message, {cause: error})
     }
   }, currentRequestSignal())
 }

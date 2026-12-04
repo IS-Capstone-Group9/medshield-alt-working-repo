@@ -59,7 +59,7 @@ test('Sales Diagnostics explains margin change by buyer and product type', async
   await expect(page.locator('#mdSegments tbody tr').last()).toContainText('−15.0 pts')
   await page.locator('#mdDim').selectOption('by_category')
   await expect(page.locator('#mdSegments tbody tr').first()).toContainText('Medical supply')
-  await expect(page.locator('#mdStatus')).toHaveText('Itemized sales with usable recorded costs · 2024–2025 (2025: 9 months)')
+  await expect(page.locator('#mdStatus')).toHaveText('Recorded sales with usable costs · 2024–2025 (2025: 9 months)')
   await page.locator('#mdMarginDriversDetails > summary').press('Enter')
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => page.locator('#mdChart').evaluate(canvas => {

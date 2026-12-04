@@ -96,7 +96,7 @@ export function installSeasonalNaivePanel(root: HTMLElement) {
       <td class="num">${money(p.actual === null || p.seasonal_naive === null ? null : p.seasonal_naive - p.actual)}</td><td class="num">${money(p.actual === null || p.mean_6 === null ? null : p.mean_6 - p.actual)}</td><td>${esc(p.missing_reason ?? 'Comparable')}</td></tr>`).join('')
     el('Source').textContent = `Dataset ${data.source.dataset_id}; fact v${data.source.fact_version}; monthly-history SHA-256 ${data.source.history_sha256}; policy SHA-256 ${data.source.policy_sha256}. Source: validated original Gold. Routine excludes delivery documents of at least ₱500,000; months below 50 eligible lines remain missing. Gateway arithmetic, no training or new stored forecast.`
     el('Limits').textContent = data.limitations.join(' ')
-    el('Caption').textContent = `Source: pinned itemized Gold · ${range} · Lead 1 · Seasonal prediction = same calendar month last year. Gaps mean unavailable values.`
+    el('Caption').textContent = `Source: pinned recorded-sales Gold · ${range} · Lead 1 · Seasonal prediction = same calendar month last year. Gaps mean unavailable values.`
     chart?.destroy(); el('Body').hidden = false
     const styles = getComputedStyle(panel), color = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback
     chart = new Chart(el<HTMLCanvasElement>('Chart'), {type: 'line', data: {labels: rows.map(p => monthLabel(p.period)), datasets: [

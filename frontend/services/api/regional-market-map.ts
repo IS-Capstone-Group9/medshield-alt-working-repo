@@ -71,8 +71,8 @@ export const REGIONAL_MAP_STYLE = `
 .ms-rmc-det-val-wrap { text-align: right; }
 .ms-rmc-det-val { font-size: 14.5px; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .ms-rmc-det-sub { font-size: 11px; color: #64748b; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.ms-rmc-det-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; }
-.ms-rmc-det-pill.ok { background: #ecfdf5; color: #0d7045; }
+.ms-rmc-det-pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.ms-rmc-det-pill.ok { background: #e8eff6; color: #0f2a44; border-color: #cbd9e6; }
 .ms-rmc-det-hint { margin: 12px 0 0; font-size: 11.5px; color: #64748b; }
 @media (max-width: 860px) {
   .ms-rmc-map-grid { grid-template-columns: 1fr; }

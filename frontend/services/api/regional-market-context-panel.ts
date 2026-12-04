@@ -120,8 +120,8 @@ const STYLE = `
 .ms-rmc .ms-rmc-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
 .ms-rmc .ms-rmc-bar-val { font-size: 10px; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; line-height: 1; }
 .ms-rmc .ms-rmc-bar-fill { width: 100%; max-width: 30px; border-radius: 5px 5px 2px 2px; background: #cbd5e1; transition: height .2s; min-height: 8px; }
-.ms-rmc .ms-rmc-bar-col.peak .ms-rmc-bar-fill { background: #d97706; }
-.ms-rmc .ms-rmc-bar-col.peak .ms-rmc-bar-val { color: #92400e; }
+.ms-rmc .ms-rmc-bar-col.peak .ms-rmc-bar-fill { background: #335c81; }
+.ms-rmc .ms-rmc-bar-col.peak .ms-rmc-bar-val { color: #0f2a44; }
 .ms-rmc .ms-rmc-bar-col.dec .ms-rmc-bar-fill { background: #0f2a44; }
 .ms-rmc .ms-rmc-bar-col.dec .ms-rmc-bar-val { color: #0f2a44; }
 .ms-rmc .ms-rmc-bar-lbl { font-size: 11px; color: #475569; line-height: 1; }
@@ -142,12 +142,12 @@ const STYLE = `
 .ms-rmc td { padding: 10px; border-bottom: 1px solid #f1f5f9; text-align: left; color: #0f172a; white-space: nowrap; }
 .ms-rmc th.num, .ms-rmc td.num { text-align: right; }
 .ms-rmc tbody tr[data-province] { cursor: pointer; }
-.ms-rmc tbody tr.is-selected { background: #fffbeb; }
+.ms-rmc tbody tr.is-selected { background: #f1f5f9; }
 .ms-rmc tbody tr.is-selected td:first-child { font-weight: 700; color: #0f2a44; }
-.ms-rmc .ms-rmc-tier { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; }
-.ms-rmc .ms-rmc-tier.core { background: #dbeafe; color: #1e40af; }
-.ms-rmc .ms-rmc-tier.t1 { background: #fef3c7; color: #92400e; }
-.ms-rmc .ms-rmc-watch { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+.ms-rmc .ms-rmc-tier { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+.ms-rmc .ms-rmc-tier.core { background: #e8eff6; color: #0f2a44; border-color: #cbd9e6; }
+.ms-rmc .ms-rmc-tier.t1 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.ms-rmc .ms-rmc-watch { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 .ms-rmc .ms-rmc-climate-note { margin: 0 0 10px; font-size: 12px; color: #475569; }
 .ms-rmc .ms-rmc-bud-cell { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; min-width: 155px; }
 .ms-rmc .ms-rmc-bud-bar { width: 78px; height: 6px; border-radius: 999px; background: #f1f5f9; overflow: hidden; flex-shrink: 0; }

@@ -220,7 +220,7 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub > .analytics-output-hub__help { margin: var(--space-3, 12px) 0 0; padding: var(--space-3, 12px) 0 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; min-width: 0; }',
   '.analytics-output-hub__help > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); }',
   '.analytics-output-hub__help-content { display: grid; gap: var(--space-3, 12px); margin-top: var(--space-3, 12px); overflow-wrap: anywhere; }',
-  '.analytics-output-hub__glossary { display: grid; gap: var(--space-2, 8px); }',
+  '.analytics-output-hub__glossary { display: grid; gap: var(--space-2, 8px); min-width: 0; max-width: 100%; overflow-wrap: anywhere; }',
   '.analytics-output-hub__glossary h3 { margin: 0; }',
   '.analytics-output-hub.analytics-output-hub--compact { padding: var(--space-2, 8px) var(--space-4, 16px); }',
   '.analytics-output-hub--compact .analytics-output-hub__heading { align-items: flex-end; justify-content: flex-end; }',

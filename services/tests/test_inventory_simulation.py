@@ -41,7 +41,7 @@ class InventorySimulationTests(unittest.TestCase):
             self.assertEqual(result['status'], 'simulated_research_only')
             self.assertEqual(result['rows'][0]['policy_version'], 'fixture_policy_v1')
             self.assertEqual(len(result['scenario_register_sha256']), 64)
-            self.assertEqual(result['scenario_register_policy_version'], 'sales_external_scenario_v1_candidate_only')
+            self.assertEqual(result['scenario_register_policy_version'], 'sales_external_scenario_v2_candidate_only')
             self.assertEqual(len(result['source_sha256']), 64)
             with (output/'T11.1_policy_comparison_simulation_quantiles.csv').open(encoding='utf-8-sig', newline='') as handle:
                 table = list(csv.DictReader(handle))

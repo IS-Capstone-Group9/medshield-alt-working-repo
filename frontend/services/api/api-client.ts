@@ -9,6 +9,8 @@ export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace
 export class ApiRequestError extends Error {
   readonly path: string
   readonly code?: string
+  /** Sanitized gateway category (network, deadline, queue, provider, source_integrity, …); additive. */
+  readonly failureCategory?: string
 
   constructor(path: string, readonly status: number, statusText: string, body: unknown) {
     const details = body && typeof body === 'object' ? body as Record<string, unknown> : {}
@@ -19,6 +21,7 @@ export class ApiRequestError extends Error {
     this.name = 'ApiRequestError'
     this.path = endpoint
     this.code = code
+    this.failureCategory = typeof details.failure_category === 'string' ? details.failure_category : undefined
   }
 }
 
@@ -33,6 +36,14 @@ export async function authHeaders(extra?: HeadersInit): Promise<Headers> {
 
 const inFlightGet = new Map<string, Promise<unknown>>()
 export const DEFAULT_GET_TIMEOUT_MS = 35_000
+/**
+ * Budget for the initial /api/financial/dashboard snapshot only; other GETs keep the default.
+ * Derived from measurements on 3 Dec 2026 (outputs/loading_latency_20261203): a cold warehouse
+ * took ~19 s to validate the source plus ~4 s of measure reads, and each failed TCP connect to
+ * Databricks costs ~10 s before the gateway's bounded retry. 90 s covers a cold start with two
+ * or three such retries while still ending visibly. It is not a performance improvement by itself.
+ */
+export const DASHBOARD_INITIAL_LOAD_TIMEOUT_MS = 90_000
 
 function raceWithSignal<T>(promise: Promise<T>, signal?: AbortSignal | null): Promise<T> {
   if (!signal) return promise

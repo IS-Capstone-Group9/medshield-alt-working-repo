@@ -105,7 +105,7 @@ export function installSalesAnalysisLayout(root: HTMLElement) {
           notes.id = 'salesInvestigationNotes'
           notes.className = 'sales-trend-disclosure'
           const summary = document.createElement('summary')
-          summary.textContent = 'How we compare sales · Itemized sales only'
+          summary.textContent = 'How we compare sales · Recorded sales only'
           notes.append(summary)
           studies.append(notes)
         }

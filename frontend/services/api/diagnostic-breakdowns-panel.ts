@@ -78,7 +78,7 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
       <h3 id="dxActivityTitle">Order volume and value</h3>
       <p id="dxActivityFinding"></p>
       ${scroll('dxActivity', 'Orders and order size by year')}
-      <p class="chart-subtitle">Receipts count delivery documents. 2024–2025 records are partly itemized, and the latest year may be partial. Product counts use recorded labels with aliases unmerged.</p>
+      <p class="chart-subtitle">Receipts count delivery documents. 2024–2025 records partly lack product details, and the latest year may be partial. Product counts use recorded labels with aliases unmerged.</p>
     </section>
     <details><summary>Margin by product family</summary>
       <p>The margin story is in "Why margin fell"; this splits the same fall by product family.</p>

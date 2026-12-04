@@ -1,6 +1,6 @@
 # Scenario assumptions and reviewed derivations
 
-30 October 2026 · Candidate research policy `sales_external_scenario_v1_candidate_only`.
+30 October 2026 · Candidate research policy `sales_external_scenario_v2_candidate_only` (3 December 2026: A2 base moved to the approved ₱1,000 estimate; runs bound to `v1` used ₱1,500).
 
 The [machine-readable register](../config/planning_assumptions.json) records A1–A9
 from the [implementation plan](IMPLEMENTATION_PLAN_SALES_EXTERNAL_DATA.md), with
@@ -13,7 +13,7 @@ validates the register. Offline callers must retain its policy and source hash.
 | ID | Base | Sensitivity | Meaning and limitation |
 |---|---|---|---|
 | A1 | 25% annually | 15, 20, 25, 30, 35% | Holding-cost fraction of reviewed acquisition cost; no measured company holding cost (client confirmed unavailable, decision 019). 25% is the midpoint of the 20–30% range commonly cited for annual carrying cost and the rate used in pharmacy inventory teaching examples [S1, S2]. |
-| A2 | ₱1,500/order | ₱500, 1,000, 1,500, 3,000, 5,000 | Assumed administration cost; no verified distributor cost estimate and no credible public Philippine benchmark found (decision 019). Treated as a wide sensitivity range only. |
+| A2 | ₱1,000/order | ₱500, 1,000, 1,500, 3,000, 5,000 | Researcher's estimate, approved by Adrian on 2 December 2026 (about 4–5 staff hours at ₱100–150/hour plus communication; delivery fee excluded; plausible range ₱500–₱2,500). Not client data: the client gave no per-order processing cost, and no credible public Philippine benchmark was found (decision 019). A client figure replaces it. Runs under policy `v1` used ₱1,500. |
 | A3 | 14 days | 7, 10, 14, 21, 30 | Assumed mean supplier lead time (client confirmed unavailable, decision 019). Range anchored on the PHAP estimate of 2–3 days for drugstore replenishment (longer for provinces) [S3] and the ~14-day delivery step after award in DOH procurement [S4]; government tender cycles (~85 days bid to delivery [S5]) are outside replenishment lead time and handled as large-order readiness. |
 | A4 | 3 days | 0, 2, 3, 5, 7 | Assumed lead-time standard deviation. |
 | A5 | 95% | 90, 95, 98, 99% | Assumed cycle-service probability; derive z from the standard normal quantile. |

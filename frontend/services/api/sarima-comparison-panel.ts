@@ -91,7 +91,7 @@ export function installSarimaComparisonPanel(root: HTMLElement) {
     el('Warnings').textContent = `${rows.filter(p => p.safe_fit.warnings.length).length} fits retained warnings. ${warnings.join(' ')}`
     el('Source').textContent = `Dataset ${data.source.dataset_id}; fact v${data.source.fact_version}; candidate ${data.source.table} v0; payload ${data.source.payload_sha256}; input ${data.identity.input_manifest.cells_sha256}; protocol ${data.identity.protocol_sha256}. Routine excludes delivery documents of at least ₱500,000; months with fewer than 50 eligible lines remain missing.`
     el('Limits').textContent = data.limitations.join(' ')
-    el('Caption').textContent = `Source: pinned itemized Gold · ${monthLabel(rows[0].period)}–${monthLabel(rows.at(-1)!.period)} · Lead 1 · Gaps mean unavailable fits; each prediction uses only earlier months.`
+    el('Caption').textContent = `Source: pinned recorded-sales Gold · ${monthLabel(rows[0].period)}–${monthLabel(rows.at(-1)!.period)} · Lead 1 · Gaps mean unavailable fits; each prediction uses only earlier months.`
     chart?.destroy(); el('Body').hidden = false
     const styles = getComputedStyle(panel), color = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback
     chart = new Chart(el<HTMLCanvasElement>('Chart'), {type: 'line', data: {labels: rows.map(p => monthLabel(p.period)), datasets: [

@@ -97,12 +97,12 @@ export function renderSalesDatasetStatus(root: HTMLElement, status: SalesDataset
   const yearSelect = root.querySelector<HTMLSelectElement>('#salesDataYear')
   const truth = status.release?.analytical_integrity
   const scopeCopy = root.querySelector<HTMLElement>('#page-sales-data .uploaded-data-copy')
-  if (badge) badge.textContent = truth ? 'Databricks Gold · Itemized' : `Databricks Gold · ${status.cleaning_status === 'databricks_gold_candidate' ? 'Candidate' : status.cleaning_status}`
+  if (badge) badge.textContent = truth ? 'Databricks Gold · Recorded sales' : `Databricks Gold · ${status.cleaning_status === 'databricks_gold_candidate' ? 'Candidate' : status.cleaning_status}`
   if (scopeCopy) scopeCopy.textContent = truth
-    ? 'Read-only itemized sales from Databricks Gold (excludes NDA contracts)'
+    ? 'Read-only recorded sales from Databricks Gold (excludes NDA contracts)'
     : 'Read-only records from Databricks Gold'
   if (source) source.textContent = truth
-    ? `Correction: ${truth.id}. ${truth.kept_rows?.toLocaleString() ?? summary.rows_accepted.toLocaleString()} retained itemized records. Source: ${status.source_file}. Quality status: ${status.cleaning_status}.`
+    ? `Correction: ${truth.id}. ${truth.kept_rows?.toLocaleString() ?? summary.rows_accepted.toLocaleString()} retained recorded sales lines. Source: ${status.source_file}. Quality status: ${status.cleaning_status}.`
     : `Source: ${status.source_file}. Quality status: ${status.cleaning_status}.`
   if (note) {
     note.textContent =

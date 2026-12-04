@@ -31,7 +31,7 @@ export const SALES_SECTORS_MARKUP = String.raw`
 [data-sector-analysis] .area-kpi-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
 [data-sector-analysis] .area-kpi {position:relative;min-width:0;padding:14px;overflow:hidden;border:1px solid #D9E4EC;border-radius:8px;background:#fff}
 [data-sector-analysis] .area-kpi::before {content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#2F669A}
-[data-sector-analysis] .area-kpi:nth-child(3)::before,[data-sector-analysis] .area-kpi:nth-child(4)::before {background:#D97706}
+[data-sector-analysis] .area-kpi:nth-child(3)::before,[data-sector-analysis] .area-kpi:nth-child(4)::before {background:#335c81}
 [data-sector-analysis] .area-kpi-label {font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#60758A}
 [data-sector-analysis] .area-kpi-value {margin-top:9px;font-size:22px;line-height:1.2;font-weight:850;color:#1E3A5F;letter-spacing:-.025em;overflow-wrap:anywhere}
 [data-sector-analysis] .area-kpi-note {margin-top:7px;font-size:10px;line-height:1.45;color:#64788A}
@@ -43,8 +43,8 @@ export const SALES_SECTORS_MARKUP = String.raw`
 [data-sector-analysis] .area-region-rollup-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 [data-sector-analysis] .area-region-box {min-width:0;padding:12px;border:1px solid #D9E4EC;border-radius:8px;background:#fff;color:var(--text-primary);font:inherit;text-align:left;transition:border-color .15s ease,background .15s ease;cursor:pointer}
 [data-sector-analysis] .area-region-box:hover {border-color:#7392AD;box-shadow:0 5px 14px rgba(30,58,95,.08)}
-[data-sector-analysis] .area-region-box:focus-visible {outline:2px solid #D97706;outline-offset:2px}
-[data-sector-analysis] .area-region-box.active:not(.total) {border-color:#D97706;background:#FFFCF4;box-shadow:inset 4px 0 0 #D97706,0 4px 12px rgba(30,58,95,.05)}
+[data-sector-analysis] .area-region-box:focus-visible {outline:2px solid #1e3a5f;outline-offset:2px}
+[data-sector-analysis] .area-region-box.active:not(.total) {border-color:#1e3a5f;background:#f4f7fb;box-shadow:inset 4px 0 0 #0f2a44,0 4px 12px rgba(30,58,95,.05)}
 [data-sector-analysis] .area-region-name {font-size:11px;font-weight:800;color:#1E3A5F;display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase;letter-spacing:.025em}
 [data-sector-analysis] .area-region-rev {font-size:18px;font-weight:850;color:#1E3A5F;margin-top:8px;letter-spacing:-.02em}
 [data-sector-analysis] .area-region-sub {font-size:10px;line-height:1.35;color:#64788A;margin-top:6px;display:flex;justify-content:space-between;gap:10px}
@@ -72,7 +72,7 @@ export const SALES_SECTORS_MARKUP = String.raw`
 [data-sector-analysis] #sectorProfileTable td {vertical-align:middle}
 [data-sector-analysis] #sectorProfileTable tfoot td {font-weight:700;background:var(--bg-elevated,#F8FAFC);border-top:2px solid var(--border)}
 [data-sector-analysis] .area-rank {font-weight:800;color:#1E3A5F}
-[data-sector-analysis] .area-score {font-weight:800;color:#D97706}
+[data-sector-analysis] .area-score {font-weight:800;color:#0f2a44}
 [data-sector-analysis] .area-row-evidence {min-width:160px;max-width:340px;font-size:11px}
 [data-sector-analysis] .area-row-evidence summary {cursor:pointer;font-weight:700;white-space:nowrap}
 [data-sector-analysis] .area-row-evidence summary:focus-visible {outline:2px solid #D97706;outline-offset:2px}
@@ -81,14 +81,14 @@ export const SALES_SECTORS_MARKUP = String.raw`
 [data-sector-analysis] .area-row-evidence dd {margin:0;color:var(--text-secondary);overflow-wrap:anywhere}
 [data-sector-analysis] .area-region-pill {display:inline-flex;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
 [data-sector-analysis] .area-region-pill.calabarzon {background:#EEF4FF;color:#1E3A5F;border:1px solid rgba(30,58,95,0.2)}
-[data-sector-analysis] .area-region-pill.mimaropa {background:#ECFDF5;color:#0D7045;border:1px solid rgba(13,112,69,0.2)}
-[data-sector-analysis] .area-region-pill.bicol {background:#FFFBEB;color:#D97706;border:1px solid rgba(217,119,6,0.2)}
+[data-sector-analysis] .area-region-pill.mimaropa {background:#e8eff6;color:#0f2a44;border:1px solid #cbd9e6}
+[data-sector-analysis] .area-region-pill.bicol {background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
 [data-sector-analysis] .area-region-pill.national {background:#F3E8FF;color:#6D28D9;border:1px solid rgba(109,40,217,0.2)}
 [data-sector-analysis] .area-region-pill.unknown {background:#F1F5F9;color:#64748B;border:1px solid #CBD5E1}
 
 [data-sector-analysis] .area-confidence {display:inline-flex;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:800;white-space:nowrap}
-[data-sector-analysis] .area-confidence.observed {background:#ECFDF5;color:#0D7045}
-[data-sector-analysis] .area-confidence.mixed {background:#FFFBEB;color:#A15C05}
+[data-sector-analysis] .area-confidence.observed {background:#e8eff6;color:#0f2a44}
+[data-sector-analysis] .area-confidence.mixed {background:#f1f5f9;color:#334155}
 [data-sector-analysis] .area-confidence.estimated {background:#EFF6FF;color:#1E3A5F}
 [data-sector-analysis] .area-empty {padding:28px 16px;text-align:center;color:var(--text-muted)}
 [data-sector-analysis] .area-method {margin-top:14px;padding:11px 13px;border:1px solid var(--border);border-radius:8px;background:#F8FAFC;font-size:11px}

@@ -93,6 +93,7 @@ import {
 import { hydrateSidebarAccountCard } from '@/lib/sidebar-account-card'
 import type { User } from '@/lib/auth-tokens'
 import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
+import { unavailableExplanation } from '@/services/api/load-failure'
 import { installProductPageLayout } from '@/services/api/product-page-layout'
 import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
 import { installAnalyticsOutputHub } from '@/services/api/analytics-output-hub'
@@ -166,14 +167,16 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     const showDatabricksUnavailable = (error?: unknown) => {
       if (disposed || root.dataset.sourceState === 'unavailable') return
       const authenticationUnavailable = error instanceof ApiRequestError && error.code === 'AUTHENTICATION_UNAVAILABLE'
+      const unavailable = unavailableExplanation(error)
       root.dataset.sourceState = 'unavailable'
+      if (unavailable.category) root.dataset.failureCategory = unavailable.category
       root.removeAttribute('aria-busy')
       root.style.visibility = 'visible'
       destroyRootCharts()
       root.innerHTML = `
         <main role="alert" style="max-width:760px;margin:10vh auto;padding:32px;border:1px solid #d9e2e8;border-radius:14px;background:#fff;color:#12384e;font-family:Arial,sans-serif">
           <h1 style="margin:0 0 12px;font-size:24px">${authenticationUnavailable ? 'Authentication service is unavailable' : 'Databricks data is unavailable'}</h1>
-          <p style="margin:0;line-height:1.6">${authenticationUnavailable ? 'Your session could not be verified. Charts and values are unavailable.' : 'Source data could not be loaded. Charts and values are unavailable.'} Reload this page to retry, or contact the administrator if the problem continues.</p>
+          <p style="margin:0;line-height:1.6">${authenticationUnavailable ? 'Your session could not be verified. Charts and values are unavailable.' : unavailable.message} Reload this page to retry, or contact the administrator if the problem continues.</p>
           <button type="button" style="margin-top:20px;padding:10px 18px;cursor:pointer">Retry loading dashboard</button>
         </main>`
       root.querySelector('button')?.addEventListener('click', () => window.location.reload(), { once: true })
@@ -221,6 +224,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         <span class="dashboard-loading-sub">Preparing your dashboard…</span>
       </div>`
     root.appendChild(loadingOverlay)
+    // A long first load is usually warehouse start-up or connection retries, not a source rejection.
+    const slowLoadTimer = window.setTimeout(() => {
+      const sub = loadingOverlay.isConnected ? loadingOverlay.querySelector('.dashboard-loading-sub') : null
+      if (sub) sub.textContent = 'Still loading — the analytical warehouse may be starting and the source is being verified. This can take up to 90 seconds.'
+    }, 15_000)
 
     // Yield one frame so the loading shell paints before the legacy dashboard
     // runtime parses and initializes its chart registry.
@@ -348,6 +356,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     return () => {
       disposed = true
+      window.clearTimeout(slowLoadTimer)
       disposeSeasonalOutlook()
       disposeAreaWorkspace()
       resetDashboardDeferredLoads()

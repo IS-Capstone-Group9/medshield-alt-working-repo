@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { EventEmitter } from 'node:events'
 import type { Request, Response as ExpressResponse, NextFunction } from 'express'
-import { DatabricksRuntimeError, OperationDeadline, StatementAdmission, isSafelyCancellableRead, type RuntimeClock } from '../src/databricksRuntime'
-import { createDatabricksStatementExecutor } from '../src/databricks'
+import { DatabricksRuntimeError, OperationDeadline, StatementAdmission, isConnectRetryableRead, isSafelyCancellableRead, type RuntimeClock } from '../src/databricksRuntime'
+import { createDatabricksStatementExecutor, databricksConnectRetries } from '../src/databricks'
 import { requestContextMiddleware } from '../src/requestContext'
 
 class FakeClock implements RuntimeClock {
@@ -111,8 +111,8 @@ function success(data = [['value']], total = data.length, next?: string) {
     result: { data_array: data, ...(next ? { next_chunk_internal_link: next } : {}) } }
 }
 
-function executor(clock: FakeClock, send: typeof fetch, admission = new StatementAdmission(2, 4, 10000, clock)) {
-  return { execute: createDatabricksStatementExecutor({ clock, fetch: send, admission,
+function executor(clock: FakeClock, send: typeof fetch, admission = new StatementAdmission(2, 4, 10000, clock), connectRetries?: number) {
+  return { execute: createDatabricksStatementExecutor({ clock, fetch: send, admission, connectRetries,
     configuration: () => ({ host: 'https://warehouse.fixture.invalid', token: 'synthetic-only',
       warehouseId: 'synthetic-warehouse', catalog: 'workspace', schema: 'medshield_gold' }) }), admission }
 }
@@ -137,10 +137,13 @@ test('one connection-establishment retry recovers a safe read and is visible in 
   assert.equal(clock.timers,0)
 })
 
-test('retry is capped; mutations, uncertain reads, resets and HTTP outages never receive a retry',async()=>{
-  for(const [sql,kind,expected] of [
-    ['SELECT 1','connect',2],['INSERT INTO fact VALUES (1)','connect',1],
-    ['WITH x AS (SELECT 1) SELECT * FROM x','connect',1],['SELECT 1','reset',1],['SELECT 1','http',1],
+test('retry is capped (default 2, configurable); mutations, uncertain reads, resets and HTTP outages never receive a retry',async()=>{
+  for(const [sql,kind,expected,retries] of [
+    ['SELECT 1','connect',3,undefined],['SELECT 1','connect',2,1],['SELECT 1','connect',1,0],
+    ['INSERT INTO fact VALUES (1)','connect',1,undefined],
+    // A read-only CTE is resent after a connect timeout (no bytes reached the provider); a CTE wrapping a mutation is not.
+    ['WITH x AS (SELECT 1) SELECT * FROM x','connect',3,undefined],['WITH x AS (SELECT 1) INSERT INTO t SELECT * FROM x','connect',1,undefined],
+    ['SELECT 1','reset',1,undefined],['SELECT 1','http',1,undefined],
   ] as const){
     const clock=new FakeClock();let calls=0
     const {execute}=executor(clock,(async()=>{
@@ -148,10 +151,11 @@ test('retry is capped; mutations, uncertain reads, resets and HTTP outages never
       if(kind==='http')return {ok:false,status:503,json:async()=>({})} as Response
       if(kind==='reset')throw new TypeError('synthetic reset',{cause:{code:'ECONNRESET'}})
       throw connectTimeout()
-    }) as typeof fetch)
+    }) as typeof fetch,undefined,retries)
     const denied=assert.rejects(execute(sql))
-    await clock.flush();await clock.tick(100);await denied
-    assert.equal(calls,expected,sql+' '+kind)
+    for(let i=0;i<4;i++){await clock.flush();await clock.tick(100)}
+    await denied
+    assert.equal(calls,expected,sql+' '+kind+' retries='+retries)
     assert.equal(clock.timers,0)
   }
 })
@@ -382,4 +386,21 @@ test('actual shared pinned and research validation promises survive one HTTP cal
     globalThis.fetch = originalFetch
     for (const name of names) saved[name] === undefined ? delete process.env[name] : process.env[name] = saved[name]
   }
+})
+
+test('connect retry setting accepts only 0-3 and defaults to 2',()=>{
+  assert.equal(databricksConnectRetries({}),2)
+  for(const [raw,expected] of [['0',0],['1',1],['3',3],['4',2],['-1',2],['1.5',2],['x',2],[' ',2]] as const)
+    assert.equal(databricksConnectRetries({DATABRICKS_CONNECT_RETRIES:raw}),expected,raw)
+})
+
+test('connect-retry eligibility covers read-only CTEs but never mutations or multiple statements',()=>{
+  for(const sql of ['SELECT 1','DESCRIBE HISTORY t LIMIT 1','WITH a AS (SELECT 1) SELECT * FROM a',
+    '-- note\nWITH monthly_fact AS (SELECT month_start, SUM(x) FROM f GROUP BY month_start) SELECT MONTH(month_start) FROM monthly_fact'])
+    assert.equal(isConnectRetryableRead(sql),true,sql)
+  for(const sql of ['INSERT INTO t VALUES (1)','WITH a AS (SELECT 1) INSERT INTO t SELECT * FROM a','WITH a AS (SELECT 1) SELECT 1; DROP TABLE t',
+    'WITH a AS (SELECT 1) MERGE INTO t USING a ON TRUE WHEN MATCHED THEN DELETE','WITH a AS (VALUES (1))','OPTIMIZE t'])
+    assert.equal(isConnectRetryableRead(sql),false,sql)
+  // Cancellation classification is unchanged: CTEs are still never auto-cancelled.
+  assert.equal(isSafelyCancellableRead('WITH a AS (SELECT 1) SELECT * FROM a'),false)
 })

@@ -1,5 +1,5 @@
 import {financialScopeSelection, type FinancialScope} from './financial-scope'
-import { getJson } from './api-client'
+import { DASHBOARD_INITIAL_LOAD_TIMEOUT_MS, getJson } from './api-client'
 import {
   DashboardData,
   Summary,
@@ -79,7 +79,7 @@ function assertDashboardCoreData(data: DashboardData, source: string): Dashboard
 }
 
 export async function loadDashboardData(scope:FinancialScope=financialScopeSelection().scope, options:Pick<RequestInit, 'signal'> = {}): Promise<DashboardData & {financialSectors:any}> {
-  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope, options)
+  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope, {...options, timeoutMs:DASHBOARD_INITIAL_LOAD_TIMEOUT_MS})
   const dataStatus=snapshot.data_status
   if(dataStatus.source!=='databricks'||dataStatus.mode!=='live'||dataStatus.release?.financial_scope?.id!==scope)
     throw new Error('The gateway did not return a live Databricks data contract for the requested financial scope')
