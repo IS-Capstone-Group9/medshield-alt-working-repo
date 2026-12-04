@@ -54,7 +54,13 @@ const STYLE = `.ms-sum{display:flex;flex-direction:column;gap:16px;margin:0 0 va
 .ms-sum .ms-split{display:flex;height:36px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
 .ms-sum .ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
 .ms-sum .ms-pie-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;flex:1;align-content:center}
-.ms-sum .ms-pie-svg{width:148px;height:148px;flex:0 0 auto;display:block}
+.ms-pie-svg{width:148px;height:148px;flex:0 0 auto;display:block;overflow:visible}
+.ms-pie-slice{cursor:pointer;transform-box:view-box;transform-origin:90px 90px;transition:transform 280ms cubic-bezier(0.34,1.56,0.64,1),opacity 180ms ease,filter 200ms ease}
+.ms-pie-svg[data-hover-slice] .ms-pie-slice{opacity:.42;transform:scale(0.95)}
+.ms-pie-svg[data-hover-slice] .ms-pie-slice[data-hovered="true"]{opacity:1;transform:scale(1.09);filter:drop-shadow(0 5px 12px rgba(15,42,68,0.26))}
+.ms-pie-item{transition:transform 220ms cubic-bezier(0.22,1,0.36,1),box-shadow 220ms ease,border-color 180ms ease}
+.ms-pie-item[data-hovered="true"]{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,42,68,0.12);border-color:#0f2a44!important}
+@media (prefers-reduced-motion:reduce){.ms-pie-slice,.ms-pie-item{transition:none!important}.ms-pie-svg[data-hover-slice] .ms-pie-slice,.ms-pie-item[data-hovered="true"]{transform:none!important}}
 .ms-sum .ms-pie-details{display:flex;flex-direction:column;gap:12px;flex:1 1 190px;min-width:0}
 .ms-sum .ms-pie-legend{margin:0;display:grid;gap:10px}
 .ms-sum .ms-pie-item{min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -160,12 +166,32 @@ export function installOverviewSummary(root: HTMLElement) {
       svg.setAttribute('aria-label', `Sales mix pie chart, ${lo.window.from.slice(0, 4)} to ${monthLabel(lo.window.to)}: Routine sales ${m1(routine)} (${pct(100 * routineShare)}), Large orders ${m1(lo.totals.large_order_php)} (${pct(100 * largeShare)}), out of ${m1(since)} recorded sales`)
       svg.dataset.mixTotal = m1(since)
       const cx = 90, cy = 90, rad = 82
-      const addSlice = (startFrac: number, endFrac: number, fill: string) => {
+      const addSlice = (
+        kind: 'routine' | 'large',
+        startFrac: number,
+        endFrac: number,
+        fill: string,
+        label: string,
+        shareText: string,
+        amountText: string,
+      ) => {
         const span = endFrac - startFrac
         if (span <= 0) return
+        const attachMeta = (node: SVGElement) => {
+          node.setAttribute('class', 'ms-pie-slice')
+          node.dataset.mixKind = kind
+          node.dataset.sliceLabel = label
+          node.dataset.slicePct = shareText
+          node.dataset.sliceAmount = amountText
+          node.dataset.sliceColor = fill
+          const tip = document.createElementNS(NS, 'title')
+          tip.textContent = `${label}: ${shareText} (${amountText})`
+          node.append(tip)
+        }
         if (span >= 0.9999) {
           const c = document.createElementNS(NS, 'circle')
           c.setAttribute('cx', String(cx)); c.setAttribute('cy', String(cy)); c.setAttribute('r', String(rad)); c.setAttribute('fill', fill)
+          attachMeta(c)
           svg.append(c)
           return
         }
@@ -180,10 +206,11 @@ export function installOverviewSummary(root: HTMLElement) {
         path.setAttribute('stroke', '#ffffff')
         path.setAttribute('stroke-width', '2')
         path.setAttribute('stroke-linejoin', 'round')
+        attachMeta(path)
         svg.append(path)
       }
-      addSlice(0, routineShare, '#0e6b6f')
-      addSlice(routineShare, 1, '#e7a33e')
+      addSlice('routine', 0, routineShare, '#0e6b6f', 'Routine sales', pct(100 * routineShare), m1(routine))
+      addSlice('large', routineShare, 1, '#e7a33e', 'Large orders', pct(100 * largeShare), m1(lo.totals.large_order_php))
 
       const legend = el('dl', 'ms-pie-legend')
       const largeNote = lo.totals.large_orders > 0

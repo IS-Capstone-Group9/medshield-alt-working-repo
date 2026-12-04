@@ -673,10 +673,17 @@ function renderOverviewAnalytics() {
       const cell = tr.insertCell();
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'overview-heatmap-cell';
-      const caption = period + ': ' + (outside ? 'Outside the selected period' : value == null ? 'No observation in selected scope' : formatCurrency(value) + ' observed net sales');
+      const compactCellPeso = (v) => {
+        const abs = Math.abs(v);
+        const sign = v < 0 ? '−' : '';
+        if (abs >= 1e6) return sign + '₱' + (abs / 1e6).toFixed(abs >= 10e6 ? 1 : 1).replace(/\.0$/, '') + 'M';
+        if (abs >= 1e3) return sign + '₱' + Math.round(abs / 1e3) + 'K';
+        return sign + '₱' + Math.round(abs);
+      };
+      const caption = name + ' ' + year + ' (' + period + '): ' + (outside ? 'Outside the selected period' : value == null ? 'No observation in selected scope' : formatCurrency(value) + ' observed net sales');
       const kind = outside ? 'outside' : value == null ? 'missing' : value < 0 ? 'negative' : value === 0 ? 'zero' : value >= BAND_HIGH ? 'high' : value >= BAND_MID ? 'mid' : 'low';
       button.dataset.kind = kind;
-      button.textContent = kind === 'zero' ? '0' : kind === 'negative' ? '−' : kind === 'missing' ? '–' : '';
+      button.textContent = kind === 'zero' ? '0' : kind === 'missing' ? '–' : kind === 'outside' ? '' : compactCellPeso(value);
       const peak = period === peakPeriod && !outside && value != null;
       if (peak) button.dataset.peak = 'true';
       button.title = caption + (peak ? ' · highest recorded month' : '');

@@ -12,8 +12,8 @@ const pct=(v:number|null)=>v===null?'Unavailable':v.toFixed(2)+'%'
 export function installDeliveryAreaPanel(root:HTMLElement){
   const host=root.querySelector<HTMLElement>('[data-sales-output-panel="so1"]');if(!host)return()=>{}
   const panel=document.createElement('section');panel.className='chart-card delivery-area-review';panel.setAttribute('aria-label','Delivery area sales comparison')
-  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:280px;position:relative}.delivery-area-review p{line-height:1.6}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}}</style>
-    <div class="territory-card-heading"><div><h2>Compare delivery areas</h2><p id="deliveryAreaSelection">Recorded net sales · All buyers</p></div><button id="deliveryAreaExport" class="btn btn-secondary" type="button" disabled>Export area monthly CSV</button></div>
+  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .da-header-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.delivery-area-review .da-summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0 14px}.delivery-area-review .da-stat-card{border:1px solid var(--border,#e2e8f0);border-radius:9px;padding:11px 14px;background:#f8fafc;display:flex;flex-direction:column;gap:3px}.delivery-area-review .da-stat-head{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#526477}.delivery-area-review .da-swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0}.delivery-area-review .da-stat-val{font-size:19px;font-weight:800;color:#0f2a44;font-variant-numeric:tabular-nums;line-height:1.2}.delivery-area-review .da-stat-sub{font-size:12px;color:#64748b;line-height:1.35}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:320px;position:relative}.delivery-area-review .territory-status{margin:8px 0 4px}.delivery-area-review .territory-status p{margin:0;font-size:12.5px;color:#526477}.delivery-area-review p{line-height:1.6}html[data-theme="dark"] .delivery-area-review .da-stat-card{background:#14283b;border-color:#223848}html[data-theme="dark"] .delivery-area-review .da-stat-val{color:#edf6fb}html[data-theme="dark"] .delivery-area-review .da-stat-head,html[data-theme="dark"] .delivery-area-review .da-stat-sub{color:#bdd1dc}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}.delivery-area-review .area-chart{height:260px}}</style>
+    <div class="territory-card-heading"><div><h2>Compare delivery areas</h2><p id="deliveryAreaSelection">Recorded net sales · All buyers</p></div><div class="da-header-actions"><button id="deliveryAreaReload" class="btn btn-secondary" type="button">Reload areas</button><button id="deliveryAreaExport" class="btn btn-secondary" type="button" disabled>Export area monthly CSV</button></div></div>
     <div class="territory-filter-grid" role="group" aria-label="Delivery area filters">
       <label>Delivery area <select id="deliveryArea" disabled></select></label>
       <label>Compare with <select id="deliveryAreaPeer" disabled></select></label>
@@ -23,9 +23,10 @@ export function installDeliveryAreaPanel(root:HTMLElement){
       <label id="deliveryAreaStartField" hidden>From month <select id="deliveryAreaStart" disabled></select></label>
       <label id="deliveryAreaEndField"><span id="deliveryAreaEndLabel">Through month</span> <select id="deliveryAreaEnd" disabled></select></label>
     </div>
-    <div class="territory-status"><p id="deliveryAreaStatus" role="status">Open Territory baseline to load delivery areas.</p><button id="deliveryAreaReload" class="btn btn-secondary" type="button">Reload areas</button></div>
+    <div class="territory-status"><p id="deliveryAreaStatus" role="status">Open Territory baseline to load delivery areas.</p></div>
     <div id="deliveryAreaChartWrap" hidden>
-      <section class="territory-change-section">
+      <div id="deliveryAreaSummaryStrip" class="da-summary-strip" aria-label="Delivery area comparison totals"></div>
+      <section class="territory-change-section" id="deliveryAreaChangeSection">
         <h3>How did sales change?</h3>
         <p id="deliveryAreaTakeaway"></p>
         <dl id="deliveryAreaChanges" class="territory-changes"></dl>
@@ -133,7 +134,50 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     table(el<HTMLTableElement>('Overview'),['Delivery area','Explore','Province','First eligible month','Latest eligible month','Observed history months','Longest continuous months','Selected observed / calendar','Own matched YoY months','STL history'],overview.map(r=>[areaDisplayName(r.area),'',r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,`${r.selected_observed_months}/${r.selected_calendar_months}`,r.own_matched_yoy_months,r.stl_history_eligible?'Eligible ≥36 months; load STL results':'Below 36 continuous months']))
     for(const [i,row] of [...el<HTMLTableElement>('Overview').tBodies[0].rows].entries()){const button=document.createElement('button');button.type='button';button.textContent='View history';button.setAttribute('aria-label','View '+overview[i].area+' historical sales');button.dataset.areaHistory=overview[i].area;row.cells[1].append(button)}
     el('Status').textContent=`${v.common.length} ${v.common.length===1?'month':'months'} with sales records in every selected area.`
+    el('ChangeSection').hidden=history
     el('Takeaway').textContent=history?'Choose a sales period to compare years.':!base.value?'A comparison year is unavailable.':v.matched.length?`${v.matched.length} of ${v.calendar.length} selected ${single?'month':'months'} with records across the selected areas in both ${base.value} and ${v.year}.`:'No months with records across all selected areas in both years.'
+    // Head-to-head headline KPI comparison strip above the chart
+    const strip=el('SummaryStrip')
+    strip.replaceChildren()
+    const seriesColors=['#0f2a44','#2f6db5']
+    const areaTotals=v.areas.map((a,i)=>{
+      const total=a.summary.net_sales_php===null?null:Number(a.summary.net_sales_php)
+      const avg=total!==null&&v.common.length>0?total/v.common.length:null
+      return {label:areaDisplayName(a.area),total,avg,margin:a.margin_pct,color:seriesColors[i]??'#64748b'}
+    })
+    const addStat=(title:string,val:string,sub:string,swatch?:string,tooltip?:string)=>{
+      const card=document.createElement('div');card.className='da-stat-card'
+      const head=document.createElement('div');head.className='da-stat-head'
+      if(swatch){const dot=document.createElement('span');dot.className='da-swatch';dot.style.background=swatch;head.append(dot)}
+      const t=document.createElement('span');t.textContent=title;head.append(t)
+      const vEl=document.createElement('div');vEl.className='da-stat-val';vEl.textContent=val;if(tooltip)vEl.title=tooltip
+      const sEl=document.createElement('div');sEl.className='da-stat-sub';sEl.textContent=sub
+      card.append(head,vEl,sEl);strip.append(card)
+    }
+    for(const item of areaTotals){
+      addStat(
+        item.label,
+        item.total===null?'Unavailable':compactPesos.format(item.total),
+        `${item.avg===null?'Avg unavailable':compactPesos.format(item.avg)+'/mo'} · ${item.margin===null?'Margin unavailable':item.margin.toFixed(1)+'% margin'}`,
+        item.color,
+        item.total===null?undefined:pesos.format(item.total),
+      )
+    }
+    if(areaTotals.length===2&&areaTotals[0].total!==null&&areaTotals[1].total!==null){
+      const [a0,a1]=areaTotals
+      const diff=a0.total!-a1.total!
+      const leader=diff>0?a0.label:diff<0?a1.label:'Tie'
+      const absDiff=Math.abs(diff)
+      const baseAmt=Math.min(Math.abs(a0.total!),Math.abs(a1.total!))
+      const relPct=baseAmt>0?` (${((absDiff/baseAmt)*100).toFixed(0)}% higher)`:''
+      addStat(
+        'Comparison gap',
+        diff===0?'Even':`${leader} +${compactPesos.format(absDiff)}`,
+        diff===0?`Equal over ${v.common.length} common months`:`Ahead over ${v.common.length} common months${relPct}`,
+        undefined,
+        pesos.format(absDiff),
+      )
+    }
     el('Changes').replaceChildren()
     if(v.matched.length)for(const a of v.areas){
       const card=document.createElement('div'),label=document.createElement('dt'),value=document.createElement('dd')
@@ -161,14 +205,41 @@ export function installDeliveryAreaPanel(root:HTMLElement){
     const peak=points.reduce<(typeof points)[number]|null>((max,point)=>!max||point.value>max.value?point:max,null)
     el('ChartNote').textContent=!peak?'No eligible sales records for this selection.':single&&!base.value?'':single&&!v.matched.length?'The comparison month is unavailable for at least one selected area.':single?'Both years use the same month.':history?'Blank months have no eligible sales figure.':`${peak.area} peaked in ${monthLabel(Number(peak.period.slice(5)))} at ${compactPesos.format(peak.value)}.`
     chart?.destroy();el('ChartWrap').hidden=false
+    const formatHistoryLabel=(p:string)=>`${monthLabel(Number(p.slice(5)))} ${p.slice(0,4)}`
     chart=new Chart(el<HTMLCanvasElement>('Chart'),{
       type:single?'bar':'line',
-      data:{labels:single?[v.year,...(base.value?[v.baseYear]:[])]:history?v.calendar:v.calendar.map(p=>monthLabel(Number(p.slice(5)))),datasets:v.areas.map((a,i)=>{
-        const color=i?'#9b641b':'#1b7180'
+      data:{labels:single?[v.year,...(base.value?[v.baseYear]:[])]:history?v.calendar.map(formatHistoryLabel):v.calendar.map(p=>monthLabel(Number(p.slice(5)))),datasets:v.areas.map((a,i)=>{
+        const color=i?'#2f6db5':'#0f2a44'
         const current=a.months.map(m=>m.row?.net_sales_php==null?null:Number(m.row.net_sales_php))
-        return {label:areaDisplayName(a.area),data:single&&base.value?[current[0],a.previous===null?null:Number(a.previous)]:current,spanGaps:false,borderColor:color,backgroundColor:color,borderDash:i?[6,4]:[]}
+        return {
+          label:areaDisplayName(a.area),
+          data:single&&base.value?[current[0],a.previous===null?null:Number(a.previous)]:current,
+          spanGaps:false,
+          borderColor:color,
+          backgroundColor:single?color:i?'rgba(47, 109, 181, 0.08)':'rgba(15, 42, 68, 0.08)',
+          fill:!single&&i===0,
+          borderWidth:single?0:2.2,
+          borderDash:i?[6,4]:[],
+          tension:single?0:0.2,
+          pointRadius:single?0:history?0:3.5,
+          pointHoverRadius:5,
+          pointHitRadius:12,
+        }
       })},
-      options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{y:{beginAtZero:true,ticks:{callback:value=>compactPesos.format(Number(value))}}},plugins:{tooltip:{callbacks:{label:item=>item.parsed.y===null?'Unavailable':item.dataset.label+' · '+pesos.format(item.parsed.y)}}}}
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        animation:false,
+        interaction:{mode:'index',intersect:false},
+        scales:{
+          x:{grid:{display:false},ticks:{maxTicksLimit:history?10:12,maxRotation:0}},
+          y:{beginAtZero:true,grid:{color:'#eef2f6'},ticks:{callback:value=>compactPesos.format(Number(value))}},
+        },
+        plugins:{
+          legend:{position:'top',align:'end',labels:{usePointStyle:true,boxWidth:10,padding:14}},
+          tooltip:{callbacks:{label:item=>item.parsed.y===null?'Unavailable':item.dataset.label+' · '+pesos.format(item.parsed.y)}},
+        },
+      }
     })
     const sourceSummary=Object.entries(data.regional.source).map(([key,val])=>`${key.replaceAll('_',' ')}: ${Array.isArray(val)?val.join(', '):String(val)}`).join(' · ')
     el('Source').textContent=sourceSummary+' · Paired margin = supported gross profit / its paired eligible revenue; gross profit is before operating expenses. Candidate only; source completeness unknown.'

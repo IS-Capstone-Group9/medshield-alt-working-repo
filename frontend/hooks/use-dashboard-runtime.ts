@@ -1,15 +1,12 @@
 import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
 import { installStlPanel } from '@/services/api/stl-panel'
-import { installSo1Panel } from '@/services/api/so1-panel'
 import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
 import { installCurrentResearchPanel } from '@/services/api/current-research-panel'
 import { installTournamentResearch } from '@/services/api/tournament-research'
 import { installAbcResearch } from '@/services/api/abc-research-panel'
 import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
 import { installDashboardPageLayout } from '@/services/api/page-layout'
-import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
 import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
-import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installAreaWorkspace } from '@/services/api/area-workspace'
 import { installSeasonalOutlookWorkspace } from '@/services/api/seasonal-outlook-workspace'
@@ -74,9 +71,12 @@ import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
 import { installSalesOutputSections } from '@/services/api/sales-output-sections'
+import { installTabAnimations } from '@/services/api/tab-animations'
+import { installChartLoadingAnimations } from '@/services/api/chart-loading-animation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
 import { chartAxisStandard } from '@/services/api/chart-axis-standard'
+import { chartBarHover } from '@/services/api/chart-bar-hover'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
   DASHBOARD_GLOBAL_HANDLERS,
@@ -207,6 +207,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
     Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
     if (!Chart.registry.plugins.get('medshieldAxisStandard')) Chart.register(chartAxisStandard)
+    if (!Chart.registry.plugins.get('medshieldBarHover')) Chart.register(chartBarHover)
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -264,17 +265,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeDiagnostics = installDiagnosticPanel(root)
         disposeOverviewComparison = installOverviewSectorComparison(root)
         installSalesOutputSections(root)
-        disposeSo1 = installSo1Panel(root)
-        const disposeRegions = installRegionalSalesPanel(root)
-        const regionalSummary = document.createElement('details')
-        const regionalSummaryLabel = document.createElement('summary')
-        regionalSummaryLabel.textContent = 'Optional regional summary and historical regional experiments'
-        regionalSummary.append(regionalSummaryLabel)
-        const regionalPanel = root.querySelector('.regional-review')
-        if (regionalPanel) { regionalPanel.before(regionalSummary); regionalSummary.append(regionalPanel) }
         const disposeAreas = installDeliveryAreaPanel(root)
-        disposeRegionalSales = () => { disposeAreas(); disposeRegions(); regionalSummary.remove() }
-        disposeDecisionBoard = installRegionalDecisionBoard(root)
+        disposeRegionalSales = () => { disposeAreas() }
         disposeAreaPriority = installAreaPriorityPanel(root)
         disposeSalesStreams = installSalesStreamsPanel(root)
         disposeFamilyAbc = installFamilyAbcPanel(root)
@@ -325,8 +317,10 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         const disposeAuditLogs = installAuditLogsPanel(root)
         const disposeOverviewWorkspace = installOverviewWorkspace(root)
         const disposeInsightCards = installInsightCards(root)
+        const disposeTabAnimations = installTabAnimations(root)
+        const disposeChartLoaders = installChartLoadingAnimations(root)
         const prevDisposeAnalyticsOutputs = disposeAnalyticsOutputs
-        disposeAnalyticsOutputs = () => { disposeInsightCards(); disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
+        disposeAnalyticsOutputs = () => { disposeChartLoaders(); disposeTabAnimations(); disposeInsightCards(); disposeAuditLogs(); disposeSettings(); disposeOverviewWorkspace(); prevDisposeAnalyticsOutputs() }
 
         // A financial-scope refresh may replace the initial request. Only the
         // successful publication for this root can finish its loading shell.

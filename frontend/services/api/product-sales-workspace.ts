@@ -318,9 +318,14 @@ export function installProductPageLayout(root: HTMLElement) {
     }
     const metrics = new Map([...page.querySelectorAll<HTMLElement>('#productCommercialReview .commercial-metrics > div')].map(g => [text(g, 'dt'), text(g, 'dd')]))
     const reviewStatus = text(page, '#productCommercialReview > [role="status"]')
+    const reviewLoading = !reviewStatus || /loading/i.test(reviewStatus)
     KPIS.forEach((k, i) => {
       const count = page.dataset.productNameCount
-      const original = k.source ? metrics.get(k.source) || (reviewStatus ? 'Unavailable' : 'Loading…') : count !== undefined && count !== '' ? Number(count).toLocaleString('en-PH') : 'Unavailable'
+      const original = k.source
+        ? metrics.get(k.source) || (reviewLoading ? 'Loading…' : 'Unavailable')
+        : count !== undefined && count !== ''
+          ? Number(count).toLocaleString('en-PH')
+          : reviewLoading ? 'Loading…' : 'Unavailable'
       const pesos = original.startsWith('₱') ? Number(original.replace(/[₱,\s]/g, '')) : NaN
       const value = Number.isFinite(pesos) ? new Intl.NumberFormat('en-PH', {style:'currency',currency:'PHP',notation:'compact',maximumFractionDigits:2}).format(pesos) : original
       if (kpiValues[i].textContent !== value) kpiValues[i].textContent = value

@@ -862,6 +862,11 @@ excludes that annotation and retains the checks on the dataset, receipt, mapping
 financial source, and saved package. The response includes the verified live release
 alongside the immutable research package checksum.
 
+The independently checked `itemized_classification` annotation may also be added
+after the SO1 package was sealed. Its pinned serving binding is validated before
+excluding it from package-release equality; current snapshot validation and the
+sealed source's monthly sales and financial reconciliations remain required.
+
 Original scopes include company and exact recorded labels, including channels,
 without regional/geographic approval. Response scope adds contracts_excluded and
 explicit geographic_approval status; `contributions` and `contribution_scope`

@@ -39,12 +39,19 @@ export function so1Table(release: DescriptiveRelease, hash: string) {
   assert.ok(match && release.fact_delta_version === 0, 'SO1 needs the isolated pinned source')
   return qualifiedTable(match[1], `so1_${hash.slice(0, 16)}_candidate`)
 }
-// Recorded-sales approval is attached by the gateway after the research package is sealed.
+// Approval and checked classification metadata can be attached after the package is sealed.
 function so1ReleaseIdentity(release: DescriptiveRelease) {
   if (!release.original_itemized) return release
   const originalItemized = { ...release.original_itemized }
   delete originalItemized.sales_approval
-  return { ...release, original_itemized: originalItemized }
+  const identity = { ...release, original_itemized: originalItemized }
+  if (identity.itemized_classification) {
+    // Validate the pinned serving binding before excluding this runtime annotation.
+    // The reader separately checks its snapshot and reconciles live monthly sales.
+    originalItemizedFactSql(release, 'itemized')
+    delete identity.itemized_classification
+  }
+  return identity
 }
 
 export function validateSo1Package(payload: So1Package, release: DescriptiveRelease) {
