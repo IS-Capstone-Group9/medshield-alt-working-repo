@@ -152,6 +152,8 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
     hole.setAttribute('fill', '#ffffff')
     group.append(hole)
     const totalText = svg.dataset.mixTotal?.trim()
+    let valueEl: SVGTextElement | null = null
+    let captionEl: SVGTextElement | null = null
     if (totalText) {
       const value = document.createElementNS(NS, 'text')
       value.setAttribute('x', '90')
@@ -170,8 +172,57 @@ export function installOverviewWorkspace(root: HTMLElement): () => void {
       caption.setAttribute('fill', '#475569')
       caption.textContent = 'Recorded sales'
       group.append(value, caption)
+      valueEl = value
+      captionEl = caption
     }
     svg.append(group)
+
+    // Interactive slice & legend hover: scale hovered slice outward and show % in donut center
+    if (svg.dataset.hoverWired !== 'true') {
+      svg.dataset.hoverWired = 'true'
+      const slices = Array.from(svg.querySelectorAll<SVGElement>('.ms-pie-slice'))
+      const legendItems = Array.from(mixCard.querySelectorAll<HTMLElement>('.ms-pie-item'))
+      const activateKind = (kind: string) => {
+        const slice = slices.find((s) => s.dataset.mixKind === kind)
+        if (!slice) return
+        const pctText = slice.dataset.slicePct
+        const labelText = slice.dataset.sliceLabel
+        if (!pctText) return
+        // Move active slice above sibling slice (but below center hole) so scaled edges stay crisp
+        const holeGroup = svg.querySelector('[data-overview-donut-hole]')
+        if (holeGroup) svg.insertBefore(slice, holeGroup)
+        svg.dataset.hoverSlice = kind
+        slices.forEach((s) => { s.dataset.hovered = String(s === slice) })
+        legendItems.forEach((item) => { item.dataset.hovered = String(item.dataset.mixKind === kind) })
+        if (valueEl) {
+          valueEl.textContent = pctText
+          valueEl.setAttribute('fill', '#0f2a44')
+        }
+        if (captionEl && labelText) captionEl.textContent = labelText
+      }
+      const resetCenter = () => {
+        delete svg.dataset.hoverSlice
+        slices.forEach((s) => delete s.dataset.hovered)
+        legendItems.forEach((item) => delete item.dataset.hovered)
+        if (valueEl && totalText) {
+          valueEl.textContent = totalText
+          valueEl.setAttribute('fill', '#0f2a44')
+        }
+        if (captionEl) captionEl.textContent = 'Recorded sales'
+      }
+      slices.forEach((slice) => {
+        slice.addEventListener('pointerenter', () => {
+          if (slice.dataset.mixKind) activateKind(slice.dataset.mixKind)
+        })
+      })
+      legendItems.forEach((item) => {
+        item.addEventListener('pointerenter', () => {
+          if (item.dataset.mixKind) activateKind(item.dataset.mixKind)
+        })
+        item.addEventListener('pointerleave', resetCenter)
+      })
+      svg.addEventListener('pointerleave', resetCenter)
+    }
   }
 
   const revertDonutToPie = () => {

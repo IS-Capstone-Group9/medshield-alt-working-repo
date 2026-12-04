@@ -1,5 +1,17 @@
 # MedShield Current State
 
+## Company-history diagnostics loading repaired — 4 December 2026
+
+The SO1 reader rejected the sealed diagnostic package because the current release
+adds `itemized_classification`. It now validates that annotation's pinned serving
+binding before comparing the remaining release identity. Dataset, receipt,
+checksum, classification snapshot, monthly sales and financial checks remain
+required. Focused backend tests pass 32/32 and backend TypeScript passes. Fresh
+Databricks readback passes both 1,032-row reconciliations; the signed-in localhost
+panel renders its monthly chart with 107 recorded months across the 117-month
+January 2017–September 2026 calendar. No warehouse writes or approval changes.
+[Evidence and limits](../outputs/so1_loading_fix_20261204/README.md).
+
 ## Analytical loading latency and failure categories — 3 December 2026
 
 Diagnosis: on the development machine, about two-thirds of new TCP connects to the Databricks host are blackholed, against 30/30 for a control host. This, not SQL, queue or concurrency, drives the intermittent failures. A cold warehouse adds about 12 s; cold source validation measured 18.9 s and warm sequential validation 5.8–6.3 s. Gateway changes: `Server-Timing` stages `auth`, `validation`, `snapshot`, `sectors`; additive `failure_category` on analytical failures; connect retries default 2 (`DATABRICKS_CONNECT_RETRIES`); read-only CTE statements now receive connect retries; independent source checks overlap (`DATABRICKS_VALIDATION_OVERLAP=0` restores sequential order); all checks are still required. The frontend gives only the initial snapshot call a 90 s budget. Checks: backend 837/838 (1 environmental 8.3-path failure), frontend budget contract PASS. Live runs after the change still failed 3 of 4 on connect timeouts, so no latency improvement is claimed until the network is stable. Open: network fix by the operator; signed-in live timings; `next build`. Evidence: [loading latency](../outputs/loading_latency_20261203/README.md). Record: `turns/2026-12-03-221500-loading-latency-fix.md`.

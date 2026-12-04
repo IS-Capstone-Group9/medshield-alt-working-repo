@@ -568,7 +568,49 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
   panel.id = 'bizCategoryPosturePanel'
   panel.className = 'gv2-card'
   panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${SHARED_STYLE}</style>
+  const POSTURE_BOARD_STYLE = `
+    #bizCategoryPosturePanel .gv2-mix-bar{display:flex;gap:3px;height:28px!important;width:100%;margin:4px 0 16px!important;overflow:visible}
+    #bizCategoryPosturePanel .gv2-mix-seg{height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;padding:0 10px!important;color:#ffffff!important;font-size:11.5px!important;font-weight:700!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;overflow:hidden;cursor:pointer;transition:transform 220ms cubic-bezier(0.34,1.56,0.64,1),opacity 160ms ease}
+    #bizCategoryPosturePanel .gv2-mix-seg:first-child{border-radius:7px 0 0 7px!important}
+    #bizCategoryPosturePanel .gv2-mix-seg:last-child{border-radius:0 7px 7px 0!important}
+    #bizCategoryPosturePanel .gv2-mix-seg:only-child{border-radius:7px!important}
+    #bizCategoryPosturePanel .gv2-mix-bar:hover .gv2-mix-seg{opacity:.48}
+    #bizCategoryPosturePanel .gv2-mix-bar:hover .gv2-mix-seg:hover{opacity:1;transform:scaleY(1.18);z-index:2;border-radius:5px!important}
+    #bizCategoryPosturePanel .gv2-pos-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px!important}
+    #bizCategoryPosturePanel .gv2-pos-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    #bizCategoryPosturePanel .gv2-pos-pill{display:inline-flex!important;align-items:center!important;gap:6px!important;height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:8px!important;border:1.5px solid #cbd2d9!important;background:#ffffff!important;color:#334e68!important;font-size:12px!important;font-weight:700!important;line-height:1!important;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+    #bizCategoryPosturePanel .gv2-pos-pill-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0}
+    #bizCategoryPosturePanel .gv2-pos-sort{padding:0 12px!important;height:34px!important;min-height:34px!important;font-size:12px!important;font-weight:600;border-radius:8px!important;border:1px solid #cbd2d9!important;background:#ffffff;color:#0f2a44;cursor:pointer}
+    #bizCategoryPosturePanel .gv2-pos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    @media(max-width:960px){#bizCategoryPosturePanel .gv2-pos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){#bizCategoryPosturePanel .gv2-pos-grid{grid-template-columns:minmax(0,1fr)}}
+    #bizCategoryPosturePanel .gv2-b-card{width:100%!important;height:auto!important;min-height:0!important;text-align:left!important;white-space:normal!important;border:1.5px solid #d5dee9!important;border-radius:11px!important;padding:14px 15px!important;background:#ffffff!important;color:#0f2a44!important;display:flex!important;flex-direction:column!important;gap:10px!important;cursor:pointer;transition:transform 220ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 180ms ease,border-color 160ms ease}
+    #bizCategoryPosturePanel .gv2-b-card:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(15,42,68,0.11)}
+    #bizCategoryPosturePanel .gv2-b-main{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #bizCategoryPosturePanel .gv2-b-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+    #bizCategoryPosturePanel .gv2-b-tag{display:inline-block;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;padding:3px 7px;border-radius:5px;color:#ffffff}
+    #bizCategoryPosturePanel .gv2-b-name{font-size:13.5px;font-weight:700;color:#0f2a44;line-height:1.3;overflow-wrap:anywhere}
+    #bizCategoryPosturePanel .gv2-b-val{font-size:18px;font-weight:800;color:#0f2a44;font-variant-numeric:tabular-nums;line-height:1.2}
+    #bizCategoryPosturePanel .gv2-b-ring{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+    #bizCategoryPosturePanel .gv2-b-ring-sub{font-size:10px;font-weight:600;color:#64748b;margin-top:-2px}
+    #bizCategoryPosturePanel .gv2-b-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #eef2f6;font-size:11.5px;color:#526477;font-variant-numeric:tabular-nums}
+    #bizCategoryPosturePanel .gv2-b-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 14px!important;font-size:12px;color:#526477}
+    #bizCategoryPosturePanel .gv2-b-more{background:transparent!important;border:0!important;padding:2px 0!important;height:auto!important;min-height:0!important;color:#0f2a44!important;font-size:12.5px!important;font-weight:700!important;text-decoration:underline;cursor:pointer}
+    #bizCategoryPosturePanel .gv2-b-inspector{margin:0 0 12px!important;border-radius:10px;padding:14px 16px;background:#e4eef7;border:1px solid #b8cde0;color:#0f2a44;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px}
+    #bizCategoryPosturePanel .gv2-b-inspector strong{font-size:13.5px;display:block;color:#0f2a44}
+    #bizCategoryPosturePanel .gv2-b-inspector p{margin:4px 0 0;line-height:1.45;color:#243b53}
+    #bizCategoryPosturePanel .gv2-b-inspector-nums{text-align:right;font-weight:700;color:#0f2a44;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #bizCategoryPosturePanel .gv2-b-inspector-sub{color:#243b53;font-weight:600;margin-top:2px}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-card,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-pos-sort{background:#14283b!important;border-color:#223848!important;color:#edf6fb!important}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-inspector{background:#17324b;border-color:#2c4d6b;color:#edf6fb}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-inspector strong,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-inspector-nums{color:#edf6fb}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-inspector p,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-inspector-sub{color:#c9dceb}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-name,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-val,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-more{color:#edf6fb!important}
+    html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-foot,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-ring-sub,html[data-theme="dark"] #bizCategoryPosturePanel .gv2-b-actions{color:#bdd1dc;border-top-color:#223848}
+    @media(prefers-reduced-motion:reduce){#bizCategoryPosturePanel .gv2-b-card,#bizCategoryPosturePanel .gv2-mix-seg{transition:none!important;transform:none!important}}
+  `
+
+  panel.innerHTML = `<style>${SHARED_STYLE}${POSTURE_BOARD_STYLE}</style>
     <div class="gv2-head">
       <div class="gv2-head-left">
         <h3>Category Stock Posture &amp; Routine/Reserve Mix</h3>
@@ -579,22 +621,20 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
     <div class="gv2-body" data-summary-keep>
       <p id="gv2PosStatus" class="gv2-status" role="status">Loading category planning posture…</p>
       <div id="gv2PosContent" hidden>
-        <ul id="gv2PosSummary" class="gv2-kpis" aria-label="Category planning posture counts"></ul>
-        <div class="gv2-scroll" tabindex="0" role="region" aria-label="Category stock posture table">
-          <table class="gv2-table">
-            <thead>
-              <tr>
-                <th scope="col">Business category</th>
-                <th scope="col" class="gv2-num">Last 12m sales</th>
-                <th scope="col" class="gv2-num">Large-order %</th>
-                <th scope="col" class="gv2-num">Margin</th>
-                <th scope="col">Planning posture</th>
-                <th scope="col">Guidance</th>
-              </tr>
-            </thead>
-            <tbody id="gv2PosBody"></tbody>
-          </table>
+        <div id="gv2PosMixBar" class="gv2-mix-bar" role="group" aria-label="Sales share by planning posture"></div>
+        <div class="gv2-pos-toolbar">
+          <div id="gv2PosSummary" class="gv2-pos-pills" role="group" aria-label="Filter categories by planning posture"></div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#526477">
+            <select id="gv2PosSort" class="gv2-pos-sort" aria-label="Sort categories">
+              <option value="sales">Sort: Highest sales</option>
+              <option value="lo">Sort: Highest large-order %</option>
+              <option value="margin">Sort: Highest margin</option>
+            </select>
+          </label>
         </div>
+        <div id="gv2PosBoard" class="gv2-pos-grid" aria-label="Business categories with radial large-order gauges"></div>
+        <div id="gv2PosActions" class="gv2-b-actions"></div>
+        <div id="gv2PosInspector" class="gv2-b-inspector" hidden></div>
         <p id="gv2PosNote" class="gv2-note"></p>
       </div>
     </div>`
@@ -632,33 +672,167 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
     .then((data) => {
       if (disposed) return
       postureRows = data.prescriptive_posture.categories
-      const countBy = (code: PrescriptiveCategoryPosture['posture_code']) => {
-        const list = postureRows.filter((p) => p.posture_code === code)
-        return { count: list.length, net: list.reduce((a, p) => a + p.net_last_12m_php, 0) }
+      // Official MedShield system design palette (Navy / Teal / Steel Blue / Slate — zero orange/pastel):
+      const GROUPS: Array<{
+        code: PrescriptiveCategoryPosture['posture_code']
+        shortLabel: string
+        fullLabel: string
+        color: string
+      }> = [
+        { code: 'tender_reserve', shortLabel: 'Tender reserve', fullLabel: 'Tender / large-order reserve', color: '#0f2a44' },
+        { code: 'routine_range', shortLabel: 'Routine core', fullLabel: 'Routine core — plan by range', color: '#0e6b6f' },
+        { code: 'order_on_demand', shortLabel: 'Order on demand', fullLabel: 'Intermittent — order on demand', color: '#2c5282' },
+        { code: 'separate_non_medical', shortLabel: 'Non-medical', fullLabel: 'Keep separate (non-medical)', color: '#64748b' },
+      ]
+      const groupByCode = new Map(GROUPS.map((g) => [g.code, g]))
+      const ringSvg = (pctVal: number | null, color: string) => {
+        const clamped = pctVal === null ? 0 : Math.max(0, Math.min(100, pctVal))
+        const r = 18, circ = 2 * Math.PI * r
+        const offset = circ * (1 - clamped / 100)
+        const label = pctVal === null ? '–' : `${Math.round(clamped)}%`
+        return `<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="5" />
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"
+            stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 23 23)" />
+          <text x="23" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${label}</text>
+        </svg>`
       }
-      const cRoutine = countBy('routine_range')
-      const cTender = countBy('tender_reserve')
-      const cDemand = countBy('order_on_demand')
-      const cNonMed = countBy('separate_non_medical')
 
-      q('gv2PosSummary').innerHTML = `
-        <li><span class="gv2-k-label">Routine core</span><strong class="gv2-k-val">${cRoutine.count} categories</strong><span class="gv2-k-sub">${fmtM(cRoutine.net)} last 12m</span></li>
-        <li><span class="gv2-k-label">Tender / large-order reserve</span><strong class="gv2-k-val">${cTender.count} categories</strong><span class="gv2-k-sub">${fmtM(cTender.net)} last 12m</span></li>
-        <li><span class="gv2-k-label">Order on demand</span><strong class="gv2-k-val">${cDemand.count} categories</strong><span class="gv2-k-sub">${fmtM(cDemand.net)} last 12m</span></li>
-        <li><span class="gv2-k-label">Non-medical (separate)</span><strong class="gv2-k-val">${cNonMed.count} categories</strong><span class="gv2-k-sub">${fmtM(cNonMed.net)} last 12m</span></li>`
+      let selectedPosture: PrescriptiveCategoryPosture['posture_code'] | 'all' = 'all'
+      let sortMode: 'sales' | 'lo' | 'margin' = 'sales'
+      let showAll = false
+      let selectedCategory = postureRows[0]?.category ?? ''
 
-      q('gv2PosBody').innerHTML = postureRows
-        .map(
-          (p) => `<tr>
-            <td><strong>${esc(p.category)}</strong></td>
-            <td class="gv2-num">${fmtM(p.net_last_12m_php)}</td>
-            <td class="gv2-num">${fmtPct(p.large_order_share_pct)}</td>
-            <td class="gv2-num">${fmtPct(p.gross_margin_pct)}</td>
-            <td>${posturePill(p.posture_code, p.posture_label)}</td>
-            <td style="font-size:12.5px;color:#475569">${esc(p.planning_guidance)}</td>
-          </tr>`,
-        )
-        .join('')
+      const sortSelect = q<HTMLSelectElement>('gv2PosSort')
+      sortSelect.addEventListener('change', () => {
+        sortMode = (sortSelect.value as 'sales' | 'lo' | 'margin') || 'sales'
+        renderBoard()
+      })
+
+      const renderBoard = () => {
+        const totalNet = Math.max(postureRows.reduce((s, p) => s + Math.max(0, p.net_last_12m_php), 0), 1)
+        // 1. Interactive 100% composition bar
+        q('gv2PosMixBar').innerHTML = GROUPS.map((g) => {
+          const list = postureRows.filter((p) => p.posture_code === g.code)
+          const net = list.reduce((a, p) => a + Math.max(0, p.net_last_12m_php), 0)
+          const share = (net / totalNet) * 100
+          if (list.length === 0) return ''
+          const dimmed = selectedPosture !== 'all' && selectedPosture !== g.code
+          return `<button type="button" class="gv2-mix-seg" data-pos-filter="${g.code}" title="${esc(g.fullLabel)}: ${fmtM(net)} (${share.toFixed(0)}%)"
+            style="width:${Math.max(4, share).toFixed(2)}%;background:${g.color};opacity:${dimmed ? '0.35' : '1'}">
+            ${share >= 12 ? `${esc(g.shortLabel)} ${Math.round(share)}%` : ''}
+          </button>`
+        }).join('')
+
+        // 2. Color-coded filter pills
+        q('gv2PosSummary').innerHTML = [
+          `<button type="button" class="gv2-pos-pill" data-pos-filter="all" aria-pressed="${selectedPosture === 'all'}"
+            style="background:${selectedPosture === 'all' ? '#0f2a44' : '#ffffff'}!important;color:${selectedPosture === 'all' ? '#ffffff' : '#334e68'}!important;border-color:${selectedPosture === 'all' ? '#0f2a44' : '#cbd2d9'}!important">
+            All (${postureRows.length})
+          </button>`,
+          ...GROUPS.map((g) => {
+            const count = postureRows.filter((p) => p.posture_code === g.code).length
+            const active = selectedPosture === g.code
+            return `<button type="button" class="gv2-pos-pill" data-pos-filter="${g.code}" aria-pressed="${active}"
+              style="background:${active ? g.color : '#ffffff'}!important;color:${active ? '#ffffff' : g.color}!important;border-color:${g.color}!important">
+              <span class="gv2-pos-pill-dot" style="background:${active ? '#ffffff' : g.color}"></span>
+              ${esc(g.shortLabel)} · ${count}
+            </button>`
+          }),
+        ].join('')
+
+        panel.querySelectorAll<HTMLButtonElement>('[data-pos-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.posFilter as PrescriptiveCategoryPosture['posture_code'] | 'all'
+            selectedPosture = code !== 'all' && selectedPosture === code ? 'all' : code
+            showAll = selectedPosture !== 'all'
+            renderBoard()
+          })
+        })
+
+        // 3. Sorted & filtered Style B Radial Ring cards
+        const filtered = (selectedPosture === 'all' ? [...postureRows] : postureRows.filter((p) => p.posture_code === selectedPosture))
+          .sort((a, b) =>
+            sortMode === 'lo'
+              ? (b.large_order_share_pct ?? -1) - (a.large_order_share_pct ?? -1)
+              : sortMode === 'margin'
+                ? (b.gross_margin_pct ?? -999) - (a.gross_margin_pct ?? -999)
+                : b.net_last_12m_php - a.net_last_12m_php,
+          )
+        const visible = showAll ? filtered : filtered.slice(0, 6)
+        if (!visible.some((p) => p.category === selectedCategory)) {
+          selectedCategory = visible[0]?.category ?? ''
+        }
+
+        q('gv2PosBoard').innerHTML = visible
+          .map((p) => {
+            const g = groupByCode.get(p.posture_code) ?? GROUPS[3]
+            const active = p.category === selectedCategory
+            return `<button type="button" class="gv2-b-card" data-pos-cat="${esc(p.category)}" aria-pressed="${active}"
+              style="border-color:${active ? g.color : '#d5dee9'}!important;box-shadow:${active ? `0 0 0 2px ${g.color}` : 'none'}">
+              <div class="gv2-b-main">
+                <div class="gv2-b-info">
+                  <span class="gv2-b-tag" style="background:${g.color}">${esc(g.fullLabel)}</span>
+                  <span class="gv2-b-name">${esc(p.category)}</span>
+                  <span class="gv2-b-val">${fmtM(p.net_last_12m_php)}</span>
+                </div>
+                <div class="gv2-b-ring">
+                  ${ringSvg(p.large_order_share_pct, g.color)}
+                  <span class="gv2-b-ring-sub">large share</span>
+                </div>
+              </div>
+              <div class="gv2-b-foot">
+                <span>Routine ${fmtM(p.routine_last_12m_php)}</span>
+                <span>Margin ${fmtPct(p.gross_margin_pct)}</span>
+              </div>
+            </button>`
+          })
+          .join('')
+
+        q('gv2PosBoard')
+          .querySelectorAll<HTMLButtonElement>('[data-pos-cat]')
+          .forEach((card) => {
+            card.addEventListener('click', () => {
+              selectedCategory = card.dataset.posCat ?? ''
+              renderBoard()
+            })
+          })
+
+        // 4. Show all / Show top 6 footer
+        const actions = q('gv2PosActions')
+        if (filtered.length > 6) {
+          actions.innerHTML = `<span>Showing ${visible.length} of ${filtered.length} categories · Click any card to inspect its guidance</span>
+            <button type="button" class="gv2-b-more" id="gv2PosMoreBtn">${showAll ? 'Show top 6' : `Show all ${filtered.length}`}</button>`
+          actions.querySelector('#gv2PosMoreBtn')?.addEventListener('click', () => {
+            showAll = !showAll
+            renderBoard()
+          })
+        } else {
+          actions.innerHTML = `<span>Showing all ${filtered.length} categories · Click any card to inspect its guidance</span>`
+        }
+
+        // 5. MedShield-themed live inspector callout for the selected card
+        const activeRow = visible.find((p) => p.category === selectedCategory)
+        const inspector = q('gv2PosInspector')
+        if (activeRow) {
+          const g = groupByCode.get(activeRow.posture_code) ?? GROUPS[3]
+          inspector.hidden = false
+          inspector.style.borderLeft = `5px solid ${g.color}`
+          inspector.innerHTML = `
+            <div style="min-width:0;flex:1">
+              <strong>${esc(activeRow.category)} · ${esc(g.fullLabel)}</strong>
+              <p>${esc(activeRow.planning_guidance)}</p>
+            </div>
+            <div class="gv2-b-inspector-nums">
+              <div>Routine ${fmtM(activeRow.routine_last_12m_php)}</div>
+              <div class="gv2-b-inspector-sub">Large ${fmtM(activeRow.large_order_last_12m_php)} (${fmtPct(activeRow.large_order_share_pct)})</div>
+            </div>`
+        } else {
+          inspector.hidden = true
+        }
+      }
+
+      renderBoard()
 
       q('gv2PosNote').textContent = data.prescriptive_posture.guardrail
       q('gv2PosStatus').hidden = true

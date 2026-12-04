@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "schema": "medshield.so1.view.v1",
+  "scope": {
+    "area": "COMPANY",
+    "year": "all",
+    "buyer_scope": "All",
+    "independent_of_topbar": true,
+    "contracts_excluded": true,
+    "geographic_approval": "unapproved_recorded_labels_only",
+    "start": "2017-01",
+    "end": "2026-09"
+  },
+  "months": 117,
+  "recorded_months": 107,
+  "source_reconciled": true,
+  "financial_reconciled": true,
+  "classification": "catalog_376bbbf1b147e4b2",
+  "diagnostic_checksum": "d25cea62e59712b6fdf5e635649c6bdd2430f364ac59a2278bc5e4fa59e1b865",
+  "checked_at": "2026-12-04T07:00:32.825Z",
+  "elapsed_ms": 5993,
+  "trace": [
+    {
+      "id": 1,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 1906
+    },
+    {
+      "id": 2,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 1903
+    },
+    {
+      "id": 3,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 1682
+    },
+    {
+      "id": 4,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 1727
+    },
+    {
+      "id": 5,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 1694
+    },
+    {
+      "id": 6,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 1,
+      "ms": 681
+    },
+    {
+      "id": 7,
+      "stage": "source_validation",
+      "ok": true,
+      "rows": 6,
+      "ms": 985
+    },
+    {
+      "id": 8,
+      "stage": "diagnostic_package",
+      "ok": true,
+      "rows": 1,
+      "ms": 969
+    },
+    {
+      "id": 9,
+      "stage": "diagnostic_package",
+      "ok": true,
+      "rows": 24,
+      "ms": 1399
+    },
+    {
+      "id": 10,
+      "stage": "sales_reconciliation",
+      "ok": true,
+      "rows": 1032,
+      "ms": 1671
+    },
+    {
+      "id": 11,
+      "stage": "financial_reconciliation",
+      "ok": true,
+      "rows": 1032,
+      "ms": 1149
+    }
+  ]
+}

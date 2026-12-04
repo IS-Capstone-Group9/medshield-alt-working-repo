@@ -10683,3 +10683,530 @@ html[data-theme="dark"] .ia-model-bar {
   background: #14283b;
   border-color: #223848;
 }
+
+/* --- Sliding pill indicator & directional panel transitions for segmented tabs --- */
+[role="tablist"],
+.ovm-seg,
+.forecast-outlook-nav {
+  position: relative;
+}
+
+[role="tablist"].ms-tab-animated,
+.ovm-seg.ms-tab-animated,
+.forecast-outlook-nav.ms-tab-animated {
+  isolation: isolate;
+}
+
+.ms-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 6px;
+  background: var(--ms-navy, #0f2a44);
+  box-shadow: 0 1px 3px rgba(15, 42, 68, 0.16);
+  opacity: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+
+.ms-tab-animated > .ms-tab-indicator {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .ms-tab-indicator {
+  background: #1c4e74;
+}
+
+/* Preserve light-blue secondary pill on Sales Forecasts Outlook switcher */
+#page-forecast .forecast-outlook-nav > .ms-tab-indicator {
+  background: #e8f1fc;
+  border: 1px solid #bdd6f4;
+  border-radius: 7px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+html[data-theme="dark"] #page-forecast .forecast-outlook-nav > .ms-tab-indicator {
+  background: #1c4e74;
+  border-color: #2f6db5;
+}
+
+html[data-theme="dark"] #page-forecast .forecast-outlook-nav.ms-tab-animated > button[aria-pressed="true"] {
+  color: #ffffff !important;
+}
+
+/* Preserve crisp white pill on segmented toggles inside dark-navy card header bars */
+.ovm-cardhead .ovm-seg > .ms-tab-indicator {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.ovm-cardhead .ovm-seg.ms-tab-animated > button[aria-pressed="true"] {
+  color: #0f2a44 !important;
+}
+
+[role="tablist"].ms-tab-animated > button[role="tab"],
+.ovm-seg.ms-tab-animated > button,
+.forecast-outlook-nav.ms-tab-animated > button {
+  position: relative !important;
+  z-index: 1 !important;
+  transition: color 200ms ease, border-color 160ms ease;
+}
+
+[role="tablist"].ms-tab-animated > button[role="tab"]:focus-visible,
+.ovm-seg.ms-tab-animated > button:focus-visible,
+.forecast-outlook-nav.ms-tab-animated > button:focus-visible {
+  z-index: 2 !important;
+}
+
+[role="tablist"].ms-tab-animated > button[role="tab"][aria-selected="true"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+.ovm-seg.ms-tab-animated > button[aria-pressed="true"],
+.forecast-outlook-nav.ms-tab-animated > button[aria-pressed="true"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+@keyframes msTabEnterForward {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes msTabEnterBackward {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-tab-enter-forward {
+  animation: msTabEnterForward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ms-tab-enter-backward {
+  animation: msTabEnterBackward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.medshield-root .page {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-tab-indicator,
+  [role="tablist"].ms-tab-animated > button[role="tab"],
+  .ovm-seg.ms-tab-animated > button,
+  .forecast-outlook-nav.ms-tab-animated > button {
+    transition: none !important;
+  }
+
+  .ms-tab-enter-forward,
+  .ms-tab-enter-backward {
+    animation: none !important;
+  }
+}
+
+/* --- Navy Pulse Bars loading animation for charts & analytical panels --- */
+.ms-chart-loading-host {
+  position: relative !important;
+}
+
+.ms-chart-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 8px;
+}
+
+.ms-chart-loader-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 36px;
+}
+
+.ms-chart-loader-bar {
+  width: 7px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ms-navy, #0f2a44);
+  transform-origin: bottom;
+  animation: msChartPulseBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ms-chart-loader-bar:nth-child(1) { animation-delay: 0ms; background: #0f2a44; }
+.ms-chart-loader-bar:nth-child(2) { animation-delay: 140ms; background: #1e4066; }
+.ms-chart-loader-bar:nth-child(3) { animation-delay: 280ms; background: #0f2a44; }
+.ms-chart-loader-bar:nth-child(4) { animation-delay: 420ms; background: #335c85; }
+.ms-chart-loader-bar:nth-child(5) { animation-delay: 560ms; background: #0f2a44; }
+
+.ms-chart-loader-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.01em;
+}
+
+.ms-chart-loader-inline {
+  display: inline-flex;
+  align-items: flex-end;
+  vertical-align: -2px;
+  margin-right: 8px;
+}
+
+.ms-chart-loader-inline .ms-chart-loader-bars {
+  height: 14px;
+  gap: 2.5px;
+}
+
+.ms-chart-loader-inline .ms-chart-loader-bar {
+  width: 3px;
+  border-radius: 1.5px;
+}
+
+/* KPI stat tile Mini Navy Pulse Bars (Option 2) */
+.ms-kpi-is-loading {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.ms-kpi-loader {
+  display: inline-flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.ms-kpi-loader .ms-chart-loader-bars {
+  height: 20px;
+  gap: 3px;
+}
+
+.ms-kpi-loader .ms-chart-loader-bar {
+  width: 4px;
+  border-radius: 2px;
+}
+
+@keyframes msKpiReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-kpi-reveal {
+  animation: msKpiReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes msChartPulseBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes msChartReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ms-chart-reveal {
+  animation: msChartReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme="dark"] .ms-chart-loader {
+  background: rgba(16, 33, 49, 0.94);
+}
+
+html[data-theme="dark"] .ms-chart-loader-bar:nth-child(1),
+html[data-theme="dark"] .ms-chart-loader-bar:nth-child(3),
+html[data-theme="dark"] .ms-chart-loader-bar:nth-child(5) {
+  background: #63a4db;
+}
+
+html[data-theme="dark"] .ms-chart-loader-bar:nth-child(2),
+html[data-theme="dark"] .ms-chart-loader-bar:nth-child(4) {
+  background: #86bde8;
+}
+
+html[data-theme="dark"] .ms-chart-loader-label {
+  color: #bdd1dc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-chart-loader-bar {
+    animation: none !important;
+    transform: scaleY(0.75);
+    opacity: 0.85;
+  }
+  .ms-chart-reveal,
+  .ms-kpi-reveal {
+    animation: none !important;
+  }
+}
+
+/* --- 2026 spring hover pop-out for HTML/CSS bar charts (matching donut & Chart.js bar hover) --- */
+.plan-stack-bar {
+  overflow: visible !important;
+}
+.plan-stack-bar .plan-stack-seg {
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease, filter 180ms ease;
+}
+.plan-stack-bar:hover .plan-stack-seg {
+  opacity: 0.45;
+}
+.plan-stack-bar:hover .plan-stack-seg:hover {
+  opacity: 1;
+  transform: scaleY(1.28);
+  z-index: 2;
+  position: relative;
+  border-radius: 4px;
+  filter: drop-shadow(0 3px 8px rgba(15, 42, 68, 0.24));
+}
+
+.plan-hbar-list .plan-hbar-row,
+.plan-hbar-list .plan-fbar-row {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 3px 4px;
+  margin: -3px -4px;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease, background-color 160ms ease;
+}
+.plan-hbar-list:hover .plan-hbar-row,
+.plan-hbar-list:hover .plan-fbar-row {
+  opacity: 0.48;
+}
+.plan-hbar-list:hover .plan-hbar-row:hover,
+.plan-hbar-list:hover .plan-fbar-row:hover {
+  opacity: 1;
+  transform: scale(1.02);
+  background: rgba(15, 42, 68, 0.04);
+}
+
+.ia-hbars .ia-hbar-row,
+.area-ranking li {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease;
+}
+.ia-hbars:hover .ia-hbar-row,
+.area-ranking:hover li {
+  opacity: 0.5;
+}
+.ia-hbars:hover .ia-hbar-row:hover,
+.area-ranking:hover li:hover {
+  opacity: 1;
+  transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-stack-bar .plan-stack-seg,
+  .plan-hbar-list .plan-hbar-row,
+  .plan-hbar-list .plan-fbar-row,
+  .ia-hbars .ia-hbar-row,
+  .area-ranking li {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* --- 2026 MedShield Sequential Navy Redesign for Monthly Sales Calendar Heatmap --- */
+#overviewCalendarCard .overview-heatmap {
+  border-collapse: separate !important;
+  border-spacing: 5px 5px !important;
+  width: 100%;
+}
+
+#overviewCalendarCard .overview-heatmap thead th {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #526477 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 6px !important;
+  text-align: center !important;
+}
+
+#overviewCalendarCard .overview-heatmap thead th:first-child,
+#overviewCalendarCard .overview-heatmap tbody th {
+  text-align: left !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #0f2a44 !important;
+  white-space: nowrap;
+  padding-right: 10px !important;
+}
+
+#overviewCalendarCard .overview-heatmap tbody td {
+  padding: 0 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell {
+  height: 32px !important;
+  min-height: 32px !important;
+  width: 100% !important;
+  min-width: 54px !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  padding: 0 4px !important;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease, filter 160ms ease !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="low"] {
+  background: #EFA5A1 !important;
+  color: #4a1514 !important;
+  border-color: #e4918c !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="mid"] {
+  background: #F6D86E !important;
+  color: #4a3504 !important;
+  border-color: #e9c754 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="high"] {
+  background: #5FBC95 !important;
+  color: #0b3322 !important;
+  border-color: #4aa881 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="zero"] {
+  background: #ffffff !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="negative"] {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="missing"] {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-kind="outside"] {
+  background: repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 4px, #e9eff6 4px, #e9eff6 8px) !important;
+  border-color: #e2e8f0 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-peak="true"] {
+  box-shadow: 0 0 0 2px #0f2a44 !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-peak="true"]::after {
+  content: none !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell:not([data-kind="outside"]):not([data-kind="missing"]):hover {
+  transform: scale(1.08) !important;
+  z-index: 4 !important;
+  box-shadow: 0 6px 16px rgba(15, 42, 68, 0.24) !important;
+}
+
+.medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell[data-peak="true"]:hover {
+  box-shadow: 0 0 0 2px #0f2a44, 0 6px 16px rgba(15, 42, 68, 0.28) !important;
+}
+
+#overviewCalendarCard .overview-calendar-key i[data-kind="low"] {
+  background: #EFA5A1 !important;
+  border: 1px solid #e4918c !important;
+}
+#overviewCalendarCard .overview-calendar-key i[data-kind="mid"] {
+  background: #F6D86E !important;
+  border: 1px solid #e9c754 !important;
+}
+#overviewCalendarCard .overview-calendar-key i[data-kind="high"] {
+  background: #5FBC95 !important;
+  border: 1px solid #4aa881 !important;
+}
+
+#overviewCalendarCard #overviewCalendarValue {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #d5dee9;
+  color: #0f2a44 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"] #overviewCalendarCard .overview-heatmap tbody th,
+html[data-theme="dark"] #overviewCalendarCard #overviewCalendarValue {
+  color: #edf6fb !important;
+}
+html[data-theme="dark"] #overviewCalendarCard #overviewCalendarValue {
+  background: #14283b;
+  border-color: #223848;
+}
+
+@media (max-width: 720px) {
+  .medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell {
+    height: 28px !important;
+    min-height: 28px !important;
+    min-width: 44px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medshield-root .content #page-overview #overviewSalesCalendar button.overview-heatmap-cell {
+    transition: none !important;
+    transform: none !important;
+  }
+}

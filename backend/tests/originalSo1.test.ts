@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {deflateSync} from 'node:zlib'
 import {decodeSo1Rows,readSo1Diagnostics,so1Hash,so1View,validateSo1Package,so1Contributions,so1Table} from '../src/so1Diagnostics'
 import {ORIGINAL_SO1_SHA256 as hash} from '../src/originalSo1Binding'
-import {ITEMIZED_PREVIEW_BINDING as binding} from '../src/itemizedPreviewBinding'
+import {ITEMIZED_PREVIEW_BINDING as binding,ITEMIZED_CLASSIFICATION_BINDING as classificationPin} from '../src/itemizedPreviewBinding'
 import {SALES_APPROVAL} from '../src/salesApproval'
 import {originalStlCanonical} from '../src/originalStl'
 import {withFinancialScope} from '../src/financialScope'
@@ -19,11 +19,12 @@ const rows=[{record_key:'!manifest',payload_json:JSON.stringify({package_sha256:
   ...series.map((s:any)=>({record_key:s.area,payload_json:JSON.stringify(s)}))].map(row=>({...row,payload_sha256:so1Hash(row.payload_json)}))
 const controls=source.queries.monthly_control.rows.map((row:any)=>({normalized_area:row.normalized_area,period:row.month.slice(0,7),records:row.records,eligible_records:row.eligible_records,adjusted_records:'0',revenue:row.revenue}))
 const financialRows=JSON.parse(readFileSync('../outputs/so1_financial_scope_20261027/financial-source.json','utf8'))
-function fixture(changes:{version?:string;rows?:any[];controls?:any[];invalid?:string}={}){
+function fixture(changes:{version?:string;rows?:any[];controls?:any[];invalid?:string;classificationHash?:string}={}){
   const calls:string[]=[]
   const execute=async(sql:string)=>{
     calls.push(sql)
     if(sql.startsWith('DESCRIBE HISTORY'))return {rows:[{version:sql.includes('so1_')?(changes.version??'0'):'0'}],columns:[]}
+    if(sql.includes('AS row_hash_sum'))return {rows:[{records:String(binding.expectedRecords),unique_records:String(binding.expectedRecords),row_hash_sum:changes.classificationHash??classificationPin.rowHashSum}],columns:[]}
     if(sql.includes('payload_b64'))return {rows:[{dataset_id:binding.datasetId,record_id:'gold_receipt',payload_sha256:binding.receiptSha256,payload_b64:deflateSync(Buffer.from(originalStlCanonical(binding.expectedGoldReceipt))).toString('base64')}],columns:[]}
     if(sql.includes('AS invalid_rows'))return {rows:[{records:String(binding.expectedRecords),unique_records:String(binding.expectedRecords),dataset_count:'1',dataset_id:binding.datasetId,policy_count:'1',policy_version:binding.policy,keys_sha256:binding.keysSha256,eligible_records:String(binding.expectedEligibleRecords),eligible_net:binding.expectedNet,invalid_rows:changes.invalid??'0'}],columns:[]}
     if(sql.includes('SELECT record_key,'))return {rows:changes.rows??rows,columns:[]}
@@ -88,6 +89,35 @@ test('changed candidate/version/source population and unavailable warehouse fail
     await assert.rejects(readSo1Diagnostics({}, {DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'},fixture(input).execute))
   }
   await assert.rejects(readSo1Diagnostics({}, {DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'},async()=>{throw Error('warehouse offline')}))
+})
+test('classified current source serves the sealed SO1 package while retaining binding and reconciliation checks',async(t)=>{
+  const saved=process.env
+  process.env={...saved,DATABRICKS_ITEMIZED_SOURCE:'gold',DATABRICKS_ITEMIZED_CLASSIFICATION:classificationPin.id}
+  t.after(()=>{process.env=saved})
+  const env={DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}
+  const f=fixture()
+  const data=await readSo1Diagnostics({area:'COMPANY',year:'all'},env,f.execute)
+  assert.equal(data.release.itemized_classification?.id,classificationPin.id)
+  assert.equal(data.source.source_reconciled,true)
+  assert.equal(data.source.financial.source_reconciled,true)
+  assert.equal(data.checksum,hash)
+  assert.deepEqual(data.months.map(row=>row.revenue),payload.series[0].months.map((row:any)=>row.revenue))
+  assert.equal(payload.release.itemized_classification,undefined)
+  assert.ok(f.calls.some(sql=>sql.includes('AS row_hash_sum')&&sql.includes(classificationPin.goldTable.split('.').join('`.`'))))
+  assert.ok(f.calls.some(sql=>sql.startsWith('SELECT normalized_area,')&&sql.includes(binding.itemizedTable.split('.').join('`.`'))))
+  for(const change of [{id:'unknown'},{gold_table:'workspace.other.fact'},{serving_table:'workspace.other.fact'},{delta_version:1}]){
+    const release=structuredClone(data.release)
+    Object.assign(release.itemized_classification!,change)
+    assert.throws(()=>validateSo1Package(payload,release),/checked classification binding/)
+  }
+  const changed=structuredClone(data.release)
+  changed.dataset_id='0'.repeat(64)
+  assert.throws(()=>validateSo1Package(payload,changed),/identity differs/)
+  await assert.rejects(readSo1Diagnostics({},env,fixture({classificationHash:'0'}).execute),/classification snapshot differs/)
+  const alteredControls=structuredClone(controls);alteredControls[0].revenue='1'
+  await assert.rejects(readSo1Diagnostics({},env,fixture({controls:alteredControls}).execute),/source revenue differs/)
+  const alteredRows=structuredClone(rows);alteredRows[1].payload_json+=' '
+  await assert.rejects(readSo1Diagnostics({},env,fixture({rows:alteredRows}).execute),/persisted checksum mismatch/)
 })
 test('actual SO1 route enforces auth, safe failure and fixed-scope validation',async()=>{
   const source=ts.createSourceFile('server.ts',readFileSync('src/server.ts','utf8'),ts.ScriptTarget.Latest,true)
