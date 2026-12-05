@@ -1,0 +1,618 @@
+[
+  [
+    "Overview / Executive Summary",
+    "Performance (ovmChart)",
+    "Manager: how much was recorded and what deserves review?",
+    "Hover-centric chart; total, peak and comparison required mental assembly.",
+    "Implemented: total + peak + matched closed-period answer; visible dates, units, missing count and limits."
+  ],
+  [
+    "Overview / Executive Summary",
+    "Highest-period ranking",
+    "Manager: which periods had the largest selected amounts?",
+    "A ranking is useful but is not growth or a stock signal.",
+    "Retained beside the trend; selected measure/period drives ranking. Exact values remain available."
+  ],
+  [
+    "Overview / Business Answers",
+    "Seven decision cards and their microvisuals",
+    "Manager: what is the headline finding for each task?",
+    "Page-level cards do not explain every underlying chart.",
+    "Retained as a navigation summary. New chart-level answers complement them; original evidence and scopes remain."
+  ],
+  [
+    "Overview / Sales Patterns & Calendar",
+    "Monthly average bars",
+    "Which calendar months have highest average recorded sales?",
+    "Interpretation depends on samples, units and eligible periods; details were easy to miss.",
+    "Retained; added chart-level question, numeric finding, visible caveat and exact values. No changes to denominators."
+  ],
+  [
+    "Overview / Sales Patterns & Calendar",
+    "Yearly coverage bars",
+    "How many elapsed months have a recorded total?",
+    "Interpretation depends on samples, units and eligible periods; details were easy to miss.",
+    "Retained; added chart-level question, numeric finding, visible caveat and exact values. No changes to denominators."
+  ],
+  [
+    "Overview / Sales Patterns & Calendar",
+    "Gross margin line",
+    "How has supported gross margin varied?",
+    "Interpretation depends on samples, units and eligible periods; details were easy to miss.",
+    "Retained; added chart-level question, numeric finding, visible caveat and exact values. No changes to denominators."
+  ],
+  [
+    "Overview / Sales Patterns & Calendar",
+    "Monthly sales calendar",
+    "Manager: when were high, zero or missing sales recorded?",
+    "Colour bands can be mistaken for targets.",
+    "Retained existing highest-month answer, exact focus values and explicit zero/negative/missing/outside statuses. Bands remain amounts, not targets."
+  ],
+  [
+    "Overview / supporting analyses",
+    "Supporting observed trend",
+    "What recorded history is available?",
+    "Overlaps detailed pages if promoted to another default chart.",
+    "Kept on demand; added series readings and scope/limits. Preview does not approve forecasts or purchases."
+  ],
+  [
+    "Overview / supporting analyses",
+    "Adjacent-month changes",
+    "Where did recorded closed-month sales move most?",
+    "Overlaps detailed pages if promoted to another default chart.",
+    "Kept on demand; added series readings and scope/limits. Preview does not approve forecasts or purchases."
+  ],
+  [
+    "Overview / supporting analyses",
+    "Candidate forecast preview",
+    "What dated estimate is available?",
+    "Overlaps detailed pages if promoted to another default chart.",
+    "Kept on demand; added series readings and scope/limits. Preview does not approve forecasts or purchases."
+  ],
+  [
+    "Overview / supporting analyses",
+    "Planning coverage chart",
+    "How much history is present for review?",
+    "Overlaps detailed pages if promoted to another default chart.",
+    "Kept on demand; added series readings and scope/limits. Preview does not approve forecasts or purchases."
+  ],
+  [
+    "Overview / Planning Brief",
+    "Stock, readiness and forecast status summaries",
+    "Planner: what evidence is available for the briefing?",
+    "Combines independent scopes; a complete-looking brief is not operational readiness.",
+    "Retained source-specific status, assumptions and missing-input gates; no synthetic operational data introduced."
+  ],
+  [
+    "Sales Analysis / Sales trend",
+    "Shared performance (salesMonthlyChart)",
+    "Sales manager: how much did sales or gross profit change?",
+    "A chart and a separate summary could be read as the same measure.",
+    "Implemented measure-responsive totals/peaks and matching-period comparisons; existing comparison remains explicitly net sales."
+  ],
+  [
+    "Sales Analysis / Sales trend",
+    "Monthly sales movement bars",
+    "Sales manager: where are the largest changes?",
+    "Signed change needs a zero reference and eligible adjacency.",
+    "Retained signed bars and added data-derived extrema, units, scope and caveat; missing periods are not bridged."
+  ],
+  [
+    "Sales Analysis / Growth & margin",
+    "Matched sales-growth chart (growthChart)",
+    "Sales manager: how did comparable recorded sales change?",
+    "Percent growth can be confused with full-year totals.",
+    "Retained; added per-series finding and matched-period limitation."
+  ],
+  [
+    "Sales Analysis / Growth & margin",
+    "Margin trend (marginChart)",
+    "Finance: when did eligible margin weaken?",
+    "Rate can be mistaken for net profit or computed on all sales.",
+    "Retained; visible eligible-basis and operating-expense limits with values."
+  ],
+  [
+    "Sales Analysis / Growth & margin",
+    "Mix/rate margin contributions (mdChart)",
+    "Finance: which arithmetic components account for margin change?",
+    "Points, percent changes and causal explanations can be confused.",
+    "Retained signed contributions; chart question and percentage-point caveat. No business cause asserted."
+  ],
+  [
+    "Sales Analysis / Growth & margin",
+    "Nominal/inflation context plot",
+    "Finance: how do nominal and context-adjusted readings differ?",
+    "Context assumptions and external vintages govern interpretation.",
+    "Retained existing source-led explanation and independent context scope; no operational or causal use inferred."
+  ],
+  [
+    "Sales Analysis / Seasonality",
+    "Recorded vs fitted trend (stlTrendChart)",
+    "What long-term direction fits the eligible history?",
+    "Derived components can look like observations or future estimates.",
+    "Retained; added question, numerical reading, historical-fit limitation and exact values."
+  ],
+  [
+    "Sales Analysis / Seasonality",
+    "Seasonal component (stlSeasonalChart)",
+    "Which calendar effects appear in the historical fit?",
+    "Derived components can look like observations or future estimates.",
+    "Retained; added question, numerical reading, historical-fit limitation and exact values."
+  ],
+  [
+    "Sales Analysis / Seasonality",
+    "Residual component (stlResidualChart)",
+    "Which deviations remain after fitting?",
+    "Derived components can look like observations or future estimates.",
+    "Retained; added question, numerical reading, historical-fit limitation and exact values."
+  ],
+  [
+    "Sales Analysis / Investigate changes",
+    "Buyer/area/product/month contribution bars",
+    "Manager: which contributions reconcile to the matched sales change?",
+    "Many breakdowns can feel redundant; contributions do not establish cause.",
+    "Retained one tab-controlled contribution view, existing drilldown and exact evidence. Distinct dimensions support investigation."
+  ],
+  [
+    "Sales Analysis / Investigate changes",
+    "Volume/price/new/lost decomposition (dcChart)",
+    "Finance: what arithmetic contributions reconcile the change?",
+    "Source units and identity gates limit price/volume interpretation.",
+    "Retained; visible question and noncausal limit. Existing source-specific eligibility remains authoritative."
+  ],
+  [
+    "Sales Analysis / Investigate changes",
+    "Business-category driver bars",
+    "Manager: which categories account for the matched change?",
+    "Shares and amounts must use the matched category population.",
+    "Retained distinct category breakdown and its source period; no recalculation."
+  ],
+  [
+    "Sales Analysis / Investigate changes",
+    "Unusual-order inspector",
+    "Manager: which orders coincide with unusual months?",
+    "Subtitle claimed to explain what caused each spike.",
+    "Implemented evidence-focused wording; retained receipt threshold, observations and review boundary."
+  ],
+  [
+    "Product Sales / Sales summary",
+    "Product ranking (productBarChart)",
+    "Sales manager: which displayed labels lead in recorded sales?",
+    "Names can be crowded and visual rank is not a stock order.",
+    "Kept horizontal bars; added numeric extrema, visible label/unit limits and keyboard values. Signed source values remain."
+  ],
+  [
+    "Product Sales / Sales summary",
+    "ABC sales share / name-share comparison",
+    "Manager: how concentrated is sales relative to catalog size?",
+    "Two denominators can be mistaken for one.",
+    "Retained because sales share and name share answer distinct questions. Added question, per-series figures and denominator limit."
+  ],
+  [
+    "Product Sales / concentration detail",
+    "ABC positive-sales donut",
+    "Manager: how is positive contribution split among classes?",
+    "A donut requires a reconciled positive whole; it does not include signed adjustments.",
+    "Retained only when the existing basis is valid; exact figures and zero groups remain. Added chart readout."
+  ],
+  [
+    "Product Sales / Sales summary",
+    "Business-category composition bars",
+    "Manager: how do medical and non-medical categories differ?",
+    "Financial categories do not establish clinical units or approved SKU identity.",
+    "Retained existing compatible composition and source-controlled scope; category approval remains separate."
+  ],
+  [
+    "Product Sales / ingredient detail",
+    "Ingredient ranking (aiChart)",
+    "Commercial team: which mapped ingredients contribute most?",
+    "Derived mappings and excluded labels limit the ranking.",
+    "Retained on demand; numeric reading and mapping/unit limitations visible."
+  ],
+  [
+    "Product Sales / Find a product",
+    "Catalog activity coverage bars",
+    "Data steward: how much of the selected catalog has sales evidence?",
+    "Catalog counts can be confused with on-hand stock.",
+    "Retained counts and activity status with existing coverage distinction; record table stays primary."
+  ],
+  [
+    "Product Sales / Find a product",
+    "Area product ranking (caAreaChart)",
+    "Sales manager: which labels lead within this area?",
+    "Top-N values do not represent the complete catalog or company total.",
+    "Retained; per-chart answer uses displayed values and scope. Full table/export remain separate."
+  ],
+  [
+    "Product Sales / Planning studies",
+    "Catalog vs 24-month sales-share strips",
+    "Which review flags cover many names but little sales?",
+    "Classifier probability, occurrence and quantity can be conflated.",
+    "Retained existing data-bound findings, top lists, methods and full tables. Occurrence is not quantity; mean_6 peso forecast retains research limits."
+  ],
+  [
+    "Product Sales / Planning studies",
+    "Family sale-chance ranking",
+    "Which families had recent sales more consistently?",
+    "Classifier probability, occurrence and quantity can be conflated.",
+    "Retained existing data-bound findings, top lists, methods and full tables. Occurrence is not quantity; mean_6 peso forecast retains research limits."
+  ],
+  [
+    "Product Sales / Planning studies",
+    "Ingredient forecast ranges",
+    "What peso ranges exist for eligible steady ingredients?",
+    "Classifier probability, occurrence and quantity can be conflated.",
+    "Retained existing data-bound findings, top lists, methods and full tables. Occurrence is not quantity; mean_6 peso forecast retains research limits."
+  ],
+  [
+    "Product Sales / supporting studies",
+    "Ingredient segment composition (segChart)",
+    "Planner: how do historical planning readings split sales?",
+    "Derived segment names can imply operational recommendations.",
+    "Retained on demand; added chart question, exact values and non-procurement limit."
+  ],
+  [
+    "Sales by Area / Sales summary",
+    "Mapped region sales bars (sectorRevenueChart)",
+    "Sales manager: which mapped regions contribute most?",
+    "Unassigned areas are excluded, and estimates are a separate stratum.",
+    "Retained with new chart reading and explicit mapped-area scope; original evidence series remain labeled."
+  ],
+  [
+    "Sales by Area / Sales summary",
+    "Buyer-group sales bars (sectorBuyerChart)",
+    "Manager: which buyer groups contribute most?",
+    "Buyer group is not delivery geography or a verified stable account.",
+    "Retained as distinct from regions; added question and source-label caveat."
+  ],
+  [
+    "Sales by Area / Sales summary",
+    "Regional concentration (sectorParetoChart)",
+    "Manager: how concentrated are mapped regional sales?",
+    "Rank and cumulative share use different units and a mapped-only denominator.",
+    "Retained; per-series units, exact values and concentration caveat. Not a second regional total."
+  ],
+  [
+    "Sales by Area / Sales summary",
+    "Province/year share (acChart)",
+    "Manager: how has mapped province composition changed?",
+    "A share change is not absolute sales growth.",
+    "Retained; added chart reading and mapping/period caveats."
+  ],
+  [
+    "Sales by Area / Sales history",
+    "Regional history (regionalChart)",
+    "Area manager: how do selected-region and prior-year sales compare?",
+    "Unequal regional coverage can distort comparison.",
+    "Retained line and gaps; new question/reading preserves common-period limitation."
+  ],
+  [
+    "Sales by Area / Sales history",
+    "Regional fitted components (regionalStlChart)",
+    "Analyst: what historical pattern fits the region?",
+    "Derived trend/seasonal/residual values may look observed.",
+    "Retained on demand with historical-fit question, units and limits."
+  ],
+  [
+    "Sales by Area / Territory baseline",
+    "Delivery-area comparison (deliveryAreaChart)",
+    "Area manager: how do confirmed areas compare on common months?",
+    "Lifetime totals are not comparable when coverage differs.",
+    "Retained matched-period logic, gaps and exact table; added chart-level answer."
+  ],
+  [
+    "Sales Forecasts / Outlook",
+    "Quarterly outlook and range (qrChart)",
+    "Planner: what candidate quarterly sales range is supported?",
+    "Range and point can be mistaken for an approved stock target.",
+    "Retained shared scale and cutoff; added supplied-range reading and candidate/validation boundary."
+  ],
+  [
+    "Sales Forecasts / Outlook",
+    "Recorded routine/large-order mix (fgChart)",
+    "Planner: how much history comes from routine versus large orders?",
+    "Mix is descriptive; it does not determine future order timing.",
+    "Retained actual series, dated scope and range/source guards; added chart readout."
+  ],
+  [
+    "Sales Forecasts / Outlook",
+    "Monthly sales and estimates (forecastChart)",
+    "Planner: which dates have recorded values or candidate estimates?",
+    "Estimates and historical actuals can be conflated across origins/leads.",
+    "Retained labeled series, gaps and cutoff; added question, units, reading and publication limits."
+  ],
+  [
+    "Sales Forecasts / Outlook",
+    "Receipt/workload outlook",
+    "Distribution manager: what workload scenario is supported?",
+    "Receipts are not customer demand or stock units.",
+    "Retained dated workload/status output and independent scenario scope; no conversion to medicine units."
+  ],
+  [
+    "Sales Forecasts / Past accuracy",
+    "Predicted vs actual (forecastAccuracyChart)",
+    "Where did past predictions differ from scored observations?",
+    "Historical error does not guarantee accuracy on future months.",
+    "Retained scored dates/counts and source methods; Chart.js views add visible readings and exact values; native matrix retains existing answer."
+  ],
+  [
+    "Sales Forecasts / Past accuracy",
+    "Forecast miss breakdown (forecastGapDriversChart)",
+    "Which components account for scored historical misses?",
+    "Historical error does not guarantee accuracy on future months.",
+    "Retained scored dates/counts and source methods; Chart.js views add visible readings and exact values; native matrix retains existing answer."
+  ],
+  [
+    "Sales Forecasts / Past accuracy",
+    "Miss matrix / absolute error bars",
+    "Which historical miss magnitudes dominate?",
+    "Historical error does not guarantee accuracy on future months.",
+    "Retained scored dates/counts and source methods; Chart.js views add visible readings and exact values; native matrix retains existing answer."
+  ],
+  [
+    "Sales Forecasts / Past accuracy",
+    "Historical method errors (hmChart)",
+    "Analyst: which method had lower error on the same tests?",
+    "Different tests or leads cannot support a fair winner claim.",
+    "Retained ranking and original verdict; new question and comparable-test caveat."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Current-source research (currentResearchChart)",
+    "How did candidate and recorded sales differ in scored history?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Rolling-source research",
+    "How stable were retrospective readings over successive origins?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "SARIMA vs mean_6 (sarimaChart)",
+    "Did the challenger improve held-out routine-sales errors?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Seasonal naive vs mean_6 (seasonalChart)",
+    "Did last-year same-month beat the reference on matched tests?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Tournament comparison",
+    "Which registered challenger won under the frozen rule?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Research outcomes (outcomesChart)",
+    "What evidence and original verdict exist for this method?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Reviewed ampoule pilot (unitResearchChart)",
+    "How did the baseline compare within the reviewed ampoule pilot?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Month-end estimates (meChart)",
+    "How did partial-month estimates compare with recorded totals?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Sales Forecasts / Research",
+    "Month-end error comparison (meComparison)",
+    "Which method had smaller error on each stated test window?",
+    "Retrospective research can look like an activated forecast.",
+    "Retained behind the research task with original verdicts. New Chart.js readings preserve units, tests, candidate status and mean_6 reference."
+  ],
+  [
+    "Inventory Planning / Stock review",
+    "Category share cards + composition",
+    "Planner: which categories depend most on large orders?",
+    "Small rings were hard to compare; strip minimum widths distorted shares.",
+    "Implemented common 0-100% labeled bars, exact proportions, dynamic filtered answer and explicit denominator/period limits."
+  ],
+  [
+    "Inventory Planning / Stock review",
+    "Large-order product cards + buyer strip",
+    "Manager: which listed labels carry the largest large-order value?",
+    "Ring percentage and peso value had different denominators without a clear answer.",
+    "Implemented share bars, filtered leading-value answer, receipt threshold, supplied-list scope and own-product denominator."
+  ],
+  [
+    "Inventory Planning / Stock review",
+    "Past-coverage bars and target marks",
+    "Planner: would the assumed policy have covered past sales value?",
+    "Retrospective sales coverage is not verified current stock service.",
+    "Retained distinct target markers and existing data-driven explanation; assumptions, pesos and procurement boundary remain."
+  ],
+  [
+    "Inventory Planning / Stock review",
+    "Largest-family stock-value bars",
+    "Planner: which families dominate the estimated sales-value stock?",
+    "Sales-value pesos are not acquisition cost or packs on hand.",
+    "Retained ranked bars and source-specific explanation; supplier-time control and full family table remain."
+  ],
+  [
+    "Inventory Planning / Medicine watchlist",
+    "Rule comparison and label ranking",
+    "Planner: which labels merit review in the historical replay?",
+    "Review priority can be mistaken for current shortage urgency.",
+    "Retained search, replay scope, test results and missing operating-input limit; no buying instructions added."
+  ],
+  [
+    "Seasonal & Health / Preparedness",
+    "Province burden bars",
+    "Planner: where is estimated disease burden highest?",
+    "Title and rate/count toggle did not clearly state modeled burden or scope.",
+    "Implemented specific question and mode-responsive answer with month, count/rate units and demand limitation."
+  ],
+  [
+    "Seasonal & Health / Preparedness",
+    "Evidence-track status rows",
+    "Data steward: which signals agree across evidence tracks?",
+    "Track jargon can obscure the readiness decision.",
+    "Implemented a plain question; retained independent consistency and sales-link statuses."
+  ],
+  [
+    "Seasonal & Health / Preparedness",
+    "Disease/weather calendar heatmap",
+    "Planner: which months have elevated historical indices?",
+    "Hardcoded takeaway did not derive from the displayed disease indices.",
+    "Implemented dynamic >=1.2x month summary, available-index count and independent weather-count caveat; no forecast inputs changed."
+  ],
+  [
+    "Seasonal & Health / Preparedness",
+    "Territory medicine-need playbook",
+    "Planner: what modeled territory needs exist under the assumptions?",
+    "Territory need may look like company sales or a purchase order.",
+    "Retained model ranges and explicit territory/literature scope. Company demand and operational units remain unapproved."
+  ],
+  [
+    "Seasonal & Health / Preparedness",
+    "Surge calendar and buffer options",
+    "Planner: how do selected planning assumptions affect buffer scenarios?",
+    "A planning buffer is not an approved procurement quantity.",
+    "Retained historical index/scenario distinction and input-controlled outputs; operating-input gates unchanged."
+  ],
+  [
+    "Seasonal & Health / Regional health market",
+    "Regional/province health maps and rankings",
+    "Manager: where do the supplied health-market indicators differ?",
+    "Different indicator years/units do not establish addressable sales.",
+    "Retained provider/date labels, rankings and existing computed readings; no causal market-size or medicine-demand claim."
+  ],
+  [
+    "Seasonal & Health / Disease & weather signals",
+    "Rainfall indicator (ewRainChart)",
+    "When is the selected provider indicator highest?",
+    "Independent units and provider coverage can be conflated.",
+    "Retained separate scales and sources; added per-series values, chart question, proxy/history limitation and exact values."
+  ],
+  [
+    "Seasonal & Health / Disease & weather signals",
+    "Dengue rate (ewChart)",
+    "When are reported dengue rates highest?",
+    "Independent units and provider coverage can be conflated.",
+    "Retained separate scales and sources; added per-series values, chart question, proxy/history limitation and exact values."
+  ],
+  [
+    "Seasonal & Health / Disease & weather signals",
+    "Leptospirosis rate (ewLeptoChart)",
+    "When are reported leptospirosis rates highest?",
+    "Independent units and provider coverage can be conflated.",
+    "Retained separate scales and sources; added per-series values, chart question, proxy/history limitation and exact values."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "Historical Quezon sales",
+    "What sales observations overlap this fixed pilot?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "Historical dengue cases",
+    "When did surveillance report the highest case counts?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "PAGASA Tayabas rainfall",
+    "What monthly rainfall did this station record?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "PAGASA Alabat rainfall",
+    "What monthly rainfall did this separate station record?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "NASA POWER rainfall proxy",
+    "What monthly proxy values are available?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Seasonal / historical pilot",
+    "Disease/medicine history (dsChart)",
+    "What paired historical observations are available?",
+    "Same-month alignment does not establish cause, geographic identity or a forecast feature.",
+    "Retained independent units and fixed pilot controls; Chart.js readings add values and history/proxy limits; nulls stay unavailable."
+  ],
+  [
+    "Data Sources",
+    "Coverage, reconciliation and publication status rows",
+    "Data steward: is this source technically usable and approved?",
+    "A technical pass can be mistaken for business acceptance.",
+    "Kept distinct status rows and provenance primary. No decorative chart added; approval gates unchanged."
+  ],
+  [
+    "Sales Records / Transactions",
+    "Filtered ledger, matching count and signed reconciliation",
+    "Sales/finance: which records support the selected totals?",
+    "A summary chart would duplicate the record-inspection task.",
+    "Kept ledger primary, with exact signed amounts and existing export. Physical returns remain unverified."
+  ],
+  [
+    "Sales Records / Quality & Summary",
+    "Coverage and evidence status tables",
+    "Data steward: what is missing or requires review?",
+    "Missing fields can look like zeros; coverage is not complete reporting.",
+    "Retained status/coverage views; source loss remains explicit."
+  ],
+  [
+    "Weather Data Checks",
+    "Provider coverage and observation tables",
+    "Data steward: what evidence is present and join-ready?",
+    "Join-ready records are not completed sales matches or current alerts.",
+    "Retained provider/date/status tables as primary output; no redundant chart added."
+  ],
+  [
+    "Settings / Preferences, Account, System; Audit Logs",
+    "Controls, system status and audit ledger",
+    "Administrator: are settings and events traceable?",
+    "No analytical chart question exists on these utility pages.",
+    "Reviewed in navigation sweep; retained controls/status/ledger. No decorative visualization added."
+  ],
+  [
+    "Product Sales / concentration detail",
+    "Cumulative positive-sales Pareto; ABC label counts",
+    "How many source labels account for most of the selected sales?",
+    "Counts, cumulative share and reference thresholds have different units.",
+    "Retained on demand with specific questions and readings. 80/95% are ABC references, not operational service targets."
+  ],
+  [
+    "Hidden / replaced reference views",
+    "Product bubble, quantity trend; replaced overview/area charts",
+    "Does this add a distinct supported manager decision?",
+    "Legacy source contains dormant charts and demonstration markup not used by current consumers.",
+    "Kept already removed/hidden reference charts inactive. No demonstration data activated. Current rankings, coverage and source tables retain useful information."
+  ],
+  [
+    "Hidden external research",
+    "Signal context, coefficient and holdout charts",
+    "Analyst: what association was estimated under reviewed joins?",
+    "Coefficient size does not establish a disease/weather cause or approved forecast feature.",
+    "Kept existing research visibility and gates. If instantiated, chart readout states research/noncausal limits; not promoted to default."
+  ]
+]

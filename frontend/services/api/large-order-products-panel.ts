@@ -1,4 +1,5 @@
 import {getJson} from './api-client'
+import { businessShareBar } from './business-share-bar'
 import {monthLabel} from './panel-kit'
 
 /** Inventory Planning → Stock review: Style B Radial Ring Gauge cards color-coded in MedShield's native palette. */
@@ -27,17 +28,7 @@ function buyerMeta(label: string): { key: string; label: string; color: string; 
 }
 
 function ringSvg(pctVal: number | null, color: string): string {
-  const clamped = pctVal === null ? 0 : Math.max(0, Math.min(100, pctVal))
-  const r = 18
-  const circ = 2 * Math.PI * r
-  const offset = circ * (1 - clamped / 100)
-  const label = pctVal === null ? '–' : `${Math.round(clamped)}%`
-  return `<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
-    <circle cx="23" cy="23" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="5" />
-    <circle cx="23" cy="23" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"
-      stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 23 23)" />
-    <text x="23" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${label}</text>
-  </svg>`
+  return businessShareBar(pctVal,color)
 }
 
 const STYLE = `
@@ -102,7 +93,8 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
           <option value="orders">Sort: Most orders</option>
         </select>
       </div>
-      <div id="loBoard" class="lo-grid" aria-label="Large-order products with radial gauges"></div>
+      <section id="loAnswer" class="chart-business-answer" data-summary-keep><h4>Which listed products have the most large-order sales value?</h4><p class="cba-finding"></p><p class="cba-scope"></p><p class="cba-limit">Recorded orders of ₱500,000 or more; source product labels are not verified SKU units. Confirm current stock, supplier lead times and expiry before a procurement decision.</p></section>
+      <div id="loBoard" class="lo-grid" aria-label="Large-order products with labeled share bars"></div>
       <div id="loActions" class="lo-actions"></div>
       <div id="loInspector" class="lo-inspector" hidden></div>
     </div>
@@ -147,7 +139,7 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
           const share = (g.totalPhp / totalShownPhp) * 100
           const dimmed = activeBuyer !== 'ALL' && activeBuyer !== g.key
           return `<button type="button" class="lo-mix-seg" data-lo-buyer="${esc(g.key)}" title="${esc(g.label)}: ${m(g.totalPhp)} (${share.toFixed(0)}%)"
-            style="width:${Math.max(5, share).toFixed(2)}%;background:${g.color};opacity:${dimmed ? '0.35' : '1'}">
+            style="width:${share.toFixed(2)}%;background:${g.color};opacity:${dimmed ? '0.35' : '1'}">
             ${share >= 14 ? `${esc(g.label)} ${Math.round(share)}%` : ''}
           </button>`
         })
@@ -188,6 +180,9 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
               : b.large_order_php - a.large_order_php,
         )
       const visible = showAll ? filtered : filtered.slice(0, 6)
+      const largest = [...filtered].sort((a,b)=>b.large_order_php-a.large_order_php)[0]
+      q('loAnswer').querySelector('.cba-finding')!.textContent = largest ? `Business Answer · ${largest.product} leads this buyer filter with ${m(largest.large_order_php)} across ${largest.large_orders} large orders. Showing ${visible.length} of ${filtered.length} listed products.` : 'Business Answer · No listed products match this buyer filter.'
+      q('loAnswer').querySelector('.cba-scope')!.textContent = `${monthLabel(d.window.from)} – ${monthLabel(d.window.to)} · PHP. The composition strip covers the supplied product list, not all company sales. Each product bar uses that product’s own sales denominator.`
       if (!visible.some((p) => p.product === selectedProduct)) {
         selectedProduct = visible[0]?.product ?? ''
       }
@@ -210,7 +205,6 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
               </div>
               <div class="lo-b-ring">
                 ${ringSvg(p.share_of_product_sales_pct, bm.color)}
-                <span class="lo-b-ring-sub">large share</span>
               </div>
             </div>
             <div class="lo-b-foot">

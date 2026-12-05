@@ -1,0 +1,267 @@
+[
+  {
+    "file": "frontend\\services\\api\\active-ingredient-panel.ts",
+    "id": "aiChart",
+    "tag": "<canvas id=\"aiChart\" role=\"img\">"
+  },
+  {
+    "file": "frontend\\services\\api\\area-classification-panel.ts",
+    "id": "acChart",
+    "tag": "<canvas id=\"acChart\" role=\"img\" aria-label=\"Share of recorded net sales by delivery province and year\">"
+  },
+  {
+    "file": "frontend\\services\\api\\catalog-area-panel.ts",
+    "id": "caAreaChart",
+    "tag": "<canvas id=\"caAreaChart\" role=\"img\" aria-label=\"Top products in the selected area by sales\">"
+  },
+  {
+    "file": "frontend\\services\\api\\current-research-panel.ts",
+    "id": "currentResearchChart",
+    "tag": "<canvas id=\"currentResearchChart\" role=\"img\" aria-label=\"Current-source actual and candidate net sales in pesos\">"
+  },
+  {
+    "file": "frontend\\services\\api\\decomposition-panel.ts",
+    "id": "dcChart",
+    "tag": "<canvas id=\"dcChart\" role=\"img\" aria-label=\"Sales change by buyer type, split into volume, price, new and lost products\">"
+  },
+  {
+    "file": "frontend\\services\\api\\delivery-area-panel.ts",
+    "id": "deliveryAreaChart",
+    "tag": "<canvas id=\"deliveryAreaChart\" role=\"img\" aria-label=\"Recorded delivery area net sales in pesos. Gaps are unavailable.\">"
+  },
+  {
+    "file": "frontend\\services\\api\\descriptive-products-runtime.ts",
+    "id": "productAbcDonutChart",
+    "tag": "<canvas id=\"productAbcDonutChart\" aria-label=\"Share of positive sales by ABC group\" aria-describedby=\"productAbcShareScope productSalesGroupKey\">"
+  },
+  {
+    "file": "frontend\\services\\api\\descriptive-products-runtime.ts",
+    "id": "productAbcShareChart",
+    "tag": "<canvas id=\"productAbcShareChart\" aria-label=\"ABC positive-sales share compared with product-name share\" aria-describedby=\"productAbcShareScope productAbcShareValues\">"
+  },
+  {
+    "file": "frontend\\services\\api\\disease-sales-panel.ts",
+    "id": "dsChart",
+    "tag": "<canvas id=\"dsChart\" role=\"img\" aria-label=\"Monthly disease cases and matching product sales\">"
+  },
+  {
+    "file": "frontend\\services\\api\\early-warning-panel.ts",
+    "id": "ewRainChart",
+    "tag": "<canvas id=\"ewRainChart\" role=\"img\" aria-label=\"NASA POWER rainfall indicator, zero to one scale\">"
+  },
+  {
+    "file": "frontend\\services\\api\\early-warning-panel.ts",
+    "id": "ewChart",
+    "tag": "<canvas id=\"ewChart\" role=\"img\" aria-label=\"Dengue cases per 100,000 people\">"
+  },
+  {
+    "file": "frontend\\services\\api\\early-warning-panel.ts",
+    "id": "ewLeptoChart",
+    "tag": "<canvas id=\"ewLeptoChart\" role=\"img\" aria-label=\"Leptospirosis cases per 100,000 people on independent scale\">"
+  },
+  {
+    "file": "frontend\\services\\api\\external-regression-runtime.ts",
+    "id": "regPredictionChart",
+    "tag": "<canvas id=\"regPredictionChart\">"
+  },
+  {
+    "file": "frontend\\services\\api\\external-regression-runtime.ts",
+    "id": "regCoefficientChart",
+    "tag": "<canvas id=\"regCoefficientChart\">"
+  },
+  {
+    "file": "frontend\\services\\api\\forecast-glance-panel.ts",
+    "id": "fgChart",
+    "tag": "<canvas id=\"fgChart\" role=\"img\">"
+  },
+  {
+    "file": "frontend\\services\\api\\forecast-validation-runtime.ts",
+    "id": "forecastChart",
+    "tag": "<canvas id=\"forecastChart\" role=\"img\" aria-label=\"Recorded and estimated values by month\">"
+  },
+  {
+    "file": "frontend\\services\\api\\forecast-validation-runtime.ts",
+    "id": "forecastAccuracyChart",
+    "tag": "<canvas id=\"forecastAccuracyChart\" role=\"img\" aria-label=\"Predicted versus actual values in tested months\">"
+  },
+  {
+    "file": "frontend\\services\\api\\forecast-validation-runtime.ts",
+    "id": "forecastGapDriversChart",
+    "tag": "<canvas id=\"forecastGapDriversChart\" role=\"img\" aria-label=\"Stacked breakdown of monthly forecast misses\">"
+  },
+  {
+    "file": "frontend\\services\\api\\historical-model-panel.ts",
+    "id": "hmChart",
+    "tag": "<canvas id=\"hmChart\" role=\"img\" aria-label=\"Historical WAPE for nine methods; exact values in Details\">"
+  },
+  {
+    "file": "frontend\\services\\api\\ingredient-segment-panel.ts",
+    "id": "segChart",
+    "tag": "<canvas id=\"segChart\" role=\"img\" aria-label=\"Share of current medicine sales by planning reading\">"
+  },
+  {
+    "file": "frontend\\services\\api\\margin-drivers-panel.ts",
+    "id": "mdChart",
+    "tag": "<canvas id=\"mdChart\" role=\"img\" aria-label=\"Yearly change in margin: from buyer shifts and from margin changes within buyers\">"
+  },
+  {
+    "file": "frontend\\services\\api\\month-end-estimate-panel.ts",
+    "id": "meComparison",
+    "tag": "<canvas id=\"meComparison\" role=\"img\" aria-label=\"Day-20 and six-month average errors by test window\">"
+  },
+  {
+    "file": "frontend\\services\\api\\month-end-estimate-panel.ts",
+    "id": "meChart",
+    "tag": "<canvas id=\"meChart\" role=\"img\" aria-label=\"Recorded monthly sales, day-20 estimates and six-month averages\">"
+  },
+  {
+    "file": "frontend\\services\\api\\overview-analytics-runtime.ts",
+    "id": "' + (key === 'predictive' ? 'overviewForecastChart' : 'overview-' + key + '-chart') + '",
+    "tag": "<canvas id=\"' + (key === 'predictive' ? 'overviewForecastChart' : 'overview-' + key + '-chart') + '\" role=\"img\" aria-label=\"' + title + ' analytics chart; scope and interpretation below\">"
+  },
+  {
+    "file": "frontend\\services\\api\\overview-analytics-runtime.ts",
+    "id": "overviewMonthAverageChart",
+    "tag": "<canvas id=\"overviewMonthAverageChart\" role=\"img\" aria-label=\"Average observed net sales by calendar month; values and sample counts in the table below\">"
+  },
+  {
+    "file": "frontend\\services\\api\\overview-analytics-runtime.ts",
+    "id": "overviewCoverageChart",
+    "tag": "<canvas id=\"overviewCoverageChart\" role=\"img\" aria-label=\"Observed and unavailable months by year within the selected elapsed period; exact counts in the table below\">"
+  },
+  {
+    "file": "frontend\\services\\api\\overview-analytics-runtime.ts",
+    "id": "overviewMarginChart",
+    "tag": "<canvas id=\"overviewMarginChart\" role=\"img\" aria-label=\"Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below\">"
+  },
+  {
+    "file": "frontend\\services\\api\\performance-chart.ts",
+    "id": "ovmChart",
+    "tag": "<canvas id=\"ovmChart\" role=\"img\" aria-label=\"Monthly performance chart; exact values in the table below\">"
+  },
+  {
+    "file": "frontend\\services\\api\\quarterly-range-panel.ts",
+    "id": "qrChart",
+    "tag": "<canvas id=\"qrChart\" role=\"img\" aria-label=\"Recorded quarterly sales and the candidate planning range\">"
+  },
+  {
+    "file": "frontend\\services\\api\\regional-forecast-research.ts",
+    "id": "dynamic / anonymous",
+    "tag": "<canvas data-regional-php-chart aria-label=\"Recorded PHP sales and retrospective predictions; exact values in table\">"
+  },
+  {
+    "file": "frontend\\services\\api\\regional-sales-panel.ts",
+    "id": "regionalChart",
+    "tag": "<canvas id=\"regionalChart\" role=\"img\" aria-label=\"Selected region net sales and matching prior-year months in pesos\">"
+  },
+  {
+    "file": "frontend\\services\\api\\regional-sales-panel.ts",
+    "id": "regionalStlChart",
+    "tag": "<canvas id=\"regionalStlChart\" role=\"img\" aria-label=\"Retrospective regional trend seasonal and residual components in pesos\">"
+  },
+  {
+    "file": "frontend\\services\\api\\research-outcomes-panel.ts",
+    "id": "outcomesChart",
+    "tag": "<canvas id=\"outcomesChart\" role=\"img\" aria-label=\"Selected method historical comparison\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sales-diagnostics-runtime.ts",
+    "id": "salesMovementChart",
+    "tag": "<canvas id=\"salesMovementChart\" role=\"img\" aria-label=\"Net sales change between adjacent observed full calendar months\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sales-heatmap-runtime.ts",
+    "id": "quantityTrendChart",
+    "tag": "<canvas id=\"quantityTrendChart\" aria-label=\"Monthly units sold for the selected product\" role=\"img\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sales-sectors-runtime.ts",
+    "id": "sectorRevenueChart",
+    "tag": "<canvas id=\"sectorRevenueChart\" role=\"img\" aria-label=\"Regional net sales split between actual and gap-estimated evidence\" aria-describedby=\"areaRankChartNote areaRegionalValues\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sales-sectors-runtime.ts",
+    "id": "sectorBuyerChart",
+    "tag": "<canvas id=\"sectorBuyerChart\" role=\"img\" aria-label=\"Buyer type net sales split between actual and gap-estimated evidence\" aria-describedby=\"areaBuyerNote areaBuyerValues\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sales-sectors-runtime.ts",
+    "id": "sectorParetoChart",
+    "tag": "<canvas id=\"sectorParetoChart\" role=\"img\" aria-label=\"Regional-group revenue Pareto chart\" aria-describedby=\"areaParetoNote\">"
+  },
+  {
+    "file": "frontend\\services\\api\\sarima-comparison-panel.ts",
+    "id": "sarimaChart",
+    "tag": "<canvas id=\"sarimaChart\" role=\"img\" aria-label=\"Monthly actual routine sales, SARIMA and six-month mean predictions in pesos\">"
+  },
+  {
+    "file": "frontend\\services\\api\\seasonal-naive-panel.ts",
+    "id": "seasonalChart",
+    "tag": "<canvas id=\"seasonalChart\" role=\"img\" aria-label=\"Actual routine sales, seasonal naive and six-month mean predictions in pesos\">"
+  },
+  {
+    "file": "frontend\\services\\api\\so1-panel.ts",
+    "id": "so1MonthlyChart",
+    "tag": "<canvas id=\"so1MonthlyChart\" role=\"img\" aria-label=\"Recorded monthly net sales in pesos. Blank months are unavailable. Exact values in Details.\">"
+  },
+  {
+    "file": "frontend\\services\\api\\so1-panel.ts",
+    "id": "so1TrendChart",
+    "tag": "<canvas id=\"so1TrendChart\" role=\"img\" aria-label=\"Fitted historical trend and recorded monthly net sales in pesos.\">"
+  },
+  {
+    "file": "frontend\\services\\api\\so1-panel.ts",
+    "id": "so1DailyChart",
+    "tag": "<canvas id=\"so1DailyChart\" role=\"img\" aria-label=\"Same-month trends from monthly primary, daily assumed zero and hypothetical missed-sales stress\">"
+  },
+  {
+    "file": "frontend\\services\\api\\tournament-research.ts",
+    "id": "dynamic / anonymous",
+    "tag": "<canvas data-tournament-chart aria-label=\"Recorded PHP sales and retrospective predictions; exact values in table\">"
+  },
+  {
+    "file": "frontend\\services\\api\\unit-research-panel.ts",
+    "id": "unitResearchChart",
+    "tag": "<canvas id=\"unitResearchChart\" role=\"img\" aria-label=\"Recorded ampoules and historical baseline predictions on the same scored target months\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "overviewBaselineChart",
+    "tag": "<canvas id=\"overviewBaselineChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "revenueDetailChart",
+    "tag": "<canvas id=\"revenueDetailChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "growthChart",
+    "tag": "<canvas id=\"growthChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "marginChart",
+    "tag": "<canvas id=\"marginChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "productBarChart",
+    "tag": "<canvas id=\"productBarChart\" style=\"min-height:340px\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "abcChart",
+    "tag": "<canvas id=\"abcChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "productBubbleChart",
+    "tag": "<canvas id=\"productBubbleChart\">"
+  },
+  {
+    "file": "frontend/lib/medshieldReference.ts",
+    "id": "paretoCurveChart",
+    "tag": "<canvas id=\"paretoCurveChart\">"
+  }
+]

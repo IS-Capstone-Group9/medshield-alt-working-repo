@@ -1,0 +1,78 @@
+{
+  "codebase": {
+    "source_pdf_exact_copy": true,
+    "source_pdf_sha256": "b399d214b71107f728fde3354eee6496e55b244ae5095e11e1720d1c524bc2af",
+    "editable_script": "D:\\Medshield_Main\\docs\\DEFENSE_PRESENTATION_SCRIPT.md",
+    "main_slide_passages_verified": 19,
+    "panel_question_answers_verified": 7,
+    "index_link_verified": true,
+    "local_links_verified": 3
+  },
+  "powerpoint": {
+    "main_slide_notes_verified": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "panel_questions_in_backup_notes": 7,
+    "original_notes_and_sources_retained_on_slides": 24,
+    "total_slides": 24,
+    "only_changed_package_parts": [
+      "ppt/notesSlides/notesSlide1.xml",
+      "ppt/notesSlides/notesSlide2.xml",
+      "ppt/notesSlides/notesSlide3.xml",
+      "ppt/notesSlides/notesSlide4.xml",
+      "ppt/notesSlides/notesSlide5.xml",
+      "ppt/notesSlides/notesSlide6.xml",
+      "ppt/notesSlides/notesSlide7.xml",
+      "ppt/notesSlides/notesSlide8.xml",
+      "ppt/notesSlides/notesSlide9.xml",
+      "ppt/notesSlides/notesSlide10.xml",
+      "ppt/notesSlides/notesSlide11.xml",
+      "ppt/notesSlides/notesSlide12.xml",
+      "ppt/notesSlides/notesSlide13.xml",
+      "ppt/notesSlides/notesSlide14.xml",
+      "ppt/notesSlides/notesSlide15.xml",
+      "ppt/notesSlides/notesSlide16.xml",
+      "ppt/notesSlides/notesSlide17.xml",
+      "ppt/notesSlides/notesSlide18.xml",
+      "ppt/notesSlides/notesSlide19.xml",
+      "ppt/notesSlides/notesSlide20.xml",
+      "ppt/notesSlides/notesSlide21.xml",
+      "ppt/notesSlides/notesSlide22.xml",
+      "ppt/notesSlides/notesSlide24.xml"
+    ],
+    "all_visual_parts_identical": true,
+    "native_charts_preserved": 5,
+    "source_workbooks_preserved": 5,
+    "existing_deck_updated": "D:\\Medshield_Main\\output\\presentations\\MedShield_Capstone2_Defense_Corrected_v2_20261205.pptx",
+    "final_deck": "D:\\Medshield_Main\\output\\presentations\\MedShield_Capstone2_Defense_With_Script_20261205.pptx",
+    "sha256": "525192a77d5cb582e0b672df7cf785783c26f913db8f6780f8f6455714f3d10c",
+    "render_verification": {
+      "slidesRendered": 24,
+      "exactMatchesToReviewedRevision2": 24,
+      "mainScriptPassagesReadBack": 19
+    }
+  },
+  "limits": [
+    "Local files verified; no Git commit or push performed.",
+    "No PowerPoint desktop Presenter View inspection.",
+    "Fresh seasonal screenshot remains pending; labelled workflow retained."
+  ]
+}

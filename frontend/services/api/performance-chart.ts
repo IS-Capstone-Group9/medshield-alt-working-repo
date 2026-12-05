@@ -58,6 +58,7 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
           <div class="ovm-seg" role="group" aria-label="Measure" id="ovmMeasure">
             ${measures.map((key, index) => `<button type="button" data-m="${key}" aria-pressed="${index === 0}">${MEASURES[key].label}</button>`).join('')}</div></div>
         <p class="ovm-legend" id="ovmLegend"></p>
+        <section class="chart-business-answer" data-summary-keep id="ovmBusinessAnswer"><h4></h4><p class="cba-finding"></p><p class="cba-scope"></p><p class="cba-limit"></p></section>
         <p class="ovm-unavailable" id="ovmUnavailable" hidden>Monthly performance is unavailable for this selection.</p>
         <div class="ovm-chart" id="ovmChartWrap"><canvas id="ovmChart" role="img" aria-label="Monthly performance chart; exact values in the table below"></canvas><div class="ovm-hits" id="ovmHits" role="group" aria-label="Exact values by month. Use the arrow keys to move between months."></div></div>
         <div class="ovm-foot"><details class="ovm-values" id="ovmValues"><summary>View monthly values</summary><div class="ovm-tablescroll"><table id="ovmTable" class="ovm-table"></table></div></details>
@@ -94,6 +95,25 @@ export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measu
     $('#ovmChart', box)!.setAttribute('aria-label', `${yearly() ? 'Yearly line' : 'Monthly column'} performance chart; exact values in the table below`)
     $('#ovmHits')!.setAttribute('aria-label', `Exact values by ${yearly() ? 'year' : 'month'}. Use the arrow keys to move between ${yearly() ? 'years' : 'months'}.`)
     const any = values.some(v => v != null)
+    const reading = $('#ovmBusinessAnswer')!
+    const observed = months.flatMap((m,i) => values[i] == null ? [] : [{m,value:values[i]!}])
+    const matched = months.flatMap((m,i) => !m.open && values[i] != null && priors[i] != null ? [{value:values[i]!,prior:priors[i]!}] : [])
+    reading.querySelector('h4')!.textContent = measure === 'margin' ? 'What gross margin is supported by the recorded costs?' : `How much ${MEASURES[measure].label.toLowerCase()} was recorded, and how does it compare?`
+    if (!observed.length) reading.querySelector('.cba-finding')!.textContent = 'Business Answer · Unavailable: no recorded values support this selection.'
+    else {
+      const total = observed.reduce((sum,p) => sum + p.value,0)
+      const peak = observed.reduce((a,b) => b.value > a.value ? b : a)
+      const last = observed.at(-1)!
+      let answer = measure === 'margin' ? `${pointLabel(last.m)} gross margin is ${fmt(last.value,measure)} on its matching eligible sales basis.` : `${MEASURES[measure].label} totals ${exact(total)} across ${observed.length} recorded ${yearly() ? 'years':'months'}.`
+      answer += ` Highest: ${fmt(peak.value,measure)} in ${pointLabel(peak.m)}.`
+      if (measure !== 'margin' && matched.length) {
+        const now = matched.reduce((s,p)=>s+p.value,0), prior = matched.reduce((s,p)=>s+p.prior,0)
+        answer += ` For ${matched.length} matched closed ${yearly()?'years':'months'}, ${exact(now)} versus ${exact(prior)} in the prior year${prior > 0 ? ` (${now-prior>=0?'+':''}${((now-prior)/prior*100).toFixed(1)}%)`: '; percentage change unavailable on a nonpositive base'}.`
+      }
+      reading.querySelector('.cba-finding')!.textContent = `Business Answer · ${answer}`
+    }
+    reading.querySelector('.cba-scope')!.textContent = `${data.scopeLabel || (months.length ? pointLabel(months[0]) + ' – ' + pointLabel(months.at(-1)!) : 'Selected period')} · ${data.sector || 'Selected buyer group'} · ${measure==='margin'?'Percent of matching eligible sales':'PHP'} · ${months.filter(m=>!m.recorded).length} missing periods excluded${months.length-observed.length>months.filter(m=>!m.recorded).length?' · additional recorded periods lack a usable matching cost basis':''}${months.some(m=>m.open)?' · includes an open / partial period':''}.`
+    reading.querySelector('.cba-limit')!.textContent = `${measure==='margin' || measure==='profit'?'Gross profit and margin exclude operating expenses. ':''}Gap estimates are illustrative and excluded from this answer. Partial-year totals can differ in coverage. Use recorded changes to focus commercial review; stock, lead times and expiry need separate evidence.`
     $('#ovmUnavailable', box)!.hidden = any; $('#ovmChartWrap', box)!.hidden = !any
     $('#ovmLegend', box)!.hidden = !any
     for (const b of $('#ovmMeasure')!.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.m === measure))

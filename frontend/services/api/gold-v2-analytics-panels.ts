@@ -1,4 +1,5 @@
 import { getJson } from './api-client'
+import { businessShareBar } from './business-share-bar'
 
 /**
  * Gold v2 Business Taxonomy v2 panels (Decisions 064–065) across three analytics layers:
@@ -632,7 +633,8 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
             </select>
           </label>
         </div>
-        <div id="gv2PosBoard" class="gv2-pos-grid" aria-label="Business categories with radial large-order gauges"></div>
+        <section id="gv2PosAnswer" class="chart-business-answer" data-summary-keep><h4>Which categories rely most on large orders?</h4><p class="cba-finding"></p><p class="cba-scope"></p><p class="cba-limit">Derived category guidance from sales history; current stock, supplier lead times and expiry are unverified. Review routine and reserve needs separately before buying.</p></section>
+        <div id="gv2PosBoard" class="gv2-pos-grid" aria-label="Business categories with labeled large-order share bars"></div>
         <div id="gv2PosActions" class="gv2-b-actions"></div>
         <div id="gv2PosInspector" class="gv2-b-inspector" hidden></div>
         <p id="gv2PosNote" class="gv2-note"></p>
@@ -686,16 +688,7 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
       ]
       const groupByCode = new Map(GROUPS.map((g) => [g.code, g]))
       const ringSvg = (pctVal: number | null, color: string) => {
-        const clamped = pctVal === null ? 0 : Math.max(0, Math.min(100, pctVal))
-        const r = 18, circ = 2 * Math.PI * r
-        const offset = circ * (1 - clamped / 100)
-        const label = pctVal === null ? '–' : `${Math.round(clamped)}%`
-        return `<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
-          <circle cx="23" cy="23" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="5" />
-          <circle cx="23" cy="23" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"
-            stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 23 23)" />
-          <text x="23" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${label}</text>
-        </svg>`
+        return businessShareBar(pctVal, color)
       }
 
       let selectedPosture: PrescriptiveCategoryPosture['posture_code'] | 'all' = 'all'
@@ -719,7 +712,7 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
           if (list.length === 0) return ''
           const dimmed = selectedPosture !== 'all' && selectedPosture !== g.code
           return `<button type="button" class="gv2-mix-seg" data-pos-filter="${g.code}" title="${esc(g.fullLabel)}: ${fmtM(net)} (${share.toFixed(0)}%)"
-            style="width:${Math.max(4, share).toFixed(2)}%;background:${g.color};opacity:${dimmed ? '0.35' : '1'}">
+            style="width:${share.toFixed(2)}%;background:${g.color};opacity:${dimmed ? '0.35' : '1'}">
             ${share >= 12 ? `${esc(g.shortLabel)} ${Math.round(share)}%` : ''}
           </button>`
         }).join('')
@@ -760,6 +753,9 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
                 : b.net_last_12m_php - a.net_last_12m_php,
           )
         const visible = showAll ? filtered : filtered.slice(0, 6)
+        const largest = [...filtered].filter(p => p.large_order_share_pct != null).sort((a,b) => b.large_order_share_pct! - a.large_order_share_pct!)[0]
+        q('gv2PosAnswer').querySelector('.cba-finding')!.textContent = largest ? `Business Answer · ${largest.category} has the highest large-order share in this filter: ${fmtPct(largest.large_order_share_pct)} (${fmtM(largest.large_order_last_12m_php)} of ${fmtM(largest.net_last_12m_php)} net sales). Showing ${visible.length} of ${filtered.length} categories.` : 'Business Answer · No category has a supplied large-order share in this filter.'
+        q('gv2PosAnswer').querySelector('.cba-scope')!.textContent = `Latest 12 source months · through ${data.source.latest_month || 'date not supplied'} · PHP. Each bar compares a category with its own sales. The composition strip uses positive category net sales across all categories; negative values are excluded from that strip.`
         if (!visible.some((p) => p.category === selectedCategory)) {
           selectedCategory = visible[0]?.category ?? ''
         }
@@ -778,7 +774,6 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
                 </div>
                 <div class="gv2-b-ring">
                   ${ringSvg(p.large_order_share_pct, g.color)}
-                  <span class="gv2-b-ring-sub">large share</span>
                 </div>
               </div>
               <div class="gv2-b-foot">

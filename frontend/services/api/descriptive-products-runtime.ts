@@ -206,7 +206,7 @@ function renderProductPrioritizationTimeline() {
   // The reference markup contains illustrative recommendation rows, not warehouse evidence.
   page.querySelectorAll('table').forEach(table => {
     // Panels installed by the runtime read the gateway; only the reference markup's sample tables are removed.
-    if (table.closest('[data-abc-research], [data-runtime-panel]')) return;
+    if (table.closest('[data-abc-research], [data-runtime-panel], .chart-business-answer')) return;
     if (table.id !== 'productTable' && table.id !== 'productCommercialReviewTable') {
       const card = table.closest('.chart-card');
       if (card?.previousElementSibling?.classList.contains('section-title')) card.previousElementSibling.remove();

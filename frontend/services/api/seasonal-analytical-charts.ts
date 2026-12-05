@@ -267,7 +267,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
       <div class="sa-grid-2">
         <article class="sa-card" aria-labelledby="saProvTitle">
           <div class="sa-card-head">
-            <h3 id="saProvTitle" class="sa-card-title">Province burden</h3>
+            <h3 id="saProvTitle" class="sa-card-title">Which provinces have the highest estimated disease burden?</h3>
             <div class="sa-toggle" role="group" aria-label="Provincial burden metric">
               <button type="button" data-sa-metric="cases" aria-pressed="true">Cases</button>
               <button type="button" data-sa-metric="per100k" aria-pressed="false">/100k</button>
@@ -284,7 +284,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
 
         <article class="sa-card" aria-labelledby="saEvTitle">
           <div class="sa-card-head">
-            <h3 id="saEvTitle" class="sa-card-title">Evidence gate (Track 2 vs Track 1)</h3>
+            <h3 id="saEvTitle" class="sa-card-title">Which signals agree across the two evidence tracks?</h3>
             <div class="sa-legend">
               <span><i class="sa-dot" style="background:#0f2a44"></i>Consistent</span>
               <span><i class="sa-dot" style="background:#64748b"></i>Partly</span>
@@ -297,7 +297,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
 
       <article class="sa-card" aria-labelledby="saCalTitle">
         <div class="sa-card-head">
-          <h3 id="saCalTitle" class="sa-card-title">12-month surge &amp; rain calendar</h3>
+          <h3 id="saCalTitle" class="sa-card-title">Which months have elevated historical disease signals?</h3>
           <div class="sa-legend">
             <span><i class="sa-dot" style="background:#edf2f7;border:1px solid #cbd5e1"></i>1.0–1.2×</span>
             <span><i class="sa-dot" style="background:#cbd9e6;border:1px solid #94b4cf"></i>Surge ≥ 1.2×</span>
@@ -369,9 +369,11 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
 
     if (ranked.length >= 2 && sumAll > 0 && activeMetric === 'cases') {
       const top2Share = Math.round(((ranked[0].total + ranked[1].total) / sumAll) * 100)
-      el('saProvTakeaway').textContent = `Top 2: ${ranked[0].province} & ${ranked[1].province} (${top2Share}% of ${monthLabel(latestOutlook.month)} cases).`
+      el('saProvTakeaway').textContent = `Business Answer · ${ranked[0].province} and ${ranked[1].province} account for ${top2Share}% of the displayed ${monthLabel(latestOutlook.month)} estimated cases. These are modeled territory burdens, not observed company medicine demand.`
     } else if (ranked.length >= 1) {
-      el('saProvTakeaway').textContent = `Highest rate: ${ranked[0].province} (${ranked[0].total.toFixed(1)} / 100k).`
+      el('saProvTakeaway').textContent = `Business Answer · ${ranked[0].province} has the highest displayed ${activeMetric==='cases'?'estimated count':'estimated combined disease rate'}: ${ranked[0].total.toFixed(1)} ${activeMetric==='cases'?'cases':'cases per 100,000 people'} · ${monthLabel(latestOutlook.month)}. Distinct diseases are combined; this is not unique patients or company sales.`
+    } else {
+      el('saProvTakeaway').textContent = 'Business Answer · No province estimates are available in this selection; no zero burden is inferred.'
     }
   }
 
@@ -419,7 +421,9 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
         .join('')}</tr>`,
     )
     el('saCalWrap').innerHTML = `<table class="sa-hm">${head}<tbody>${bodyRows.join('')}</tbody></table>`
-    el('saCalTakeaway').textContent = 'Prep lead (1 quarter ahead): Apr for Cavite (Jul–Sep wet) · Jul for 6 Oct–Dec provinces.'
+    const elevated = MON.filter((_,i)=>rows.some(r=>r.seasonal_index[i]!=null && r.seasonal_index[i]!>=1.2))
+    const available = rows.reduce((n,r)=>n+r.seasonal_index.filter(v=>v!=null).length,0)
+    el('saCalTakeaway').textContent = `Business Answer · ${available ? elevated.length ? 'At least one displayed disease has an index ≥1.2× its historical average in '+elevated.join(', ')+'.' : 'No displayed disease index reaches 1.2× its historical average.' : 'Disease indices are unavailable for this selection.'} ${available} available disease-month indices across ${rows.length} diseases. Weather rows use separate count scales. Historical planning context; not a forecast or a stock requirement.`
   }
 
   const renderEvidencePanel = (ev: DiseaseEvidenceData | null) => {

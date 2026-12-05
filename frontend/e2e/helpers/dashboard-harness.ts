@@ -19,6 +19,14 @@ const compiled = () => bundle ??= build({
   entryPoints: [path.resolve('e2e/helpers/dashboard-harness-entry.tsx')],
   bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2022', jsx: 'automatic',
   tsconfig: path.resolve('tsconfig.json'), logLevel: 'silent',
+  // Optional, frozen source snapshot used only for same-input before/after UI evidence.
+  plugins: process.env.REVIEW_BASELINE ? [{name:'review-baseline', setup(b: any) {
+    b.onLoad({filter:/\.(ts|tsx)$/}, async (args: {path:string}) => {
+      const relative = path.relative(path.resolve('..'),args.path)
+      const saved = path.join(process.env.REVIEW_BASELINE!,relative)
+      try { return {contents:await readFile(saved,'utf8'),loader:args.path.endsWith('.tsx')?'tsx':'ts'} } catch { return undefined }
+    })
+  }}] : [],
   define: {
     'process.env.NEXT_PUBLIC_API_BASE_URL': JSON.stringify(GATEWAY),
     'process.env.NEXT_PUBLIC_SUPABASE_URL': '""',
@@ -102,7 +110,7 @@ async function fontFace() {
 /** Unknown gateway paths answer 503, which is the unavailable state a real outage would show. */
 export async function mountDashboardHarness(page: Page, responses: Record<string, unknown> = {}) {
   const [script, globals, overrides, font] = await Promise.all([
-    compiled(), readFile(path.resolve('app/globals.css'), 'utf8'), readFile(path.resolve('app/overrides.css'), 'utf8'), fontFace(),
+    compiled(), readFile(path.resolve('app/globals.css'), 'utf8'), readFile(process.env.REVIEW_BASELINE ? path.join(process.env.REVIEW_BASELINE,'frontend/app/overrides.css') : path.resolve('app/overrides.css'), 'utf8'), fontFace(),
   ])
   const dashboard = fixtureDashboard()
   await page.route(`${GATEWAY}/**`, (route: Route) => {

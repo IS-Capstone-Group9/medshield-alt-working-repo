@@ -76,6 +76,7 @@ import { installChartLoadingAnimations } from '@/services/api/chart-loading-anim
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
 import { chartAxisStandard } from '@/services/api/chart-axis-standard'
+import { chartBusinessAnswers } from '@/services/api/chart-business-answers'
 import { chartBarHover } from '@/services/api/chart-bar-hover'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
@@ -207,6 +208,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
     Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
     if (!Chart.registry.plugins.get('medshieldAxisStandard')) Chart.register(chartAxisStandard)
+    if (!Chart.registry.plugins.get('medshieldBusinessAnswers')) Chart.register(chartBusinessAnswers)
     if (!Chart.registry.plugins.get('medshieldBarHover')) Chart.register(chartBarHover)
 
     root.innerHTML = MEDSHIELD_MARKUP

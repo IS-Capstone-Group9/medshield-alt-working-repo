@@ -24,9 +24,6 @@ const FORCE_HIDE_SELECTOR = [
   '#confirmedAreaReviewDetails',
   '#salesAdditionalStudies',
   '#dcWhyContext',
-  '#ppStudyEvidence',
-  '#productResearchDetails',
-  '#productIngredientResearchDetails',
 ].join(',')
 
 // Useful tables/panels that should render directly without a dropdown toggle bar.
@@ -41,6 +38,18 @@ const UNWRAP_SELECTOR = [
 // Interactive menus, pickers, toolbar controls, and explicit opt-ins that must
 // remain visible as <details> elements.
 const KEEP_DETAILS_SELECTOR = [
+  '.chart-business-answer details',
+  '.ovm-values',
+  '.product-catalog-evidence',
+  '.product-evidence-technical',
+  '#productConcentrationDetails',
+  '#productConcentrationComparison',
+  '#productExactAmounts',
+  '#productAbcShareValues',
+  '#ppStudyEvidence',
+  '#productResearchDetails',
+  '#productCommercialDetails',
+  '#productIngredientResearchDetails',
   '.analytics-output-hub__menu',
   '.dashboard-page-toolbar .analytics-output-hub__help',
   '#quantityProductPicker',

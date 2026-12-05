@@ -59,6 +59,7 @@ The repository contains more than 100 Markdown files across product documentatio
 
 | Document | Status | Purpose |
 |---|---|---|
+| [Defense presentation speaking script](DEFENSE_PRESENTATION_SCRIPT.md) | Team-selected rehearsal script, 5 December 2026 | Selected source PDF, editable speaking lines for 19 main slides, panel questions and matching PowerPoint speaker notes; rehearsal and academic acceptance remain separate |
 | [Analytics evidence matrix](ANALYTICS_EVIDENCE_MATRIX.md) | Dated proposed-scope crosswalk, 5 November 2026 | All 25 proposed deliverables mapped to implementation, inherited verification, findings, remaining gates and owners |
 | [Model status and four-layer explanation](MODEL_EXPLAINER.md) | Evidence-backed interpretation guide, 5 November 2026 | Descriptive/diagnostic/predictive/prescriptive progression, proposed-objective mapping, current model summary, client meaning and remaining owners |
 | [Four-layer completion plan](ANALYTICAL_COMPLETION_STEPS.md) | Current plan/progress and bounded closeout, 5 November 2026; older handoffs dated below | Existing layer delivery, targeted Forecast improvements, observable exit checks, inherited versus fresh evidence and separate source/client/operational gates |
