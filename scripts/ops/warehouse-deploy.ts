@@ -24,6 +24,7 @@ const SQL = [
   'area_region_confirmed_20261129.sql',
   'data_quality_checks_20261129.sql',
   'approved_unpriced_estimates_20261130.sql',
+  'contract_totals_20261205.sql',
 ]
 
 function argValue(flag: string): string | undefined {

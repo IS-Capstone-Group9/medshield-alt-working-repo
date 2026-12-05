@@ -1,5 +1,15 @@
 # MedShield Current State
 
+## Contract totals beside itemized sales — 5 December 2026
+
+Decision 073 (client-approved). New Databricks view `vw_contract_totals_monthly_v1` and stated-totals table
+`ref_workbook_stated_totals_v1` (`contract_totals_20261205.sql`, not yet run on the workspace), new gateway route
+`GET /api/sales/contract-totals` (reconciles to 352 rows / ₱118,330,249.95 or returns 503), and contract layers on the
+yearly and monthly net-sales charts and the buyer-sector Y/Y card. Validation: backend 843/843 tests; new
+`e2e/contract-totals.spec.ts` 3/3 and `e2e/sector-overview.spec.ts` 7/7 (Chromium, synthetic fixtures). Three
+pre-existing failures in `sales-monthly-trend.spec.ts` (2) and `overview-dashboard-grid.spec.ts` (1) fail identically
+without this change. Live Databricks rendering is not yet verified.
+
 ## Manager dashboard chart review - 5 December 2026
 
 The [review packet](../outputs/dashboard_manager_review_20261205/README.md) and
