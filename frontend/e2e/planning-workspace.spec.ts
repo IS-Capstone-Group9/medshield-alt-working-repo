@@ -116,7 +116,8 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
   await page.setViewportSize({ width, height: 900 })
   await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning')
   const estimates = page.getByRole('tab', { name: 'Stock review', exact: true })
-  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Policy comparison', 'Medicine watchlist'])
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
+  await expect(page.locator('#so4PolicyComparison')).toHaveCount(0)
   await expect(page.locator('#so4EoqSensitivity')).toHaveCount(0)
   await expect(estimates).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#stockPolicy')).toBeVisible()
@@ -129,16 +130,22 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
   await expect(page.locator('#stockPolicyInsight')).toContainText('coverage is unavailable')
   expect(await page.locator('.planning-task-tabs button, .policy-pattern').evaluateAll(buttons =>
     buttons.every(button => button.scrollHeight <= button.clientHeight + 1))).toBe(true)
+  const tabMetrics = await page.locator('#page-inventory .planning-task-tabs').evaluate(tray => {
+    const trayRect = tray.getBoundingClientRect()
+    const tabs = Array.from(tray.querySelectorAll<HTMLElement>('[role="tab"]')).map(el => el.getBoundingClientRect())
+    return {
+      trayWidth: trayRect.width,
+      widths: tabs.map(r => r.width),
+      totalWidth: tabs.reduce((sum, r) => sum + r.width, 0),
+    }
+  })
+  expect(tabMetrics.widths).toHaveLength(2)
+  expect(Math.abs(tabMetrics.widths[0] - tabMetrics.widths[1])).toBeLessThanOrEqual(2)
+  expect(tabMetrics.totalWidth).toBeGreaterThan(tabMetrics.trayWidth * 0.9)
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: info.outputPath(`stock-estimates-${width}.png`), fullPage: true, animations: 'disabled' })
   await estimates.focus()
   await estimates.press('ArrowRight')
-  const policyComp = page.getByRole('tab', { name: 'Policy comparison', exact: true })
-  await expect(policyComp).toBeFocused()
-  await expect(policyComp).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('#so4PolicyComparison')).toBeVisible()
-  await expect(page.locator('#stockPolicy')).toBeHidden()
-  await policyComp.press('ArrowRight')
   const watchlist = page.getByRole('tab', { name: 'Medicine watchlist', exact: true })
   await expect(watchlist).toBeFocused()
   await expect(watchlist).toHaveAttribute('aria-selected', 'true')

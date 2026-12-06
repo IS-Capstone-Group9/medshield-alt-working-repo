@@ -53,7 +53,6 @@ import { installInsightCards } from '@/services/api/insight-cards-panel'
 import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
-import { installSo4PolicyComparisonPanel } from '@/services/api/so4-policy-comparison-panel'
 import { installAutomaticBaselinePlan } from '@/services/api/automatic-baseline-plan-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
 import { installDiseaseMedicineOutlookPanel } from '@/services/api/disease-medicine-outlook-panel'
@@ -279,10 +278,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         const disposePolicy = installPrescriptivePolicyPanel(root)
-        const disposeSo4Policy = installSo4PolicyComparisonPanel(root)
         const disposeBaselinePlan = installAutomaticBaselinePlan(root)
         const disposeWatchlist = installMedicineWatchlistPanel(root)
-        disposeStockPolicy = () => { disposeWatchlist(); disposeBaselinePlan(); disposeSo4Policy(); disposePolicy() }
+        disposeStockPolicy = () => { disposeWatchlist(); disposeBaselinePlan(); disposePolicy() }
         {
           const disposeSurge = installSurgePreparednessPanel(root), disposeOutlook = installDiseaseMedicineOutlookPanel(root)
           disposeSurgePrep = () => { disposeOutlook(); disposeSurge() }

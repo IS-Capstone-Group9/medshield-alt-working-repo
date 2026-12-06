@@ -153,58 +153,9 @@ test('SO3 Prophet panel renders on Forecast Research, switches targets, exports 
   }
 })
 
-test('SO4 Policy comparison & expiry (<= 5%) renders, switches lead/shelf settings, exports CSV, and passes WCAG/mobile checks', async ({page}) => {
-  const replay = loadSo4PolicyFixture()
-  await mountDashboardHarness(page, {'/api/sales/so4-policy-comparison': replay})
-  await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', {name: 'Policy comparison', exact: true}).click()
-
-  const panel = page.locator('#so4PolicyComparison')
-  await expect(panel).toBeVisible()
-  await expect(panel.locator('#so4Kpis')).toContainText('SINGLE')
-  await expect(panel.locator('#so4Kpis')).toContainText('87.1%')
-  await expect(panel.locator('#so4Kpis')).toContainText('3.0%')
-  await expect(panel.locator('#so4Kpis')).toContainText('Meets ≤ 5%')
-  await expect(panel.locator('#so4MatrixRows tr')).toHaveCount(6)
-  await expect(panel.locator('.chart-business-answer')).toHaveCount(0)
-
-  await panel.locator('#so4LeadSelect').selectOption('7')
-  await panel.locator('#so4ShelfSelect').selectOption('36')
-  await expect(panel.locator('#so4Kpis')).toContainText('85.3%')
-  await expect(panel.locator('#so4Kpis')).toContainText('1.5%')
-
-  // Click matrix row to select 30 d / 24 mo
-  await panel.locator('[data-so4-cell="30:24"]').click()
-  await expect(panel.locator('#so4Kpis')).toContainText('90.3%')
-  await expect(panel.locator('#so4Kpis')).toContainText('3.6%')
-  await panel.locator('#so4Details > summary').click()
-  await expect(panel.locator('#so4B1Rows tr')).toHaveCount(5)
-  await panel.locator('#so4Details > summary').click()
-  await panel.locator('[data-so4-cell="14:24"]').click()
-  await panel.screenshot({path: test.info().outputPath('so4-policy-desktop.png'), animations: 'disabled'})
-
-  const dl = page.waitForEvent('download')
-  await panel.locator('#so4Export').click()
-  const csv = await readFile((await (await dl).path())!, 'utf8')
-  expect(csv).toContain('simulated_expiry_share_pct')
-  expect(csv).toContain(',"true","false"')
-
-  await page.addScriptTag({path: path.resolve('node_modules/axe-core/axe.min.js')})
-  for (const width of [1440, 824, 390]) {
-    await page.setViewportSize({width, height: 900})
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
-    const violations = await panel.evaluate(async el => {
-      const r = await (window as any).axe.run(el, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})
-      return r.violations.map((v: any) => v.id)
-    })
-    expect(violations, `SO4 Policy axe at ${width}px`).toEqual([])
-  }
-})
-
-test('SO3 Prophet and SO4 Policy Comparison fail closed explicitly on 503 outage, and EOQ/ROP tab is removed', async ({page}) => {
+test('SO3 Prophet fails closed explicitly on 503 outage, and EOQ/ROP and Policy comparison tabs are removed', async ({page}) => {
   await mountDashboardHarness(page, {})
   await page.route('**/api/sales/prophet-comparison', r => r.fulfill({status: 503, contentType: 'application/json', body: JSON.stringify({code: 'PROPHET_COMPARISON_UNAVAILABLE'})}))
-  await page.route('**/api/sales/so4-policy-comparison', r => r.fulfill({status: 503, contentType: 'application/json', body: JSON.stringify({code: 'SO4_POLICY_COMPARISON_UNAVAILABLE'})}))
 
   await page.locator('[data-dashboard-page="forecast"]').click()
   await page.getByRole('tab', {name: 'Research', exact: true}).click()
@@ -214,7 +165,7 @@ test('SO3 Prophet and SO4 Policy Comparison fail closed explicitly on 503 outage
   await page.locator('[data-dashboard-page="inventory"]').click()
   await expect(page.getByRole('tab', {name: 'EOQ sensitivity', exact: true})).toHaveCount(0)
   await expect(page.locator('#so4EoqSensitivity')).toHaveCount(0)
-  await page.getByRole('tab', {name: 'Policy comparison', exact: true}).click()
-  await expect(page.locator('#so4PolicyStatus')).toContainText('unavailable')
-  await expect(page.locator('#so4PolicyContent')).toBeHidden()
+  await expect(page.getByRole('tab', {name: 'Policy comparison', exact: true})).toHaveCount(0)
+  await expect(page.locator('#so4PolicyComparison')).toHaveCount(0)
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
 })
