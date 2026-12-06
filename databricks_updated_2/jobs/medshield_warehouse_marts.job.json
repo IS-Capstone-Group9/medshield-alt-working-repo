@@ -19,7 +19,7 @@
     {
       "task_key": "marts",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_marts",
+        "notebook_path": "/Workspace/medshield/02_warehouse_build/02_build_marts",
         "source": "WORKSPACE",
         "base_parameters": {
           "volume": "{{job.parameters.volume}}",

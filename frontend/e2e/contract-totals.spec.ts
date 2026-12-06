@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
-// Decision 073: contract totals appear beside itemized net sales (synthetic amounts; layout and arithmetic only).
+// Decision 075: contract totals appear beside itemized net sales (synthetic amounts; layout and arithmetic only).
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => window.history.replaceState(null, '', '?overview=classic')) })
 const M = 1_000_000
 const CUR: Record<string, number> = { '2025-10': 4, '2025-11': 5, '2025-12': 6, '2026-01': 3, '2026-02': 8, '2026-03': 2, '2026-04': 4, '2026-05': 12, '2026-06': 9, '2026-07': 10, '2026-08': 7, '2026-09': 11 }
@@ -38,8 +38,10 @@ test('monthly trend stacks contract totals on itemized sales and names the posti
   const contracts = ds.find((d: any) => d.label === 'Contracts')!.data, i = labels.indexOf('Jul 2025')
   expect(contracts[i]).toEqual([5 * M, 11 * M])
   await expect(page.locator('#ovmLegend')).toContainText('Contract sales (totals only, stacked)')
-  await expect(page.locator('#ovmBusinessAnswer .cba-limit')).toContainText('13 contract rows are dated 31 December')
-  await expect(page.locator('#ovmBusinessAnswer .cba-finding')).toContainText('Contract sales (totals only) add')
+  await expect(page.locator('#ovmPerformance .chart-business-answer')).toHaveCount(0)
+  await expect(page.locator('#ovmPerformance .ovm-hint')).toContainText('13 contract rows are dated 31 December')
+  await expect(page.locator('#ovmTable thead')).toContainText('Contract sales (totals only)')
+  await expect(page.locator('#ovmTable')).toContainText('₱6,000,000')
   await page.locator('#ovmChartWrap').screenshot({ path: test.info().outputPath('monthly.png') })
 })
 
@@ -56,6 +58,7 @@ test('yearly chart adds the contract band and the company-stated marker; gross p
 
 test('contract totals unavailable keeps itemized sales and says so', async ({ page }) => {
   await open(page, null)
-  await expect(page.locator('#ovmBusinessAnswer .cba-limit')).toContainText('Contract totals are unavailable; itemized sales only.')
+  await expect(page.locator('#ovmPerformance .chart-business-answer')).toHaveCount(0)
+  await expect(page.locator('#ovmPerformance .ovm-hint')).toContainText('Contract totals are unavailable; itemized sales only.')
   expect((await datasets(page)).map((d: any) => d.label)).not.toContain('Contracts')
 })

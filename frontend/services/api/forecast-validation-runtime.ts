@@ -106,7 +106,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
           <span id="forecastRecordedKey"><i class="forecast-line-key" aria-hidden="true"></i><span id="forecastRecordedLabel">Recorded sales</span></span>
           <span id="forecastUpcomingKey"><i class="forecast-line-key forecast-line-key-dashed" aria-hidden="true"></i><span id="forecastUpcomingLabel">Unpublished estimates</span></span>
         </div>
-        <div class="chart-wrap forecast-chart-wrap forecast-monthly-plot"><canvas id="forecastChart" role="img" aria-label="Recorded and estimated values by month"></canvas></div>
+        <div class="chart-wrap forecast-chart-wrap forecast-monthly-plot"><canvas id="forecastChart" data-no-business-answer role="img" aria-label="Recorded and estimated values by month"></canvas></div>
         <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
         <div class="forecast-card-footer"><p class="analytical-output-scope" id="forecastUseSummary">Forecast use unavailable.</p></div>
         <details id="forecastMonthlyDetails" class="chart-method" hidden><summary>Exact values &amp; method</summary>
@@ -165,7 +165,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
           <span><i class="forecast-swatch forecast-swatch--pred"></i><span id="forecastAccuracyPredKey">6-month avg forecast</span></span>
         </div>
       </div>
-      <div class="forecast-accuracy-plot"><canvas id="forecastAccuracyChart" role="img" aria-label="Predicted versus actual values in tested months"></canvas></div>
+      <div class="forecast-accuracy-plot"><canvas id="forecastAccuracyChart" data-no-business-answer role="img" aria-label="Predicted versus actual values in tested months"></canvas></div>
       <div class="forecast-accuracy-keyline">
         <span><strong>−</strong> = forecast too low · <strong>+</strong> = forecast too high · Plan with ranges in Outlook</span>
         <span>Past sales only · No weather/disease inputs</span>
@@ -184,7 +184,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
         </div>
       </div>
       <p id="forecastGapDriversUnavailable" class="chart-subtitle" role="status" hidden></p>
-      <div class="forecast-gap-plot" id="forecastGapDriversPlotWrap"><canvas id="forecastGapDriversChart" role="img" aria-label="Stacked breakdown of monthly forecast misses"></canvas></div>
+      <div class="forecast-gap-plot" id="forecastGapDriversPlotWrap"><canvas id="forecastGapDriversChart" data-no-business-answer role="img" aria-label="Stacked breakdown of monthly forecast misses"></canvas></div>
       <div class="forecast-gap-conclusion" id="forecastGapDriversConclusion" hidden>
         <p class="forecast-gap-headline" id="forecastGapDriversHeadlineWrap" hidden><span class="forecast-gap-tag">Conclusion</span><span id="forecastGapDriversHeadline"></span></p>
         <div class="forecast-gap-driver-cards" id="forecastGapDriversPvmCards" hidden></div>

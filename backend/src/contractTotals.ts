@@ -3,7 +3,7 @@ import {decimalMicros} from './itemizedPreview'
 import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 
 /**
- * Contract sales totals by recorded month (decision 073). The client approved showing contracts as amounts and dates only,
+ * Contract sales totals by recorded month (decision 075). The client approved showing contracts as amounts and dates only,
  * beside itemized sales on the yearly chart, the monthly trend and Y/Y comparisons. Contracts carry no product, quantity,
  * area or buyer detail, so they never enter forecasts, inventory, products, areas or buyer sectors.
  * The view must reconcile exactly to the pinned Gold receipt (352 rows, ₱118,330,249.95); otherwise fail closed.
@@ -13,7 +13,7 @@ type Row = Record<string, string | null>
 export const CONTRACT_TOTALS = {
   view: 'workspace.medshield_warehouse.vw_contract_totals_monthly_v1',
   stated: 'workspace.medshield_warehouse.ref_workbook_stated_totals_v1',
-  decision: '073',
+  decision: '075',
 } as const
 
 export const contractTotalsSql = {

@@ -4,7 +4,8 @@ import { readAnalyticalTruth, truthTable } from './analyticalTruth'
 import { readTruthStl } from './truthStl'
 import {readOriginalStl} from './originalStl'
 import {currentFinancialScope, financialScopeMetadata, scopedFinancialRelease, withFinancialScope, FinancialScopeError} from './financialScope'
-import {originalItemizedFactSql} from './originalItemizedSource'
+import {originalItemizedFactSql, CATALOG_V2_TABLE} from './originalItemizedSource'
+import {NOT_IN_CATALOG} from './productCategories'
 import { planningHistoryClause, PlanningScenarioInputError, solvePlanningScenario } from './planningScenario'
 import { planningRobustness } from './planningRobustness'
 import { planningEvidenceChecksum, PLANNING_EVIDENCE_VERSION } from './planningEvidence'
@@ -792,6 +793,13 @@ export async function getDatabricksSectorTrend() {
       unreviewed_source_records: catalog.rows.filter(row => row.source_data_status === 'UNREVIEWED_SOURCE_EXPORT').reduce((n, row) => n + row.row_count, 0)} }
 }
 
+// Business Taxonomy v2 category per label, from the same catalog the Sales by product category
+// panel reads. product_label is unique in the catalog (03_reference_catalog checks this), so the
+// join cannot multiply fact rows; the row-count check below would also reject that.
+// Columns are renamed so unqualified fact columns stay unambiguous.
+const BUSINESS_CATEGORY_JOIN = `(SELECT product_label AS business_catalog_label, business_category AS business_catalog_category
+    FROM ${CATALOG_V2_TABLE}) AS business_catalog`
+
 async function loadDatabricksCatalog() {
   const category = 'All'
   const release = await descriptiveRelease()
@@ -849,8 +857,11 @@ async function loadDatabricksCatalog() {
     CASE WHEN is_quantity_observation_eligible THEN 1 ELSE 0 END AS quantity_rows,
     CASE WHEN is_gross_margin_eligible THEN gross_margin_amount END AS income,
     CASE WHEN is_gross_margin_eligible THEN net_sales END AS margin_revenue_basis,
-    1 AS row_count
-    FROM ${FACT} WHERE ${OBSERVED_FACT}`
+    1 AS row_count,
+    COALESCE(business_catalog_category, '${NOT_IN_CATALOG}') AS business_category
+    FROM ${FACT}
+    LEFT JOIN ${BUSINESS_CATEGORY_JOIN} ON business_catalog_label = normalized_product
+    WHERE ${OBSERVED_FACT}`
   // Bounded pages avoid Databricks INLINE byte limits without dropping records.
   const counts = await query(`SELECT calendar_year, COUNT(*) AS n FROM ${FACT} WHERE ${OBSERVED_FACT} GROUP BY calendar_year ORDER BY calendar_year`)
   const statements: string[] = []
@@ -869,7 +880,7 @@ async function loadDatabricksCatalog() {
     rows: rows.filter(row => category === 'All' || row.category === category).map(row => ({
       ...row,
       canonical_group_id: row.canonical_group_id, canonical_title: row.canonical_title, canonical_sku: row.canonical_sku,
-      category: row.category, category_status:row.category_status, identity_status: row.identity_status, item_kind: row.item_kind,
+      category: row.category, business_category: String(row.business_category || NOT_IN_CATALOG), category_status:row.category_status, identity_status: row.identity_status, item_kind: row.item_kind,
       packaging_unit: row.packaging_unit, pack_count: row.pack_count, contained_unit: row.contained_unit,
       unit_of_measure: row.unit_of_measure, product_raw: row.product_raw, product: row.product,
       date: row.date, period: row.period, area: row.area, sector: row.sector, territory: row.territory, transaction_evidence: row.transaction_evidence,

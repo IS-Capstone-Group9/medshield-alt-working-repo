@@ -205,6 +205,24 @@ grant select(net_cost_amount) on medshield_sales.fact_sales_transactions to publ
                 assert row["hash"] == hashlib.sha256((previous+":"+row["payload"]).encode()).hexdigest()
                 previous = row["hash"]
             receipt["profiles"][-1]["independent_chain_reconciliation"] = {"rows":9,"status":"PASS"}
+            # Decision 074: archive the legacy analytical schemas (rename, keep every row) and lock the archive.
+            archive = next(path for path in MIGRATIONS if path.name.startswith("20261204120000"))
+            apply(db, archive)
+            apply(db, archive)
+            check(db, "legacy_schemas_gone", f"select count(*) from pg_namespace where nspname in ({SCHEMAS});", 0)
+            check(db, "archive_schemas_present", "select count(*) from pg_namespace where nspname like 'medshield\\_archive%';", 6)
+            check(db, "archived_rows_preserved", "select count(*)=1 and sum(net_cost_amount)=123.45 from medshield_archive_sales.fact_sales_transactions;", "t")
+            check(db, "manifest_row_count", "select row_count from medshield_archive.archive_manifest where original_schema='medshield_sales' and original_name='fact_sales_transactions';", 1)
+            check(db, "public_legacy_views_archived", "select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname like 'vw\\_%';", 0)
+            check(db, "public_legacy_routines_archived", "select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('refresh_sales_aggregates','sync_databricks_yearly_sales_candidate');", 0)
+            for role in ["anon", "authenticated", "service_role"]:
+                check(db, "archive_read_denied:"+role, "select count(*) from medshield_archive_sales.fact_sales_transactions;", None, role, denied=True)
+                check(db, "archive_manifest_denied:"+role, "select count(*) from medshield_archive.archive_manifest;", None, role, denied=True)
+                check(db, "archive_schema_usage_removed:"+role, f"select count(*) from pg_namespace where nspname like 'medshield\\_archive%' and has_schema_privilege('{role}',oid,'USAGE,CREATE');", 0)
+            for role in ["anon", "authenticated"]:
+                check(db, "unrelated_public_acl_unchanged_after_archive", "select sum(value) from public.unrelated_fixture;", 42, role)
+            check(db, "service_resolves_identity_after_archive", "select username from medshield_identity.resolve_login_identifier('fixture-one');", "fixture-one", "service_role")
+            check(db, "audit_rows_unchanged_after_archive", "select count(*) from medshield_identity.audit_logs;", 9, "service_role")
         receipt["status"] = "PASS"
     except Exception as error:
         receipt["status"] = "FAIL"

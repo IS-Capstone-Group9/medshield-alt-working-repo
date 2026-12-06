@@ -1,5 +1,7 @@
 # Accepted-category preparation, execution and recovery
 
+> **Workspace paths moved on 4 December 2026 (decision 073).** Remote paths below predate the numbered layout. One-off folders under `medshield_project/` are now in `/Workspace/medshield/99_archive/`; `medshield_project_csv/` and `medshield_reference_csv/` are in `90_source_files/sales_csv/` and `90_source_files/reference_csv/`; `category_releases/` and `classification_releases/` are in `99_archive/2026-10_*`. Every old → new path is listed in [the cleanup evidence](../outputs/databricks_cleanup_20261204/README.md).
+
 **Current non-ZIP upload handoff, 26 October 2026:** use
 [the audited individual-file instructions](../databricks_updated/UPLOAD_FILES.md)
 and the 17-file upload_ready mirror. The classification release remains immutable;

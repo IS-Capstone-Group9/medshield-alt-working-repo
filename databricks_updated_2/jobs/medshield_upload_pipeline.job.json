@@ -23,7 +23,7 @@
     {
       "task_key": "bronze",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/intake_stage_bronze",
+        "notebook_path": "/Workspace/medshield/01_sales_intake/01_stage_bronze",
         "source": "WORKSPACE",
         "base_parameters": {
           "ingestion_id": "{{job.parameters.ingestion_id}}",
@@ -35,7 +35,7 @@
     {
       "task_key": "silver",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/intake_stage_silver",
+        "notebook_path": "/Workspace/medshield/01_sales_intake/02_stage_silver",
         "source": "WORKSPACE",
         "base_parameters": {
           "ingestion_id": "{{job.parameters.ingestion_id}}",
@@ -52,7 +52,7 @@
     {
       "task_key": "gold",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/intake_stage_gold",
+        "notebook_path": "/Workspace/medshield/01_sales_intake/03_stage_gold",
         "source": "WORKSPACE",
         "base_parameters": {
           "ingestion_id": "{{job.parameters.ingestion_id}}",

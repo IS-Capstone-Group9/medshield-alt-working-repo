@@ -23,7 +23,7 @@ substitute values when their stored evidence does not match pinned Gold. Lineage
 | `GET /api/sales/receipt-forecast` | Routine delivery receipts for next month (six-month mean) and next quarter (two-quarter mean) with 80% ranges, plus the 2024–2026 backtest (error, bias, coverage). Recomputes the pre-registered method (decision 031, rules SHA `272081b0…`) and refuses to serve unless the backtest reproduces the registered errors and coverage. `forecast_approved` is false. | View `medshield_warehouse.sales_routine_activity_v1` | `400 INVALID_RECEIPT_FORECAST_SCOPE`; `503 RECEIPT_FORECAST_UNAVAILABLE` |
 | `GET /api/sales/segment-receipt-forecast` | Next-quarter routine delivery receipts with 80% ranges for private accounts, QUEZON and BATANGAS, plus each 2024Q1–2026Q3 backtest. Recomputes the pre-registered method (rules SHA `24cc63e0…`) and refuses to serve unless every backtest reproduces and stays under the 20% approval bar (decision 035). `forecast_approved` is false; `planning_use_approved` is true. | View `medshield_warehouse.sales_area_v1` | `400 INVALID_SEGMENT_RECEIPT_SCOPE`; `503 SEGMENT_RECEIPT_FORECAST_UNAVAILABLE` |
 | `GET /api/sales/area-classification` | Sales by year, province and buyer type; province-known and Quezon shares (decisions 021–022). | `vw_itemized_area_classified_v2`, Gold | `400 INVALID_AREA_CLASSIFICATION_SCOPE`; `503 AREA_CLASSIFICATION_UNAVAILABLE` (unclassified label or total mismatch) |
-| `GET /api/sales/contract-totals` | Contract sales totals by recorded month and year (amount and date only; no product, area or buyer), the count dated 31 December, and company-stated workbook totals (unverified reference). Reconciles to the Gold receipt (352 rows, ₱118,330,249.95) or fails closed. Decision 073. | `vw_contract_totals_monthly_v1`, `ref_workbook_stated_totals_v1` | `400 INVALID_CONTRACT_TOTALS_SCOPE`; `503 CONTRACT_TOTALS_UNAVAILABLE` |
+| `GET /api/sales/contract-totals` | Contract sales totals by recorded month and year (amount and date only; no product, area or buyer), the count dated 31 December, and company-stated workbook totals (unverified reference). Reconciles to the Gold receipt (352 rows, ₱118,330,249.95) or fails closed. Decision 075. | `vw_contract_totals_monthly_v1`, `ref_workbook_stated_totals_v1` | `400 INVALID_CONTRACT_TOTALS_SCOPE`; `503 CONTRACT_TOTALS_UNAVAILABLE` |
 | `GET /api/sales/active-ingredients` | Top 15 active ingredients by sales, ATC group, the share with a known ingredient and the excluded share (unresolved and non-drug). | `vw_itemized_generic_v2`, Gold | `400 INVALID_ACTIVE_INGREDIENT_SCOPE`; `503 ACTIVE_INGREDIENT_UNAVAILABLE` |
 | `GET /api/sales/decomposition` | Margin mix vs rate (2019→2025, 2025→2026) with the products that lowered margin most, and sales change by buyer split into volume, price, new, lost, unit-unclear and no-unit (2024→2025, 2025→2026 January–September). | `reference_decomposition_v1` (SHA bound in code), Gold, area v2 | `400 INVALID_DECOMPOSITION_SCOPE`; `503 DECOMPOSITION_UNAVAILABLE` (hash or total mismatch) |
 | `GET /api/external/early-warning` | Rain and DOH disease alerts per territory with El Niño status (planning context, decision 017). | Silver DOH and NASA POWER monthly candidates, `ext_enso_oni_monthly` | `400 INVALID_EARLY_WARNING_SCOPE`; `503 EARLY_WARNING_UNAVAILABLE` |
@@ -76,6 +76,18 @@ The reader uses validated current Gold inputs and gateway arithmetic only, shari
 ## SARIMA routine-sales comparison — 18 November 2026
 
 Authenticated `GET /api/sales/sarima-comparison` accepts no query parameters and returns `Cache-Control: no-store`. Scope is fixed all-buyer routine itemized net-sales PHP, one month ahead, with 24 development targets (2022–2023) and 33 retrospective targets (2024-01–2026-09), independent of dashboard filters. Large documents (eligible monthly document net at least ₱500,000) are excluded; source months below 50 eligible lines remain missing.
+
+### Prophet with external regressors comparison — 6 December 2026 (Decision 076)
+
+Authenticated `GET /api/sales/prophet-comparison` accepts no query parameters (`400 INVALID_PROPHET_SCOPE` otherwise) and returns `Cache-Control: no-store`. It reads immutable Delta version-0 Gold table `workspace.medshield_warehouse.reference_prophet_comparison_v1_candidate`, verifies the pinned SHA-256 checksum, and reconciles all 57 routine monthly actuals against live original itemized Gold (`readOriginalItemizedRelease` + `routineSalesMonthlySql`). Returns `503 PROPHET_COMPARISON_UNAVAILABLE` fail-closed on outage, version drift, checksum mismatch, or sales drift. Carries `forecast_approved: false`, `activation_allowed: false`, and `procurement_approved: false` (Decision 017).
+
+### SO4 stock policy comparison & simulated expiry — 6 December 2026 (Decision 076)
+
+Authenticated `GET /api/sales/so4-policy-comparison` accepts no query parameters (`400 INVALID_SO4_POLICY_COMPARISON_SCOPE` otherwise) and returns `Cache-Control: no-store`. It reads immutable Delta version-0 Gold table `workspace.medshield_warehouse.reference_so4_policy_replay_v1_candidate`, verifies the pinned SHA-256 checksum, and confirms the pinned Gold release identity (`dataset_id`, `fact_delta_version`). Returns `503 SO4_POLICY_COMPARISON_UNAVAILABLE` fail-closed on outage or drift. Exposes all 27 FEFO replay cells (`7/14/30` days × `12/24/36` months × `SINGLE/COVER/SEGMENT`), B3 annual net value (`53/54` robustness), and B1 demand-pattern service targets with `simulated_only: true` and `procurement_approved: false` (Decision 068).
+
+### SO4 EOQ & ROP sensitivity — removed 6 December 2026 (Decision 077)
+
+Removed `GET /api/sales/so4-eoq-sensitivity` and its gateway reader (`backend/src/so4EoqSensitivity.ts`) under [Decision 077](DECISIONS.md#077-economic-order-quantity-eoq--reorder-point-rop-feature-removed-from-dashboard-and-gateway-supersedes-eoqrop-part-of-076), superseding the EOQ/ROP part of Decision 076. Historical offline study outputs remain in `outputs/eoq_client_inputs_20261202/`.
 
 The `sarima_comparison_v1` envelope contains per-origin `points` (actual, SARIMA, mean_6, fit availability/reason/warnings), `history`, same-case `summaries` (WAPE, MAE, RMSE, signed mean error, normalized bias, paired bootstrap interval and diagnostic checks), source/input/protocol identities, limitations and false forecast/activation/procurement approval flags. Positive error/bias means overprediction. All-reference and common-case reference metrics remain separate; unavailable fits never receive mean_6 substitutions.
 
@@ -1578,7 +1590,7 @@ Responses are cached in-memory with TTLs (15 min for current/alerts, 1 hr for fo
 - `GET /api/integrations/databricks/external/status`
 - `POST /api/integrations/databricks/sync/yearly`
 
-These administrator routes validate the sales/external contracts and may maintain the protected Supabase yearly candidate cache. The live dashboard still reads Databricks directly and does not depend on that cache.
+The two status routes are administrator checks of the Databricks sales and external contracts. `POST /api/integrations/databricks/sync/yearly` is retired (decision 074): administrators get `410 YEARLY_SYNC_RETIRED`, other roles 401/403, and nothing is written. The Supabase yearly candidate copy it maintained was never read and is archived.
 
 ## Audit
 

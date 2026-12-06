@@ -75,7 +75,7 @@ P2, P3, P6 and P7 can run in parallel after P1. Estimates exclude waiting for ap
 - Apply appends a pointer row with `release_id=target`, `previous_release_id=current`, `ingestion_id=REVERT`, the plan hash, actor and timestamp. History stays append-only.
 - Keep `max_concurrent_runs=1`.
 
-**Files:** `databricks_updated_2/medshield_project/warehouse_pipeline.py` (pure plan/validation), `warehouse_runners.py` (Spark runner), `intake_promote.py` (mode switch), `jobs/` template, tests in `databricks_updated_2/medshield_project/tests/`. Document in `CONTROLLED_SALES_INTAKE.md` and `DEPLOYMENT.md` → Rollback.
+**Files:** `databricks_updated_2/medshield_project/lib/warehouse_pipeline.py` (pure plan/validation), `warehouse_runners.py` (Spark runner), `intake_promote.py` (mode switch), `jobs/` template, tests in `databricks_updated_2/medshield_project/tests/`. Document in `CONTROLLED_SALES_INTAKE.md` and `DEPLOYMENT.md` → Rollback.
 
 **Exit test**
 

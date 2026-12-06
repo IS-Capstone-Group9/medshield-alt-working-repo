@@ -93,7 +93,6 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
           <option value="orders">Sort: Most orders</option>
         </select>
       </div>
-      <section id="loAnswer" class="chart-business-answer" data-summary-keep><h4>Which listed products have the most large-order sales value?</h4><p class="cba-finding"></p><p class="cba-scope"></p><p class="cba-limit">Recorded orders of ₱500,000 or more; source product labels are not verified SKU units. Confirm current stock, supplier lead times and expiry before a procurement decision.</p></section>
       <div id="loBoard" class="lo-grid" aria-label="Large-order products with labeled share bars"></div>
       <div id="loActions" class="lo-actions"></div>
       <div id="loInspector" class="lo-inspector" hidden></div>
@@ -180,9 +179,6 @@ export function installLargeOrderProductsPanel(root: HTMLElement) {
               : b.large_order_php - a.large_order_php,
         )
       const visible = showAll ? filtered : filtered.slice(0, 6)
-      const largest = [...filtered].sort((a,b)=>b.large_order_php-a.large_order_php)[0]
-      q('loAnswer').querySelector('.cba-finding')!.textContent = largest ? `Business Answer · ${largest.product} leads this buyer filter with ${m(largest.large_order_php)} across ${largest.large_orders} large orders. Showing ${visible.length} of ${filtered.length} listed products.` : 'Business Answer · No listed products match this buyer filter.'
-      q('loAnswer').querySelector('.cba-scope')!.textContent = `${monthLabel(d.window.from)} – ${monthLabel(d.window.to)} · PHP. The composition strip covers the supplied product list, not all company sales. Each product bar uses that product’s own sales denominator.`
       if (!visible.some((p) => p.product === selectedProduct)) {
         selectedProduct = visible[0]?.product ?? ''
       }

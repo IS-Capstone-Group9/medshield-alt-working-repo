@@ -59,6 +59,7 @@ import { installDiseaseMedicineOutlookPanel } from '@/services/api/disease-medic
 import { installLocalCsvPreview } from '@/services/api/csv-view-helpers'
 import { installReadinessPanel } from '@/services/api/readiness-panel'
 import { installModelRegisterPanel } from '@/services/api/model-register-panel'
+import { installProphetComparisonPanel } from '@/services/api/prophet-comparison-panel'
 import { installSarimaComparisonPanel } from '@/services/api/sarima-comparison-panel'
 import { installSeasonalNaivePanel } from '@/services/api/seasonal-naive-panel'
 import { installResearchOutcomesPanel } from '@/services/api/research-outcomes-panel'
@@ -76,7 +77,6 @@ import { installChartLoadingAnimations } from '@/services/api/chart-loading-anim
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
 import { chartAxisStandard } from '@/services/api/chart-axis-standard'
-import { chartBusinessAnswers } from '@/services/api/chart-business-answers'
 import { chartBarHover } from '@/services/api/chart-bar-hover'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
@@ -208,7 +208,6 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
     Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
     if (!Chart.registry.plugins.get('medshieldAxisStandard')) Chart.register(chartAxisStandard)
-    if (!Chart.registry.plugins.get('medshieldBusinessAnswers')) Chart.register(chartBusinessAnswers)
     if (!Chart.registry.plugins.get('medshieldBarHover')) Chart.register(chartBarHover)
 
     root.innerHTML = MEDSHIELD_MARKUP
@@ -287,7 +286,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           disposeSurgePrep = () => { disposeOutlook(); disposeSurge() }
         }
         {
-          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installSarimaComparisonPanel(root), installSeasonalNaivePanel(root), installResearchOutcomesPanel(root), installHistoricalModelPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
+          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installProphetComparisonPanel(root), installSarimaComparisonPanel(root), installSeasonalNaivePanel(root), installResearchOutcomesPanel(root), installHistoricalModelPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
           disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
         }
         disposeHistorical = installHistoricalComparisonPanel(root)

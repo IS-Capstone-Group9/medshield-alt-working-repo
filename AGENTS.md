@@ -35,7 +35,7 @@ MedShield is an **Enterprise Decision-Support System (DSS)** designed for pharma
 
 3. **Multi-Year Data Pipeline (2017–2025+)**:
    - All topbar filters, sales data tables, and Databricks ingestion pipelines must dynamically support arbitrary multi-year datasets spanning 2017 to 2025 and beyond.
-   - Sales files enter through the controlled Databricks pipeline. `POST /api/sales/upload` returns `409 DATABRICKS_INGESTION_REQUIRED`; do not treat it as an active ingestion path. Follow [docs/API.md](docs/API.md) and [the Databricks project guide](databricks_updated_2/README.md). `databricks_updated_2/` is the main local Databricks folder; retain `databricks_updated/` and `databricks/` for historical files and evidence. Remote `/Workspace/medshield/` paths are unchanged.
+   - Sales files enter through the controlled Databricks pipeline. `POST /api/sales/upload` returns `409 DATABRICKS_INGESTION_REQUIRED`; do not treat it as an active ingestion path. Follow [docs/API.md](docs/API.md) and [the Databricks project guide](databricks_updated_2/README.md). `databricks_updated_2/` is the main local Databricks folder; retain `databricks_updated/` and `databricks/` for historical files and evidence. Remote `/Workspace/medshield/` uses the numbered layout in decision 073 (`01_sales_intake/`, `02_warehouse_build/`, `03_warehouse_refresh/`, `lib/`, `90_source_files/`, `99_archive/`).
    - Topbar filtering uses `<select id="topbarYearSelect">` for Single Year and pair dropdowns (`yoyBaseYearSelect` vs `yoyTargetYearSelect`) for Y/Y comparisons to avoid horizontal button crowding.
 
 4. **Process & Server Management**:

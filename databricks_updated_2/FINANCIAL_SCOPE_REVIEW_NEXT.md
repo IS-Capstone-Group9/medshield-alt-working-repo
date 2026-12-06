@@ -1,3 +1,5 @@
+> **Workspace paths moved on 4 December 2026 (decision 073).** Remote paths below predate the numbered layout. One-off folders under `medshield_project/` are now in `/Workspace/medshield/99_archive/`; `medshield_project_csv/` and `medshield_reference_csv/` are in `90_source_files/sales_csv/` and `90_source_files/reference_csv/`; `category_releases/` and `classification_releases/` are in `99_archive/2026-10_*`. Every old → new path is listed in [the cleanup evidence](../outputs/databricks_cleanup_20261204/README.md).
+
 ## Status: technical review completed — 26 October 2026
 
 Adrian supplied PASS and matching controls. Do not rerun this notebook for the

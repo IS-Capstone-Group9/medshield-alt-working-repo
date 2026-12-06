@@ -286,7 +286,8 @@ export function installProductPageLayout(root: HTMLElement) {
     const scopeSelect = root.querySelector<HTMLSelectElement>('#financialScopeSelect')
     const summary = text(root, '#dashboardFilterSummary'), range = summary.split(' · ')[0] || 'Selected dates'
     const category = root.querySelector<HTMLSelectElement>('#productCategorySelect'), cohort = root.querySelector<HTMLSelectElement>('#productCohortSelect')
-    const scopeText = [scopeSelect?.selectedOptions[0]?.text, range, category && category.value !== 'All' ? category.value : 'All categories', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
+    const business = root.querySelector<HTMLSelectElement>('#productBusinessCategorySelect')
+    const scopeText = [scopeSelect?.selectedOptions[0]?.text, range, business && business.value !== 'All' ? business.value : 'All categories', category && category.value !== 'All' ? category.value : '', cohort?.selectedOptions[0]?.text].filter(Boolean).join(' · ')
     const scopeEl = header.querySelector('#productScopeText')!; if (scopeEl.textContent !== scopeText) scopeEl.textContent = scopeText
     const approved = root.dataset.financialPublication === 'approved', candidate = text(root, '.data-freshness-bar > div').split(' · ')[0] || 'Candidate data'
     const status = header.querySelector<HTMLElement>('#productPublicationStatus')!, statusText = approved ? 'Sales approved' : `${candidate} · Approval pending`

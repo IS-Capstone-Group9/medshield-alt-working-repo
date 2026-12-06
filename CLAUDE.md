@@ -13,7 +13,7 @@ MedShield is an enterprise Decision-Support System for pharmaceutical distributi
 | `frontend/` | Next.js 16 (App Router) + React 19 + TypeScript dashboard. Playwright e2e in `frontend/e2e/`. |
 | `backend/` | Express + TypeScript API gateway (CommonJS). Tests in `backend/tests/*.test.ts`. |
 | `services/` | Offline Python analytics and model jobs (`analytics_service/`, `product_service/`) plus `services/tests/`. Never a dashboard runtime source. |
-| `databricks_updated_2/` | Main local Databricks folder. `databricks_updated/` and `databricks/` are historical and evidence only. Remote `/Workspace/medshield/` paths are unchanged. |
+| `databricks_updated_2/` | Main local Databricks folder. `databricks_updated/` and `databricks/` are historical and evidence only. Remote `/Workspace/medshield/` uses the numbered layout `01_sales_intake/`, `02_warehouse_build/`, `03_warehouse_refresh/`, `lib/`, `90_source_files/`, `99_archive/` (decision 073). |
 | `supabase/` | SQL migrations/seeds for auth, linked roles, and audit only. |
 | `docs/` | Canonical documentation (start with `CURRENT_STATE.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `API.md`, `DATABASE.md`, `SECURITY.md`, `TESTING.md`, `DEPLOYMENT.md`, `DOCUMENTATION_INDEX.md`). |
 | `outputs/`, `output/` | Generated QA reports, model outputs, and dated evidence packets. Do not treat these as runtime sources. |

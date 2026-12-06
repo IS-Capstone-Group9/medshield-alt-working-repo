@@ -2,7 +2,8 @@ const installations = new WeakMap<HTMLElement, () => void>()
 
 /**
  * Inventory Planning task tabs: Stock review and Medicine watchlist.
- * The manual scenario planner was removed (decision 069); stock estimates come from served sources only.
+ * The manual scenario planner (Decision 069), EOQ/ROP sensitivity (Decision 077),
+ * and Policy comparison tab are removed.
  */
 export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
@@ -33,8 +34,13 @@ export function installPlanningWorkspace(root: HTMLElement) {
     seasonalTask.append(seasonal)
   }
 
-  const panels = seasonalTask ? [stock, watchlist, seasonalTask] : [stock, watchlist]
-  const labels = ['Stock review', 'Medicine watchlist', 'Seasonal plan']
+  const entries: Array<{panel: HTMLElement; label: string}> = [
+    {panel: stock, label: 'Stock review'},
+    {panel: watchlist, label: 'Medicine watchlist'},
+    ...(seasonalTask ? [{panel: seasonalTask, label: 'Seasonal plan'}] : []),
+  ]
+  const panels = entries.map(e => e.panel)
+  const labels = entries.map(e => e.label)
   const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabIndex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
   const tabs = document.createElement('div')
   tabs.className = 'planning-task-tabs'

@@ -252,7 +252,7 @@ year from 2017 to 2026, were delivered in Quezon Province (including Lucena City
 this: the government accounts are Quezon's district and municipal hospitals, the IPHO and LGU Pagbilao, and the hospital
 accounts are in Lucena and Candelaria. The 22 itemized area labels are classified by province, region and buyer type in
 `workspace.medshield_warehouse.reference_area_classification_v1`, served with pinned Gold v0 rows by
-`vw_itemized_area_classified_v1` (`databricks_updated_2/medshield_project/area_classification_20261118.sql`). Labels whose
+`vw_itemized_area_classified_v1` (`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_classification_20261118.sql`). Labels whose
 place was not stated (ADMIN, EQUIPMENT, SUPPLIES, SUPPLIES AND EQUIPMENT, PHARMA, EAST, EASTERN, LOSSES, PERSONAL) stay
 unresolved; MINDORO and BICOL are region-only. Contract summaries (no area) stay unresolved.
 
@@ -265,7 +265,7 @@ fresh pre-registered test on Quezon sales is legitimate new evidence; decision 0
 
 **Decision (19 November 2026, Adrian):** the remaining area labels are classified by meaning in
 `reference_area_classification_v2` / `vw_itemized_area_classified_v2`
-(`databricks_updated_2/medshield_project/area_classification_v2_20261119.sql`). ADMIN = office / house accounts;
+(`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_classification_v2_20261119.sql`). ADMIN = office / house accounts;
 EQUIPMENT = PPE and infection-control line (2018–2023); SUPPLIES and SUPPLIES AND EQUIPMENT = medical supplies and equipment
 line; PHARMA = hospital pharmacy channel; EAST and EASTERN = eastern Quezon route (province Quezon). The business lines keep
 no province (`meaning_confirmed_place_unstated`). v1 is unchanged; the area card reads v2.
@@ -695,7 +695,7 @@ reloaded; watchlist replay is 300/320 vs 228/320.
 **Decision (29 November 2026, Adrian):** the PHARMA label (hospital pharmacy channel) delivered in Quezon Province, like
 GOVERNMENT and HOSPITAL (decision 021). `reference_area_classification_v2` sets PHARMA to province Quezon, Region IV-A
 (CALABARZON), `geography_status = user_confirmed`
-(`databricks_updated_2/medshield_project/area_pharma_quezon_20261129.sql`). Buyer type stays `hospital_pharmacy`.
+(`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_pharma_quezon_20261129.sql`). Buyer type stays `hospital_pharmacy`.
 
 **Consequence:** a province is known for 93.77% of eligible itemized net sales (was about 93.6%); Quezon holds 80.55%.
 On-screen names now read Government accounts (Quezon), Hospital accounts (Quezon) and Hospital pharmacy channel (Quezon).
@@ -725,7 +725,7 @@ delisting, forecast or procurement approval; mean_6 stays the company forecast r
 (e.g. CAM SUR → Camarines Sur, LOWER CAVITE → Lower Cavite (Cavite), GOVERNMENT → Government accounts (Quezon),
 HOSPITAL → Hospital accounts (Quezon), PHARMA → Hospital pharmacy channel (Quezon)); unknown future labels fall back to
 INITCAP. `vw_itemized_area_classified_v2` exposes `area_name` as its last column and `vw_itemized_generic_v2` was rebuilt
-(`databricks_updated_2/medshield_project/area_names_20261129.sql`). All 22 labels have a name; view = Gold
+(`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_names_20261129.sql`). All 22 labels have a name; view = Gold
 ₱638,015,351.53.
 
 **Consequence:** the delivery-area, area-ranking and catalog-area panels show proper names; CSV exports keep recorded
@@ -760,7 +760,7 @@ the pre-review catalog. The disease outlook keeps its hash-bound payload.
 **Decision (29 November 2026, Adrian):** MINDORO is MIMAROPA (Region IV-B) and BICOL is Region V. They become confirmed
 region-level areas (`geography_status = region_confirmed`, names Mindoro (MIMAROPA) and Bicol (Region V)); province stays
 empty because Mindoro spans Oriental and Occidental Mindoro and BICOL names the whole region
-(`databricks_updated_2/medshield_project/area_region_confirmed_20261129.sql`).
+(`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_region_confirmed_20261129.sql`).
 
 **Consequence:** region is known for 93.99% of eligible net sales and province for 93.77%. Only the business lines
 (ADMIN, EQUIPMENT, SUPPLIES) and internal adjustments (LOSSES, PERSONAL) have no place.
@@ -782,7 +782,7 @@ review prompts, not approvals. Category values are unchanged, so no figure or pi
 
 **Decision (29 November 2026, Adrian):** `workspace.medshield_warehouse.data_quality_checks_v1` holds 15 checks
 (completeness, validity, uniqueness, coverage, consistency, timeliness) plus the 25 Gold rule codes, rebuilt on every
-load (`databricks_updated_2/medshield_project/data_quality_checks_20261129.sql`; step 7 of the reload runbook). Status
+load (`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/data_quality_checks_20261129.sql`; step 7 of the reload runbook). Status
 uses the larger of value share and row share. Current result: 7 pass, 3 warn (missing net sales 2.2% of rows, mostly the
 2023 workbook; medicine without a generic 5.7% of rows), 5 info.
 
@@ -814,7 +814,7 @@ The original Gold v0 source and receipt remain the provenance for frozen studies
 **Decision (30 November 2026, Adrian):** the analytical-warehouse layer is rebuilt by the Databricks job
 `medshield-warehouse-refresh` (`databricks_updated_2/jobs/medshield_warehouse_refresh.job.json`, job 1086024686425733):
 verify classified Silver v1 and Gold v1 (decision 055) → `08_reference_area` → `07_reference_catalog` →
-`10_product_marts` → `09_data_quality` (`databricks_updated_2/medshield_project/warehouse_refresh/`). The notebooks replace
+`10_product_marts` → `09_data_quality` (`databricks_updated_2/medshield_project/03_warehouse_refresh/`). The notebooks replace
 the local area, catalog and data-quality runners. The area view SQL now reads Gold v1, so rerunning it keeps the
 decision-055 binding. New derived tables: `dim_product_v1` and `mart_business_category_monthly_v1`; the release-bound marts
 are unchanged. `reference_generic_v2` keeps 10 years of Delta history because Gold v1 verification reads its version 272.
@@ -879,7 +879,7 @@ change in this step).
 lines priced at cost × the product's median price/cost ratio and 33 at cost × the company-wide ratio (2.86), ₱2,928,434 in
 total. They are stored in the create-only table `adj_unpriced_estimates_v1` with their basis and approver, and shown in
 `vw_itemized_generic_adjusted_v1`, where `net_sales_basis` separates `recorded`, `approved_estimate` and `missing`
-(`databricks_updated_2/medshield_project/approved_unpriced_estimates_20261130.sql`). Recorded sales stay ₱638,015,351.53;
+(`databricks_updated_2/medshield_project/03_warehouse_refresh/sql/approved_unpriced_estimates_20261130.sql`). Recorded sales stay ₱638,015,351.53;
 recorded plus approved estimates is ₱640,943,785.74. Gold v1 and the default views are unchanged, so estimates never mix
 into recorded figures unless an analysis chooses the adjusted view. The 27 lines without cost and 13 without a basis
 remain missing until the client answers.
@@ -1036,13 +1036,41 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - Peso error is attributed to concentrated large orders (231 documents, 44.6% of net; 20.7% floor with perfect large-order knowledge). The next improvement is dated tender/PO data, not new models (`docs/FORECAST_DATA_REQUIREMENTS.md`).
 - Retired models keep the register rule: at most one new pre-registered attempt with a stated reason. Under decision 070 no prospective test is possible within the study.
 
-## 073. Contract sales shown as totals beside itemized sales
+## 073. Databricks workspace numbered by stage; unused warehouse objects archived; unit-cost reference moved into Gold
+
+**Decision (4 December 2026, Adrian):** reorganize `/Workspace/medshield/` by pipeline stage, archive warehouse objects that nothing uses, keep the names of tables the system uses, and serve the prescriptive unit-cost reference from Gold instead of gateway code. This supersedes decision 008's "remote `/Workspace/medshield/` destinations remain unchanged".
+
+**What changed (all verified the same day; evidence in [outputs/databricks_cleanup_20261204/](../outputs/databricks_cleanup_20261204/README.md)):**
+- Workspace: 273 objects moved into `01_sales_intake/`, `02_warehouse_build/`, `03_warehouse_refresh/` (notebooks numbered in the order their Job runs them), `lib/` (shared modules and the reviewed Silver parser copy), `90_source_files/` (raw sales, reference, DOH and PAGASA files) and `99_archive/<month>_<topic>/`. Remote file bytes were moved as they were; only `/Workspace/...` path strings in 10 active notebooks changed. The five Jobs keep their IDs and point to the new notebooks. The local `databricks_updated_2/medshield_project/` mirrors the deployed files in the same folders.
+- Warehouse: 43 objects (37 legacy `sales_restart_*`/`external_restart_*` tables and 6 old views) were deep-cloned at their exact Delta version into `workspace.medshield_archive` (row counts matched, manifest in `medshield_archive.archive_manifest`) and then dropped. None was named by any of 1,272 distinct gateway or offline-job queries from the last 30 days, and an `EXPLAIN` replay of those queries gave the same 1,243 passes before and after the drop.
+- Kept on purpose: the active release tables (including `release_5df98130b9ec13ef_gold_itemized_v0`, which the gateway reads, and the frozen `gold_contracts_v0` under decision 026), the `*_source_20261022` rollback release bound by `DATABRICKS_DESCRIPTIVE_SCHEMA`, the original-source lineage schemas and every object a repository loader or study names.
+- Labels: every MedShield schema carries a role comment (LIVE, ROLLBACK, FROZEN LINEAGE, EVIDENCE, archive). Table metadata was not changed, because a comment or property adds a Delta version and pinned readers such as the family mapping check require version 0.
+- Unit-cost reference: the 65-family / 100-product reference (SHA-256 `49a71278…160fd`, as of 2026-09) is stored in `workspace.medshield_warehouse.reference_prescriptive_unit_cost_v1` (one row, Delta version 0). `backend/src/unitCostReference.ts` reads it, requires version 0 and the pinned checksum, and fails closed; the 1,690-line `prescriptiveUnitReference.ts` was removed. Live output for lead times 7, 14 and 30 days is identical to the previous embedded version apart from two added provenance fields.
+
+**Consequences:**
+- Recover an archived table with `CREATE TABLE <original> DEEP CLONE workspace.medshield_archive.<schema>__<table>`; view bodies are in the manifest. The archived one-off notebooks in `99_archive/` still contain their old hard-coded paths and are not meant to be run.
+- Deploy refresh notebooks with `scripts/ops/warehouse-deploy.ts` (now targets `03_warehouse_refresh/`). Local `lib/warehouse_pipeline.py` and `lib/warehouse_runners.py` carry offline additions that were never deployed; that drift predates this change.
+- Databricks remains the only source of served analytical numbers. The model register (`modelRegister.ts`) stays as recorded test evidence, labelled as such.
+
+## 074. Supabase keeps identity, roles, audit and planning decisions only; legacy analytical schemas archived
+
+**Decision (4 December 2026, Adrian):** apply the planning-decision migration (`20261117020000_planning_decisions.sql`, gate G06) to the live project, and archive, then drop, the legacy Supabase analytical objects. Databricks Gold stays the only analytical source (rule 7).
+
+**What changes:**
+- Migration `20261204120000_archive_legacy_analytical_schemas.sql` renames `medshield_common`, `medshield_etl`, `medshield_sales`, `medshield_external` and `medshield_analytics` to `medshield_archive_<name>`, and moves the old `public.vw_*` views and the `refresh_sales_aggregates` / `sync_databricks_yearly_sales_candidate` routines into `medshield_archive` with a `public__` prefix. A rename keeps every row, index, sequence, policy and grant unchanged, so the archive is exact and reversible (`alter schema … rename to …`). `medshield_archive.archive_manifest` records each object with its exact row count. All API roles (`anon`, `authenticated`, `service_role`) lose access to every archive schema.
+- The migration stops and rolls back if any view, foreign key or routine outside the archive still depends on an archived object, or if a legacy schema name survives.
+- The last writer is retired: `POST /api/integrations/databricks/sync/yearly` now returns `410 YEARLY_SYNC_RETIRED` for administrators (others still get 401/403), `databricksYearlySync.ts` and `supabaseWarehouse.ts` are removed, and the offline Python writer in `services/data_pipeline.py` no longer writes to Supabase.
+- Inventory before the change (live, 4 December 2026): 57 relations and 1 routine (`refresh_sales_aggregates`) in the five schemas, plus the public yearly-sync routine; the largest table held 192 rows; the yearly candidate copy held 9 rows and was never read.
+- `public.rls_auto_enable` stays: it is an event-trigger helper, not analytical.
+
+**Applied live on 4 December 2026** (Management API): exposed schemas narrowed, both migrations applied, check clean. **Order of operations:** run `supabase/verification/legacy_analytical_retirement_check.sql` (read-only), remove the five schemas from Project Settings → API → Exposed schemas, apply `20261117020000_planning_decisions.sql`, apply `20261204120000_archive_legacy_analytical_schemas.sql`, run the check again. Evidence: [outputs/supabase_cleanup_20261204/](../outputs/supabase_cleanup_20261204/README.md).
+## 075. Contract sales shown as totals beside itemized sales
 
 **Decision (5 December 2026, client approval relayed by Adrian):** contract sales may appear as totals only (amount and
 recorded month) beside itemized net sales on the yearly performance chart, the monthly sales trend and the buyer-sector
 Y/Y comparison. This narrows decision 026 for these totals; everything else in 026 stands.
 
-- **Databricks:** `databricks_updated_2/medshield_project/contract_totals_20261205.sql` creates
+- **Databricks:** `databricks_updated_2/medshield_project/03_warehouse_refresh/sql/contract_totals_20261205.sql` creates
   `workspace.medshield_warehouse.vw_contract_totals_monthly_v1` from the pinned Gold contract candidates (`VERSION AS OF 0`)
   and the create-only `ref_workbook_stated_totals_v1` (workbook footer totals, labelled stated and unverified). It is in
   `scripts/ops/warehouse-deploy.ts`.
@@ -1055,4 +1083,23 @@ Y/Y comparison. This narrows decision 026 for these totals; everything else in 0
 
 **Consequence:** contracts still never enter forecasts, inventory, products, areas, buyer sectors or model training. The
 stated totals are a reference marker, not observations; the gap beyond contracts (other withheld rows) stays unexplained.
+
+## 076. SO3 Prophet comparison, SO4 policy & expiry comparison, and SO4 EOQ sensitivity surfaced in the dashboard
+
+**Decision (6 December 2026, Adrian):** surface three previously offline SO3/SO4 evidence views inside the dashboard without weakening Decisions 017, 068, 069, or 073:
+
+- **SO3 Prophet with disease & rainfall regressors (`Sales Forecasts → Research`):** immutable Delta version-0 table `workspace.medshield_warehouse.reference_prophet_comparison_v1_candidate` (SHA-256 `dccbfcb6f5ed0b5c1b05416b22c83a813edd52ad9921f5761fef8473d6757e19`), served via `GET /api/sales/prophet-comparison` with live Gold routine-sales reconciliation and fail-closed `503`. Both `Prophet (univariate)` and `Prophet + external regressors` are listed as retired benchmarks in `backend/src/modelRegister.ts` with `View comparison` links to `#prophetComparison`. Decision 017 stands (`mean_6` stays reference; disease/weather inform preparedness only).
+- **SO4 Stock policy comparison & simulated expiry ≤ 5% (`Inventory Planning → Policy comparison`):** immutable Delta version-0 table `workspace.medshield_warehouse.reference_so4_policy_replay_v1_candidate` (SHA-256 `395319abe3947b43c4926885bea7d8a00b1d49f15ba075403e85044ceaa9a030`), served via `GET /api/sales/so4-policy-comparison` with Gold release verification and fail-closed `503`. Displays `SINGLE`, `COVER`, and `SEGMENT` fill rate, average stock held, simulated expiry vs. the ≤ 5% target, B3 annual net value (`53/54` robustness), and B1 demand-pattern service targets across client operating settings (Decision 068).
+- **SO4 Economic Order Quantity (EOQ) & Reorder Point (ROP) sensitivity (`Inventory Planning → EOQ sensitivity`):** immutable Delta version-0 table `workspace.medshield_warehouse.reference_so4_eoq_rop_sensitivity_v1_candidate` (SHA-256 `7e95285e9521b21a3ae136db756ace5b9fc83d7f05c86828357077f003881782`, built from `outputs/eoq_client_inputs_20261202/results.json` and `rop_results.json`), served via `GET /api/sales/so4-eoq-sensitivity` with Gold release verification and fail-closed `503`. Sweeps 192 routine medicine ingredients (₱21.0M/yr · ₱57.7k/day at cost) across 12%–15% holding rates, ₱500–₱5,000 per-order costs (marking ₱1,000 as a pending researcher estimate), and client lead times (`7 / 14 / 30` days), displaying `ROP = average daily demand × lead time + empirical safety stock` (`₱1.45M / ₱2.28M / ₱3.89M`) in the KPI strip, sensitivity grid column, lead-time breakdown, and top-15 ingredient schedule, scoped strictly to non-contract routine top-ups under Decision 068 (`scenario_only: true`, `procurement_approved: false`). Decision 069 stands intact: no manual Integer LP / scenario-builder UI is mounted in the dashboard (existing backend LP routes and tests stay intact). *(EOQ & ROP UI and gateway route subsequently removed under Decision 077.)*
+
+## 077. Economic Order Quantity (EOQ) & Reorder Point (ROP) feature removed from dashboard and gateway (supersedes EOQ/ROP part of 076)
+
+**Decision (6 December 2026, Adrian):** remove the Economic Order Quantity (EOQ) & Reorder Point (ROP) sensitivity feature from Inventory Planning and the Express gateway.
+
+**What changed:**
+- **Frontend:** deleted `frontend/services/api/so4-eoq-sensitivity-panel.ts`, unmounted `installSo4EoqSensitivityPanel` from `frontend/hooks/use-dashboard-runtime.ts`, removed the `EOQ sensitivity` tab from `frontend/services/api/planning-workspace.ts` (Inventory Planning now has three tabs: `Stock review`, `Policy comparison`, and `Medicine watchlist`), and removed `'so4EoqCanvas'` from `frontend/services/api/chart-business-answers.ts`.
+- **Backend & ops:** deleted `backend/src/so4EoqSensitivity.ts` and `backend/tests/so4EoqSensitivity.test.ts`, removed `GET /api/sales/so4-eoq-sensitivity` from `backend/src/server.ts`, and removed `readSo4EoqSensitivity` from `scripts/ops/smoke-readers.ts`.
+- **Preserved:** SO3 Prophet comparison (`Sales Forecasts → Research`), SO4 Policy comparison (`Inventory Planning → Policy comparison`), Stock review (`sales_led_family_policy_v2`, Automatic Baseline Plan, Category Stock Posture, readiness range), Medicine watchlist, offline evidence in `outputs/eoq_client_inputs_20261202/`, historical Databricks candidate tables, and legacy Decision 069 backend LP/planning routes stay intact.
+
+
 

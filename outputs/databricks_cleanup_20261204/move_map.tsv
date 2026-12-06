@@ -1,0 +1,274 @@
+object_type	role	old_path	new_path
+FILE	ARCHIVE	/Workspace/medshield/category_releases/category_b160d6aad4376d64/manifest.json	/Workspace/medshield/99_archive/2026-10_category_releases/category_b160d6aad4376d64/manifest.json
+FILE	ARCHIVE	/Workspace/medshield/category_releases/category_b160d6aad4376d64/publication_contract.json	/Workspace/medshield/99_archive/2026-10_category_releases/category_b160d6aad4376d64/publication_contract.json
+FILE	ARCHIVE	/Workspace/medshield/category_releases/category_b160d6aad4376d64/category_acceptance.json	/Workspace/medshield/99_archive/2026-10_category_releases/category_b160d6aad4376d64/category_acceptance.json
+FILE	ARCHIVE	/Workspace/medshield/category_releases/category_b160d6aad4376d64/accepted_product_master.csv	/Workspace/medshield/99_archive/2026-10_category_releases/category_b160d6aad4376d64/accepted_product_master.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2025.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2025.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2017.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2017.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2022.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2022.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2018.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2018.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2019.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2019.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2021.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2021.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2023.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2023.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2020.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2020.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2024.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2024.csv
+FILE	SOURCE	/Workspace/medshield/medshield_project_csv/medshield_data_2026.csv	/Workspace/medshield/90_source_files/sales_csv/medshield_data_2026.csv
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/predecessor_product_master_review.csv	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/predecessor_product_master_review.csv
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/MedShield_product_classification_filled_final.xlsx	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/MedShield_product_classification_filled_final.xlsx
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/category_transitions.csv	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/category_transitions.csv
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/classification_proposals.json	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/classification_proposals.json
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/manifest.json	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/manifest.json
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/live_product_parity.json	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/live_product_parity.json
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/current_source_capture.json	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/current_source_capture.json
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/OPERATOR.md	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/OPERATOR.md
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/validate_classification_preview.py	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/validate_classification_preview.py
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/release_validation.py	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/release_validation.py
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/classification_proposals.csv	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/classification_proposals.csv
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/candidate_verification.json	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/candidate_verification.json
+FILE	ARCHIVE	/Workspace/medshield/classification_releases/classification_52342363a7ef3211/product_master_review.csv	/Workspace/medshield/99_archive/2026-10_classification_releases/classification_52342363a7ef3211/product_master_review.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Cuyo Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Cuyo Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Dagupan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Dagupan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Calayan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Calayan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Clark Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Clark Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Daet Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Daet Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Casiguran Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Casiguran Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Sinait Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Sinait Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Ambulong Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Ambulong Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Butuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Butuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Baguio Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Baguio Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Borongan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Borongan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Cabanatuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Cabanatuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Cotabato Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Cotabato Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/CLSU Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/CLSU Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Coron Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Coron Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Catarman Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Catarman Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Cubi Point Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Cubi Point Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Calapan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Calapan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Catbalogan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Catbalogan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Laguindingan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Laguindingan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Infanta Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Infanta Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Lumbia Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Lumbia Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Panglao Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Panglao Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/San Ildefonso Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/San Ildefonso Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Tagbilaran Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Tagbilaran Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Tuguegarao Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Tuguegarao Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Tayabas Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Tayabas Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Vigan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Vigan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Tanay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Tanay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Zamboanga Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Zamboanga Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Virac Synop Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Virac Synop Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Dauis Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Dauis Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Abucay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Abucay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Alabat Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Alabat Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Baler Radar Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Baler Radar Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Aparri Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Aparri Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/A.ReadMe.txt	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/A.ReadMe.txt
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Basco Radar Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Basco Radar Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Dipolog Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Dipolog Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/El Salvador Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/El Salvador Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/General Santos Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/General Santos Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Tacloban Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Tacloban Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Davao City Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Davao City Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Hinatuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Hinatuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Iloilo Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Iloilo Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Iba Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Iba Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Dumaguete Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Dumaguete Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Guiuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Guiuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Surigao Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Surigao Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Puerto Princesa Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Puerto Princesa Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Itbayat Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Itbayat Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Roxas City Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Roxas City Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Romblon Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Romblon Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Maasin Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Maasin Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Laoag Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Laoag Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Sangley Point Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Sangley Point Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Science Garden Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Science Garden Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Juban Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Juban Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Malaybalay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Malaybalay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Mactan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Mactan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/San Jose Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/San Jose Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Port Area Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Port Area Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Legazpi Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Legazpi Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/Masbate Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/Masbate Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20172020_batch1/NAIA Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20172020_batch1/NAIA Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Guiuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Guiuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Infanta Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Infanta Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Laoag Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Laoag Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/El Salvador Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/El Salvador Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Itbayat Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Itbayat Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Lumbia Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Lumbia Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Legazpi Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Legazpi Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Juban Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Juban Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Tayabas Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Tayabas Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/San Jose Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/San Jose Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Vigan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Vigan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Science Garden Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Science Garden Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Tacloban Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Tacloban Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Sinait Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Sinait Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Tanay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Tanay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Virac Synop Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Virac Synop Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Surigao Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Surigao Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Sangley Point Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Sangley Point Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Tuguegarao Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Tuguegarao Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Malaybalay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Malaybalay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Puerto Princesa Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Puerto Princesa Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Zamboanga Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Zamboanga Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/PAR_0km_2021_2024.xlsx	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/PAR_0km_2021_2024.xlsx
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/NAIA Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/NAIA Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Mactan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Mactan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Masbate Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Masbate Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Tagbilaran Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Tagbilaran Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Romblon Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Romblon Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Roxas City Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Roxas City Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Port Area Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Port Area Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Ambulong Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Ambulong Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Basco Radar Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Basco Radar Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Abucay Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Abucay Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Butuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Butuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Calayan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Calayan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/A.ReadMe.txt	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/A.ReadMe.txt
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Baler Radar Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Baler Radar Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Calapan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Calapan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Alabat Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Alabat Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Cabanatuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Cabanatuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Daet Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Daet Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/PAR_0km_2021_2024.pdf	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/PAR_0km_2021_2024.pdf
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Baguio Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Baguio Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Cubi Point Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Cubi Point Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/CLSU Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/CLSU Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Cuyo Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Cuyo Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Catarman Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Catarman Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Coron Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Coron Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Aparri Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Aparri Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Catbalogan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Catbalogan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Cotabato Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Cotabato Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Clark Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Clark Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Borongan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Borongan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Casiguran Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Casiguran Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Iloilo Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Iloilo Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Dauis Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Dauis Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Maasin Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Maasin Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Dagupan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Dagupan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Davao City Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Davao City Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/General Santos Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/General Santos Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Dumaguete Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Dumaguete Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Hinatuan Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Hinatuan Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Iba Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Iba Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/PAGASA_datasources/20212024_batch2/Dipolog Daily Data.csv	/Workspace/medshield/90_source_files/pagasa/20212024_batch2/Dipolog Daily Data.csv
+FILE	SOURCE	/Workspace/medshield/medshield_reference_csv/area_classification_mapping.csv	/Workspace/medshield/90_source_files/reference_csv/area_classification_mapping.csv
+FILE	SOURCE	/Workspace/medshield/medshield_reference_csv/transaction_evidence_review.csv	/Workspace/medshield/90_source_files/reference_csv/transaction_evidence_review.csv
+FILE	SOURCE	/Workspace/medshield/medshield_reference_csv/product_master_review.csv	/Workspace/medshield/90_source_files/reference_csv/product_master_review.csv
+FILE	SOURCE	/Workspace/medshield/medshield_reference_csv/likely_non_medical_product_candidates.csv	/Workspace/medshield/90_source_files/reference_csv/likely_non_medical_product_candidates.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/detailed/[2#DOH-142101914506_ Request for Daily Breakdown and Weekly Summary of Disease Surveillance Data (2021–2025).xlsx	/Workspace/medshield/90_source_files/doh/detailed/[2#DOH-142101914506_ Request for Daily Breakdown and Weekly Summary of Disease Surveillance Data (2021–2025).xlsx
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/weekly/[#DOH-313647129213] Weekly Reported Cases 2021-2025 (1).xlsx	/Workspace/medshield/90_source_files/doh/weekly/[#DOH-313647129213] Weekly Reported Cases 2021-2025 (1).xlsx
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Case Definitions.xlsx	/Workspace/medshield/90_source_files/doh/diseases_20182026/Case Definitions.xlsx
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Acute Flaccid Paralysis_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Acute Flaccid Paralysis_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Hand Foot and Mouth Disease_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Hand Foot and Mouth Disease_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Non-neonatal Tetanus_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Non-neonatal Tetanus_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Acute Bloody Diarrhea_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Acute Bloody Diarrhea_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Influenza-like Illness_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Influenza-like Illness_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Measles-Rubella_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Measles-Rubella_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Typhoid Fever_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Typhoid Fever_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Neonatal Tetanus_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Neonatal Tetanus_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Meningococcal Disease_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Meningococcal Disease_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Diphtheria_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Diphtheria_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Pertussis_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Pertussis_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Cholera_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Cholera_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Dengue_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Dengue_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Chikungunya_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Chikungunya_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Rotavirus_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Rotavirus_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Severe Acute Respiratory Infection_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Severe Acute Respiratory Infection_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Rabies_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Rabies_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Leptospirosis_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Leptospirosis_20260914.csv
+FILE	SOURCE	/Workspace/medshield/DOH_datasources/diseases_20182026/Acute Meningitis and Encephalitis Syndrome_20260914.csv	/Workspace/medshield/90_source_files/doh/diseases_20182026/Acute Meningitis and Encephalitis Syndrome_20260914.csv
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/source_rebuild.py	/Workspace/medshield/99_archive/2026-10_source_tools/source_rebuild.py
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_marts	/Workspace/medshield/02_warehouse_build/02_build_marts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/product_catalog.py	/Workspace/medshield/99_archive/2026-10_source_tools/product_catalog.py
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/01_external_bronze	/Workspace/medshield/99_archive/2026-09_external_restart/01_external_bronze
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/00_copy_workspace_sources	/Workspace/medshield/99_archive/2026-09_external_restart/00_copy_workspace_sources
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/02_external_silver	/Workspace/medshield/99_archive/2026-09_external_restart/02_external_silver
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/04_external_mapping_review.sql	/Workspace/medshield/99_archive/2026-09_external_restart/04_external_mapping_review.sql
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/03_external_gold	/Workspace/medshield/99_archive/2026-09_external_restart/03_external_gold
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/00_external_setup	/Workspace/medshield/99_archive/2026-09_external_restart/00_external_setup
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/external_restart/06_external_restart_system_bridge.sql	/Workspace/medshield/99_archive/2026-09_external_restart/06_external_restart_system_bridge.sql
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129	/Workspace/medshield/99_archive/2026-11_classify_itemized_v1_20261129/classify_itemized_20261129
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/intake_stage_silver	/Workspace/medshield/01_sales_intake/02_stage_silver
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_seed	/Workspace/medshield/02_warehouse_build/01_seed_warehouse
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/validate_fact_monthly_population.py	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/validate_fact_monthly_population.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/VALIDATION_QUERY.py	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/VALIDATION_QUERY.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/references/source_rebuild_20261022.json	/Workspace/medshield/99_archive/2026-10_references/source_rebuild_20261022.json
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/references/catalog_publication.json	/Workspace/medshield/99_archive/2026-10_references/catalog_publication.json
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/references/category_acceptance.json	/Workspace/medshield/99_archive/2026-10_references/category_acceptance.json
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261027_stage_original_itemized_stl	/Workspace/medshield/99_archive/2026-10_maintenance/20261027_stage_original_itemized_stl
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_reconcile_original_vs_serving	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_reconcile_original_vs_serving
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_stage_accepted_categories	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_stage_accepted_categories
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_assess_original_sales	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_assess_original_sales
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_validate_classification	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_validate_classification
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_review_original_financial_scope	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_review_original_financial_scope
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261026_create_classification_review_preview	/Workspace/medshield/99_archive/2026-10_maintenance/20261026_create_classification_review_preview
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261027_original_itemized_stl_review	/Workspace/medshield/99_archive/2026-10_maintenance/20261027_original_itemized_stl_review
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/maintenance/20261027_original_monthly_review	/Workspace/medshield/99_archive/2026-10_maintenance/20261027_original_monthly_review
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/decomposition/extract.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/decomposition/extract.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/decomposition/load_warehouse.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/decomposition/load_warehouse.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/decomposition/decompose.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/decomposition/decompose.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/area_classification/area_classification_v2_20261119.sql	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/area_classification/area_classification_v2_20261119.sql
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/area_classification/run_v2.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/area_classification/run_v2.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/area_classification/load_warehouse.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/area_classification/load_warehouse.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/area_classification/area_classification_20261118.sql	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/area_classification/area_classification_20261118.sql
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/area_classification/estimate.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/area_classification/estimate.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/quarterlyRange.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/gateway_logic/quarterlyRange.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/activeIngredientDemand.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/gateway_logic/activeIngredientDemand.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/decompositionInsights.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/gateway_logic/decompositionInsights.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/areaClassification.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/gateway_logic/areaClassification.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/external_sources/build.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/external_sources/build.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/external_sources/load_warehouse.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/external_sources/load_warehouse.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/external_sources/validate_rsi.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/external_sources/validate_rsi.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/standardize.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/standardize.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/unit_strength_check.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/unit_strength_check.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/billed_unit_v2.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/billed_unit_v2.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/research_top200.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/research_top200.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/product_unit_breakdown.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/product_unit_breakdown.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/finalize_catalog.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/finalize_catalog.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/load_warehouse.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/catalog_units/load_warehouse.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/docs/NEW_MONTH_REFRESH_RUNBOOK.md	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/docs/NEW_MONTH_REFRESH_RUNBOOK.md
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/ingredient_segments/run.py	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/ingredient_segments/run.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/analytics_20261121/ingredient_segments/load_warehouse.ts	/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/ingredient_segments/load_warehouse.ts
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/catalog_publication.py	/Workspace/medshield/99_archive/2026-10_source_tools/catalog_publication.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/05_sales_restart_system_bridge.sql	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/05_sales_restart_system_bridge.sql
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/06_sales_stl	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/06_sales_stl
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/08_predictive_frozen_input	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/08_predictive_frozen_input
+FILE	ACTIVE	/Workspace/medshield/medshield_project/controlled_sales_intake.py	/Workspace/medshield/lib/controlled_sales_intake.py
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_runners.py	/Workspace/medshield/lib/warehouse_runners.py
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/09_data_quality	/Workspace/medshield/03_warehouse_refresh/06_data_quality
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/10_product_marts	/Workspace/medshield/03_warehouse_refresh/04_product_marts
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/data/catalog_standardized_v2.csv	/Workspace/medshield/03_warehouse_refresh/data/catalog_standardized_v2.csv
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/data/scope_medical_overrides.csv	/Workspace/medshield/03_warehouse_refresh/data/scope_medical_overrides.csv
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/08_reference_area	/Workspace/medshield/03_warehouse_refresh/02_reference_area
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_region_confirmed_20261129.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_region_confirmed_20261129.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/data_quality_checks_20261129.sql	/Workspace/medshield/03_warehouse_refresh/sql/data_quality_checks_20261129.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_classification_v2_20261119.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_classification_v2_20261119.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_names_20261129.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_names_20261129.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_region_names_20261129.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_region_names_20261129.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/approved_unpriced_estimates_20261130.sql	/Workspace/medshield/03_warehouse_refresh/sql/approved_unpriced_estimates_20261130.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_pharma_quezon_20261129.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_pharma_quezon_20261129.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/sql/area_classification_20261118.sql	/Workspace/medshield/03_warehouse_refresh/sql/area_classification_20261118.sql
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/11_dq_followups	/Workspace/medshield/03_warehouse_refresh/05_dq_followups
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/warehouse_refresh/07_reference_catalog	/Workspace/medshield/03_warehouse_refresh/03_reference_catalog
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/original_source_20261130/classify_itemized_20261130	/Workspace/medshield/03_warehouse_refresh/01_classify_itemized_v2
+DASHBOARD	ARCHIVE	/Workspace/medshield/medshield_project/MedShield Sales Analytics — Candidate.lvdash.json	/Workspace/medshield/99_archive/2026-09_lakeview_dashboard/MedShield Sales Analytics — Candidate.lvdash.json
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/sales_bridge_databrick_2.py	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/sales_bridge_databrick_2.py
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/intake_stage_gold	/Workspace/medshield/01_sales_intake/03_stage_gold
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/descriptive_20261117.sql	/Workspace/medshield/99_archive/2026-11_loose_sql/descriptive_20261117.sql
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/sales_csv_assessment.py	/Workspace/medshield/99_archive/2026-10_source_tools/sales_csv_assessment.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/verify_local_sources.py	/Workspace/medshield/99_archive/2026-10_source_tools/verify_local_sources.py
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/intake_stage_bronze	/Workspace/medshield/01_sales_intake/01_stage_bronze
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/original_source_20261026/01_original_sales_bronze_20261026	/Workspace/medshield/99_archive/2026-10_original_source_20261026/01_original_sales_bronze_20261026
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/original_source_20261026/02_original_sales_silver_20261026	/Workspace/medshield/99_archive/2026-10_original_source_20261026/02_original_sales_silver_20261026
+NOTEBOOK	ARCHIVE	/Workspace/medshield/medshield_project/original_source_20261026/03_original_sales_gold_20261026	/Workspace/medshield/99_archive/2026-10_original_source_20261026/03_original_sales_gold_20261026
+FILE	ACTIVE	/Workspace/medshield/medshield_project/original_source_20261026/silver_parser_20261026.py	/Workspace/medshield/lib/original_source_20261026/silver_parser_20261026.py
+NOTEBOOK	ACTIVE	/Workspace/medshield/medshield_project/intake_promote	/Workspace/medshield/01_sales_intake/04_promote_release
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/area_classification_20261118.sql	/Workspace/medshield/99_archive/2026-11_loose_sql/area_classification_20261118.sql
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/04_sales_restart_monthly_bridge.py	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/04_sales_restart_monthly_bridge.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/07_predictive_contracts.sql	/Workspace/medshield/99_archive/2026-09_sales_restart_scripts/07_predictive_contracts.sql
+FILE	ACTIVE	/Workspace/medshield/medshield_project/warehouse_pipeline.py	/Workspace/medshield/lib/warehouse_pipeline.py
+FILE	ARCHIVE	/Workspace/medshield/medshield_project/area_classification_v2_20261119.sql	/Workspace/medshield/99_archive/2026-11_loose_sql/area_classification_v2_20261119.sql

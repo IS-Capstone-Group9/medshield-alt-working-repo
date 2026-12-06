@@ -51,7 +51,7 @@
     {
       "task_key": "promote",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/intake_promote",
+        "notebook_path": "/Workspace/medshield/01_sales_intake/04_promote_release",
         "source": "WORKSPACE",
         "base_parameters": {
           "ingestion_id": "{{job.parameters.ingestion_id}}",

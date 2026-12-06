@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>
+      text {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      }
+      .title { font-size: 24px; font-weight: 700; fill: #0F2A44; letter-spacing: -0.3px; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #475569; }
+      .col-title { font-size: 16px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.6px; }
+      .col-sub { font-size: 12px; font-weight: 500; fill: #CBD5E1; }
+      .track1-label { font-size: 11px; font-weight: 700; fill: #1E40AF; letter-spacing: 0.7px; }
+      .track2-label { font-size: 11px; font-weight: 700; fill: #B45309; letter-spacing: 0.7px; }
+      .out1-label { font-size: 11px; font-weight: 700; fill: #0F766E; letter-spacing: 0.7px; }
+      .card-title { font-size: 13.5px; font-weight: 700; fill: #0F2A44; }
+      .body { font-size: 12px; font-weight: 400; fill: #334155; }
+      .body-sm { font-size: 11.3px; font-weight: 400; fill: #334155; }
+      .body-bold { font-size: 12px; font-weight: 600; fill: #0F2A44; }
+      .pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+      .chip-text { font-size: 10.5px; font-weight: 600; fill: #0F2A44; }
+      .divider-text { font-size: 10.5px; font-weight: 700; fill: #9A3412; letter-spacing: 0.2px; }
+      .strip-title { font-size: 11.5px; font-weight: 700; fill: #0F2A44; letter-spacing: 0.5px; }
+      .strip-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .footer-text { font-size: 12px; font-weight: 600; fill: #334155; }
+    </style>
+
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F2A44" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrowBlue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1.5 L10.5,6 L1,10.5 L3.2,6 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1.5 L10.5,6 L1,10.5 L3.2,6 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,2 L10,6 L1,10 L3,6 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowMini" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp White Background -->
+  <rect x="0" y="0" width="1600" height="900" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="36" y="24" width="6" height="54" rx="3" fill="#0F2A44"/>
+  <text x="54" y="48" class="title">MedShield DSS — Conceptual Framework (Input → Process → Output)</text>
+  <text x="54" y="72" class="subtitle">Two-Track, Evidence-Bounded Decision-Support System for Pharmaceutical Distribution · Jan 2017 – Sep 2026 (Gold v2)</text>
+
+  <!-- Header Right Badge -->
+  <rect x="1250" y="34" width="314" height="34" rx="17" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="1268" cy="51" r="4.5" fill="#0F766E"/>
+  <text x="1280" y="55" class="pill-text">Advisory DSS · Fail-Closed · No Auto-Procurement</text>
+
+  <!-- ===================================================================== -->
+  <!-- COLUMN 1: INPUT (x=36..456, w=420)                                    -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="104" width="420" height="712" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M36,116 Q36,104 48,104 L444,104 Q456,104 456,116 L456,150 L36,150 Z" fill="#0F2A44"/>
+  <text x="54" y="133" class="col-title">1. INPUT</text>
+  <text x="438" y="132" text-anchor="end" class="col-sub">Data &amp; Parameters</text>
+
+  <!-- Input Track 1 -->
+  <rect x="50" y="162" width="392" height="378" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="64" y="183" class="track1-label">TRACK 1 · INTERNAL SALES &amp; OPERATING INPUTS</text>
+
+  <!-- Card 1A -->
+  <rect x="62" y="195" width="368" height="170" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="76" y="218" class="card-title">Historical Sales Records</text>
+  <text x="76" y="242" class="body">• Jan 2017 – Sep 2026 (107 observed months)</text>
+  <text x="76" y="264" class="body">• 40,171 lines · ₱638.02M eligible net sales</text>
+  <text x="76" y="286" class="body">• Contracts excluded at every layer (Decision 026)</text>
+  <text x="76" y="308" class="body">• Province known: 93.6% (CALABARZON / IV-B / V)</text>
+  <text x="76" y="330" class="body">• Limits: no stock, batch/expiry, or customer IDs</text>
+  <text x="76" y="352" class="body-sm" fill="#64748B">  Final available month: Sep 2026 (Decision 070)</text>
+
+  <!-- Card 1B -->
+  <rect x="62" y="377" width="368" height="149" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="76" y="400" class="card-title">Operating &amp; Planning Parameters</text>
+  <text x="76" y="424" class="body">• Client verbal profile (Decision 068):</text>
+  <text x="86" y="444" class="body">7–30 days lead time · 24–36 mo shelf life</text>
+  <text x="76" y="466" class="body">• Client expiry benchmark: ₱0.5M–₱1.0M / yr</text>
+  <text x="76" y="488" class="body">• Swept assumptions: ₱1,000 order cost, capital</text>
+  <text x="86" y="508" class="body">cost (10%), and lost-sale share</text>
+
+  <!-- Input Track 2 -->
+  <rect x="50" y="574" width="392" height="228" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="64" y="595" class="track2-label">TRACK 2 · EXTERNAL PUBLIC CONTEXT</text>
+
+  <rect x="62" y="607" width="368" height="181" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="76" y="630" class="card-title">Health, Weather &amp; Regional Open Data</text>
+  <text x="76" y="654" class="body">• DOH territory disease surveillance records</text>
+  <text x="76" y="676" class="body">• PAGASA &amp; NASA POWER weather observations</text>
+  <text x="76" y="698" class="body">• PSA Medicines CPI, Census &amp; PhilGEPS awards</text>
+  <text x="76" y="720" class="body">• Cited clinical protocols (protocol_map_v0_1)</text>
+  <text x="76" y="742" class="body">• 17-source PH / SEA literature benchmarks</text>
+  <rect x="76" y="754" width="268" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="210" y="769" text-anchor="middle" class="divider-text">Preparedness only · Never enters sales forecast</text>
+
+  <!-- ===================================================================== -->
+  <!-- COLUMN 2: PROCESS (x=516..1084, w=568)                                -->
+  <!-- ===================================================================== -->
+  <rect x="516" y="104" width="568" height="712" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M516,116 Q516,104 528,104 L1072,104 Q1084,104 1084,116 L1084,150 L516,150 Z" fill="#0F2A44"/>
+  <text x="534" y="133" class="col-title">2. PROCESS</text>
+  <text x="1066" y="132" text-anchor="end" class="col-sub">Medallion Pipeline &amp; Two-Track Analytics</text>
+
+  <!-- Medallion Foundation Strip -->
+  <rect x="530" y="162" width="540" height="62" rx="8" fill="#EEF2F6" stroke="#94A3B8" stroke-width="1"/>
+  <text x="544" y="180" class="strip-title">DATABRICKS UNITY CATALOG · CONTROLLED DATA PIPELINE</text>
+
+  <rect x="544" y="189" width="154" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="621" y="206" text-anchor="middle" class="chip-text">Bronze · Raw Evidence</text>
+  <line x1="701" y1="202" x2="720" y2="202" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowMini)"/>
+
+  <rect x="723" y="189" width="154" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="800" y="206" text-anchor="middle" class="chip-text">Silver · Quality Gates</text>
+  <line x1="880" y1="202" x2="899" y2="202" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowMini)"/>
+
+  <rect x="902" y="189" width="154" height="26" rx="6" fill="#0F2A44"/>
+  <text x="979" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Gold v2 · Marts</text>
+
+  <!-- Process Track 1 Analytics -->
+  <rect x="530" y="236" width="540" height="304" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="544" y="256" class="track1-label">TRACK 1 · SALES-ONLY ANALYTICS MODULES (SO1–SO4)</text>
+
+  <!-- SO1 Card -->
+  <rect x="542" y="268" width="252" height="122" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="542" y="268" width="4" height="122" rx="2" fill="#1D4ED8"/>
+  <text x="556" y="290" class="card-title">SO1 · Descriptive &amp; Diagnostic</text>
+  <text x="556" y="313" class="body-sm">• Matched YoY &amp; margin mix drivers</text>
+  <text x="556" y="334" class="body-sm">• Routine vs. ≥₱500k large orders</text>
+  <text x="556" y="355" class="body-sm">• Area shares &amp; retrospective STL</text>
+  <text x="556" y="376" class="body-sm">• PSA CPI real-growth benchmark</text>
+
+  <!-- SO2 Card -->
+  <rect x="806" y="268" width="252" height="122" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="806" y="268" width="4" height="122" rx="2" fill="#1D4ED8"/>
+  <text x="820" y="290" class="card-title">SO2 · Product &amp; Area Review</text>
+  <text x="820" y="313" class="body-sm">• Family ABC–XYZ classification</text>
+  <text x="820" y="334" class="body-sm">• P5 "sells next month" rule (AUC 0.87)</text>
+  <text x="820" y="355" class="body-sm">• Activity watchlist (301/320 hits)</text>
+  <text x="820" y="376" class="body-sm">• Prior-year ABC vs. XGBoost check</text>
+
+  <!-- SO3 Card -->
+  <rect x="542" y="402" width="252" height="126" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="542" y="402" width="4" height="126" rx="2" fill="#1D4ED8"/>
+  <text x="556" y="424" class="card-title">SO3 · Predictive Evaluation</text>
+  <text x="556" y="447" class="body-sm">• Held-out &amp; frozen-origin scoring</text>
+  <text x="556" y="468" class="body-sm">• mean_2 quarterly / mean_6 monthly</text>
+  <text x="556" y="489" class="body-sm">• 80% peso ranges &amp; Day-20 check</text>
+  <text x="556" y="510" class="body-sm">• 23 model families tested vs. baseline</text>
+
+  <!-- SO4 Card -->
+  <rect x="806" y="402" width="252" height="126" rx="8" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="806" y="402" width="4" height="126" rx="2" fill="#1D4ED8"/>
+  <text x="820" y="424" class="card-title">SO4 · Prescriptive Planning</text>
+  <text x="820" y="447" class="body-sm">• FEFO stock-policy replay (pesos)</text>
+  <text x="820" y="468" class="body-sm">• Single vs. 2-mo vs. Segment policy</text>
+  <text x="820" y="489" class="body-sm">• Newsvendor targets (95%/90%/OOD)</text>
+  <text x="820" y="510" class="body-sm">• Large-order readiness reserve range</text>
+
+  <!-- Strict Two-Track Separation Divider -->
+  <line x1="534" y1="557" x2="1066" y2="557" stroke="#D97706" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="602" y="546" width="396" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="800" y="561" text-anchor="middle" class="divider-text">STRICT TRACK BOUNDARY · NO WEATHER / DISEASE FEED TO FORECASTS</text>
+
+  <!-- Process Track 2 -->
+  <rect x="530" y="574" width="540" height="150" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="544" y="594" class="track2-label">TRACK 2 · SEASONAL PREPAREDNESS (TERRITORY CONTEXT · SO3 TRACK 2)</text>
+
+  <rect x="542" y="605" width="516" height="107" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="542" y="605" width="4" height="107" rx="2" fill="#D97706"/>
+  <text x="556" y="627" class="body">• Rainfall &amp; temperature lag alignment to DOH dengue / leptospirosis / ILI burden</text>
+  <text x="556" y="650" class="body">• Literature validation across 17 PH / SEA studies (5 Consistent, 5 Partly, 0 Inconsistent)</text>
+  <text x="556" y="673" class="body">• Disease-to-medicine mapping as a stock-check planning aid (Decision 071)</text>
+  <text x="556" y="696" class="body-sm" fill="#9A3412">  Pre-registered disease → client sales test failed (0 of 6); tracks stay strictly separated</text>
+
+  <!-- Security & Gateway Strip -->
+  <rect x="530" y="736" width="540" height="66" rx="8" fill="#EEF2F6" stroke="#64748B" stroke-width="1.2"/>
+  <text x="544" y="759" class="strip-title">EXPRESS / TYPESCRIPT API GATEWAY  +  SUPABASE AUTH, MFA &amp; AUDIT (SO5)</text>
+  <text x="544" y="781" class="strip-sub">Server-only Databricks SQL reads · Offline Python models · Fail-closed (no mock/local fallback)</text>
+
+  <!-- ===================================================================== -->
+  <!-- COLUMN 3: OUTPUT (x=1144..1564, w=420)                                -->
+  <!-- ===================================================================== -->
+  <rect x="1144" y="104" width="420" height="712" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M1144,116 Q1144,104 1156,104 L1552,104 Q1564,104 1564,116 L1564,150 L1144,150 Z" fill="#0F2A44"/>
+  <text x="1162" y="133" class="col-title">3. OUTPUT</text>
+  <text x="1546" y="132" text-anchor="end" class="col-sub">Dashboard &amp; Review</text>
+
+  <!-- Output Track 1 -->
+  <rect x="1158" y="162" width="392" height="378" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="1172" y="183" class="out1-label">TRACK 1 · SALES &amp; INVENTORY DECISION SUPPORT</text>
+
+  <!-- Output Card 3A -->
+  <rect x="1170" y="195" width="368" height="102" rx="8" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1170" y="195" width="4" height="102" rx="2" fill="#0F766E"/>
+  <text x="1184" y="218" class="card-title">Sales &amp; Margin Insights (SO1–SO2)</text>
+  <text x="1184" y="241" class="body-sm">• Business Answer cards, YoY &amp; margin drivers</text>
+  <text x="1184" y="262" class="body-sm">• Confirmed area rankings &amp; product watchlists</text>
+  <text x="1184" y="283" class="body-sm">• Reconciled Gold v2 category breakdowns</text>
+
+  <!-- Output Card 3B -->
+  <rect x="1170" y="309" width="368" height="102" rx="8" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1170" y="309" width="4" height="102" rx="2" fill="#0F766E"/>
+  <text x="1184" y="332" class="card-title">Activity Forecasts &amp; Peso Ranges (SO3)</text>
+  <text x="1184" y="355" class="body-sm">• Quarterly (9.99% WAPE) &amp; monthly receipt outlook</text>
+  <text x="1184" y="376" class="body-sm">• 80% budget bands for routine &amp; total pesos</text>
+  <text x="1184" y="397" class="body-sm">• Past accuracy audits &amp; forecast-miss drivers</text>
+
+  <!-- Output Card 3C -->
+  <rect x="1170" y="423" width="368" height="104" rx="8" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1170" y="423" width="4" height="104" rx="2" fill="#0F766E"/>
+  <text x="1184" y="446" class="card-title">Advisory Stock Policies (SO4)</text>
+  <text x="1184" y="469" class="body-sm">• Single policy (+₱1.7M–₱3.0M/yr vs. lean)</text>
+  <text x="1184" y="490" class="body-sm">• 95% / 90% / on-demand service targets</text>
+  <text x="1184" y="511" class="body-sm">• Automatic baseline plan &amp; readiness range</text>
+
+  <!-- Output Track 2 -->
+  <rect x="1158" y="574" width="392" height="118" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="1172" y="594" class="track2-label">TRACK 2 · SEASONAL PREPAREDNESS AIDS</text>
+
+  <rect x="1170" y="604" width="368" height="76" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1" filter="url(#cardShadow)"/>
+  <rect x="1170" y="604" width="4" height="76" rx="2" fill="#D97706"/>
+  <text x="1184" y="626" class="card-title">Seasonal &amp; Health Workspace</text>
+  <text x="1184" y="647" class="body-sm">• 16-province wet-season &amp; dengue watch calendar</text>
+  <text x="1184" y="667" class="body-sm">• Medicine Outlook &amp; Regional Health Market</text>
+
+  <!-- Governance & Human Review Box -->
+  <rect x="1158" y="704" width="392" height="98" rx="10" fill="#FFFFFF" stroke="#0F2A44" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="1172" y="726" class="card-title">Next.js Dashboard &amp; Human Review (SO5)</text>
+
+  <!-- Evidence Provenance Chips -->
+  <rect x="1172" y="736" width="58" height="20" rx="4" fill="#E0F2FE"/>
+  <text x="1201" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0369A1">Observed</text>
+
+  <rect x="1234" y="736" width="50" height="20" rx="4" fill="#EDE9FE"/>
+  <text x="1259" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6D28D9">Derived</text>
+
+  <rect x="1288" y="736" width="54" height="20" rx="4" fill="#DCFCE7"/>
+  <text x="1315" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#15803D">Forecast</text>
+
+  <rect x="1346" y="736" width="56" height="20" rx="4" fill="#FEF3C7"/>
+  <text x="1374" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B45309">Assumed</text>
+
+  <rect x="1406" y="736" width="60" height="20" rx="4" fill="#FFEDD5"/>
+  <text x="1436" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#C2410C">Simulated</text>
+
+  <rect x="1470" y="736" width="66" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="1503" y="750" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">Unavailable</text>
+
+  <text x="1172" y="775" class="body-sm">• Filters, provenance notices &amp; MFA-audited exports</text>
+  <text x="1172" y="792" class="body-sm" fill="#0F2A44" font-weight="600">• Advisory only — human approval required for buying</text>
+
+  <!-- ===================================================================== -->
+  <!-- DIRECTIONAL ARROWS BETWEEN COLUMNS                                    -->
+  <!-- ===================================================================== -->
+  <!-- Track 1 Input -> Process -->
+  <line x1="458" y1="351" x2="510" y2="351" stroke="#1D4ED8" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+  <!-- Track 2 Input -> Process -->
+  <line x1="458" y1="648" x2="510" y2="648" stroke="#D97706" stroke-width="3.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Track 1 Process -> Output -->
+  <line x1="1086" y1="351" x2="1138" y2="351" stroke="#1D4ED8" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+  <!-- Track 2 Process -> Output -->
+  <line x1="1086" y1="648" x2="1138" y2="648" stroke="#D97706" stroke-width="3.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM FEEDBACK & GOVERNANCE LOOP                                     -->
+  <!-- ===================================================================== -->
+  <path d="M1354,816 L1354,854 Q1354,864 1344,864 L256,864 Q246,864 246,854 L246,822"
+        fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowSlate)"/>
+
+  <rect x="444" y="846" width="712" height="34" rx="17" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="800" y="867" text-anchor="middle" class="footer-text">Feedback &amp; Governance Loop: Human Commercial Review  ·  New Controlled Releases  ·  Data Upgrades (Units, Stock &amp; PO Logs)</text>
+</svg>

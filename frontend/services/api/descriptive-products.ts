@@ -1,5 +1,5 @@
 export type ProductSalesRow = {
-  canonical_group_id?: string; canonical_title?: string; category?: string; identity_status?: string
+  canonical_group_id?: string; canonical_title?: string; category?: string; business_category?: string; identity_status?: string
   item_kind?: string; packaging_unit?: string; pack_count?: string; contained_unit?: string; unit_of_measure?: string
   brand?: string; manufacturer?: string; model?: string; strength?: string; concentration?: string; dosage_form?: string
   container_size?: string; bundle_specification?: string; transaction_evidence_lineage?: string; resolution_policy?: string
@@ -9,13 +9,15 @@ export type ProductSalesRow = {
 }
 
 /** Group by warehouse reporting ID; legacy fixture labels remain a compatibility path. */
-export function descriptivePortfolio(rows: ProductSalesRow[], basis: 'net' | 'positive_sales_candidate' = 'net', category = 'All') {
+export function descriptivePortfolio(rows: ProductSalesRow[], basis: 'net' | 'positive_sales_candidate' = 'net', category = 'All', businessCategory = 'All') {
   const totals = new Map<string, { id: string; metadata: ProductSalesRow; aliases: Set<string>; lineage: Set<string>; name: string; revenue: number; quantity: number | null; positiveSales: number; returnsValue: number; periods: Set<string>; provenance: Set<string> }>()
   let estimatedRows = 0
   let unavailableRows = 0
   let missingContributionRows = 0
   for (const row of rows) {
     if (category !== 'All' && (row.category || 'Unclassified') !== category) continue
+    // Business Taxonomy v2 category; labels missing from the catalog match the panel's 'Not in catalog' tile.
+    if (businessCategory !== 'All' && (row.business_category || 'Not in catalog') !== businessCategory) continue
     if (row.evidence === 'estimate') { estimatedRows++; continue }
     if (row.revenue == null || !Number.isFinite(Number(row.revenue))) { unavailableRows++; continue }
     const name = String(row.canonical_title || row.product || '').trim() || 'Unspecified product'

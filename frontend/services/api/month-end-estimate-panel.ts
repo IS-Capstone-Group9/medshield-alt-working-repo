@@ -44,7 +44,7 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
               <span><i class="me-swatch me-swatch--ref"></i>6-mo avg</span>
             </div>
           </div>
-          <div class="forecast-plot forecast-error-plot me-error-plot"><canvas id="meComparison" role="img" aria-label="Day-20 and six-month average errors by test window"></canvas></div>
+          <div class="forecast-plot forecast-error-plot me-error-plot"><canvas id="meComparison" data-no-business-answer role="img" aria-label="Day-20 and six-month average errors by test window"></canvas></div>
           <dl class="me-inline-stats">
             <div><dt id="meEvalLabel">Full historical test</dt><dd id="meEval">–</dd></div>
             <div><dt id="meRecentLabel">Recent historical test</dt><dd id="meRecent">–</dd></div>

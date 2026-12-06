@@ -35,7 +35,7 @@
     {
       "task_key": "seed",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_seed",
+        "notebook_path": "/Workspace/medshield/02_warehouse_build/01_seed_warehouse",
         "source": "WORKSPACE",
         "base_parameters": {
           "volume": "{{job.parameters.volume}}",

@@ -11,6 +11,8 @@ let productCohortPercent = 'all';
 let productChartCount = 6;
 let productCategory = 'All';
 const productCategories = ['All', 'Medical', 'Non-Medical', 'Unclassified'];
+let productBusinessCategory = 'All';
+let productBusinessCategoryList = [];
 let productExportRows = [];
 let productTableSearch = '';
 let productTablePage = 1;
@@ -27,6 +29,40 @@ function createProductCategorySelect(id) {
   productCategories.forEach(value => select.add(new Option(value === 'All' ? 'All categories' : value, value, false, value === productCategory)));
   select.onchange = () => { productCategory = select.value; renderProductPrioritizationTimeline(); };
   return select;
+}
+
+// Business Taxonomy v2 categories (the Sales by product category tiles), listed from the loaded rows
+// in descending net sales. The Medical scope filter above stays a separate, coarser control.
+function productBusinessCategoryOptions(rows) {
+  const totals = new Map();
+  rows.forEach(row => { const key = row.business_category || 'Not in catalog'; totals.set(key, (totals.get(key) || 0) + (Number(row.revenue) || 0)); });
+  return [...totals].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(entry => entry[0]);
+}
+
+function fillProductBusinessCategorySelect(select) {
+  const values = productBusinessCategory === 'All' || productBusinessCategoryList.includes(productBusinessCategory)
+    ? productBusinessCategoryList : [...productBusinessCategoryList, productBusinessCategory];
+  const signature = values.join('|');
+  if (select.dataset.options !== signature) {
+    select.replaceChildren(new Option('All product categories', 'All'), ...values.map(value => new Option(value, value)));
+    select.dataset.options = signature;
+  }
+  select.value = productBusinessCategory;
+}
+
+function createProductBusinessCategorySelect(id) {
+  const select = document.createElement('select'); select.id = id; select.className = 'topbar-select';
+  fillProductBusinessCategorySelect(select);
+  select.onchange = () => setProductBusinessCategory(select.value);
+  return select;
+}
+
+// Called from the category tiles with resetScope so a tile never lands on an empty medical-scope intersection.
+function setProductBusinessCategory(value, resetScope) {
+  productBusinessCategory = typeof value === 'string' && value ? value : 'All';
+  if (resetScope) productCategory = 'All';
+  productTablePage = 1;
+  renderProductPrioritizationTimeline();
 }
 
 function installProductClarityStyles() {
@@ -112,7 +148,7 @@ function renderProductPerformanceTable() {
       ['Sales group', productSalesGroupNames[row.abc] || productSalesGroupNames.Unclassified],
       ['Negative adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable: contribution basis does not reconcile'],
       ['Cumulative positive share', productTableBasisAvailable && row.cumulativeShare != null ? row.cumulativeShare.toFixed(2) + '%' : 'Unavailable'],
-      ['Months with source records', row.observedMonths], ['Category', row.metadata.category || 'Unclassified'],
+      ['Months with source records', row.observedMonths], ['Medical scope', row.metadata.category || 'Unclassified'], ['Product category', row.metadata.business_category || 'Not in catalog'],
       ['Product provenance', row.productEvidence], ['Reporting ID', row.id], ['Identity status', row.metadata.identity_status || 'needs_review'],
       ['Item kind', row.metadata.item_kind || 'unknown'], ['Catalog packaging', [row.metadata.packaging_unit,row.metadata.pack_count,row.metadata.contained_unit].filter(Boolean).join(' / ') || 'Unknown'],
       ['Quantity basis', row.quantity == null ? 'Unavailable' : 'Recorded quantity. Use scoped delivered-unit evidence for verified conversions.'],
@@ -147,7 +183,7 @@ function renderProductPerformanceTable() {
         ['Sales before adjustments', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable'],
         ['Adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable'],
         ['Months with recorded sales', row.observedMonths],
-        ['Category', row.metadata.category || 'Unclassified'],
+        ['Medical scope', row.metadata.category || 'Unclassified'], ['Product category', row.metadata.business_category || 'Not in catalog'],
       ]) {
         const field = document.createElement('div'), term = document.createElement('dt'), description = document.createElement('dd');
         term.textContent = name; description.textContent = String(value); field.append(term, description); sales.append(field);
@@ -206,7 +242,7 @@ function renderProductPrioritizationTimeline() {
   // The reference markup contains illustrative recommendation rows, not warehouse evidence.
   page.querySelectorAll('table').forEach(table => {
     // Panels installed by the runtime read the gateway; only the reference markup's sample tables are removed.
-    if (table.closest('[data-abc-research], [data-runtime-panel], .chart-business-answer')) return;
+    if (table.closest('[data-abc-research], [data-runtime-panel]')) return;
     if (table.id !== 'productTable' && table.id !== 'productCommercialReviewTable') {
       const card = table.closest('.chart-card');
       if (card?.previousElementSibling?.classList.contains('section-title')) card.previousElementSibling.remove();
@@ -227,14 +263,16 @@ function renderProductPrioritizationTimeline() {
     }
     return true;
   });
-  const result = descriptivePortfolio(rows, 'positive_sales_candidate', productCategory);
+  productBusinessCategoryList = productBusinessCategoryOptions(rows);
+  const result = descriptivePortfolio(rows, 'positive_sales_candidate', productCategory, productBusinessCategory);
+  const selectionLabel = [productCategory === 'All' ? 'All scopes' : productCategory, productBusinessCategory === 'All' ? 'All product categories' : productBusinessCategory].join(' · ');
   const workspace = page.dataset.productWorkspace === 'true';
   page.dataset.productNameCount = hasSource ? String(result.products.length) : '';
   const rate = ['5', '10', '20'].includes(String(productCohortPercent)) ? Number(productCohortPercent) : 100;
   const count = Math.ceil(result.products.length * rate / 100);
   const cohort = result.products.slice(0, count);
   productExportRows = cohort;
-  const tableScope = descriptivePeriodLabel() + '|' + productCategory + '|' + productCohortPercent;
+  const tableScope = descriptivePeriodLabel() + '|' + productCategory + '|' + productBusinessCategory + '|' + productCohortPercent;
   if (productTableScope !== tableScope || productTableSource !== salesSectorsData) productTablePage = 1;
   productTableScope = tableScope; productTableSource = salesSectorsData;
   productTableHasSource = hasSource; productTableBasisAvailable = result.abcAvailable;
@@ -267,10 +305,10 @@ function renderProductPrioritizationTimeline() {
   const note = document.createElement('p');
   const summaryNote = document.createElement('p');
   summaryNote.hidden = !hasSource;
-  summaryNote.textContent = !hasSource ? '' : descriptivePeriodLabel() + ' · ' + productCategory + ' · Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names.';
+  summaryNote.textContent = !hasSource ? '' : descriptivePeriodLabel() + ' · ' + selectionLabel + ' · Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names.';
   note.textContent = loading ? 'Loading product sales… No observed sales total can be reported until loading completes.'
     : !hasSource ? 'Product sales unavailable. No observed sales total can be reported without live warehouse records.' : descriptivePeriodLabel() + ' · Candidate source labels; medicine identities and pack conversions require review. '
-    + productCategory + ' category; services remain in financial totals. Unresolved identity: ' + result.unresolvedCount + ' groups, ' + formatCurrency(result.unresolvedRevenue) + '. ' + 'Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names. '
+    + selectionLabel + '; services remain in financial totals. Unresolved identity: ' + result.unresolvedCount + ' groups, ' + formatCurrency(result.unresolvedRevenue) + '. ' + 'Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names. '
     + result.estimatedRows + ' gap-estimated rows excluded. '
     + (salesSectorsData?.source?.release?.original_itemized ? '' : 'Historical contract/product allocations may still be present in this candidate source. ')
     + (unboundedRows ? unboundedRows + ' monthly rows cannot be assigned to the exact requested dates and are excluded; select whole months. ' : '')
@@ -290,13 +328,16 @@ function renderProductPrioritizationTimeline() {
   exportButton.disabled = !hasSource || !productExportRows.length;
   const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.hidden = !hasSource; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
   const readCue = document.createElement('p'); readCue.id = 'productSalesReadCue'; readCue.textContent = 'Positive amounts plus signed negative adjustments give net sales. Negative adjustments are financial records, not verified physical returns.';
-  const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productCategorySelect'; categoryLabel.textContent = 'Category ';
+  const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productCategorySelect'; categoryLabel.textContent = 'Medical scope ';
   const categorySelect = createProductCategorySelect('productCategorySelect');
+  const businessLabel = document.createElement('label'); businessLabel.htmlFor = 'productBusinessCategorySelect'; businessLabel.textContent = 'Product category ';
+  const businessSelect = createProductBusinessCategorySelect('productBusinessCategorySelect');
   const controls = document.createElement('div');
   controls.className = 'product-ranking-controls';
   categoryLabel.append(categorySelect);
+  businessLabel.append(businessSelect);
   label.append(select);
-  controls.append(categoryLabel, label);
+  controls.append(businessLabel, categoryLabel, label);
   const exportHost = workspace && document.getElementById('productNativeExports');
   (exportHost || controls).append(exportButton);
   if (exportHost) exportButton.tabIndex = -1;
@@ -310,7 +351,7 @@ function renderProductPrioritizationTimeline() {
   controls.append(evidenceDetails);
   // When the page has a product filter group in the shared filter panel, the product controls live there.
   const productFilterSlot = document.getElementById('productFilterControls');
-  if (productFilterSlot) productFilterSlot.replaceChildren(categoryLabel, label);
+  if (productFilterSlot) productFilterSlot.replaceChildren(businessLabel, categoryLabel, label);
   scope.append(summaryNote, finding, controls);
   // Lead with the ranking. The class distribution is supporting evidence.
   let analyticalLayout = document.getElementById('productAnalyticalLayout');
@@ -641,20 +682,25 @@ function renderProductPrioritizationTimeline() {
     const card = table.closest('.chart-card');
     if (card && !document.getElementById('productTableSearch')) {
       const controls = document.createElement('div'); controls.className = 'product-table-controls';
-      const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productTableCategorySelect'; categoryLabel.textContent = 'Product category';
+      const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productTableCategorySelect'; categoryLabel.textContent = 'Medical scope';
       const categorySelect = createProductCategorySelect('productTableCategorySelect');
       categorySelect.setAttribute('aria-describedby', 'productTableCategoryHelp');
+      const businessLabel = document.createElement('label'); businessLabel.htmlFor = 'productTableBusinessCategorySelect'; businessLabel.textContent = 'Product category';
+      const businessSelect = createProductBusinessCategorySelect('productTableBusinessCategorySelect');
+      businessSelect.setAttribute('aria-describedby', 'productTableCategoryHelp');
       const label = document.createElement('label'); label.htmlFor = 'productTableSearch'; label.textContent = 'Search product names';
       const search = document.createElement('input'); search.id = 'productTableSearch'; search.type = 'search'; search.className = 'topbar-select'; search.placeholder = 'Name or original source label'; search.value = productTableSearch;
       search.addEventListener('input', () => { productTableSearch = search.value; productTablePage = 1; renderProductPerformanceTable(); });
       const previous = document.createElement('button'); previous.id = 'productTablePrevious'; previous.type = 'button'; previous.className = 'btn btn-secondary'; previous.textContent = 'Previous'; previous.setAttribute('aria-label', 'Previous product page'); previous.addEventListener('click', () => { productTablePage--; renderProductPerformanceTable(); });
       const next = document.createElement('button'); next.id = 'productTableNext'; next.type = 'button'; next.className = 'btn btn-secondary'; next.textContent = 'Next'; next.setAttribute('aria-label', 'Next product page'); next.addEventListener('click', () => { productTablePage++; renderProductPerformanceTable(); });
       const status = document.createElement('p'); status.id = 'productTableStatus'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-      const categoryHelp = document.createElement('p'); categoryHelp.id = 'productTableCategoryHelp'; categoryHelp.className = 'pp-note'; categoryHelp.textContent = 'Category filters the sales summary, records and their export. Search narrows this table.';
-      controls.append(label, search, categoryLabel, categorySelect, previous, next); table.parentElement.before(controls, categoryHelp, status);
+      const categoryHelp = document.createElement('p'); categoryHelp.id = 'productTableCategoryHelp'; categoryHelp.className = 'pp-note'; categoryHelp.textContent = 'Product category uses the same categories as Sales by product category; Medical scope is the broader medical / non-medical split. Both filter the sales summary, records and their export. Search narrows this table.';
+      controls.append(label, search, businessLabel, businessSelect, categoryLabel, categorySelect, previous, next); table.parentElement.before(controls, categoryHelp, status);
     }
     const tableCategory = document.getElementById('productTableCategorySelect');
     if (tableCategory) tableCategory.value = productCategory;
+    const tableBusiness = document.getElementById('productTableBusinessCategorySelect');
+    if (tableBusiness) fillProductBusinessCategorySelect(tableBusiness);
     card?.querySelectorAll('.chart-subtitle').forEach(sub => { sub.textContent = 'Search this table; export includes the full selected cohort.'; });
     renderProductPerformanceTable();
   }
@@ -669,7 +715,8 @@ function renderProductPrioritizationTimeline() {
   }
   // The workspace owns the connected records panel; moving it out and back drops keyboard focus.
   if (lookup && (!workspace || !page.contains(lookup)) && analyticalLayout.nextElementSibling !== lookup) analyticalLayout.after(lookup);
-  renderProductCommercialReview(lookup || analyticalLayout, rows, source, productCategory,
+  const businessRows = productBusinessCategory === 'All' ? rows : rows.filter(row => (row.business_category || 'Not in catalog') === productBusinessCategory);
+  renderProductCommercialReview(lookup || analyticalLayout, businessRows, source, productCategory,
     typeof getDiagnosticScope === 'function' ? getDiagnosticScope() : null,
     salesSectorsData?.source?.release || {}, hasSource);
   const commercial = document.getElementById('productCommercialDetails');
@@ -689,8 +736,8 @@ function exportProductPriorityCSV() {
     return '"' + text.replace(/"/g, '""') + '"';
   };
   const release = salesSectorsData?.source?.release || {};
-  const rows = [['Rank','Source product label','Net sales PHP','Positive sales PHP','Returns PHP','Contribution share percent','Cumulative share percent','Candidate ABC','Observed months','Reporting scope','Evidence','Product provenance','Policy status','Dataset ID','Fact Delta version','Transformation policy','Reporting ID','Category','Identity status','Item kind','Packaging unit','Pack count','Contained unit','Original aliases','Mapping hash','Brand','Manufacturer','Model','Strength','Concentration','Dosage form','Container size','Bundle specifications','Transaction lineage','Resolution policy','Transaction evidence hash','Catalog helper hash'],
-    ...productExportRows.map(row => [row.rank,row.name,row.revenue,row.positiveSales,row.returnsValue,row.share,row.cumulativeShare,row.abc,row.observedMonths,descriptivePeriodLabel(),'Databricks candidate source labels',row.productEvidence,'positive_sales_crossing_inclusive_v2_candidate',release.dataset_id || 'Unavailable',release.fact_delta_version ?? 'Unavailable',release.policy_version || 'Unavailable',row.id,row.metadata.category || 'Unclassified',row.metadata.identity_status || 'needs_review',row.metadata.item_kind || 'unknown',row.metadata.packaging_unit || 'Unknown',row.metadata.pack_count || '',row.metadata.contained_unit || '',row.aliases.join('; '),release.product_master_sha256 || 'Unavailable',row.metadata.brand||'',row.metadata.manufacturer||'',row.metadata.model||'',row.metadata.strength||'',row.metadata.concentration||'',row.metadata.dosage_form||'',row.metadata.container_size||'',row.metadata.bundle_specification||'',row.lineage.join('; '),row.metadata.resolution_policy||'legacy_unresolved',release.transaction_evidence_sha256||'',release.catalog_helper_sha256||''])];
+  const rows = [['Rank','Source product label','Net sales PHP','Positive sales PHP','Returns PHP','Contribution share percent','Cumulative share percent','Candidate ABC','Observed months','Reporting scope','Evidence','Product provenance','Policy status','Dataset ID','Fact Delta version','Transformation policy','Reporting ID','Category','Product category','Identity status','Item kind','Packaging unit','Pack count','Contained unit','Original aliases','Mapping hash','Brand','Manufacturer','Model','Strength','Concentration','Dosage form','Container size','Bundle specifications','Transaction lineage','Resolution policy','Transaction evidence hash','Catalog helper hash'],
+    ...productExportRows.map(row => [row.rank,row.name,row.revenue,row.positiveSales,row.returnsValue,row.share,row.cumulativeShare,row.abc,row.observedMonths,descriptivePeriodLabel(),'Databricks candidate source labels',row.productEvidence,'positive_sales_crossing_inclusive_v2_candidate',release.dataset_id || 'Unavailable',release.fact_delta_version ?? 'Unavailable',release.policy_version || 'Unavailable',row.id,row.metadata.category || 'Unclassified',row.metadata.business_category || 'Not in catalog',row.metadata.identity_status || 'needs_review',row.metadata.item_kind || 'unknown',row.metadata.packaging_unit || 'Unknown',row.metadata.pack_count || '',row.metadata.contained_unit || '',row.aliases.join('; '),release.product_master_sha256 || 'Unavailable',row.metadata.brand||'',row.metadata.manufacturer||'',row.metadata.model||'',row.metadata.strength||'',row.metadata.concentration||'',row.metadata.dosage_form||'',row.metadata.container_size||'',row.metadata.bundle_specification||'',row.lineage.join('; '),row.metadata.resolution_policy||'legacy_unresolved',release.transaction_evidence_sha256||'',release.catalog_helper_sha256||''])];
   const url = URL.createObjectURL(new Blob([analyticalScopeCsv(rows, release).map(row => row.map(escape).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a'); link.href = url; link.download = 'medshield-observed-product-sales.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -1,0 +1,22 @@
+{
+ "window": "distinct FINISHED SELECT/WITH statements from system.query.history, last 30 days to 2026-12-04, clients node and Python-urllib",
+ "distinct_statements": 1272,
+ "node": 1097,
+ "python": 175,
+ "statements_naming_an_archived_object": 0,
+ "explain_before_drop": {
+  "OK": 1243,
+  "UNBOUND_SQL_PARAMETER": 28,
+  "PARSE_SYNTAX_ERROR": 1
+ },
+ "explain_after_drop": {
+  "OK": 1243,
+  "UNBOUND_SQL_PARAMETER": 28,
+  "PARSE_SYNTAX_ERROR": 1
+ },
+ "regressions_ok_before_not_ok_after": 0,
+ "gateway_queries_last_24h_before_drop": {
+  "FINISHED": 7183,
+  "FAILED": 0
+ }
+}

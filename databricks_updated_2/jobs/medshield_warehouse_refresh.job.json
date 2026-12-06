@@ -9,7 +9,7 @@
     {
       "task_key": "classify_silver_v2",
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261130/classify_itemized_20261130",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/01_classify_itemized_v2",
         "source": "WORKSPACE",
         "base_parameters": {
           "layer": "silver"
@@ -24,7 +24,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/original_source_20261130/classify_itemized_20261130",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/01_classify_itemized_v2",
         "source": "WORKSPACE",
         "base_parameters": {
           "layer": "gold"
@@ -39,7 +39,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/08_reference_area",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/02_reference_area",
         "source": "WORKSPACE"
       }
     },
@@ -51,7 +51,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/07_reference_catalog",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/03_reference_catalog",
         "source": "WORKSPACE"
       }
     },
@@ -63,7 +63,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/10_product_marts",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/04_product_marts",
         "source": "WORKSPACE"
       }
     },
@@ -75,7 +75,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/11_dq_followups",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/05_dq_followups",
         "source": "WORKSPACE"
       }
     },
@@ -87,7 +87,7 @@
         }
       ],
       "notebook_task": {
-        "notebook_path": "/Workspace/medshield/medshield_project/warehouse_refresh/09_data_quality",
+        "notebook_path": "/Workspace/medshield/03_warehouse_refresh/06_data_quality",
         "source": "WORKSPACE"
       }
     }

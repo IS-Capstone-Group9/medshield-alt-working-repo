@@ -1,21 +1,27 @@
 # Current Databricks workspace — databricks_updated_2
 
-## Folder map — what runs, in what order (added 28 November 2026)
+## Folder map — numbered by pipeline stage (decision 073, 4 December 2026)
 
-This is a reading guide only. No file was renamed or moved. File names stay as they are because the Databricks Jobs
-in `jobs/` and the remote `/Workspace/medshield/` paths point at them by exact name.
+The remote workspace `/Workspace/medshield/` and the deployed files here share one numbered layout. Folders follow
+the pipeline order, notebooks follow the order their Job runs them. Hash-pinned names (for example
+`silver_parser_20261026.py`, dated SQL files) keep their names. The full old → new path map and the job changes are in
+[the cleanup evidence](../outputs/databricks_cleanup_20261204/README.md).
 
-| Step | What it does | Files (in `medshield_project/` unless noted) | Status |
+| Remote `/Workspace/medshield/` | Local `medshield_project/` | Job | What it does |
 | --- | --- | --- | --- |
-| 1. Raw sales | The ten yearly sales CSVs, 2017–2026 | `../medshield_project_csv/medshield_data_20XX.csv` | Source data |
-| 2. Bronze → Silver → Gold (official) | Load raw rows, clean them, build business tables; contracts dropped (decision 026) | `original_source_20261122/01_…bronze`, `02_…silver`, `03_…gold`, helper `original_layers.py` | **Current chain** |
-| 3. Seasonality (STL) | Trend, seasonal pattern and unusual months | `original_stl_candidate.py`, `06_sales_stl_2026.py` | Candidate / regression check |
-| 4. New monthly uploads | Stage an uploaded CSV one layer at a time, then promote a checked release | `intake_stage_bronze` → `intake_stage_silver` → `intake_stage_gold` → `intake_promote`; Job `../jobs/medshield_upload_pipeline.job.json` | Prepared |
-| 5. Analytical warehouse | Copy pinned Gold, then build summaries: lookups (`dim_date`, `dim_product`, `dim_area`) and marts (monthly, yearly, Y/Y, seasonal, area, area-monthly, territory-monthly) | `warehouse_seed` → `warehouse_marts` (rules in `warehouse_pipeline.py`, `warehouse_runners.py`); Jobs `../jobs/medshield_seed_warehouse.job.json`, `../jobs/medshield_warehouse_marts.job.json` | Serves analysis |
-| 6. Reference and lookups | Product catalog, area labels, PSA population, territory mapping | `product_catalog.py`, `area_classification_v2_20261119.sql`, `references/`, `../medshield_reference_csv/` | Approved references |
-| 7. Descriptive studies | Isolated descriptive schema | `descriptive_20261117.sql` | Applied 17 Nov 2026 |
-| Checks | Local tests and generators | `tests/`, `render_*.py`, `verify_local_sources.py` | Run locally |
-| History (do not run) | Earlier chains kept for evidence and regression | `01_sales_bronze.py`, `02_sales_silver.py`, `03_sales_gold.py`, `06_sales_stl.py`, `original_source_20261026/`, `maintenance/` | Frozen |
+| `01_sales_intake/01_stage_bronze` → `02_stage_silver` → `03_stage_gold` | `01_sales_intake/01_stage_bronze.py` … `03_stage_gold.py` | `medshield-upload-pipeline` | Stage one uploaded CSV one layer at a time in `medshield_intake` |
+| `01_sales_intake/04_promote_release` | `01_sales_intake/04_promote_release.py` | `medshield-promote-release` | Promote an approved plan into a new versioned release |
+| `02_warehouse_build/01_seed_warehouse`, `02_build_marts` | `02_warehouse_build/01_seed_warehouse.py`, `02_build_marts.py` | `medshield-seed-warehouse`, `medshield-warehouse-marts` | Copy pinned Gold into a release, then build lookups and marts |
+| `03_warehouse_refresh/01_classify_itemized_v2` … `06_data_quality`, plus `sql/` and `data/` | `03_warehouse_refresh/01_…py` … `06_…py`, `sql/` (catalog CSV comes from `outputs/catalog_standardization_20261119/`) | `medshield-warehouse-refresh` | Classify (decision 065) → area → catalog → product marts → DQ follow-ups → data quality |
+| `lib/` (`warehouse_pipeline.py`, `warehouse_runners.py`, `controlled_sales_intake.py`, `original_source_20261026/silver_parser_20261026.py`) | `lib/` (the parser stays at `original_source_20261026/02_original_sales_silver_20261026.py`) | imported by all Jobs | Shared rules and Spark runners |
+| `90_source_files/` (`sales_csv/`, `reference_csv/`, `doh/`, `pagasa/`) | `../medshield_project_csv/`, `../medshield_reference_csv/` | none | Raw inputs kept for provenance; Jobs read the Unity Catalog volume instead |
+| `99_archive/<month>_<topic>/` | historical folders stay where they are (`original_source_*`, `maintenance/`, `references/`, `01_sales_bronze.py` …) | none | Superseded one-off notebooks, releases and scripts. Do not run |
+
+Local-only tools (`tests/`, `render_*.py`, `review_*.py`, `original_layers.py`, `product_catalog.py` …) stay at the top of
+`medshield_project/`. Deploy the refresh notebooks with `scripts/ops/warehouse-deploy.ts`.
+
+Local `lib/warehouse_pipeline.py` and `lib/warehouse_runners.py` carry offline additions (PSGC validation, a contract
+helper, a period-coverage schema) that are not deployed; the remote copies were moved byte-for-byte on 4 December 2026.
 
 Planned warehouse additions (not built yet): a coded-customer lookup (repeat / new / lapsed customers, concentration),
 a price–volume–mix summary, a delivery-receipt summary (routine vs large orders), and a labelled anomaly table.
@@ -75,8 +81,8 @@ No cloud target, Job or serving change is implied by the notebook's presence.
 
 Selected by Adrian on 26 October 2026. Make future local Databricks changes here.
 `databricks_updated/` is the prior workspace, retained for evidence; `databricks/`
-is the older archive. Remote paths remain `/Workspace/medshield/` with the same
-subfolders: do not upload an enclosing `databricks_updated_2` directory.
+is the older archive. Remote files live under `/Workspace/medshield/` in the numbered
+layout above (decision 073): do not upload an enclosing `databricks_updated_2` directory.
 
 ## Current validity check — 30 October 2026
 

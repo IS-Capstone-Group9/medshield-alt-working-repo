@@ -16,6 +16,8 @@ import {readDiseaseMedicineOutlook} from '../../backend/src/diseaseMedicineOutlo
 import {readAreaClassification} from '../../backend/src/areaClassification'
 import {readActiveIngredientDemand} from '../../backend/src/activeIngredientDemand'
 import {readDecomposition} from '../../backend/src/decompositionInsights'
+import {readProphetComparison} from '../../backend/src/prophetComparison'
+import {readSo4PolicyReplay} from '../../backend/src/so4PolicyReplay'
 
 const readers: Record<string, () => Promise<unknown>> = {
   readOriginalItemizedRelease,
@@ -27,6 +29,8 @@ const readers: Record<string, () => Promise<unknown>> = {
   readAreaClassification,
   readActiveIngredientDemand,
   readDecomposition,
+  readProphetComparison,
+  readSo4PolicyReplay,
 }
 
 ;(async () => {

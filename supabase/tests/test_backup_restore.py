@@ -110,15 +110,20 @@ def main():
         query(source, fixtures.SETUP)
         migrations = sorted((ROOT / 'supabase/migrations').glob('*.sql'))
         receipt['migration_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in migrations}
+        # Decision 074 archives the legacy analytical schemas, so the synthetic legacy row is seeded before it runs.
+        archive_migrations = [p for p in migrations if p.name.startswith('20261204120000')]
         for migration in migrations:
-            query(source, migration.read_text(encoding='utf-8'))
-        check('actual-migration-chain-applied', True, migrations=len(migrations))
+            if migration not in archive_migrations:
+                query(source, migration.read_text(encoding='utf-8'))
         query(source, fixtures.SEED + """
 insert into auth.users values('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');
 insert into medshield_identity.accounts(username,email,password_hash,auth_user_id,role,password_reset_required) values
 ('restore-one','one@restore.invalid',null,'11111111-1111-4111-8111-111111111111','viewer',false),
 ('restore-two','two@restore.invalid',null,'22222222-2222-4222-8222-222222222222','manager',true);
 """)
+        for migration in archive_migrations:
+            query(source, migration.read_text(encoding='utf-8'))
+        check('actual-migration-chain-applied', True, migrations=len(migrations))
         append(source, '11111111-aaaa-4111-8111-111111111111')
         last = append(source, '22222222-aaaa-4222-8222-222222222222')
         before = fingerprint(source)
@@ -156,11 +161,13 @@ insert into medshield_identity.accounts(username,email,password_hash,auth_user_i
         own = query(target, "set role authenticated; set request.jwt.claim.sub='11111111-1111-4111-8111-111111111111'; select string_agg(username,',') from medshield_identity.accounts;")
         check('restored-linked-profile-rls-own-row-only', own == 'restore-one')
         for role in ['anon', 'authenticated']:
-            for relation in ['medshield_identity.audit_logs', 'medshield_sales.fact_sales_transactions']:
+            for relation in ['medshield_identity.audit_logs', 'medshield_archive_sales.fact_sales_transactions']:
                 denied(target, 'restored-' + role + '-read-denied-' + relation, 'select count(*) from ' + relation + ';', role)
             denied(target, 'restored-' + role + '-append-rpc-denied', "select medshield_identity.append_audit_log('33333333-aaaa-4333-8333-333333333333','{}');", role)
         check('restored-service-audit-read', query(target, 'set role service_role; select count(*) from medshield_identity.audit_logs;') == '2')
-        check('restored-service-legacy-sales-read', query(target, 'set role service_role; select sum(net_cost_amount)=123.45 from medshield_sales.fact_sales_transactions;') == 't')
+        denied(target, 'restored-service-archive-read-denied', 'select count(*) from medshield_archive_sales.fact_sales_transactions;', 'service_role')
+        check('restored-archive-rows-preserved', query(target, 'select sum(net_cost_amount)=123.45 from medshield_archive_sales.fact_sales_transactions;') == 't')
+        check('restored-legacy-schemas-absent', query(target, "select count(*) from pg_namespace where nspname in ('medshield_common','medshield_etl','medshield_sales','medshield_external','medshield_analytics');") == '0')
         new = append(target, '33333333-aaaa-4333-8333-333333333333')
         check('restored-append-continues-checkpoint-and-identity', new['chain_sequence'] == 3 and new['previous_hash'] == last['entry_hash'] and new['log_id'] > last['log_id'])
         replay = append(target, '33333333-aaaa-4333-8333-333333333333')

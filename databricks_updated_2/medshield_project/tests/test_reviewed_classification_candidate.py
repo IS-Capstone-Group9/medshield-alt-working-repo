@@ -9,7 +9,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 NOTEBOOK = runpy.run_path(str(PROJECT / 'original_source_20261129/classify_itemized_20261129.py'))
-NOTEBOOK_V2 = runpy.run_path(str(PROJECT / 'original_source_20261130/classify_itemized_20261130.py'))
+NOTEBOOK_V2 = runpy.run_path(str(PROJECT / '03_warehouse_refresh/01_classify_itemized_v2.py'))
 HISTORICAL_MAPPING = Path(__file__).parent / 'fixtures/reviewed_categories_376bbbf1b147e4b2.csv'
 ACTIVE_CATALOG = PROJECT.parents[1] / 'outputs/catalog_standardization_20261119/catalog_standardized_v2.csv'
 SHA256 = NOTEBOOK['sha256']

@@ -633,7 +633,6 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
             </select>
           </label>
         </div>
-        <section id="gv2PosAnswer" class="chart-business-answer" data-summary-keep><h4>Which categories rely most on large orders?</h4><p class="cba-finding"></p><p class="cba-scope"></p><p class="cba-limit">Derived category guidance from sales history; current stock, supplier lead times and expiry are unverified. Review routine and reserve needs separately before buying.</p></section>
         <div id="gv2PosBoard" class="gv2-pos-grid" aria-label="Business categories with labeled large-order share bars"></div>
         <div id="gv2PosActions" class="gv2-b-actions"></div>
         <div id="gv2PosInspector" class="gv2-b-inspector" hidden></div>
@@ -753,9 +752,6 @@ export function installGoldV2CategoryPosturePanel(root: HTMLElement) {
                 : b.net_last_12m_php - a.net_last_12m_php,
           )
         const visible = showAll ? filtered : filtered.slice(0, 6)
-        const largest = [...filtered].filter(p => p.large_order_share_pct != null).sort((a,b) => b.large_order_share_pct! - a.large_order_share_pct!)[0]
-        q('gv2PosAnswer').querySelector('.cba-finding')!.textContent = largest ? `Business Answer · ${largest.category} has the highest large-order share in this filter: ${fmtPct(largest.large_order_share_pct)} (${fmtM(largest.large_order_last_12m_php)} of ${fmtM(largest.net_last_12m_php)} net sales). Showing ${visible.length} of ${filtered.length} categories.` : 'Business Answer · No category has a supplied large-order share in this filter.'
-        q('gv2PosAnswer').querySelector('.cba-scope')!.textContent = `Latest 12 source months · through ${data.source.latest_month || 'date not supplied'} · PHP. Each bar compares a category with its own sales. The composition strip uses positive category net sales across all categories; negative values are excluded from that strip.`
         if (!visible.some((p) => p.category === selectedCategory)) {
           selectedCategory = visible[0]?.category ?? ''
         }

@@ -5,8 +5,8 @@ import {parseCsvRecords} from '../lib/utils/csv-parser'
 
 // Invented category labels check selection behavior, not warehouse classification.
 const rows = [
-  ...Array.from({length: 7}, (_, i) => ({product: `MEDICINE ${i + 1}`, category: 'Medical'})),
-  ...Array.from({length: 3}, (_, i) => ({product: `OFFICE ${i + 1}`, category: 'Non-Medical'})),
+  ...Array.from({length: 7}, (_, i) => ({product: `MEDICINE ${i + 1}`, category: 'Medical', business_category: i < 5 ? 'Medicines (Rx & OTC)' : 'Vitamins & minerals'})),
+  ...Array.from({length: 3}, (_, i) => ({product: `OFFICE ${i + 1}`, category: 'Non-Medical', business_category: 'Office & printing supplies'})),
   {product: 'UNREVIEWED ITEM'},
 ].map((row, i) => ({...row, period: '2026-02', revenue: 1100 - i * 50, positive_sales: 1100 - i * 50, returns_value: 0, row_count: 1, evidence: 'actual'}))
 
@@ -23,7 +23,9 @@ async function setup(page: Page, width = 1440) {
 
 test('visible category filter narrows records, resets paging and synchronizes with Filters', async ({page}) => {
   await setup(page)
-  const category = page.getByRole('combobox', {name: 'Product category', exact: true})
+  // The open Filters panel repeats these labels, so the table control is addressed by ID.
+  const category = page.locator('#productTableCategorySelect')
+  await expect(category).toHaveAccessibleName('Medical scope')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(category).toBeVisible()
   await expect(category.locator('option')).toHaveText(['All categories', 'Medical', 'Non-Medical', 'Unclassified'])
@@ -77,7 +79,7 @@ test('category combines with search and exports its complete cohort; missing sou
 
 for (const width of [320, 390, 824, 1440]) test(`category dropdown works by keyboard and fits at ${width}px`, async ({page}, info) => {
   await setup(page, width)
-  const category = page.getByRole('combobox', {name: 'Product category', exact: true})
+  const category = page.getByRole('combobox', {name: 'Medical scope', exact: true})
   await category.focus()
   await category.press('Home')
   await category.press('ArrowDown')
@@ -89,4 +91,23 @@ for (const width of [320, 390, 824, 1440]) test(`category dropdown works by keyb
   expect(box!.x).toBeGreaterThanOrEqual(0)
   expect(box!.x + box!.width).toBeLessThanOrEqual(width)
   await page.screenshot({path: info.outputPath(`product-category-${width}.png`), fullPage: true})
+})
+
+test('product category lists the business categories from the data and combines with Medical scope', async ({page}) => {
+  await setup(page)
+  const business = page.getByRole('combobox', {name: 'Product category', exact: true})
+  await expect(business.locator('option')).toHaveText(['All product categories', 'Medicines (Rx & OTC)', 'Office & printing supplies', 'Vitamins & minerals', 'Not in catalog'])
+  await business.selectOption('Vitamins & minerals')
+  await expect(page.locator('#productTableStatus')).toContainText('Showing 1–2 of 2 selected names')
+  await expect(page.locator('#productTable tbody')).toContainText('MEDICINE 6')
+  await expect(page.locator('#productTable tbody')).not.toContainText('MEDICINE 1')
+  await expect(page.locator('#productScopeText')).toContainText('Vitamins & minerals')
+  await page.getByRole('combobox', {name: 'Medical scope', exact: true}).selectOption('Non-Medical')
+  await expect(page.locator('#productTableStatus')).toContainText('No observed product sales for the selected scope.')
+  await page.evaluate(() => (window as any).setProductBusinessCategory('Office & printing supplies', true))
+  await expect(page.getByRole('combobox', {name: 'Medical scope', exact: true})).toHaveValue('All')
+  await expect(business).toHaveValue('Office & printing supplies')
+  await expect(page.locator('#productTableStatus')).toContainText('Showing 1–3 of 3 selected names')
+  await business.selectOption('Not in catalog')
+  await expect(page.locator('#productTable tbody')).toContainText('UNREVIEWED ITEM')
 })

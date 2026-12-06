@@ -458,6 +458,7 @@ test('forecast joins the adjacent last actual without inventing evidence or brid
     return {labels:chart.data.labels.slice(-4),values:future.data.slice(-4)};
   });
   expect(chart).toEqual({labels:['2026-09','2026-10','2026-11','2026-12'],values:[1710,1685,1685,1685]});
+  await expect(page.locator('#forecastChartBusinessAnswer')).toHaveCount(0);
   await expect(page.locator('#forecastPlotScope')).toContainText('starts at the last adjacent observed actual');
   const rows = await exportedRows(page);
   expect(rows.filter(row => row.period === '2026-09').every(row => row.evidence_type !== 'Unpublished baseline estimate')).toBe(true);
@@ -527,6 +528,8 @@ test('Why the forecast missed card sits directly below Predicted vs. actual, ren
 
   // 2. Stacked chart, conclusion pie chart, summary, and 33-month footnote render cleanly
   await expect(page.locator('#forecastGapDriversCard')).toBeVisible()
+  await expect(page.locator('#forecastAccuracyChartBusinessAnswer')).toHaveCount(0)
+  await expect(page.locator('#forecastGapDriversChartBusinessAnswer')).toHaveCount(0)
   await expect(page.locator('#forecastGapDriversHeadline')).toHaveText('Buyers ordered more, and of different products, not at higher prices.')
   await expect(page.locator('#forecastGapDriversSummary')).toContainText('large orders explain 47% of the miss, bigger orders 36%, more orders 18%')
   await expect(page.locator('#forecastGapDriversFootnote')).toContainText('Over all 33 tested months (2024-01 to 2026-09), large orders caused about 62% of the peso miss and order count about 12%')
@@ -554,6 +557,8 @@ test('Why the forecast missed card sits directly below Predicted vs. actual, ren
   // 4. API failure shows explicit unavailable state with no chart
   await page.evaluate(() => (window as any).setForecastGapDriversData(null, 'Databricks Gold source is unavailable.'))
   await expect(page.locator('#forecastGapDriversCard')).toBeVisible()
+  await expect(page.locator('#forecastAccuracyChartBusinessAnswer')).toHaveCount(0)
+  await expect(page.locator('#forecastGapDriversChartBusinessAnswer')).toHaveCount(0)
   await expect(page.locator('#forecastGapDriversUnavailable')).toBeVisible()
   await expect(page.locator('#forecastGapDriversUnavailable')).toContainText('Databricks Gold source is unavailable.')
   await expect(page.locator('#forecastGapDriversPlotWrap')).toBeHidden()

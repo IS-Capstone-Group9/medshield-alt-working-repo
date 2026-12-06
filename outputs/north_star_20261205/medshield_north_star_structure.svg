@@ -1,0 +1,606 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1504" width="2400" height="1504">
+  <defs>
+    <style>
+      text {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      }
+      .title { font-size: 28px; font-weight: 700; fill: #0F2A44; letter-spacing: -0.3px; }
+      .subtitle { font-size: 14.5px; font-weight: 400; fill: #475569; }
+      .top-pill { font-size: 12.2px; font-weight: 600; fill: #334155; }
+      .root-kicker { font-size: 11.5px; font-weight: 700; fill: #93C5FD; letter-spacing: 0.9px; }
+      .root-q { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+      .root-sec { font-size: 11.5px; font-weight: 700; fill: #93C5FD; letter-spacing: 0.7px; }
+      .root-body { font-size: 12.4px; font-weight: 400; fill: #E2E8F0; }
+      .root-bold { font-size: 12.4px; font-weight: 700; fill: #FFFFFF; }
+      .root-chip { font-size: 11.2px; font-weight: 700; fill: #FFFFFF; }
+      .branch-title { font-size: 15.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .branch-so { font-size: 11.8px; font-weight: 600; fill: #CBD5E1; }
+      .branch-sub { font-size: 12px; font-weight: 500; fill: #F8FAFC; font-style: italic; }
+      .node-id { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .node-title { font-size: 13.4px; font-weight: 700; fill: #0F2A44; }
+      .card-tag { font-size: 10.6px; font-weight: 700; }
+      .q-tag { font-size: 12.5px; font-weight: 700; }
+      .q-text { font-size: 13.2px; font-weight: 700; fill: #0F2A44; }
+      .a-tag { font-size: 12.5px; font-weight: 700; fill: #0F766E; }
+      .a-text { font-size: 12.3px; font-weight: 400; fill: #334155; }
+      .a-bold { font-size: 12.3px; font-weight: 700; fill: #0F2A44; }
+      .meta-lbl { font-size: 11.2px; font-weight: 700; fill: #475569; }
+      .meta-txt { font-size: 11.2px; font-weight: 500; fill: #475569; }
+      .t2-pill { font-size: 10.8px; font-weight: 700; fill: #9A3412; letter-spacing: 0.3px; }
+      .footer-b { font-size: 12.4px; font-weight: 700; fill: #0F2A44; }
+      .footer-t { font-size: 12.2px; font-weight: 500; fill: #334155; }
+      .chip-txt { font-size: 11px; font-weight: 700; fill: #0F2A44; }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="2.6" flood-color="#0F2A44" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#0F2A44"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp White Background -->
+  <rect x="0" y="0" width="2400" height="1504" fill="#FFFFFF"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER BAR                                                        -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="22" width="6" height="54" rx="3" fill="#0F2A44"/>
+  <text x="56" y="47" class="title">MedShield DSS — Detailed Business Questions &amp; Business Answers North Star</text>
+  <text x="56" y="71" class="subtitle">Left-to-Right Evidence-Bounded Analytical Architecture · Mapped to All 7 Live Business Answer Cards (GET /api/insights) &amp; Objectives SO1–SO5 (Decisions 001–074)</text>
+
+  <rect x="1882" y="30" width="482" height="36" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="1902" cy="48" r="5" fill="#0F766E"/>
+  <text x="1916" y="52.5" class="top-pill">Gold v2 (2017–Sep 2026) · Pesos &amp; Receipts · Fail-Closed · Advisory Only</text>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT ROOT ANCHOR: NODE 1 — NORTH STAR QUESTION (x=36..356, w=320)     -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="190" width="320" height="1064" rx="14" fill="#0F2A44" filter="url(#shadow)"/>
+
+  <rect x="58" y="216" width="28" height="22" rx="6" fill="#2563EB"/>
+  <text x="72" y="231" text-anchor="middle" class="node-id">1</text>
+  <text x="96" y="231" class="root-kicker">NORTH STAR QUESTION</text>
+
+  <text x="58" y="268" class="root-q">How can MedShield</text>
+  <text x="58" y="293" class="root-q">improve demand visibility,</text>
+  <text x="58" y="318" class="root-q">manage routine vs.</text>
+  <text x="58" y="343" class="root-q">large-order risk, and guide</text>
+  <text x="58" y="368" class="root-q">advisory stock planning</text>
+  <text x="58" y="393" class="root-q">under its real data limits?</text>
+
+  <line x1="58" y1="418" x2="334" y2="418" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Section 1: Reconciled Gold v2 Scope -->
+  <text x="58" y="446" class="root-sec">RECONCILED GOLD v2 BASELINE</text>
+  <text x="58" y="472" class="root-body">• <tspan class="root-bold">Period:</tspan> Jan 2017 – Sep 2026</text>
+  <text x="68" y="492" class="root-body">(107 observed / 117 calendar mo)</text>
+  <text x="58" y="516" class="root-body">• <tspan class="root-bold">Sales:</tspan> 40,171 lines · ₱638,015,351.53</text>
+  <text x="58" y="540" class="root-body">• <tspan class="root-bold">Margin:</tspan> 59.03% on 91.6% costed base</text>
+  <text x="68" y="560" class="root-body">(Total TP confirmed landed cost)</text>
+  <text x="58" y="584" class="root-body">• <tspan class="root-bold">Taxonomy:</tspan> Medical ₱603.46M (94.6%)</text>
+  <text x="68" y="604" class="root-body">Non-med ₱31.93M · Unclass. ₱2.57M</text>
+  <text x="58" y="628" class="root-body">• <tspan class="root-bold">Geography:</tspan> 93.6% province-known</text>
+  <text x="68" y="648" class="root-body">(93.99% region-known; Dec. 056)</text>
+  <text x="58" y="672" class="root-body">• <tspan class="root-bold">Scope:</tspan> Contracts excluded (Dec. 026)</text>
+  <text x="58" y="696" class="root-body">• <tspan class="root-bold">Cutoff:</tspan> Final actual Sep 2026 (Dec. 070)</text>
+
+  <line x1="58" y1="720" x2="334" y2="720" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Section 2: Business Answer Cards Index -->
+  <text x="58" y="748" class="root-sec">7 LIVE BUSINESS ANSWER CARDS</text>
+  <text x="58" y="774" class="root-body">• <tspan class="root-bold">Card 01:</tspan> Overall performance → A1, A2</text>
+  <text x="58" y="796" class="root-body">• <tspan class="root-bold">Card 02:</tspan> Why sales/margin moved → B1, B2</text>
+  <text x="58" y="818" class="root-body">• <tspan class="root-bold">Card 03:</tspan> Where sales come from → A3</text>
+  <text x="58" y="840" class="root-body">• <tspan class="root-bold">Card 04:</tspan> Products to watch next → C3</text>
+  <text x="58" y="862" class="root-body">• <tspan class="root-bold">Card 05:</tspan> Next-quarter outlook → C1, C2</text>
+  <text x="58" y="884" class="root-body">• <tspan class="root-bold">Card 06:</tspan> Seasonal health surge → T1</text>
+  <text x="58" y="906" class="root-body">• <tspan class="root-bold">Card 07:</tspan> Advisory stock policy → D1, D2</text>
+
+  <line x1="58" y1="930" x2="334" y2="930" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Section 3: Hard Guardrails -->
+  <text x="58" y="958" class="root-sec">HARD SYSTEM &amp; DATA GUARDRAILS</text>
+  <text x="58" y="984" class="root-body">• Pesos &amp; receipts (4,504 unresolved</text>
+  <text x="68" y="1004" class="root-body">units; no stock/batch/expiry, Dec. 019)</text>
+  <text x="58" y="1028" class="root-body">• No billed customer IDs (Dec. 036)</text>
+  <text x="58" y="1052" class="root-body">• Strict Two-Track rule: weather &amp;</text>
+  <text x="68" y="1072" class="root-body">disease never feed forecasts (Dec. 067)</text>
+  <text x="58" y="1096" class="root-body">• Fail-closed Gold; no mock fallback</text>
+  <text x="58" y="1120" class="root-body">• Advisory only — human approval</text>
+  <text x="68" y="1140" class="root-body">required before any purchase order</text>
+
+  <!-- Status Chips -->
+  <rect x="58" y="1164" width="132" height="28" rx="14" fill="#1E3A5F" stroke="#3B82F6" stroke-width="1"/>
+  <text x="124" y="1182" text-anchor="middle" class="root-chip">Track 1: Sales-Only</text>
+
+  <rect x="198" y="1164" width="136" height="28" rx="14" fill="#78350F" stroke="#F59E0B" stroke-width="1"/>
+  <text x="266" y="1182" text-anchor="middle" class="root-chip">Track 2: Context</text>
+
+  <rect x="58" y="1202" width="276" height="30" rx="15" fill="#115E59" stroke="#14B8A6" stroke-width="1"/>
+  <text x="196" y="1221" text-anchor="middle" class="root-chip">Approved Objectives SO1–SO5 · 5/5 Met</text>
+
+  <!-- ===================================================================== -->
+  <!-- TREE TRUNK & 4 BRANCH CONNECTORS (x=356..404)                         -->
+  <!-- Row centers: A=248, B=568, C=898, D=1232                              -->
+  <!-- ===================================================================== -->
+  <line x1="356" y1="722" x2="380" y2="722" stroke="#0F2A44" stroke-width="2.6"/>
+  <line x1="380" y1="248" x2="380" y2="1232" stroke="#94A3B8" stroke-width="2.2"/>
+
+  <line x1="380" y1="248" x2="404" y2="248" stroke="#0F2A44" stroke-width="2.4" marker-end="url(#arrNavy)"/>
+  <line x1="380" y1="568" x2="404" y2="568" stroke="#4338CA" stroke-width="2.4" marker-end="url(#arrIndigo)"/>
+  <line x1="380" y1="898" x2="404" y2="898" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="380" y1="1232" x2="404" y2="1232" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: DESCRIPTIVE (y=100..396, h=296, cy=248)                        -->
+  <!-- Branch box: x=412..552 (w=140)                                        -->
+  <!-- Cards: x=582, 1034, 1486, 1938 (w=426 each, gap=26)                   -->
+  <!-- ===================================================================== -->
+  <rect x="412" y="192" width="140" height="112" rx="12" fill="#0F2A44" filter="url(#shadow)"/>
+  <text x="482" y="226" text-anchor="middle" class="branch-title">DESCRIPTIVE</text>
+  <text x="482" y="248" text-anchor="middle" class="branch-so">SO1 &amp; SO2</text>
+  <text x="482" y="276" text-anchor="middle" class="branch-sub">What happened?</text>
+
+  <line x1="552" y1="248" x2="576" y2="248" stroke="#0F2A44" stroke-width="2" marker-end="url(#arrNavy)"/>
+
+  <!-- A1 -->
+  <rect x="582" y="100" width="426" height="296" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="582" y="100" width="426" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="598" y="116" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="612" y="130" text-anchor="middle" class="node-id">A1</text>
+  <text x="634" y="130.5" class="node-title">Overall Business Performance</text>
+  <rect x="896" y="115" width="98" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="945" y="129.5" text-anchor="middle" class="card-tag" fill="#0F2A44">Card 01 · Overview</text>
+
+  <text x="598" y="160" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> How is MedShield doing overall across 2017–2026?</text>
+  <line x1="598" y1="173" x2="992" y2="173" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="598" y="196" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">₱638,015,351.53</tspan> eligible net sales across <tspan class="a-bold">40,171 lines</tspan></text>
+  <text x="618" y="216" class="a-text">and <tspan class="a-bold">107 of 117</tspan> observed calendar months (Jan 2017 –</text>
+  <text x="618" y="236" class="a-text">Sep 2026; contracts excluded at every layer, Dec. 026).</text>
+  <text x="618" y="256" class="a-text">Gross margin is <tspan class="a-bold">59.03%</tspan> (₱334.67M profit on ₱566.95M</text>
+  <text x="618" y="276" class="a-text">= <tspan class="a-bold">91.6%</tspan> of sales with recorded acquisition cost).</text>
+  <rect x="598" y="294" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="610" y="314" class="meta-txt"><tspan class="meta-lbl">Method:</tspan> Exact Gold v2 sum (Confidence 4/4; zero prediction)</text>
+  <text x="610" y="334" class="meta-txt"><tspan class="meta-lbl">Route:</tspan> GET /api/insights · /api/sales/margin-drivers</text>
+  <text x="610" y="354" class="meta-txt"><tspan class="meta-lbl">Guardrail:</tspan> Missing months never zero-filled; approved unpriced</text>
+  <text x="610" y="370" class="meta-txt">estimates (₱2.93M, Dec. 062) isolated in a separate view.</text>
+
+  <line x1="1008" y1="248" x2="1028" y2="248" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- A2 -->
+  <rect x="1034" y="100" width="426" height="296" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1034" y="100" width="426" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1050" y="116" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1064" y="130" text-anchor="middle" class="node-id">A2</text>
+  <text x="1086" y="130.5" class="node-title">Routine Trade vs. Large Orders</text>
+  <rect x="1352" y="115" width="94" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="1399" y="129.5" text-anchor="middle" class="card-tag" fill="#0F2A44">Card 01 · Streams</text>
+
+  <text x="1050" y="160" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> Routine distribution vs. large institutional deliveries?</text>
+  <line x1="1050" y1="173" x2="1444" y2="173" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1050" y="196" class="a-text"><tspan class="a-tag">A:</tspan> For 2020–Sep 2026 at the <tspan class="a-bold">≥₱500k</tspan> receipt cut: <tspan class="a-bold">55.4%</tspan></text>
+  <text x="1070" y="216" class="a-text">routine (₱284.52M) vs. <tspan class="a-bold">44.6%</tspan> large institutional orders</text>
+  <text x="1070" y="236" class="a-text">(₱229.12M across <tspan class="a-bold">231</tspan> docs; 74 in Jan–Sep 2026). Delivery</text>
+  <text x="1070" y="256" class="a-text">counts stay steady (<tspan class="a-bold">CV 0.27</tspan> vs. <tspan class="a-bold">0.84</tspan> for pesos); median</text>
+  <text x="1070" y="276" class="a-text">receipt rose 1.9× (₱8k→₱15.3k) vs. 3.6× mean.</text>
+  <rect x="1050" y="294" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1062" y="314" class="meta-txt"><tspan class="meta-lbl">Sensitivity:</tspan> Large share 64.1% @ ₱250k · 21.6% @ ₱1M</text>
+  <text x="1062" y="334" class="meta-txt"><tspan class="meta-lbl">Calendar Test:</tspan> Complete years 2020–25 p ≥ 0.12 at all cuts</text>
+  <text x="1062" y="354" class="meta-txt"><tspan class="meta-lbl">Decision Line:</tspan> Keep stock for the 55.4% routine base; prepare</text>
+  <text x="1062" y="370" class="meta-txt">cash &amp; supplier credit separately for large orders.</text>
+
+  <line x1="1460" y1="248" x2="1480" y2="248" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- A3 -->
+  <rect x="1486" y="100" width="426" height="296" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1486" y="100" width="426" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1502" y="116" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1516" y="130" text-anchor="middle" class="node-id">A3</text>
+  <text x="1538" y="130.5" class="node-title">Where Sales Come From (Areas)</text>
+  <rect x="1792" y="115" width="106" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="1845" y="129.5" text-anchor="middle" class="card-tag" fill="#0F2A44">Card 03 · By Area</text>
+
+  <text x="1502" y="160" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> Which provinces, regions &amp; sectors drive revenue?</text>
+  <line x1="1502" y1="173" x2="1896" y2="173" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1502" y="196" class="a-text"><tspan class="a-tag">A:</tspan> Province is known for <tspan class="a-bold">93.6%</tspan> of itemized sales (<tspan class="a-bold">97.3%</tspan></text>
+  <text x="1522" y="216" class="a-text">medicine; 99.2% in 2026; <tspan class="a-bold">93.99%</tspan> region-known). Share:</text>
+  <text x="1522" y="236" class="a-text"><tspan class="a-bold">CALABARZON 94.5%</tspan> (<tspan class="a-bold">Quezon 85.7%</tspan>, Batangas 5.0%,</text>
+  <text x="1522" y="256" class="a-text">Laguna 2.5%, Cavite 1.3%), <tspan class="a-bold">Bicol 3.5%</tspan>, <tspan class="a-bold">Mindoro 2.0%</tspan>.</text>
+  <text x="1522" y="276" class="a-text">60/40 Area Score backtest: <tspan class="a-bold">Spearman 0.841</tspan> (27/30 top-5).</text>
+  <rect x="1502" y="294" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1514" y="314" class="meta-txt"><tspan class="meta-lbl">Method:</tspan> Confirmed areas (Dec. 056) · Gov't / Private / Internal</text>
+  <text x="1514" y="334" class="meta-txt"><tspan class="meta-lbl">Route:</tspan> GET /api/sales/area-classification (Card 03)</text>
+  <text x="1514" y="354" class="meta-txt"><tspan class="meta-lbl">Limits:</tspan> 6.4% unresolved (supply/equipment); no customer IDs</text>
+  <text x="1514" y="370" class="meta-txt">(confidential, Dec. 036); area 60/40 weights driven by scale.</text>
+
+  <line x1="1912" y1="248" x2="1932" y2="248" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- A4 -->
+  <rect x="1938" y="100" width="426" height="296" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1938" y="100" width="426" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1954" y="116" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1968" y="130" text-anchor="middle" class="node-id">A4</text>
+  <text x="1990" y="130.5" class="node-title">Product Taxonomy, ABC &amp; Quality</text>
+  <rect x="2238" y="115" width="112" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="2294" y="129.5" text-anchor="middle" class="card-tag" fill="#0F2A44">Products · DQ Gate</text>
+
+  <text x="1954" y="160" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> How are products grouped &amp; how clean is the ledger?</text>
+  <line x1="1954" y1="173" x2="2348" y2="173" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1954" y="196" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">Gold v2 taxonomy</tspan> (Dec. 064–065): Medical <tspan class="a-bold">₱603.46M</tspan></text>
+  <text x="1974" y="216" class="a-text">(4,673 names, 94.6%), Non-medical <tspan class="a-bold">₱31.93M</tspan> (948),</text>
+  <text x="1974" y="236" class="a-text">Unclassified ₱2.57M (63). Pareto: <tspan class="a-bold">627/5,595</tspan> labels = 80%;</text>
+  <text x="1974" y="256" class="a-text"><tspan class="a-bold">Family ABC–XYZ</tspan> A-X retains <tspan class="a-bold">82%</tspan> value next year (vs.</text>
+  <text x="1974" y="276" class="a-text">52% raw, 60% random); 291 equiv. groups (₱113.66M).</text>
+  <rect x="1954" y="294" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1966" y="314" class="meta-txt"><tspan class="meta-lbl">DQ Checks:</tspan> 15 automated rules (7 pass, 3 accepted warn, 5 info)</text>
+  <text x="1966" y="334" class="meta-txt"><tspan class="meta-lbl">Follow-ups:</tspan> Unpriced receipts, UoM mixes, brand lookup table</text>
+  <text x="1966" y="354" class="meta-txt"><tspan class="meta-lbl">Route:</tspan> GET /api/sales/business-category-analytics · Product Sales</text>
+  <text x="1966" y="370" class="meta-txt"><tspan class="meta-lbl">Limit:</tspan> Generic coverage 76.4%; 805 labels await client lookup.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: DIAGNOSTIC (y=420..716, h=296, cy=568)                         -->
+  <!-- ===================================================================== -->
+  <rect x="412" y="512" width="140" height="112" rx="12" fill="#4338CA" filter="url(#shadow)"/>
+  <text x="482" y="546" text-anchor="middle" class="branch-title">DIAGNOSTIC</text>
+  <text x="482" y="568" text-anchor="middle" class="branch-so">SO1 &amp; SO3</text>
+  <text x="482" y="596" text-anchor="middle" class="branch-sub">Why did it move?</text>
+
+  <line x1="552" y1="568" x2="576" y2="568" stroke="#4338CA" stroke-width="2" marker-end="url(#arrIndigo)"/>
+
+  <!-- B1 -->
+  <rect x="582" y="420" width="426" height="296" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="582" y="420" width="426" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="598" y="436" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="612" y="450" text-anchor="middle" class="node-id">B1</text>
+  <text x="634" y="450.5" class="node-title">Matched YoY Growth Drivers</text>
+  <rect x="886" y="435" width="108" height="22" rx="11" fill="#E0E7FF"/>
+  <text x="940" y="449.5" text-anchor="middle" class="card-tag" fill="#3730A3">Card 02 · YoY Bridge</text>
+
+  <text x="598" y="480" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why did Jan–Sep 2026 sales rise +₱75.7M vs. 2025?</text>
+  <line x1="598" y1="493" x2="992" y2="493" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="598" y="516" class="a-text"><tspan class="a-tag">A:</tspan> Matched Jan–Sep sales grew <tspan class="a-bold">+117.4% (+₱75.7M)</tspan>, from</text>
+  <text x="618" y="536" class="a-text">₱64.5M to ₱140.2M (exact <tspan class="a-bold">₱0.00 diff</tspan> across 23 Gold v2</text>
+  <text x="618" y="556" class="a-text">categories): driven by <tspan class="a-bold">large orders (+₱51.0M)</tspan> and <tspan class="a-bold">new</tspan></text>
+  <text x="618" y="576" class="a-text"><tspan class="a-bold">product families (+₱36.2M)</tspan>, while continuing routine items</text>
+  <text x="618" y="596" class="a-text">added <tspan class="a-bold">+₱0.7M</tspan>. PSA Medicines CPI deflator: <tspan class="a-bold">1.18×</tspan> (+23.6%).</text>
+  <rect x="598" y="614" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="610" y="634" class="meta-txt"><tspan class="meta-lbl">Method:</tspan> Same-month YoY decomposition + PSA 06.1.1 CPI</text>
+  <text x="610" y="654" class="meta-txt"><tspan class="meta-lbl">Surface:</tspan> Sales Analysis → Investigate changes &amp; Growth/Margin</text>
+  <text x="610" y="674" class="meta-txt"><tspan class="meta-lbl">Mandatory Caveat:</tspan> 2025 itemization is partial (~48% of stated</text>
+  <text x="610" y="690" class="meta-txt">sales), so part of the gain reflects more complete recording.</text>
+
+  <line x1="1008" y1="568" x2="1028" y2="568" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- B2 -->
+  <rect x="1034" y="420" width="426" height="296" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1034" y="420" width="426" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1050" y="436" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1064" y="450" text-anchor="middle" class="node-id">B2</text>
+  <text x="1086" y="450.5" class="node-title">Gross Margin Bridge &amp; Price Drivers</text>
+  <rect x="1340" y="435" width="106" height="22" rx="11" fill="#E0E7FF"/>
+  <text x="1393" y="449.5" text-anchor="middle" class="card-tag" fill="#3730A3">Card 02 · Margins</text>
+
+  <text x="1050" y="480" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why did gross margin fall 70.7% (2019) → 49.4% (2025)?</text>
+  <line x1="1050" y1="493" x2="1444" y2="493" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1050" y="516" class="a-text"><tspan class="a-tag">A:</tspan> Exact identity: <tspan class="a-bold">−17.1 pts product mix</tspan> + <tspan class="a-bold">−4.2 pts same-</tspan></text>
+  <text x="1070" y="536" class="a-text"><tspan class="a-bold">family price/cost</tspan> (= −21.3 pts). Unit costs barely moved;</text>
+  <text x="1070" y="556" class="a-text">same-family falls came from <tspan class="a-bold">lower selling prices</tspan> (tender</text>
+  <text x="1070" y="576" class="a-text">pricing: ZINACARE −80% price / 9× vol; SPEEDA) and</text>
+  <text x="1070" y="596" class="a-text">cheaper replacement brands (ENDOPROST, HAIXONE ~49%).</text>
+  <rect x="1050" y="614" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1062" y="634" class="meta-txt"><tspan class="meta-lbl">Client Confirmed (2 Dec, Dec. 070):</tspan> Total TP = full landed cost;</text>
+  <text x="1062" y="654" class="meta-txt">all 5 brand explanations confirmed verbally by client.</text>
+  <text x="1062" y="674" class="meta-txt"><tspan class="meta-lbl">SPEEDA Box-vs-Vial Fix:</tspan> True 2019 margin ~65.7% (~−16 pts</text>
+  <text x="1062" y="690" class="meta-txt">fall estimate; recorded warehouse figures stay unchanged).</text>
+
+  <line x1="1460" y1="568" x2="1480" y2="568" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- B3 -->
+  <rect x="1486" y="420" width="426" height="296" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1486" y="420" width="426" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1502" y="436" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1516" y="450" text-anchor="middle" class="node-id">B3</text>
+  <text x="1538" y="450.5" class="node-title">Sales Seasonality Audit (Negative)</text>
+  <rect x="1786" y="435" width="112" height="22" rx="11" fill="#E0E7FF"/>
+  <text x="1842" y="449.5" text-anchor="middle" class="card-tag" fill="#3730A3">STL · Permutation</text>
+
+  <text x="1502" y="480" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Do validated sales follow repeatable calendar seasons?</text>
+  <line x1="1502" y1="493" x2="1896" y2="493" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1502" y="516" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">No detectable sales seasonality</tspan> across company, area,</text>
+  <text x="1522" y="536" class="a-text">or categories. STL strength is weak on <tspan class="a-bold">total (0.31)</tspan> and</text>
+  <text x="1522" y="556" class="a-text"><tspan class="a-bold">routine-only (0.21</tspan>; calendar p = 0.28 / 0.64), <tspan class="a-bold">0 of 19</tspan></text>
+  <text x="1522" y="576" class="a-text">routine categories passed Holm permutation (p &lt; 0.05),</text>
+  <text x="1522" y="596" class="a-text">and Quezon STL = <tspan class="a-bold">0.00</tspan> (Mindoro/Bicol &lt; 36-mo rule).</text>
+  <rect x="1502" y="614" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1514" y="634" class="meta-txt"><tspan class="meta-lbl">Business Cause (Dec. 068):</tspan> Client confirmed buying is</text>
+  <text x="1514" y="654" class="meta-txt">contract-driven — award &amp; delivery timing masks seasons.</text>
+  <text x="1514" y="674" class="meta-txt"><tspan class="meta-lbl">Wording Rule 6:</tspan> Reports "no detectable seasonality" (never</text>
+  <text x="1514" y="690" class="meta-txt">"proves no season"); disease seasons stay real in Track 2.</text>
+
+  <line x1="1912" y1="568" x2="1932" y2="568" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- B4 -->
+  <rect x="1938" y="420" width="426" height="296" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1938" y="420" width="426" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1954" y="436" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1968" y="450" text-anchor="middle" class="node-id">B4</text>
+  <text x="1990" y="450.5" class="node-title">Forecast-Miss &amp; External-Link Audit</text>
+  <rect x="2232" y="435" width="118" height="22" rx="11" fill="#E0E7FF"/>
+  <text x="2291" y="449.5" text-anchor="middle" class="card-tag" fill="#3730A3">Gap Drivers · Holm</text>
+
+  <text x="1954" y="480" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why do pesos miss, and do outbreaks/tenders link?</text>
+  <line x1="1954" y1="493" x2="2348" y2="493" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1954" y="516" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">Peso misses</tspan> concentrate in 231 large orders (<tspan class="a-bold">20.7%</tspan></text>
+  <text x="1974" y="536" class="a-text">irreducible error floor even with perfect large-order</text>
+  <text x="1974" y="556" class="a-text">knowledge) + growth lag (−8% to −22% bias). <tspan class="a-bold">External</tspan></text>
+  <text x="1974" y="576" class="a-text"><tspan class="a-bold">sales links all FAILED:</tspan> disease→sales <tspan class="a-bold">0/64</tspan> broad &amp; <tspan class="a-bold">0/6</tspan></text>
+  <text x="1974" y="596" class="a-text">private routine (Holm 1.00); PhilGEPS tender-lag <tspan class="a-bold">0/12</tspan>.</text>
+  <rect x="1954" y="614" width="394" height="86" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1966" y="634" class="meta-txt"><tspan class="meta-lbl">Route:</tspan> GET /api/sales/forecast-gap-drivers (aggregate only)</text>
+  <text x="1966" y="654" class="meta-txt"><tspan class="meta-lbl">Dengue→Public Tenders:</tspan> Narrow fail (Holm p = 0.053 @ lag 2)</text>
+  <text x="1966" y="674" class="meta-txt"><tspan class="meta-lbl">Next Error Lever:</tspan> Dated PO/tender pipeline log (not more ML);</text>
+  <text x="1966" y="690" class="meta-txt">external signals remain strictly in Track 2 preparedness.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 3: PREDICTIVE — TWO-TRACK (y=740..1056, h=316, cy=898)            -->
+  <!-- C1, C2, C3 = Track 1 Sales-Only | dashed divider | T1 = Track 2       -->
+  <!-- ===================================================================== -->
+  <rect x="412" y="836" width="140" height="124" rx="12" fill="#1D4ED8" filter="url(#shadow)"/>
+  <text x="482" y="870" text-anchor="middle" class="branch-title">PREDICTIVE</text>
+  <text x="482" y="892" text-anchor="middle" class="branch-so">SO2 &amp; SO3</text>
+  <text x="482" y="916" text-anchor="middle" class="branch-sub">What comes next?</text>
+  <text x="482" y="940" text-anchor="middle" class="branch-so">Track 1 | Track 2</text>
+
+  <line x1="552" y1="898" x2="576" y2="898" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- C1 -->
+  <rect x="582" y="740" width="426" height="316" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="582" y="740" width="426" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="598" y="756" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="612" y="770" text-anchor="middle" class="node-id">C1</text>
+  <text x="634" y="770.5" class="node-title">Workload &amp; Peso Range Outlook</text>
+  <rect x="884" y="755" width="110" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="939" y="769.5" text-anchor="middle" class="card-tag" fill="#1E40AF">Card 05 · Forecasts</text>
+
+  <text x="598" y="800" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> What workload &amp; budget range should we expect next?</text>
+  <line x1="598" y1="813" x2="992" y2="813" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="598" y="836" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">Headline (mean_2):</tspan> Quarterly routine deliveries hit <tspan class="a-bold">9.99%</tspan></text>
+  <text x="618" y="856" class="a-text"><tspan class="a-bold">WAPE</tspan> (81.8% 80%-range; Q4 2026: <tspan class="a-bold">328.5, 278–378</tspan>).</text>
+  <text x="618" y="876" class="a-text">Segments (Dec. 035): Private <tspan class="a-bold">9.7%</tspan>, Quezon <tspan class="a-bold">15.6%</tspan>,</text>
+  <text x="618" y="896" class="a-text">Batangas <tspan class="a-bold">18.8%</tspan>. Monthly receipts (mean_6): <tspan class="a-bold">14.0%</tspan>.</text>
+  <text x="618" y="916" class="a-text"><tspan class="a-bold">Routine pesos:</tspan> 32.7% WAPE; Q4 band <tspan class="a-bold">₱15.61M–₱36.83M</tspan>.</text>
+  <rect x="598" y="934" width="394" height="106" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="610" y="954" class="meta-txt"><tspan class="meta-lbl">Category Gate (Dec. 066):</tspan> 4/14 pass ≤50% WAPE (Company</text>
+  <text x="610" y="972" class="meta-txt">₱7.45M, Medical ₱6.30M, Meds ₱3.34M, Supp ₱15.1k);</text>
+  <text x="610" y="990" class="meta-txt">10 irregular categories (62–184% WAPE) use cash buffers.</text>
+  <text x="610" y="1008" class="meta-txt"><tspan class="meta-lbl">Day-20 Mid-Month:</tspan> 28.8% vs. 41.8% WAPE (bias −2.3%).</text>
+  <text x="610" y="1026" class="meta-txt"><tspan class="meta-lbl">Routes:</tspan> /api/sales/receipt-forecast · quarterly-range · category</text>
+
+  <line x1="1008" y1="898" x2="1028" y2="898" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- C2 -->
+  <rect x="1034" y="740" width="426" height="316" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1034" y="740" width="426" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="1050" y="756" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="1064" y="770" text-anchor="middle" class="node-id">C2</text>
+  <text x="1086" y="770.5" class="node-title">Challenger Audit &amp; Live-Style Replay</text>
+  <rect x="1334" y="755" width="112" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="1390" y="769.5" text-anchor="middle" class="card-tag" fill="#1E40AF">Past Accuracy · R&amp;D</text>
+
+  <text x="1050" y="800" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> Did ML beat baselines, and how do frozen runs score?</text>
+  <line x1="1050" y1="813" x2="1444" y2="813" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="1050" y="836" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">0 of 23 challenger families</tspan> (Prophet, SARIMA, ARIMA,</text>
+  <text x="1070" y="856" class="a-text">ETS, Ridge, HistGBDT, XGBoost, Theta, Croston/SBA/TSB)</text>
+  <text x="1070" y="876" class="a-text">beat mean_6 (<tspan class="a-bold">49.7% total WAPE</tspan>, 57 mo; Dec. 072 draft).</text>
+  <text x="1070" y="896" class="a-text"><tspan class="a-bold">3 Dec Frozen-Origin Replay</tspan> (frozen Sep 2025 → Oct 25–</text>
+  <text x="1070" y="916" class="a-text">Sep 26): <tspan class="a-bold">G1–G3 PASS</tspan> — beat naive on every target.</text>
+  <rect x="1050" y="934" width="394" height="106" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="1062" y="954" class="meta-txt"><tspan class="meta-lbl">Replay Scores:</tspan> Q-receipts 12.5% (3/4) · M-receipts 13.9%</text>
+  <text x="1062" y="972" class="meta-txt">(10/12) · Routine-peso range 10/12 (point 33.7%; bias lags</text>
+  <text x="1062" y="990" class="meta-txt">2026 growth −8% to −22%). Frozen-origin, not blind.</text>
+  <text x="1062" y="1008" class="meta-txt"><tspan class="meta-lbl">Prospective Cutoff (Dec. 070):</tspan> No Oct 2026+ data available;</text>
+  <text x="1062" y="1026" class="meta-txt">29 hash-locked targets stay PENDING (scorer script ready).</text>
+
+  <line x1="1460" y1="898" x2="1480" y2="898" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- C3 -->
+  <rect x="1486" y="740" width="426" height="316" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1486" y="740" width="426" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="1502" y="756" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="1516" y="770" text-anchor="middle" class="node-id">C3</text>
+  <text x="1538" y="770.5" class="node-title">Product Watchlist &amp; Large-Order Risk</text>
+  <rect x="1788" y="755" width="110" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="1843" y="769.5" text-anchor="middle" class="card-tag" fill="#1E40AF">Card 04 · Watchlist</text>
+
+  <text x="1502" y="800" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> Which items sell next month &amp; what is large-order risk?</text>
+  <line x1="1502" y1="813" x2="1896" y2="813" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="1502" y="836" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">6-Month Activity Watchlist</tspan> (10 slots): <tspan class="a-bold">301/320 (94%)</tspan></text>
+  <text x="1522" y="856" class="a-text">picks sold next month vs. 229/320 (72%) for last-month</text>
+  <text x="1522" y="876" class="a-text">(1,182 eligible sellers, 25.5% caught). <tspan class="a-bold">P5 next-month rule</tspan></text>
+  <text x="1522" y="896" class="a-text">(6-mo sale share): <tspan class="a-bold">AUC 0.87</tspan>, Brier <tspan class="a-bold">0.142</tspan> vs. 0.244.</text>
+  <text x="1522" y="916" class="a-text"><tspan class="a-bold">P4 late-reorder:</tspan> 88% vs. 7% lapse (sales follow-up).</text>
+  <rect x="1502" y="934" width="394" height="106" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="1514" y="954" class="meta-txt"><tspan class="meta-lbl">XGBoost ABC Negative:</tspan> Rejected (macro-F1 0.43 vs. 0.54</text>
+  <text x="1514" y="972" class="meta-txt">prior-year baseline); P5 is a simple rule, not XGBoost.</text>
+  <text x="1514" y="990" class="meta-txt"><tspan class="meta-lbl">Large-Order Chance &amp; Range:</tspan> Brier 0.216 (&lt;0.25, narrow</text>
+  <text x="1514" y="1008" class="meta-txt">pass); Government large-order range 78.8% coverage.</text>
+  <text x="1514" y="1026" class="meta-txt"><tspan class="meta-lbl">Guardrail:</tspan> Watchlist is a review list — not a purchase quantity.</text>
+
+  <!-- STRICT TRACK BOUNDARY VERTICAL SEPARATOR BETWEEN C3 AND T1 (x=1925) -->
+  <line x1="1925" y1="740" x2="1925" y2="1056" stroke="#D97706" stroke-width="2.4" stroke-dasharray="7,5"/>
+
+  <!-- T1 (Track 2 — Strictly Separated Seasonal Preparedness) -->
+  <rect x="1938" y="740" width="426" height="316" rx="10" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4" filter="url(#shadow)"/>
+  <rect x="1954" y="751" width="394" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="2151" y="766" text-anchor="middle" class="t2-pill">TRACK 2 · PREPAREDNESS ONLY — NEVER ENTERS SALES FORECASTS</text>
+
+  <rect x="1954" y="782" width="28" height="20" rx="5" fill="#B45309"/>
+  <text x="1968" y="796" text-anchor="middle" class="node-id">T1</text>
+  <text x="1990" y="796.5" class="node-title">Seasonal Health &amp; Market Context</text>
+  <rect x="2242" y="781" width="106" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="2295" y="795.5" text-anchor="middle" class="card-tag" fill="#9A3412">Card 06 · Track 2</text>
+
+  <text x="1954" y="824" class="q-text"><tspan class="q-tag" fill="#B45309">Q:</tspan> Is there a seasonal health surge to prepare for?</text>
+  <line x1="1954" y1="837" x2="2348" y2="837" stroke="#FDE68A" stroke-width="1"/>
+  <text x="1954" y="859" class="a-text"><tspan class="a-tag" fill="#B45309">A:</tspan> <tspan class="a-bold">16-Province Calendar</tspan> (DOH, PAGASA, NASA POWER):</text>
+  <text x="1974" y="879" class="a-text">rain &amp; +0.5 °C heat precede disease (<tspan class="a-bold">Jul–Nov</tspan> watch, ρ =</text>
+  <text x="1974" y="899" class="a-text">+0.46; <tspan class="a-bold">NB GLM</tspan> dengue 27.5% vs. 47.2%; 0/8 auto-alerts).</text>
+  <text x="1974" y="919" class="a-text"><tspan class="a-bold">17-Source PH Literature</tspan> in Gold: <tspan class="a-bold">5 Consistent, 5 Partly, 0 No</tspan>.</text>
+  <rect x="1954" y="934" width="394" height="106" rx="7" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="1966" y="954" class="meta-txt"><tspan class="meta-lbl">Medicine Outlook:</tspan> protocol_map_v0_1 labelled planning aid —</text>
+  <text x="1966" y="972" class="meta-txt">not clinical advice (no clinical review needed, Dec. 071).</text>
+  <text x="1966" y="990" class="meta-txt"><tspan class="meta-lbl">Regional Market:</tspan> PhilGEPS ₱37.48B strict human-medical</text>
+  <text x="1966" y="1008" class="meta-txt">(16 prov.), PSA Census 26.24M, HDX/DOH facilities (Dec. 040).</text>
+  <text x="1966" y="1026" class="meta-txt"><tspan class="meta-lbl">Decision Line:</tspan> Check supplier contacts, cash &amp; delivery capacity.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 4: PRESCRIPTIVE & GOVERNANCE (y=1080..1384, h=304, cy=1232)       -->
+  <!-- ===================================================================== -->
+  <rect x="412" y="1170" width="140" height="124" rx="12" fill="#0F766E" filter="url(#shadow)"/>
+  <text x="482" y="1204" text-anchor="middle" class="branch-title">PRESCRIPTIVE</text>
+  <text x="482" y="1226" text-anchor="middle" class="branch-so">SO4 &amp; SO5</text>
+  <text x="482" y="1250" text-anchor="middle" class="branch-sub">What should we</text>
+  <text x="482" y="1268" text-anchor="middle" class="branch-sub">review &amp; do?</text>
+
+  <line x1="552" y1="1232" x2="576" y2="1232" stroke="#0F766E" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+  <!-- D1 -->
+  <rect x="582" y="1080" width="426" height="304" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="582" y="1080" width="426" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="598" y="1096" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="612" y="1110" text-anchor="middle" class="node-id">D1</text>
+  <text x="634" y="1110.5" class="node-title">Service Targets &amp; Client Profile</text>
+  <rect x="886" y="1095" width="108" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="940" y="1109.5" text-anchor="middle" class="card-tag" fill="#115E59">SO4 · Newsvendor</text>
+
+  <text x="598" y="1140" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> What service target fits each routine demand class?</text>
+  <line x1="598" y1="1153" x2="992" y2="1153" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="598" y="1176" class="a-text"><tspan class="a-tag">A:</tspan> Pre-registered <tspan class="a-bold">Newsvendor critical ratio</tspan> (3 Dec, using</text>
+  <text x="618" y="1196" class="a-text">59.03% margin vs. capital 6–15% &amp; expiry risk): <tspan class="a-bold">95%</tspan></text>
+  <text x="618" y="1216" class="a-text">for smooth, erratic &amp; lumpy (<tspan class="a-bold">77.5%</tspan> of routine pesos),</text>
+  <text x="618" y="1236" class="a-text"><tspan class="a-bold">90%</tspan> for intermittent (<tspan class="a-bold">20.5%</tspan>), and <tspan class="a-bold">order on demand</tspan></text>
+  <text x="618" y="1256" class="a-text">for rare items (<tspan class="a-bold">2.0%</tspan>).</text>
+  <rect x="598" y="1274" width="394" height="94" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="610" y="1294" class="meta-txt"><tspan class="meta-lbl">Client Verbal Profile (2 Dec, Dec. 068):</tspan> Supplier lead 7–30 d,</text>
+  <text x="610" y="1312" class="meta-txt">shelf life 24–36 mo, storage ₱50k/mo, actual expiry ₱0.5–1M/yr.</text>
+  <text x="610" y="1330" class="meta-txt"><tspan class="meta-lbl">Scope:</tspan> Routine non-contract replenishment only (pesos).</text>
+  <text x="610" y="1348" class="meta-txt"><tspan class="meta-lbl">Assumptions:</tspan> Lost-sale share (25–100%) &amp; capital cost swept.</text>
+
+  <line x1="1008" y1="1232" x2="1028" y2="1232" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- D2 -->
+  <rect x="1034" y="1080" width="426" height="304" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1034" y="1080" width="426" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1050" y="1096" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1064" y="1110" text-anchor="middle" class="node-id">D2</text>
+  <text x="1086" y="1110.5" class="node-title">Advisory Stock Policy &amp; FEFO Value</text>
+  <rect x="1340" y="1095" width="106" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="1393" y="1109.5" text-anchor="middle" class="card-tag" fill="#115E59">Card 07 · Planning</text>
+
+  <text x="1050" y="1140" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> What stock level &amp; policy maximize net peso value?</text>
+  <line x1="1050" y1="1153" x2="1444" y2="1153" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1050" y="1176" class="a-text"><tspan class="a-tag">A:</tspan> In <tspan class="a-bold">FEFO replay</tspan> (278 catalog v2 ingredients, 7–30d lead</text>
+  <text x="1070" y="1196" class="a-text">× 24–36m shelf, Gold unit costs): <tspan class="a-bold">SINGLE</tspan> wins all 6 client</text>
+  <text x="1070" y="1216" class="a-text">settings (<tspan class="a-bold">53/54 robust</tspan>), earning <tspan class="a-bold">+₱1.7M–₱3.0M/yr</tspan> over</text>
+  <text x="1070" y="1236" class="a-text">lean SEGMENT (+₱0.5–1.0M over 2-mo). Expiry: <tspan class="a-bold">1.5–3.7%</tspan></text>
+  <text x="1070" y="1256" class="a-text">(<tspan class="a-bold">₱0.27M–₱0.81M/yr</tspan> at cost — matches client ₱0.5–1M/yr).</text>
+  <rect x="1050" y="1274" width="394" height="94" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1062" y="1294" class="meta-txt"><tspan class="meta-lbl">Served v2 Cohort (45 families):</tspan> T1 PASS 93.9% vs 91.6%</text>
+  <text x="1062" y="1312" class="meta-txt">service · T2 PASS 32.8% less stock than uniform rule.</text>
+  <text x="1062" y="1330" class="meta-txt"><tspan class="meta-lbl">Card 07 UI:</tspan> Interactive 7 / 14 / 30-day lead toggle (Conf. 2/4).</text>
+  <text x="1062" y="1348" class="meta-txt"><tspan class="meta-lbl">Gold Table:</tspan> reference_prescriptive_unit_cost_v1 (Dec. 073).</text>
+
+  <line x1="1460" y1="1232" x2="1480" y2="1232" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- D3 -->
+  <rect x="1486" y="1080" width="426" height="304" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1486" y="1080" width="426" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1502" y="1096" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1516" y="1110" text-anchor="middle" class="node-id">D3</text>
+  <text x="1538" y="1110.5" class="node-title">Baseline Plan, EOQ &amp; Reserve Limit</text>
+  <rect x="1786" y="1095" width="112" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="1842" y="1109.5" text-anchor="middle" class="card-tag" fill="#115E59">Stock Review · EOQ</text>
+
+  <text x="1502" y="1140" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> How to plan without stock ledgers, &amp; what of big orders?</text>
+  <line x1="1502" y1="1153" x2="1896" y2="1153" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1502" y="1176" class="a-text"><tspan class="a-tag">A:</tspan> Zero-input <tspan class="a-bold">Automatic Baseline Plan</tspan> links live workload,</text>
+  <text x="1522" y="1196" class="a-text">A-class v2 stock target &amp; Gov't reserve, paired with Gold v2</text>
+  <text x="1522" y="1216" class="a-text"><tspan class="a-bold">Category Posture</tspan> (Routine core / Tender reserve / Order</text>
+  <text x="1522" y="1236" class="a-text">on demand / Keep separate). <tspan class="a-bold">EOQ sweep:</tspan> ₱500–₱5,000</text>
+  <text x="1522" y="1256" class="a-text">(base ₱1,000 → 1.2–1.4 orders/yr; ₱0.68M–₱0.76M cost).</text>
+  <rect x="1502" y="1274" width="394" height="94" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1514" y="1294" class="meta-txt"><tspan class="meta-lbl">Reserve Negative Finding:</tspan> 90th-pct large-order reserve hit</text>
+  <text x="1514" y="1312" class="meta-txt">23/33 months (69.7%) — missed 70% bar → cash range only.</text>
+  <text x="1514" y="1330" class="meta-txt"><tspan class="meta-lbl">Removed UI (Dec. 041 &amp; 069):</tspan> Manual Scenario Planner &amp;</text>
+  <text x="1514" y="1348" class="meta-txt">Growth Scenario retired (required unheld stock/pack inputs).</text>
+
+  <line x1="1912" y1="1232" x2="1932" y2="1232" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- D4 -->
+  <rect x="1938" y="1080" width="426" height="304" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1938" y="1080" width="426" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1954" y="1096" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1968" y="1110" text-anchor="middle" class="node-id">D4</text>
+  <text x="1990" y="1110.5" class="node-title">Governed DSS, Security &amp; Approval</text>
+  <rect x="2238" y="1095" width="112" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="2294" y="1109.5" text-anchor="middle" class="card-tag" fill="#115E59">SO5 · All 10 Pages</text>
+
+  <text x="1954" y="1140" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> How are insights verified, secured &amp; approved?</text>
+  <line x1="1954" y1="1153" x2="2348" y2="1153" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1954" y="1176" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">10-page Next.js DSS</tspan> + <tspan class="a-bold">7 Business Answer cards</tspan> (10</text>
+  <text x="1974" y="1196" class="a-text">automated wording rules + traffic-light decisions). <tspan class="a-bold">Gold v2</tspan></text>
+  <text x="1974" y="1216" class="a-text">is the sole analytical source (fail-closed 503, zero fallback;</text>
+  <text x="1974" y="1236" class="a-text">Dec. 073). <tspan class="a-bold">Supabase</tspan> owns Auth, RBAC, MFA (aal2), Audit &amp;</text>
+  <text x="1974" y="1256" class="a-text">Planning Decisions only (5 legacy schemas archived, Dec. 074).</text>
+  <rect x="1954" y="1274" width="394" height="94" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1966" y="1294" class="meta-txt"><tspan class="meta-lbl">Tests:</tspan> 843/843 backend · 315 Databricks Py · 710/710 Py</text>
+  <text x="1966" y="1312" class="meta-txt">analytics · 7/7 WCAG 2.1 AA · Verbal client accept (3 Dec).</text>
+  <text x="1966" y="1330" class="meta-txt"><tspan class="meta-lbl">Open Release Gates:</tspan> Written acceptance &amp; SUS, hosted</text>
+  <text x="1966" y="1348" class="meta-txt">staging deploy, manual NVDA pass, staged upload rehearsal.</text>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM RUNTIME, PROVENANCE & GOVERNANCE STRIP (y=1406..1484, h=78)    -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="1406" width="2328" height="78" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="58" y="1434" class="footer-t">
+    <tspan class="footer-b">Runtime Pipeline (Dec. 073–074):</tspan> Databricks Unity Catalog (01_sales_intake → 02_warehouse_build → 03_warehouse_refresh → Gold v2 + unit-cost ref) → Express/TS Gateway (fail-closed, Server-Timing, connect retries) → Next.js 10-Page DSS
+  </text>
+  <text x="58" y="1460" class="footer-t">
+    <tspan class="footer-b">Security &amp; Boundary:</tspan> Supabase Auth, MFA (aal2) exports, durable audit &amp; planning decisions only · Offline Python jobs never run synchronously on dashboard requests · Candidate / scenario outputs never authorize automated purchasing
+  </text>
+
+  <!-- 6 Evidence Provenance Chips -->
+  <rect x="1874" y="1418" width="76" height="24" rx="6" fill="#DBEAFE"/>
+  <text x="1912" y="1434" text-anchor="middle" class="chip-txt">Observed</text>
+
+  <rect x="1956" y="1418" width="72" height="24" rx="6" fill="#E0E7FF"/>
+  <text x="1992" y="1434" text-anchor="middle" class="chip-txt">Derived</text>
+
+  <rect x="2034" y="1418" width="74" height="24" rx="6" fill="#D1FAE5"/>
+  <text x="2071" y="1434" text-anchor="middle" class="chip-txt">Forecast</text>
+
+  <rect x="2114" y="1418" width="76" height="24" rx="6" fill="#FEF3C7"/>
+  <text x="2152" y="1434" text-anchor="middle" class="chip-txt">Assumed</text>
+
+  <rect x="2196" y="1418" width="78" height="24" rx="6" fill="#CCFBF1"/>
+  <text x="2235" y="1434" text-anchor="middle" class="chip-txt">Simulated</text>
+
+  <rect x="2280" y="1418" width="84" height="24" rx="6" fill="#FEE2E2"/>
+  <text x="2322" y="1434" text-anchor="middle" class="chip-txt">Unavailable</text>
+
+</svg>
