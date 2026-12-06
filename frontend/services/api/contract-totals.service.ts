@@ -1,6 +1,6 @@
 import { getJson } from './api-client'
 
-/** Contract totals by recorded month (decision 073): amount and date only, never product, area or buyer detail. */
+/** Contract totals by recorded month (decision 075): amount and date only, never product, area or buyer detail. */
 export type ContractTotals = {
   status: 'contract_totals'
   months: Array<{ period: string; rows: number; net: number; rows_dated_dec_31: number }>

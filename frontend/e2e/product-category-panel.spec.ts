@@ -77,3 +77,29 @@ test('product categories show an unavailable state with Retry and recover when t
   await expect(page.locator('#pcList > li')).toHaveCount(4)
   await expect(page.locator('#pcExport')).toBeEnabled()
 })
+
+test('Find these products opens Find a product filtered to the selected tile category', async ({ page }) => {
+  await mountDashboardHarness(page, {
+    '/api/sales/product-categories': categories,
+    '/api/sales/business-category-analytics': businessTaxonomy,
+  })
+  await openProducts(page)
+  await expect(page.locator('#pcStatus')).toHaveText('Live data · reconciled to recorded sales')
+  const rows = [
+    { product: 'AMOXICILLIN', category: 'Medical', business_category: 'Medicines (Rx & OTC)' },
+    { product: 'GLOVES', category: 'Medical', business_category: 'Hospital & surgical supplies' },
+    { product: 'BOTTLED WATER', category: 'Non-Medical', business_category: 'Food & beverages' },
+  ].map((row, i) => ({ ...row, period: '2026-02', revenue: 300 - i * 50, positive_sales: 300 - i * 50, returns_value: 0, row_count: 1, evidence: 'actual' }))
+  await page.evaluate(data => (window as any).setSalesSectorsData({ rows: data, source: { file: 'Synthetic tile fixture', excluded: {} } }), rows)
+  await page.getByRole('tab', { name: 'Find a product', exact: true }).click()
+  await page.locator('#productTableCategorySelect').selectOption('Non-Medical')
+  await page.getByRole('tab', { name: 'Sales summary', exact: true }).click()
+  await page.locator('#pcList button.pc-tile', { hasText: 'Hospital & surgical supplies' }).click()
+  await page.getByRole('button', { name: 'Find products in Hospital & surgical supplies', exact: true }).click()
+  await expect(page.getByRole('tab', { name: 'Find a product', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#productTableBusinessCategorySelect')).toHaveValue('Hospital & surgical supplies')
+  await expect(page.locator('#productTableCategorySelect')).toHaveValue('All')
+  await expect(page.locator('#productTableStatus')).toContainText('of 1 selected names')
+  await expect(page.locator('#productTable tbody')).toContainText('GLOVES')
+  await expect(page.locator('#productTable tbody')).not.toContainText('AMOXICILLIN')
+})

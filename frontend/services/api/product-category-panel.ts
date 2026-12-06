@@ -161,7 +161,8 @@ export function installProductCategoryPanel(root: HTMLElement) {
       <button id="pcExport" class="btn btn-secondary" type="button" disabled>Export categories CSV</button></div>
     <ol id="pcList" class="pc-treemap" data-summary-keep aria-label="Net sales by product category treemap; select a category for its subcategories"></ol>
     <div id="pcDrill" class="pc-drill" data-summary-keep hidden>
-      <div class="pc-drill-head"><h3 id="pcDrillTitle"></h3><span id="pcDrillMeta" class="pc-drill-meta"></span></div>
+      <div class="pc-drill-head"><h3 id="pcDrillTitle"></h3><span id="pcDrillMeta" class="pc-drill-meta"></span>
+        <button id="pcFindProducts" class="btn btn-secondary" type="button">Find these products</button></div>
       <div class="table-responsive-wrap" role="region" aria-label="Subcategory breakdown" tabindex="0">
         <table><thead><tr><th scope="col">Subcategory</th><th scope="col" class="pc-num">Net sales</th><th scope="col" class="pc-num">Share of category</th><th scope="col" class="pc-num">Product names</th></tr></thead>
         <tbody id="pcDrillBody"></tbody></table>
@@ -192,6 +193,7 @@ export function installProductCategoryPanel(root: HTMLElement) {
     const drill = q('pcDrill')
     if (!cat) { drill.hidden = true; return }
     selectedCategory = cat.category
+    q('pcFindProducts').setAttribute('aria-label', `Find products in ${cat.category}`)
     q('pcDrillTitle').innerHTML = `${categoryIcon(cat.category)}<span>Subcategories · ${esc(cat.category)}</span>`
     q('pcDrillMeta').textContent = `${mPeso(cat.net_php)} · ${pct(cat.share_pct)} of period sales`
     q('pcDrillBody').innerHTML = cat.subcategories.map(s => `<tr><td>${esc(s.subcategory)}</td><td class="pc-num">${mPeso(s.net_php)}</td><td class="pc-num">${pct(s.share_of_category_pct)}</td><td class="pc-num">${s.labels.toLocaleString('en-PH')}</td></tr>`).join('')
@@ -199,7 +201,7 @@ export function installProductCategoryPanel(root: HTMLElement) {
   }
   const render = () => {
     const c = current(); if (!c) return
-    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Recorded net sales (${mPeso(c.total)}) · Click any tile to view subcategories`
+    q('pcScopeLine').textContent = `Applied to this panel: ${c.label} · Recorded net sales (${mPeso(c.total)}) · Click any tile to view subcategories and find its products`
     const count = c.categories.length
     const active = c.categories.find(k => k.category === selectedCategory) ?? c.categories[0]
     selectedCategory = active?.category ?? ''
@@ -288,6 +290,19 @@ export function installProductCategoryPanel(root: HTMLElement) {
     render()
     window.dispatchEvent(new CustomEvent('medshield:product-period-sync', {detail: {source: 'pcYear', value: q<HTMLSelectElement>('pcYear').value}}))
   })
+  // Opens Find a product filtered to the selected tile's category (same Business Taxonomy v2 labels).
+  const findProducts = () => {
+    const setCategory = (window as unknown as {setProductBusinessCategory?: (value: string, resetScope?: boolean) => void}).setProductBusinessCategory
+    if (!selectedCategory || typeof setCategory !== 'function') return
+    products.querySelector<HTMLButtonElement>('#ppTab-explorer')?.click()
+    const lookup = products.querySelector<HTMLDetailsElement>('#productLookupDetails'); if (lookup) lookup.open = true
+    setCategory(selectedCategory, true)
+    requestAnimationFrame(() => {
+      const target = products.querySelector<HTMLElement>('#productTableBusinessCategorySelect')
+      target?.scrollIntoView({block: 'center'}); target?.focus({preventScroll: true})
+    })
+  }
+  q('pcFindProducts').addEventListener('click', findProducts)
   q('pcExport').addEventListener('click', exportCsv)
   q('pcRetry').addEventListener('click', load)
   window.addEventListener('medshield:product-period-sync', onSyncPeriod)

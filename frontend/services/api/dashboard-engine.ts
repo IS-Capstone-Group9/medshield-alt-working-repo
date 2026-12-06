@@ -74,6 +74,7 @@ export const DASHBOARD_GLOBAL_HANDLERS = [
   'setProductCluster',
   'setProductCategory',
   'setProductCohort',
+  'setProductBusinessCategory',
   'updateProductMCDAWeights',
   'resetProductMCDAWeights',
   'exportProductPriorityCSV',

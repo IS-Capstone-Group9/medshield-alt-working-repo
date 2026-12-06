@@ -17,7 +17,7 @@ have their own refresh schedules.
 |---|---|---|---|---|
 | Next quarter's sales: a planning range (Forecast) | `GET /api/sales/quarterly-range` | Pinned itemized Gold fact (or active `warehouse_head` release) | Computed live in `backend/src/quarterlyRange.ts` | Registered backtest stays bounded to `2024Q1–2026Q3`. The pre-quarter range rolls when a quarter closes. In-quarter actuals can update the monthly reference. |
 | Routine category forecasts (Forecast) | `GET /api/sales/category-forecasts` | `forecast_business_category_v1` and the active itemized fact | [Category forecast build and warehouse load](../outputs/category_forecast_20261130/README.md) | A changed recorded cutoff makes the route unavailable until the category forecast is rebuilt and reconciled for the active source. |
-| Where sales are delivered (Area) | `GET /api/sales/area-classification` | `vw_itemized_area_classified_v2`, `reference_area_classification_v2`, Gold | SQL `databricks_updated_2/medshield_project/area_classification_v2_20261119.sql` (via `outputs/area_classification_20261118/run_v2.ts`); estimated-province columns by `outputs/business_line_location_20261120/load_warehouse.ts` | View follows Gold automatically once repointed; new area labels make the route fail closed until classified |
+| Where sales are delivered (Area) | `GET /api/sales/area-classification` | `vw_itemized_area_classified_v2`, `reference_area_classification_v2`, Gold | SQL `databricks_updated_2/medshield_project/03_warehouse_refresh/sql/area_classification_v2_20261119.sql` (via `outputs/area_classification_20261118/run_v2.ts`); estimated-province columns by `outputs/business_line_location_20261120/load_warehouse.ts` | View follows Gold automatically once repointed; new area labels make the route fail closed until classified |
 | Demand by active ingredient (Products) | `GET /api/sales/active-ingredients` | `vw_itemized_generic_v2`, Gold | Catalog chain (step 2) | New product labels appear as "no generic" until the catalog is rebuilt; totals still reconcile |
 | How to plan each active ingredient (Products) | `GET /api/sales/ingredient-segments` | `reference_ingredient_segment_v1`, `_checks_v1`, `vw_itemized_generic_v2` | `outputs/ingredient_segments_20261120/` (pre-registered study; rules SHA `769d5506…`) | Fails closed (W2 total no longer matches). Re-running is a new period's segmentation (decision 024) |
 | Why margin and sales changed (Sales diagnostics) | `GET /api/sales/decomposition` | `reference_decomposition_v1` (payload SHA bound in code), Gold, `reference_area_classification_v2` | `outputs/decomposition_20261120/` (`extract.ts` → `decompose.py` → `load_warehouse.ts`) | Fails closed (hash or totals). Rebuild in step 4 and update the bound hash |
@@ -66,5 +66,6 @@ Run from the repo root unless noted. Use Python 3.11+ on `PATH` (`python` with `
 
 ## Databricks workspace copy
 
-The scripts and SQL behind these outputs are mirrored to `/Workspace/medshield/medshield_project/analytics_20261121/` for
-review in the workspace; the repository remains the source of truth.
+The scripts and SQL behind these outputs were mirrored to `/Workspace/medshield/medshield_project/analytics_20261121/`;
+since decision 073 that snapshot is at `/Workspace/medshield/99_archive/2026-11_analytics_snapshot_20261121/`. The
+repository remains the source of truth.

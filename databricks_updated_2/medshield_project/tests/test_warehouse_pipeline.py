@@ -12,7 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT))
+sys.path.insert(0, str(PROJECT / "lib"))
 import controlled_sales_intake as intake  # noqa: E402
 import warehouse_pipeline as wp  # noqa: E402
 

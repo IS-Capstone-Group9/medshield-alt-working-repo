@@ -2,6 +2,9 @@
 export const peso = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '—' : '₱' + Math.round(v).toLocaleString('en-PH')
 export const pesoShort = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '—'
   : Math.abs(v) >= 1e6 ? '₱' + (v / 1e6).toFixed(2) + 'M' : Math.abs(v) >= 1e3 ? '₱' + Math.round(v / 1e3) + 'k' : '₱' + Math.round(v)
+/** DOH surveillance codes shown to planners: expand so the acronym is never shown alone. */
+export const DISEASE_NAMES: Record<string, string> = {SARI: 'severe acute respiratory infection', ILI: 'influenza-like illness'}
+export const diseaseLabel = (code: string) => DISEASE_NAMES[code] ? `${code} (${DISEASE_NAMES[code]})` : code
 export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]!))
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 export const monthLabel = (p: string) => `${MON[Number(p.slice(5, 7)) - 1]} ${p.slice(0, 4)}`

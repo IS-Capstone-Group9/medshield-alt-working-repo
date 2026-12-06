@@ -2,13 +2,21 @@
 
 ## Contract totals beside itemized sales — 5 December 2026
 
-Decision 073 (client-approved). New Databricks view `vw_contract_totals_monthly_v1` and stated-totals table
-`ref_workbook_stated_totals_v1` (`contract_totals_20261205.sql`, not yet run on the workspace), new gateway route
+Decision 075 (client-approved; first committed as "073", renumbered because 073/074 already record the 4 December
+Databricks and Supabase cleanups). New Databricks view `vw_contract_totals_monthly_v1` and stated-totals table
+`ref_workbook_stated_totals_v1` (`03_warehouse_refresh/sql/contract_totals_20261205.sql`), new gateway route
 `GET /api/sales/contract-totals` (reconciles to 352 rows / ₱118,330,249.95 or returns 503), and contract layers on the
-yearly and monthly net-sales charts and the buyer-sector Y/Y card. Validation: backend 843/843 tests; new
-`e2e/contract-totals.spec.ts` 3/3 and `e2e/sector-overview.spec.ts` 7/7 (Chromium, synthetic fixtures). Three
-pre-existing failures in `sales-monthly-trend.spec.ts` (2) and `overview-dashboard-grid.spec.ts` (1) fail identically
-without this change. Live Databricks rendering is not yet verified.
+yearly and monthly net-sales charts and the buyer-sector Y/Y card.
+
+**Run on the workspace 5 December 2026:** both objects created (neither existed before), labelled decision 075. Control
+query: 352 rows, 118330249.950000, 42 rows dated 31 December. By year: 2020 3 / ₱10,513,752.00; 2024 124 /
+₱21,790,618.16; 2025 223 / ₱85,356,863.04; 2026 2 / ₱669,016.75. Stated table: 9 rows. The route's
+`readContractTotals()` reconciles against live Databricks (`totals.rows` 352, 24 months); the gateway serves the route
+behind sign-in (401 without a session). A signed-in live call was not made.
+
+Validation: backend 847/847 tests; `e2e/contract-totals.spec.ts` 3/3 and `e2e/sector-overview.spec.ts` 7/7 (Chromium,
+synthetic fixtures); frontend lint clean. Three pre-existing failures in `sales-monthly-trend.spec.ts` (2) and
+`overview-dashboard-grid.spec.ts` (1) were reported as failing identically without this change.
 
 ## Manager dashboard chart review - 5 December 2026
 
@@ -41,6 +49,16 @@ Databricks readback passes both 1,032-row reconciliations; the signed-in localho
 panel renders its monthly chart with 107 recorded months across the 117-month
 January 2017–September 2026 calendar. No warehouse writes or approval changes.
 [Evidence and limits](../outputs/so1_loading_fix_20261204/README.md).
+
+## Supabase cleanup applied — 4 December 2026 (decision 074)
+
+**Live:** PostgREST exposes only `public, graphql_public, medshield_identity`; migration `20261117020000_planning_decisions.sql` (G06) and `20261204120000_archive_legacy_analytical_schemas.sql` are applied. The 5 legacy schemas are now `medshield_archive_<name>` (57 relations, 2 routines, 478 rows, manifest counts match, no API role access). A rolled-back service-role planning save wrote the decision and its audit entry. Not yet: a signed-in dashboard save.
+
+Local code no longer writes to the legacy Supabase analytical schemas: the yearly sync route returns `410 YEARLY_SYNC_RETIRED`, `databricksYearlySync.ts` and `supabaseWarehouse.ts` are removed, and the offline Python writer is disabled. Migration `20261204120000_archive_legacy_analytical_schemas.sql` (rename to `medshield_archive_<name>`, manifest, no API access) and the read-only check `supabase/verification/legacy_analytical_retirement_check.sql` are written and parse with the PostgreSQL 18 grammar; the native fixture harness was extended but not run (no local PostgreSQL). Backend 843/843, Python pipeline 18 OK. [Evidence](../outputs/supabase_cleanup_20261204/README.md).
+
+## Databricks workspace and warehouse cleanup — 4 December 2026 (decision 073)
+
+`/Workspace/medshield/` is numbered by stage: `01_sales_intake/`, `02_warehouse_build/`, `03_warehouse_refresh/`, `lib/`, `90_source_files/`, `99_archive/`. 273 objects moved; only `/Workspace/...` strings in 10 active notebooks changed; the five Jobs keep their IDs and point to the new notebooks; a read-only Databricks check run imported the shared modules and parser from `lib/`. 43 unused warehouse objects (37 legacy restart tables, 6 old views) were deep-cloned into `workspace.medshield_archive` with matching row counts, then dropped. None appeared in 1,272 distinct gateway/offline queries of the last 30 days; an `EXPLAIN` replay passed the same 1,243 queries before and after; no missing-table error since. Every MedShield schema has a role comment (table metadata left untouched because pinned readers require Delta version 0). The prescriptive unit-cost reference now comes from `medshield_warehouse.reference_prescriptive_unit_cost_v1` (version 0, pinned SHA-256) via `backend/src/unitCostReference.ts`; live policy output for 7/14/30-day leads is identical to the removed embedded copy. Backend 843/843, `databricks_updated_2` Python 315 OK (9 skipped), `tsc` clean. Warehouse Jobs were not re-run. [Evidence](../outputs/databricks_cleanup_20261204/README.md).
 
 ## Analytical loading latency and failure categories — 3 December 2026
 

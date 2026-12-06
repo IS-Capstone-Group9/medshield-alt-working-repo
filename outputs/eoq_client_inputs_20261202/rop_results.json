@@ -1,0 +1,389 @@
+{
+  "post_hoc": true,
+  "study_date": "2026-12-06",
+  "ingredients_with_demand": 192,
+  "annual_demand_at_cost_php": 21048869,
+  "avg_daily_demand_at_cost_php": 57668,
+  "days_per_year": 365,
+  "default_lead_days": 14,
+  "safety_stock_method": "Empirical 24-month 1-month routine forecast-error quantile (q = 0.95 if trailing 24m CV <= 1.0, else 0.90) scaled to lead time by sqrt(lead_days / 30).",
+  "rop_by_lead_days": [
+    {
+      "lead_days": 7,
+      "label": "7 days (normal)",
+      "avg_daily_demand_at_cost_php": 57668,
+      "lead_time_demand_php": 403677,
+      "safety_stock_php": 1041378,
+      "reorder_point_php": 1445055,
+      "median_rop_php": 2209,
+      "days_of_cover_at_rop": 25.1
+    },
+    {
+      "lead_days": 14,
+      "label": "14 days (base)",
+      "avg_daily_demand_at_cost_php": 57668,
+      "lead_time_demand_php": 807354,
+      "safety_stock_php": 1472731,
+      "reorder_point_php": 2280085,
+      "median_rop_php": 3408,
+      "days_of_cover_at_rop": 39.5
+    },
+    {
+      "lead_days": 30,
+      "label": "30 days (worst)",
+      "avg_daily_demand_at_cost_php": 57668,
+      "lead_time_demand_php": 1730044,
+      "safety_stock_php": 2155857,
+      "reorder_point_php": 3885901,
+      "median_rop_php": 5887,
+      "days_of_cover_at_rop": 67.4
+    }
+  ],
+  "top_ingredients": [
+    {
+      "ingredient": "rabies vaccine",
+      "annual_demand_at_cost_php": 3801643,
+      "avg_daily_demand_php": 10415,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 72908,
+          "safety_stock_php": 201990,
+          "reorder_point_php": 274898
+        },
+        "14": {
+          "lead_time_demand_php": 145816,
+          "safety_stock_php": 285657,
+          "reorder_point_php": 431473
+        },
+        "30": {
+          "lead_time_demand_php": 312464,
+          "safety_stock_php": 418158,
+          "reorder_point_php": 730622
+        }
+      }
+    },
+    {
+      "ingredient": "tetanus antitoxin",
+      "annual_demand_at_cost_php": 1650968,
+      "avg_daily_demand_php": 4523,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 31662,
+          "safety_stock_php": 66141,
+          "reorder_point_php": 97803
+        },
+        "14": {
+          "lead_time_demand_php": 63325,
+          "safety_stock_php": 93537,
+          "reorder_point_php": 156862
+        },
+        "30": {
+          "lead_time_demand_php": 135696,
+          "safety_stock_php": 136925,
+          "reorder_point_php": 272621
+        }
+      }
+    },
+    {
+      "ingredient": "omeprazole",
+      "annual_demand_at_cost_php": 1062791,
+      "avg_daily_demand_php": 2912,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 20382,
+          "safety_stock_php": 60793,
+          "reorder_point_php": 81175
+        },
+        "14": {
+          "lead_time_demand_php": 40765,
+          "safety_stock_php": 85975,
+          "reorder_point_php": 126740
+        },
+        "30": {
+          "lead_time_demand_php": 87353,
+          "safety_stock_php": 125854,
+          "reorder_point_php": 213207
+        }
+      }
+    },
+    {
+      "ingredient": "cefuroxime",
+      "annual_demand_at_cost_php": 842173,
+      "avg_daily_demand_php": 2307,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 16151,
+          "safety_stock_php": 58764,
+          "reorder_point_php": 74915
+        },
+        "14": {
+          "lead_time_demand_php": 32303,
+          "safety_stock_php": 83106,
+          "reorder_point_php": 115409
+        },
+        "30": {
+          "lead_time_demand_php": 69220,
+          "safety_stock_php": 121654,
+          "reorder_point_php": 190874
+        }
+      }
+    },
+    {
+      "ingredient": "hydrocortisone",
+      "annual_demand_at_cost_php": 692765,
+      "avg_daily_demand_php": 1898,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 13286,
+          "safety_stock_php": 25782,
+          "reorder_point_php": 39068
+        },
+        "14": {
+          "lead_time_demand_php": 26572,
+          "safety_stock_php": 36461,
+          "reorder_point_php": 63033
+        },
+        "30": {
+          "lead_time_demand_php": 56940,
+          "safety_stock_php": 53374,
+          "reorder_point_php": 110314
+        }
+      }
+    },
+    {
+      "ingredient": "ceftriaxone",
+      "annual_demand_at_cost_php": 632468,
+      "avg_daily_demand_php": 1733,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 12130,
+          "safety_stock_php": 53265,
+          "reorder_point_php": 65395
+        },
+        "14": {
+          "lead_time_demand_php": 24259,
+          "safety_stock_php": 75329,
+          "reorder_point_php": 99588
+        },
+        "30": {
+          "lead_time_demand_php": 51984,
+          "safety_stock_php": 110270,
+          "reorder_point_php": 162254
+        }
+      }
+    },
+    {
+      "ingredient": "ipratropium + salbutamol",
+      "annual_demand_at_cost_php": 538351,
+      "avg_daily_demand_php": 1475,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 10325,
+          "safety_stock_php": 32220,
+          "reorder_point_php": 42545
+        },
+        "14": {
+          "lead_time_demand_php": 20649,
+          "safety_stock_php": 45566,
+          "reorder_point_php": 66215
+        },
+        "30": {
+          "lead_time_demand_php": 44248,
+          "safety_stock_php": 66702,
+          "reorder_point_php": 110950
+        }
+      }
+    },
+    {
+      "ingredient": "epoetin alfa",
+      "annual_demand_at_cost_php": 475076,
+      "avg_daily_demand_php": 1302,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 9111,
+          "safety_stock_php": 0,
+          "reorder_point_php": 9111
+        },
+        "14": {
+          "lead_time_demand_php": 18222,
+          "safety_stock_php": 0,
+          "reorder_point_php": 18222
+        },
+        "30": {
+          "lead_time_demand_php": 39047,
+          "safety_stock_php": 0,
+          "reorder_point_php": 39047
+        }
+      }
+    },
+    {
+      "ingredient": "co-amoxiclav",
+      "annual_demand_at_cost_php": 464437,
+      "avg_daily_demand_php": 1272,
+      "service_target_q": 0.95,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 8907,
+          "safety_stock_php": 9068,
+          "reorder_point_php": 17975
+        },
+        "14": {
+          "lead_time_demand_php": 17814,
+          "safety_stock_php": 12825,
+          "reorder_point_php": 30639
+        },
+        "30": {
+          "lead_time_demand_php": 38173,
+          "safety_stock_php": 18773,
+          "reorder_point_php": 56946
+        }
+      }
+    },
+    {
+      "ingredient": "clindamycin",
+      "annual_demand_at_cost_php": 362573,
+      "avg_daily_demand_php": 993,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 6953,
+          "safety_stock_php": 29712,
+          "reorder_point_php": 36665
+        },
+        "14": {
+          "lead_time_demand_php": 13907,
+          "safety_stock_php": 42020,
+          "reorder_point_php": 55927
+        },
+        "30": {
+          "lead_time_demand_php": 29801,
+          "safety_stock_php": 61511,
+          "reorder_point_php": 91312
+        }
+      }
+    },
+    {
+      "ingredient": "tetanus toxoid",
+      "annual_demand_at_cost_php": 361082,
+      "avg_daily_demand_php": 989,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 6925,
+          "safety_stock_php": 22400,
+          "reorder_point_php": 29325
+        },
+        "14": {
+          "lead_time_demand_php": 13850,
+          "safety_stock_php": 31678,
+          "reorder_point_php": 45528
+        },
+        "30": {
+          "lead_time_demand_php": 29678,
+          "safety_stock_php": 46372,
+          "reorder_point_php": 76050
+        }
+      }
+    },
+    {
+      "ingredient": "meropenem",
+      "annual_demand_at_cost_php": 298480,
+      "avg_daily_demand_php": 818,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 5724,
+          "safety_stock_php": 14025,
+          "reorder_point_php": 19749
+        },
+        "14": {
+          "lead_time_demand_php": 11449,
+          "safety_stock_php": 19834,
+          "reorder_point_php": 31283
+        },
+        "30": {
+          "lead_time_demand_php": 24533,
+          "safety_stock_php": 29035,
+          "reorder_point_php": 53568
+        }
+      }
+    },
+    {
+      "ingredient": "acetylcysteine",
+      "annual_demand_at_cost_php": 292919,
+      "avg_daily_demand_php": 803,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 5618,
+          "safety_stock_php": 18087,
+          "reorder_point_php": 23705
+        },
+        "14": {
+          "lead_time_demand_php": 11235,
+          "safety_stock_php": 25579,
+          "reorder_point_php": 36814
+        },
+        "30": {
+          "lead_time_demand_php": 24076,
+          "safety_stock_php": 37443,
+          "reorder_point_php": 61519
+        }
+      }
+    },
+    {
+      "ingredient": "bupivacaine",
+      "annual_demand_at_cost_php": 288665,
+      "avg_daily_demand_php": 791,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 5536,
+          "safety_stock_php": 2522,
+          "reorder_point_php": 8058
+        },
+        "14": {
+          "lead_time_demand_php": 11072,
+          "safety_stock_php": 3567,
+          "reorder_point_php": 14639
+        },
+        "30": {
+          "lead_time_demand_php": 23726,
+          "safety_stock_php": 5222,
+          "reorder_point_php": 28948
+        }
+      }
+    },
+    {
+      "ingredient": "azithromycin",
+      "annual_demand_at_cost_php": 287472,
+      "avg_daily_demand_php": 788,
+      "service_target_q": 0.9,
+      "rop_by_lead_days": {
+        "7": {
+          "lead_time_demand_php": 5513,
+          "safety_stock_php": 11785,
+          "reorder_point_php": 17298
+        },
+        "14": {
+          "lead_time_demand_php": 11026,
+          "safety_stock_php": 16666,
+          "reorder_point_php": 27692
+        },
+        "30": {
+          "lead_time_demand_php": 23628,
+          "safety_stock_php": 24396,
+          "reorder_point_php": 48024
+        }
+      }
+    }
+  ]
+}

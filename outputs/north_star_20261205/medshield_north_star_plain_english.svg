@@ -1,0 +1,523 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2280 1460" width="2280" height="1460">
+  <defs>
+    <style>
+      text {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      }
+      .title { font-size: 28px; font-weight: 700; fill: #0F2A44; letter-spacing: -0.3px; }
+      .subtitle { font-size: 14.5px; font-weight: 400; fill: #475569; }
+      .top-pill { font-size: 12.2px; font-weight: 600; fill: #334155; }
+      .root-kicker { font-size: 11.5px; font-weight: 700; fill: #93C5FD; letter-spacing: 0.9px; }
+      .root-q { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+      .root-sec { font-size: 11.5px; font-weight: 700; fill: #93C5FD; letter-spacing: 0.7px; }
+      .root-body { font-size: 12.6px; font-weight: 400; fill: #E2E8F0; }
+      .root-bold { font-size: 12.6px; font-weight: 700; fill: #FFFFFF; }
+      .root-chip { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .branch-title { font-size: 14.8px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.2px; }
+      .branch-sub { font-size: 12px; font-weight: 500; fill: #E2E8F0; font-style: italic; }
+      .node-num { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .node-title { font-size: 13.6px; font-weight: 700; fill: #0F2A44; }
+      .q-tag { font-size: 12.8px; font-weight: 700; }
+      .q-text { font-size: 13.2px; font-weight: 700; fill: #0F2A44; }
+      .a-tag { font-size: 12.8px; font-weight: 700; fill: #0F766E; }
+      .a-text { font-size: 12.5px; font-weight: 400; fill: #334155; }
+      .a-bold { font-size: 12.5px; font-weight: 700; fill: #0F2A44; }
+      .take-lbl { font-size: 11.6px; font-weight: 700; fill: #0F2A44; }
+      .take-txt { font-size: 11.6px; font-weight: 500; fill: #475569; }
+      .t2-pill { font-size: 10.8px; font-weight: 700; fill: #9A3412; letter-spacing: 0.2px; }
+      .footer-b { font-size: 12.6px; font-weight: 700; fill: #0F2A44; }
+      .footer-t { font-size: 12.4px; font-weight: 500; fill: #334155; }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="2.6" flood-color="#0F2A44" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#0F2A44"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 L2.8,5 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect x="0" y="0" width="2280" height="1460" fill="#FFFFFF"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER                                                            -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="22" width="6" height="54" rx="3" fill="#0F2A44"/>
+  <text x="56" y="47" class="title">MedShield Planning Guide — Plain-English North Star</text>
+  <text x="56" y="71" class="subtitle">Clear Business Questions &amp; Honest Answers from Nearly 10 Years of Sales Records (Jan 2017 – Sep 2026) · No Technical Jargon</text>
+
+  <rect x="1802" y="30" width="442" height="36" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="1822" cy="48" r="5" fill="#0F766E"/>
+  <text x="1836" y="52.5" class="top-pill">Advisory Planning Tool · People Always Approve Buying Decisions</text>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT ROOT CARD: THE MAIN BUSINESS QUESTION (x=36..340, w=304)         -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="196" width="304" height="1010" rx="14" fill="#0F2A44" filter="url(#shadow)"/>
+
+  <text x="58" y="232" class="root-kicker">THE MAIN BUSINESS QUESTION</text>
+
+  <text x="58" y="272" class="root-q">How can MedShield</text>
+  <text x="58" y="298" class="root-q">see its demand more</text>
+  <text x="58" y="324" class="root-q">clearly, separate</text>
+  <text x="58" y="350" class="root-q">everyday sales from</text>
+  <text x="58" y="376" class="root-q">big one-time deals,</text>
+  <text x="58" y="402" class="root-q">and plan safer stock</text>
+  <text x="58" y="428" class="root-q">using its real records?</text>
+
+  <line x1="58" y1="454" x2="318" y2="454" stroke="#334155" stroke-width="1.2"/>
+
+  <text x="58" y="484" class="root-sec">WHAT OUR RECORDS COVER</text>
+  <text x="58" y="512" class="root-body">• <tspan class="root-bold">Timeframe:</tspan> Jan 2017 – Sep 2026</text>
+  <text x="68" y="532" class="root-body">(107 recorded months; latest data)</text>
+  <text x="58" y="558" class="root-body">• <tspan class="root-bold">Total sales:</tspan> ₱638.02M across</text>
+  <text x="68" y="578" class="root-body">40,171 sales lines (contracts kept</text>
+  <text x="68" y="598" class="root-body">separate so totals stay clean)</text>
+  <text x="58" y="624" class="root-body">• <tspan class="root-bold">Profit margin:</tspan> 59.03% on the</text>
+  <text x="68" y="644" class="root-body">91.6% of sales with recorded costs</text>
+  <text x="58" y="670" class="root-body">• <tspan class="root-bold">Core focus:</tspan> 94.6% medical goods</text>
+  <text x="68" y="690" class="root-body">(₱603.46M); 93.6% area-known</text>
+
+  <line x1="58" y1="718" x2="318" y2="718" stroke="#334155" stroke-width="1.2"/>
+
+  <text x="58" y="748" class="root-sec">REAL-WORLD LIMITS WE RESPECT</text>
+  <text x="58" y="776" class="root-body">• <tspan class="root-bold">Planned in pesos &amp; deliveries:</tspan></text>
+  <text x="68" y="796" class="root-body">Records do not include live stock</text>
+  <text x="68" y="816" class="root-body">counts, expiry dates, or consistent</text>
+  <text x="68" y="836" class="root-body">box/pack sizes.</text>
+  <text x="58" y="862" class="root-body">• <tspan class="root-bold">Privacy protected:</tspan> Customer</text>
+  <text x="68" y="882" class="root-body">names are not in the sales files.</text>
+  <text x="58" y="908" class="root-body">• <tspan class="root-bold">Honest weather rule:</tspan> Health &amp;</text>
+  <text x="68" y="928" class="root-body">weather watches are kept separate</text>
+  <text x="68" y="948" class="root-body">and never change sales forecasts.</text>
+  <text x="58" y="974" class="root-body">• <tspan class="root-bold">People decide:</tspan> The system guides</text>
+  <text x="68" y="994" class="root-body">review — it never places orders.</text>
+
+  <line x1="58" y1="1024" x2="318" y2="1024" stroke="#334155" stroke-width="1.2"/>
+
+  <text x="58" y="1054" class="root-sec">HOW TO READ THIS MAP</text>
+  <text x="58" y="1080" class="root-body">Read <tspan class="root-bold">left to right</tspan> across four plain</text>
+  <text x="58" y="1100" class="root-body">questions every manager asks:</text>
+  <text x="58" y="1124" class="root-body">1. What happened?   2. Why?</text>
+  <text x="58" y="1144" class="root-body">3. What comes next?  4. What to do?</text>
+
+  <rect x="58" y="1162" width="260" height="28" rx="14" fill="#115E59" stroke="#14B8A6" stroke-width="1"/>
+  <text x="188" y="1180" text-anchor="middle" class="root-chip">Verbal Client Approval · Dec 2026</text>
+
+  <!-- ===================================================================== -->
+  <!-- TREE TRUNK & 4 BRANCH CONNECTORS (x=340..388)                         -->
+  <!-- Row centers: 1=240, 2=552, 3=874, 4=1198                              -->
+  <!-- ===================================================================== -->
+  <line x1="340" y1="701" x2="364" y2="701" stroke="#0F2A44" stroke-width="2.6"/>
+  <line x1="364" y1="240" x2="364" y2="1198" stroke="#94A3B8" stroke-width="2.2"/>
+
+  <line x1="364" y1="240" x2="388" y2="240" stroke="#0F2A44" stroke-width="2.4" marker-end="url(#arrNavy)"/>
+  <line x1="364" y1="552" x2="388" y2="552" stroke="#4338CA" stroke-width="2.4" marker-end="url(#arrIndigo)"/>
+  <line x1="364" y1="874" x2="388" y2="874" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <line x1="364" y1="1198" x2="388" y2="1198" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: WHAT HAPPENED? (y=98..382, h=284, cy=240)                      -->
+  <!-- Branch box: x=396..536 (w=140)                                        -->
+  <!-- 4 Cards: x=566, 992, 1418, 1844 (w=400 each, gap=26, right=2244)      -->
+  <!-- ===================================================================== -->
+  <rect x="396" y="184" width="140" height="112" rx="12" fill="#0F2A44" filter="url(#shadow)"/>
+  <text x="466" y="220" text-anchor="middle" class="branch-title">WHAT</text>
+  <text x="466" y="240" text-anchor="middle" class="branch-title">HAPPENED?</text>
+  <text x="466" y="268" text-anchor="middle" class="branch-sub">Past Sales Picture</text>
+
+  <line x1="536" y1="240" x2="560" y2="240" stroke="#0F2A44" stroke-width="2" marker-end="url(#arrNavy)"/>
+
+  <!-- 1A -->
+  <rect x="566" y="98" width="400" height="284" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="566" y="98" width="400" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="582" y="114" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="596" y="128" text-anchor="middle" class="node-num">1A</text>
+  <text x="618" y="129" class="node-title">Overall Business Health</text>
+
+  <text x="582" y="158" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> How is MedShield doing overall?</text>
+  <line x1="582" y1="171" x2="950" y2="171" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="582" y="194" class="a-text"><tspan class="a-tag">A:</tspan> Recorded <tspan class="a-bold">₱638.02M</tspan> in sales across <tspan class="a-bold">107</tspan></text>
+  <text x="602" y="214" class="a-text"><tspan class="a-bold">recorded months</tspan> (Jan 2017 – Sep 2026),</text>
+  <text x="602" y="234" class="a-text">earning a <tspan class="a-bold">59.03% gross profit margin</tspan> on the</text>
+  <text x="602" y="254" class="a-text">91.6% of sales that carry purchase costs.</text>
+  <rect x="582" y="274" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="594" y="296" class="take-txt"><tspan class="take-lbl">What this means:</tspan> Strong core margins before</text>
+  <text x="594" y="316" class="take-txt">operating expenses. Separate contract deals are</text>
+  <text x="594" y="336" class="take-txt">excluded, and 10 missing months are left blank</text>
+  <text x="594" y="354" class="take-txt">rather than guessed as zero.</text>
+
+  <line x1="966" y1="240" x2="986" y2="240" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 2A -->
+  <rect x="992" y="98" width="400" height="284" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="992" y="98" width="400" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1008" y="114" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1022" y="128" text-anchor="middle" class="node-num">2A</text>
+  <text x="1044" y="129" class="node-title">Everyday Orders vs. Big Deals</text>
+
+  <text x="1008" y="158" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> Steady everyday sales vs. big one-time orders?</text>
+  <line x1="1008" y1="171" x2="1376" y2="171" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1008" y="194" class="a-text"><tspan class="a-tag">A:</tspan> Since 2020, <tspan class="a-bold">55.4% (₱284.5M)</tspan> came from</text>
+  <text x="1028" y="214" class="a-text">everyday orders under ₱500k, while <tspan class="a-bold">44.6%</tspan></text>
+  <text x="1028" y="234" class="a-text"><tspan class="a-bold">(₱229.1M)</tspan> came from just <tspan class="a-bold">231 large orders</tspan>.</text>
+  <text x="1028" y="254" class="a-text">Order counts stay steady; big deals cause spikes.</text>
+  <rect x="1008" y="274" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1020" y="296" class="take-txt"><tspan class="take-lbl">What this means:</tspan> Keep regular warehouse stock</text>
+  <text x="1020" y="316" class="take-txt">for the steady 55.4% base, and manage giant</text>
+  <text x="1020" y="336" class="take-txt">institutional deliveries separately with cash</text>
+  <text x="1020" y="354" class="take-txt">and supplier credit.</text>
+
+  <line x1="1392" y1="240" x2="1412" y2="240" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 3A -->
+  <rect x="1418" y="98" width="400" height="284" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1418" y="98" width="400" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1434" y="114" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1448" y="128" text-anchor="middle" class="node-num">3A</text>
+  <text x="1470" y="129" class="node-title">Where Sales Come From</text>
+
+  <text x="1434" y="158" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> Which provinces bring in the most sales?</text>
+  <line x1="1434" y1="171" x2="1802" y2="171" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1434" y="194" class="a-text"><tspan class="a-tag">A:</tspan> Location is known for <tspan class="a-bold">93.6%</tspan> of sales (<tspan class="a-bold">97.3%</tspan></text>
+  <text x="1454" y="214" class="a-text">of medicines). <tspan class="a-bold">CALABARZON is 94.5%</tspan> — led</text>
+  <text x="1454" y="234" class="a-text">by <tspan class="a-bold">Quezon at 85.7%</tspan>, Batangas (5.0%), Laguna</text>
+  <text x="1454" y="254" class="a-text">(2.5%), plus Bicol (3.5%) and Mindoro (2.0%).</text>
+  <rect x="1434" y="274" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1446" y="296" class="take-txt"><tspan class="take-lbl">What this means:</tspan> Protect Quezon deliveries first.</text>
+  <text x="1446" y="316" class="take-txt">The remaining 6.4% without a province are mostly</text>
+  <text x="1446" y="336" class="take-txt">supply/equipment lines. Customer names stay</text>
+  <text x="1446" y="354" class="take-txt">private (only broad buyer channels are shown).</text>
+
+  <line x1="1818" y1="240" x2="1838" y2="240" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 4A -->
+  <rect x="1844" y="98" width="400" height="284" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1844" y="98" width="400" height="5" rx="2.5" fill="#0F2A44"/>
+  <rect x="1860" y="114" width="28" height="20" rx="5" fill="#0F2A44"/>
+  <text x="1874" y="128" text-anchor="middle" class="node-num">4A</text>
+  <text x="1896" y="129" class="node-title">Top Products &amp; Record Quality</text>
+
+  <text x="1860" y="158" class="q-text"><tspan class="q-tag" fill="#0F2A44">Q:</tspan> Which products matter most &amp; how clean is data?</text>
+  <line x1="1860" y1="171" x2="2228" y2="171" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1860" y="194" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">94.6% (₱603.46M)</tspan> are medical goods (4,673</text>
+  <text x="1880" y="214" class="a-text">items) and 5.0% (₱31.9M) are non-medical. Just</text>
+  <text x="1880" y="234" class="a-text"><tspan class="a-bold">11% of products</tspan> (627 items) bring <tspan class="a-bold">80% of sales</tspan>,</text>
+  <text x="1880" y="254" class="a-text">and top steady medicine families keep <tspan class="a-bold">82%</tspan> next yr.</text>
+  <rect x="1860" y="274" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1872" y="296" class="take-txt"><tspan class="take-lbl">What this means:</tspan> Focus review on the top 11%</text>
+  <text x="1872" y="316" class="take-txt">of core medicines. Automatic quality checks verify</text>
+  <text x="1872" y="336" class="take-txt">totals to the centavo and flag missing prices or</text>
+  <text x="1872" y="354" class="take-txt">mixed pack sizes instead of silently changing them.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: WHY DID IT CHANGE? (y=410..694, h=284, cy=552)                 -->
+  <!-- ===================================================================== -->
+  <rect x="396" y="496" width="140" height="112" rx="12" fill="#4338CA" filter="url(#shadow)"/>
+  <text x="466" y="532" text-anchor="middle" class="branch-title">WHY DID IT</text>
+  <text x="466" y="552" text-anchor="middle" class="branch-title">CHANGE?</text>
+  <text x="466" y="580" text-anchor="middle" class="branch-sub">Real Business Causes</text>
+
+  <line x1="536" y1="552" x2="560" y2="552" stroke="#4338CA" stroke-width="2" marker-end="url(#arrIndigo)"/>
+
+  <!-- 1B -->
+  <rect x="566" y="410" width="400" height="284" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="566" y="410" width="400" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="582" y="426" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="596" y="440" text-anchor="middle" class="node-num">1B</text>
+  <text x="618" y="441" class="node-title">Why 2026 Sales Jumped</text>
+
+  <text x="582" y="470" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why were Jan–Sep 2026 sales up ₱75.7M?</text>
+  <line x1="582" y1="483" x2="950" y2="483" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="582" y="506" class="a-text"><tspan class="a-tag">A:</tspan> Comparing the exact same months (Jan–Sep),</text>
+  <text x="602" y="526" class="a-text">sales jumped from <tspan class="a-bold">₱64.5M to ₱140.2M (+117%)</tspan>,</text>
+  <text x="602" y="546" class="a-text">driven by <tspan class="a-bold">big orders (+₱51.0M)</tspan> and <tspan class="a-bold">newly added</tspan></text>
+  <text x="602" y="566" class="a-text"><tspan class="a-bold">medicine lines (+₱36.2M)</tspan>; regular items steady.</text>
+  <rect x="582" y="586" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="594" y="608" class="take-txt"><tspan class="take-lbl">Important note:</tspan> 2025 records were only partly</text>
+  <text x="594" y="628" class="take-txt">itemized, so part of this jump reflects more</text>
+  <text x="594" y="648" class="take-txt">complete 2026 record-keeping. Nationwide</text>
+  <text x="594" y="666" class="take-txt">medicine prices also rose 23.6% since 2021.</text>
+
+  <line x1="966" y1="552" x2="986" y2="552" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 2B -->
+  <rect x="992" y="410" width="400" height="284" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="992" y="410" width="400" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1008" y="426" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1022" y="440" text-anchor="middle" class="node-num">2B</text>
+  <text x="1044" y="441" class="node-title">Why Profit Margin Dropped</text>
+
+  <text x="1008" y="470" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why did margin fall from 70.7% to 49.4%?</text>
+  <line x1="1008" y1="483" x2="1376" y2="483" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1008" y="506" class="a-text"><tspan class="a-tag">A:</tspan> Mostly a shift in <tspan class="a-bold">which products sold</tspan> (−17.1</text>
+  <text x="1028" y="526" class="a-text">points) plus <tspan class="a-bold">lower selling prices</tspan> (−4.2 points)</text>
+  <text x="1028" y="546" class="a-text">from competitive government bidding (e.g.,</text>
+  <text x="1028" y="566" class="a-text">ZINACARE) and cheaper replacement brands.</text>
+  <rect x="1008" y="586" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1020" y="608" class="take-txt"><tspan class="take-lbl">Confirmed by owner:</tspan> Supplier costs barely</text>
+  <text x="1020" y="628" class="take-txt">changed and include full landed cost. Fixing a</text>
+  <text x="1020" y="648" class="take-txt">2019 box-vs-vial entry on SPEEDA puts true 2019</text>
+  <text x="1020" y="666" class="take-txt">margin near 65.7% (about a 16-point drop).</text>
+
+  <line x1="1392" y1="552" x2="1412" y2="552" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 3B -->
+  <rect x="1418" y="410" width="400" height="284" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1418" y="410" width="400" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1434" y="426" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1448" y="440" text-anchor="middle" class="node-num">3B</text>
+  <text x="1470" y="441" class="node-title">Do Sales Follow Seasons?</text>
+
+  <text x="1434" y="470" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Do sales rise reliably in certain months?</text>
+  <line x1="1434" y1="483" x2="1802" y2="483" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1434" y="506" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">No reliable repeating seasonal pattern</tspan> was</text>
+  <text x="1454" y="526" class="a-text">found in total sales, everyday sales, or any of</text>
+  <text x="1454" y="546" class="a-text">the <tspan class="a-bold">19 tested product groups</tspan> — even after</text>
+  <text x="1454" y="566" class="a-text">removing large one-time institutional orders.</text>
+  <rect x="1434" y="586" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1446" y="608" class="take-txt"><tspan class="take-lbl">Why this happens:</tspan> The owner confirmed buying</text>
+  <text x="1446" y="628" class="take-txt">is <tspan class="take-lbl">contract-driven</tspan>. Deliveries follow when</text>
+  <text x="1446" y="648" class="take-txt">contracts are awarded and billed, which hides</text>
+  <text x="1446" y="666" class="take-txt">normal rainy-season or holiday patterns.</text>
+
+  <line x1="1818" y1="552" x2="1838" y2="552" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 4B -->
+  <rect x="1844" y="410" width="400" height="284" rx="10" fill="#F8FAFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1844" y="410" width="400" height="5" rx="2.5" fill="#4338CA"/>
+  <rect x="1860" y="426" width="28" height="20" rx="5" fill="#4338CA"/>
+  <text x="1874" y="440" text-anchor="middle" class="node-num">4B</text>
+  <text x="1896" y="441" class="node-title">Why Forecasts Miss &amp; Outbreak Links</text>
+
+  <text x="1860" y="470" class="q-text"><tspan class="q-tag" fill="#4338CA">Q:</tspan> Why do pesos swing? Do outbreaks lift sales?</text>
+  <line x1="1860" y1="483" x2="2228" y2="483" stroke="#E0E7FF" stroke-width="1"/>
+  <text x="1860" y="506" class="a-text"><tspan class="a-tag">A:</tspan> Big monthly peso misses come from <tspan class="a-bold">lumpy</tspan></text>
+  <text x="1880" y="526" class="a-text"><tspan class="a-bold">large orders</tspan> (even knowing every big deal still</text>
+  <text x="1880" y="546" class="a-text">leaves ~21% natural swing). Careful tests found</text>
+  <text x="1880" y="566" class="a-text"><tspan class="a-bold">no reliable link</tspan> from outbreaks/rain to sales.</text>
+  <rect x="1860" y="586" width="368" height="92" rx="7" fill="#FFFFFF" stroke="#E0E7FF"/>
+  <text x="1872" y="608" class="take-txt"><tspan class="take-lbl">What would improve accuracy next:</tspan> Recording</text>
+  <text x="1872" y="628" class="take-txt">upcoming purchase orders and tenders as soon</text>
+  <text x="1872" y="648" class="take-txt">as they are known — not adding more complex</text>
+  <text x="1872" y="666" class="take-txt">formulas. Disease &amp; weather stay readiness-only.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 3: WHAT COMES NEXT? (y=722..1026, h=304, cy=874)                  -->
+  <!-- 1C, 2C, 3C = Sales Outlook | amber divider | T1 = Health Watch        -->
+  <!-- ===================================================================== -->
+  <rect x="396" y="814" width="140" height="120" rx="12" fill="#1D4ED8" filter="url(#shadow)"/>
+  <text x="466" y="850" text-anchor="middle" class="branch-title">WHAT COMES</text>
+  <text x="466" y="870" text-anchor="middle" class="branch-title">NEXT?</text>
+  <text x="466" y="896" text-anchor="middle" class="branch-sub">Sales Outlook +</text>
+  <text x="466" y="914" text-anchor="middle" class="branch-sub">Health Watch</text>
+
+  <line x1="536" y1="874" x2="560" y2="874" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- 1C -->
+  <rect x="566" y="722" width="400" height="304" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="566" y="722" width="400" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="582" y="738" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="596" y="752" text-anchor="middle" class="node-num">1C</text>
+  <text x="618" y="753" class="node-title">Expected Deliveries &amp; Budget Band</text>
+
+  <text x="582" y="782" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> What workload &amp; budget range come next?</text>
+  <line x1="582" y1="795" x2="950" y2="795" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="582" y="818" class="a-text"><tspan class="a-tag">A:</tspan> Simple recent averages stay <tspan class="a-bold">within ~10%</tspan> on</text>
+  <text x="602" y="838" class="a-text">quarterly everyday deliveries (Q4 outlook: <tspan class="a-bold">278–</tspan></text>
+  <text x="602" y="858" class="a-text"><tspan class="a-bold">378 deliveries</tspan>; Private, Quezon &amp; Batangas</text>
+  <text x="602" y="878" class="a-text">within 10%–19%). Everyday sales use a safe</text>
+  <text x="602" y="898" class="a-text"><tspan class="a-bold">budget band (₱15.6M–₱36.8M for Q4)</tspan>.</text>
+  <rect x="582" y="916" width="368" height="94" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="594" y="938" class="take-txt"><tspan class="take-lbl">What can be forecast:</tspan> Only 4 of 14 product</text>
+  <text x="594" y="958" class="take-txt">groups (total, medical, medicines, supplements)</text>
+  <text x="594" y="978" class="take-txt">are steady enough for peso forecasts; 10 bumpy</text>
+  <text x="594" y="996" class="take-txt">groups use cash buffers. Day-20 checks aid month-end.</text>
+
+  <line x1="966" y1="874" x2="986" y2="874" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 2C -->
+  <rect x="992" y="722" width="400" height="304" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="992" y="722" width="400" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="1008" y="738" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="1022" y="752" text-anchor="middle" class="node-num">2C</text>
+  <text x="1044" y="753" class="node-title">Simple Rules vs. Complex AI</text>
+
+  <text x="1008" y="782" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> Did complex AI models beat simple averages?</text>
+  <line x1="1008" y1="795" x2="1376" y2="795" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="1008" y="818" class="a-text"><tspan class="a-tag">A:</tspan> <tspan class="a-bold">No — 0 of 23 tested AI &amp; statistical models</tspan></text>
+  <text x="1028" y="838" class="a-text">beat simple recent averages on past months.</text>
+  <text x="1028" y="858" class="a-text">In a realistic 12-month replay (frozen Sep 2025),</text>
+  <text x="1028" y="878" class="a-text">our simple rules stayed within <tspan class="a-bold">12.5%–13.9%</tspan> on</text>
+  <text x="1028" y="898" class="a-text">deliveries and caught <tspan class="a-bold">10 of 12</tspan> peso months.</text>
+  <rect x="1008" y="916" width="368" height="94" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="1020" y="938" class="take-txt"><tspan class="take-lbl">Honest limit:</tspan> Sales records end in September</text>
+  <text x="1020" y="958" class="take-txt">2026, so accuracy is measured on past months</text>
+  <text x="1020" y="978" class="take-txt">only. When new months arrive, a built-in tool</text>
+  <text x="1020" y="996" class="take-txt">can score our locked forecasts automatically.</text>
+
+  <line x1="1392" y1="874" x2="1412" y2="874" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 3C -->
+  <rect x="1418" y="722" width="400" height="304" rx="10" fill="#F5F9FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1418" y="722" width="400" height="5" rx="2.5" fill="#1D4ED8"/>
+  <rect x="1434" y="738" width="28" height="20" rx="5" fill="#1D4ED8"/>
+  <text x="1448" y="752" text-anchor="middle" class="node-num">3C</text>
+  <text x="1470" y="753" class="node-title">Products to Watch Next Month</text>
+
+  <text x="1434" y="782" class="q-text"><tspan class="q-tag" fill="#1D4ED8">Q:</tspan> Which medicines will likely sell next month?</text>
+  <line x1="1434" y1="795" x2="1802" y2="795" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="1434" y="818" class="a-text"><tspan class="a-tag">A:</tspan> Tracking which medicine families sold steadily</text>
+  <text x="1454" y="838" class="a-text">over the <tspan class="a-bold">past 6 months</tspan> correctly predicted <tspan class="a-bold">94%</tspan></text>
+  <text x="1454" y="858" class="a-text"><tspan class="a-bold">(301 of 320)</tspan> of next-month top sellers — far</text>
+  <text x="1454" y="878" class="a-text">ahead of checking last month only (72%). A</text>
+  <text x="1454" y="898" class="a-text">late-reorder alert flags overdue items (<tspan class="a-bold">88%</tspan>).</text>
+  <rect x="1434" y="916" width="368" height="94" rx="7" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <text x="1446" y="938" class="take-txt"><tspan class="take-lbl">What this means:</tspan> Gives buyers a trustworthy</text>
+  <text x="1446" y="958" class="take-txt">shortlist of active medicines to review before</text>
+  <text x="1446" y="978" class="take-txt">ordering. Complex AI tier models were tested</text>
+  <text x="1446" y="996" class="take-txt">and dropped because they performed worse.</text>
+
+  <!-- VERTICAL AMBER DASHED SEPARATOR (x=1831) -->
+  <line x1="1831" y1="722" x2="1831" y2="1026" stroke="#D97706" stroke-width="2.4" stroke-dasharray="7,5"/>
+
+  <!-- T1: SEPARATE HEALTH & WEATHER WATCH -->
+  <rect x="1844" y="722" width="400" height="304" rx="10" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4" filter="url(#shadow)"/>
+  <rect x="1860" y="734" width="368" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="2044" y="749" text-anchor="middle" class="t2-pill">KEPT SEPARATE · READINESS ONLY (NEVER CHANGES FORECASTS)</text>
+
+  <rect x="1860" y="766" width="28" height="20" rx="5" fill="#B45309"/>
+  <text x="1874" y="780" text-anchor="middle" class="node-num">H1</text>
+  <text x="1896" y="781" class="node-title">Seasonal Health &amp; Weather Watch</text>
+
+  <text x="1860" y="808" class="q-text"><tspan class="q-tag" fill="#B45309">Q:</tspan> Is a rainy-season or health surge coming?</text>
+  <line x1="1860" y1="821" x2="2228" y2="821" stroke="#FDE68A" stroke-width="1"/>
+  <text x="1860" y="843" class="a-text"><tspan class="a-tag" fill="#B45309">A:</tspan> Across <tspan class="a-bold">16 provinces</tspan>, heavy rain &amp; heat lead</text>
+  <text x="1880" y="863" class="a-text">dengue, leptospirosis &amp; flu peaks (<tspan class="a-bold">Jul–Nov</tspan></text>
+  <text x="1880" y="883" class="a-text">watch), matching <tspan class="a-bold">17 published health studies</tspan>.</text>
+  <text x="1880" y="903" class="a-text">Also tracks <tspan class="a-bold">₱37.48B</tspan> in public medical tenders.</text>
+  <rect x="1860" y="916" width="368" height="94" rx="7" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="1872" y="938" class="take-txt"><tspan class="take-lbl">How to use it:</tspan> Use the Medicine Outlook and</text>
+  <text x="1872" y="958" class="take-txt">weather calendar as a readiness reminder to</text>
+  <text x="1872" y="978" class="take-txt">check supplier contacts, cash &amp; delivery capacity</text>
+  <text x="1872" y="996" class="take-txt">— not medical advice or an automatic stock order.</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 4: WHAT SHOULD WE DO? (y=1054..1342, h=288, cy=1198)              -->
+  <!-- ===================================================================== -->
+  <rect x="396" y="1138" width="140" height="120" rx="12" fill="#0F766E" filter="url(#shadow)"/>
+  <text x="466" y="1174" text-anchor="middle" class="branch-title">WHAT SHOULD</text>
+  <text x="466" y="1194" text-anchor="middle" class="branch-title">WE DO?</text>
+  <text x="466" y="1220" text-anchor="middle" class="branch-sub">Practical Actions</text>
+  <text x="466" y="1238" text-anchor="middle" class="branch-sub">&amp; Safety Controls</text>
+
+  <line x1="536" y1="1198" x2="560" y2="1198" stroke="#0F766E" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+  <!-- 1D -->
+  <rect x="566" y="1054" width="400" height="288" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="566" y="1054" width="400" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="582" y="1070" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="596" y="1084" text-anchor="middle" class="node-num">1D</text>
+  <text x="618" y="1085" class="node-title">Smart Availability Targets</text>
+
+  <text x="582" y="1114" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> How reliably should we stock each item type?</text>
+  <line x1="582" y1="1127" x2="950" y2="1127" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="582" y="1150" class="a-text"><tspan class="a-tag">A:</tspan> Balancing MedShield's <tspan class="a-bold">59% margin</tspan> against</text>
+  <text x="602" y="1170" class="a-text">holding &amp; expiry costs gives three clear targets:</text>
+  <text x="602" y="1190" class="a-text"><tspan class="a-bold">95% availability</tspan> for core everyday medicines</text>
+  <text x="602" y="1210" class="a-text">(77.5% of sales), <tspan class="a-bold">90%</tspan> for occasional items</text>
+  <text x="602" y="1230" class="a-text">(20.5%), and <tspan class="a-bold">order on request</tspan> for rare (2%).</text>
+  <rect x="582" y="1248" width="368" height="80" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="594" y="1270" class="take-txt"><tspan class="take-lbl">Built on owner's real profile:</tspan> 1–4 week supplier</text>
+  <text x="594" y="1290" class="take-txt">delivery, 2–3 year shelf life, ₱50k/mo storage,</text>
+  <text x="594" y="1310" class="take-txt">and routine (non-contract) replenishment only.</text>
+
+  <line x1="966" y1="1198" x2="986" y2="1198" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 2D -->
+  <rect x="992" y="1054" width="400" height="288" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="992" y="1054" width="400" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1008" y="1070" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1022" y="1084" text-anchor="middle" class="node-num">2D</text>
+  <text x="1044" y="1085" class="node-title">Best Stock Rule &amp; Expiry Control</text>
+
+  <text x="1008" y="1114" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> Which stock rule gives the best net return?</text>
+  <line x1="1008" y1="1127" x2="1376" y2="1127" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1008" y="1150" class="a-text"><tspan class="a-tag">A:</tspan> Tested across <tspan class="a-bold">278 medicines</tspan>, one <tspan class="a-bold">steady</tspan></text>
+  <text x="1028" y="1170" class="a-text"><tspan class="a-bold">restocking rule</tspan> won <tspan class="a-bold">53 of 54</tspan> cost tests —</text>
+  <text x="1028" y="1190" class="a-text">adding <tspan class="a-bold">₱1.7M–₱3.0M/year</tspan> in net value over</text>
+  <text x="1028" y="1210" class="a-text">lean cutbacks while keeping simulated expiry at</text>
+  <text x="1028" y="1230" class="a-text"><tspan class="a-bold">1.5%–3.7%</tspan> (₱0.27M–₱0.81M/yr at cost).</text>
+  <rect x="1008" y="1248" width="368" height="80" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1020" y="1270" class="take-txt"><tspan class="take-lbl">Matches reality:</tspan> Simulated expiry fits the owner's</text>
+  <text x="1020" y="1290" class="take-txt">real ₱0.5M–₱1M/yr experience (well under 5%).</text>
+  <text x="1020" y="1310" class="take-txt">Planners can toggle 7, 14, or 30-day lead times.</text>
+
+  <line x1="1392" y1="1198" x2="1412" y2="1198" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 3D -->
+  <rect x="1418" y="1054" width="400" height="288" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1418" y="1054" width="400" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1434" y="1070" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1448" y="1084" text-anchor="middle" class="node-num">3D</text>
+  <text x="1470" y="1085" class="node-title">Planning Without Stock Counts</text>
+
+  <text x="1434" y="1114" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> How to plan today without warehouse counts?</text>
+  <line x1="1434" y1="1127" x2="1802" y2="1127" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1434" y="1150" class="a-text"><tspan class="a-tag">A:</tspan> Complicated manual forms were removed.</text>
+  <text x="1454" y="1170" class="a-text">Instead, the <tspan class="a-bold">Automatic Baseline Plan</tspan> turns</text>
+  <text x="1454" y="1190" class="a-text">forecasts into clear <tspan class="a-bold">peso budgets</tspan> and simple</text>
+  <text x="1454" y="1210" class="a-text">action labels (<tspan class="a-bold">Core stock</tspan>, <tspan class="a-bold">Tender reserve</tspan>,</text>
+  <text x="1454" y="1230" class="a-text"><tspan class="a-bold">Order on demand</tspan>, <tspan class="a-bold">Keep separate</tspan>).</text>
+  <rect x="1434" y="1248" width="368" height="80" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1446" y="1270" class="take-txt"><tspan class="take-lbl">Honest rule on big deals:</tspan> A fixed buffer covered</text>
+  <text x="1446" y="1290" class="take-txt">only 69.7% of past months — so large orders stay</text>
+  <text x="1446" y="1310" class="take-txt">a cash &amp; credit range, never extra shelf stock.</text>
+
+  <line x1="1818" y1="1198" x2="1838" y2="1198" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+
+  <!-- 4D -->
+  <rect x="1844" y="1054" width="400" height="288" rx="10" fill="#F2FBF9" stroke="#99F6E4" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="1844" y="1054" width="400" height="5" rx="2.5" fill="#0F766E"/>
+  <rect x="1860" y="1070" width="28" height="20" rx="5" fill="#0F766E"/>
+  <text x="1874" y="1084" text-anchor="middle" class="node-num">4D</text>
+  <text x="1896" y="1085" class="node-title">Safe, Clear &amp; Human-Approved</text>
+
+  <text x="1860" y="1114" class="q-text"><tspan class="q-tag" fill="#0F766E">Q:</tspan> How do we know the dashboard is trustworthy?</text>
+  <line x1="1860" y1="1127" x2="2228" y2="1127" stroke="#CCFBF1" stroke-width="1"/>
+  <text x="1860" y="1150" class="a-text"><tspan class="a-tag">A:</tspan> Every screen opens with a plain-English</text>
+  <text x="1880" y="1170" class="a-text"><tspan class="a-bold">Business Answer card</tspan> pulled from one verified</text>
+  <text x="1880" y="1190" class="a-text">sales database. If offline, it shows <tspan class="a-bold">"Unavailable"</tspan></text>
+  <text x="1880" y="1210" class="a-text">— never fake numbers. Exports require <tspan class="a-bold">two-step</tspan></text>
+  <text x="1880" y="1230" class="a-text"><tspan class="a-bold">sign-in</tspan>, and <tspan class="a-bold">people approve every purchase</tspan>.</text>
+  <rect x="1860" y="1248" width="368" height="80" rx="7" fill="#FFFFFF" stroke="#CCFBF1"/>
+  <text x="1872" y="1270" class="take-txt"><tspan class="take-lbl">Status &amp; next steps:</tspan> Over 1,800 automated checks</text>
+  <text x="1872" y="1290" class="take-txt">pass &amp; client gave verbal approval. Next: written</text>
+  <text x="1872" y="1310" class="take-txt">sign-off, live web hosting, and adding stock/PO logs.</text>
+
+  <!-- ===================================================================== -->
+  <!-- PLAIN-ENGLISH FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="1370" width="2208" height="68" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="58" y="1398" class="footer-t">
+    <tspan class="footer-b">How It Works Behind the Scenes:</tspan> Verified sales records live in one secure cloud database  →  a protected server checks every number  →  the 10-page MedShield dashboard displays plain-English answers &amp; charts.
+  </text>
+  <text x="58" y="1422" class="footer-t">
+    <tspan class="footer-b">Our Core Promise:</tspan> No made-up numbers when data is missing  ·  Weather &amp; disease never alter sales forecasts  ·  Every figure clearly shows whether it is Recorded Fact, Forecast, or Planning Scenario.
+  </text>
+
+</svg>

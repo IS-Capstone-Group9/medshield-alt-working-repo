@@ -71,6 +71,7 @@ export function installForecastWorkspace(root: HTMLElement) {
   move('#qrRange', quarterlySlot, quarterlySlot.firstElementChild)
   move('#fgGlance', routineSlot)
   move('#monthEndEstimate', accuracyPanel)
+  move('#prophetComparison', researchPanel)
   move('#modelRegister', researchPanel)
   move('#forecastResearchDetails', researchPanel)
   move('#externalRegressionDetails', researchPanel)

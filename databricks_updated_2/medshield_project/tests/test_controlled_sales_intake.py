@@ -10,7 +10,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-SOURCE = Path(__file__).resolve().parents[1] / "controlled_sales_intake.py"
+SOURCE = Path(__file__).resolve().parents[1] / "lib" / "controlled_sales_intake.py"
 spec = importlib.util.spec_from_file_location("controlled_intake", SOURCE)
 intake = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(intake)
@@ -98,7 +98,7 @@ class IntakeAssessmentTests(unittest.TestCase):
             intake.load_categories(conflict, intake.digest(conflict))
 
     def test_current_approved_reference_matches_intake_binding(self):
-        reference = SOURCE.parents[1] / "category_releases" / "category_b160d6aad4376d64" / "accepted_product_master.csv"
+        reference = SOURCE.parents[2] / "category_releases" / "category_b160d6aad4376d64" / "accepted_product_master.csv"
         categories = intake.load_categories(reference.read_bytes())
         self.assertTrue(categories)
         self.assertTrue(set(categories.values()).issubset(intake.CATEGORIES))

@@ -22,17 +22,17 @@ and the affected dashboard panel shows "unavailable"; it never shows old or subs
 
 Definition: [databricks_updated_2/jobs/medshield_warehouse_refresh.job.json](../databricks_updated_2/jobs/medshield_warehouse_refresh.job.json)
 (job ID 1086024686425733 in the current workspace). Notebooks:
-[warehouse_refresh/](../databricks_updated_2/medshield_project/warehouse_refresh/README.md).
+[03_warehouse_refresh/](../databricks_updated_2/medshield_project/03_warehouse_refresh/README.md), remote `/Workspace/medshield/03_warehouse_refresh/` (decision 073).
 
 | Task | Notebook | Does | Stops when |
 |---|---|---|---|
-| 1 `classify_silver_v2` | `original_source_20261130/classify_itemized_20261130` (`layer=silver`) | Verifies classified Silver v2 against the frozen mapping | Silver v2 drifted or the mapping changed |
+| 1 `classify_silver_v2` | `03_warehouse_refresh/01_classify_itemized_v2` (`layer=silver`) | Verifies classified Silver v2 against the frozen mapping | Silver v2 drifted or the mapping changed |
 | 2 `classify_gold_v2` | same (`layer=gold`) | Verifies Gold v2: 40,171 rows, ₱638,015,351.53, corrected category mix, only `product_category` differs from v0 | Any of those differ |
-| 3 `reference_area` | `warehouse_refresh/08_reference_area` | Runs the six area SQL files in order (decisions 021, 022, 047, 049, 056); the area view reads Gold v2 | A Gold label is unclassified, a name is all capitals, or the view differs from Gold v2 |
-| 4 `reference_catalog` | `warehouse_refresh/07_reference_catalog` | Loads the reviewed catalog CSV into `reference_generic_v2`; rebuilds the generic view | Duplicate or missing labels, the view differs from Gold v2, or the catalog differs from the Gold v2 mapping |
-| 5 `product_marts` | `warehouse_refresh/10_product_marts` | Builds `dim_product_v1`, `dim_equivalent_product_v1`, `mart_business_category_monthly_v1` and the medical-scope view | Totals differ from Gold v2 in any month |
-| 6 `dq_followups` | `warehouse_refresh/11_dq_followups` | Builds the unpriced-receipt, unit-of-measure and brand-lookup tables (decision 059) | Unpriced lines differ from Gold v2 |
-| 7 `data_quality` | `warehouse_refresh/09_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
+| 3 `reference_area` | `03_warehouse_refresh/02_reference_area` | Runs the six area SQL files in order (decisions 021, 022, 047, 049, 056); the area view reads Gold v2 | A Gold label is unclassified, a name is all capitals, or the view differs from Gold v2 |
+| 4 `reference_catalog` | `03_warehouse_refresh/03_reference_catalog` | Loads the reviewed catalog CSV into `reference_generic_v2`; rebuilds the generic view | Duplicate or missing labels, the view differs from Gold v2, or the catalog differs from the Gold v2 mapping |
+| 5 `product_marts` | `03_warehouse_refresh/04_product_marts` | Builds `dim_product_v1`, `dim_equivalent_product_v1`, `mart_business_category_monthly_v1` and the medical-scope view | Totals differ from Gold v2 in any month |
+| 6 `dq_followups` | `03_warehouse_refresh/05_dq_followups` | Builds the unpriced-receipt, unit-of-measure and brand-lookup tables (decision 059) | Unpriced lines differ from Gold v2 |
+| 7 `data_quality` | `03_warehouse_refresh/06_data_quality` | Builds `data_quality_checks_v1` | A new warning appears beyond the accepted C01, C02, C11 (decision 053) |
 
 Each notebook ends with a JSON receipt (Workflows → the run → task output).
 

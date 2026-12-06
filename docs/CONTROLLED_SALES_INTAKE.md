@@ -26,7 +26,7 @@ The deployment/data operator selects an approved private Unity Catalog volume an
 
 Read-only discovery using the current server credential returned HTTP403 for both Jobs listing and the intended candidate-schema volume metadata. Resolve the principal's appropriate permissions before attempting setup; no live intake was tested or enabled.
 
-1. Install [controlled_sales_intake.py](../databricks_updated_2/medshield_project/controlled_sales_intake.py) as a notebook in the existing remote `/Workspace/medshield/` hierarchy. Do not run the historical Bronze/Silver/Gold chain or change existing sales pins.
+1. Install [controlled_sales_intake.py](../databricks_updated_2/medshield_project/lib/controlled_sales_intake.py) as a workspace file in `/Workspace/medshield/lib/` (decision 073). Do not run the historical Bronze/Silver/Gold chain or change existing sales pins.
 2. Use an approved private `/Volumes/<catalog>/<schema>/<volume>` path. Place the exact pinned [accepted category reference](../databricks_updated_2/category_releases/category_b160d6aad4376d64/accepted_product_master.csv) at `<volume>/references/accepted_product_master.csv`; its SHA256 must be `470afb59b6ef3f720c54c3d1bb27345ae1629665917b361c10362f8fb2d9f74c`. Do not regenerate/replace it with proposals. A changed approved reference requires a reviewed new policy/package and compatible consumers.
 3. Configure Job notebook parameters `volume` (the same volume) and `candidate_schema` (`<catalog>.medshield_intake`). The gateway supplies the `ingestion_id` parameter. This separate schema contains only `bronze_sales_candidate`, `silver_sales_candidate`, `gold_sales_candidate`; the job creates them if absent and uses insert-only MERGE. Review table/schema ownership and permissions before enabling it. Use the supported Databricks runtime with Unity Catalog volumes and Delta/Spark access.
 4. Grant the server principal only the required volume read/write and Job run/status access. The job principal needs the private source/reference volume and isolated schema/table operations. No anonymous/public storage and no serving-table or pointer privileges are needed by this workflow. Scope Admin inspection to the same application organization; this implementation is single-organization and does not supply multitenant isolation.
@@ -118,12 +118,12 @@ concurrently through the queue. Not run live: route-level role denial through an
 gateway code (candidate `7f68e32f…c89f`: 3,322 accepted, 100 held, ₱140,199,402.67), and a read-only plan against the seeded head replaced 2026-01 to 2026-09 with exactly the same
 3,322 line keys and net, so it was not applied.
 
-| Task | Notebook (under `/Workspace/medshield/medshield_project/`) | Writes |
+| Task | Notebook (under `/Workspace/medshield/01_sales_intake/`; shared modules in `/Workspace/medshield/lib/`) | Writes |
 |---|---|---|
-| `bronze` | `intake_stage_bronze.py` | `wh_bronze_lines` — raw lines (client export) or CSV records (template) with format evidence |
-| `silver` | `intake_stage_silver.py` | `wh_silver_rows` — both layouts in one schema; every row ACCEPTED, REJECTED (reason) or NON_TRANSACTION |
-| `gold` | `intake_stage_gold.py` | `wh_gold_fact_sales_line`, `wh_gold_dim_date/area/product`, `wh_gold_mart_monthly`, then the existing gateway `report.json` last |
-| `promote` (separate Job) | `intake_promote.py` | `<catalog>.medshield_warehouse.release_<id>_*` typed tables, then `release_pointer` last |
+| `bronze` | `01_stage_bronze` | `wh_bronze_lines` — raw lines (client export) or CSV records (template) with format evidence |
+| `silver` | `02_stage_silver` | `wh_silver_rows` — both layouts in one schema; every row ACCEPTED, REJECTED (reason) or NON_TRANSACTION |
+| `gold` | `03_stage_gold` | `wh_gold_fact_sales_line`, `wh_gold_dim_date/area/product`, `wh_gold_mart_monthly`, then the existing gateway `report.json` last |
+| `promote` (separate Job) | `04_promote_release` | `<catalog>.medshield_warehouse.release_<id>_*` typed tables, then `release_pointer` last |
 
 Job templates are in [`databricks_updated_2/jobs/`](../databricks_updated_2/jobs/). Replace their
 `<PLACEHOLDER>` defaults and attach compute per workspace policy. Install the notebooks **and**

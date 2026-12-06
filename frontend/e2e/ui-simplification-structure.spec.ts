@@ -94,6 +94,7 @@ test('Forecast shows the candidate range and keeps exact quarterly values on req
   await expect(panel.locator('#qrCandidate')).toHaveText('Unpublished candidate')
   await expect(panel.locator('#qrTotal')).toContainText('₱4.0M–₱9.0M')
   await expect(panel.locator('#qrChart')).toBeVisible()
+  await expect(panel.locator('#qrChartBusinessAnswer')).toHaveCount(0)
   await expect(panel.locator('#qrTable')).toBeHidden()
   await panel.getByText('Quarterly values & method').press('Enter')
   await expect(panel.locator('#qrTable tbody tr')).toHaveCount(2)

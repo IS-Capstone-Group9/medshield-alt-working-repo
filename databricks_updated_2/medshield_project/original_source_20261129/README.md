@@ -9,7 +9,9 @@ bound to the reviewed CSV by mapping SHA-256 `376bbbf1b147e4b2a0a2749947c32a25e4
 ## Run on Databricks
 
 Import `classify_itemized_20261129.py` as a Python source notebook at
-`/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129`.
+`/Workspace/medshield/medshield_project/original_source_20261129/classify_itemized_20261129`
+(archived on 4 December 2026 to `/Workspace/medshield/99_archive/2026-11_classify_itemized_v1_20261129/`, decision 073;
+the active successor is `/Workspace/medshield/03_warehouse_refresh/01_classify_itemized_v2`).
 On Python Serverless, run it first with the `layer` widget set to `silver`, then with `layer=gold`.
 For a Jobs run, use the same notebook in two tasks with `base_parameters.layer` set to `silver` and `gold` and a
 dependency from Gold to Silver. The run needs read access to the three pinned source tables and create access in the
@@ -50,4 +52,4 @@ Adrian approved serving these categories on 29 November 2026 ([Decision 055](../
 
 The running local dashboard gateway uses `DATABRICKS_ITEMIZED_CLASSIFICATION=catalog_376bbbf1b147e4b2` in `backend/.env`. In warehouse mode it verifies the configured release head, pinned row count, unique key count, and full-row fingerprint before using the copy. In Gold mode it validates and reads the original Gold v1 table directly. The gateway exposes the classification identity and serving table in `/api/dashboard_status`. The release-manifest dry run matched all eight stored values, so the existing approved manifest, ingredient segments and planning tables were reused. Six dependent live readers and the signed-in local Overview, Sales Analysis, Products and Sales by Area smoke checks passed.
 
-To back out the serving change, remove `DATABRICKS_ITEMIZED_CLASSIFICATION` from the applicable gateway environment and restart the gateway. Restore the previous area view body from the final `SELECT` in [area_names_20261129.sql](../area_names_20261129.sql) using `ALTER VIEW ... AS`. Recheck the area and generic views and signed-in readers. Future datasets still follow the [warehouse reload runbook](../../../docs/WAREHOUSE_RELOAD_RUNBOOK.md).
+To back out the serving change, remove `DATABRICKS_ITEMIZED_CLASSIFICATION` from the applicable gateway environment and restart the gateway. Restore the previous area view body from the final `SELECT` in [area_names_20261129.sql](../03_warehouse_refresh/sql/area_names_20261129.sql) using `ALTER VIEW ... AS`. Recheck the area and generic views and signed-in readers. Future datasets still follow the [warehouse reload runbook](../../../docs/WAREHOUSE_RELOAD_RUNBOOK.md).

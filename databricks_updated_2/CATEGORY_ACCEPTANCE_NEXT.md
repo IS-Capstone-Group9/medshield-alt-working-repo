@@ -1,5 +1,7 @@
 # Stage the accepted reporting categories — 26 October 2026
 
+> **Workspace paths moved on 4 December 2026 (decision 073).** Remote paths below predate the numbered layout. One-off folders under `medshield_project/` are now in `/Workspace/medshield/99_archive/`; `medshield_project_csv/` and `medshield_reference_csv/` are in `90_source_files/sales_csv/` and `90_source_files/reference_csv/`; `category_releases/` and `classification_releases/` are in `99_archive/2026-10_*`. Every old → new path is listed in [the cleanup evidence](../outputs/databricks_cleanup_20261204/README.md).
+
 **Current status:** candidate staging already passed in Adrian's supplied output.
 [Current State](../docs/CURRENT_STATE.md) and
 [retained staging output](../outputs/databricks_assessment_20261026/category_acceptance_accepted/staging-user-output.json)

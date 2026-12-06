@@ -1,0 +1,71 @@
+section	name	kind	detail	reads	writes
+api_access	anon	role	0 archive schemas usable; 0 archive relations reachable		
+api_access	authenticated	role	0 archive schemas usable; 0 archive relations reachable		
+api_access	service_role	role	0 archive schemas usable; 0 archive relations reachable		
+archive_routine	public.sync_databricks_yearly_sales_candidate(p_rows jsonb, p_source_checksum text, p_source_checked_at timestamp with time zone, p_requested_by text)	routine			
+legacy_object	medshield_analytics.dim_model	table	11	24	0
+legacy_object	medshield_analytics.fact_allocation_recommendation	table	3	22	0
+legacy_object	medshield_analytics.fact_area_cluster	table	5	13	0
+legacy_object	medshield_analytics.fact_decision_alert	table	3	11	0
+legacy_object	medshield_analytics.fact_demand_forecast	table	12	13	0
+legacy_object	medshield_analytics.fact_forecast_run	table	1	13	0
+legacy_object	medshield_analytics.fact_inventory_recommendation	table	5	11	0
+legacy_object	medshield_analytics.fact_model_evaluation	table	9	12	0
+legacy_object	medshield_analytics.fact_product_priority	table	5	13	0
+legacy_object	medshield_analytics.fact_product_region_match	table	3	13	0
+legacy_object	medshield_analytics.fact_regional_priority	table	5	12	0
+legacy_object	medshield_analytics.vw_dss_allocation_recommendations	view		0	0
+legacy_object	medshield_analytics.vw_dss_area_clusters	view		0	0
+legacy_object	medshield_analytics.vw_dss_decision_alerts	view		0	0
+legacy_object	medshield_analytics.vw_dss_external_signals	view		0	0
+legacy_object	medshield_analytics.vw_dss_forecasts	view		0	0
+legacy_object	medshield_analytics.vw_dss_inventory_recommendations	view		0	0
+legacy_object	medshield_analytics.vw_dss_model_evaluation	view		0	0
+legacy_object	medshield_analytics.vw_dss_product_priorities	view		0	0
+legacy_object	medshield_analytics.vw_dss_product_region_matches	view		0	0
+legacy_object	medshield_analytics.vw_dss_regional_priorities	view		0	0
+legacy_object	medshield_common.dim_area	table	11	100	0
+legacy_object	medshield_common.dim_date	table	192	60	0
+legacy_object	medshield_common.dim_month	table	12	33	0
+legacy_object	medshield_common.dim_product	table	15	61	0
+legacy_object	medshield_common.dim_product_alias	table	15	12	0
+legacy_object	medshield_common.vw_area_mapping_status	view		0	0
+legacy_object	medshield_common.vw_product_master_status	view		0	0
+legacy_object	medshield_etl.dim_source_system	table	9	8	0
+legacy_object	medshield_etl.etl_pipeline_run	table	19	8	0
+legacy_object	medshield_etl.etl_source_extract	table	19	8	0
+legacy_object	medshield_external.fact_data_completeness	table	12	10	0
+legacy_object	medshield_external.fact_disease_signal	table	12	11	0
+legacy_object	medshield_external.fact_weather_signal	table	12	11	0
+legacy_object	medshield_external.stg_doh_historical	table	0	8	0
+legacy_object	medshield_external.stg_pagasa_historical	table	0	8	0
+legacy_object	medshield_external.stg_weather_api_observations	table	0	8	0
+legacy_object	medshield_external.vw_data_completeness_status	view		0	0
+legacy_object	medshield_sales.databricks_yearly_sales_candidate	table	9	12	0
+legacy_object	medshield_sales.fact_area_summary	table	11	12	0
+legacy_object	medshield_sales.fact_monthly_sales	table	36	18	0
+legacy_object	medshield_sales.fact_product_summary	table	15	12	0
+legacy_object	medshield_sales.fact_sales_transactions	table	0	12	0
+legacy_object	medshield_sales.fact_seasonality	table	12	12	0
+legacy_object	medshield_sales.fact_year_summary	table	5	16	0
+legacy_object	medshield_sales.stg_sales_transactions	table	0	8	0
+legacy_object	medshield_sales.vw_dashboard_by_area	view		0	0
+legacy_object	medshield_sales.vw_dashboard_kpis	view		0	0
+legacy_object	medshield_sales.vw_dashboard_monthly	view		0	0
+legacy_object	medshield_sales.vw_dashboard_seasonality	view		0	0
+legacy_object	medshield_sales.vw_dashboard_top_products	view		0	0
+legacy_object	medshield_sales.vw_dashboard_year_summary	view		0	0
+legacy_object	medshield_sales.vw_dashboard_yearly_sales_approved	view		0	0
+legacy_object	medshield_sales.vw_databricks_yearly_sales_candidate	view		0	0
+legacy_object	medshield_sales.vw_sales_transactions	view		0	0
+legacy_object	medshield_sales.vw_sales_transactions_financial_semantics	view		0	0
+legacy_object	medshield_sales.vw_sales_with_dimensions	view		0	0
+legacy_routine	medshield_sales.refresh_sales_aggregates(p_snapshot_date_key integer)	routine			
+legacy_schema	medshield_analytics	schema			
+legacy_schema	medshield_common	schema			
+legacy_schema	medshield_etl	schema			
+legacy_schema	medshield_external	schema			
+legacy_schema	medshield_sales	schema			
+planning_decisions	medshield_identity.planning_decisions	table	MISSING		
+planning_decisions	medshield_identity.record_planning_decision	routine	MISSING		
+stats_reset	postgres		never		

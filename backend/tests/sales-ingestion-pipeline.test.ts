@@ -9,7 +9,7 @@ import { createIntakeService, INTAKE_COLUMNS, parseIntakeCsv } from '../src/sale
 const python = `
 import base64, importlib.util, json, sys
 from pathlib import Path
-p=Path('databricks_updated_2/medshield_project/controlled_sales_intake.py')
+p=Path('databricks_updated_2/medshield_project/lib/controlled_sales_intake.py')
 s=importlib.util.spec_from_file_location('intake',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
 x=json.load(sys.stdin); raw=x['csv'].encode('utf-8')
 r=m.assess(raw,{'TEST MEDICINE':'medicine'})

@@ -131,11 +131,14 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
         const response = await request(actor, route); assert.equal(response.status, actor === 'admin' ? 503 : 403)
         assert.equal(response.body.code, actor === 'admin' ? 'DATABRICKS_NOT_CONFIGURED' : 'FORBIDDEN_ROLE')
       }
-      if (actor !== 'admin') {
+      {
+        // Decision 074: the Supabase yearly candidate copy is retired; admins get 410, others 403, with no side effects.
         const before = await counts(child)
         const sync = await request(actor, '/api/integrations/databricks/sync/yearly', 'POST', {})
-        assert.equal(sync.status, 403); assert.equal(sync.body.code, 'FORBIDDEN_ROLE')
-        assert.equal((await counts(child)).auditAppend, before.auditAppend)
+        assert.equal(sync.status, actor === 'admin' ? 410 : 403)
+        assert.equal(sync.body.code, actor === 'admin' ? 'YEARLY_SYNC_RETIRED' : 'FORBIDDEN_ROLE')
+        const after = await counts(child)
+        for (const key of ['auditAppend', 'external'] as const) assert.equal(after[key], before[key])
       }
       const weather = await request(actor, '/api/weather/refresh', 'POST', { provider: 'invalid-fixture-provider' })
       assert.equal(weather.status, ['admin', 'analyst'].includes(actor) ? 400 : 403)
@@ -225,7 +228,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
       observations, counts: await counts(child), no_real_account_or_external_writes: true,
       limits: ['Allowed source503 proves authorization reached the source boundary, not actual data retrieval.',
         'Allowed validation400 proves route entry, not successful planning/refresh/reset execution.',
-        'Admin yearly-sync execution intentionally not invoked; no real warehouse, provider or audit mutation.',
+        'Admin yearly sync is retired (decision 074) and returns 410 without side effects.',
         'No live browser/RLS/all-role identity validation is claimed.'],
     }, null, 2))
   }

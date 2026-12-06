@@ -107,7 +107,7 @@ test('Step 3 Inventory Planning expanded regions retain names and keyboard acces
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
   await expect(page.locator('#stockPolicy')).toBeVisible({ timeout: 90000 })
-  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Policy comparison', 'EOQ sensitivity', 'Medicine watchlist'])
   const records: unknown[] = []
   for (const width of [1440, 824, 390]) {
     await page.setViewportSize({ width, height: 900 })

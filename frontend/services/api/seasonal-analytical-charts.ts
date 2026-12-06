@@ -1,4 +1,5 @@
 import { getJson } from './api-client'
+import { DISEASE_NAMES, diseaseLabel } from './panel-kit'
 import { monthLabel, provinceName, type OutlookData } from './disease-medicine-outlook-panel'
 import type { SurgeData } from './surge-preparedness-panel'
 
@@ -403,7 +404,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
     const head = `<thead><tr><th class="sa-hm-name">Disease (× avg)</th>${MON.map((m, i) => `<th class="${nowCls(i).trim()}">${m}${i === nowIdx ? ' ●' : ''}</th>`).join('')}</tr></thead>`
     const bodyRows = rows.map(
       (r) =>
-        `<tr><th class="sa-hm-name">${esc(r.disease)}</th>${r.seasonal_index
+        `<tr><th class="sa-hm-name"${DISEASE_NAMES[r.disease] ? ` title="${esc(diseaseLabel(r.disease))}"` : ''}>${esc(r.disease)}</th>${r.seasonal_index
           .map((v, i) => `<td class="${cellClass(v)}${nowCls(i)}">${v === null ? '—' : v.toFixed(1) + '×'}</td>`)
           .join('')}</tr>`,
     )
@@ -420,7 +421,8 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
         .map((c, i) => `<td class="${weatherClass(c, 12, 6)}${nowCls(i)}">${c}</td>`)
         .join('')}</tr>`,
     )
-    el('saCalWrap').innerHTML = `<table class="sa-hm">${head}<tbody>${bodyRows.join('')}</tbody></table>`
+    const key = rows.filter((r) => DISEASE_NAMES[r.disease]).map((r) => `${r.disease} = ${DISEASE_NAMES[r.disease]}`).join(' · ')
+    el('saCalWrap').innerHTML = `<table class="sa-hm">${head}<tbody>${bodyRows.join('')}</tbody></table>${key ? `<p class="sa-card-sub sa-hm-key">${esc(key)}</p>` : ''}`
     const elevated = MON.filter((_,i)=>rows.some(r=>r.seasonal_index[i]!=null && r.seasonal_index[i]!>=1.2))
     const available = rows.reduce((n,r)=>n+r.seasonal_index.filter(v=>v!=null).length,0)
     el('saCalTakeaway').textContent = `Business Answer · ${available ? elevated.length ? 'At least one displayed disease has an index ≥1.2× its historical average in '+elevated.join(', ')+'.' : 'No displayed disease index reaches 1.2× its historical average.' : 'Disease indices are unavailable for this selection.'} ${available} available disease-month indices across ${rows.length} diseases. Weather rows use separate count scales. Historical planning context; not a forecast or a stock requirement.`
@@ -436,7 +438,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
       const badgeTxt = b.consistency === 'consistent' ? 'Consistent' : 'Partly'
       const sig = SHORT_SIGNAL[b.disease] ?? b.local_pattern_summary
       return `<div class="sa-ev-row">
-        <strong>${esc(b.disease)}</strong>
+        <strong>${esc(diseaseLabel(b.disease))}</strong>
         <span class="sa-ev-sig" title="${esc(b.local_pattern_summary)}">${esc(sig)}</span>
         <span class="sa-badge ${badgeCls}">${badgeTxt}</span>
       </div>`
@@ -462,7 +464,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
           <ul>${b.items
             .map(
               (item) =>
-                `<li title="Range ${num(item.unitsLow)}–${num(item.unitsHigh)} ${esc(item.unit)}s (${esc(item.diseases.join(', '))})">${esc(shortProduct(item.product))}<span>${num(item.unitsMid)}</span></li>`,
+                `<li title="Range ${num(item.unitsLow)}–${num(item.unitsHigh)} ${esc(item.unit)}s (${esc(item.diseases.map(diseaseLabel).join(', '))})">${esc(shortProduct(item.product))}<span>${num(item.unitsMid)}</span></li>`,
             )
             .join('')}</ul>
         </div>`,
@@ -492,7 +494,7 @@ export function installSeasonalAnalyticalCharts(parent: HTMLElement): () => void
       for (const item of b.items) {
         lines.push(
           [
-            b.title, b.action, item.product, item.generic, item.diseases.join('; '), item.abc,
+            b.title, b.action, item.product, item.generic, item.diseases.map(diseaseLabel).join('; '), item.abc,
             Math.round(item.unitsMid), Math.round(item.unitsLow), Math.round(item.unitsHigh), item.unit,
             latestOutlook.month, 'Track 2 territory need only; not a sales forecast; authorizes no purchase',
           ]

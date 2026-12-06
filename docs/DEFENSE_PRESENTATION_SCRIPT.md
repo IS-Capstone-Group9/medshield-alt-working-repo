@@ -5,6 +5,7 @@ Selected by the team on 5 December 2026. The spoken passages below reproduce the
 - [Selected source PDF](defense/MedShield%20Capstone%202%20Defense%20Script.pdf)
 - [PowerPoint with this script in speaker notes](../output/presentations/MedShield_Capstone2_Defense_With_Script_20261205.pptx)
 - [Current corrected deck](../output/presentations/MedShield_Capstone2_Defense_Corrected_v2_20261205.pptx)
+- [Panel Q&A guide by dashboard tab, with screenshots (6 December 2026)](../output/defense_panel_qa_20261206/README.md): business questions, answers, likely attacks and counters for every page and tab
 
 The deck has 19 main slides and five backup slides. Open **View → Notes** or **Presenter View** in PowerPoint to read the script. Existing slide sources and evidence limits remain in the notes after the speaking lines.
 

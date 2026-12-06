@@ -2,12 +2,7 @@ import {executeDatabricksStatement} from './databricks'
 import {cachedRead} from './readCache'
 import {readOriginalItemizedRelease, originalItemizedFactSql} from './originalItemizedSource'
 import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
-import {
-  FAMILY_UNIT_COST_REFERENCE,
-  PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256,
-  PRODUCT_SCENARIO_REFERENCE,
-  type UnitReferenceTier,
-} from './prescriptiveUnitReference'
+import {readUnitCostReference, type UnitCostReference, type UnitReferenceTier} from './unitCostReference'
 import type {DescriptiveRelease} from './descriptiveSource'
 import {PRODUCT_EVIDENCE_POLICY, FAMILY_REFERENCE_LIMITATION} from './productEvidencePolicy'
 
@@ -93,7 +88,9 @@ export function quantile(values: number[], q: number) {
 
 const monthIndex = (p: string) => Number(p.slice(0, 4)) * 12 + Number(p.slice(5, 7)) - 1
 
-export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<string, string | null>>, leadDays: number = POLICY.defaultLeadDays) {
+const missingUnitCostReference = (): never => { throw new Error('The Gold unit-cost reference is required') }
+
+export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<string, string | null>>, leadDays: number = POLICY.defaultLeadDays, reference: UnitCostReference = missingUnitCostReference()) {
   if (!(POLICY.leadDays as readonly number[]).includes(leadDays)) throw new Error('Unsupported lead time')
   const periods = [...new Set(rows.map(r => String(r.period)))].sort()
   if (!periods.length || periods[0] !== POLICY.start || periods.some(p => !/^\d{4}-(0[1-9]|1[0-2])$/.test(p))) throw new Error('Family history must start in ' + POLICY.start)
@@ -190,7 +187,7 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
     const y = fam.get(family)!, e = errorsAt(y, o, family), d = mean6(y, o)
     if (e.length < POLICY.minErrors || d <= 0) return []
     const q = POLICY.targets[xyz], safety = Math.max(quantile(e, q), 0), orderUpTo = P * d + safety
-    const ref = FAMILY_UNIT_COST_REFERENCE[family]
+    const ref = reference.families[family]
     const mb = famMarginBasis.get(family) ?? 0
     const costShare = mb > 0 && (famCost.get(family) ?? -1) >= 0 ? Number((famCost.get(family)! / mb).toFixed(4)) : null
     const costBasis = costShare === null ? 'unavailable' : 'recorded_family_tp'
@@ -268,8 +265,10 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
     unit_cost_reference: {
       reference_only: true,
       limitation: 'Scenario presets are entered assumptions from a dated reference, not Gold measures, forecast inputs or procurement approval.',
-      sha256: PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256,
-      product_references: PRODUCT_SCENARIO_REFERENCE,
+      sha256: reference.sha256,
+      as_of_period: reference.asOfPeriod,
+      source_table: 'medshield_warehouse.reference_prescriptive_unit_cost_v1',
+      product_references: reference.products,
     },
     procurement_approved: false,
   }
@@ -277,15 +276,17 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
 
 export async function readPrescriptivePolicyInputs(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute)
-  const [saved, history, sales] = await Promise.all([
+  const [saved, history, sales, reference] = await Promise.all([
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table}`, {rowLimit: 2}),
     execute(`DESCRIBE HISTORY ${FAMILY_BINDING.table} LIMIT 1`, {rowLimit: 1}),
     execute(policySalesSql(release), {rowLimit: 50000}),
+    readUnitCostReference(execute),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
   return {
     mapping: parseFamilyMapping(String(saved.rows[0].payload_json)),
     rows: sales.rows,
+    reference,
     source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version},
   }
 }
@@ -294,5 +295,5 @@ export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLe
   const inputs = execute === executeDatabricksStatement
     ? await cachedRead('prescriptive-policy-inputs', () => readPrescriptivePolicyInputs(execute))
     : await readPrescriptivePolicyInputs(execute)
-  return {...buildPrescriptivePolicy(inputs.mapping, inputs.rows, leadDays), source: inputs.source}
+  return {...buildPrescriptivePolicy(inputs.mapping, inputs.rows, leadDays, inputs.reference), source: inputs.source}
 }

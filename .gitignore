@@ -52,7 +52,9 @@ build/
 coverage/
 /.cache
 /tmp/
-docs/~$*.docx
+~$*.docx
+~$*.xlsx
+~$*.pptx
 docs/MedShield_Chapter_4_5_Draft.docx
 frontend/test-results/
 frontend/test-results-*/
@@ -89,8 +91,9 @@ outputs/contract_backward_allocation_20260623/yearly_daily/
 # Disposable native PostgreSQL verification runtime and synthetic clusters
 /outputs/database_remediation_20261016/environment-runtime/
 
-# Private live Supabase recovery metadata (contains schema/ACL definitions)
+# Private live Supabase recovery metadata (contains schema/ACL definitions or secrets)
 /outputs/supabase_live_migration_20261017/private/
+/outputs/supabase_cleanup_20261204/postgrest_config_before.json
 
 # Live dashboard evidence: real client sales figures and the signed-in account's email
 /outputs/ui_simplification_20261107/live-before/

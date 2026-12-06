@@ -7,9 +7,9 @@ import {MODEL_REVIEW_NAMES} from './fullModelReview'
 export type ModelStatus = 'kept' | 'failed' | 'waiting' | 'benchmark'
 export type ModelEntry = {name: string; layer: 'Descriptive' | 'Diagnostic' | 'Predictive' | 'Prescriptive'; status: ModelStatus; result: string; use: string; evidence: string}
 
-// Version = date the register entries were last reconciled against docs/MODEL_REGISTER.md and decisions 028–038 (G01).
-export const MODEL_REGISTER_VERSION = '2026-11-27'
-export const MODEL_REGISTER_REVIEWED = {date: '2026-11-27', against: 'docs/MODEL_REGISTER.md; docs/DECISIONS.md 017, 028–038', sales_cutoff: '2026-09'} as const
+// Version = date the register entries were last reconciled against docs/MODEL_REGISTER.md and decisions 017, 028–038, 072 (G01).
+export const MODEL_REGISTER_VERSION = '2026-12-06'
+export const MODEL_REGISTER_REVIEWED = {date: '2026-12-06', against: 'docs/MODEL_REGISTER.md; docs/DECISIONS.md 017, 028–038, 072', sales_cutoff: '2026-09'} as const
 
 // Named decisions that permit planning use of a kept method. Absent = study verdict only, no planning permission recorded here.
 const PLANNING_AUTHORITY: Record<string, string> = {
@@ -44,6 +44,8 @@ export const MODELS: ModelEntry[] = [
   {name: 'Surge risk calendar (DOH, PAGASA)', layer: 'Descriptive', status: 'kept', result: 'Observed peaks; Jul–Nov main window', use: 'When to prepare (decision 017)', evidence: 'outputs/surge_preparedness_20261117'},
   {name: 'Seasonal naive', layer: 'Predictive', status: 'benchmark', result: 'Company total: 68.6% WAPE vs 49.7%', use: 'Lost to mean_6 (49.7%); for lower error use receipts (14.0% monthly, 10.0% quarterly)', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'SARIMA', layer: 'Predictive', status: 'benchmark', result: 'Company total: 63.3–76.9% WAPE', use: 'Lost to mean_6 (49.7%); for lower error use receipts (14.0% monthly, 10.0% quarterly)', evidence: 'docs/MODEL_REGISTER.md'},
+  {name: 'Prophet (univariate)', layer: 'Predictive', status: 'benchmark', result: 'Total: 65.6% vs mean_6 41.8% WAPE (bias −31.8%); Routine: 52.6% vs 32.7%; 0/3 checks passed', use: 'Lost to mean_6 by ~20 pts; yearly seasonality adds error to irregular institutional orders', evidence: 'outputs/prophet_test_20261118'},
+  {name: 'Prophet + external regressors (Quezon rainfall, dengue, leptospirosis, ONI)', layer: 'Predictive', status: 'benchmark', result: 'Total: 63.6% vs mean_6 41.8% WAPE (bias −39.5%); Routine: 53.7% vs 32.7%; 0/3 checks passed', use: 'Lost to mean_6; disease and rainfall inform seasonal preparedness, not sales forecasts (Decision 017)', evidence: 'outputs/prophet_test_20261118'},
   {name: 'Ridge, HistGBDT (machine learning)', layer: 'Predictive', status: 'benchmark', result: '77.3–85.2% WAPE', use: 'Lost to mean_6 (49.7%); too few months for ML. For lower error use receipts (14.0% monthly)', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Global XGBoost forecast (ratio, Tweedie)', layer: 'Predictive', status: 'benchmark', result: '30.1% and 45.3% vs mean_6 32.7% (ingredient level)', use: 'Lost to mean_6; XGBoost kept for the watchlist instead', evidence: 'outputs/bias_correction_round4_20261122'},
   {name: 'Perfect order pipeline (upper bound)', layer: 'Predictive', status: 'benchmark', result: '20.7% vs 49.7% WAPE; timing alone 45.7%', use: 'Shows dated large-order amounts would remove 58% of error; data not held', evidence: 'outputs/pipeline_value_planning_20261123'},

@@ -33,6 +33,7 @@ test('Forecast shows the day-20 estimate waiting for current-month sales', async
   await expect(page.locator('#meTable tbody tr').first()).toContainText('Dec 2025')
   await expect(page.locator('#meStatus')).toContainText('retrospective candidate')
   await expect(page.locator('#meComparison')).toBeVisible()
+  await expect(page.locator('#meComparisonBusinessAnswer')).toHaveCount(0)
   await page.getByRole('button', { name: 'View monthly replay' }).click()
   await expect(page.getByRole('heading', { name: 'Day-20 monthly replay' })).toBeFocused()
   await expect(page.locator('#forecastAccuracySummary')).toBeHidden()

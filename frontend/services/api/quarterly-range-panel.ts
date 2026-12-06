@@ -43,7 +43,7 @@ export function installQuarterlyRangePanel(root: HTMLElement) {
       </div>
     </div>
     <div class="forecast-chart-key"><span><i class="forecast-key-bar" aria-hidden="true"></i>Recorded sales</span><span><i class="forecast-key-estimate" aria-hidden="true">◆</i>Candidate estimate</span><span><i class="forecast-key-range" aria-hidden="true"></i>80% planning range</span></div>
-    <div class="forecast-plot"><canvas id="qrChart" role="img" aria-label="Recorded quarterly sales and the candidate planning range"></canvas></div>
+    <div class="forecast-plot"><canvas id="qrChart" data-no-business-answer role="img" aria-label="Recorded quarterly sales and the candidate planning range"></canvas></div>
     <div class="forecast-card-footer"><span>For revenue planning only · Wide range reflects irregular large orders</span><details class="chart-method"><summary>Quarterly values &amp; method</summary>
     <div class="qr-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Quarterly forecast, range and actual sales"><table id="qrTable" class="product-table"></table></div>
     <p class="chart-subtitle" id="qrNote"></p></details></div></div></div>

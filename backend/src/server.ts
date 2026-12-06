@@ -61,6 +61,9 @@ import { readBaselinePlan, baselinePlanEnabled } from './baselinePlan'
 import { modelRegister } from './modelRegister'
 import { readInsightCards, parseInsightQuery, InsightInputError } from './insightCards'
 import { readSarimaComparison } from './sarimaComparison'
+import { readProphetComparison } from './prophetComparison'
+import { readSo4PolicyReplay } from './so4PolicyReplay'
+import { readSo4EoqSensitivity } from './so4EoqSensitivity'
 import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
 import { readFullModelReview } from './fullModelReview'
 import { readHistoricalModelReview } from './historicalModelReview'
@@ -108,11 +111,6 @@ import {
   robustDatabricksPlanningScenario,
 } from './databricksDashboard'
 import {
-  DatabricksYearlySyncInProgressError,
-  DatabricksYearlySyncValidationError,
-  synchronizeDatabricksYearlyCandidate,
-} from './databricksYearlySync'
-import {
   WeatherProviderUnavailableError,
   WeatherRefreshInputError,
 } from './nasaPowerWeather'
@@ -135,7 +133,6 @@ import {
   SupabaseServerSecretMissingError,
 } from './supabaseIdentity'
 import { createSupabaseAuthCache } from './supabaseAuthCache'
-import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
 import { currentRequestId, requestContextMiddleware, timeRequestStage } from './requestContext'
 import { classifyAnalyticalFailure } from './analyticalFailure'
 
@@ -224,17 +221,6 @@ const apiLimiter = rateLimit({
 })
 
 app.use(apiLimiter)
-
-const databricksYearlySyncLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 5,
-  message: {
-    error: 'Too many Databricks yearly synchronization requests. Try again later.',
-    code: 'DATABRICKS_YEARLY_SYNC_RATE_LIMITED',
-  },
-  standardHeaders: true,
-  legacyHeaders: false,
-})
 
 const weatherRefreshLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -543,98 +529,17 @@ app.get(
   },
 )
 
+// Retired by decision 074: the Supabase yearly candidate copy was written but never read, and Supabase holds
+// no analytical data. Databricks Gold is the only analytical source.
 app.post(
   '/api/integrations/databricks/sync/yearly',
   requireAuth,
   requireRole(['admin']),
-  databricksYearlySyncLimiter,
-  async (req: AuthenticatedRequest, res: Response) => {
-    const username = req.user?.username ?? 'unknown-admin'
-    const auditBase = {
-      username,
-      ip_address: String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || ''),
-      user_agent: String(req.headers['user-agent'] || ''),
-      created_at: new Date().toISOString(),
-    }
-
-    if (!databricksConfigured() || !supabaseWarehouseConfigured()) {
-      try {
-        await persistAuditLog({
-          ...auditBase,
-          action: 'DATABRICKS_YEARLY_CANDIDATE_SYNC_BLOCKED',
-          detail: 'Yearly candidate synchronization was blocked because a backend-only integration credential is missing.',
-        })
-      } catch {
-        return res.status(503).json({ error: 'Yearly sync was blocked and its audit event could not be persisted.', code: 'AUDIT_PERSISTENCE_FAILED' })
-      }
-      return res.status(503).json({
-        error: 'Databricks or the protected Supabase warehouse connection is not configured.',
-        code: 'YEARLY_SYNC_NOT_CONFIGURED',
-      })
-    }
-
-    try {
-      const result = await synchronizeDatabricksYearlyCandidate(username)
-      await persistAuditLog({
-        ...auditBase,
-        action: 'DATABRICKS_YEARLY_CANDIDATE_SYNC_COMPLETED',
-        detail: `Candidate-only yearly cache synchronized: ${result.loaded_rows} rows, ${result.period.minimum_year}-${result.period.maximum_year}, ${result.reconciliation.loaded_transaction_count} transactions, pipeline run ${result.pipeline_run_key}. Published dashboard facts were not replaced.`,
-      })
-      return res.json(result)
-    } catch (error) {
-      if (error instanceof AuditPersistenceError) {
-        return res.status(503).json({
-          error: 'Candidate synchronization completed, but its audit event could not be persisted.',
-          code: error.code, candidate_sync_completed: true,
-        })
-      }
-      const code =
-        error instanceof DatabricksYearlySyncInProgressError
-          ? error.code
-          : error instanceof DatabricksYearlySyncValidationError
-            ? error.code
-            : error instanceof SupabaseWarehouseError
-              ? error.code
-              : 'DATABRICKS_YEARLY_SYNC_FAILED'
-
-      console.error(
-        'Databricks yearly candidate sync failed:',
-        error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown error',
-      )
-      try {
-        await persistAuditLog({
-          ...auditBase,
-          action: 'DATABRICKS_YEARLY_CANDIDATE_SYNC_FAILED',
-          detail: `Candidate-only yearly synchronization failed with code ${code}. The published dashboard facts were not changed.`,
-        })
-      } catch {
-        return res.status(503).json({ error: 'Candidate synchronization failed and its audit event could not be persisted.', code: 'AUDIT_PERSISTENCE_FAILED', sync_error_code: code })
-      }
-
-      if (error instanceof DatabricksYearlySyncInProgressError) {
-        return res.status(409).json({ error: error.message, code: error.code })
-      }
-      if (error instanceof DatabricksYearlySyncValidationError) {
-        return res.status(422).json({
-          error: error.message,
-          code: error.code,
-          candidate_cache_preserved: error.candidateCachePreserved,
-          pipeline_run_key: error.pipelineRunKey,
-        })
-      }
-      if (error instanceof SupabaseWarehouseError) {
-        return res.status(502).json({
-          error: 'The protected Supabase yearly-candidate sync is unavailable. Confirm migration 013 is applied.',
-          code: error.code,
-          candidate_cache_preserved: null,
-        })
-      }
-      return res.status(502).json({
-        error: 'MedShield could not synchronize the validated Databricks yearly candidates.',
-        code,
-        candidate_cache_preserved: null,
-      })
-    }
+  async (_req: Request, res: Response) => {
+    return res.status(410).json({
+      error: 'The Supabase yearly candidate copy is retired. Analytical data is read only from Databricks Gold.',
+      code: 'YEARLY_SYNC_RETIRED',
+    })
   },
 )
 
@@ -989,7 +894,7 @@ app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Respo
 })
 
 app.get('/api/sales/contract-totals', requireAuth, async (req: Request, res: Response) => {
-  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CONTRACT_TOTALS_SCOPE',error:'Contract totals have a fixed scope: amount and recorded month only (decision 073).'})
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CONTRACT_TOTALS_SCOPE',error:'Contract totals have a fixed scope: amount and recorded month only (decision 075).'})
   try { return res.json(await cachedRead('contract-totals', () => readContractTotals())) }
   catch { return res.status(503).json({code:'CONTRACT_TOTALS_UNAVAILABLE',error:'Contract totals view unavailable or did not reconcile to the Gold receipt. No substitute values were used.'}) }
 })
@@ -1071,6 +976,13 @@ app.get('/api/sales/sarima-comparison', requireAuth, async (req: Request, res: R
   catch { return res.status(503).json({code: 'SARIMA_COMPARISON_UNAVAILABLE', error: 'SARIMA evidence or Gold sales unavailable or inconsistent. No substitute predictions were used.'}) }
 })
 
+app.get('/api/sales/prophet-comparison', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_PROPHET_SCOPE', error: 'Prophet research uses fixed total and routine targets and historical windows.'})
+  try { return res.json(await cachedRead('prophet-comparison', () => readProphetComparison())) }
+  catch { return res.status(503).json({code: 'PROPHET_COMPARISON_UNAVAILABLE', error: 'Prophet evidence or Gold sales unavailable or inconsistent. No substitute predictions were used.'}) }
+})
+
 app.get('/api/sales/seasonal-naive-comparison', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SEASONAL_NAIVE_SCOPE', error: 'Seasonal-naive comparison uses fixed historical routine-sales windows.'})
@@ -1117,6 +1029,20 @@ app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res:
     return res.status(400).json({code:'INVALID_PRESCRIPTIVE_POLICY_SCOPE',error:'Choose a supplier lead time of 7, 14 or 30 days. Other settings are fixed.'})
   try { return res.json(await cachedRead(`prescriptive-policy:${leadDays}`, () => readPrescriptivePolicy(leadDays))) }
   catch { return res.status(503).json({code:'PRESCRIPTIVE_POLICY_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute stock levels were used.'}) }
+})
+
+app.get('/api/sales/so4-policy-comparison', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SO4_POLICY_COMPARISON_SCOPE', error: 'SO4 policy comparison uses fixed lead-time and shelf-life replay settings.'})
+  try { return res.json(await cachedRead('so4-policy-comparison', () => readSo4PolicyReplay())) }
+  catch { return res.status(503).json({code: 'SO4_POLICY_COMPARISON_UNAVAILABLE', error: 'SO4 policy replay table or Gold release unavailable or inconsistent. No substitute figures were used.'}) }
+})
+
+app.get('/api/sales/so4-eoq-sensitivity', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SO4_EOQ_SCOPE', error: 'EOQ sensitivity uses fixed holding-rate and ordering-cost sweep settings.'})
+  try { return res.json(await cachedRead('so4-eoq-sensitivity', () => readSo4EoqSensitivity())) }
+  catch { return res.status(503).json({code: 'SO4_EOQ_SENSITIVITY_UNAVAILABLE', error: 'SO4 EOQ sensitivity table or Gold release unavailable or inconsistent. No substitute figures were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

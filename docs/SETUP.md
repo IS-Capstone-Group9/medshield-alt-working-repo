@@ -244,7 +244,8 @@ Use `databricks_updated_2/` as the main local Databricks folder. Its flat
 `medshield_project_csv/` and `medshield_reference_csv/` folders match the supplied
 workspace export; notebooks and external pipelines live in `medshield_project/`.
 The old `databricks_updated/` and `databricks/` folders retain historical files and evidence.
-Remote `/Workspace/medshield/` paths remain unchanged. Consult the
+Remote `/Workspace/medshield/` uses the numbered layout of decision 073 (`01_sales_intake/`, `02_warehouse_build/`,
+`03_warehouse_refresh/`, `lib/`, `90_source_files/`, `99_archive/`). Consult the
 [current workspace guide](../databricks_updated_2/README.md) for missing files and
 local-only tooling; this repository update does not upload or execute anything.
 

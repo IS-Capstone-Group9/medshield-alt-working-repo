@@ -1,7 +1,11 @@
+import path from 'node:path'
+import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {buildPrescriptivePolicy} from '../src/prescriptivePolicy'
 import {classifyBaseline, baselinePlanEnabled, BASELINE_PLAN} from '../src/baselinePlan'
+import {parseUnitCostReference} from '../src/unitCostReference'
+const UNIT_COST_REFERENCE = parseUnitCostReference(readFileSync(path.resolve(__dirname, '../../outputs/prescriptive_unit_cost_reference_20261117/family_unit_cost_reference.json'), 'utf8'))
 
 const mapping = {families: {S1: 'STEADY', W1: 'WILD', T1: 'TINY'}, status: 'candidate', definition: 'brand_line', validation: {}}
 function rows() {
@@ -16,7 +20,7 @@ function rows() {
 }
 
 test('baseline plan classifies every family from the policy at 7/14/30 days, with no manual input', () => {
-  const byLead = Object.fromEntries(BASELINE_PLAN.leadDays.map(l => [l, buildPrescriptivePolicy(mapping as never, rows(), l)]))
+  const byLead = Object.fromEntries(BASELINE_PLAN.leadDays.map(l => [l, buildPrescriptivePolicy(mapping as never, rows(), l, UNIT_COST_REFERENCE)]))
   const plan = classifyBaseline(byLead as never)
   assert.equal(plan.summary.families, plan.families.length); assert.ok(plan.families.length > 0)
   assert.equal(plan.summary.robust + plan.summary.lead_time_sensitive + plan.summary.large_order_driven, plan.families.length)

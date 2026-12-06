@@ -129,7 +129,7 @@ test('comparison retains sector in inspection and clears stale results on failur
     const sectors=[['Government',100,300],['Private',100,0],['Internal',0,-10]].map(([key,prior,current])=>({key,label:key,prior,current,delta:Number(current)-Number(prior),contribution_pct:(Number(current)-Number(prior))/90*100,prior_financial:financial(Number(prior)),current_financial:financial(Number(current))}))
     const compiledModule={exports:{} as any}
     new Function('require','module','exports',compiled)((name:string)=>{
-      // Decision 073 contract totals: unavailable here, so the sector arithmetic stays itemized-only.
+      // Decision 075 contract totals: unavailable here, so the sector arithmetic stays itemized-only.
       if(name==='./contract-totals.service')return{getContractTotals:async()=>{throw new Error('Contract totals unavailable')},contractNetBetween:()=>0}
       if(name!=='./diagnostics.service')throw new Error('Unexpected dependency')
       return{getSalesDiagnostics:async(scope:any)=>{if(app.__comparisonFail)throw new Error('Isolated comparison source unavailable');return{release,scope:{...scope,prior_start_date:scope.start_date.replace('2025','2024'),prior_end_date:scope.end_date.replace('2025','2024')},totals:{prior:200,current:290,delta:90,matched_months:2,expected_months:12,prior_financial:financial(200),current_financial:financial(290)},contributions:{sector:sectors}}}}

@@ -1030,7 +1030,9 @@ def _service_role_key() -> str:
 
 
 def warehouse_write_enabled() -> bool:
-    return bool(os.getenv("SUPABASE_URL", "").strip() and _service_role_key())
+    # Decision 074: the Supabase analytical schemas (medshield_common/_etl/_sales/_external) were archived.
+    # Supabase keeps only auth, linked roles and audit; Databricks is the only analytical warehouse.
+    return False
 
 
 SUPABASE_SCHEMA_BY_RESOURCE = {
@@ -1117,7 +1119,7 @@ def _persist_sales_to_warehouse(
         return {
             "configured": False,
             "persisted": False,
-            "message": "Local fallback saved. Configure SUPABASE_SERVICE_ROLE_KEY for warehouse writes.",
+            "message": "Local copy saved. Supabase analytical writes are retired (decision 074); use the Databricks pipeline.",
         }
 
     run = _supabase_request(

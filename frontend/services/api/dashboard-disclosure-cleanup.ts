@@ -38,7 +38,6 @@ const UNWRAP_SELECTOR = [
 // Interactive menus, pickers, toolbar controls, and explicit opt-ins that must
 // remain visible as <details> elements.
 const KEEP_DETAILS_SELECTOR = [
-  '.chart-business-answer details',
   '.ovm-values',
   '.product-catalog-evidence',
   '.product-evidence-technical',

@@ -222,13 +222,16 @@ const CSS = `
 .ia-matrix-wrap{border:1px solid #e6edf4;border-radius:12px;background:#fff;padding:12px 14px 8px}
 .ia-matrix-svg{width:100%;height:auto;display:block}
 .ia-matrix-readout{font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:#f1f5f9;color:#334155;font-variant-numeric:tabular-nums}
-.ia-matrix-readout[data-risk=high]{background:#f1f5f9;color:#0f2a44;border:1px solid #94a3b8}
-.ia-matrix-readout[data-risk=forecast]{background:#e8eff6;color:#0f2a44;border:1px solid #cbd9e6}
+.ia-matrix-readout[data-risk=high]{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+.ia-matrix-readout[data-risk=forecast]{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+.ia-matrix-readout[data-risk=low]{background:#ecfdf5;color:#047857;border:1px solid #6ee7b7}
+.ia-matrix-readout[data-risk=minor]{background:#fffbeb;color:#b45309;border:1px solid #fcd34d}
 .ia-matrix-pt{cursor:pointer;outline:none}
 .ia-matrix-pt:focus-visible circle:not([fill-opacity]){stroke:#0f2a44;stroke-width:2.5}
 .ia-matrix-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round}
 .ia-quad-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ia-quad-item{background:#f8fafc;border:1px solid #edf2f7;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.38;color:#52677d}
+.ia-quad-item{background:#f8fafc;border:1px solid #edf2f7;border-left-width:4px;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.38;color:#52677d}
+.ia-quad-count{margin-left:auto;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
 .ia-quad-title{font-weight:700;color:#0f2a44;display:flex;align-items:center;gap:6px;margin-bottom:2px}
 .ia-quad-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
@@ -383,7 +386,21 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
   const yOf = (m: number) => B - (Math.sqrt(Math.max(0, Math.min(maxMiss, m))) / sqrtMax) * plotH
   const sx = xOf(v.wapeLimit), sy = yOf(v.missMedianPhp)
   const costliest = [...v.points].sort((a, b) => b.missPhp - a.missPhp)[0]
-  const costliestRisk = !costliest.forecastable ? 'high' : 'forecast'
+  // Quadrant palette: one hue per quadrant, shared by area tint, border, badge, dots, readout and legend.
+  type QuadKey = 'forecast' | 'high' | 'low' | 'minor'
+  const QUAD: Record<QuadKey, {dot: string; tint: string; stroke: string; text: string; badge: string; title: string; badgeText: string; note: string}> = {
+    forecast: {dot: '#2563EB', tint: '#F3F8FF', stroke: '#93C5FD', text: '#1D4ED8', badge: '#DBEAFE', title: 'Costly & predictable', badgeText: 'Costly & predictable — forecast', note: 'High ₱ stakes, low % error — prioritize baseline forecasting.'},
+    high: {dot: '#DC2626', tint: '#FFF5F5', stroke: '#FCA5A5', text: '#B91C1C', badge: '#FEE2E2', title: 'Costly & unpredictable', badgeText: 'Costly & unpredictable — hold cash buffer', note: 'High ₱ stakes & high miss — hold cash buffer over point orders.'},
+    low: {dot: '#059669', tint: '#F2FCF7', stroke: '#6EE7B7', text: '#047857', badge: '#D1FAE5', title: 'Predictable & cheap', badgeText: 'Predictable & cheap — monitor', note: 'Low ₱ impact and steady — routine monitoring is enough.'},
+    minor: {dot: '#D97706', tint: '#FFFBF0', stroke: '#FCD34D', text: '#B45309', badge: '#FEF3C7', title: 'Unpredictable & cheap', badgeText: 'Unpredictable & cheap — low priority', note: 'High % variance, low ₱ exposure — low planning priority.'},
+  }
+  const quadOf = (p: {wapePct: number; missPhp: number}): QuadKey => {
+    const costly = p.missPhp >= v.missMedianPhp
+    const unpredictable = p.wapePct >= v.wapeLimit
+    return costly ? (unpredictable ? 'high' : 'forecast') : (unpredictable ? 'minor' : 'low')
+  }
+  const badgeW = (text: string) => Math.round(text.length * 5.9 + 26)
+  const costliestRisk = quadOf(costliest)
   const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => ({val: Math.round(maxWape * f), x: L + plotW * f}))
 
   const yTickCandidates = [0, 0.08, 0.25, 0.55, 0.9].map(f => {
@@ -407,10 +424,10 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
 
   // Reserve padded quadrant badges, median pill, and dot markers as obstacles.
   const occupied: Box[] = [
-    {x1: L + 8, y1: T + 6, x2: L + 228, y2: T + 36},
-    {x1: R - 296, y1: T + 6, x2: R - 8, y2: T + 36},
-    {x1: L + 8, y1: B - 24, x2: L + 150, y2: B - 4},
-    {x1: R - 230, y1: B - 24, x2: R - 8, y2: B - 4},
+    {x1: L + 8, y1: T + 6, x2: L + 16 + badgeW(QUAD.forecast.badgeText), y2: T + 38},
+    {x1: R - 16 - badgeW(QUAD.high.badgeText), y1: T + 6, x2: R - 8, y2: T + 38},
+    {x1: L + 8, y1: B - 38, x2: L + 16 + badgeW(QUAD.low.badgeText), y2: B - 6},
+    {x1: R - 16 - badgeW(QUAD.minor.badgeText), y1: B - 38, x2: R - 8, y2: B - 6},
     {x1: L + 8, y1: sy - 26, x2: L + 114, y2: sy - 2},
   ]
   const pts = v.points.map(p => {
@@ -449,7 +466,7 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
     let best = cands[0]
     let bestScore = Number.POSITIVE_INFINITY
     for (const c of cands) {
-      if (c.box.x1 < L + 6 || c.box.x2 > R - 6 || c.box.y1 < T + 34 || c.box.y2 > B - 22) continue
+      if (c.box.x1 < L + 6 || c.box.x2 > R - 6 || c.box.y1 < T + 34 || c.box.y2 > B - 10) continue
       let ov = 0
       for (const ob of occupied) ov += overlapArea(c.box, ob)
       const crossesMedian = isCostly ? c.box.y2 > sy - 3 : c.box.y1 < sy + 4
@@ -473,10 +490,8 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
   }
 
   const dots = pts.map(({p, cx, cy, isTop}) => {
-    const isCostly = p.missPhp >= v.missMedianPhp
-    const isHighRisk = isCostly && !p.forecastable
-    const fill = isHighRisk ? '#0F2A44' : isCostly ? '#335C81' : '#64748B'
-    const risk = isHighRisk ? 'high' : isCostly ? 'forecast' : 'low'
+    const risk = quadOf(p)
+    const fill = QUAD[risk].dot
     const tip = `${p.label}: off by ${fmtPeso(p.missPhp)}/month (${Math.round(p.wapePct)}% average miss)`
     const pos = placed.get(p.label)!
     return `<g class="ia-matrix-pt" tabindex="0" role="button" aria-label="${esc(tip)}" data-miss-point data-label="${esc(p.label)}" data-tip="${esc(tip)}" data-risk="${risk}">
@@ -494,23 +509,31 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
     </div>
     <div class="ia-matrix-wrap">
       <svg class="ia-matrix-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Category forecast miss matrix: ${v.points.length} categories split at ${v.wapeLimit}% average miss and ${fmtPeso(v.missMedianPhp)} monthly median`)}">
-        <defs><clipPath id="iaMissPlotClip"><rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" rx="10" /></clipPath></defs>
-        <g clip-path="url(#iaMissPlotClip)">
-          <rect x="${L}" y="${T}" width="${(sx - L).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#F4F7FB" />
-          <rect x="${sx.toFixed(1)}" y="${T}" width="${(R - sx).toFixed(1)}" height="${(sy - T).toFixed(1)}" fill="#EEF2F7" />
-          <rect x="${L}" y="${sy.toFixed(1)}" width="${(sx - L).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FAFBFD" />
-          <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${(R - sx).toFixed(1)}" height="${(B - sy).toFixed(1)}" fill="#FFFFFF" />
-        </g>
-        ${yTicks.filter(t => t.val > 0).map(t => `<line x1="${L}" y1="${t.y.toFixed(1)}" x2="${R}" y2="${t.y.toFixed(1)}" stroke="#E9EFF5" stroke-width="1" />`).join('')}
-        <rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" rx="10" fill="none" stroke="#DCE4EE" stroke-width="1.2" />
+        ${(() => {
+          // Each quadrant is its own bordered, tinted panel inset from the split lines.
+          const g = 4
+          const rects: Array<{k: QuadKey; x: number; y: number; w: number; h: number}> = [
+            {k: 'forecast', x: L + g, y: T + g, w: sx - L - 2 * g, h: sy - T - 2 * g},
+            {k: 'high', x: sx + g, y: T + g, w: R - sx - 2 * g, h: sy - T - 2 * g},
+            {k: 'low', x: L + g, y: sy + g, w: sx - L - 2 * g, h: B - sy - 2 * g},
+            {k: 'minor', x: sx + g, y: sy + g, w: R - sx - 2 * g, h: B - sy - 2 * g},
+          ]
+          return rects.filter(r => r.w > 0 && r.h > 0).map(r => `<rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" rx="8" fill="${QUAD[r.k].tint}" stroke="${QUAD[r.k].stroke}" stroke-width="1.5" />`).join('')
+        })()}
+        ${yTicks.filter(t => t.val > 0).map(t => `<line x1="${L}" y1="${t.y.toFixed(1)}" x2="${R}" y2="${t.y.toFixed(1)}" stroke="#0F2A44" stroke-opacity="0.06" stroke-width="1" />`).join('')}
+        <rect x="${L}" y="${T}" width="${plotW}" height="${plotH}" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.2" />
         <line x1="${sx.toFixed(1)}" y1="${T}" x2="${sx.toFixed(1)}" y2="${B}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5" />
         <line x1="${L}" y1="${sy.toFixed(1)}" x2="${R}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 5" />
-        <rect x="${L + 12}" y="${T + 10}" width="212" height="24" rx="12" fill="#E8EFF6" />
-        <text x="${L + 118}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A5F">Costly &amp; predictable — forecast</text>
-        <rect x="${R - 294}" y="${T + 10}" width="282" height="24" rx="12" fill="#E2E8F0" />
-        <text x="${R - 153}" y="${T + 25.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A44">Costly &amp; unpredictable — hold cash buffer</text>
-        <text x="${L + 14}" y="${B - 10}" font-size="11" font-weight="600" fill="#64748B">Predictable &amp; cheap</text>
-        <text x="${R - 14}" y="${B - 10}" text-anchor="end" font-size="11" font-weight="600" fill="#64748B">Unpredictable &amp; cheap — low priority</text>
+        ${([
+          {k: 'forecast' as QuadKey, right: false, y: T + 12},
+          {k: 'high' as QuadKey, right: true, y: T + 12},
+          {k: 'low' as QuadKey, right: false, y: B - 34},
+          {k: 'minor' as QuadKey, right: true, y: B - 34},
+        ]).map(({k, right, y}) => {
+          const q = QUAD[k], w = badgeW(q.badgeText)
+          const x = right ? R - 12 - w : L + 12
+          return `<g><rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="${q.badge}" stroke="${q.stroke}" stroke-width="1" /><circle cx="${x + 12}" cy="${y + 11}" r="4" fill="${q.dot}" /><text x="${x + 21}" y="${y + 15}" font-size="11" font-weight="700" fill="${q.text}">${esc(q.badgeText)}</text></g>`
+        }).join('')}
         <rect x="${L + 10}" y="${(sy - 23).toFixed(1)}" width="102" height="19" rx="9.5" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1" />
         <text x="${L + 61}" y="${(sy - 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Median ${esc(fmtPeso(v.missMedianPhp))}</text>
         ${yTicks.map(t => `<text x="${L - 10}" y="${(t.y + 3.5).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748B">${esc(fmtPeso(t.val))}</text>`).join('')}
@@ -521,10 +544,10 @@ function missMatrixHtml(v: Extract<Visual, {kind: 'miss-matrix'}>): string {
       </svg>
     </div>
     <div class="ia-quad-legend">
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#335C81"></span>Costly &amp; predictable</div>High ₱ stakes, low % error — prioritize baseline forecasting.</div>
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#0F2A44"></span>Costly &amp; unpredictable</div>High ₱ stakes &amp; high miss — hold cash buffer over point orders.</div>
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#64748B"></span>Predictable &amp; cheap</div>Low ₱ impact and steady — routine monitoring is enough.</div>
-      <div class="ia-quad-item"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:#94A3B8"></span>Unpredictable &amp; cheap</div>High % variance, low ₱ exposure — low planning priority.</div>
+      ${(['forecast', 'high', 'low', 'minor'] as QuadKey[]).map(k => {
+        const q = QUAD[k], n = v.points.filter(p => quadOf(p) === k).length
+        return `<div class="ia-quad-item" style="border-left-color:${q.dot}"><div class="ia-quad-title"><span class="ia-quad-dot" style="background:${q.dot}"></span><span style="color:${q.text}">${esc(q.title)}</span><span class="ia-quad-count" style="background:${q.badge};color:${q.text}">${n}</span></div>${esc(q.note)}</div>`
+      }).join('')}
     </div>
   </div>`
 }

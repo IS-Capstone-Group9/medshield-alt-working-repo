@@ -13,8 +13,10 @@ import path from 'node:path'
 
 const ROOT = path.resolve(__dirname, '../..')
 const PROJECT = path.join(ROOT, 'databricks_updated_2/medshield_project')
-const BASE = '/Workspace/medshield/medshield_project/warehouse_refresh'
-const NOTEBOOKS = ['08_reference_area', '07_reference_catalog', '10_product_marts', '11_dq_followups', '09_data_quality']
+// Decision 073: numbered workspace layout. Notebooks are listed in the order the refresh job runs them.
+const LOCAL = path.join(PROJECT, '03_warehouse_refresh')
+const BASE = '/Workspace/medshield/03_warehouse_refresh'
+const NOTEBOOKS = ['02_reference_area', '03_reference_catalog', '04_product_marts', '05_dq_followups', '06_data_quality']
 const SQL = [
   'area_classification_20261118.sql',
   'area_classification_v2_20261119.sql',
@@ -65,7 +67,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
       format: 'SOURCE',
       language: 'PYTHON',
       overwrite: true,
-      content: b64(path.join(PROJECT, 'warehouse_refresh', n + '.py')),
+      content: b64(path.join(LOCAL, n + '.py')),
     })
   }
   for (const f of SQL) {
@@ -73,7 +75,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
       path: `${BASE}/sql/${f}`,
       format: 'RAW',
       overwrite: true,
-      content: b64(path.join(PROJECT, f)),
+      content: b64(path.join(LOCAL, 'sql', f)),
     })
   }
   for (const f of DATA) {

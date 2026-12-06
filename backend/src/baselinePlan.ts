@@ -2,6 +2,7 @@ import {executeDatabricksStatement} from './databricks'
 import {readOriginalItemizedRelease} from './originalItemizedSource'
 import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
 import {buildPrescriptivePolicy, policySalesSql, POLICY} from './prescriptivePolicy'
+import {readUnitCostReference} from './unitCostReference'
 
 /**
  * Automatic baseline plan (Phase 4; proposed decision in docs/proposals/AUTOMATIC_BASELINE_PLAN_PROPOSAL.md).
@@ -47,13 +48,14 @@ export function classifyBaseline(byLead: Record<number, Policy>) {
 
 export async function readBaselinePlan(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute)
-  const [saved, history, sales] = await Promise.all([
+  const [saved, history, sales, reference] = await Promise.all([
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table}`, {rowLimit: 2}),
     execute(`DESCRIBE HISTORY ${FAMILY_BINDING.table} LIMIT 1`, {rowLimit: 1}),
     execute(policySalesSql(release), {rowLimit: 50000}),
+    readUnitCostReference(execute),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
   const mapping = parseFamilyMapping(String(saved.rows[0].payload_json))
-  const byLead = Object.fromEntries(BASELINE_PLAN.leadDays.map(l => [l, buildPrescriptivePolicy(mapping, sales.rows, l)])) as Record<number, Policy>
+  const byLead = Object.fromEntries(BASELINE_PLAN.leadDays.map(l => [l, buildPrescriptivePolicy(mapping, sales.rows, l, reference)])) as Record<number, Policy>
   return {...classifyBaseline(byLead), source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version}}
 }

@@ -1,13 +1,17 @@
 const installations = new WeakMap<HTMLElement, () => void>()
 
 /**
- * Inventory Planning task tabs: Stock review and Medicine watchlist.
- * The manual scenario planner was removed (decision 069); stock estimates come from served sources only.
+ * Inventory Planning task tabs: Stock review, Policy comparison, EOQ sensitivity, and Medicine watchlist.
+ * Policy comparison serves the Gold-pinned SO4 FEFO replay (<= 5% expiry & B3 net value);
+ * EOQ sensitivity serves the Gold-pinned client-input EOQ cadence sweep (Decision 068).
+ * The manual scenario planner remains removed (Decision 069).
  */
 export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-inventory')
   const stock = page?.querySelector<HTMLElement>('#stockPolicy')
+  const policyComparison = page?.querySelector<HTMLElement>('#so4PolicyComparison')
+  const eoqSensitivity = page?.querySelector<HTMLElement>('#so4EoqSensitivity')
   const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
   const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
   if (!page || !stock || !watchlist) return () => {}
@@ -33,8 +37,15 @@ export function installPlanningWorkspace(root: HTMLElement) {
     seasonalTask.append(seasonal)
   }
 
-  const panels = seasonalTask ? [stock, watchlist, seasonalTask] : [stock, watchlist]
-  const labels = ['Stock review', 'Medicine watchlist', 'Seasonal plan']
+  const entries: Array<{panel: HTMLElement; label: string}> = [
+    {panel: stock, label: 'Stock review'},
+    ...(policyComparison ? [{panel: policyComparison, label: 'Policy comparison'}] : []),
+    ...(eoqSensitivity ? [{panel: eoqSensitivity, label: 'EOQ sensitivity'}] : []),
+    {panel: watchlist, label: 'Medicine watchlist'},
+    ...(seasonalTask ? [{panel: seasonalTask, label: 'Seasonal plan'}] : []),
+  ]
+  const panels = entries.map(e => e.panel)
+  const labels = entries.map(e => e.label)
   const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabIndex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
   const tabs = document.createElement('div')
   tabs.className = 'planning-task-tabs'

@@ -35,7 +35,7 @@ function renderContributionChart(container: HTMLElement, data: SalesDiagnostics,
   comparison.title = `${money(data.totals.prior)} → ${money(data.totals.current)}`
   total.append(amount, caption, comparison)
   if (contracts && data.totals.prior != null && data.totals.current != null) {
-    // Decision 073: show the Y/Y both ways. Contracts have no buyer sector, so they never enter the sector bars.
+    // Decision 075: show the Y/Y both ways. Contracts have no buyer sector, so they never enter the sector bars.
     const priorAll = data.totals.prior + contracts.prior, currentAll = data.totals.current + contracts.current
     const withContracts = document.createElement('span'); withContracts.className = 'contribution-with-contracts'
     withContracts.textContent = `With contract sales: ${compactMoney(currentAll - priorAll)} (${compact2(priorAll)} → ${compact2(currentAll)})`

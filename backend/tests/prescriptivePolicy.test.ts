@@ -5,7 +5,8 @@ import path from 'node:path'
 import {buildPrescriptivePolicy, quantile, readPrescriptivePolicy, policySalesSql} from '../src/prescriptivePolicy'
 import {FAMILY_BINDING} from '../src/familyAbcXyz'
 import {ITEMIZED_PREVIEW_BINDING} from '../src/itemizedPreviewBinding'
-import {PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256} from '../src/prescriptiveUnitReference'
+import {PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256, parseUnitCostReference} from '../src/unitCostReference'
+const UNIT_COST_REFERENCE = parseUnitCostReference(readFileSync(path.resolve(__dirname, '../../outputs/prescriptive_unit_cost_reference_20261117/family_unit_cost_reference.json'), 'utf8'))
 
 const payload = readFileSync(path.resolve(__dirname, '../../outputs/product_family_draft_20261111/family_mapping_v1_1_payload.json'), 'utf8')
 const mapping = {families: {S1: 'STEADY', W1: 'WILD', T1: 'TINY'}, status: 'candidate', definition: 'brand_line', validation: {}}
@@ -30,7 +31,7 @@ test('quantile matches numpy linear interpolation', () => {
 })
 
 test('prescribes A-class families from tested rules and keeps procurement unapproved', () => {
-  const out = buildPrescriptivePolicy(mapping, rows(), 14)
+  const out = buildPrescriptivePolicy(mapping, rows(), 14, UNIT_COST_REFERENCE)
   assert.equal(out.origin_period, '2023-12'); assert.equal(out.class_year, 2022)
   assert.deepEqual(out.families.map(f => [f.family, f.xyz_class, f.service_target]), [['STEADY', 'X', 0.95], ['WILD', 'Z', 0.9]])
   const steady = out.families.find(f => f.family === 'STEADY')!
@@ -43,15 +44,15 @@ test('prescribes A-class families from tested rules and keeps procurement unappr
 })
 
 test('longer lead times need more stock', () => {
-  const short = buildPrescriptivePolicy(mapping, rows(), 7), long = buildPrescriptivePolicy(mapping, rows(), 30)
+  const short = buildPrescriptivePolicy(mapping, rows(), 7, UNIT_COST_REFERENCE), long = buildPrescriptivePolicy(mapping, rows(), 30, UNIT_COST_REFERENCE)
   assert.ok(long.totals.order_up_to_php > short.totals.order_up_to_php)
 })
 
 test('refuses gaps, short history and unsupported lead times', () => {
-  assert.throws(() => buildPrescriptivePolicy(mapping, rows(48, '2021-05')), /missing month/)
-  assert.throws(() => buildPrescriptivePolicy(mapping, rows(30)), /Not enough history/)
-  assert.throws(() => buildPrescriptivePolicy(mapping, rows(), 21), /Unsupported lead time/)
-  assert.throws(() => buildPrescriptivePolicy(mapping, rows().filter(r => r.period >= '2020-02')), /must start/)
+  assert.throws(() => buildPrescriptivePolicy(mapping, rows(48, '2021-05'), undefined, UNIT_COST_REFERENCE), /missing month/)
+  assert.throws(() => buildPrescriptivePolicy(mapping, rows(30), undefined, UNIT_COST_REFERENCE), /Not enough history/)
+  assert.throws(() => buildPrescriptivePolicy(mapping, rows(), 21, UNIT_COST_REFERENCE), /Unsupported lead time/)
+  assert.throws(() => buildPrescriptivePolicy(mapping, rows().filter(r => r.period >= '2020-02'), undefined, UNIT_COST_REFERENCE), /must start/)
 })
 
 test('reads only the pinned mapping and fails closed when it changed', async () => {
@@ -78,7 +79,7 @@ test('attaches per-family trade-price cost share and tiered unit/catalog referen
     realRows.push({normalized_product: 'E1', period, net_php: String(80000 + (i % 4) * 2000), cost_php: '5000', margin_basis_php: '10000'})
     realRows.push({normalized_product: 'T1', period, net_php: '10'})
   }
-  const out = buildPrescriptivePolicy(realMap, realRows, 14)
+  const out = buildPrescriptivePolicy(realMap, realRows, 14, UNIT_COST_REFERENCE)
   assert.equal(out.unit_cost_reference.sha256, PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256)
   assert.ok(out.unit_cost_reference.product_references['SPEEDA']?.median_tp_php)
   const bup = out.families.find(f => f.family === 'BUPIRIGHT')!
@@ -99,12 +100,12 @@ test('attaches per-family trade-price cost share and tiered unit/catalog referen
 })
 
 test('new unmapped sales remain visible without changing mapped stock estimates or inventing a family', () => {
-  const before = buildPrescriptivePolicy(mapping, rows())
+  const before = buildPrescriptivePolicy(mapping, rows(), undefined, UNIT_COST_REFERENCE)
   const after = buildPrescriptivePolicy(mapping, [...rows(),
     {normalized_product: 'NEW PRODUCT', period: '2023-12', net_php: '120'},
     {normalized_product: 'NEW PRODUCT', period: '2023-12', net_php: '-20'},
     {normalized_product: 'NEW PRODUCT', period: '2023-11', net_php: '50'},
-  ])
+  ], undefined, UNIT_COST_REFERENCE)
   assert.deepEqual(after.families, before.families)
   assert.deepEqual(after.backtest, before.backtest)
   assert.deepEqual(after.mapping_coverage.unmapped_products, [{product: 'NEW PRODUCT', net_php: 150, observed_months: 2}])
@@ -114,7 +115,7 @@ test('new unmapped sales remain visible without changing mapped stock estimates 
 
 test('catalog and bundled cost references cannot fill missing Gold costs or imply physical quantities', () => {
   const map = {...mapping, families: {S1: 'BUPIRIGHT', W1: 'ANTIZOAL', T1: 'TINY'}}
-  const out = buildPrescriptivePolicy(map, rows())
+  const out = buildPrescriptivePolicy(map, rows(), undefined, UNIT_COST_REFERENCE)
   assert.ok(out.families.length > 0)
   for (const f of out.families) {
     assert.equal(f.cost_share, null)
@@ -130,20 +131,20 @@ test('catalog and bundled cost references cannot fill missing Gold costs or impl
 test('new mapped families need prior-year and post-first-sale error history', () => {
   const recent = rows().filter(r => r.normalized_product === 'S1' || r.normalized_product === 'T1')
   recent.push({normalized_product: 'W1', period: '2023-12', net_php: '1000000'})
-  const out = buildPrescriptivePolicy(mapping, recent)
+  const out = buildPrescriptivePolicy(mapping, recent, undefined, UNIT_COST_REFERENCE)
   assert.ok(!out.families.some(f => f.family === 'WILD'))
   assert.deepEqual(out.mapping_coverage.limited_history_families, [{family: 'WILD', first_recorded_month: '2023-12', reason: 'insufficient_prior_year_or_error_history'}])
 })
 
 test('recorded loss-making acquisition cost shares are not clipped to 100 percent', () => {
-  const out = buildPrescriptivePolicy(mapping, rows().map(r => ({...r, cost_php: '120', margin_basis_php: '100'})))
+  const out = buildPrescriptivePolicy(mapping, rows().map(r => ({...r, cost_php: '120', margin_basis_php: '100'})), undefined, UNIT_COST_REFERENCE)
   assert.equal(out.families[0].cost_share, 1.2)
   assert.equal(out.families[0].order_up_to_cost_php, out.families[0].order_up_to_php * 1.2)
 })
 
 test('malformed or unpaired cost evidence fails instead of becoming zero cost', () => {
   for (const extra of [{cost_php: '', margin_basis_php: '100'}, {cost_php: 'oops', margin_basis_php: '100'}, {cost_php: '10'}]) {
-    assert.throws(() => buildPrescriptivePolicy(mapping, rows().map(r => ({...r, ...extra}))), /Invalid paired Gold cost evidence/)
+    assert.throws(() => buildPrescriptivePolicy(mapping, rows().map(r => ({...r, ...extra})), undefined, UNIT_COST_REFERENCE), /Invalid paired Gold cost evidence/)
   }
 })
 

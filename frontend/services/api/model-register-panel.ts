@@ -76,7 +76,9 @@ export function installModelRegisterPanel(root: HTMLElement) {
   let pageIndex = 0, selected: Row | undefined
   const tag = (row: Row) => `<span class="pk-tag ${row.outcome ? 'mr-focus' : TAG[row.model.status]}">${esc(row.status)}</span>`
   const action = ({model, id, studyId, outcome, workaround}: Row) => {
-    const benchmark = model.name === 'SARIMA' ? 'data-open-sarima' : model.name === 'Seasonal naive' ? 'data-open-seasonal' : ''
+    const benchmark = model.name === 'SARIMA' ? 'data-open-sarima'
+      : model.name === 'Seasonal naive' ? 'data-open-seasonal'
+      : model.name.startsWith('Prophet') ? 'data-open-prophet' : ''
     return (workaround ? modelWorkaroundButton(studyId, workaround) : '')
       + (benchmark ? `<button type="button" class="forecast-link" ${benchmark}>View comparison</button>` : '')
       + (id ? `<button type="button" class="forecast-link" data-open-research-method="${esc(id)}">${outcome ? 'View original test' : 'View results and next step'}</button>` : '')
@@ -162,11 +164,15 @@ export function installModelRegisterPanel(root: HTMLElement) {
     if (selected) rowButton(listed.indexOf(selected))?.focus()
   })
   const openComparison = (event: Event) => {
-    const trigger = (event.target as HTMLElement).closest('[data-open-sarima], [data-open-seasonal], [data-open-research-method], [data-open-test-archive]')
+    const trigger = (event.target as HTMLElement).closest('[data-open-sarima], [data-open-seasonal], [data-open-prophet], [data-open-research-method], [data-open-test-archive]')
     if (!trigger) return
     root.querySelector<HTMLButtonElement>('#forecastTask-2')?.click()
     const study = trigger.getAttribute('data-open-research-method')
-    const comparison = root.querySelector<HTMLElement>(study || trigger.hasAttribute('data-open-test-archive') ? '#researchOutcomes' : trigger.hasAttribute('data-open-seasonal') ? '#seasonalComparison' : '#sarimaComparison')
+    const comparison = root.querySelector<HTMLElement>(
+      study || trigger.hasAttribute('data-open-test-archive') ? '#researchOutcomes'
+      : trigger.hasAttribute('data-open-prophet') ? '#prophetComparison'
+      : trigger.hasAttribute('data-open-seasonal') ? '#seasonalComparison' : '#sarimaComparison',
+    )
     if (study) root.dispatchEvent(new CustomEvent('medshield:open-research-method', {detail: {id: study}}))
     for (let closed = comparison?.closest<HTMLDetailsElement>('details:not([open])'); closed; closed = comparison?.closest<HTMLDetailsElement>('details:not([open])')) closed.open = true
     const heading = comparison?.querySelector<HTMLElement>('h2')

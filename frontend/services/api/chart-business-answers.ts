@@ -76,9 +76,12 @@ const nodes = new WeakMap<Chart, HTMLElement>()
 function render(chart: Chart) {
   const canvas = chart.canvas
   if (!canvas?.isConnected || !canvas.closest('.medshield-root')) return
-  // These two renderers have the original selected-scope payload and can give a
-  // stronger, eligibility-aware total and matched-period comparison directly.
-  if (['ovmChart','salesMonthlyChart'].includes(canvas.id)) return
+  // Renderers that already present exact KPI cards, tables, and interpretation
+  // directly alongside their charts opt out of the generic auto-summary block.
+  if (
+    ['ovmChart', 'salesMonthlyChart', 'qrChart', 'forecastChart', 'meComparison', 'forecastAccuracyChart', 'forecastGapDriversChart', 'prophetLineCanvas', 'prophetBarCanvas', 'so4ExpiryCanvas', 'so4ValueCanvas', 'so4EoqCanvas'].includes(canvas.id)
+    || canvas.hasAttribute('data-no-business-answer')
+  ) return
   const contract = contractFor(chart)
   const labels = (chart.data.labels ?? []).map(label)
   const series = chart.data.datasets.flatMap((d, i) => {

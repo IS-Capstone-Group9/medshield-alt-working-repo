@@ -25,7 +25,7 @@ const LARGE_ORDER_PAYLOAD = {
   notes: { use: 'Review readiness.', limits: 'Recorded sales history only.' },
 }
 
-test('Inventory Planning share bars filter, update answers, inspect, and fit 390px', async ({ page }) => {
+test('Inventory Planning share bars filter, inspect, omit chart answer cards, and fit 390px', async ({ page }) => {
   await mountDashboardHarness(page, {
     '/api/sales/business-category-analytics': CATEGORY_PAYLOAD,
     '/api/sales/large-order-products': LARGE_ORDER_PAYLOAD,
@@ -39,7 +39,7 @@ test('Inventory Planning share bars filter, update answers, inspect, and fit 390
   await expect(posPanel.locator('.gv2-b-card')).toHaveCount(3)
   await expect(posPanel.locator('.gv2-b-ring [role="meter"]')).toHaveCount(3)
   await expect(posPanel.locator('.gv2-b-ring [role="meter"]').first()).toHaveAttribute('aria-valuenow','51.8')
-  await expect(posPanel.locator('#gv2PosAnswer')).toContainText('Food & beverages has the highest large-order share')
+  await expect(posPanel.locator('.chart-business-answer')).toHaveCount(0)
   await expect(posPanel.locator('#gv2PosInspector')).toContainText('Medicines (Rx & OTC)')
 
   // Verify real layout spacing (no global button height overflow) and distinct MedShield inspector surface
@@ -66,8 +66,7 @@ test('Inventory Planning share bars filter, update answers, inspect, and fit 390
   await posPanel.locator('#gv2PosSummary [data-pos-filter="routine_range"]').click()
   await expect(posPanel.locator('.gv2-b-card')).toHaveCount(1)
   await expect(posPanel.locator('#gv2PosInspector')).toContainText('Medical & surgical supplies')
-  await expect(posPanel.locator('#gv2PosAnswer')).toContainText('23.8%')
-  await expect(posPanel.locator('#gv2PosAnswer')).not.toContainText('Food & beverages')
+  await expect(posPanel.locator('.chart-business-answer')).toHaveCount(0)
 
   // 2. Large-Order Products Style B board
   const loPanel = page.locator('#largeOrderProducts')
@@ -101,8 +100,7 @@ test('Inventory Planning share bars filter, update answers, inspect, and fit 390
   await loPanel.locator('#loFilters [data-lo-buyer="hosp"]').click()
   await expect(loPanel.locator('.lo-b-card')).toHaveCount(1)
   await expect(loPanel.locator('#loInspector')).toContainText('SEROALBUMIN')
-  await expect(loPanel.locator('#loAnswer')).toContainText('SEROALBUMIN leads this buyer filter')
-  await expect(loPanel.locator('#loAnswer')).not.toContainText('SPEEDA')
+  await expect(loPanel.locator('.chart-business-answer')).toHaveCount(0)
 
   // Mobile 390px zero horizontal overflow
   await page.setViewportSize({ width: 390, height: 844 })

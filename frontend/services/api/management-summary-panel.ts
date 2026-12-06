@@ -1,5 +1,5 @@
 import {getJson} from './api-client'
-import {esc, onPageOpen, peso, pesoShort as kitShort} from './panel-kit'
+import {diseaseLabel, esc, onPageOpen, peso, pesoShort as kitShort} from './panel-kit'
 import {monthOutlook, type SurgeData} from './surge-preparedness-panel'
 import type {ReadinessData} from './readiness-panel'
 
@@ -182,7 +182,7 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
       const o = monthOutlook(surge.value, 'Territory', m)
       const extras = [o.wet ? 'Rainy month' : '', o.stormy ? `Typhoon season (${o.typhoons} entered PAR in this month, 2021–2024)` : ''].filter(Boolean).join(' · ')
       el('Season').innerHTML = `<div><h3>${MONTH[m - 1]} season watch</h3><span class="ms-badge lv-${o.level}">${LEVEL[o.level]}</span></div>
-        <div><p class="ms-label">Typical seasonal peaks</p><p class="ms-peaks">${o.peaks.length ? esc(andList(o.peaks.map(p => p.disease))) : 'No seasonal peak identified'}</p><p class="ms-sub">Historical patterns, not a live outbreak alert.${extras ? ' '+esc(extras) : ''}</p></div>`
+        <div><p class="ms-label">Typical seasonal peaks</p><p class="ms-peaks">${o.peaks.length ? esc(andList(o.peaks.map(p => diseaseLabel(p.disease)))) : 'No seasonal peak identified'}</p><p class="ms-sub">Historical patterns, not a live outbreak alert.${extras ? ' '+esc(extras) : ''}</p></div>`
       const rows = o.products.map(s => ({label: CATEGORY[s.category] ?? s.category, value: s.mean_routine_php ?? null, other: s.other_months_mean_routine_php ?? null, ratio: s.peak_vs_other_ratio ?? null}))
         .sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
       const ratioText = (r: number | null) => r === null ? 'no comparison' : `${r.toFixed(2)}× other months`

@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT))
+sys.path.insert(0, str(PROJECT / "lib"))
 import controlled_sales_intake as intake  # noqa: E402
 import warehouse_pipeline as wp  # noqa: E402
 import warehouse_runners as wr  # noqa: E402
@@ -459,18 +459,21 @@ class SeedRunnerTests(unittest.TestCase):
             self.seed(h)
 
 
+INTAKE_NOTEBOOKS = {"bronze": "01_stage_bronze.py", "silver": "02_stage_silver.py", "gold": "03_stage_gold.py"}
+
+
 class DeploymentArtifactTests(unittest.TestCase):
     JOBS = PROJECT.parent / "jobs"
 
     def test_notebooks_are_valid_source_and_call_only_their_stage(self):
         import ast
         for stage in wr.STAGES:
-            text = (PROJECT / f"intake_stage_{stage}.py").read_text(encoding="utf-8")
+            text = (PROJECT / "01_sales_intake" / INTAKE_NOTEBOOKS[stage]).read_text(encoding="utf-8")
             ast.parse(text)
             self.assertTrue(text.startswith("# Databricks notebook source"))
             self.assertIn(f'run_stage(spark, dbutils, "{stage}")', text)
             self.assertNotIn("medshield_gold", text)
-        promote = (PROJECT / "intake_promote.py").read_text(encoding="utf-8")
+        promote = (PROJECT / "01_sales_intake" / "04_promote_release.py").read_text(encoding="utf-8")
         ast.parse(promote)
         self.assertIn("run_promote(spark, dbutils)", promote)
 

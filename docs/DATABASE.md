@@ -1,5 +1,17 @@
 # Data Stores
 
+## Schema roles and archive — 4 December 2026 (decision 073)
+
+| Role | Schemas | Rule |
+|---|---|---|
+| LIVE | `medshield_warehouse`, `medshield_gold`, `medshield_silver`, `medshield_original_gold_20261026`, `medshield_original_silver_20261026`, `medshield_original_bronze_20261026`, `medshield_original_stl_20261027`, `medshield_descriptive_20261117` | Read by the gateway, its loaders or offline studies. Do not add table comments or properties: each creates a Delta version and pinned readers require version 0 |
+| Job output | `medshield_intake`, `medshield_audit` | Written by the upload pipeline / research publication |
+| ROLLBACK | `medshield_gold_source_20261022`, `medshield_audit_source_20261022`, `medshield_silver_source_20261022`, `medshield_bronze_source_20261022` | Bound by `DATABRICKS_DESCRIPTIVE_SCHEMA`; served only if `DATABRICKS_DESCRIPTIVE_ADAPTER` is removed. Keep intact |
+| Evidence | `medshield_original_evidence_20261025`, `medshield_bronze` (volume `raw_files` only) | Frozen lineage |
+| Archive | `medshield_archive` | 37 deep-cloned legacy tables (`<schema>__<table>`) and 6 view bodies in `archive_manifest`. Nothing reads it |
+
+Per-table observed use is in [table_roles.tsv](../outputs/databricks_cleanup_20261204/table_roles.tsv). The prescriptive unit-cost reference is `medshield_warehouse.reference_prescriptive_unit_cost_v1` (one row, version 0, SHA-256 `49a71278…160fd`).
+
 ## Analytical warehouse objects, 18–21 November 2026
 
 All in `workspace.medshield_warehouse`, derived from the pinned itemized Gold release (v0, sales through September 2026)
@@ -500,7 +512,7 @@ Current sales and external objects retain `_candidate` until the applicable busi
 
 The files under `supabase/migrations/` document the identity, audit, and earlier analytical schema evolution. Apply them only in order and only to a compatible Supabase project. `supabase/schema.md` is a contextual schema dump, not an executable migration.
 
-Some migrations and seed files contain earlier Supabase analytical models. Those tables remain useful for historical context and offline work, but the live dashboard no longer reads them for KPIs or charts. The administrator yearly synchronization route may maintain a protected candidate cache; that cache does not replace the live Databricks contract.
+Some migrations and seed files contain earlier Supabase analytical models. Decision 074 (4 December 2026) archives them: migration `20261204120000_archive_legacy_analytical_schemas.sql` renames the five legacy schemas to `medshield_archive_<name>` (rows kept, manifest in `medshield_archive.archive_manifest`, no API role access) and the yearly synchronization route is retired (`410 YEARLY_SYNC_RETIRED`). Supabase now holds only `medshield_identity` (accounts, linked roles, audit chain, planning decisions). Check the state with `supabase/verification/legacy_analytical_retirement_check.sql`.
 
 ### Bootstrap and analytical access repair — 16 October 2026
 
