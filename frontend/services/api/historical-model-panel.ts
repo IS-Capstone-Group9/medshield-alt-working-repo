@@ -96,7 +96,7 @@ export function installHistoricalModelPanel(root: HTMLElement) {
   anchor.before(panel)
   const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>('#hm' + id)!
   const method = el<HTMLSelectElement>('Method'), month = el<HTMLSelectElement>('Month'), dimension = el<HTMLSelectElement>('Dimension'), reload = el<HTMLButtonElement>('Reload')
-  let data: HistoricalReview | null = null, chart: Chart | null = null, loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
+  let data: HistoricalReview | null = null, chart: { destroy(): void } | null = null, loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
   const table = (id: string, columns: string[], rows: (string | number)[][]) => {
     const target = el<HTMLTableElement>(id); target.replaceChildren()
     const header = target.createTHead().insertRow()

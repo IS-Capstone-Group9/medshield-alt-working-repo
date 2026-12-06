@@ -401,7 +401,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController()
-  let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null, leptoChart: Chart | null = null, rainChart: Chart | null = null
+  let disposed = false, data: EarlyWarning | null = null, chart: { destroy(): void } | null = null, leptoChart: { destroy(): void } | null = null, rainChart: { destroy(): void } | null = null
 
   const setBadge = (id: string, elevated: number, total: number, zeroLabel: string) => {
     const el = q(id)

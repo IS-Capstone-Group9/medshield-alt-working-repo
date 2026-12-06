@@ -68,7 +68,7 @@ export function installSarimaComparisonPanel(root: HTMLElement) {
   anchor.before(panel)
   const el = <T extends HTMLElement>(suffix: string) => panel.querySelector<T>('#sarima' + suffix)!
   const stage = el<HTMLSelectElement>('Stage'), download = el<HTMLButtonElement>('Export'), reload = el<HTMLButtonElement>('Reload')
-  let data: SarimaComparison | null = null, chart: Chart | null = null, disposed = false, loaded = false, sequence = 0, controller: AbortController | null = null
+  let data: SarimaComparison | null = null, chart: { destroy(): void } | null = null, disposed = false, loaded = false, sequence = 0, controller: AbortController | null = null
   const clear = () => {data = null; chart?.destroy(); chart = null; el('Body').hidden = true; download.disabled = true; stage.disabled = true
     for (const id of ['Finding', 'Cards', 'Metrics', 'Gate', 'Misses', 'Rows', 'Warnings', 'Source', 'Limits', 'Caption']) el(id).replaceChildren()}
   const render = () => {

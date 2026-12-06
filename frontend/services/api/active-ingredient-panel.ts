@@ -36,7 +36,7 @@ export function installActiveIngredientPanel(root: HTMLElement) {
   details.id = 'productIngredientDetails'
   page.append(details)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
-  const controller = new AbortController(); let disposed = false, chart: Chart | null = null
+  const controller = new AbortController(); let disposed = false, chart: Chart<'bar', number[], string> | null = null
 
   const render = (d: ActiveIngredients) => {
     const top = d.ingredients[0], first = d.years[0], last = d.latest_year

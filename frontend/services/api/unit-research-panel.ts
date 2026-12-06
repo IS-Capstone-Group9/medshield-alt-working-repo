@@ -109,7 +109,7 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
   existing.before(panel)
   const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#'+id)!
   const lead=el<HTMLSelectElement>('unitResearchLead'),download=el<HTMLButtonElement>('unitResearchExport'),method=el<HTMLSelectElement>('unitResearchMethod')
-  let data:UnitResearch|null=null,disposed=false,loaded=false,loading=false,sequence=0,chart:Chart|null=null
+  let data:UnitResearch|null=null,disposed=false,loaded=false,loading=false,sequence=0,chart:{destroy():void;resize():void}|null=null
   const table=(target:HTMLTableElement,headers:string[],rows:string[][])=>{
     target.replaceChildren();const header=target.createTHead().insertRow()
     for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';header.append(th)}

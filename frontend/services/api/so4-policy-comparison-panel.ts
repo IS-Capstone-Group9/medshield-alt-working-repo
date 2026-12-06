@@ -352,8 +352,8 @@ export function installSo4PolicyComparisonPanel(root: HTMLElement) {
   const exportBtn = el<HTMLButtonElement>('Export')
 
   let data: So4PolicyReplay | null = null
-  let expiryChart: Chart | null = null
-  let valueChart: Chart | null = null
+  let expiryChart: { destroy(): void } | null = null
+  let valueChart: { destroy(): void } | null = null
   let loaded = false
   let disposed = false
   let sequence = 0

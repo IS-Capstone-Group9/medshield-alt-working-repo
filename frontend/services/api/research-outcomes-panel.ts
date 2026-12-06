@@ -68,7 +68,7 @@ export function installResearchOutcomesPanel(root: HTMLElement) {
   anchor.before(panel)
   const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>('#outcomes' + id)!
   const select = el<HTMLSelectElement>('Method'), reload = el<HTMLButtonElement>('Reload'), download = el<HTMLButtonElement>('Export'), exact = el<HTMLButtonElement>('EvidenceExport')
-  let data: ResearchOutcomes | null = null, chart: Chart | null = null, desired = 'split_total', loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
+  let data: ResearchOutcomes | null = null, chart: { destroy(): void } | null = null, desired = 'split_total', loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
   const clear = () => {data = null; chart?.destroy(); chart = null; el('Body').hidden = true; select.disabled = true; download.disabled = true; exact.disabled = true
     for (const id of ['Name', 'Scope', 'Finding', 'Metrics', 'ChartTitle', 'Caption', 'Next', 'WorkaroundUse', 'WorkaroundAction', 'Reproduction', 'Assessment', 'Requires', 'Table', 'Limits', 'Sources', 'Identity']) el(id).replaceChildren()
     el('Workaround').hidden = true}

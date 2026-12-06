@@ -74,7 +74,7 @@ export function installSeasonalNaivePanel(root: HTMLElement) {
   anchor.before(panel)
   const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>('#seasonal' + id)!
   const stage = el<HTMLSelectElement>('Stage'), download = el<HTMLButtonElement>('Export'), reload = el<HTMLButtonElement>('Reload')
-  let data: SeasonalComparison | null = null, chart: Chart | null = null, loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
+  let data: SeasonalComparison | null = null, chart: { destroy(): void } | null = null, loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
   const clear = () => {data = null; chart?.destroy(); chart = null; el('Body').hidden = true; stage.disabled = true; download.disabled = true
     for (const id of ['Finding', 'Cards', 'Metrics', 'Misses', 'Rows', 'Source', 'Limits', 'Caption']) el(id).replaceChildren()}
   const render = () => {

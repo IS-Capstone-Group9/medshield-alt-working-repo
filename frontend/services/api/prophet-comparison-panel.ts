@@ -292,8 +292,8 @@ export function installProphetComparisonPanel(root: HTMLElement) {
 
   let data: ProphetComparison | null = null
   let selectedTarget: ProphetTargetKey = 'total'
-  let lineChart: Chart | null = null
-  let barChart: Chart | null = null
+  let lineChart: { destroy(): void } | null = null
+  let barChart: { destroy(): void } | null = null
   let loaded = false
   let disposed = false
   let sequence = 0

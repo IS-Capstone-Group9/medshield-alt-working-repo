@@ -57,7 +57,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
   const el = <T extends HTMLElement>(id: string) => section.querySelector<T>('#' + id)!
   const area = el<HTMLSelectElement>('so1Area'), year = el<HTMLSelectElement>('so1Year'), segment = el<HTMLSelectElement>('so1Segment')
   const exportButton = el<HTMLButtonElement>('so1Export')
-  let data: So1Response | null = null, disposed = false, sequence = 0, monthlyChart: Chart | null = null, trendChart: Chart | null = null, dailyChart: Chart | null = null
+  let data: So1Response | null = null, disposed = false, sequence = 0, monthlyChart: { destroy(): void; resize(): void } | null = null, trendChart: { destroy(): void; resize(): void } | null = null, dailyChart: { destroy(): void; resize(): void } | null = null
   const money = (value: number | null) => value === null ? 'Unavailable' : value.toLocaleString('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 })
   const compactPesos = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', notation: 'compact', maximumFractionDigits: 2 })
   const monthLabels = new Intl.DateTimeFormat('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' })

@@ -133,7 +133,7 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
   host.before(panel)
   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-tournament-'+name+']')!
   const stage=el<HTMLSelectElement>('stage'),lead=el<HTMLSelectElement>('lead'),model=el<HTMLSelectElement>('model'),reload=el<HTMLButtonElement>('reload'),download=el<HTMLButtonElement>('export')
-  let data:TournamentResearch|null=null,chart:Chart|null=null,loading=false,loaded=false,disposed=false,sequence=0
+  let data:TournamentResearch|null=null,chart:{destroy():void}|null=null,loading=false,loaded=false,disposed=false,sequence=0
   const clear=()=>{data=null;chart?.destroy();chart=null;el('chart').parentElement!.hidden=true;el('understandingbox').hidden=true;download.disabled=true;stage.disabled=true;lead.disabled=true;model.disabled=true;stage.replaceChildren();model.replaceChildren();for(const n of ['understanding','understandingdetail','selection','metrics','points','groups','source','limits'])el(n).replaceChildren()}
   const table=(target:HTMLTableElement,headers:string[],rows:string[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const text of headers){const th=document.createElement('th');th.scope='col';th.textContent=text;head.append(th)}const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}}
   const amount=(v:number|null)=>v===null?'Unavailable':v.toLocaleString('en-PH',{maximumFractionDigits:2})
