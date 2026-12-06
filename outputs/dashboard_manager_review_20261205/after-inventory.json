@@ -1,0 +1,1742 @@
+[
+  {
+    "page": "overview",
+    "tab": "default",
+    "headings": [
+      "Yearly performance",
+      "Sales change by buyer sector"
+    ],
+    "charts": [
+      {
+        "id": "ovmChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": true
+      },
+      {
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "visible": false
+      },
+      {
+        "id": "overview-descriptive-chart",
+        "label": "Observed monthly net sales in pesos; missing months remain gaps.",
+        "visible": false
+      },
+      {
+        "id": "overview-diagnostic-chart",
+        "label": "Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.",
+        "visible": false
+      },
+      {
+        "id": "overviewForecastChart",
+        "label": "Sales outlook analytics chart; scope and interpretation below",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Fixture source unavailable (503; /api/sales/diagnostics)"
+    ]
+  },
+  {
+    "page": "overview",
+    "tab": "Executive Summary",
+    "headings": [
+      "Yearly performance",
+      "Sales change by buyer sector"
+    ],
+    "charts": [
+      {
+        "id": "ovmChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": true
+      },
+      {
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "visible": false
+      },
+      {
+        "id": "overview-descriptive-chart",
+        "label": "Observed monthly net sales in pesos; missing months remain gaps.",
+        "visible": false
+      },
+      {
+        "id": "overview-diagnostic-chart",
+        "label": "Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.",
+        "visible": false
+      },
+      {
+        "id": "overviewForecastChart",
+        "label": "Sales outlook analytics chart; scope and interpretation below",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Fixture source unavailable (503; /api/sales/diagnostics)"
+    ]
+  },
+  {
+    "page": "overview",
+    "tab": "Business Answers",
+    "headings": [
+      "How is the business doing overall?",
+      "Where are sales coming from?",
+      "Is there a seasonal or health surge to prepare for?",
+      "Why did sales and margin change?",
+      "Which products should we watch for the target month?",
+      "What workload and sales should we expect for the target quarter?",
+      "What stock level should we plan for?"
+    ],
+    "charts": [
+      {
+        "id": "ovmChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "visible": false
+      },
+      {
+        "id": "overview-descriptive-chart",
+        "label": "Observed monthly net sales in pesos; missing months remain gaps.",
+        "visible": false
+      },
+      {
+        "id": "overview-diagnostic-chart",
+        "label": "Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.",
+        "visible": false
+      },
+      {
+        "id": "overviewForecastChart",
+        "label": "Sales outlook analytics chart; scope and interpretation below",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "overview",
+    "tab": "Sales Patterns & Calendar",
+    "headings": [
+      "Sales history",
+      "Monthly averages and coverage",
+      "Average net sales by month",
+      "Sales record coverage by year",
+      "Monthly sales calendar"
+    ],
+    "charts": [
+      {
+        "id": "ovmChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "visible": true
+      },
+      {
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "visible": true
+      },
+      {
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "visible": false
+      },
+      {
+        "id": "overview-descriptive-chart",
+        "label": "Observed monthly net sales in pesos; missing months remain gaps.",
+        "visible": false
+      },
+      {
+        "id": "overview-diagnostic-chart",
+        "label": "Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.",
+        "visible": false
+      },
+      {
+        "id": "overviewForecastChart",
+        "label": "Sales outlook analytics chart; scope and interpretation below",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status."
+    ]
+  },
+  {
+    "page": "overview",
+    "tab": "Planning Brief",
+    "headings": [
+      "Planning brief",
+      "Season watch",
+      "Season readiness",
+      "Government order range",
+      "Candidate stock target"
+    ],
+    "charts": [
+      {
+        "id": "ovmChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "visible": false
+      },
+      {
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "visible": false
+      },
+      {
+        "id": "overview-descriptive-chart",
+        "label": "Observed monthly net sales in pesos; missing months remain gaps.",
+        "visible": false
+      },
+      {
+        "id": "overview-diagnostic-chart",
+        "label": "Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.",
+        "visible": false
+      },
+      {
+        "id": "overviewForecastChart",
+        "label": "Sales outlook analytics chart; scope and interpretation below",
+        "visible": false
+      }
+    ],
+    "statuses": []
+  },
+  {
+    "page": "revenue",
+    "tab": "default",
+    "headings": [
+      "Yearly net sales",
+      "Net sales · Matching recorded periods",
+      "Monthly net sales change",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "salesMonthlyChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": true
+      },
+      {
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "visible": false
+      },
+      {
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "visible": true
+      },
+      {
+        "id": "growthChart",
+        "label": "Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by year across matched recorded periods.",
+        "visible": false
+      },
+      {
+        "id": "marginChart",
+        "label": "Bar chart comparing workbook gross margin percentage by year, calculated as gross profit divided by net sales revenue.",
+        "visible": false
+      },
+      {
+        "id": "mdChart",
+        "label": "Yearly change in margin: from buyer shifts and from margin changes within buyers",
+        "visible": false
+      },
+      {
+        "id": "dcChart",
+        "label": "Sales change by buyer type, split into volume, price, new and lost products",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "revenue",
+    "tab": "Sales trend",
+    "headings": [
+      "Yearly net sales",
+      "Net sales · Matching recorded periods",
+      "Monthly net sales change",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "salesMonthlyChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": true
+      },
+      {
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "visible": false
+      },
+      {
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "visible": true
+      },
+      {
+        "id": "growthChart",
+        "label": "Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by year across matched recorded periods.",
+        "visible": false
+      },
+      {
+        "id": "marginChart",
+        "label": "Bar chart comparing workbook gross margin percentage by year, calculated as gross profit divided by net sales revenue.",
+        "visible": false
+      },
+      {
+        "id": "mdChart",
+        "label": "Yearly change in margin: from buyer shifts and from margin changes within buyers",
+        "visible": false
+      },
+      {
+        "id": "dcChart",
+        "label": "Sales change by buyer type, split into volume, price, new and lost products",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "revenue",
+    "tab": "Growth & margin",
+    "headings": [
+      "Latest sales comparison",
+      "Net sales",
+      "Sales growth",
+      "Gross margin",
+      "Gross margin drivers",
+      "Gross margin by year",
+      "What moved it",
+      "Medicine Price Inflation Benchmark",
+      "Sales and order breakdowns",
+      "Where sales growth came from",
+      "How orders changed",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "salesMonthlyChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "visible": false
+      },
+      {
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "visible": false
+      },
+      {
+        "id": "growthChart",
+        "label": "Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by year across matched recorded periods.",
+        "visible": true
+      },
+      {
+        "id": "marginChart",
+        "label": "Line chart showing gross margin over time; exact values are available in Details",
+        "visible": false
+      },
+      {
+        "id": "mdChart",
+        "label": "Yearly change in margin: from buyer shifts and from margin changes within buyers",
+        "visible": false
+      },
+      {
+        "id": "dcChart",
+        "label": "Sales change by buyer type, split into volume, price, new and lost products",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Margin drivers unavailable. Reopen the page to retry; no substitute values were used.",
+      "Official medicine inflation benchmark is unavailable. No substitute values are used.",
+      "Breakdowns unavailable. Reopen Sales Diagnostics to retry; no substitute values were used.",
+      "Yearly sales structure unavailable. Reopen the page to retry; no substitute values were used.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "revenue",
+    "tab": "Seasonality",
+    "headings": [
+      "Understand the ups and downs in sales",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "salesMonthlyChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "visible": false
+      },
+      {
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "visible": false
+      },
+      {
+        "id": "growthChart",
+        "label": "Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by year across matched recorded periods.",
+        "visible": false
+      },
+      {
+        "id": "marginChart",
+        "label": "Line chart showing gross margin over time; exact values are available in Details",
+        "visible": false
+      },
+      {
+        "id": "mdChart",
+        "label": "Yearly change in margin: from buyer shifts and from margin changes within buyers",
+        "visible": false
+      },
+      {
+        "id": "dcChart",
+        "label": "Sales change by buyer type, split into volume, price, new and lost products",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Seasonal analysis is unavailable for this dataset. Sales reporting is still available; no substitute pattern is shown.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "revenue",
+    "tab": "Investigate changes",
+    "headings": [
+      "Unusual Orders & Data Anomalies",
+      "Matched-Period YoY Drivers by Business Category",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "salesMonthlyChart",
+        "label": "Yearly line performance chart; exact values in the table below",
+        "visible": false
+      },
+      {
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "visible": false
+      },
+      {
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "visible": false
+      },
+      {
+        "id": "growthChart",
+        "label": "Signed bar chart showing year-over-year net sales change in Philippine pesos (₱) by year across matched recorded periods.",
+        "visible": false
+      },
+      {
+        "id": "marginChart",
+        "label": "Line chart showing gross margin over time; exact values are available in Details",
+        "visible": false
+      },
+      {
+        "id": "mdChart",
+        "label": "Yearly change in margin: from buyer shifts and from margin changes within buyers",
+        "visible": false
+      },
+      {
+        "id": "dcChart",
+        "label": "Sales change by buyer type, split into volume, price, new and lost products",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Fixture source unavailable (503; /api/sales/diagnostics)",
+      "Exploratory anomaly scan is currently unavailable. No substitute values are shown.",
+      "Matched-period category drivers unavailable. No substitute values are shown.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "products",
+    "tab": "default",
+    "headings": [
+      "Which products bring in sales?",
+      "How sales are spread",
+      "Sales by product category",
+      "Sales by Business Category: Scope, Margin & Order Mix",
+      "Commercial review"
+    ],
+    "charts": [
+      {
+        "id": "productBarChart",
+        "label": "Top 6 product names: sales before adjustments. Exact values follow the chart.",
+        "visible": true
+      },
+      {
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with product-name share",
+        "visible": true
+      },
+      {
+        "id": "productAbcDonutChart",
+        "label": "Share of positive sales by ABC group",
+        "visible": false
+      },
+      {
+        "id": "aiChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "caAreaChart",
+        "label": "Top products in the selected area by sales",
+        "visible": false
+      },
+      {
+        "id": "abcChart",
+        "label": "Candidate ABC source-label counts for the selected period and category",
+        "visible": false
+      },
+      {
+        "id": "paretoCurveChart",
+        "label": "Cumulative positive-sales share across the selected product cohort",
+        "visible": false
+      },
+      {
+        "id": "productBubbleChart",
+        "label": "Net sales and months with source records for top product labels",
+        "visible": false
+      },
+      {
+        "id": "segChart",
+        "label": "Share of current medicine sales by planning reading",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Sales groups · 32 recorded names · Candidate",
+      "Product categories unavailable. No substitute values are shown.",
+      "Sales by business category unavailable. No substitute values are shown.",
+      "Showing 15 of 32 review rows; export includes all 32. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales."
+    ]
+  },
+  {
+    "page": "products",
+    "tab": "Sales summary",
+    "headings": [
+      "Which products bring in sales?",
+      "How sales are spread",
+      "Sales by product category",
+      "Sales by Business Category: Scope, Margin & Order Mix",
+      "Commercial review"
+    ],
+    "charts": [
+      {
+        "id": "productBarChart",
+        "label": "Top 6 product names: sales before adjustments. Exact values follow the chart.",
+        "visible": true
+      },
+      {
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with product-name share",
+        "visible": true
+      },
+      {
+        "id": "productAbcDonutChart",
+        "label": "Share of positive sales by ABC group",
+        "visible": false
+      },
+      {
+        "id": "aiChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "caAreaChart",
+        "label": "Top products in the selected area by sales",
+        "visible": false
+      },
+      {
+        "id": "abcChart",
+        "label": "Candidate ABC source-label counts for the selected period and category",
+        "visible": false
+      },
+      {
+        "id": "paretoCurveChart",
+        "label": "Cumulative positive-sales share across the selected product cohort",
+        "visible": false
+      },
+      {
+        "id": "productBubbleChart",
+        "label": "Net sales and months with source records for top product labels",
+        "visible": false
+      },
+      {
+        "id": "segChart",
+        "label": "Share of current medicine sales by planning reading",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Sales groups · 32 recorded names · Candidate",
+      "Product categories unavailable. No substitute values are shown.",
+      "Sales by business category unavailable. No substitute values are shown.",
+      "Showing 15 of 32 review rows; export includes all 32. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales."
+    ]
+  },
+  {
+    "page": "products",
+    "tab": "Find a product",
+    "headings": [
+      "Find a product’s sales",
+      "Net sales by active ingredient",
+      "Product catalog",
+      "Products by recorded group"
+    ],
+    "charts": [
+      {
+        "id": "productBarChart",
+        "label": "Top 6 product names: sales before adjustments. Exact values follow the chart.",
+        "visible": false
+      },
+      {
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with product-name share",
+        "visible": false
+      },
+      {
+        "id": "productAbcDonutChart",
+        "label": "Share of positive sales by ABC group",
+        "visible": false
+      },
+      {
+        "id": "aiChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "caAreaChart",
+        "label": "Top products in the selected area by sales",
+        "visible": false
+      },
+      {
+        "id": "abcChart",
+        "label": "Candidate ABC source-label counts for the selected period and category",
+        "visible": true
+      },
+      {
+        "id": "paretoCurveChart",
+        "label": "Cumulative positive-sales share across the selected product cohort",
+        "visible": true
+      },
+      {
+        "id": "productBubbleChart",
+        "label": "Net sales and months with source records for top product labels",
+        "visible": false
+      },
+      {
+        "id": "segChart",
+        "label": "Share of current medicine sales by planning reading",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Showing 1–5 of 32 selected names. Export includes all 32 selected names.",
+      "Ingredient sales unavailable. Reload the page to retry.",
+      "Catalog review unavailable. Reload the page to retry.",
+      "Products by area unavailable. Reload the page to retry."
+    ]
+  },
+  {
+    "page": "products",
+    "tab": "Planning studies",
+    "headings": [
+      "What can help with planning?",
+      "Findings from past sales",
+      "Product planning: reduce, predict, forecast",
+      "How to plan each active ingredient",
+      "Which product families matter most",
+      "Families in a class",
+      "About this data",
+      "Do new products last?",
+      "How product groups sell",
+      "ABC classifier · Retrospective research",
+      "Confusion counts · Rows are actual, columns are predicted",
+      "Class performance and support"
+    ],
+    "charts": [
+      {
+        "id": "productBarChart",
+        "label": "Top 6 product names: sales before adjustments. Exact values follow the chart.",
+        "visible": false
+      },
+      {
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with product-name share",
+        "visible": false
+      },
+      {
+        "id": "productAbcDonutChart",
+        "label": "Share of positive sales by ABC group",
+        "visible": false
+      },
+      {
+        "id": "aiChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "caAreaChart",
+        "label": "Top products in the selected area by sales",
+        "visible": false
+      },
+      {
+        "id": "abcChart",
+        "label": "Candidate ABC source-label counts for the selected period and category",
+        "visible": false
+      },
+      {
+        "id": "paretoCurveChart",
+        "label": "Cumulative positive-sales share across the selected product cohort",
+        "visible": false
+      },
+      {
+        "id": "productBubbleChart",
+        "label": "Net sales and months with source records for top product labels",
+        "visible": false
+      },
+      {
+        "id": "segChart",
+        "label": "Share of current medicine sales by planning reading",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Product planning unavailable. No substitute values are shown. Reload the page to retry.",
+      "Ingredient demand segments unavailable. Reload the page to retry.",
+      "Family classes unavailable (the reviewed family mapping or Gold sales could not be verified). No substitute classes were used.",
+      "Breakdowns unavailable. Reload the page to retry; no substitute values were used.",
+      "Demand profile unavailable. Reload the page to retry; no substitute values were used.",
+      "ABC research unavailable. Reload to retry; no substitute or previous values are shown."
+    ]
+  },
+  {
+    "page": "territory",
+    "tab": "default",
+    "headings": [
+      "Which areas sell the most?",
+      "Choose delivery areas for commercial review",
+      "Key terms",
+      "Sales by confirmed area",
+      "Area ranking",
+      "Suggested follow-ups",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "sectorRevenueChart",
+        "label": "Regional net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorBuyerChart",
+        "label": "Buyer type net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorParetoChart",
+        "label": "Regional-group revenue Pareto chart",
+        "visible": false
+      },
+      {
+        "id": "acChart",
+        "label": "Share of recorded net sales by delivery province and year",
+        "visible": false
+      },
+      {
+        "id": "deliveryAreaChart",
+        "label": "Recorded delivery area net sales in pesos. Gaps are unavailable.",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Area sales unavailable. Select Refresh to retry.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "territory",
+    "tab": "Sales summary",
+    "headings": [
+      "Which areas sell the most?",
+      "Choose delivery areas for commercial review",
+      "Key terms",
+      "Sales by confirmed area",
+      "Area ranking",
+      "Suggested follow-ups",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "sectorRevenueChart",
+        "label": "Regional net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorBuyerChart",
+        "label": "Buyer type net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorParetoChart",
+        "label": "Regional-group revenue Pareto chart",
+        "visible": false
+      },
+      {
+        "id": "acChart",
+        "label": "Share of recorded net sales by delivery province and year",
+        "visible": false
+      },
+      {
+        "id": "deliveryAreaChart",
+        "label": "Recorded delivery area net sales in pesos. Gaps are unavailable.",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Area sales unavailable. Select Refresh to retry.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "territory",
+    "tab": "Sales history",
+    "headings": [
+      "Which areas sell the most?",
+      "Choose delivery areas for commercial review",
+      "Key terms",
+      "Share of sales by province",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "sectorRevenueChart",
+        "label": "Regional net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorBuyerChart",
+        "label": "Buyer type net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorParetoChart",
+        "label": "Regional-group revenue Pareto chart",
+        "visible": false
+      },
+      {
+        "id": "acChart",
+        "label": "Share of recorded net sales by delivery province and year",
+        "visible": false
+      },
+      {
+        "id": "deliveryAreaChart",
+        "label": "Recorded delivery area net sales in pesos. Gaps are unavailable.",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Delivery areas unavailable. Reopen the page to retry.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "territory",
+    "tab": "Territory baseline",
+    "headings": [
+      "Which areas sell the most?",
+      "Choose delivery areas for commercial review",
+      "Key terms",
+      "Compare delivery areas",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "sectorRevenueChart",
+        "label": "Regional net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorBuyerChart",
+        "label": "Buyer type net sales split between actual and gap-estimated evidence",
+        "visible": false
+      },
+      {
+        "id": "sectorParetoChart",
+        "label": "Regional-group revenue Pareto chart",
+        "visible": false
+      },
+      {
+        "id": "acChart",
+        "label": "Share of recorded net sales by delivery province and year",
+        "visible": false
+      },
+      {
+        "id": "deliveryAreaChart",
+        "label": "Recorded delivery area net sales in pesos. Gaps are unavailable.",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Delivery area source unavailable. Reload to try again.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "forecast",
+    "tab": "default",
+    "headings": [
+      "Review the outlook and past accuracy",
+      "Review the sales outlook and past forecast errors",
+      "Key terms",
+      "Next Quarter Outlook",
+      "Quarterly sales outlook",
+      "Order activity outlook",
+      "Quarterly outlook by segment",
+      "Month-end estimate on day 20",
+      "Routine Forecast by Business Category"
+    ],
+    "charts": [
+      {
+        "id": "qrChart",
+        "label": "Recorded quarterly sales and the candidate planning range",
+        "visible": false
+      },
+      {
+        "id": "forecastChart",
+        "label": "Recorded and estimated values by month",
+        "visible": false
+      },
+      {
+        "id": "forecastAccuracyChart",
+        "label": "Predicted versus actual values in tested months",
+        "visible": false
+      },
+      {
+        "id": "forecastGapDriversChart",
+        "label": "Stacked breakdown of monthly forecast misses",
+        "visible": false
+      },
+      {
+        "id": "fgChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "meComparison",
+        "label": "Day-20 and six-month average errors by test window",
+        "visible": false
+      },
+      {
+        "id": "meChart",
+        "label": "Recorded monthly sales, day-20 estimates and six-month averages",
+        "visible": false
+      },
+      {
+        "id": "sarimaChart",
+        "label": "Monthly actual routine sales, SARIMA and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "seasonalChart",
+        "label": "Actual routine sales, seasonal naive and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "outcomesChart",
+        "label": "Selected method historical comparison",
+        "visible": false
+      },
+      {
+        "id": "hmChart",
+        "label": "Historical WAPE for nine methods; exact values in Details",
+        "visible": false
+      },
+      {
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "unitResearchChart",
+        "label": "Recorded ampoules and historical baseline predictions on the same scored target months",
+        "visible": false
+      },
+      {
+        "id": "regPredictionChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "regCoefficientChart",
+        "label": null,
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Quarterly outlook unavailable: a required source did not load. Reopen Forecast to retry.",
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.",
+      "Quarterly range unavailable. Reopen Forecast to retry.",
+      "Receipt forecast unavailable. No substitute figures shown.",
+      "Segment forecast unavailable. No substitute figures shown.",
+      "Category forecasts unavailable. No substitute values are shown."
+    ]
+  },
+  {
+    "page": "forecast",
+    "tab": "Outlook",
+    "headings": [
+      "Review the outlook and past accuracy",
+      "Review the sales outlook and past forecast errors",
+      "Key terms",
+      "Next Quarter Outlook",
+      "Quarterly sales outlook",
+      "Order activity outlook",
+      "Quarterly outlook by segment",
+      "Month-end estimate on day 20",
+      "Routine Forecast by Business Category"
+    ],
+    "charts": [
+      {
+        "id": "qrChart",
+        "label": "Recorded quarterly sales and the candidate planning range",
+        "visible": false
+      },
+      {
+        "id": "forecastChart",
+        "label": "Recorded and estimated values by month",
+        "visible": false
+      },
+      {
+        "id": "forecastAccuracyChart",
+        "label": "Predicted versus actual values in tested months",
+        "visible": false
+      },
+      {
+        "id": "forecastGapDriversChart",
+        "label": "Stacked breakdown of monthly forecast misses",
+        "visible": false
+      },
+      {
+        "id": "fgChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "meComparison",
+        "label": "Day-20 and six-month average errors by test window",
+        "visible": false
+      },
+      {
+        "id": "meChart",
+        "label": "Recorded monthly sales, day-20 estimates and six-month averages",
+        "visible": false
+      },
+      {
+        "id": "sarimaChart",
+        "label": "Monthly actual routine sales, SARIMA and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "seasonalChart",
+        "label": "Actual routine sales, seasonal naive and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "outcomesChart",
+        "label": "Selected method historical comparison",
+        "visible": false
+      },
+      {
+        "id": "hmChart",
+        "label": "Historical WAPE for nine methods; exact values in Details",
+        "visible": false
+      },
+      {
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "unitResearchChart",
+        "label": "Recorded ampoules and historical baseline predictions on the same scored target months",
+        "visible": false
+      },
+      {
+        "id": "regPredictionChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "regCoefficientChart",
+        "label": null,
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Quarterly outlook unavailable: a required source did not load. Reopen Forecast to retry.",
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.",
+      "Quarterly range unavailable. Reopen Forecast to retry.",
+      "Receipt forecast unavailable. No substitute figures shown.",
+      "Segment forecast unavailable. No substitute figures shown.",
+      "Category forecasts unavailable. No substitute values are shown."
+    ]
+  },
+  {
+    "page": "forecast",
+    "tab": "Past accuracy",
+    "headings": [
+      "Review the outlook and past accuracy",
+      "Review the sales outlook and past forecast errors",
+      "Key terms",
+      "Next Quarter Outlook",
+      "Routine orders: predicted vs. actual",
+      "Monthly forecast accuracy",
+      "Mid-month check (Day 20)",
+      "Business answer"
+    ],
+    "charts": [
+      {
+        "id": "qrChart",
+        "label": "Recorded quarterly sales and the candidate planning range",
+        "visible": false
+      },
+      {
+        "id": "fgChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "forecastChart",
+        "label": "Recorded and estimated values by month",
+        "visible": false
+      },
+      {
+        "id": "forecastAccuracyChart",
+        "label": "Predicted versus actual values in tested months",
+        "visible": false
+      },
+      {
+        "id": "forecastGapDriversChart",
+        "label": "Stacked breakdown of monthly forecast misses",
+        "visible": false
+      },
+      {
+        "id": "meComparison",
+        "label": "Day-20 and six-month average errors by test window",
+        "visible": false
+      },
+      {
+        "id": "meChart",
+        "label": "Recorded monthly sales, day-20 estimates and six-month averages",
+        "visible": false
+      },
+      {
+        "id": "sarimaChart",
+        "label": "Monthly actual routine sales, SARIMA and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "seasonalChart",
+        "label": "Actual routine sales, seasonal naive and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "outcomesChart",
+        "label": "Selected method historical comparison",
+        "visible": false
+      },
+      {
+        "id": "hmChart",
+        "label": "Historical WAPE for nine methods; exact values in Details",
+        "visible": false
+      },
+      {
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "unitResearchChart",
+        "label": "Recorded ampoules and historical baseline predictions on the same scored target months",
+        "visible": false
+      },
+      {
+        "id": "regPredictionChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "regCoefficientChart",
+        "label": null,
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Quarterly outlook unavailable: a required source did not load. Reopen Forecast to retry.",
+      "Receipt accuracy unavailable. No substitute figures shown.",
+      "Source unavailable: Forecast evidence unavailable from Databricks Gold for the selected scope; no example forecasts were substituted.",
+      "Live data unavailable — no substitute figures shown."
+    ]
+  },
+  {
+    "page": "forecast",
+    "tab": "Research",
+    "headings": [
+      "Review the outlook and past accuracy",
+      "Review the sales outlook and past forecast errors",
+      "Key terms",
+      "Next Quarter Outlook",
+      "Model research"
+    ],
+    "charts": [
+      {
+        "id": "qrChart",
+        "label": "Recorded quarterly sales and the candidate planning range",
+        "visible": false
+      },
+      {
+        "id": "forecastChart",
+        "label": "Recorded and estimated values by month",
+        "visible": false
+      },
+      {
+        "id": "forecastAccuracyChart",
+        "label": "Predicted versus actual values in tested months",
+        "visible": false
+      },
+      {
+        "id": "forecastGapDriversChart",
+        "label": "Stacked breakdown of monthly forecast misses",
+        "visible": false
+      },
+      {
+        "id": "fgChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "meComparison",
+        "label": "Day-20 and six-month average errors by test window",
+        "visible": false
+      },
+      {
+        "id": "meChart",
+        "label": "Recorded monthly sales, day-20 estimates and six-month averages",
+        "visible": false
+      },
+      {
+        "id": "sarimaChart",
+        "label": "Monthly actual routine sales, SARIMA and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "seasonalChart",
+        "label": "Actual routine sales, seasonal naive and six-month mean predictions in pesos",
+        "visible": false
+      },
+      {
+        "id": "outcomesChart",
+        "label": "Selected method historical comparison",
+        "visible": false
+      },
+      {
+        "id": "hmChart",
+        "label": "Historical WAPE for nine methods; exact values in Details",
+        "visible": false
+      },
+      {
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "visible": false
+      },
+      {
+        "id": "unitResearchChart",
+        "label": "Recorded ampoules and historical baseline predictions on the same scored target months",
+        "visible": false
+      },
+      {
+        "id": "regPredictionChart",
+        "label": null,
+        "visible": false
+      },
+      {
+        "id": "regCoefficientChart",
+        "label": null,
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Quarterly outlook unavailable: a required source did not load. Reopen Forecast to retry.",
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.",
+      "Model list unavailable. Please try again."
+    ]
+  },
+  {
+    "page": "inventory",
+    "tab": "default",
+    "headings": [
+      "Review stock estimates and the medicine watchlist",
+      "Review stock estimates and the medicine watchlist",
+      "Key terms",
+      "Next quarter at a glance",
+      "Delivery workload",
+      "Routine sales value",
+      "Seasonal risk window",
+      "What to stock",
+      "Estimated stock value",
+      "Medicine watchlist",
+      "New-product sales patterns",
+      "Category Stock Posture & Routine/Reserve Mix",
+      "Estimated stock value",
+      "Products that come in large orders"
+    ],
+    "charts": [],
+    "statuses": [
+      "Category stock posture unavailable. No substitute values are shown.",
+      "Recommended stock levels unavailable (the family mapping or Gold sales could not be verified). No substitute values were used.",
+      "Large-order product list unavailable. No substitute list is shown. Reopen Inventory Planning to retry."
+    ]
+  },
+  {
+    "page": "inventory",
+    "tab": "Stock review",
+    "headings": [
+      "Review stock estimates and the medicine watchlist",
+      "Review stock estimates and the medicine watchlist",
+      "Key terms",
+      "Next quarter at a glance",
+      "Delivery workload",
+      "Routine sales value",
+      "Seasonal risk window",
+      "What to stock",
+      "Estimated stock value",
+      "Medicine watchlist",
+      "New-product sales patterns",
+      "Category Stock Posture & Routine/Reserve Mix",
+      "Estimated stock value",
+      "Products that come in large orders"
+    ],
+    "charts": [],
+    "statuses": [
+      "Category stock posture unavailable. No substitute values are shown.",
+      "Recommended stock levels unavailable (the family mapping or Gold sales could not be verified). No substitute values were used.",
+      "Large-order product list unavailable. No substitute list is shown. Reopen Inventory Planning to retry."
+    ]
+  },
+  {
+    "page": "inventory",
+    "tab": "Medicine watchlist",
+    "headings": [
+      "Review stock estimates and the medicine watchlist",
+      "Review stock estimates and the medicine watchlist",
+      "Key terms",
+      "Which medicines sold again?",
+      "Products that come in large orders"
+    ],
+    "charts": [],
+    "statuses": [
+      "Medicine watchlist unavailable. Reopen Inventory Planning to retry.",
+      "Large-order product list unavailable. No substitute list is shown. Reopen Inventory Planning to retry."
+    ]
+  },
+  {
+    "page": "seasonal-outlook",
+    "tab": "default",
+    "headings": [
+      "Business answer",
+      "When do seasonal disease and weather windows peak across our territories?",
+      "Plan seasonal readiness with disease, weather, and regional health context",
+      "Key terms",
+      "Seasonal & Health · Quick Analytics",
+      "Medicine outlook"
+    ],
+    "charts": [
+      {
+        "id": "ewRainChart",
+        "label": "NASA POWER rainfall indicator, zero to one scale",
+        "visible": false
+      },
+      {
+        "id": "ewChart",
+        "label": "Dengue cases per 100,000 people",
+        "visible": false
+      },
+      {
+        "id": "ewLeptoChart",
+        "label": "Leptospirosis cases per 100,000 people on independent scale",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown.",
+      "Literature benchmark evidence unavailable — no substitute values shown.",
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.",
+      "Seasonal analytical charts unavailable — Medicine Outlook source failed. No substitute data was used.",
+      "Medicine outlook unavailable (the saved outlook could not be verified). No substitute cases or medicine needs were used."
+    ]
+  },
+  {
+    "page": "seasonal-outlook",
+    "tab": "Seasonal preparedness",
+    "headings": [
+      "Business answer",
+      "When do seasonal disease and weather windows peak across our territories?",
+      "Plan seasonal readiness with disease, weather, and regional health context",
+      "Key terms",
+      "Seasonal & Health · Quick Analytics",
+      "Medicine outlook"
+    ],
+    "charts": [
+      {
+        "id": "ewRainChart",
+        "label": "NASA POWER rainfall indicator, zero to one scale",
+        "visible": false
+      },
+      {
+        "id": "ewChart",
+        "label": "Dengue cases per 100,000 people",
+        "visible": false
+      },
+      {
+        "id": "ewLeptoChart",
+        "label": "Leptospirosis cases per 100,000 people on independent scale",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown.",
+      "Literature benchmark evidence unavailable — no substitute values shown.",
+      "Summary unavailable: a required source did not load. No substitute figures are shown; the details below report their own status.",
+      "Seasonal analytical charts unavailable — Medicine Outlook source failed. No substitute data was used.",
+      "Medicine outlook unavailable (the saved outlook could not be verified). No substitute cases or medicine needs were used."
+    ]
+  },
+  {
+    "page": "seasonal-outlook",
+    "tab": "Regional health market",
+    "headings": [
+      "Business answer",
+      "When do seasonal disease and weather windows peak across our territories?",
+      "Plan seasonal readiness with disease, weather, and regional health context",
+      "Key terms",
+      "Regional Health Market"
+    ],
+    "charts": [
+      {
+        "id": "ewRainChart",
+        "label": "NASA POWER rainfall indicator, zero to one scale",
+        "visible": false
+      },
+      {
+        "id": "ewChart",
+        "label": "Dengue cases per 100,000 people",
+        "visible": false
+      },
+      {
+        "id": "ewLeptoChart",
+        "label": "Leptospirosis cases per 100,000 people on independent scale",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown.",
+      "Literature benchmark evidence unavailable — no substitute values shown.",
+      "Regional market context is currently unavailable. No substitute values are shown."
+    ]
+  },
+  {
+    "page": "seasonal-outlook",
+    "tab": "Disease & weather signals",
+    "headings": [
+      "Business answer",
+      "When do seasonal disease and weather windows peak across our territories?",
+      "Plan seasonal readiness with disease, weather, and regional health context",
+      "Key terms",
+      "Rain & Disease Indicators",
+      "Historical Disease & Rainfall Patterns"
+    ],
+    "charts": [
+      {
+        "id": "ewRainChart",
+        "label": "NASA POWER rainfall indicator, zero to one scale",
+        "visible": false
+      },
+      {
+        "id": "ewChart",
+        "label": "Dengue cases per 100,000 people",
+        "visible": false
+      },
+      {
+        "id": "ewLeptoChart",
+        "label": "Leptospirosis cases per 100,000 people on independent scale",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Live data unavailable — no substitute figures shown.",
+      "Literature benchmark evidence unavailable — no substitute values shown.",
+      "Rain and disease indicators unavailable. Reopen Seasonal & Health Outlook to retry.",
+      "Historical comparison unavailable from Databricks."
+    ]
+  },
+  {
+    "page": "data",
+    "tab": "default",
+    "headings": [
+      "Where does the data come from?",
+      "Check the source and its review status",
+      "Key terms",
+      "Serving sales data",
+      "Submit sales for review",
+      "Client feedback survey"
+    ],
+    "charts": [],
+    "statuses": [
+      "Candidate data · 2017–2026 · Approval pending",
+      "No file selected.",
+      "Check availability before submitting. No file is sent until you choose Submit candidate.",
+      "No correction review loaded. Both candidate files must already be validated.",
+      "No point-in-time candidate source check loaded. A recheck does not verify period completeness, the serving release or publication approval.",
+      "Survey unavailable. Please try again."
+    ]
+  },
+  {
+    "page": "sales-data",
+    "tab": "default",
+    "headings": [
+      "Which sales records match my filters?",
+      "Inspect the recorded sales behind the summaries",
+      "Key terms",
+      "Matching Totals",
+      "Sales Transactions"
+    ],
+    "charts": [],
+    "statuses": [
+      "Recorded sales · 2017–2026 · Excl. NDA contracts",
+      "Fixture source unavailable (503; /api/sales/status)"
+    ]
+  },
+  {
+    "page": "sales-data",
+    "tab": "Transactions",
+    "headings": [
+      "Which sales records match my filters?",
+      "Inspect the recorded sales behind the summaries",
+      "Key terms",
+      "Matching Totals",
+      "Sales Transactions"
+    ],
+    "charts": [],
+    "statuses": [
+      "Recorded sales · 2017–2026 · Excl. NDA contracts",
+      "Fixture source unavailable (503; /api/sales/status)"
+    ]
+  },
+  {
+    "page": "sales-data",
+    "tab": "Quality & Summary",
+    "headings": [
+      "Which sales records match my filters?",
+      "Inspect the recorded sales behind the summaries",
+      "Key terms",
+      "Source & Data Quality"
+    ],
+    "charts": [],
+    "statuses": [
+      "Recorded sales · 2017–2026 · Excl. NDA contracts",
+      ""
+    ]
+  },
+  {
+    "page": "weather-validation",
+    "tab": "default",
+    "headings": [
+      "What weather data do we have?",
+      "Check whether external evidence is ready to use",
+      "Key terms",
+      "Historical weather records",
+      "Disease cases and related sales"
+    ],
+    "charts": [
+      {
+        "id": "dsChart",
+        "label": "Monthly disease cases and matching product sales",
+        "visible": false
+      }
+    ],
+    "statuses": [
+      "Disease and sales context unavailable. Reopen the page to retry."
+    ]
+  },
+  {
+    "page": "settings",
+    "tab": "default",
+    "headings": [
+      "Workspace Preferences"
+    ],
+    "charts": [],
+    "statuses": [
+      "Saved automatically"
+    ]
+  },
+  {
+    "page": "settings",
+    "tab": "Preferences",
+    "headings": [
+      "Workspace Preferences"
+    ],
+    "charts": [],
+    "statuses": [
+      "Saved automatically"
+    ]
+  },
+  {
+    "page": "settings",
+    "tab": "Account",
+    "headings": [
+      "Account & Session"
+    ],
+    "charts": [],
+    "statuses": []
+  },
+  {
+    "page": "settings",
+    "tab": "System",
+    "headings": [
+      "System & Analytical Boundaries"
+    ],
+    "charts": [],
+    "statuses": [
+      "Gateway check unavailable"
+    ]
+  },
+  {
+    "page": "audit-logs",
+    "tab": "default",
+    "headings": [
+      "Activity Trail"
+    ],
+    "charts": [],
+    "statuses": [
+      "Unavailable",
+      "Audit logs are currently unavailable. Check gateway connectivity and retry."
+    ]
+  }
+]

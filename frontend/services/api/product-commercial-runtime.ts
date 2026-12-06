@@ -25,7 +25,7 @@ function renderProductCommercialReview(anchor, selectedRows, sourceRows, categor
   const intro = document.createElement('p'); intro.className = 'commercial-note'; intro.textContent = 'Use recorded sales, supported gross profit and coverage to choose what to investigate. This review uses the selected period and category, before the Top % display filter.';
   style.textContent += '#productCommercialReview .commercial-actions-list{padding-left:24px}#productCommercialReview .commercial-actions-list li{margin:12px 0;overflow-wrap:anywhere}';
   section.append(style,title,intro);
-  if (!hasSource) { const status = document.createElement('p'); status.setAttribute('role','status'); status.textContent = 'Product financial evidence is loading or unavailable.'; section.append(status); return; }
+  if (!hasSource) { const status = document.createElement('p'); status.setAttribute('role','status'); status.textContent = /^Loading/i.test(salesSectorsError || '') ? 'Loading product financial evidence…' : 'Product financial evidence unavailable. No substitute values are shown.'; section.append(status); return; }
   const model = productCommercialReview(sourceRows,selectedRows,category,dateScope);
   const money = value => value == null ? 'Unavailable' : formatCurrency(value);
   const pct = value => value == null ? 'Unavailable' : value.toFixed(2)+'%';

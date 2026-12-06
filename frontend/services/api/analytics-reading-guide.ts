@@ -27,7 +27,7 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       evidence: 'Stock review lists estimated stock value by product family; the medicine watchlist shows past sales per medicine.' },
     { id: 'seasonal-outlook', title: 'Plan seasonal readiness with disease, weather, and regional health context', kind: 'Seasonal planning context',
       meaning: 'Check wet-season risk windows, territory medicine need, 16-province regional health market indicators, and rainfall/disease signals.',
-      label: 'Seasonal planning context', limit: 'Tracks rainfall, temperature, and disease surges to guide proactive stock readiness and buffer timing.',
+      label: 'Seasonal planning context', limit: 'Historical disease observations and weather proxies inform readiness scenarios. They are not forecast inputs or verified stock requirements.',
       evidence: 'Use the Seasonal preparedness, Regional health market, and Disease & weather signals tabs to inspect source vintages and coverage.' },
     { id: 'data', title: 'Check the source and its review status', kind: 'Observed · Provenance',
       meaning: 'Check which analytical source is in use and which source-review or publication gates remain open.',

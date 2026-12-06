@@ -1035,3 +1035,24 @@ medicine-scope study reran (74.3% of sales; October candidate ₱5.42M; WAPE 32.
 - Accuracy is reported by level with forecast value added against seasonal naive, not as a single WAPE.
 - Peso error is attributed to concentrated large orders (231 documents, 44.6% of net; 20.7% floor with perfect large-order knowledge). The next improvement is dated tender/PO data, not new models (`docs/FORECAST_DATA_REQUIREMENTS.md`).
 - Retired models keep the register rule: at most one new pre-registered attempt with a stated reason. Under decision 070 no prospective test is possible within the study.
+
+## 073. Contract sales shown as totals beside itemized sales
+
+**Decision (5 December 2026, client approval relayed by Adrian):** contract sales may appear as totals only (amount and
+recorded month) beside itemized net sales on the yearly performance chart, the monthly sales trend and the buyer-sector
+Y/Y comparison. This narrows decision 026 for these totals; everything else in 026 stands.
+
+- **Databricks:** `databricks_updated_2/medshield_project/contract_totals_20261205.sql` creates
+  `workspace.medshield_warehouse.vw_contract_totals_monthly_v1` from the pinned Gold contract candidates (`VERSION AS OF 0`)
+  and the create-only `ref_workbook_stated_totals_v1` (workbook footer totals, labelled stated and unverified). It is in
+  `scripts/ops/warehouse-deploy.ts`.
+- **Gateway:** `GET /api/sales/contract-totals` reconciles the view to the Gold receipt (352 rows, ₱118,330,249.95) and
+  fails closed otherwise.
+- **Dashboard:** yearly net sales add an "itemized + contracts" band and a company-stated marker; the monthly trend stacks
+  contract months on itemized bars and names the 42 rows dated 31 December (year-end posting likely, never redistributed);
+  the sector card shows the Y/Y both ways with contracts outside the sector bars. Gross profit, margin and any single
+  sector stay itemized-only. If the totals fail, charts stay itemized and say so.
+
+**Consequence:** contracts still never enter forecasts, inventory, products, areas, buyer sectors or model training. The
+stated totals are a reference marker, not observations; the gap beyond contracts (other withheld rows) stays unexplained.
+

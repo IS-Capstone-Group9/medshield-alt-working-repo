@@ -143,7 +143,8 @@ test('tabs and supporting details work by keyboard without resetting the selecte
   await p.getByRole('tab', {name:'Planning studies'}).focus()
   await page.keyboard.press('Home')
   await expect(p.getByRole('tab', {name:'Sales summary'})).toBeFocused()
-  await p.getByRole('button', {name:'View sales evidence'}).click()
+  await expect(p.locator('#productCommercialDetails > summary')).toBeVisible()
+  await p.locator('#productCommercialDetails > summary').press('Enter')
   await expect(p.locator('#productCommercialReviewTable')).toBeVisible()
 })
 
@@ -152,7 +153,7 @@ test('phone width stacks cards in reading order without sideways scroll', async 
   const p = page.locator('#page-products')
   const [rank, spread] = [await p.locator('#productAnalyticalLayout > .chart-card').first().boundingBox(), await p.locator('#productAbcShareCard').boundingBox()]
   expect(spread!.y).toBeGreaterThan(rank!.y + rank!.height - 1)
-  await expect(p.locator('#ppReview')).toBeVisible()
+  await expect(p.locator('#ppReview')).toBeHidden() // redundant review card remains removed; native evidence is reachable
   await expect(p.locator('#caCatalogContext')).toBeHidden()
   await expect(p.locator('#productSalesGroupKey')).toBeVisible()
   await fits(page)

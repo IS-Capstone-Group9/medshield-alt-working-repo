@@ -1,0 +1,10 @@
+{
+  "frontend\\services\\api\\chart-business-answers.ts": "61287020b7d82d876f0825dbf3a2b15dd630f75febf293c0f7a7c92bd8494ac1",
+  "frontend\\services\\api\\business-share-bar.ts": "0a52d7f4e32aabb4a03eced6ac583e0e6923a973df0482b56103792f2a496af4",
+  "frontend\\services\\api\\performance-chart.ts": "064121ff179a140d8b26f41378be2458165cca00f6ca01c49512cfc527ce4668",
+  "frontend\\services\\api\\seasonal-analytical-charts.ts": "b3ebe09f6a1fbccc11ae10dd29a5add5d9c60cade405e2eef2dc8cba1ce4d931",
+  "frontend\\services\\api\\gold-v2-analytics-panels.ts": "83a242dd7e223a205632e61698320c23492390e7ad26c13284b9f2dd68de4778",
+  "frontend\\services\\api\\large-order-products-panel.ts": "0624912d6e3b0e792496938d84a8f6cea17a97209356a9feb2705bc3646e10d1",
+  "frontend\\hooks\\use-dashboard-runtime.ts": "908e87f8a316c4005ffcaa855988d11115d9ac000e30579a89aa5669416a2a64",
+  "frontend\\app\\overrides.css": "cfe034d6ce407536491aae150dee63938766713683f60af239fd0e8236b4d07f"
+}

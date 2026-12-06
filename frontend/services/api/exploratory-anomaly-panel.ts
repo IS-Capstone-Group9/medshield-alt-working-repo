@@ -142,7 +142,7 @@ export function installExploratoryAnomalyPanel(root: HTMLElement) {
     <header class="ms-eap-head">
       <div>
         <h2 class="ms-eap-title">Unusual Orders &amp; Data Anomalies</h2>
-        <p class="ms-eap-sub" data-summary-keep>What caused each spike — and what to do differently when planning stock</p>
+        <p class="ms-eap-sub" data-summary-keep>Which recorded orders coincide with sales spikes? Review the evidence before changing stock assumptions.</p>
       </div>
       <span class="ms-eap-pill">Exploratory · Live Gold</span>
     </header>

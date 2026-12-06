@@ -1,5 +1,35 @@
 # MedShield Current State
 
+## Contract totals beside itemized sales — 5 December 2026
+
+Decision 073 (client-approved). New Databricks view `vw_contract_totals_monthly_v1` and stated-totals table
+`ref_workbook_stated_totals_v1` (`contract_totals_20261205.sql`, not yet run on the workspace), new gateway route
+`GET /api/sales/contract-totals` (reconciles to 352 rows / ₱118,330,249.95 or returns 503), and contract layers on the
+yearly and monthly net-sales charts and the buyer-sector Y/Y card. Validation: backend 843/843 tests; new
+`e2e/contract-totals.spec.ts` 3/3 and `e2e/sector-overview.spec.ts` 7/7 (Chromium, synthetic fixtures). Three
+pre-existing failures in `sales-monthly-trend.spec.ts` (2) and `overview-dashboard-grid.spec.ts` (1) fail identically
+without this change. Live Databricks rendering is not yet verified.
+
+## Manager dashboard chart review - 5 December 2026
+
+The [review packet](../outputs/dashboard_manager_review_20261205/README.md) and
+[PDF](../output/pdf/MedShield_Dashboard_Manager_Review_2026-12-05.pdf) contain an
+88-entry chart/native-output audit and same-input before/after screenshots.
+Selected-scope performance answers, shared Chart.js readings and exact values,
+inventory share bars and denominator labels, dynamic seasonal findings, Product
+source-loss states and useful evidence access are implemented. The final combined
+Chromium fixture run passes 34/34; script-binding/lifecycle checks pass 2/2 and
+share-bar edge cases pass eight assertions. Source-only types, focused lint and
+CRLF-aware whitespace pass. Earlier failures and corrections remain recorded.
+
+This verifies the real dashboard runtime with synthetic gateway inputs. The live
+browser reached sign-in; no authenticated session was available, and the gateway
+initially reported a Databricks network failure. Current signed-in Gold,
+role-specific, hosted, manager/adviser acceptance and a production build remain
+unverified. A legacy annual-copy assertion and stale generated route types are
+separate recorded check limitations. No analytical source, formula, forecast
+activation, approval or procurement gate changed; mean_6 remains the reference.
+
 ## Company-history diagnostics loading repaired — 4 December 2026
 
 The SO1 reader rejected the sealed diagnostic package because the current release

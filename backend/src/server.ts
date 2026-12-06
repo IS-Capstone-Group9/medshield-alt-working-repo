@@ -47,6 +47,7 @@ import { readReceiptForecast } from './receiptForecast'
 import { readSegmentReceiptForecast } from './segmentReceiptForecast'
 import { readMedicineWatchlist } from './medicineWatchlist'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
+import { readContractTotals } from './contractTotals'
 import { readIngredientSegments } from './ingredientSegments'
 import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
 import { readDemandProfile } from './demandProfile'
@@ -1016,6 +1017,12 @@ app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Respo
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DECOMPOSITION_SCOPE',error:'The decomposition has fixed year pairs and rules.'})
   try { return res.json(await cachedRead('decomposition', () => readDecomposition())) }
   catch { return res.status(503).json({code:'DECOMPOSITION_UNAVAILABLE',error:'Decomposition evidence or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/contract-totals', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CONTRACT_TOTALS_SCOPE',error:'Contract totals have a fixed scope: amount and recorded month only (decision 073).'})
+  try { return res.json(await cachedRead('contract-totals', () => readContractTotals())) }
+  catch { return res.status(503).json({code:'CONTRACT_TOTALS_UNAVAILABLE',error:'Contract totals view unavailable or did not reconcile to the Gold receipt. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/active-ingredients', requireAuth, async (req: Request, res: Response) => {

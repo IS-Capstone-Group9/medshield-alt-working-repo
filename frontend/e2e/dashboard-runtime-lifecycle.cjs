@@ -29,7 +29,10 @@ async function phase(source, name, early = false, pending = false, unavailable =
     head: {appendChild(style) {styles.add(style)}},
     getElementById(id) {return [...styles].find(style => style.id === id)},
     body: {classList: {remove() {}}, dataset: {}}, querySelectorAll() {return []}}
-  const window = {requestAnimationFrame(fn) {queueMicrotask(fn)}}
+  const timers = new Set()
+  const window = {requestAnimationFrame(fn) {queueMicrotask(fn)},
+    setTimeout(fn,ms) {const timer={fn,ms};timers.add(timer);return timer},
+    clearTimeout(timer) {timers.delete(timer)}}
   class Chart {
     static defaults = {font: {}, set() {}}
     static registry = {plugins: {get() {}}}
@@ -49,6 +52,7 @@ async function phase(source, name, early = false, pending = false, unavailable =
     }}
     if (name.endsWith('dashboard-interactions')) return {resetDashboardDeferredLoads() {requestResets++}, refreshDashboardFromGateway: () => load}
     if (name.endsWith('api-client')) return {ApiRequestError: class extends Error {}, authenticatedJson() {throw Error('No network permitted')}}
+    if (name.endsWith('load-failure')) return {unavailableExplanation() {return {message:'Source data unavailable in lifecycle fixture.'}}}
     return new Proxy({}, {get(_, key) {
       if (key === '__esModule') return false
       if (String(key).startsWith('install')) return () => {installed.push(key); return () => disposed.push(key)}
@@ -80,6 +84,7 @@ async function phase(source, name, early = false, pending = false, unavailable =
   }
   await tick()
   assert.equal(styles.size, 0, name + ': no leaked styles')
+  assert.equal(timers.size, 0, name + ': no retained loading timers')
   assert.equal(liveListeners.size, 0, name + ': no retained engine/logout listeners')
   assert.equal(root.innerHTML, '', name + ': mounted DOM removed')
   assert.equal(window.showPage, undefined, name + ': global handler removed')

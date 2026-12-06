@@ -134,19 +134,22 @@ test('two-track navigation, analytical charts, pharma action playbook and full-p
   await expect(hub.locator('#saHubBody')).toBeVisible()
   await expect(hub.locator('.sa-kpi')).toHaveCount(4)
   await expect(hub.locator('#saProvBars .sa-bar-row')).toHaveCount(7)
-  await expect(hub.locator('#saCalWrap table.sa-hm tbody tr')).toHaveCount(7)
+  await expect(hub.locator('#saCalWrap table.sa-hm tbody tr:not(.sa-hm-div)')).toHaveCount(7)
+  await expect(hub.locator('#saCalWrap .sa-hm-div')).toHaveCount(1)
+  await expect(hub.locator('#saCalTakeaway')).toContainText('Business Answer')
   await expect(hub.locator('#saEvList .sa-ev-row')).toHaveCount(6)
   await expect(hub.locator('#saPlaybook .sa-bucket')).toHaveCount(4)
 
   // Capture full-page desktop preview of the complete analytical page
   await page.screenshot({
-    path: path.resolve('../outputs/disease_weather_program_20261201/seasonal_health_complete_page.png'),
+    path: path.resolve('../outputs/dashboard_manager_review_20261205/after-seasonal-populated.png'),
     fullPage: true,
   })
 
   // Toggle provincial metric to Per 100k
   await hub.locator('button[data-sa-metric="per100k"]').click()
   await expect(hub.locator('#saProvBars .sa-bar-val').first()).toContainText('/100k')
+  await expect(hub.locator('#saProvTakeaway')).toContainText('cases per 100,000 people')
 
   // Medicine outlook literature badges
   const cards = page.locator('#medicineOutlook .mo-card')

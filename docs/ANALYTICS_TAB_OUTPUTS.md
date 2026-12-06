@@ -1,5 +1,32 @@
 # Analytics presentation and tab outputs
 
+## Manager chart review - 5 December 2026
+
+The [manager review packet](../outputs/dashboard_manager_review_20261205/README.md)
+contains the complete chart audit, source identities, same-input before/after
+screenshots and verification limits. Overview and Sales performance now state
+selected totals, peaks, matched closed-period comparisons, units and missing
+coverage. Margin remains a supported rate on matching eligible sales. Other
+Chart.js charts receive a data-derived reading of visible series, their scope,
+material limits and keyboard-readable exact values. These presentation readings
+do not replace the owning source contract or change analytical calculations.
+
+Inventory category and large-order product cards use labeled percentage bars
+instead of rings. Filter-dependent answers distinguish the leading share from
+the largest listed peso value. Composition strips use actual proportions, with
+their positive-category or supplied-list denominators stated explicitly.
+Seasonal questions and answers distinguish estimated territory burden and
+historical disease indices from company demand and forecasts.
+
+Exact chart values and Product evidence disclosures remain reachable. Product
+source loss clears values and reports unavailable, rather than persisting in a
+loading state. Legacy sample-table cleanup preserves the new chart value tables.
+The redundant Product review card remains hidden; native commercial evidence
+retains its own disclosure. No source pin, forecast model, ingestion path,
+business approval or operational purchasing gate changed. Verification uses the
+real dashboard runtime with synthetic fixtures; signed-in live Gold review is
+still required and is not implied by these checks.
+
 ## Visual rollout plan
 
 Keep the default views short across all nine pages. Reuse the MedShield

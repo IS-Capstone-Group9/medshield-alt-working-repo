@@ -1,4 +1,5 @@
 import { getSalesDiagnostics } from './diagnostics.service'
+import { contractNetBetween, getContractTotals } from './contract-totals.service'
 import type { DiagnosticScope, SalesDiagnostics } from '@/types/diagnostics.types'
 
 const sectors = ['Government','Private','Internal']
@@ -14,7 +15,8 @@ const compactMoney = (value: number) => `${value < 0 ? '−' : value > 0 ? '+' :
 // Every sector shares the same peso scale and zero position, including offsets.
 const compact2 = (value: number) => `₱${Math.abs(value).toLocaleString('en-PH', {notation:'compact',minimumFractionDigits:2,maximumFractionDigits:2})}`
 
-function renderContributionChart(container: HTMLElement, data: SalesDiagnostics, selected: string, inspect: (name: string) => void) {
+type ContractComparison = { prior: number; current: number } | null
+function renderContributionChart(container: HTMLElement, data: SalesDiagnostics, selected: string, inspect: (name: string) => void, contracts: ContractComparison = null) {
   const rows = data.contributions.sector
   const available = data.totals.delta != null
   container.hidden = !available
@@ -32,6 +34,14 @@ function renderContributionChart(container: HTMLElement, data: SalesDiagnostics,
   comparison.textContent = data.totals.prior != null && data.totals.current != null ? `${compact2(data.totals.prior)} → ${compact2(data.totals.current)}` : ''
   comparison.title = `${money(data.totals.prior)} → ${money(data.totals.current)}`
   total.append(amount, caption, comparison)
+  if (contracts && data.totals.prior != null && data.totals.current != null) {
+    // Decision 073: show the Y/Y both ways. Contracts have no buyer sector, so they never enter the sector bars.
+    const priorAll = data.totals.prior + contracts.prior, currentAll = data.totals.current + contracts.current
+    const withContracts = document.createElement('span'); withContracts.className = 'contribution-with-contracts'
+    withContracts.textContent = `With contract sales: ${compactMoney(currentAll - priorAll)} (${compact2(priorAll)} → ${compact2(currentAll)})`
+    withContracts.title = `Itemized + contract totals: ${money(priorAll)} → ${money(currentAll)}. Contracts: ${money(contracts.prior)} → ${money(contracts.current)}.`
+    total.append(withContracts)
+  }
   const explanation = document.createElement('div'); explanation.className = 'contribution-explanation'
   const delta = data.totals.delta!
   const leader = values.filter(({row}) => row?.delta != null && (delta >= 0 ? row.delta > 0 : row.delta < 0))
@@ -60,6 +70,11 @@ function renderContributionChart(container: HTMLElement, data: SalesDiagnostics,
   const scale = document.createElement('div'); scale.className = 'contribution-scale'
   const zeroLabel = document.createElement('span'); zeroLabel.textContent = '₱0'; zeroLabel.style.left = `${zero}%`; scale.append(zeroLabel); axis.append(scale); chart.append(axis)
   container.append(chart)
+  if (contracts) {
+    const contractNote = document.createElement('p'); contractNote.className = 'contribution-offset-note'
+    contractNote.textContent = `Contract sales (client-approved totals by recorded month, no buyer sector): ${money(contracts.prior)} in the prior period and ${money(contracts.current)} in the selected period. The sector bars show itemized sales only.`
+    container.append(contractNote)
+  }
   const note = document.createElement('p'); note.className = 'contribution-offset-note'; note.textContent = 'Percentages show each sector\'s share of the net change. Bars right of zero are increases and left of zero are decreases. Shares use the signed net change, so they can exceed 100% or be negative when sectors offset one another. No eligible records means accounting absence, not zero demand.'; container.append(note)
 }
 
@@ -75,6 +90,7 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
 #overviewSectorComparison .contribution-total>span:first-child{font-size:10px;font-weight:700;letter-spacing:.08em}
 #overviewSectorComparison .contribution-total>strong{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
 #overviewSectorComparison .contribution-total>span:last-child{font-size:11px}
+#overviewSectorComparison .contribution-total>.contribution-with-contracts{font-size:12px;font-weight:700;color:#0F766E}
 #overviewSectorComparison .contribution-explanation h3{font-size:14px;margin:0}
 #overviewSectorComparison .contribution-explanation p{color:var(--text-secondary,#526477);margin:6px 0}
 #overviewSectorComparison .contribution-row{display:grid;grid-template-columns:112px minmax(40px,1fr) 155px;gap:20px;align-items:center;width:100%;padding:14px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
@@ -158,7 +174,13 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
       const footer=table.createTFoot().insertRow()
       for(const value of [selected==='All'?'All sectors':'All sectors · reference',money(data.totals.prior),money(data.totals.current),money(data.totals.delta),data.totals.delta?'100.00%':'Unavailable',percent(data.totals.prior_financial.margin_pct),percent(data.totals.current_financial.margin_pct)])footer.insertCell().textContent=value
       const leader=[...rows].filter(r=>sectors.includes(r.key)&&r.delta!=null&&r.delta!==0).sort((a,b)=>Math.abs(b.delta??0)-Math.abs(a.delta??0))[0]
-      renderContributionChart(find('overviewContributionVisual'), data, selected, name => window.dispatchEvent(new CustomEvent('medshield:diagnostic-open',{detail:{...scope,sector:name,label:name+' contribution investigation'}})))
+      const contractData=await getContractTotals().catch(()=>null); if(disposed||request!==revision)return
+      const contracts:ContractComparison=contractData?{prior:contractNetBetween(contractData,data.scope.prior_start_date,data.scope.prior_end_date),current:contractNetBetween(contractData,scope.start_date,scope.end_date)}:null
+      if(contracts&&data.totals.prior!=null&&data.totals.current!=null){
+        const footer2=table.tFoot!.insertRow();for(const value of ['Contract sales · totals only',money(contracts.prior),money(contracts.current),money(contracts.current-contracts.prior),'Not in sectors','–','–'])footer2.insertCell().textContent=value
+        const footer3=table.tFoot!.insertRow();for(const value of ['All sectors + contracts',money(data.totals.prior+contracts.prior),money(data.totals.current+contracts.current),money(data.totals.current+contracts.current-data.totals.prior-contracts.prior),'–','–','–'])footer3.insertCell().textContent=value
+      }
+      renderContributionChart(find('overviewContributionVisual'), data, selected, name => window.dispatchEvent(new CustomEvent('medshield:diagnostic-open',{detail:{...scope,sector:name,label:name+' contribution investigation'}})), contracts)
       const unclassified = rows.some(row => !sectors.includes(row.key) && [row.current,row.prior,row.delta].some(value => value != null && value !== 0))
       finding.textContent=data.totals.delta==null?'No comparable recorded change is available.':leader?`The largest sector change was ${leader.label}: ${compactMoney(leader.delta!)}. ${data.totals.delta===0?'Sector increases and decreases offset completely.':'Named-sector increases and decreases are shown below.'}`:'No net sales change across the matched periods.'
       status.textContent=`${selected} · selected detail; table includes All sectors · ${scope.start_date} – ${scope.end_date} vs ${data.scope.prior_start_date} – ${data.scope.prior_end_date} · ${data.totals.matched_months}/${data.totals.expected_months} matched recorded months. Candidate; mapping review pending.`

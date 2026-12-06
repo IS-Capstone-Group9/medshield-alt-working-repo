@@ -11210,3 +11210,23 @@ html[data-theme="dark"] #overviewCalendarCard #overviewCalendarValue {
     transform: none !important;
   }
 }
+/* Chart questions and data-derived readings: visible context, exact values on demand. */
+.medshield-root .chart-business-answer{margin:14px 0;padding:14px 16px;border:1px solid var(--ms-card-border,#d5dee9);border-left:4px solid var(--ms-navy,#0f2a44);border-radius:8px;background:var(--bg-card,#fff);min-width:0;color:var(--text-primary,#0f2a44)}
+.medshield-root .chart-business-answer h4{font-size:15px!important;font-weight:700;line-height:1.4;margin:0 0 6px!important;color:inherit}
+.medshield-root .chart-business-answer p{margin:6px 0!important;line-height:1.5;font-size:12px;color:var(--text-secondary,#526477);overflow-wrap:anywhere}
+.medshield-root .chart-business-answer .cba-finding{font-size:14px;color:var(--text-primary,#0f2a44);font-weight:600}
+.medshield-root .chart-business-answer .cba-use{color:var(--text-primary,#0f2a44)}
+.medshield-root .chart-business-answer summary{cursor:pointer;font-size:12px;font-weight:600;padding:8px 0}
+.medshield-root .cba-values{max-height:280px;overflow:auto}
+.medshield-root .cba-values table{width:100%;border-collapse:collapse;font-size:12px}
+.medshield-root .cba-values th,.medshield-root .cba-values td{padding:6px 8px;border-bottom:1px solid var(--ms-card-border,#d5dee9);text-align:left}
+.medshield-root .chart-business-answer :focus-visible{outline:2px solid var(--ms-navy,#0f2a44);outline-offset:3px}
+@media(max-width:520px){.medshield-root .chart-business-answer{padding:12px;margin:12px 0}.medshield-root .chart-business-answer h4{font-size:14px!important}}
+.medshield-root .business-share{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:12px;line-height:1.4;color:var(--text-secondary,#526477)}
+.medshield-root .business-share strong{font-size:15px;color:var(--text-primary,#0f2a44)}
+.medshield-root .business-share-track{height:10px;background:#e2e8f0;border-radius:3px;overflow:hidden;grid-column:1/-1}
+.medshield-root .business-share-track i{height:100%;display:block}
+.medshield-root .business-share small{grid-column:1/-1;display:flex;justify-content:space-between;font-size:10px}
+.medshield-root #bizCategoryPosturePanel .gv2-b-main,.medshield-root #largeOrderProducts .lo-b-main{flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+.medshield-root #bizCategoryPosturePanel .gv2-b-ring,.medshield-root #largeOrderProducts .lo-b-ring{width:100%;align-items:stretch!important}
+.medshield-root #bizCategoryPosturePanel .gv2-pos-grid,.medshield-root #largeOrderProducts .lo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}

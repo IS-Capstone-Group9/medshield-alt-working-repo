@@ -102,7 +102,7 @@ ${P} #ppReviewList strong{font-size:14px;overflow-wrap:anywhere}
 ${P} #productGroupHelp{margin:12px 0;max-width:65ch}
 ${P} .pp-link{align-self:start;min-height:44px;margin-top:16px;padding:8px 14px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;color:#1e3a5f;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 ${P} #productCommercialDetails{border:0;background:transparent;padding:0}
-${P} #productCommercialDetails>summary{display:none}
+${P} #productCommercialDetails>summary{display:list-item;cursor:pointer;font-weight:600;padding:12px 0;color:#0f2a44}
 ${P} #productCommercialReview .commercial-metrics,${P} #productCommercialReview>.commercial-note:first-of-type{display:none!important}
 ${P} #productLookupDetails,${P} :is(${LOADED.join(',')}){border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
 ${P} #productLookupDetails>summary,${P} :is(${LOADED.join(',')})>summary{display:none!important}
