@@ -79,7 +79,7 @@ function render(chart: Chart) {
   // Renderers that already present exact KPI cards, tables, and interpretation
   // directly alongside their charts opt out of the generic auto-summary block.
   if (
-    ['ovmChart', 'salesMonthlyChart', 'qrChart', 'forecastChart', 'meComparison', 'forecastAccuracyChart', 'forecastGapDriversChart', 'prophetLineCanvas', 'prophetBarCanvas', 'so4ExpiryCanvas', 'so4ValueCanvas', 'so4EoqCanvas'].includes(canvas.id)
+    ['ovmChart', 'salesMonthlyChart', 'qrChart', 'forecastChart', 'meComparison', 'forecastAccuracyChart', 'forecastGapDriversChart', 'prophetLineCanvas', 'prophetBarCanvas', 'so4ExpiryCanvas', 'so4ValueCanvas'].includes(canvas.id)
     || canvas.hasAttribute('data-no-business-answer')
   ) return
   const contract = contractFor(chart)

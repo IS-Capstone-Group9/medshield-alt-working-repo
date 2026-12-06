@@ -18,7 +18,6 @@ import {readActiveIngredientDemand} from '../../backend/src/activeIngredientDema
 import {readDecomposition} from '../../backend/src/decompositionInsights'
 import {readProphetComparison} from '../../backend/src/prophetComparison'
 import {readSo4PolicyReplay} from '../../backend/src/so4PolicyReplay'
-import {readSo4EoqSensitivity} from '../../backend/src/so4EoqSensitivity'
 
 const readers: Record<string, () => Promise<unknown>> = {
   readOriginalItemizedRelease,
@@ -32,7 +31,6 @@ const readers: Record<string, () => Promise<unknown>> = {
   readDecomposition,
   readProphetComparison,
   readSo4PolicyReplay,
-  readSo4EoqSensitivity,
 }
 
 ;(async () => {

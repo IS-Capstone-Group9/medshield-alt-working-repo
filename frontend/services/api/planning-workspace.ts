@@ -1,17 +1,15 @@
 const installations = new WeakMap<HTMLElement, () => void>()
 
 /**
- * Inventory Planning task tabs: Stock review, Policy comparison, EOQ sensitivity, and Medicine watchlist.
- * Policy comparison serves the Gold-pinned SO4 FEFO replay (<= 5% expiry & B3 net value);
- * EOQ sensitivity serves the Gold-pinned client-input EOQ cadence sweep (Decision 068).
- * The manual scenario planner remains removed (Decision 069).
+ * Inventory Planning task tabs: Stock review, Policy comparison, and Medicine watchlist.
+ * Policy comparison serves the Gold-pinned SO4 FEFO replay (<= 5% expiry & B3 net value).
+ * The manual scenario planner (Decision 069) and EOQ/ROP sensitivity (Decision 077) are removed.
  */
 export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-inventory')
   const stock = page?.querySelector<HTMLElement>('#stockPolicy')
   const policyComparison = page?.querySelector<HTMLElement>('#so4PolicyComparison')
-  const eoqSensitivity = page?.querySelector<HTMLElement>('#so4EoqSensitivity')
   const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
   const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
   if (!page || !stock || !watchlist) return () => {}
@@ -40,7 +38,6 @@ export function installPlanningWorkspace(root: HTMLElement) {
   const entries: Array<{panel: HTMLElement; label: string}> = [
     {panel: stock, label: 'Stock review'},
     ...(policyComparison ? [{panel: policyComparison, label: 'Policy comparison'}] : []),
-    ...(eoqSensitivity ? [{panel: eoqSensitivity, label: 'EOQ sensitivity'}] : []),
     {panel: watchlist, label: 'Medicine watchlist'},
     ...(seasonalTask ? [{panel: seasonalTask, label: 'Seasonal plan'}] : []),
   ]
