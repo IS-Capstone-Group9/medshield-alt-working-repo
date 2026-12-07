@@ -11220,5 +11220,5 @@ html[data-theme="dark"] #overviewCalendarCard #overviewCalendarValue {
 .medshield-root #bizCategoryPosturePanel .gv2-pos-grid,.medshield-root #largeOrderProducts .lo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
 /* SO3 Prophet & SO4 Policy Comparison / Integer LP full-bleed dark-navy executive cards */
 .medshield-root .chart-card.ms-executive-card{padding:0!important;overflow:hidden;border:1px solid var(--ms-card-border,#d5dee9);border-radius:12px;background:#ffffff}
-.medshield-root #page-inventory .planning-task-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:640px){.medshield-root #page-inventory .planning-task-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.medshield-root #page-inventory .planning-task-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.medshield-root #page-inventory .planning-task-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
