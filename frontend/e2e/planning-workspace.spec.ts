@@ -116,9 +116,9 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
   await page.setViewportSize({ width, height: 900 })
   await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning')
   const estimates = page.getByRole('tab', { name: 'Stock review', exact: true })
-  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'EOQ sensitivity', 'Medicine watchlist'])
   await expect(page.locator('#so4PolicyComparison')).toHaveCount(0)
-  await expect(page.locator('#so4EoqSensitivity')).toHaveCount(0)
+  await expect(page.locator('#so4EoqSensitivity')).toBeHidden()
   await expect(estimates).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#stockPolicy')).toBeVisible()
   await expect(page.locator('[data-planning]')).toHaveCount(0)
@@ -136,16 +136,24 @@ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible
     return {
       trayWidth: trayRect.width,
       widths: tabs.map(r => r.width),
+      tops: tabs.map(r => r.top),
       totalWidth: tabs.reduce((sum, r) => sum + r.width, 0),
     }
   })
-  expect(tabMetrics.widths).toHaveLength(2)
+  expect(tabMetrics.widths).toHaveLength(3)
+  expect(Math.max(...tabMetrics.tops) - Math.min(...tabMetrics.tops)).toBeLessThanOrEqual(1)
   expect(Math.abs(tabMetrics.widths[0] - tabMetrics.widths[1])).toBeLessThanOrEqual(2)
   expect(tabMetrics.totalWidth).toBeGreaterThan(tabMetrics.trayWidth * 0.9)
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: info.outputPath(`stock-estimates-${width}.png`), fullPage: true, animations: 'disabled' })
   await estimates.focus()
   await estimates.press('ArrowRight')
+  const eoq = page.getByRole('tab', { name: 'EOQ sensitivity', exact: true })
+  await expect(eoq).toBeFocused()
+  await expect(eoq).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#so4EoqSensitivity')).toBeVisible()
+  await expect(page.locator('#stockPolicy')).toBeHidden()
+  await eoq.press('ArrowRight')
   const watchlist = page.getByRole('tab', { name: 'Medicine watchlist', exact: true })
   await expect(watchlist).toBeFocused()
   await expect(watchlist).toHaveAttribute('aria-selected', 'true')

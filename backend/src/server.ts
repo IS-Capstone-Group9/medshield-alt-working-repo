@@ -63,6 +63,7 @@ import { readInsightCards, parseInsightQuery, InsightInputError } from './insigh
 import { readSarimaComparison } from './sarimaComparison'
 import { readProphetComparison } from './prophetComparison'
 import { readSo4PolicyReplay } from './so4PolicyReplay'
+import { readSo4EoqSensitivity } from './so4EoqSensitivity'
 import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
 import { readFullModelReview } from './fullModelReview'
 import { readHistoricalModelReview } from './historicalModelReview'
@@ -1035,6 +1036,13 @@ app.get('/api/sales/so4-policy-comparison', requireAuth, async (req: Request, re
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SO4_POLICY_COMPARISON_SCOPE', error: 'SO4 policy comparison uses fixed lead-time and shelf-life replay settings.'})
   try { return res.json(await cachedRead('so4-policy-comparison', () => readSo4PolicyReplay())) }
   catch { return res.status(503).json({code: 'SO4_POLICY_COMPARISON_UNAVAILABLE', error: 'SO4 policy replay table or Gold release unavailable or inconsistent. No substitute figures were used.'}) }
+})
+
+app.get('/api/sales/so4-eoq-sensitivity', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SO4_EOQ_SCOPE', error: 'EOQ sensitivity uses fixed holding-rate and ordering-cost sweep settings.'})
+  try { return res.json(await cachedRead('so4-eoq-sensitivity', () => readSo4EoqSensitivity())) }
+  catch { return res.status(503).json({code: 'SO4_EOQ_SENSITIVITY_UNAVAILABLE', error: 'SO4 EOQ sensitivity table or Gold release unavailable or inconsistent. No substitute figures were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

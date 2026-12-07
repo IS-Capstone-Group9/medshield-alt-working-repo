@@ -30,7 +30,7 @@ const DASHBOARD_PAGE_META = {
   products: ['Product Sales', 'Compare product sales, check records, and review planning studies'],
   territory: ['Sales by Area', 'Regional and area sales performance, history, and territory baseline'],
   forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates, past accuracy, and research'],
-  inventory: ['Inventory Planning', 'Stock review and medicine watchlist'],
+  inventory: ['Inventory Planning', 'Stock review, EOQ/ROP scenarios, and medicine watchlist'],
   'seasonal-outlook': [
     'Seasonal & Health',
     'Disease- and weather-informed planning context (not sales forecasts)',

@@ -267,7 +267,7 @@ const ANALYTICS_GLOSSARY = [
 const PAGE_TOOLBAR_SCOPE: Partial<Record<string, { label: string; value: string }>> = {
   territory: { label: 'Area coverage', value: 'Sales rankings by delivery area' },
   forecast: { label: 'Forecast scope', value: 'Company and regional sales outlook' },
-  inventory: { label: 'Planning scope', value: 'Stock review and medicine watchlist' },
+  inventory: { label: 'Planning scope', value: 'Stock review, EOQ/ROP scenarios, and medicine watchlist' },
   'seasonal-outlook': { label: 'Planning context', value: 'Disease, weather & regional health outlook' },
   data: { label: 'Data source', value: 'Serving warehouse status & review gates' },
   'sales-data': { label: 'Sales ledger', value: 'Filtered source records & matching totals' },

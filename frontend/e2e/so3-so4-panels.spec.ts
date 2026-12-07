@@ -95,6 +95,55 @@ function loadSo4PolicyFixture() {
   }
 }
 
+function loadSo4EoqFixture() {
+  const raw = readFileSync(path.join(REPO_ROOT, 'outputs/eoq_client_inputs_20261202/results.json'), 'utf8')
+  const ropRaw = readFileSync(path.join(REPO_ROOT, 'outputs/eoq_client_inputs_20261202/rop_results.json'), 'utf8')
+  const eoq = JSON.parse(raw)
+  const rop = JSON.parse(ropRaw)
+  return {
+    schema_version: 'so4_eoq_rop_sensitivity_v1',
+    status: 'scenario_sensitivity_candidate',
+    study_date: '2026-12-06',
+    post_hoc: true,
+    scenario_only: true,
+    procurement_approved: false,
+    source_identity: {
+      dataset_id: 'e'.repeat(64),
+      fact_version: 0,
+      eoq_results_sha256: sha256(raw),
+      rop_results_sha256: sha256(ropRaw),
+      evidence_folder: 'outputs/eoq_client_inputs_20261202',
+    },
+    population: {
+      ingredients_with_demand: eoq.ingredients_with_demand,
+      annual_demand_at_cost_php: eoq.annual_demand_at_cost_php,
+      avg_daily_demand_at_cost_php: rop.avg_daily_demand_at_cost_php,
+      days_per_year: rop.days_per_year,
+      demand_window: 'Oct 2025–Sep 2026',
+      cost_share_of_sales_pct: 41,
+      holding_rates: [0.12, 0.15],
+      order_costs_php: [500, 1000, 2000, 5000],
+      default_holding_rate: 0.12,
+      researcher_order_cost_estimate_php: 1000,
+      lead_days: [7, 14, 30],
+      default_lead_days: rop.default_lead_days,
+    },
+    assumptions: {
+      holding_rate_basis: '10% capital + storage + expiry proxy.',
+      order_cost_basis: 'Client did not supply per-order processing cost; researcher estimate ₱1,000/order (likely range ₱500–₱2,500).',
+      shelf_life_compatibility: 'Fits 24–36 month client shelf life.',
+      contract_boundary: 'Routine non-contract top-up stock only.',
+      rop_formula: 'ROP = average daily demand (D / 365) × lead time (L) + empirical safety stock (SS).',
+      safety_stock_basis: rop.safety_stock_method,
+    },
+    cells: eoq.cells,
+    rop_by_lead_days: rop.rop_by_lead_days,
+    top_ingredients: rop.top_ingredients,
+    limitations: ['Scenario sensitivity only; authorizes no purchase.'],
+    source: {dataset_id: 'e'.repeat(64), fact_version: 0, payload_sha256: 'c'.repeat(64), table: 'fixture.so4_eoq_rop', table_version: 0, current_gold_reconciled: true},
+  }
+}
+
 test('SO3 Prophet panel renders on Forecast Research, switches targets, exports CSV, and passes WCAG/mobile checks', async ({page}) => {
   const prophet = loadProphetFixture()
   const register = {
@@ -153,9 +202,95 @@ test('SO3 Prophet panel renders on Forecast Research, switches targets, exports 
   }
 })
 
-test('SO3 Prophet fails closed explicitly on 503 outage, and EOQ/ROP and Policy comparison tabs are removed', async ({page}) => {
+test('SO4 EOQ & ROP Sensitivity renders on Inventory Planning, switches holding, order cost, and lead time, exports CSV, and passes WCAG/mobile checks', async ({page}) => {
+  const eoq = loadSo4EoqFixture()
+  await mountDashboardHarness(page, {'/api/sales/so4-eoq-sensitivity': eoq})
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.getByRole('tab', {name: 'EOQ sensitivity', exact: true}).click()
+
+  const panel = page.locator('#so4EoqSensitivity')
+  await expect(panel).toBeVisible()
+  await expect(panel.locator('#so4EoqKpis')).toContainText('1.2')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('340')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.83M')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.28M')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱0.68M')
+  await expect(panel.locator('#so4EoqRows tr')).toHaveCount(8)
+  await expect(panel.locator('#so4EoqRopRows tr')).toHaveCount(3)
+  await expect(panel.locator('#so4EoqRows')).toContainText('₱2.28M')
+  await expect(panel.locator('.chart-business-answer')).toHaveCount(0)
+
+  // Switch lead time to 7d and 30d to verify ROP column & KPI update
+  await panel.locator('#so4EoqLeadSelect').selectOption('7')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱1.45M')
+  await expect(panel.locator('#so4EoqRows')).toContainText('₱1.45M')
+  await panel.locator('[data-eoq-lead="30"]').click()
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱3.89M')
+  await expect(panel.locator('#so4EoqRows')).toContainText('₱3.89M')
+  await panel.locator('#so4EoqLeadSelect').selectOption('14')
+
+  // Switch holding rate to 15%
+  await panel.getByRole('button', {name: '15% holding', exact: true}).click()
+  await expect(panel.locator('#so4EoqKpis')).toContainText('1.4')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('380')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.53M')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱0.76M')
+
+  // Switch order cost to ₱5,000
+  await panel.locator('#so4EoqCostSelect').selectOption('5000')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('0.6')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('170')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱5.67M')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱1.70M')
+
+  // Click matrix row for 12% / ₱500
+  await panel.locator('[data-eoq-cell="0.12:500"]').click()
+  await expect(panel.locator('#so4EoqKpis')).toContainText('1.7')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('481')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.00M')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱0.48M')
+
+  // Expand disclosure and check top-15 ingredient EOQ/ROP table, cadence & Gold provenance
+  await panel.locator('[data-eoq-cell="0.12:1000"]').click()
+  await panel.locator('#so4EoqDetails > summary').click()
+  await expect(panel.locator('#so4EoqIngredientRows tr')).toHaveCount(15)
+  await expect(panel.locator('#so4EoqIngredientRows')).toContainText('Rabies Vaccine')
+  await expect(panel.locator('#so4EoqIngredientRows')).toContainText('₱431,473')
+  await expect(panel.locator('#so4EoqCadence')).toContainText('quarterly or less')
+  await expect(panel.locator('#so4EoqSource')).toContainText('fixture.so4_eoq_rop')
+  await panel.locator('#so4EoqDetails > summary').click()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({path: test.info().outputPath('so4-eoq-sensitivity-desktop.png'), animations: 'disabled', fullPage: true})
+
+  const dl = page.waitForEvent('download')
+  await panel.locator('#so4EoqExport').click()
+  const csv = await readFile((await (await dl).path())!, 'utf8')
+  expect(csv).toContain('holding_rate_pct')
+  expect(csv).toContain('order_cost_php')
+  expect(csv).toContain('reorder_point_php')
+  expect(csv).toContain('rop_results_sha256')
+  expect(csv).toContain(',"true","false"')
+
+  await page.addScriptTag({path: path.resolve('node_modules/axe-core/axe.min.js')})
+  for (const width of [1440, 824, 390]) {
+    await page.setViewportSize({width, height: 900})
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+    const violations = await panel.evaluate(async el => {
+      const r = await (window as any).axe.run(el, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})
+      return r.violations.map((v: any) => v.id)
+    })
+    expect(violations, `SO4 EOQ/ROP axe at ${width}px`).toEqual([])
+    if (width === 390) {
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.screenshot({path: test.info().outputPath('so4-eoq-sensitivity-mobile.png'), animations: 'disabled', fullPage: true})
+    }
+  }
+})
+
+test('SO3 Prophet and EOQ/ROP fail closed on 503 outage while Policy comparison stays removed', async ({page}) => {
   await mountDashboardHarness(page, {})
   await page.route('**/api/sales/prophet-comparison', r => r.fulfill({status: 503, contentType: 'application/json', body: JSON.stringify({code: 'PROPHET_COMPARISON_UNAVAILABLE'})}))
+  await page.route('**/api/sales/so4-eoq-sensitivity', r => r.fulfill({status: 503, contentType: 'application/json', body: JSON.stringify({code: 'SO4_EOQ_SENSITIVITY_UNAVAILABLE'})}))
 
   await page.locator('[data-dashboard-page="forecast"]').click()
   await page.getByRole('tab', {name: 'Research', exact: true}).click()
@@ -163,9 +298,34 @@ test('SO3 Prophet fails closed explicitly on 503 outage, and EOQ/ROP and Policy 
   await expect(page.locator('#prophetContent')).toBeHidden()
 
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await expect(page.getByRole('tab', {name: 'EOQ sensitivity', exact: true})).toHaveCount(0)
-  await expect(page.locator('#so4EoqSensitivity')).toHaveCount(0)
+  await page.getByRole('tab', {name: 'EOQ sensitivity', exact: true}).click()
+  await expect(page.locator('#so4EoqStatus')).toContainText('unavailable')
+  await expect(page.locator('#so4EoqContent')).toBeHidden()
+  await expect(page.locator('#so4EoqExport')).toBeDisabled()
   await expect(page.getByRole('tab', {name: 'Policy comparison', exact: true})).toHaveCount(0)
   await expect(page.locator('#so4PolicyComparison')).toHaveCount(0)
-  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'Medicine watchlist'])
+  await expect(page.locator('#page-inventory .planning-task-tabs [role="tab"]')).toHaveText(['Stock review', 'EOQ sensitivity', 'Medicine watchlist'])
+})
+
+test('EOQ/ROP reload clears stale figures on outage and recovers from the verified source', async ({page}) => {
+  const eoq = loadSo4EoqFixture()
+  await mountDashboardHarness(page, {'/api/sales/so4-eoq-sensitivity': eoq})
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.getByRole('tab', {name: 'EOQ sensitivity', exact: true}).click()
+  const panel = page.locator('#so4EoqSensitivity')
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.28M')
+  await page.route('**/api/sales/so4-eoq-sensitivity', r => r.fulfill({status: 503, contentType: 'application/json', body: '{}'}))
+  await panel.locator('#so4EoqReload').click()
+  await expect(panel.locator('#so4EoqStatus')).toContainText('unavailable')
+  await expect(panel.locator('#so4EoqContent')).toBeHidden()
+  await expect(panel.locator('#so4EoqExport')).toBeDisabled()
+  await page.route('**/api/sales/so4-eoq-sensitivity', r => r.fulfill({contentType: 'application/json', body: JSON.stringify({...eoq, procurement_approved: true})}))
+  await panel.locator('#so4EoqReload').click()
+  await expect(panel.locator('#so4EoqStatus')).toContainText('unavailable')
+  await expect(panel.locator('#so4EoqContent')).toBeHidden()
+  await page.route('**/api/sales/so4-eoq-sensitivity', r => r.fulfill({contentType: 'application/json', body: JSON.stringify(eoq)}))
+  await panel.locator('#so4EoqReload').click()
+  await expect(panel.locator('#so4EoqContent')).toBeVisible()
+  await expect(panel.locator('#so4EoqKpis')).toContainText('₱2.28M')
+  await expect(panel.locator('#so4EoqExport')).toBeEnabled()
 })

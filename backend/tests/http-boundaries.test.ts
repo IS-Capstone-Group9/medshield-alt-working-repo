@@ -147,6 +147,21 @@ test('actual protected gateway HTTP boundaries with no configured warehouse', as
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
     })).json().code, 'INVALID_QUERY_PARAMETER')
   })
+  await t.test('EOQ/ROP enforces auth, reset, fixed scope and explicit warehouse failure', async () => {
+    const route = '/api/sales/so4-eoq-sensitivity'
+    assert.equal((await request(route)).response.status, 401)
+    assert.equal((await request(route + '?year=2026')).response.status, 401)
+    assert.equal((await request(route, tokens.reset)).response.status, 403)
+    const invalid = await request(route + '?year=2026', tokens.viewer)
+    assert.equal(invalid.response.status, 400)
+    assert.equal(invalid.json().code, 'INVALID_SO4_EOQ_SCOPE')
+    const unavailable = await request(route, tokens.viewer)
+    assert.equal(unavailable.response.status, 503)
+    assert.equal(unavailable.json().code, 'SO4_EOQ_SENSITIVITY_UNAVAILABLE')
+    assert.equal(unavailable.response.headers.get('cache-control'), 'no-store')
+    assert.ok(!('cells' in unavailable.json()))
+    assert.ok(!('rop_by_lead_days' in unavailable.json()))
+  })
   await t.test('SARIMA research enforces authentication, reset, fixed scope and explicit source failure', async () => {
     const route = '/api/sales/sarima-comparison'
     assert.equal((await request(route)).response.status, 401)

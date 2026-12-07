@@ -1,14 +1,15 @@
 const installations = new WeakMap<HTMLElement, () => void>()
 
 /**
- * Inventory Planning task tabs: Stock review and Medicine watchlist.
- * The manual scenario planner (Decision 069), EOQ/ROP sensitivity (Decision 077),
- * and Policy comparison tab are removed.
+ * Inventory Planning task tabs: Stock review, EOQ sensitivity, and Medicine watchlist.
+ * EOQ/ROP sensitivity is restored as a scenario-only view.
+ * The manual scenario planner (Decision 069) and Policy comparison tab remain removed.
  */
 export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-inventory')
   const stock = page?.querySelector<HTMLElement>('#stockPolicy')
+  const eoqSensitivity = page?.querySelector<HTMLElement>('#so4EoqSensitivity')
   const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
   const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
   if (!page || !stock || !watchlist) return () => {}
@@ -36,6 +37,7 @@ export function installPlanningWorkspace(root: HTMLElement) {
 
   const entries: Array<{panel: HTMLElement; label: string}> = [
     {panel: stock, label: 'Stock review'},
+    ...(eoqSensitivity ? [{panel: eoqSensitivity, label: 'EOQ sensitivity'}] : []),
     {panel: watchlist, label: 'Medicine watchlist'},
     ...(seasonalTask ? [{panel: seasonalTask, label: 'Seasonal plan'}] : []),
   ]
